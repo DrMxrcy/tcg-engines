@@ -13,7 +13,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 - Lorcana: automated scry planner reads the bottom of the deck (upstream #235)
 - (pending) Lorcana card tests, group A: 17 stale look/scry/top-of-deck tests fail at 6de59de1
 - (pending) Lorcana card tests, group B: 5 fixtures with lethal damage are banished when the card is played
-- (pending) Lorcana: once-per-turn triggers are queued and resolve with no effect (group C, 4 card tests)
+- Lorcana: once-per-turn triggers are queued and resolve with no effect (group C, 4 card tests)
 - (pending) Lorcana card tests, group D: 3 tests assert an old event-log shape
 - (pending) Lorcana engine suite: 2 tests new at 6de59de1 fail
 - (pending) Lorcana: Leaning Tower of Cheese-a gives Ward at four or more copies, ruling says exactly four (set14-101)
@@ -27,6 +27,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 - (pending) Promo: Pocahontas - Guiding the Tribe (PD1-003) plays a character with cost 1 or less, printed text says cost 1
 - (pending) Promo: D23 Oswald - The Lucky Rabbit (d23-006) carries older, different rules wording than its base card (and Bruno Madrigal d23-004)
 - (pending) Promo: two definitions of the P2-026 Moana - Adventurer of Land and Sea promo (Moana and Vaiana) plus a dead legacy file
+- (pending) Lorcana: Alma - Accepting Grandmother triggers once per singer under Sing Together, printed text says one or more of your characters (set8-034, also Pepa set7-037)
 
 ### ⚡ Improved
 - (pending) Review upstream public syncs 2026-W42 (#233) and W43 (#234) for Lorcana changes before the next rebase
