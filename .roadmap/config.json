@@ -75,7 +75,7 @@
       "type": "bug",
       "version": "0.1.0",
       "file": "plans/008-lorcana-leaning-tower-of-cheese-a-gives-ward-at-four-or-more-copies-ruling-says-exactly-four-set14-101.md",
-      "order": 13
+      "order": 6
     },
     {
       "id": 9,
@@ -102,7 +102,7 @@
       "type": "bug",
       "version": "0.1.0",
       "file": "plans/011-lorcana-anna-diplomatic-queen-pays-2-ink-per-mode-so-the-discard-mode-is-free-against-an-empty-hand-set5-85.md",
-      "order": 11
+      "order": 4
     },
     {
       "id": 12,
@@ -111,7 +111,7 @@
       "type": "bug",
       "version": "0.1.0",
       "file": "plans/012-lorcana-iago-rapunzel-and-gazelle-gain-keyword-restriction-durations-are-wrong-set1-80-set8-101-set6-88.md",
-      "order": 12
+      "order": 5
     },
     {
       "id": 13,
@@ -187,7 +187,7 @@
       "type": "bug",
       "version": "0.1.0",
       "file": "plans/020-promo-pocahontas-guiding-the-tribe-pd1-003-plays-a-character-with-cost-1-or-less-printed-text-says-cost-1.md",
-      "order": 4
+      "order": 7
     },
     {
       "id": 21,
@@ -196,7 +196,7 @@
       "type": "bug",
       "version": "0.1.0",
       "file": "plans/021-promo-d23-oswald-the-lucky-rabbit-d23-006-carries-older-different-rules-wording-than-its-base-card-and-bruno-madrigal.md",
-      "order": 5
+      "order": 8
     },
     {
       "id": 23,
@@ -205,7 +205,7 @@
       "type": "bug",
       "version": "0.1.0",
       "file": "plans/023-promo-two-definitions-of-the-p2-026-moana-adventurer-of-land-and-sea-promo-moana-and-vaiana-plus-a-dead-legacy-file.md",
-      "order": 6
+      "order": 9
     },
     {
       "id": 25,
@@ -215,7 +215,7 @@
       "version": "0.1.0",
       "file": "plans/025-promo-printings-with-no-engine-file-of-their-own-22-across-p1-p2-c2-and-p4-plus-4-challenge-promos-numbered-differently.md",
       "audience": "internal",
-      "order": 7
+      "order": 10
     },
     {
       "id": 26,
@@ -225,7 +225,7 @@
       "version": "0.1.0",
       "file": "plans/026-audit-epcot-and-other-park-event-promos-against-the-engine-and-record-coconut-as-out-of-scope.md",
       "audience": "internal",
-      "order": 10
+      "order": 13
     },
     {
       "id": 27,
@@ -235,7 +235,7 @@
       "version": "0.1.0",
       "file": "plans/027-hand-the-app-the-16-d23-promo-to-engine-file-mapping-to-settle-the-13-fabricated-d23-rows.md",
       "audience": "internal",
-      "order": 9
+      "order": 12
     },
     {
       "id": 28,
@@ -245,7 +245,7 @@
       "version": "0.1.0",
       "file": "plans/028-promo-definitions-assert-each-promo-equals-its-base-card-and-remove-18-cosmetic-drifts-163-of-182-promo-files-have-no.md",
       "audience": "internal",
-      "order": 8
+      "order": 11
     }
   ],
   "settings": {
