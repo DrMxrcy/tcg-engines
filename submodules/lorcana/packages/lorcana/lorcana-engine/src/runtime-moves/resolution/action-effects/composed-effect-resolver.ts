@@ -523,6 +523,34 @@ function getExplicitTargetSignature(
   return getEffectChosenTargetDescriptors(ctx, cardPlayed, effect, resolutionInput)[0]?.signature;
 }
 
+/**
+ * True when one of the effect's dynamic fields (amount, modifier, value) reads
+ * the card a prior step selected: "deal damage equal to their {S} to chosen
+ * character" (Ambush!) reads the exerted character while the step chooses
+ * another one.
+ */
+function dynamicFieldReferencesPreviousTarget(effect: unknown): boolean {
+  if (!effect || typeof effect !== "object" || Array.isArray(effect)) {
+    return false;
+  }
+
+  return (["amount", "modifier", "value"] as const).some((field) => {
+    const raw = (effect as Record<string, unknown>)[field];
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+      return false;
+    }
+    const target = (raw as Record<string, unknown>).target;
+    return (
+      target === "previous-target" ||
+      (typeof target === "object" &&
+        target !== null &&
+        !Array.isArray(target) &&
+        ((target as { ref?: unknown }).ref === "previous-target" ||
+          (target as { reference?: unknown }).reference === "previous-target"))
+    );
+  });
+}
+
 function isTargetReferenceDescriptor(target: unknown): boolean {
   return (
     target === "chosen-for-effect" ||
@@ -1477,14 +1505,18 @@ function resolveEffectExecutionContext(
   // dynamic fields reference a prior selection (e.g. { ref: "previous-target" }), use the
   // context targets for dynamic field resolution so that variable amounts like
   // "strength-of { ref: 'previous-target' }" correctly resolve to the prior step's selection.
+  // A field that reads the previous target uses the context targets even when this step
+  // selected its own (Ambush!: the damage is the exerted character's {S}, dealt to another).
   const dynamicTargets =
-    selectedTargets.length > 0
-      ? selectedTargets
-      : isTargetReferenceDescriptor(effectTarget) && contextTargets.length > 0
-        ? contextTargets
-        : resolvedTargets.length > 0
-          ? resolvedTargets
-          : contextTargets;
+    contextTargets.length > 0 && dynamicFieldReferencesPreviousTarget(effect)
+      ? contextTargets
+      : selectedTargets.length > 0
+        ? selectedTargets
+        : isTargetReferenceDescriptor(effectTarget) && contextTargets.length > 0
+          ? contextTargets
+          : resolvedTargets.length > 0
+            ? resolvedTargets
+            : contextTargets;
   const resolvedDynamic = resolveEffectDynamicFields(
     effect,
     {
