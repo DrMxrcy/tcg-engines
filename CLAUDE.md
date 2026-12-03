@@ -39,7 +39,7 @@ A standalone roadmap home for **Lorcana engine work** on the fork `DrMxrcy/tcg-e
 
 ## Roadmap CLI
 
-`python3 /Users/jp/Desktop/Dev/tcg-engines-work/.claude/skills/roadmap/scripts/roadmap.py <cmd>` (copied from the app's skill, version 0.19.0; re-copy to upgrade). Run it from the repo root. Current version 0.1.0.
+`python3 /Users/jp/Desktop/Dev/tcg-engines/.claude/skills/roadmap/scripts/roadmap.py <cmd>` (copied from the app's skill, version 0.19.0; re-copy to upgrade). Run it from the repo root. Current version 0.1.0.
 
 ## Agents and skills copied from the app
 

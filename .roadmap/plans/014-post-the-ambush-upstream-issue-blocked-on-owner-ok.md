@@ -11,7 +11,7 @@ created: 2026-12-03
 > Type: chore · Target: v0.1.0
 
 ## 🎯 Target Scope & Boundaries
-- **Core objective:** Get the Ambush! bug upstream: cut a clean fix branch off upstream main, then, only after the owner says yes, post the issue (and the PR if the owner wants one). Draft: `.roadmap/notes/upstream-issue-draft-ambush.md` (copy of `/Users/jp/Desktop/Dev/tcg-engines-work/UPSTREAM-ISSUE-DRAFT.md`).
+- **Core objective:** Get the Ambush! bug upstream: cut a clean fix branch off upstream main, then, only after the owner says yes, post the issue (and the PR if the owner wants one). Draft: `.roadmap/notes/upstream-issue-draft-ambush.md` (copy of `/Users/jp/Desktop/Dev/tcg-engines/UPSTREAM-ISSUE-DRAFT.md`).
 - **Out of scope:** Posting anything without the owner's explicit OK. The scry bug (upstream #235 already exists; only the automatic "referenced" line has been posted).
 
 ## 🏗️ Architectural Blueprint
