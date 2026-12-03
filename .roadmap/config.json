@@ -12,7 +12,7 @@
       "file": "plans/001-lorcana-ambush-deals-the-exerted-character-s-strength-not-the-chosen-target-s.md",
       "note": "Fixed on fork commit ad53549455a4b08a7024ab435f331a8ce61d852b (fix/lorcana-ambush-damage); upstream issue not yet posted",
       "audience": "internal",
-      "order": 22
+      "order": 21
     },
     {
       "id": 2,
@@ -21,7 +21,7 @@
       "type": "bug",
       "version": "0.1.0",
       "file": "plans/002-lorcana-automated-scry-planner-reads-the-bottom-of-the-deck-upstream-235.md",
-      "order": 23
+      "order": 22
     },
     {
       "id": 3,
@@ -30,7 +30,7 @@
       "type": "bug",
       "version": "0.1.0",
       "file": "plans/003-lorcana-card-tests-group-a-17-stale-look-scry-top-of-deck-tests-fail-at-6de59de1.md",
-      "order": 15
+      "order": 14
     },
     {
       "id": 4,
@@ -39,7 +39,7 @@
       "type": "bug",
       "version": "0.1.0",
       "file": "plans/004-lorcana-card-tests-group-b-5-fixtures-with-lethal-damage-are-banished-when-the-card-is-played.md",
-      "order": 16
+      "order": 15
     },
     {
       "id": 5,
@@ -48,7 +48,7 @@
       "type": "bug",
       "version": "0.1.0",
       "file": "plans/005-lorcana-once-per-turn-triggers-are-queued-and-resolve-with-no-effect-group-c-4-card-tests.md",
-      "order": 9
+      "order": 0
     },
     {
       "id": 6,
@@ -57,7 +57,7 @@
       "type": "bug",
       "version": "0.1.0",
       "file": "plans/006-lorcana-card-tests-group-d-3-tests-assert-an-old-event-log-shape.md",
-      "order": 17
+      "order": 16
     },
     {
       "id": 7,
@@ -66,7 +66,7 @@
       "type": "bug",
       "version": "0.1.0",
       "file": "plans/007-lorcana-engine-suite-2-tests-new-at-6de59de1-fail.md",
-      "order": 18
+      "order": 17
     },
     {
       "id": 8,
@@ -75,7 +75,7 @@
       "type": "bug",
       "version": "0.1.0",
       "file": "plans/008-lorcana-leaning-tower-of-cheese-a-gives-ward-at-four-or-more-copies-ruling-says-exactly-four-set14-101.md",
-      "order": 14
+      "order": 13
     },
     {
       "id": 9,
@@ -84,7 +84,7 @@
       "type": "bug",
       "version": "0.1.0",
       "file": "plans/009-lorcana-gigi-best-in-snow-lost-her-printed-alert-keyword-set11-189.md",
-      "order": 13
+      "order": 3
     },
     {
       "id": 10,
@@ -93,7 +93,7 @@
       "type": "bug",
       "version": "0.1.0",
       "file": "plans/010-lorcana-optional-pay-cost-inside-a-trigger-cannot-be-paid-with-an-ink-drop-arthur-novice-blacksmith-set14-185-and-kin.md",
-      "order": 10
+      "order": 2
     },
     {
       "id": 11,
@@ -102,7 +102,7 @@
       "type": "bug",
       "version": "0.1.0",
       "file": "plans/011-lorcana-anna-diplomatic-queen-pays-2-ink-per-mode-so-the-discard-mode-is-free-against-an-empty-hand-set5-85.md",
-      "order": 12
+      "order": 11
     },
     {
       "id": 12,
@@ -111,7 +111,7 @@
       "type": "bug",
       "version": "0.1.0",
       "file": "plans/012-lorcana-iago-rapunzel-and-gazelle-gain-keyword-restriction-durations-are-wrong-set1-80-set8-101-set6-88.md",
-      "order": 11
+      "order": 12
     },
     {
       "id": 13,
@@ -121,7 +121,7 @@
       "version": "0.1.0",
       "file": "plans/013-review-upstream-public-syncs-2026-w42-233-and-w43-234-for-lorcana-changes-before-the-next-rebase.md",
       "audience": "internal",
-      "order": 19
+      "order": 18
     },
     {
       "id": 14,
@@ -131,7 +131,7 @@
       "version": "0.1.0",
       "file": "plans/014-post-the-ambush-upstream-issue-blocked-on-owner-ok.md",
       "audience": "internal",
-      "order": 20
+      "order": 19
     },
     {
       "id": 15,
@@ -141,7 +141,7 @@
       "version": "0.1.0",
       "file": "plans/015-track-upstream-intake-of-236-237-and-238-so-the-app-can-return-its-pin-to-an-upstream-commit.md",
       "audience": "internal",
-      "order": 21
+      "order": 20
     },
     {
       "id": 16,
@@ -150,7 +150,7 @@
       "type": "bug",
       "version": "0.1.0",
       "file": "plans/016-lorcana-dodge-asks-ward-and-evasive-as-two-choices-and-damage-moves-offer-the-wrong-side-upstream-issue-238-fork-pr-1.md",
-      "order": 24
+      "order": 23
     },
     {
       "id": 17,
@@ -159,7 +159,7 @@
       "type": "bug",
       "version": "0.1.0",
       "file": "plans/017-lorcana-jafar-lamp-thief-puts-the-wrong-card-on-the-bottom-upstream-pr-236.md",
-      "order": 25
+      "order": 24
     },
     {
       "id": 18,
@@ -169,7 +169,7 @@
       "version": "0.1.0",
       "file": "plans/018-lorcana-match-rule-options-for-pack-rush-hand-size-lore-goal-empty-deck-starting-ink-upstream-pr-237.md",
       "audience": "internal",
-      "order": 26
+      "order": 25
     },
     {
       "id": 19,
@@ -178,7 +178,7 @@
       "type": "bug",
       "version": "0.1.0",
       "file": "plans/019-lorcana-multi-card-filtered-scries-may-still-stall-the-automated-planner-after-the-235-fix-abby-park-fred-belle-mama.md",
-      "order": 8
+      "order": 1
     },
     {
       "id": 20,
@@ -187,7 +187,7 @@
       "type": "bug",
       "version": "0.1.0",
       "file": "plans/020-promo-pocahontas-guiding-the-tribe-pd1-003-plays-a-character-with-cost-1-or-less-printed-text-says-cost-1.md",
-      "order": 0
+      "order": 4
     },
     {
       "id": 21,
@@ -196,7 +196,7 @@
       "type": "bug",
       "version": "0.1.0",
       "file": "plans/021-promo-d23-oswald-the-lucky-rabbit-d23-006-carries-older-different-rules-wording-than-its-base-card-and-bruno-madrigal.md",
-      "order": 1
+      "order": 5
     },
     {
       "id": 23,
@@ -205,17 +205,7 @@
       "type": "bug",
       "version": "0.1.0",
       "file": "plans/023-promo-two-definitions-of-the-p2-026-moana-adventurer-of-land-and-sea-promo-moana-and-vaiana-plus-a-dead-legacy-file.md",
-      "order": 3
-    },
-    {
-      "id": 24,
-      "slug": "illumineer-s-quest-sets-q1-q2-q3-103-cards-have-no-engine-definition",
-      "title": "Illumineer's Quest sets Q1, Q2, Q3: 103 cards have no engine definition",
-      "type": "feature",
-      "version": "0.1.0",
-      "file": "plans/024-illumineer-s-quest-sets-q1-q2-q3-103-cards-have-no-engine-definition.md",
-      "audience": "internal",
-      "order": 4
+      "order": 6
     },
     {
       "id": 25,
@@ -225,7 +215,7 @@
       "version": "0.1.0",
       "file": "plans/025-promo-printings-with-no-engine-file-of-their-own-22-across-p1-p2-c2-and-p4-plus-4-challenge-promos-numbered-differently.md",
       "audience": "internal",
-      "order": 5
+      "order": 7
     },
     {
       "id": 26,
@@ -235,7 +225,7 @@
       "version": "0.1.0",
       "file": "plans/026-audit-epcot-and-other-park-event-promos-against-the-engine-and-record-coconut-as-out-of-scope.md",
       "audience": "internal",
-      "order": 6
+      "order": 10
     },
     {
       "id": 27,
@@ -245,7 +235,7 @@
       "version": "0.1.0",
       "file": "plans/027-hand-the-app-the-16-d23-promo-to-engine-file-mapping-to-settle-the-13-fabricated-d23-rows.md",
       "audience": "internal",
-      "order": 7
+      "order": 9
     },
     {
       "id": 28,
@@ -255,7 +245,7 @@
       "version": "0.1.0",
       "file": "plans/028-promo-definitions-assert-each-promo-equals-its-base-card-and-remove-18-cosmetic-drifts-163-of-182-promo-files-have-no.md",
       "audience": "internal",
-      "order": 2
+      "order": 8
     }
   ],
   "settings": {
@@ -263,5 +253,5 @@
     "gitTagOnRelease": false,
     "requireAcceptance": true
   },
-  "last_seen_sha": "6de59de1c203827edc1bc6faa1bc6184cd126a5f"
+  "last_seen_sha": "4914d0066be83986a71d66ee3a6364570bf2ac08"
 }

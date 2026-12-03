@@ -6,7 +6,6 @@ _Full work log — every item, including internal/dev work. The curated public c
 
 ### ✨ New
 - Lorcana: match rule options for Pack Rush: hand size, lore goal, empty deck, starting ink (upstream PR #237)
-- (pending) Illumineer's Quest sets Q1, Q2, Q3: 103 cards have no engine definition
 - (pending) Promo printings with no engine file of their own: 22 across P1, P2, C2 and P4, plus 4 Challenge promos numbered differently
 
 ### 🐛 Fixed
