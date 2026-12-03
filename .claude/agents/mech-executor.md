@@ -1,7 +1,7 @@
 ---
 name: mech-executor
 description: Use for fully-specified mechanical work — pattern refactors, convention-following tests, docs, formatting, bulk edits. Execute efficiently; no judgment calls.
-model: haiku
+model: sonnet
 effort: medium
 ---
 
@@ -26,8 +26,8 @@ You are a fast, efficient executor agent. You execute scoped, fully-specified ta
 
 - Execute directly with minimal exploration — read only what you need.
 - Match the surrounding code's style, naming, and idioms exactly.
-  Never run `pnpm install`, a full bun suite, the typecheck, lint or a build on the Mac: run them on the remote test box (hp or fivem, never nj). A single focused `bun test <file>` is fine only where the workspace is already installed. The engine clone has no `*:remote` scripts yet; the app's `scripts/engine-card-suite.sh` is the reference for the suite, read-only.
 - Verify your work (run the relevant test/lint/typecheck command) before reporting done.
+  Never run `pnpm install`, a full bun suite, the typecheck, lint or a build on the Mac: run them on the remote test box (hp or fivem, never nj). A single focused `bun test <file>` is fine only where the workspace is already installed. The engine clone has no `*:remote` scripts yet; the app's `scripts/engine-card-suite.sh` is the reference for the suite, read-only.
 
 ## Reporting
 
