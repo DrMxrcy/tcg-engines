@@ -1,0 +1,118 @@
+.claude/settings.json
+  s_dfdefbfd8b908d::t_e9d076339278ad 24
+  s_f5c75ef0dbaa7b::t_fc287048bb69b3 19-23,25-26
+.claude/agents/verifier.md
+  s_dfdefbfd8b908d::t_987596eab241c7 17
+  s_f5c75ef0dbaa7b::t_d14c5b682010bd 5-6,14,19
+.claude/agents/scout.md
+  s_dfdefbfd8b908d::t_a74d881bb5730b 17
+  s_f5c75ef0dbaa7b::t_27ad6f0ce6e572 3,6
+.claude/agents/mech-executor.md
+  s_dfdefbfd8b908d::t_c17fe4ce67fd30 30
+  s_f5c75ef0dbaa7b::t_b0c52acfd2b868 4
+.gitignore
+  s_dfdefbfd8b908d::t_ad060754e0b7b1 29-31
+CLAUDE.md
+  s_dfdefbfd8b908d::t_0c678dfbca4cbc 42,44,46,50-57,59,61-64
+  s_f5c75ef0dbaa7b::t_4cef5bb4563eda 66-68,70-91,93,95,97,103,105,107,109,112,115,119,123,125,129-133,135,137
+.claude/agents/executor.md
+  s_f5c75ef0dbaa7b::t_995afbd6251f72 5,24
+.claude/commands/adversarial-review.md
+  s_dfdefbfd8b908d::t_3f8111c9ba0783 1-34
+.claude/commands/roadmap-build.md
+  s_dfdefbfd8b908d::t_f654b58809546e 1-128
+.claude/commands/roadmap-catchup.md
+  s_dfdefbfd8b908d::t_f2f01015ceffc7 1-36
+.claude/commands/roadmap-changelog.md
+  s_dfdefbfd8b908d::t_8cceab8642c097 1-192
+.claude/commands/roadmap-done.md
+  s_dfdefbfd8b908d::t_c523075075d3de 1-33
+.claude/commands/roadmap-handoff.md
+  s_dfdefbfd8b908d::t_c943f053dc1fbc 1-54
+.claude/commands/roadmap-idea.md
+  s_dfdefbfd8b908d::t_30d50f81bcddcb 1-31
+.claude/commands/roadmap-init.md
+  s_dfdefbfd8b908d::t_4ee821c661ed4a 1-24
+.claude/commands/roadmap-next.md
+  s_dfdefbfd8b908d::t_83fa4ce944756e 1-53
+.claude/commands/roadmap-plan.md
+  s_dfdefbfd8b908d::t_c7640de3915a49 1-46
+.claude/commands/roadmap-promote.md
+  s_dfdefbfd8b908d::t_c7331889c14abe 1-40
+.claude/commands/roadmap-reevaluate.md
+  s_dfdefbfd8b908d::t_dc90dd1aea8ad2 1-46
+.claude/commands/roadmap-release.md
+  s_dfdefbfd8b908d::t_84cd6ae578c60b 1-51
+.claude/commands/roadmap-remove.md
+  s_dfdefbfd8b908d::t_69655cc9c71b4c 1-28
+.claude/commands/roadmap-retarget.md
+  s_dfdefbfd8b908d::t_d5b389db98fa9f 1-42
+.claude/commands/roadmap-review.md
+  s_dfdefbfd8b908d::t_5188855e1bdcf7 1-39
+.claude/commands/roadmap-status.md
+  s_dfdefbfd8b908d::t_72f1169291f482 1-21
+.claude/commands/roadmap-sync.md
+  s_dfdefbfd8b908d::t_9c1d667fc9656f 1-19
+.claude/commands/roadmap-tidy.md
+  s_dfdefbfd8b908d::t_9417d6d53bcd7e 1-63
+.claude/commands/roadmap-upgrade.md
+  s_dfdefbfd8b908d::t_24ab855a8d7a90 1-22
+.claude/commands/single-adversarial-review.md
+  s_dfdefbfd8b908d::t_2375bc2bec4070 1-35
+.claude/skills/adversarial-review/README.md
+  s_dfdefbfd8b908d::t_f3b3b08b1ba8a3 1-72
+.claude/skills/adversarial-review/SKILL.md
+  s_dfdefbfd8b908d::t_f2e9ffe7061608 1-304
+.claude/skills/adversarial-review/VERSION
+  s_dfdefbfd8b908d::t_8e2d0ed1b3b63b 1
+.claude/skills/adversarial-review/model.md
+  s_dfdefbfd8b908d::t_0c0340e4c33aef 1-25
+.claude/skills/adversarial-review/prompts/adversarial.md
+  s_dfdefbfd8b908d::t_dab3cd9d829ae4 1-115
+.claude/skills/adversarial-review/prompts/refute.md
+  s_dfdefbfd8b908d::t_befa57197d453c 1-44
+.claude/skills/adversarial-review/scripts/chunk_plan.py
+  s_dfdefbfd8b908d::t_cc33add50ad989 1-279
+.claude/skills/adversarial-review/scripts/probe_models.py
+  s_dfdefbfd8b908d::t_1b9186cfd3b64b 1-304
+.claude/skills/adversarial-review/scripts/run_review.py
+  s_dfdefbfd8b908d::t_5252b5c35fccce 1-2640
+.claude/skills/agent/README.md
+  s_dfdefbfd8b908d::t_ba5c11af1086cf 9,15-21,23,57-63
+.claude/skills/agent/SKILL.md
+  s_dfdefbfd8b908d::t_a222478e092cd9 8,25-35,43,46-48,55-60,101,112
+.claude/skills/agent/VERSION
+  s_dfdefbfd8b908d::t_0fdaaeb9bb63e7 1
+.claude/skills/agent/references/brief-common.md
+  s_dfdefbfd8b908d::t_e9fb290b881ce1 1-43
+.claude/skills/agent/references/brief-task.md
+  s_dfdefbfd8b908d::t_caad2ad3ea0698 1-40
+.claude/skills/agent/references/orchestration-policy.md
+  s_dfdefbfd8b908d::t_e24f0a08d3a3e0 3,7,9,11-12,15,17,19,21,24-25,27,31,35,37,41,43-47,49
+AGENTS.md
+  s_dfdefbfd8b908d::t_07e8b76103bf8b 25-100
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "4914d0066be83986a71d66ee3a6364570bf2ac08",
+  "prompts": {},
+  "sessions": {
+    "s_dfdefbfd8b908d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cfaf1d4a-6535-4553-893f-a608da50ccde",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    },
+    "s_f5c75ef0dbaa7b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7a1b343d-1c02-4f03-ad22-0d556bb19f06",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
