@@ -28,6 +28,27 @@ const nonMatchB = createMockCharacter({
   cost: 3,
   classifications: ["Dreamborn", "Villain"],
 });
+// A deck deeper than the scry: index 0 is the bottom, so the last three are the
+// cards ALWAYS PLANNING looks at. The bottom three hold an Ally too.
+const bottomAlly = createMockCharacter({
+  id: "bottom-ally",
+  name: "Bottom Ally",
+  cost: 2,
+  classifications: ["Storyborn", "Ally"],
+});
+const bottomA = createMockCharacter({
+  id: "bottom-a",
+  name: "Bottom A",
+  cost: 1,
+  classifications: ["Storyborn", "Hero"],
+});
+const bottomB = createMockCharacter({
+  id: "bottom-b",
+  name: "Bottom B",
+  cost: 1,
+  classifications: ["Storyborn", "Hero"],
+});
+
 const PLAYER_ONE_ID = CANONICAL_PLAYER_ONE as PlayerId;
 const PLAYER_TWO_ID = CANONICAL_PLAYER_TWO as PlayerId;
 
@@ -162,5 +183,26 @@ describe("Jasmine - Steady Strategist", () => {
       ]),
     );
     expect(scryLog?.privateByPlayerId?.[PLAYER_ONE_ID]).toBeUndefined();
+  });
+
+  // TheCardGoat/tcg-engines#235: the automated actor planned the scry from the
+  // bottom of the deck, validation rejected every plan, and the bag item stayed
+  // open until the actor conceded.
+  it("ALWAYS PLANNING - the automated actor resolves the scry from the top 3 cards", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      play: [{ card: jasmineSteadyStrategist, isDrying: false }],
+      deck: [bottomAlly, bottomA, bottomB, nonMatchA, allyCharacter, nonMatchB],
+    });
+
+    expect(testEngine.asPlayerOne().quest(jasmineSteadyStrategist)).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().getBagEffects()).toHaveLength(1);
+
+    const result = testEngine.getServerEngine().takeAutomatedActionForCurrentActor();
+
+    expect(result.blocked).toBeUndefined();
+    expect(result.finalResult.success).toBe(true);
+    expect(testEngine.asPlayerOne().getBagEffects()).toHaveLength(0);
+    expect(testEngine.asPlayerOne().getCardZone(allyCharacter)).toBe("hand");
+    expect(testEngine.asPlayerOne().getCardZone(bottomAlly)).toBe("deck");
   });
 });
