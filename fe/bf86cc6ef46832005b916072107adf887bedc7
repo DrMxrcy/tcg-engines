@@ -1,0 +1,30 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/008/characters/171-jasmine-steady-strategist.test.ts
+  s_f5c75ef0dbaa7b::t_0b12969e7632e1 207
+  s_f431a30684de22::t_e8b7233be8f8df 31-51,187-206
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/planner.ts
+  s_f431a30684de22::t_b474a4466db9c6 723-726
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "febf86cc6ef46832005b916072107adf887bedc7",
+  "prompts": {},
+  "sessions": {
+    "s_f431a30684de22": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "32ecb3b3-aa86-4d64-a383-618e5b23283f",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    },
+    "s_f5c75ef0dbaa7b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7a1b343d-1c02-4f03-ad22-0d556bb19f06",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
