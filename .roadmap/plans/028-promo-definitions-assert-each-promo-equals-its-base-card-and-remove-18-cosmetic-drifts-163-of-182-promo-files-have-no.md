@@ -1,0 +1,35 @@
+---
+id: 28
+title: Promo definitions: assert each promo equals its base card and remove 18 cosmetic drifts (163 of 182 promo files have no test)
+type: refactor
+version: 0.1.0
+status: planned
+created: 2026-12-03
+---
+
+# Plan 28: Promo definitions: assert each promo equals its base card and remove 18 cosmetic drifts (163 of 182 promo files have no test)
+> Type: refactor · Target: v0.1.0
+
+## 🎯 Target Scope & Boundaries
+- **Core objective:** Make promo reprints unable to drift from their base card. 182 promo definitions exist (p1 32, p2 32 by number, p3 59, p4 8, c1 9, c2 10, cc1 6, d23 16, pd1 9); only 19 have a test file (pd1 6, p3 7, p4 5, d23 1) and 163 have none. A scan comparing each promo to its same-name base found 21 differences: 3 behaviour/wording differences (Pocahontas, Oswald, Bruno: items 20, 21), and 18 cosmetic ones: ability-title capitalization ("LET'S GO HOME" vs "Let's Go Home") in 15 D23/P1 files, "Shift 3 {I}" vs "Shift 3" titles (p3-041, p1-030), a "Challenger +3 (While challenging, ...)" reminder text (p1-019), and a comment-only difference (d23-013).
+- **Out of scope:** Changing rules behaviour (items 20, 21); adding card tests that assert card-specific outcomes.
+
+## 🏗️ Architectural Blueprint
+- **Files to create:** one test in `lorcana-cards/src/cards/` (e.g. `promo-equivalence.test.ts`) that, for every promo file, loads the promo and its same-name base and asserts equal `cost`, stats, `inkType`, abilities (ignoring ids, printings, set, number, rarity, i18n), and that the promo's `reprints` point at an existing printing.
+- **Files to modify:** the 18 cosmetic-drift promo scripts (normalise title case and reminder text to the base's) or the test's normaliser, whichever upstream's style prefers.
+- **Downstream impact:** none on rules; the app resolves promos by name or base, so a promo that equals its base changes nothing for it.
+
+## ✅ Acceptance
+- **Passes when:** the equivalence test runs over all 182 promo files and passes, with a written allow-list for any intended difference (D23 Oswald only if step 1 of item 21 says so)
+- **Passes when:** the test fails when a promo's effect is changed (mutation check on pd1-003 before item 20)
+- **Passes when:** no card behaviour changes and the card and engine suites keep the same named failures
+- **Fails if:** the test is a snapshot that passes by construction, or skips promos without a base
+
+## 🚶 Step-by-Step Checklist
+- [ ] Step 1: Write the promo vs base equivalence test; run it red on today's tree (expect the 21 differences) -> target: lorcana-cards/src/cards/promo-equivalence.test.ts
+- [ ] Step 2: Normalise the 18 cosmetic drifts -> target: the d23, p1, p3 promo scripts named above
+- [ ] Step 3: Verify suites; hand the allow-list to items 20 and 21 -> target: suites
+
+## Context (app side)
+- Consumer: illumineer.ink, /Users/jp/Desktop/Dev/project-ink. Pin file `.tcg-engines-pin`, source `.tcg-engines-repo`; RULES.md "Moving the pin".
+- Plan #960 (verify every supported card ability), `.roadmap/plans/960-*.md`; handoff `.roadmap/notes/2026-12-03-960-engine-pin-handoff.md`.

@@ -1,0 +1,267 @@
+{
+  "project": "tcg-engines (illumineer.ink engine work)",
+  "currentVersion": "0.1.0",
+  "nextId": 29,
+  "items": [
+    {
+      "id": 1,
+      "slug": "lorcana-ambush-deals-the-exerted-character-s-strength-not-the-chosen-target-s",
+      "title": "Lorcana: Ambush! deals the exerted character's strength, not the chosen target's",
+      "type": "bug",
+      "version": "0.1.0",
+      "file": "plans/001-lorcana-ambush-deals-the-exerted-character-s-strength-not-the-chosen-target-s.md",
+      "note": "Fixed on fork commit ad53549455a4b08a7024ab435f331a8ce61d852b (fix/lorcana-ambush-damage); upstream issue not yet posted",
+      "audience": "internal",
+      "order": 22
+    },
+    {
+      "id": 2,
+      "slug": "lorcana-automated-scry-planner-reads-the-bottom-of-the-deck-upstream-235",
+      "title": "Lorcana: automated scry planner reads the bottom of the deck (upstream #235)",
+      "type": "bug",
+      "version": "0.1.0",
+      "file": "plans/002-lorcana-automated-scry-planner-reads-the-bottom-of-the-deck-upstream-235.md",
+      "order": 23
+    },
+    {
+      "id": 3,
+      "slug": "lorcana-card-tests-group-a-17-stale-look-scry-top-of-deck-tests-fail-at-6de59de1",
+      "title": "Lorcana card tests, group A: 17 stale look/scry/top-of-deck tests fail at 6de59de1",
+      "type": "bug",
+      "version": "0.1.0",
+      "file": "plans/003-lorcana-card-tests-group-a-17-stale-look-scry-top-of-deck-tests-fail-at-6de59de1.md",
+      "order": 15
+    },
+    {
+      "id": 4,
+      "slug": "lorcana-card-tests-group-b-5-fixtures-with-lethal-damage-are-banished-when-the-card-is-played",
+      "title": "Lorcana card tests, group B: 5 fixtures with lethal damage are banished when the card is played",
+      "type": "bug",
+      "version": "0.1.0",
+      "file": "plans/004-lorcana-card-tests-group-b-5-fixtures-with-lethal-damage-are-banished-when-the-card-is-played.md",
+      "order": 16
+    },
+    {
+      "id": 5,
+      "slug": "lorcana-once-per-turn-triggers-are-queued-and-resolve-with-no-effect-group-c-4-card-tests",
+      "title": "Lorcana: once-per-turn triggers are queued and resolve with no effect (group C, 4 card tests)",
+      "type": "bug",
+      "version": "0.1.0",
+      "file": "plans/005-lorcana-once-per-turn-triggers-are-queued-and-resolve-with-no-effect-group-c-4-card-tests.md",
+      "order": 9
+    },
+    {
+      "id": 6,
+      "slug": "lorcana-card-tests-group-d-3-tests-assert-an-old-event-log-shape",
+      "title": "Lorcana card tests, group D: 3 tests assert an old event-log shape",
+      "type": "bug",
+      "version": "0.1.0",
+      "file": "plans/006-lorcana-card-tests-group-d-3-tests-assert-an-old-event-log-shape.md",
+      "order": 17
+    },
+    {
+      "id": 7,
+      "slug": "lorcana-engine-suite-2-tests-new-at-6de59de1-fail",
+      "title": "Lorcana engine suite: 2 tests new at 6de59de1 fail",
+      "type": "bug",
+      "version": "0.1.0",
+      "file": "plans/007-lorcana-engine-suite-2-tests-new-at-6de59de1-fail.md",
+      "order": 18
+    },
+    {
+      "id": 8,
+      "slug": "lorcana-leaning-tower-of-cheese-a-gives-ward-at-four-or-more-copies-ruling-says-exactly-four-set14-101",
+      "title": "Lorcana: Leaning Tower of Cheese-a gives Ward at four or more copies, ruling says exactly four (set14-101)",
+      "type": "bug",
+      "version": "0.1.0",
+      "file": "plans/008-lorcana-leaning-tower-of-cheese-a-gives-ward-at-four-or-more-copies-ruling-says-exactly-four-set14-101.md",
+      "order": 14
+    },
+    {
+      "id": 9,
+      "slug": "lorcana-gigi-best-in-snow-lost-her-printed-alert-keyword-set11-189",
+      "title": "Lorcana: Gigi - Best in Snow lost her printed Alert keyword (set11-189)",
+      "type": "bug",
+      "version": "0.1.0",
+      "file": "plans/009-lorcana-gigi-best-in-snow-lost-her-printed-alert-keyword-set11-189.md",
+      "order": 13
+    },
+    {
+      "id": 10,
+      "slug": "lorcana-optional-pay-cost-inside-a-trigger-cannot-be-paid-with-an-ink-drop-arthur-novice-blacksmith-set14-185-and-kin",
+      "title": "Lorcana: optional pay-cost inside a trigger cannot be paid with an ink drop (Arthur - Novice Blacksmith set14-185 and kin)",
+      "type": "bug",
+      "version": "0.1.0",
+      "file": "plans/010-lorcana-optional-pay-cost-inside-a-trigger-cannot-be-paid-with-an-ink-drop-arthur-novice-blacksmith-set14-185-and-kin.md",
+      "order": 10
+    },
+    {
+      "id": 11,
+      "slug": "lorcana-anna-diplomatic-queen-pays-2-ink-per-mode-so-the-discard-mode-is-free-against-an-empty-hand-set5-85",
+      "title": "Lorcana: Anna - Diplomatic Queen pays 2 ink per mode, so the discard mode is free against an empty hand (set5-85)",
+      "type": "bug",
+      "version": "0.1.0",
+      "file": "plans/011-lorcana-anna-diplomatic-queen-pays-2-ink-per-mode-so-the-discard-mode-is-free-against-an-empty-hand-set5-85.md",
+      "order": 12
+    },
+    {
+      "id": 12,
+      "slug": "lorcana-iago-rapunzel-and-gazelle-gain-keyword-restriction-durations-are-wrong-set1-80-set8-101-set6-88",
+      "title": "Lorcana: Iago, Rapunzel and Gazelle gain-keyword/restriction durations are wrong (set1-80, set8-101, set6-88)",
+      "type": "bug",
+      "version": "0.1.0",
+      "file": "plans/012-lorcana-iago-rapunzel-and-gazelle-gain-keyword-restriction-durations-are-wrong-set1-80-set8-101-set6-88.md",
+      "order": 11
+    },
+    {
+      "id": 13,
+      "slug": "review-upstream-public-syncs-2026-w42-233-and-w43-234-for-lorcana-changes-before-the-next-rebase",
+      "title": "Review upstream public syncs 2026-W42 (#233) and W43 (#234) for Lorcana changes before the next rebase",
+      "type": "chore",
+      "version": "0.1.0",
+      "file": "plans/013-review-upstream-public-syncs-2026-w42-233-and-w43-234-for-lorcana-changes-before-the-next-rebase.md",
+      "audience": "internal",
+      "order": 19
+    },
+    {
+      "id": 14,
+      "slug": "post-the-ambush-upstream-issue-blocked-on-owner-ok",
+      "title": "Post the Ambush! upstream issue (blocked on owner OK)",
+      "type": "chore",
+      "version": "0.1.0",
+      "file": "plans/014-post-the-ambush-upstream-issue-blocked-on-owner-ok.md",
+      "audience": "internal",
+      "order": 20
+    },
+    {
+      "id": 15,
+      "slug": "track-upstream-intake-of-236-237-and-238-so-the-app-can-return-its-pin-to-an-upstream-commit",
+      "title": "Track upstream intake of #236, #237 and #238 so the app can return its pin to an upstream commit",
+      "type": "chore",
+      "version": "0.1.0",
+      "file": "plans/015-track-upstream-intake-of-236-237-and-238-so-the-app-can-return-its-pin-to-an-upstream-commit.md",
+      "audience": "internal",
+      "order": 21
+    },
+    {
+      "id": 16,
+      "slug": "lorcana-dodge-asks-ward-and-evasive-as-two-choices-and-damage-moves-offer-the-wrong-side-upstream-issue-238-fork-pr-1",
+      "title": "Lorcana: Dodge! asks Ward and Evasive as two choices and damage moves offer the wrong side (upstream issue #238, fork PR #1)",
+      "type": "bug",
+      "version": "0.1.0",
+      "file": "plans/016-lorcana-dodge-asks-ward-and-evasive-as-two-choices-and-damage-moves-offer-the-wrong-side-upstream-issue-238-fork-pr-1.md",
+      "order": 24
+    },
+    {
+      "id": 17,
+      "slug": "lorcana-jafar-lamp-thief-puts-the-wrong-card-on-the-bottom-upstream-pr-236",
+      "title": "Lorcana: Jafar - Lamp Thief puts the wrong card on the bottom (upstream PR #236)",
+      "type": "bug",
+      "version": "0.1.0",
+      "file": "plans/017-lorcana-jafar-lamp-thief-puts-the-wrong-card-on-the-bottom-upstream-pr-236.md",
+      "order": 25
+    },
+    {
+      "id": 18,
+      "slug": "lorcana-match-rule-options-for-pack-rush-hand-size-lore-goal-empty-deck-starting-ink-upstream-pr-237",
+      "title": "Lorcana: match rule options for Pack Rush: hand size, lore goal, empty deck, starting ink (upstream PR #237)",
+      "type": "feature",
+      "version": "0.1.0",
+      "file": "plans/018-lorcana-match-rule-options-for-pack-rush-hand-size-lore-goal-empty-deck-starting-ink-upstream-pr-237.md",
+      "audience": "internal",
+      "order": 26
+    },
+    {
+      "id": 19,
+      "slug": "lorcana-multi-card-filtered-scries-may-still-stall-the-automated-planner-after-the-235-fix-abby-park-fred-belle-mama",
+      "title": "Lorcana: multi-card filtered scries may still stall the automated planner after the #235 fix (Abby Park, Fred, Belle, Mama Imelda, Roxanne)",
+      "type": "bug",
+      "version": "0.1.0",
+      "file": "plans/019-lorcana-multi-card-filtered-scries-may-still-stall-the-automated-planner-after-the-235-fix-abby-park-fred-belle-mama.md",
+      "order": 8
+    },
+    {
+      "id": 20,
+      "slug": "promo-pocahontas-guiding-the-tribe-pd1-003-plays-a-character-with-cost-1-or-less-printed-text-says-cost-1",
+      "title": "Promo: Pocahontas - Guiding the Tribe (PD1-003) plays a character with cost 1 or less, printed text says cost 1",
+      "type": "bug",
+      "version": "0.1.0",
+      "file": "plans/020-promo-pocahontas-guiding-the-tribe-pd1-003-plays-a-character-with-cost-1-or-less-printed-text-says-cost-1.md",
+      "order": 0
+    },
+    {
+      "id": 21,
+      "slug": "promo-d23-oswald-the-lucky-rabbit-d23-006-carries-older-different-rules-wording-than-its-base-card-and-bruno-madrigal",
+      "title": "Promo: D23 Oswald - The Lucky Rabbit (d23-006) carries older, different rules wording than its base card (and Bruno Madrigal d23-004)",
+      "type": "bug",
+      "version": "0.1.0",
+      "file": "plans/021-promo-d23-oswald-the-lucky-rabbit-d23-006-carries-older-different-rules-wording-than-its-base-card-and-bruno-madrigal.md",
+      "order": 1
+    },
+    {
+      "id": 23,
+      "slug": "promo-two-definitions-of-the-p2-026-moana-adventurer-of-land-and-sea-promo-moana-and-vaiana-plus-a-dead-legacy-file",
+      "title": "Promo: two definitions of the P2-026 Moana - Adventurer of Land and Sea promo (Moana and Vaiana) plus a dead legacy file",
+      "type": "bug",
+      "version": "0.1.0",
+      "file": "plans/023-promo-two-definitions-of-the-p2-026-moana-adventurer-of-land-and-sea-promo-moana-and-vaiana-plus-a-dead-legacy-file.md",
+      "order": 3
+    },
+    {
+      "id": 24,
+      "slug": "illumineer-s-quest-sets-q1-q2-q3-103-cards-have-no-engine-definition",
+      "title": "Illumineer's Quest sets Q1, Q2, Q3: 103 cards have no engine definition",
+      "type": "feature",
+      "version": "0.1.0",
+      "file": "plans/024-illumineer-s-quest-sets-q1-q2-q3-103-cards-have-no-engine-definition.md",
+      "audience": "internal",
+      "order": 4
+    },
+    {
+      "id": 25,
+      "slug": "promo-printings-with-no-engine-file-of-their-own-22-across-p1-p2-c2-and-p4-plus-4-challenge-promos-numbered-differently",
+      "title": "Promo printings with no engine file of their own: 22 across P1, P2, C2 and P4, plus 4 Challenge promos numbered differently",
+      "type": "feature",
+      "version": "0.1.0",
+      "file": "plans/025-promo-printings-with-no-engine-file-of-their-own-22-across-p1-p2-c2-and-p4-plus-4-challenge-promos-numbered-differently.md",
+      "audience": "internal",
+      "order": 5
+    },
+    {
+      "id": 26,
+      "slug": "audit-epcot-and-other-park-event-promos-against-the-engine-and-record-coconut-as-out-of-scope",
+      "title": "Audit EPCOT and other park/event promos against the engine, and record Coconut as out of scope",
+      "type": "chore",
+      "version": "0.1.0",
+      "file": "plans/026-audit-epcot-and-other-park-event-promos-against-the-engine-and-record-coconut-as-out-of-scope.md",
+      "audience": "internal",
+      "order": 6
+    },
+    {
+      "id": 27,
+      "slug": "hand-the-app-the-16-d23-promo-to-engine-file-mapping-to-settle-the-13-fabricated-d23-rows",
+      "title": "Hand the app the 16 D23 promo to engine file mapping to settle the 13 fabricated D23 rows",
+      "type": "chore",
+      "version": "0.1.0",
+      "file": "plans/027-hand-the-app-the-16-d23-promo-to-engine-file-mapping-to-settle-the-13-fabricated-d23-rows.md",
+      "audience": "internal",
+      "order": 7
+    },
+    {
+      "id": 28,
+      "slug": "promo-definitions-assert-each-promo-equals-its-base-card-and-remove-18-cosmetic-drifts-163-of-182-promo-files-have-no",
+      "title": "Promo definitions: assert each promo equals its base card and remove 18 cosmetic drifts (163 of 182 promo files have no test)",
+      "type": "refactor",
+      "version": "0.1.0",
+      "file": "plans/028-promo-definitions-assert-each-promo-equals-its-base-card-and-remove-18-cosmetic-drifts-163-of-182-promo-files-have-no.md",
+      "audience": "internal",
+      "order": 2
+    }
+  ],
+  "settings": {
+    "autoCommit": true,
+    "gitTagOnRelease": false,
+    "requireAcceptance": true
+  },
+  "last_seen_sha": "6de59de1c203827edc1bc6faa1bc6184cd126a5f"
+}

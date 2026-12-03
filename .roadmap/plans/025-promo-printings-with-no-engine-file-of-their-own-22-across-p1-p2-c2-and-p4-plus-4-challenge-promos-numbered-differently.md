@@ -1,0 +1,34 @@
+---
+id: 25
+title: Promo printings with no engine file of their own: 22 across P1, P2, C2 and P4, plus 4 Challenge promos numbered differently
+type: feature
+version: 0.1.0
+status: planned
+created: 2026-12-03
+---
+
+# Plan 25: Promo printings with no engine file of their own: 22 across P1, P2, C2 and P4, plus 4 Challenge promos numbered differently
+> Type: feature · Target: v0.1.0
+
+## 🎯 Target Scope & Boundaries
+- **Core objective:** Promo printings the engine has no file for, measured against Lorcast's promo list (2026-12-03). All of these resolve today by Name - Version through their base card, so rules are right; what is missing is the printing itself (`printings`, collector number, art ids), which matters for any lookup by printing key. Missing by prefix and collector number: P1 #1-7 (Mickey Mouse - Brave Little Tailor, Stitch - Rock Star, Elsa - Snow Queen, Cruella De Vil - Miserable As Usual, Maleficent - Monstrous Dragon, Robin Hood - Unrivaled Archer, Captain Hook - Forceful Duelist) and 25ja/25zh Mickey Mouse - True Friend; P2 #15 Mickey Mouse - True Friend, #17 Anna - Braving the Storm, #24 and #24B Hiro Hamada - Armor Designer, #38 Elsa - Snow Queen, #42 Snow White - Unexpected Houseguest, #43 Stitch - Little Rocket; C2 #15 Stand Out, #16 Down In New Orleans, #17 The Headless Horseman - Cursed Rider, #18 Tinker Bell - Insistent Fairy; P4 #7 and #8 Daisy Duck - Paranormal Investigator. The Challenge promos (Lorcast `cp`: 25 Dragon Fire, 41 Let It Go, 42 Cinderella - Stouthearted, 43 Rapunzel - Gifted with Healing) exist as c1-001..004 under a different numbering, so they are a numbering question, not a missing card.
+- **Out of scope:** New rules text (all are reprints of cards the engine has); Quest and Coconut cards; non-English printings beyond what the generator already handles (25ja, 25zh are Japanese and Chinese printings and may be out of scope).
+
+## 🏗️ Architectural Blueprint
+- **Files to create:** promo files in upstream's style for each missing printing (or, if the generator can emit them, extend `scripts/generators/printings-generator.ts` and regenerate), each with `reprints` pointing at its base printing, and item 28's equivalence test covering them.
+- **Open check:** Lorcast P1 #35 Ursula's Lair is typed Character there, while the engine (correctly) has a location; and the engine spells it with a curly apostrophe (`Ursula’s Lair`) where Lorcast uses a straight one: confirm the app's name normalisation matches both.
+- **Downstream impact:** the app's printing-key lookup (`card-loader.ts printingKey`) returns null for promo keys like "1/P1" regardless, so these files help name and base resolution only; settle with the app owner whether the printings are wanted before generating them.
+
+## ✅ Acceptance
+- **Passes when:** for every Lorcast promo printing outside Coconut, the engine either has a file for it or the plan records why not (foreign-language printing, numbering mismatch)
+- **Passes when:** new files pass the promo equivalence test and the suites keep the same named failures
+- **Fails if:** a missing printing is added with rules text not copied from its base
+
+## 🚶 Step-by-Step Checklist
+- [ ] Step 1: Re-run the printing-key comparison and confirm each entry above (separate numbering mismatches from missing printings) -> target: scratch scan, record in plan
+- [ ] Step 2: Ask the app owner whether the engine needs promo printings, or name resolution is enough -> target: ruling on this item
+- [ ] Step 3: Add the wanted printings and run item 28's test -> target: lorcana-cards/src/cards
+
+## Context (app side)
+- Consumer: illumineer.ink, /Users/jp/Desktop/Dev/project-ink. Pin file `.tcg-engines-pin`, source `.tcg-engines-repo`; RULES.md "Moving the pin".
+- Plan #960 (verify every supported card ability), `.roadmap/plans/960-*.md`; handoff `.roadmap/notes/2026-12-03-960-engine-pin-handoff.md`.
