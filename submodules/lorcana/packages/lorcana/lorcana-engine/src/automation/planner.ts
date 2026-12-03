@@ -720,7 +720,10 @@ function getScryLookedAtCardIds(args: {
     playerId: analysisPlayerId,
   }) as CardInstanceId[];
 
-  return deckCards.slice(0, amount);
+  // Deck zone array: index 0 = bottom of deck, last index = top of deck. Scry
+  // looks at the top N cards, as getScryLookedAtCards does when it validates.
+  const count = Math.min(amount, deckCards.length);
+  return deckCards.slice(deckCards.length - count);
 }
 
 function buildScryDestinations(args: {
