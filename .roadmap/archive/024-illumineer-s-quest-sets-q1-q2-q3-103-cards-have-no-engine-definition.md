@@ -3,7 +3,7 @@ id: 24
 title: Illumineer's Quest sets Q1, Q2, Q3: 103 cards have no engine definition
 type: feature
 version: 0.1.0
-status: planned
+status: active
 created: 2026-12-03
 ---
 
@@ -27,7 +27,8 @@ created: 2026-12-03
 - **Fails if:** definitions are written from memory without the printed text
 
 ## 🚶 Step-by-Step Checklist
-- [~] Step 1: Ask the owner whether Illumineer's Quest cards are in scope for the engine -> target: owner ruling, waiting on owner (waiting on: owner; since: 2026-12-03: scope decision: are Illumineer's Quest cards modelled in the engine)
+- [x] Step 1: Ask the owner whether Illumineer's Quest cards are in scope for the engine -> target: owner ruling, waiting on owner
+  > evidence: Owner ruled 2026-12-03 in session: Illumineer's Quest out of scope (2026-12-03)
 - [ ] Step 2: If in scope, list the Quest-specific rules and keywords the cards need and plan them as items -> target: .roadmap items
 - [ ] Step 3: If in scope, define Q1, Q2, Q3 cards with tests -> target: lorcana-cards/src/cards
 
@@ -35,3 +36,7 @@ created: 2026-12-03
 ## Context (app side)
 - Consumer: illumineer.ink, /Users/jp/Desktop/Dev/project-ink. Pin file `.tcg-engines-pin`, source `.tcg-engines-repo`; RULES.md "Moving the pin".
 - Plan #960 (verify every supported card ability), `.roadmap/plans/960-*.md`; handoff `.roadmap/notes/2026-12-03-960-engine-pin-handoff.md`.
+
+## ⚖️ Rulings
+
+- **Ruling (2026-12-03, owner, approval):** Owner ruling 2026-12-03: Illumineer's Quest cards (Q1, Q2, Q3) are out of scope for the engine; not important for illumineer.ink.
