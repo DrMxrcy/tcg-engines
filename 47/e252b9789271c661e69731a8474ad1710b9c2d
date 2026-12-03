@@ -1,0 +1,234 @@
+.claude/settings.json
+  s_f431a30684de22::t_1ebe95544d13eb 1-32
+.roadmap/plans/005-lorcana-once-per-turn-triggers-are-queued-and-resolve-with-no-effect-group-c-4-card-tests.md
+  s_f431a30684de22::t_408c8fd02faf64 14-34
+  s_f5c75ef0dbaa7b::t_93c3983fddeaaf 1-13
+.roadmap/plans/021-promo-d23-oswald-the-lucky-rabbit-d23-006-carries-older-different-rules-wording-than-its-base-card-and-bruno-madrigal.md
+  s_f431a30684de22::t_1c2b6a021bf019 14-38
+  s_f5c75ef0dbaa7b::t_85d6dd1db90eed 1-13
+.roadmap/plans/007-lorcana-engine-suite-2-tests-new-at-6de59de1-fail.md
+  s_f431a30684de22::t_4c90474b118554 14-34
+  s_f5c75ef0dbaa7b::t_20cfabfc9edbd6 1-13
+.roadmap/plans/009-lorcana-gigi-best-in-snow-lost-her-printed-alert-keyword-set11-189.md
+  s_f431a30684de22::t_83b736bc70c105 14-36
+  s_f5c75ef0dbaa7b::t_0a1bed5bab9c6d 1-13
+.roadmap/plans/017-lorcana-jafar-lamp-thief-puts-the-wrong-card-on-the-bottom-upstream-pr-236.md
+  s_f431a30684de22::t_f67317b712ab88 25-27
+  s_f431a30684de22::t_a3059aba329a83 14-23,29-32
+  s_f5c75ef0dbaa7b::t_7d1186a1cabf7a 1-13,24,28,33-39
+.roadmap/plans/004-lorcana-card-tests-group-b-5-fixtures-with-lethal-damage-are-banished-when-the-card-is-played.md
+  s_f431a30684de22::t_51a59a872d1825 14-34
+  s_f5c75ef0dbaa7b::t_b1f8e04faa37f0 1-13
+.roadmap/plans/027-hand-the-app-the-16-d23-promo-to-engine-file-mapping-to-settle-the-13-fabricated-d23-rows.md
+  s_f431a30684de22::t_c2c4dce30b8d6c 14-52
+  s_f5c75ef0dbaa7b::t_1da368d07a20d5 1-13
+.roadmap/plans/010-lorcana-optional-pay-cost-inside-a-trigger-cannot-be-paid-with-an-ink-drop-arthur-novice-blacksmith-set14-185-and-kin.md
+  s_f431a30684de22::t_cd727898f949db 14-37
+  s_f5c75ef0dbaa7b::t_4cf1a7be8a9eb1 1-13
+.roadmap/plans/018-lorcana-match-rule-options-for-pack-rush-hand-size-lore-goal-empty-deck-starting-ink-upstream-pr-237.md
+  s_f431a30684de22::t_055fc920584385 34-36
+  s_f431a30684de22::t_67cfd1e01ef4b4 14-22,24,37-40
+  s_f5c75ef0dbaa7b::t_b76381a62c7a4c 1-13,23,25-33
+.roadmap/plans/008-lorcana-leaning-tower-of-cheese-a-gives-ward-at-four-or-more-copies-ruling-says-exactly-four-set14-101.md
+  s_f431a30684de22::t_82fcea2e79138e 14-36
+  s_f5c75ef0dbaa7b::t_180dddaf9e31f3 1-13
+.roadmap/plans/023-promo-two-definitions-of-the-p2-026-moana-adventurer-of-land-and-sea-promo-moana-and-vaiana-plus-a-dead-legacy-file.md
+  s_f431a30684de22::t_b92980c0c51792 14-37
+  s_f5c75ef0dbaa7b::t_e48cb95686db2b 1-13
+.claude/agents/executor.md
+  s_f431a30684de22::t_f63fc5c9ed4a41 20-23
+  s_f5c75ef0dbaa7b::t_93e9f329f65bfb 1-19,24-27
+.claude/agents/verifier.md
+  s_f431a30684de22::t_1a77a810ac10be 22
+  s_f5c75ef0dbaa7b::t_b76fa98559b7e7 1-21,23-30
+.roadmap/notes/upstream-tracker-triage-2026-12-03.md
+  s_f431a30684de22::t_f3bda78ab29737 1-34
+CLAUDE.md
+  s_f431a30684de22::t_59577107f9deab 23
+  s_f431a30684de22::t_7c51c130a8d89c 1-22,24-121
+  s_f5c75ef0dbaa7b::t_46a24c5f4379ed 122-143
+.claude/agents/scout.md
+  s_f431a30684de22::t_5be61cb62636f2 26
+  s_f5c75ef0dbaa7b::t_558ea0a6a76156 1-25,27-31
+.roadmap/plans/015-track-upstream-intake-of-236-237-and-238-so-the-app-can-return-its-pin-to-an-upstream-commit.md
+  s_f431a30684de22::t_f94194cab4e947 14-33
+  s_f5c75ef0dbaa7b::t_1de69e2321b01c 1-13
+.roadmap/plans/024-illumineer-s-quest-sets-q1-q2-q3-103-cards-have-no-engine-definition.md
+  s_f431a30684de22::t_e52aa13643baea 14-37
+  s_f431a30684de22::t_d40722b315aa5b 1-13
+.roadmap/plans/014-post-the-ambush-upstream-issue-blocked-on-owner-ok.md
+  s_f431a30684de22::t_ccfd579e128d01 14-34
+  s_f431a30684de22::t_199ff490b8053e 1-13
+.roadmap/plans/016-lorcana-dodge-asks-ward-and-evasive-as-two-choices-and-damage-moves-offer-the-wrong-side-upstream-issue-238-fork-pr-1.md
+  s_f431a30684de22::t_61f1727e1602ce 30-32
+  s_f431a30684de22::t_80c20f62c8f70a 14-23,25,28-29,33-37
+  s_f5c75ef0dbaa7b::t_d99168dfc75df6 1-13,24,26-27,38-44
+.roadmap/plans/002-lorcana-automated-scry-planner-reads-the-bottom-of-the-deck-upstream-235.md
+  s_f431a30684de22::t_6837d8e1fa4fec 14-37
+  s_f431a30684de22::t_64639198802dd3 1-13,38-44
+.claude/agents/Explore.md
+  s_f431a30684de22::t_d43802de95c918 16
+  s_f5c75ef0dbaa7b::t_a90f5042703272 1-15,17-21
+.roadmap/plans/020-promo-pocahontas-guiding-the-tribe-pd1-003-plays-a-character-with-cost-1-or-less-printed-text-says-cost-1.md
+  s_f431a30684de22::t_d0ab940652feaf 20
+  s_f431a30684de22::t_370a984649e573 14-19,23-36
+  s_f5c75ef0dbaa7b::t_c34d3d10c407fe 1-13,21-22
+.roadmap/plans/013-review-upstream-public-syncs-2026-w42-233-and-w43-234-for-lorcana-changes-before-the-next-rebase.md
+  s_f431a30684de22::t_0edf36644f1da7 14-34
+  s_f5c75ef0dbaa7b::t_d422b49ef2b676 1-13
+.roadmap/plans/001-lorcana-ambush-deals-the-exerted-character-s-strength-not-the-chosen-target-s.md
+  s_f431a30684de22::t_83788628de1b23 14-38
+  s_f431a30684de22::t_0a0d6aa09b220e 1-13,39-45
+.roadmap/plans/026-audit-epcot-and-other-park-event-promos-against-the-engine-and-record-coconut-as-out-of-scope.md
+  s_f431a30684de22::t_f86b625b94fefb 15-24,28-33
+  s_f431a30684de22::t_7c1f292641811d 14
+  s_f431a30684de22::t_91015f97162b7f 1-13,25-27
+.roadmap/plans/019-lorcana-multi-card-filtered-scries-may-still-stall-the-automated-planner-after-the-235-fix-abby-park-fred-belle-mama.md
+  s_f431a30684de22::t_a39dfa207ef90c 14-36
+  s_f5c75ef0dbaa7b::t_63f1a3868c784d 1-13
+.roadmap/plans/012-lorcana-iago-rapunzel-and-gazelle-gain-keyword-restriction-durations-are-wrong-set1-80-set8-101-set6-88.md
+  s_f431a30684de22::t_e4a6573103a3f1 14-39
+  s_f5c75ef0dbaa7b::t_271a9703b9c60d 1-13
+.roadmap/plans/028-promo-definitions-assert-each-promo-equals-its-base-card-and-remove-18-cosmetic-drifts-163-of-182-promo-files-have-no.md
+  s_f431a30684de22::t_1c1a42171b3571 10-35
+  s_f5c75ef0dbaa7b::t_3346aa9c7be498 1-9
+.roadmap/plans/003-lorcana-card-tests-group-a-17-stale-look-scry-top-of-deck-tests-fail-at-6de59de1.md
+  s_f431a30684de22::t_ae141dd9acc8e5 14-35
+  s_f5c75ef0dbaa7b::t_ecdd767bbee88c 1-13
+.roadmap/plans/006-lorcana-card-tests-group-d-3-tests-assert-an-old-event-log-shape.md
+  s_f431a30684de22::t_368a80bb4cf0a1 14-34
+  s_f5c75ef0dbaa7b::t_f18625517606fb 1-13
+.claude/agents/mech-executor.md
+  s_f431a30684de22::t_bfe47b4f2bcdb3 29
+  s_f5c75ef0dbaa7b::t_b1209c3dd818b4 1-28,30-34
+.claude/agents/security-executor.md
+  s_f431a30684de22::t_794f0993f1cbc8 8-24
+  s_f431a30684de22::t_0d92380a58c693 1-7,25-28
+.roadmap/plans/011-lorcana-anna-diplomatic-queen-pays-2-ink-per-mode-so-the-discard-mode-is-free-against-an-empty-hand-set5-85.md
+  s_f431a30684de22::t_29d89043ecdaf8 14-36
+  s_f5c75ef0dbaa7b::t_78334c8d890fc1 1-13
+.roadmap/plans/025-promo-printings-with-no-engine-file-of-their-own-22-across-p1-p2-c2-and-p4-plus-4-challenge-promos-numbered-differently.md
+  s_f431a30684de22::t_ef63dcd3e9413d 18,30
+  s_f431a30684de22::t_6aee8663830ba7 14-15,19-29,31-34
+  s_f5c75ef0dbaa7b::t_7715d88a68f8a8 1-13,16-17
+.claude/skills/agent/README.md
+  s_f431a30684de22::t_c2b9651a613176 1-61
+.claude/skills/agent/SKILL.md
+  s_f431a30684de22::t_7c822c7d19d078 1-114
+.claude/skills/agent/VERSION
+  s_f431a30684de22::t_078ff81b7eb2a1 1
+.claude/skills/agent/hooks/caveman-level.sh
+  s_f431a30684de22::t_56003b36a86a10 1-65
+.claude/skills/agent/references/orchestration-policy.md
+  s_f431a30684de22::t_d35706352cfbd9 1-53
+.claude/skills/roadmap/README.md
+  s_f431a30684de22::t_08d9d4877bbb47 1-313
+.claude/skills/roadmap/SKILL.md
+  s_f431a30684de22::t_5eeb4d58edb535 1-330
+.claude/skills/roadmap/VERSION
+  s_f431a30684de22::t_6db0acb23374b3 1
+.claude/skills/roadmap/example/CLAUDE.md
+  s_f431a30684de22::t_0890060ced9865 1-33
+.claude/skills/roadmap/example/RALPH-LOOP.md
+  s_f431a30684de22::t_16d04fd50fca81 1-18
+.claude/skills/roadmap/hooks/roadmap-orient.sh
+  s_f431a30684de22::t_0a725a59b69452 1-64
+.claude/skills/roadmap/hooks/roadmap-sync.sh
+  s_f431a30684de22::t_20b34c68357f46 1-61
+.claude/skills/roadmap/references/quality-build.md
+  s_f431a30684de22::t_016519069db0fc 1-231
+.claude/skills/roadmap/references/state-model.md
+  s_f431a30684de22::t_147d8c09747e56 1-145
+.claude/skills/roadmap/scripts/bench_hooks.py
+  s_f431a30684de22::t_b2828d4f32778c 1-204
+.claude/skills/roadmap/scripts/rmlib/__init__.py
+  s_f431a30684de22::t_6d9a434edb0e6a 1
+.claude/skills/roadmap/scripts/rmlib/branches.py
+  s_f431a30684de22::t_3a5afe292a1056 1-735
+.claude/skills/roadmap/scripts/rmlib/changelog.py
+  s_f431a30684de22::t_108316ac5cb6f3 1-412
+.claude/skills/roadmap/scripts/rmlib/claimlock.py
+  s_f431a30684de22::t_914009232aa8f0 1-112
+.claude/skills/roadmap/scripts/rmlib/conflicts.py
+  s_f431a30684de22::t_ea8eae0eb67805 1-353
+.claude/skills/roadmap/scripts/rmlib/core.py
+  s_f431a30684de22::t_2b9e687691ed71 1-251
+.claude/skills/roadmap/scripts/rmlib/dashboard.html
+  s_f431a30684de22::t_0218f8f07166d3 1-3284
+.claude/skills/roadmap/scripts/rmlib/dashboard.py
+  s_f431a30684de22::t_977ba5f0b7c442 1-1390
+.claude/skills/roadmap/scripts/rmlib/digest.py
+  s_f431a30684de22::t_90862beeccd31d 1-795
+.claude/skills/roadmap/scripts/rmlib/forecast.py
+  s_f431a30684de22::t_e6a4704ecc1306 1-312
+.claude/skills/roadmap/scripts/rmlib/handoff_note.py
+  s_f431a30684de22::t_1f9f0e3b522d1d 1-58
+.claude/skills/roadmap/scripts/rmlib/incubator.py
+  s_f431a30684de22::t_9b2b1cce17820c 1-432
+.claude/skills/roadmap/scripts/rmlib/ops.py
+  s_f431a30684de22::t_ca4977d709c802 1-1694
+.claude/skills/roadmap/scripts/rmlib/owners.py
+  s_f431a30684de22::t_5c3f40aa4f67a4 1-168
+.claude/skills/roadmap/scripts/rmlib/parse.py
+  s_f431a30684de22::t_47c94e70b47017 1-751
+.claude/skills/roadmap/scripts/rmlib/project.py
+  s_f431a30684de22::t_756e6bbf8084c5 1-109
+.claude/skills/roadmap/scripts/rmlib/registry.py
+  s_f431a30684de22::t_174bbe0c302807 1-199
+.claude/skills/roadmap/scripts/rmlib/report.py
+  s_f431a30684de22::t_a1365594e13d53 1-339
+.claude/skills/roadmap/scripts/rmlib/runs.py
+  s_f431a30684de22::t_2c63e1e6b1108d 1-363
+.claude/skills/roadmap/scripts/rmlib/slots.py
+  s_f431a30684de22::t_5d79b2bd2ac7cb 1-737
+.claude/skills/roadmap/scripts/rmlib/sync.py
+  s_f431a30684de22::t_e96393207a0829 1-1005
+.claude/skills/roadmap/scripts/roadmap.py
+  s_f431a30684de22::t_7b584df2a7fc39 1-1102
+.claude/skills/roadmap/templates/ROADMAP.md
+  s_f431a30684de22::t_e5e08713d576a8 1-10
+.claude/skills/roadmap/templates/bug-investigation.md
+  s_f431a30684de22::t_3ec4979e32ef49 1-30
+.claude/skills/roadmap/templates/feature-plan.md
+  s_f431a30684de22::t_3c1f144fa4d9d5 1-30
+.claude/skills/roadmap/templates/refactor-debt.md
+  s_f431a30684de22::t_5e0dd582ea59f2 1-30
+.gitattributes
+  s_f431a30684de22::t_496ec7435a63ba 1
+.roadmap/archive/022-promo-definitions-assert-each-promo-equals-its-base-card-and-remove-17-cosmetic-drifts-163-of-182-promo-files-have-no.md
+  s_f431a30684de22::t_9192296a51acd9 1-35
+.roadmap/config.json
+  s_f431a30684de22::t_9827217a7a346c 1-267
+.roadmap/notes/upstream-issue-draft-ambush.md
+  s_f431a30684de22::t_476fdcd0b0b20c 1-86
+CHANGELOG.internal.md
+  s_f431a30684de22::t_17d41ae69ffc81 1-38
+CHANGELOG.md
+  s_f431a30684de22::t_29607a1210bc66 1-5
+ROADMAP.md
+  s_f431a30684de22::t_66ecf25d83c729 1-42
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "47e252b9789271c661e69731a8474ad1710b9c2d",
+  "prompts": {},
+  "sessions": {
+    "s_f431a30684de22": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "32ecb3b3-aa86-4d64-a383-618e5b23283f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    },
+    "s_f5c75ef0dbaa7b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7a1b343d-1c02-4f03-ad22-0d556bb19f06",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
