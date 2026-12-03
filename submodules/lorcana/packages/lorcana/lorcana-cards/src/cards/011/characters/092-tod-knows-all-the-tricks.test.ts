@@ -172,11 +172,15 @@ describe("Tod - Knows All the Tricks", () => {
     });
 
     it("should not trigger a third time per turn", () => {
+      // CR 6.1.1 and 6.1.13.2: only a fully resolved use counts. Tod starts
+      // exerted and is exerted again after each ready, so both uses really ready
+      // him; readying an already-ready Tod would resolve with no effect and not
+      // spend a use.
       const secondDistract = { ...distract, id: "distract-2" };
       const thirdDistract = { ...distract, id: "distract-3" };
 
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
-        play: [{ card: todKnowsAllTheTricks, isDrying: false }],
+        play: [{ card: todKnowsAllTheTricks, exerted: true, isDrying: false }],
         hand: [distract, secondDistract, thirdDistract],
         inkwell: distract.cost * 3,
         deck: 10,
@@ -194,6 +198,10 @@ describe("Tod - Knows All the Tricks", () => {
         testEngine.asPlayerOne().resolvePendingByCard(todKnowsAllTheTricks),
       ).toBeSuccessfulCommand();
 
+      expect(testEngine.asPlayerOne().isExerted(todKnowsAllTheTricks)).toBe(false);
+      const todId = testEngine.findCardInstanceId(todKnowsAllTheTricks, "play", "player_one");
+      testEngine.asServer().manualExertCard(todId);
+
       // Second trigger: play another Distract targeting Tod
       expect(
         testEngine.asPlayerOne().playCard(secondDistract, {
@@ -206,6 +214,9 @@ describe("Tod - Knows All the Tricks", () => {
         testEngine.asPlayerOne().resolvePendingByCard(todKnowsAllTheTricks),
       ).toBeSuccessfulCommand();
 
+      expect(testEngine.asPlayerOne().isExerted(todKnowsAllTheTricks)).toBe(false);
+      testEngine.asServer().manualExertCard(todId);
+
       // Third action: should NOT trigger IMPRESSIVE LEAPS (limit reached)
       expect(
         testEngine.asPlayerOne().playCard(thirdDistract, {
@@ -215,6 +226,7 @@ describe("Tod - Knows All the Tricks", () => {
 
       // No bag effect should be created for IMPRESSIVE LEAPS
       expect(testEngine.asPlayerOne().getBagCount()).toBe(0);
+      expect(testEngine.asPlayerOne().isExerted(todKnowsAllTheTricks)).toBe(true);
     });
   });
 });
