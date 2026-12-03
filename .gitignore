@@ -26,3 +26,6 @@ playwright-report/
 .idea/
 .vscode/*
 !.vscode/extensions.json
+
+# roadmap skill bytecode
+__pycache__/

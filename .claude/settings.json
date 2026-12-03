@@ -16,6 +16,14 @@
             "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/skills/roadmap/hooks/roadmap-orient.sh\""
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/skills/agent/hooks/caveman-level.sh\""
+          }
+        ]
       }
     ],
     "Stop": [
