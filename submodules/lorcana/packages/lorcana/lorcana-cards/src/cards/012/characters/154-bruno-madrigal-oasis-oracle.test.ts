@@ -94,7 +94,8 @@ describe("Bruno Madrigal - Oasis Oracle", () => {
       expect(testEngine.getCardDefinitionId(bottomCardId!)).toBe(secondCard.id);
     });
 
-    it("only triggers once per turn", () => {
+    // CR 6.1.1 and 6.1.13.2: "once" is spent only by a fully resolved use.
+    it("only resolves once per turn after a full resolution", () => {
       const thirdHoldStill = {
         ...holdStill,
         id: `${holdStill.id}-2`,
@@ -118,7 +119,62 @@ describe("Bruno Madrigal - Oasis Oracle", () => {
         testEngine.asPlayerOne().playCard(holdStill, { targets: [damagedAlly] }),
       ).toBeSuccessfulCommand();
 
-      // First remove-damage: FIND THAT VISION triggers once
+      // First remove-damage: FIND THAT VISION triggers and is accepted
+      expect(testEngine.asPlayerOne().getBagCount()).toBe(1);
+      expect(
+        testEngine
+          .asPlayerOne()
+          .resolvePendingByCard(brunoMadrigalOasisOracle, { resolveOptional: true }),
+      ).toBeSuccessfulCommand();
+      const pending = testEngine.asServer().getState().G.pendingEffects[0];
+      const revealedCardIds = pending?.resolutionInput.eventSnapshot?.revealedCardIds as
+        | string[]
+        | undefined;
+      expect(revealedCardIds).toHaveLength(2);
+      const [firstRevealedId, secondRevealedId] = revealedCardIds!;
+      expect(
+        testEngine.asPlayerOne().resolvePendingEffect(brunoMadrigalOasisOracle, {
+          destinations: [
+            { zone: "hand", cards: [firstRevealedId] },
+            { zone: "deck-bottom", cards: [secondRevealedId] },
+          ],
+        }),
+      ).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerOne().getBagCount()).toBe(0);
+
+      // Second remove-damage in the same turn: the once allowance is spent
+      expect(
+        testEngine.asPlayerOne().playCard(thirdHoldStill, { targets: [secondDamagedAlly] }),
+      ).toBeSuccessfulCommand();
+
+      expect(testEngine.asPlayerOne().getBagCount()).toBe(0);
+    });
+
+    it("a declined use does not spend the once allowance", () => {
+      const thirdHoldStill = {
+        ...holdStill,
+        id: `${holdStill.id}-2`,
+      };
+
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          play: [
+            brunoMadrigalOasisOracle,
+            { card: damagedAlly, damage: 2 },
+            { card: secondDamagedAlly, damage: 2 },
+          ],
+          hand: [holdStill, thirdHoldStill],
+          inkwell: holdStill.cost * 2,
+          deck: [topCard, secondCard],
+        },
+        {},
+      );
+
+      expect(
+        testEngine.asPlayerOne().playCard(holdStill, { targets: [damagedAlly] }),
+      ).toBeSuccessfulCommand();
+
+      // First remove-damage: FIND THAT VISION triggers and is declined
       expect(testEngine.asPlayerOne().getBagCount()).toBe(1);
       expect(
         testEngine
@@ -127,12 +183,12 @@ describe("Bruno Madrigal - Oasis Oracle", () => {
       ).toBeSuccessfulCommand();
       expect(testEngine.asPlayerOne().getBagCount()).toBe(0);
 
-      // Second remove-damage in the same turn — must NOT trigger again
+      // Second remove-damage in the same turn: the ability triggers again
       expect(
         testEngine.asPlayerOne().playCard(thirdHoldStill, { targets: [secondDamagedAlly] }),
       ).toBeSuccessfulCommand();
 
-      expect(testEngine.asPlayerOne().getBagCount()).toBe(0);
+      expect(testEngine.asPlayerOne().getBagCount()).toBe(1);
     });
   });
 
