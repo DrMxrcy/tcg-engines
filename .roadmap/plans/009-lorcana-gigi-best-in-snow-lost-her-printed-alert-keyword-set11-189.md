@@ -1,0 +1,36 @@
+---
+id: 9
+title: Lorcana: Gigi - Best in Snow lost her printed Alert keyword (set11-189)
+type: bug
+version: 0.1.0
+status: planned
+created: 2026-12-03
+---
+
+# 🐛 Plan 9: Lorcana: Gigi - Best in Snow lost her printed Alert keyword (set11-189)
+> Type: bug · Target: v0.1.0
+
+## 🔍 Symptom & Reproduction
+- **Observed:** Gigi - Best in Snow (set11-189) prints Alert but her abilities hold only SO PRETTY, so she cannot challenge as if she had Evasive.
+- **Expected:** the Alert keyword ability is present.
+- **Repro steps:** read `011/characters/189-gigi-best-in-snow.ts`: text lists Alert, abilities lack it. App known-wrong entry `set11-189`.
+
+## 🩺 Root Cause
+- **Culprit:** upstream `011/characters/189-gigi-best-in-snow.ts`; the alert ability was dropped between e3200bad and 6de59de1 with no `missingImplementation` flag (the other five Alert removals in that sweep carry the flag).
+- **Why:** unknown (export regression). Check whether the Alert keyword is modelled at all on other cards before restoring it.
+
+## ✅ Acceptance
+- **Passes when:** the repro above gives the printed-card outcome on a fix branch cut from upstream main (6de59de1 or newer)
+- **Passes when:** the new regression test fails on unfixed code and passes on the fix
+- **Passes when:** Lorcana card suite and engine suite (bun) show no new failure beyond the 29 card and 2 engine failures already named in the app's RULES.md (#750 exception)
+- **Fails if:** a previously green card test or engine test goes red, or the change touches more than the one rule
+
+- **Retire:** delete the `set11-189` known-wrong entry in the app once pinned.
+## Context (app side)
+- Consumer: illumineer.ink, /Users/jp/Desktop/Dev/project-ink. Pin file `.tcg-engines-pin`, source `.tcg-engines-repo`; RULES.md "Moving the pin".
+- Plan #960 (verify every supported card ability), `.roadmap/plans/960-*.md`; handoff `.roadmap/notes/2026-12-03-960-engine-pin-handoff.md`.
+
+## 🛠️ Checklist
+- [ ] Step 1: Write a reproduction test -> target: 011/characters/189-gigi-best-in-snow.test.ts
+- [ ] Step 2: Apply the fix on a branch cut from upstream main -> target: 011/characters/189-gigi-best-in-snow.ts
+- [ ] Step 3: Verify: Lorcana card suite and engine suite (bun) show no failure beyond the 29 + 2 already named

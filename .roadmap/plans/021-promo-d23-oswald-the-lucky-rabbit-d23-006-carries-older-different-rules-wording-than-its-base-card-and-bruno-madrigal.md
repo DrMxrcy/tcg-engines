@@ -1,0 +1,38 @@
+---
+id: 21
+title: Promo: D23 Oswald - The Lucky Rabbit (d23-006) carries older, different rules wording than its base card (and Bruno Madrigal d23-004)
+type: bug
+version: 0.1.0
+status: planned
+created: 2026-12-03
+---
+
+# 🐛 Plan 21: Promo: D23 Oswald - The Lucky Rabbit (d23-006) carries older, different rules wording than its base card (and Bruno Madrigal d23-004)
+> Type: bug · Target: v0.1.0
+
+## 🔍 Symptom & Reproduction
+- **Observed:** two D23 promo scripts differ from their base card in their rules text:
+  - Oswald - The Lucky Rabbit, `006/characters/d23-006-oswald-the-lucky-rabbit.ts` vs `006/characters/142-oswald-the-lucky-rabbit.ts`: promo "reveal the top card of your deck. If it's an item card you may play it for free, exerted." (reveal is not optional, title "[Favorable Chance]"); base "you may reveal the top card of your deck. If it's an item card, you may play that item for free and it enters play exerted."
+  - Bruno Madrigal - Undetected Uncle, `004/characters/d23-004-bruno-madrigal-undetected-uncle.ts` vs `009/characters/000-bruno-madrigal-undetected-uncle.ts`: promo "put it into your hand", base "put that card into your hand" (same meaning; check the effect bodies match).
+- **Expected:** a promo reprint has exactly the base card's rules. Which wording is current is settled by the printed card and the Comprehensive Rules, not by either file.
+- **Repro steps:** run both Oswald files with a deck whose top card is not an item: the promo's mandatory reveal reveals; the base may decline.
+
+## 🩺 Root Cause
+- **Culprit:** hand-typed D23 scripts (see also the `[Favorable Chance]` title brackets, a text-import artefact). The wording difference may be older printed text (D23 promos pre-date later errata); step 1 settles which.
+- **Why:** unknown; to be decided from the rulebook and the official card list before any change.
+
+## ✅ Acceptance
+- **Passes when:** the repro above gives the printed-card outcome on a fix branch cut from upstream main (6de59de1 or newer)
+- **Passes when:** the new regression test fails on unfixed code and passes on the fix
+- **Passes when:** Lorcana card suite and engine suite (bun) show no new failure beyond the 29 card and 2 engine failures already named in the app's RULES.md (#750 exception)
+- **Fails if:** a previously green card test or engine test goes red, or the change touches more than the one rule
+- **Passes when:** the plan records the printed text of the D23 Oswald and Bruno from the official source, and both scripts match their base's behaviour unless the print differs on purpose
+
+## Context (app side)
+- Consumer: illumineer.ink, /Users/jp/Desktop/Dev/project-ink. Promo work there: plan #1083 (promo rows get an engine definition), #1022 (EPCOT/promo audit), note `.roadmap/notes/2026-09-17-promo-card-rows-get-no-engine-definition.md`, `scripts/discover-promos.ts`, `scripts/audit-promo-coverage.ts`, `.roadmap/engine-ability-ledger.json`.
+- Method of the audit behind this item (2026-12-03): engine promo files read from `submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/*/*/{p1..p4,c1,c2,cc1,d23,pd1}-*.ts` (182 files); promo universe from `data/inputs/lorcast-input.json` (3326 cards; P1 41, P2 39, P3 56, P4 10, PD1 8, CC1 6, C2 14, cp 9, D23 16, DIS 3, Coconut 18); Quest rows from the app's local dev database, read-only. Name matching is on lower-cased Name - Version. Counts are for this snapshot, re-measure in step 1.
+
+## 🛠️ Checklist
+- [ ] Step 1: Get the printed text of D23 Oswald and Bruno; reproduce the Oswald difference in a test -> target: 006/characters/d23-006-oswald-the-lucky-rabbit.test.ts (new)
+- [ ] Step 2: Align the promo scripts to the base (or document an intended print difference) -> target: d23-006 and d23-004 scripts
+- [ ] Step 3: Verify: suites show no new failure beyond the named 29 + 2
