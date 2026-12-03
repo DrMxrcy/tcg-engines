@@ -1,0 +1,21 @@
+.roadmap/config.json
+  s_f3fd4aee5da59d::t_ad860651ddfbc7 78,105,114,190,199,208,218,228,238,248
+ROADMAP.md
+  s_f3fd4aee5da59d::t_ad860651ddfbc7 20-22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "9af8b91a548b28cc7fd84414ffce47e9f526db57",
+  "prompts": {},
+  "sessions": {
+    "s_f3fd4aee5da59d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "00e653a5-4ade-46e1-8a41-64d69e691295",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
