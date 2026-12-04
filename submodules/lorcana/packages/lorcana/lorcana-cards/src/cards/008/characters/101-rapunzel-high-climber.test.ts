@@ -1,6 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { LorcanaMultiplayerTestEngine, createMockCharacter } from "@tcg/lorcana-engine/testing";
 import { rapunzelHighClimber } from "./101-rapunzel-high-climber";
+import { rapunzelHighClimberEnchanted } from "./214-rapunzel-high-climber-enchanted";
 
 const opposingCharacter = createMockCharacter({
   id: "rapunzel-high-climber-opposing",
@@ -43,6 +44,9 @@ describe("Rapunzel - High Climber", () => {
         }),
       ).toBeSuccessfulCommand();
 
+      // "During their next turn": not active yet in Rapunzel's own turn.
+      expect(testEngine.hasRestriction(opposingCharacter, "cant-quest")).toBe(false);
+      expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
       expect(testEngine.hasRestriction(opposingCharacter, "cant-quest")).toBe(true);
     });
 
@@ -122,5 +126,28 @@ describe("Rapunzel - High Climber", () => {
       // Rapunzel should not have a cant-quest restriction
       expect(testEngine.hasRestriction(rapunzelHighClimber, "cant-quest")).toBe(false);
     });
+  });
+});
+
+describe("Rapunzel - High Climber (Enchanted): WRAPPED UP lasts during their next turn", () => {
+  it("the restriction starts in the opponent's next turn and ends with it", () => {
+    const game = LorcanaMultiplayerTestEngine.createWithFixture(
+      { play: [rapunzelHighClimberEnchanted], deck: 5 },
+      { play: [opposingCharacter], deck: 5 },
+    );
+
+    expect(game.asPlayerOne().quest(rapunzelHighClimberEnchanted)).toBeSuccessfulCommand();
+    expect(
+      game.asPlayerOne().resolvePendingByCard(rapunzelHighClimberEnchanted, {
+        targets: [opposingCharacter],
+      }),
+    ).toBeSuccessfulCommand();
+    expect(game.hasRestriction(opposingCharacter, "cant-quest")).toBe(false);
+
+    expect(game.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+    expect(game.asPlayerTwo().quest(opposingCharacter)).not.toBeSuccessfulCommand();
+
+    expect(game.asPlayerTwo().passTurn()).toBeSuccessfulCommand();
+    expect(game.hasRestriction(opposingCharacter, "cant-quest")).toBe(false);
   });
 });
