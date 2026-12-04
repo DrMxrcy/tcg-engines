@@ -271,3 +271,43 @@ describe("Turbo Thrusters target boundaries", () => {
     for (const hiro of hiros) expect(game.hasKeyword(hiro, "Evasive")).toBe(true);
   });
 });
+
+// "You may remove an ink drop to pay 1 {I}." Ink drops pay ink the same as ink:
+// https://www.disneylorcana.com/en-GB/news/2026/09/ink-drop-deep-dive
+describe("Hiro Hamada - Versatile Inventor: TURBO THRUSTERS paid with an ink drop", () => {
+  it("with no ready ink, a held drop pays the 1 {I}", () => {
+    const game = LorcanaMultiplayerTestEngine.createWithFixture({
+      hand: [hiroHamadaVersatileInventor],
+      play: [wingmate],
+      inkwell: hiroHamadaVersatileInventor.cost,
+      inkDrops: 1,
+      deck: 2,
+    });
+
+    expect(game.asPlayerOne().playCard(hiroHamadaVersatileInventor)).toBeSuccessfulCommand();
+    expect(game.asServer().getAvailableInk(PLAYER_ONE)).toBe(0);
+    expect(game.asPlayerOne().getBagCount()).toBe(1);
+    expect(
+      game.asPlayerOne().resolvePendingByCard(hiroHamadaVersatileInventor, {
+        resolveOptional: true,
+        targets: [wingmate],
+      }),
+    ).toBeSuccessfulCommand();
+
+    expect(game.hasKeyword(wingmate, "Evasive")).toBe(true);
+    expect(game.getInkDrops(PLAYER_ONE)).toBe(0);
+  });
+
+  it("with neither ready ink nor a drop, nothing is offered or granted", () => {
+    const game = LorcanaMultiplayerTestEngine.createWithFixture({
+      hand: [hiroHamadaVersatileInventor],
+      play: [wingmate],
+      inkwell: hiroHamadaVersatileInventor.cost,
+      deck: 2,
+    });
+
+    expect(game.asPlayerOne().playCard(hiroHamadaVersatileInventor)).toBeSuccessfulCommand();
+    expect(game.asPlayerOne().getBagCount()).toBe(0);
+    expect(game.hasKeyword(wingmate, "Evasive")).toBe(false);
+  });
+});
