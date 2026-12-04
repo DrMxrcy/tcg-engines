@@ -35,7 +35,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 
 ### ⚡ Improved
 - Review upstream public syncs 2026-W42 (#233) and W43 (#234) for Lorcana changes before the next rebase
-- (pending) Post the Ambush! upstream issue (blocked on owner OK)
+- Post the Ambush! upstream issue (blocked on owner OK)
 - (pending) Track upstream intake of #236, #237 and #238 so the app can return its pin to an upstream commit
 - Audit EPCOT and other park/event promos against the engine, and record Coconut as out of scope
 - (pending) Hand the app the 16 D23 promo to engine file mapping to settle the 13 fabricated D23 rows

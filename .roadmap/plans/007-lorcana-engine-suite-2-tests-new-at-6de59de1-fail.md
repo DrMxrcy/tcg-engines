@@ -41,3 +41,4 @@ created: 2026-12-03
 ## ⚖️ Rulings
 
 - **Ruling (2026-12-03, claude):** Root causes. (1) "a controller can choose an opponent's discard": engine bug. resolve-effect.ts optional-selection validation rejected any discard target not owned by the chooser, ignoring chosenBy:"you"; fixed on fix/lorcana-controller-chosen-opponent-discard. No current card reaches this path (verifier scan), so the app sees no change. (2) "normal match admission rejects additional seats": the test expects initializeMatchState to throw "exactly 2 players" for 3 seats; no such guard exists in the public export (test ahead of code). The CR allow multiplayer, so the intended rule is upstream's to decide; the app always seats 2. Issue draft: .roadmap/notes/upstream-issue-draft-match-admission-seats.md (owner OK needed to post).
+- **Ruling (2026-12-04, claude):** Seat-guard question posted upstream with owner OK: https://github.com/TheCardGoat/tcg-engines/issues/241
