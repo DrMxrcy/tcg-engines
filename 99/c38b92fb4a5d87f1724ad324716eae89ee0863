@@ -1,0 +1,32 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/008/characters/101-rapunzel-high-climber.ts
+  s_f3fd4aee5da59d::t_2f4cbb5b4f04d8 53
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/008/characters/214-rapunzel-high-climber-enchanted.ts
+  s_f3fd4aee5da59d::t_44a29f05bc2ede 54
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/008/characters/101-rapunzel-high-climber.test.ts
+  s_f3fd4aee5da59d::t_09ef6205e43001 4,47-49,131-151
+  s_733905ff6b51f1::t_c2233aee33cf51 152-153
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "99c38b92fb4a5d87f1724ad324716eae89ee0863",
+  "prompts": {},
+  "sessions": {
+    "s_733905ff6b51f1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4cd42ca0-3086-4197-b852-60a5adbe028a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    },
+    "s_f3fd4aee5da59d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "00e653a5-4ade-46e1-8a41-64d69e691295",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
