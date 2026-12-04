@@ -11,11 +11,11 @@ _Full work log — every item, including internal/dev work. The curated public c
 ### 🐛 Fixed
 - Fixed on fork commit ad53549455a4b08a7024ab435f331a8ce61d852b (fix/lorcana-ambush-damage); upstream issue not yet posted
 - Lorcana: automated scry planner reads the bottom of the deck (upstream #235)
-- (pending) Lorcana card tests, group A: 17 stale look/scry/top-of-deck tests fail at 6de59de1
-- (pending) Lorcana card tests, group B: 5 fixtures with lethal damage are banished when the card is played
+- Lorcana card tests, group A: 17 stale look/scry/top-of-deck tests fail at 6de59de1
+- Lorcana card tests, group B: 5 fixtures with lethal damage are banished when the card is played
 - Lorcana: once-per-turn triggers are queued and resolve with no effect (group C, 4 card tests)
-- (pending) Lorcana card tests, group D: 3 tests assert an old event-log shape
-- (pending) Lorcana engine suite: 2 tests new at 6de59de1 fail
+- Lorcana card tests, group D: 3 tests assert an old event-log shape
+- Lorcana engine suite: 2 tests new at 6de59de1 fail
 - Lorcana: Leaning Tower of Cheese-a gives Ward at four or more copies, ruling says exactly four (set14-101)
 - Lorcana: Gigi - Best in Snow lost her printed Alert keyword (set11-189)
 - Lorcana: optional pay-cost inside a trigger cannot be paid with an ink drop (Arthur - Novice Blacksmith set14-185 and kin)

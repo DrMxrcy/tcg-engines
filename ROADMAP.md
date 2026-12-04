@@ -12,7 +12,7 @@
 
 ## 📊 Versions
 
-### [ ] v0.1.0 — 64%
+### [ ] v0.1.0 — 79%
 - [x] **#5 Lorcana: once-per-turn triggers are queued and resolve with no effect (group C, 4 card tests)** `bug` — 100% ([plan](.roadmap/plans/005-lorcana-once-per-turn-triggers-are-queued-and-resolve-with-no-effect-group-c-4-card-tests.md))
 - [x] **#19 Lorcana: multi-card filtered scries may still stall the automated planner after the #235 fix (Abby Park, Fred, Belle, Mama Imelda, Roxanne)** `bug` — 100% ([plan](.roadmap/plans/019-lorcana-multi-card-filtered-scries-may-still-stall-the-automated-planner-after-the-235-fix-abby-park-fred-belle-mama.md))
 - [x] **#10 Lorcana: optional pay-cost inside a trigger cannot be paid with an ink drop (Arthur - Novice Blacksmith set14-185 and kin)** `bug` — 100% ([plan](.roadmap/plans/010-lorcana-optional-pay-cost-inside-a-trigger-cannot-be-paid-with-an-ink-drop-arthur-novice-blacksmith-set14-185-and-kin.md))
@@ -27,10 +27,10 @@
 - [x] **#28 Promo definitions: assert each promo equals its base card and remove 18 cosmetic drifts (163 of 182 promo files have no test)** `refactor` — 100% ([plan](.roadmap/plans/028-promo-definitions-assert-each-promo-equals-its-base-card-and-remove-18-cosmetic-drifts-163-of-182-promo-files-have-no.md))
 - [ ] **#27 Hand the app the 16 D23 promo to engine file mapping to settle the 13 fabricated D23 rows** `chore` — 33% (+1 waiting) ([plan](.roadmap/plans/027-hand-the-app-the-16-d23-promo-to-engine-file-mapping-to-settle-the-13-fabricated-d23-rows.md))
 - [ ] **#26 Audit EPCOT and other park/event promos against the engine, and record Coconut as out of scope** `chore` — 0% (+1 waiting) ([plan](.roadmap/plans/026-audit-epcot-and-other-park-event-promos-against-the-engine-and-record-coconut-as-out-of-scope.md))
-- [ ] **#3 Lorcana card tests, group A: 17 stale look/scry/top-of-deck tests fail at 6de59de1** `bug` — 0% ([plan](.roadmap/plans/003-lorcana-card-tests-group-a-17-stale-look-scry-top-of-deck-tests-fail-at-6de59de1.md))
-- [ ] **#4 Lorcana card tests, group B: 5 fixtures with lethal damage are banished when the card is played** `bug` — 0% ([plan](.roadmap/plans/004-lorcana-card-tests-group-b-5-fixtures-with-lethal-damage-are-banished-when-the-card-is-played.md))
-- [ ] **#6 Lorcana card tests, group D: 3 tests assert an old event-log shape** `bug` — 0% ([plan](.roadmap/plans/006-lorcana-card-tests-group-d-3-tests-assert-an-old-event-log-shape.md))
-- [ ] **#7 Lorcana engine suite: 2 tests new at 6de59de1 fail** `bug` — 0% ([plan](.roadmap/plans/007-lorcana-engine-suite-2-tests-new-at-6de59de1-fail.md))
+- [x] **#3 Lorcana card tests, group A: 17 stale look/scry/top-of-deck tests fail at 6de59de1** `bug` — 100% ([plan](.roadmap/plans/003-lorcana-card-tests-group-a-17-stale-look-scry-top-of-deck-tests-fail-at-6de59de1.md))
+- [x] **#4 Lorcana card tests, group B: 5 fixtures with lethal damage are banished when the card is played** `bug` — 100% ([plan](.roadmap/plans/004-lorcana-card-tests-group-b-5-fixtures-with-lethal-damage-are-banished-when-the-card-is-played.md))
+- [x] **#6 Lorcana card tests, group D: 3 tests assert an old event-log shape** `bug` — 100% ([plan](.roadmap/plans/006-lorcana-card-tests-group-d-3-tests-assert-an-old-event-log-shape.md))
+- [x] **#7 Lorcana engine suite: 2 tests new at 6de59de1 fail** `bug` — 100% ([plan](.roadmap/plans/007-lorcana-engine-suite-2-tests-new-at-6de59de1-fail.md))
 - [ ] **#13 Review upstream public syncs 2026-W42 (#233) and W43 (#234) for Lorcana changes before the next rebase** `chore` — 0% ([plan](.roadmap/plans/013-review-upstream-public-syncs-2026-w42-233-and-w43-234-for-lorcana-changes-before-the-next-rebase.md))
 - [ ] **#14 Post the Ambush! upstream issue (blocked on owner OK)** `chore` — 0% (+1 waiting) ([plan](.roadmap/plans/014-post-the-ambush-upstream-issue-blocked-on-owner-ok.md))
 - [ ] **#15 Track upstream intake of #236, #237 and #238 so the app can return its pin to an upstream commit** `chore` — 0% ([plan](.roadmap/plans/015-track-upstream-intake-of-236-237-and-238-so-the-app-can-return-its-pin-to-an-upstream-commit.md))
