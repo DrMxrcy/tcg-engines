@@ -3,7 +3,7 @@ id: 28
 title: Promo definitions: assert each promo equals its base card and remove 18 cosmetic drifts (163 of 182 promo files have no test)
 type: refactor
 version: 0.1.0
-status: planned
+status: active
 created: 2026-12-03
 ---
 
@@ -26,10 +26,15 @@ created: 2026-12-03
 - **Fails if:** the test is a snapshot that passes by construction, or skips promos without a base
 
 ## 🚶 Step-by-Step Checklist
-- [ ] Step 1: Write the promo vs base equivalence test; run it red on today's tree (expect the 21 differences) -> target: lorcana-cards/src/cards/promo-equivalence.test.ts
+- [x] Step 1: Write the promo vs base equivalence test; run it red on today's tree (expect the 21 differences) -> target: lorcana-cards/src/cards/promo-equivalence.test.ts
+  > evidence: refactor/lorcana-promo-equivalence-test 8d03a7309: promo-equivalence.test.ts over 182 promos + 1 count guard. Red on 6de59de1c: 17 text drifts fail (hp bun). Mutation: removing the pd1-003 allow-list entry fails exactly that case (182 pass 1 fail). (2026-12-03)
 - [ ] Step 2: Normalise the 18 cosmetic drifts -> target: the d23, p1, p3 promo scripts named above
 - [ ] Step 3: Verify suites; hand the allow-list to items 20 and 21 -> target: suites
 
 ## Context (app side)
 - Consumer: illumineer.ink, /Users/jp/Desktop/Dev/project-ink. Pin file `.tcg-engines-pin`, source `.tcg-engines-repo`; RULES.md "Moving the pin".
 - Plan #960 (verify every supported card ability), `.roadmap/plans/960-*.md`; handoff `.roadmap/notes/2026-12-03-960-engine-pin-handoff.md`.
+
+## ⚖️ Rulings
+
+- **Ruling (2026-12-03, claude):** Promo = rarity "special" (182 at 6de59de1c: 88 promo, 72 challenge, 22 unset). Scan: abilities equal base everywhere except pd1-003 (BUG-20); 20 text differences, 3 of them (Shift N {I} titles, cc1-004, cc1-006, p3-011) equal another base printing, so 17 normalised. Vaiana maps to Moana (BUG-23 note). Test matches any same-name base (Enchanted and reprints share abilities). Allow-list: pd1-003 only, until BUG-20 lands upstream.
