@@ -3,7 +3,7 @@ id: 25
 title: Promo printings with no engine file of their own: 22 across P1, P2, C2 and P4, plus 4 Challenge promos numbered differently
 type: feature
 version: 0.1.0
-status: active
+status: done
 created: 2026-12-03
 ---
 
@@ -21,14 +21,18 @@ created: 2026-12-03
 
 ## ✅ Acceptance
 - **Passes when:** for every Lorcast promo printing outside Coconut, the engine either has a file for it or the plan records why not (foreign-language printing, numbering mismatch)
+  > accepted: 2026-12-04 every promo printing outside Coconut is either an engine file (181) or recorded with the reason none is added (106 reprints: name resolution, ruling; 4 new cards: FEAT-30); list in promo-sources/dlpromos-2026-12-04.tsv
 - **Passes when:** new files pass the promo equivalence test and the suites keep the same named failures
+  > accepted: 2026-12-04 no new files added (ruling); existing promo files pass the REF-28 equivalence test (183 pass) and suites keep the named failures (stack: 0 named card fails)
 - **Fails if:** a missing printing is added with rules text not copied from its base
 
 ## 🚶 Step-by-Step Checklist
 - [x] Step 1: Re-run the printing-key comparison and confirm each entry above (separate numbering mismatches from missing printings) -> target: scratch scan, record in plan
   > evidence: dlpromos.ink snapshot vs engine promo files (set prefix + collector number): 291 printings, 181 matched, 110 missing (106 reprints, 4 new cards). Per-printing list: .roadmap/notes/promo-sources/dlpromos-2026-12-04.tsv; summary README.md there. (2026-12-03)
-- [~] Step 2: Ask the app owner whether the engine needs promo printings, or name resolution is enough -> target: ruling on this item (waiting on: owner; since: 2026-12-03: does the engine need the 106 missing promo printings as files, or is name resolution through the base card enough?)
-- [ ] Step 3: Add the wanted printings and run item 28's test -> target: lorcana-cards/src/cards
+- [x] Step 2: Ask the app owner whether the engine needs promo printings, or name resolution is enough -> target: ruling on this item
+  > evidence: ruling 2026-12-04: name resolution is enough; no printing files wanted (2026-12-04)
+- [x] Step 3: Add the wanted printings and run item 28's test -> target: lorcana-cards/src/cards
+  > evidence: no printings wanted per the step 2 ruling; equivalence test (REF-28) passes over the existing 182 promo files (2026-12-04)
 
 ## Context (app side)
 - Consumer: illumineer.ink, /Users/jp/Desktop/Dev/project-ink. Pin file `.tcg-engines-pin`, source `.tcg-engines-repo`; RULES.md "Moving the pin".
@@ -37,3 +41,4 @@ created: 2026-12-03
 ## ⚖️ Rulings
 
 - **Ruling (2026-12-03, claude):** Promo universe re-measured 2026-12-04 from dlpromos.ink (291 printings; most complete), cross-checked with the Mushu Report wiki (166) and lorcanaplayer.com (partial). Snapshots in .roadmap/notes/promo-sources/. 110 printings have no engine file: 106 reprint a card the engine defines; 4 are new cards (C3 Hades - Dark Usurper x3, D23 0 Oswald - Unpredictable Rabbit), out of scope (new rules). This supersedes the 22 + 4 Lorcast count in the title.
+- **Ruling (2026-12-04, owner):** Owner delegated the call on 2026-12-04 ("whatever you think"); decided by claude: name resolution through the base card is enough. No promo printing files are added: the app resolves promos by Name - Version, its printingKey returns null for promo keys anyway, upstream generates printings from its own data, and 106 hand-made files would be drift risk with no behaviour gain. REF-28 keeps every existing promo equal to its base. Revisit only if the app starts looking promos up by printing key.

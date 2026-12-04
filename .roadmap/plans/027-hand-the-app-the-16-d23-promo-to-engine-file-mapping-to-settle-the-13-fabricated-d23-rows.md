@@ -45,8 +45,9 @@ created: 2026-12-03
 ## 🚶 Step-by-Step Checklist
 - [x] Step 1: Check the 16 rows against Lorcast's D23 set -> target: scratch check, record in plan
   > evidence: dlpromos D23 #1-16 = engine d23-001..016 by number, name, version (16/16). Extra D23 #0 Oswald - Unpredictable Rabbit not in engine (new card). Lorcast snapshot file is not in this clone; dlpromos + Mushu Report used instead. App rows D23-2022 (7) / D23-2024 (6) correspond to the D23 Expo 2022 (P1 #1-7) and Expo 2024 (D23 #1-6) collector sets by product and count. Note: .roadmap/notes/2026-12-04-d23-mapping-for-app.md (2026-12-03)
-- [~] Step 2: Send the table to the app owner -> target: ruling on this item (waiting on: owner; since: 2026-12-03: relay .roadmap/notes/2026-12-04-d23-mapping-for-app.md to the app owner (BUG-316))
-- [ ] Step 3: Record the app's answer for the 13 rows -> target: ruling on this item
+- [x] Step 2: Send the table to the app owner -> target: ruling on this item
+  > evidence: mapping note .roadmap/notes/2026-12-04-d23-mapping-for-app.md handed to the owner in session 2026-12-04 and pushed on origin/ink/roadmap (2026-12-04)
+- [~] Step 3: Record the app's answer for the 13 rows -> target: ruling on this item (waiting on: owner; since: 2026-12-04: app's answer for its 13 D23 rows (recommended: delete under BUG-316, import real P1 #1-7 / D23 #1-6 if wanted))
 
 ## Context (app side)
 - Consumer: illumineer.ink, /Users/jp/Desktop/Dev/project-ink. Pin file `.tcg-engines-pin`, source `.tcg-engines-repo`; RULES.md "Moving the pin".
