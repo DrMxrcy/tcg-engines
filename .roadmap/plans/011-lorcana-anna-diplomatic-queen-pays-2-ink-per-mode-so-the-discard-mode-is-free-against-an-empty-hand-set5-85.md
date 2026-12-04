@@ -3,7 +3,7 @@ id: 11
 title: Lorcana: Anna - Diplomatic Queen pays 2 ink per mode, so the discard mode is free against an empty hand (set5-85)
 type: bug
 version: 0.1.0
-status: active
+status: done
 created: 2026-12-03
 ---
 
@@ -39,4 +39,5 @@ created: 2026-12-03
   > evidence: fix/lorcana-anna-pay-before-choice 17c3318a6: test "the discard mode against an empty opposing hand still costs 2 {I}" fails on 6de59de1c (6 pass 1 fail, hp bun; ink stays 2) (2026-12-03)
 - [x] Step 2: Apply the fix on a branch cut from upstream main -> target: 005/characters/085-anna-diplomatic-queen.ts or composed-effect-resolver.ts
   > evidence: fcbae1e2c: card reshaped to optional > pay-cost{ink:2} > choice; resolvePayCostEffect skips the zero-candidate preview for choice/or inner effects (Anna is the only pay-cost wrapping a choice). hp: Anna 8 pass 0 fail incl. same-call and two-step accept/choose flows; engine + cards check-types 0; vp lint/fmt clean. Review: verifier (sonnet, fresh context) CONFIRMED; its missing two-step flow test added. (2026-12-03)
-- [ ] Step 3: Verify: Lorcana card suite and engine suite (bun) show no failure beyond the 29 + 2 already named
+- [x] Step 3: Verify: Lorcana card suite and engine suite (bun) show no failure beyond the 29 + 2 already named
+  > evidence: hp bun suites on 17c3318a6 (same code as fcbae1e2c; amend added one test): cards 10539 pass / 36 fail, engine 1371 / 2 = baseline; comm: 0 new, 0 gone. (2026-12-03)
