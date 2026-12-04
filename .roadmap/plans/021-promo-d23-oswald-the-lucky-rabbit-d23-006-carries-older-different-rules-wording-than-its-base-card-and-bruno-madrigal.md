@@ -3,7 +3,7 @@ id: 21
 title: Promo: D23 Oswald - The Lucky Rabbit (d23-006) carries older, different rules wording than its base card (and Bruno Madrigal d23-004)
 type: bug
 version: 0.1.0
-status: planned
+status: active
 created: 2026-12-03
 ---
 
@@ -33,6 +33,11 @@ created: 2026-12-03
 - Method of the audit behind this item (2026-12-03): engine promo files read from `submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/*/*/{p1..p4,c1,c2,cc1,d23,pd1}-*.ts` (182 files); promo universe from `data/inputs/lorcast-input.json` (3326 cards; P1 41, P2 39, P3 56, P4 10, PD1 8, CC1 6, C2 14, cp 9, D23 16, DIS 3, Coconut 18); Quest rows from the app's local dev database, read-only. Name matching is on lower-cased Name - Version. Counts are for this snapshot, re-measure in step 1.
 
 ## 🛠️ Checklist
-- [ ] Step 1: Get the printed text of D23 Oswald and Bruno; reproduce the Oswald difference in a test -> target: 006/characters/d23-006-oswald-the-lucky-rabbit.test.ts (new)
+- [x] Step 1: Get the printed text of D23 Oswald and Bruno; reproduce the Oswald difference in a test -> target: 006/characters/d23-006-oswald-the-lucky-rabbit.test.ts (new)
+  > evidence: fix/lorcana-d23-promo-text-matches-base 4a6c7c2e4: printed text recorded in the ruling (Lorcast base printings). New tests (promo equals base in text and abilities; D23 Oswald reveal can be declined): 3 pass 2 fail on 6de59de1c (both text tests), hp bun. (2026-12-03)
 - [ ] Step 2: Align the promo scripts to the base (or document an intended print difference) -> target: d23-006 and d23-004 scripts
 - [ ] Step 3: Verify: suites show no new failure beyond the named 29 + 2
+
+## ⚖️ Rulings
+
+- **Ruling (2026-12-03, claude):** Printed-text source: Lorcast API (2026-12-04) lists only the base printings: Oswald 6/142 "FAVORABLE CHANCE During your turn, whenever a card is put into your inkwell, you may reveal the top card of your deck. If it's an item card, you may play that item for free and it enters play exerted. Otherwise, put it on the bottom of your deck."; Bruno 9/0 "YOU JUST HAVE TO SEE IT {E} - Name a card, then reveal the top card of your deck. If it's the named card, put it into your hand and gain 3 lore. Otherwise, put it on the top of your deck." Lorcast has no D23 printing; the Mushu Report wiki refuses automated fetches (HTTP 403). Finding: both promos' abilities already equalled their base cards, so behaviour matched; only the displayed text differed (and the plan had Bruno's wording reversed: the promo said "that card"). A promo reprint takes the base card's current text.
