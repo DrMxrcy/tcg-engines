@@ -1241,8 +1241,16 @@ function getOccurrenceScope(
   trigger: Trigger | undefined,
   event?: Pick<PendingTriggeredEvent, "triggerSourceCardId">,
 ): string | undefined {
+  // A per-turn limit ("Once during your turn, whenever one or more ...") keeps
+  // the turn-wide usage key; only a pure once-per-song trigger is song-scoped.
   if (
     trigger?.restrictions?.some((restriction) => restriction.type === "once-per-song") &&
+    !trigger.restrictions.some(
+      (restriction) =>
+        restriction.type === "once-per-turn" ||
+        restriction.type === "first-time-each-turn" ||
+        restriction.type === "n-times-per-turn",
+    ) &&
     event?.triggerSourceCardId
   ) {
     return `song:${event.triggerSourceCardId}`;
@@ -1739,6 +1747,14 @@ function triggerMatchesEvent(
   }
 
   return true;
+}
+
+function isOncePerSongSingTrigger(trigger: Trigger, event: PendingTriggeredEvent): boolean {
+  return (
+    event.event === "sing" &&
+    typeof event.triggerSourceCardId === "string" &&
+    trigger.restrictions?.some((restriction) => restriction.type === "once-per-song") === true
+  );
 }
 
 function shouldDeduplicateDiscardBatch(trigger: Trigger, event: PendingTriggeredEvent): boolean {
@@ -2300,6 +2316,21 @@ export function finalizeResolutionBoundary(
             continue;
           }
           deduplicatedDiscardBatches.add(dedupeKey);
+        }
+
+        // "Whenever one or more of your characters sings a song" (once-per-song):
+        // Sing Together emits one sing event per singer, but the ability
+        // triggers once for the song.
+        if (isOncePerSongSingTrigger(candidate.ability.trigger, event)) {
+          const singBatchKey = [
+            candidate.sourceId,
+            candidate.abilityId,
+            event.triggerSourceCardId,
+          ].join(":");
+          if (deduplicatedSingBatches.has(singBatchKey)) {
+            continue;
+          }
+          deduplicatedSingBatches.add(singBatchKey);
         }
 
         if (shouldSkipByNTimesPerTurn(ctx, candidate, event)) {
