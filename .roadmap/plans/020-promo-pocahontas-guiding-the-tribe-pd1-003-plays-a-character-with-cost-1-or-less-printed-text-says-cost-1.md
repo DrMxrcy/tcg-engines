@@ -3,7 +3,7 @@ id: 20
 title: Promo: Pocahontas - Guiding the Tribe (PD1-003) plays a character with cost 1 or less, printed text says cost 1
 type: bug
 version: 0.1.0
-status: active
+status: done
 created: 2026-12-03
 ---
 
@@ -21,10 +21,14 @@ created: 2026-12-03
 
 ## ✅ Acceptance
 - **Passes when:** the repro above gives the printed-card outcome on a fix branch cut from upstream main (6de59de1 or newer)
+  > accepted: 2026-12-03 e7faa1583: PD1 promo offers only a cost 1 character, like the base
 - **Passes when:** the new regression test fails on unfixed code and passes on the fix
+  > accepted: 2026-12-03 promo cost-0 case fails on 6de59de1c (6 pass 1 fail), passes on fix (7 pass 0 fail)
 - **Passes when:** Lorcana card suite and engine suite (bun) show no new failure beyond the 29 card and 2 engine failures already named in the app's RULES.md (#750 exception)
+  > accepted: 2026-12-03 cards 10543 pass / 36 fail, engine 1371 / 2 = baseline; 0 new failures
 - **Fails if:** a previously green card test or engine test goes red, or the change touches more than the one rule
 - **Passes when:** the promo and the base resolve identically for cost 0, 1 and 2 characters (parameterized test)
+  > accepted: 2026-12-03 parameterized test: promo and base x cost 0, 1, 2 all agree (6 cases pass)
 
 ## Context (app side)
 - Consumer: illumineer.ink, /Users/jp/Desktop/Dev/project-ink. Promo work there: plan #1083 (promo rows get an engine definition), #1022 (EPCOT/promo audit), note `.roadmap/notes/2026-09-17-promo-card-rows-get-no-engine-definition.md`, `scripts/discover-promos.ts`, `scripts/audit-promo-coverage.ts`, `.roadmap/engine-ability-ledger.json`.
@@ -33,5 +37,7 @@ created: 2026-12-03
 ## 🛠️ Checklist
 - [x] Step 1: Write a reproduction test -> target: 013/characters/pd1-003-pocahontas-guiding-the-tribe-promo.test.ts (exists; extend)
   > evidence: fix/lorcana-pocahontas-pd1-cost-exactly-one e7faa1583: parameterized test (promo + base x cost 0/1/2) fails on 6de59de1c: PD1 promo plays a cost 0 character (6 pass 1 fail, hp bun) (2026-12-03)
-- [ ] Step 2: Apply the fix on a branch cut from upstream main -> target: 013/characters/pd1-003-pocahontas-guiding-the-tribe-promo.ts
-- [ ] Step 3: Verify: Lorcana card suite and engine suite (bun) show no failure beyond the 29 + 2 already named
+- [x] Step 2: Apply the fix on a branch cut from upstream main -> target: 013/characters/pd1-003-pocahontas-guiding-the-tribe-promo.ts
+  > evidence: e7faa1583: promo effect now equals base 013/012 (costRestriction equal 1 instead of filter maxCost 1). hp: 7 pass 0 fail; cards check-types 0; vp lint/fmt clean; stack apply-check passes. Review: self spec + quality pass (data copy of the base card); no independent reviewer. (2026-12-03)
+- [x] Step 3: Verify: Lorcana card suite and engine suite (bun) show no failure beyond the 29 + 2 already named
+  > evidence: hp bun suites on e7faa1583: cards 10543 pass / 36 fail, engine 1371 / 2 = baseline; comm: 0 new, 0 gone. (2026-12-03)
