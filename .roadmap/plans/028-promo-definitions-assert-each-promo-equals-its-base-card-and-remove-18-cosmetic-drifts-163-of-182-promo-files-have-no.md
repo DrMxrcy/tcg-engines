@@ -3,7 +3,7 @@ id: 28
 title: Promo definitions: assert each promo equals its base card and remove 18 cosmetic drifts (163 of 182 promo files have no test)
 type: refactor
 version: 0.1.0
-status: active
+status: done
 created: 2026-12-03
 ---
 
@@ -21,15 +21,20 @@ created: 2026-12-03
 
 ## ✅ Acceptance
 - **Passes when:** the equivalence test runs over all 182 promo files and passes, with a written allow-list for any intended difference (D23 Oswald only if step 1 of item 21 says so)
+  > accepted: 2026-12-03 8d03a7309: equivalence test runs over all 182 promos (183 pass incl. count guard); allow-list has one written entry (pd1-003, BUG-20)
 - **Passes when:** the test fails when a promo's effect is changed (mutation check on pd1-003 before item 20)
+  > accepted: 2026-12-03 mutation: dropping the pd1-003 allow-list entry fails Pocahontas - Guiding the Tribe (4vv): 182 pass 1 fail
 - **Passes when:** no card behaviour changes and the card and engine suites keep the same named failures
+  > accepted: 2026-12-03 abilities and stats untouched (text only); cards 10725 pass / 36 fail, engine 1371 / 2 = baseline, 0 new, 0 gone
 - **Fails if:** the test is a snapshot that passes by construction, or skips promos without a base
 
 ## 🚶 Step-by-Step Checklist
 - [x] Step 1: Write the promo vs base equivalence test; run it red on today's tree (expect the 21 differences) -> target: lorcana-cards/src/cards/promo-equivalence.test.ts
   > evidence: refactor/lorcana-promo-equivalence-test 8d03a7309: promo-equivalence.test.ts over 182 promos + 1 count guard. Red on 6de59de1c: 17 text drifts fail (hp bun). Mutation: removing the pd1-003 allow-list entry fails exactly that case (182 pass 1 fail). (2026-12-03)
-- [ ] Step 2: Normalise the 18 cosmetic drifts -> target: the d23, p1, p3 promo scripts named above
-- [ ] Step 3: Verify suites; hand the allow-list to items 20 and 21 -> target: suites
+- [x] Step 2: Normalise the 18 cosmetic drifts -> target: the d23, p1, p3 promo scripts named above
+  > evidence: 8d03a7309: 17 promo texts set to the base's (15 title case, D23 Oswald and Bruno wording); no ability or stat change. Test 183 pass 0 fail; cards check-types 0; vp lint/fmt clean. Cherry-picks cleanly onto the app stack. Review: self spec + quality pass; no independent reviewer (data + test only). (2026-12-03)
+- [x] Step 3: Verify suites; hand the allow-list to items 20 and 21 -> target: suites
+  > evidence: hp bun suites on 8d03a7309: cards 10725 pass / 36 fail, engine 1371 / 2; comm vs baseline: 0 new, 0 gone. Allow-list handed to BUG-20 (pd1-003 entry can go once its fix merges). (2026-12-03)
 
 ## Context (app side)
 - Consumer: illumineer.ink, /Users/jp/Desktop/Dev/project-ink. Pin file `.tcg-engines-pin`, source `.tcg-engines-repo`; RULES.md "Moving the pin".
