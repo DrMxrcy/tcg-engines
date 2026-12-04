@@ -1,0 +1,30 @@
+ROADMAP.md
+  s_f3fd4aee5da59d::t_c123e5a6161486 15,25
+.roadmap/plans/021-promo-d23-oswald-the-lucky-rabbit-d23-006-carries-older-different-rules-wording-than-its-base-card-and-bruno-madrigal.md
+  s_f3fd4aee5da59d::t_0916ab5100bb95 28
+  s_f3fd4aee5da59d::t_59d97154ba3af4 26
+  s_f3fd4aee5da59d::t_1013c877dd359b 30
+  s_f3fd4aee5da59d::t_058e9e4c589600 33
+  s_f3fd4aee5da59d::t_9b84b482d9e3a1 42-43
+  s_f3fd4aee5da59d::t_c123e5a6161486 6,44-45
+.roadmap/config.json
+  s_f3fd4aee5da59d::t_9b84b482d9e3a1 265
+CHANGELOG.internal.md
+  s_f3fd4aee5da59d::t_c123e5a6161486 28
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "47752a0f5cf33c593d5af608ecac4681dcf7c2a3",
+  "prompts": {},
+  "sessions": {
+    "s_f3fd4aee5da59d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "00e653a5-4ade-46e1-8a41-64d69e691295",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
