@@ -1,0 +1,30 @@
+.roadmap/plans/008-lorcana-leaning-tower-of-cheese-a-gives-ward-at-four-or-more-copies-ruling-says-exactly-four-set14-101.md
+  s_f3fd4aee5da59d::t_a83c876042ab37 26
+  s_f3fd4aee5da59d::t_8cc441f2cc0723 6,42-43
+  s_f3fd4aee5da59d::t_8f041439570ea9 32
+  s_f3fd4aee5da59d::t_7ae3958bddc630 24
+  s_f3fd4aee5da59d::t_ebb7856d0f938a 28
+  s_f3fd4aee5da59d::t_b76cc01e370d0e 40-41
+ROADMAP.md
+  s_f3fd4aee5da59d::t_8cc441f2cc0723 15,22
+.roadmap/notes/2026-12-04-bug8-leaning-tower-app-handoff.md
+  s_f3fd4aee5da59d::t_59a1612c17df58 1-8
+.roadmap/config.json
+  s_f3fd4aee5da59d::t_8a9ab1635dec26 265
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "005d304d3976f29e25768fb3b3c7c2a4030f3065",
+  "prompts": {},
+  "sessions": {
+    "s_f3fd4aee5da59d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "00e653a5-4ade-46e1-8a41-64d69e691295",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
