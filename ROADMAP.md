@@ -12,7 +12,7 @@
 
 ## 📊 Versions
 
-### [ ] v0.1.0 — 53%
+### [ ] v0.1.0 — 56%
 - [x] **#5 Lorcana: once-per-turn triggers are queued and resolve with no effect (group C, 4 card tests)** `bug` — 100% ([plan](.roadmap/plans/005-lorcana-once-per-turn-triggers-are-queued-and-resolve-with-no-effect-group-c-4-card-tests.md))
 - [x] **#19 Lorcana: multi-card filtered scries may still stall the automated planner after the #235 fix (Abby Park, Fred, Belle, Mama Imelda, Roxanne)** `bug` — 100% ([plan](.roadmap/plans/019-lorcana-multi-card-filtered-scries-may-still-stall-the-automated-planner-after-the-235-fix-abby-park-fred-belle-mama.md))
 - [x] **#10 Lorcana: optional pay-cost inside a trigger cannot be paid with an ink drop (Arthur - Novice Blacksmith set14-185 and kin)** `bug` — 100% ([plan](.roadmap/plans/010-lorcana-optional-pay-cost-inside-a-trigger-cannot-be-paid-with-an-ink-drop-arthur-novice-blacksmith-set14-185-and-kin.md))
@@ -22,7 +22,7 @@
 - [x] **#8 Lorcana: Leaning Tower of Cheese-a gives Ward at four or more copies, ruling says exactly four (set14-101)** `bug` — 100% ([plan](.roadmap/plans/008-lorcana-leaning-tower-of-cheese-a-gives-ward-at-four-or-more-copies-ruling-says-exactly-four-set14-101.md))
 - [x] **#29 Lorcana: Alma - Accepting Grandmother triggers once per singer under Sing Together, printed text says one or more of your characters (set8-034, also Pepa set7-037)** `bug` — 100% ([plan](.roadmap/plans/029-lorcana-alma-accepting-grandmother-triggers-once-per-singer-under-sing-together-printed-text-says-one-or-more-of-your.md))
 - [x] **#20 Promo: Pocahontas - Guiding the Tribe (PD1-003) plays a character with cost 1 or less, printed text says cost 1** `bug` — 100% ([plan](.roadmap/plans/020-promo-pocahontas-guiding-the-tribe-pd1-003-plays-a-character-with-cost-1-or-less-printed-text-says-cost-1.md))
-- [ ] **#21 Promo: D23 Oswald - The Lucky Rabbit (d23-006) carries older, different rules wording than its base card (and Bruno Madrigal d23-004)** `bug` — 33% ([plan](.roadmap/plans/021-promo-d23-oswald-the-lucky-rabbit-d23-006-carries-older-different-rules-wording-than-its-base-card-and-bruno-madrigal.md))
+- [x] **#21 Promo: D23 Oswald - The Lucky Rabbit (d23-006) carries older, different rules wording than its base card (and Bruno Madrigal d23-004)** `bug` — 100% ([plan](.roadmap/plans/021-promo-d23-oswald-the-lucky-rabbit-d23-006-carries-older-different-rules-wording-than-its-base-card-and-bruno-madrigal.md))
 - [ ] **#23 Promo: two definitions of the P2-026 Moana - Adventurer of Land and Sea promo (Moana and Vaiana) plus a dead legacy file** `bug` — 0% ([plan](.roadmap/plans/023-promo-two-definitions-of-the-p2-026-moana-adventurer-of-land-and-sea-promo-moana-and-vaiana-plus-a-dead-legacy-file.md))
 - [ ] **#25 Promo printings with no engine file of their own: 22 across P1, P2, C2 and P4, plus 4 Challenge promos numbered differently** `feature` — 0% ([plan](.roadmap/plans/025-promo-printings-with-no-engine-file-of-their-own-22-across-p1-p2-c2-and-p4-plus-4-challenge-promos-numbered-differently.md))
 - [ ] **#28 Promo definitions: assert each promo equals its base card and remove 18 cosmetic drifts (163 of 182 promo files have no test)** `refactor` — 0% ([plan](.roadmap/plans/028-promo-definitions-assert-each-promo-equals-its-base-card-and-remove-18-cosmetic-drifts-163-of-182-promo-files-have-no.md))
