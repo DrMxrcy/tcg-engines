@@ -11,14 +11,15 @@ import { beOurGuest } from "./025-be-our-guest";
 
 describe("Be Our Guest", () => {
   it("Look at the top 4 cards of your deck. You may reveal a character card and put it into your hand. Put the rest on the bottom of your deck in any order.", () => {
+    // Deck fixtures list cards bottom-first: index 0 is the bottom card, the last entry is the top.
     const initialDeckOrder = [
-      // This should be the first card in the deck pile
-      aladdinPrinceAli,
-      tinkerBellPeterPansAlly,
-      jetsamUrsulasSpy,
-      healingGlow,
-      // This is the last card of the deck
+      // This is the bottom card of the deck (not among the top 4)
       dukeOfWeseltonOpportunisticOfficial,
+      healingGlow,
+      jetsamUrsulasSpy,
+      tinkerBellPeterPansAlly,
+      // This is the top card of the deck
+      aladdinPrinceAli,
     ];
     const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
       hand: [beOurGuest],

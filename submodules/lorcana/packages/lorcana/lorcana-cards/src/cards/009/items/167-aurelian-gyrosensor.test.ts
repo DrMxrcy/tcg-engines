@@ -25,7 +25,8 @@ describe("Aurelian Gyrosensor", () => {
   it("can leave the top card where it is by declining the optional effect", () => {
     const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
       inkwell: 2,
-      deck: [topDeckCard, secondDeckCard],
+      // Deck fixtures list cards bottom-first: the last entry is the top card.
+      deck: [secondDeckCard, topDeckCard],
       play: [aurelianGyrosensor, heartOfTeFiti, { card: gyrosensorQuester, isDrying: false }],
     });
 
@@ -45,7 +46,8 @@ describe("Aurelian Gyrosensor", () => {
   it("puts the looked-at card on the bottom after one of your characters quests", () => {
     const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
       inkwell: 2,
-      deck: [topDeckCard, secondDeckCard],
+      // Deck fixtures list cards bottom-first: the last entry is the top card.
+      deck: [secondDeckCard, topDeckCard],
       play: [aurelianGyrosensor, heartOfTeFiti, { card: gyrosensorQuester, isDrying: false }],
     });
 
@@ -61,7 +63,7 @@ describe("Aurelian Gyrosensor", () => {
         resolveOptional: true,
         destinations: [
           { zone: "deck-top", cards: [] },
-          { zone: "deck-bottom", cards: [secondDeckCard] },
+          { zone: "deck-bottom", cards: [topDeckCard] },
         ],
       }),
     ).toBeSuccessfulCommand();
