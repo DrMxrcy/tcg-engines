@@ -38,5 +38,5 @@ _Full work log — every item, including internal/dev work. The curated public c
 - Post the Ambush! upstream issue (blocked on owner OK)
 - (pending) Track upstream intake of #236, #237 and #238 so the app can return its pin to an upstream commit
 - Audit EPCOT and other park/event promos against the engine, and record Coconut as out of scope
-- (pending) Hand the app the 16 D23 promo to engine file mapping to settle the 13 fabricated D23 rows
+- Hand the app the 16 D23 promo to engine file mapping to settle the 13 fabricated D23 rows
 - Promo definitions: assert each promo equals its base card and remove 18 cosmetic drifts (163 of 182 promo files have no test)
