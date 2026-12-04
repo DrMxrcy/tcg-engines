@@ -1,0 +1,18 @@
+.roadmap/config.json
+  h_d6b80c4f15405d 265
+.roadmap/plans/020-promo-pocahontas-guiding-the-tribe-pd1-003-plays-a-character-with-cost-1-or-less-printed-text-says-cost-1.md
+  h_d6b80c4f15405d 6,34-35
+ROADMAP.md
+  h_d6b80c4f15405d 15,24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "07fb3b9c33fd635d930dc7f518985af0d175849a",
+  "prompts": {},
+  "humans": {
+    "h_d6b80c4f15405d": {
+      "author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
