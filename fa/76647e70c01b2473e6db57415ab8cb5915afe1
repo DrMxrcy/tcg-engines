@@ -1,0 +1,29 @@
+.roadmap/plans/013-review-upstream-public-syncs-2026-w42-233-and-w43-234-for-lorcana-changes-before-the-next-rebase.md
+  s_f3fd4aee5da59d::t_797864bbb77c4d 23
+  s_f3fd4aee5da59d::t_f111a0fc8f30eb 25
+  s_f3fd4aee5da59d::t_e74ec79eeeb1d5 27
+  s_f3fd4aee5da59d::t_1169ecbfcb6788 40-43
+  s_f3fd4aee5da59d::t_ef554166b1d278 6,31-32
+  s_f3fd4aee5da59d::t_95f5265c3620fc 44
+  s_f3fd4aee5da59d::t_e47b0ff26358f1 33-34
+.roadmap/config.json
+  s_f3fd4aee5da59d::t_ef554166b1d278 256
+ROADMAP.md
+  s_f3fd4aee5da59d::t_e47b0ff26358f1 15,34
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "fa76647e70c01b2473e6db57415ab8cb5915afe1",
+  "prompts": {},
+  "sessions": {
+    "s_f3fd4aee5da59d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "00e653a5-4ade-46e1-8a41-64d69e691295",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
