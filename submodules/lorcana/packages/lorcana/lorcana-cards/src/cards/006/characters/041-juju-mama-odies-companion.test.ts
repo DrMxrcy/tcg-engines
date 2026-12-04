@@ -1,8 +1,18 @@
 import { describe, expect, it } from "bun:test";
-import { LorcanaMultiplayerTestEngine } from "@tcg/lorcana-engine/testing";
+import { LorcanaMultiplayerTestEngine, createMockCharacter } from "@tcg/lorcana-engine/testing";
 import { simbaProtectiveCub } from "../../001";
 import { goofyKnightForADay } from "../../002";
 import { jujuMamaOdiesCompanion } from "./041-juju-mama-odies-companion";
+
+// Willpower 5 so 3 damage is not lethal: playing a card runs the game-state
+// check, which would banish a character whose damage equals its willpower.
+const heavilyDamagedCharacter = createMockCharacter({
+  id: "juju-mama-odies-companion-damaged",
+  name: "Heavily Damaged Character",
+  cost: 3,
+  strength: 2,
+  willpower: 5,
+});
 
 describe("Juju - Mama Odie's Companion", () => {
   describe("BEES' KNEES - When you play this character, move 1 damage counter from chosen character to chosen opposing character.", () => {
@@ -37,7 +47,7 @@ describe("Juju - Mama Odie's Companion", () => {
         {
           hand: [jujuMamaOdiesCompanion],
           inkwell: jujuMamaOdiesCompanion.cost,
-          play: [{ card: simbaProtectiveCub, damage: 3 }],
+          play: [{ card: heavilyDamagedCharacter, damage: 3 }],
         },
         {
           play: [goofyKnightForADay],
@@ -49,12 +59,12 @@ describe("Juju - Mama Odie's Companion", () => {
       expect(testEngine.asPlayerOne().getBagCount()).toBeGreaterThan(0);
       expect(
         testEngine.asPlayerOne().resolvePendingByCard(jujuMamaOdiesCompanion, {
-          targets: [simbaProtectiveCub, goofyKnightForADay],
+          targets: [heavilyDamagedCharacter, goofyKnightForADay],
         }),
       ).toBeSuccessfulCommand();
 
       // Only 1 damage should be moved (not all 3)
-      expect(testEngine.asPlayerOne().getDamage(simbaProtectiveCub)).toBe(2);
+      expect(testEngine.asPlayerOne().getDamage(heavilyDamagedCharacter)).toBe(2);
       expect(testEngine.asPlayerTwo().getDamage(goofyKnightForADay)).toBe(1);
     });
 

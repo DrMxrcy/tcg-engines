@@ -7,7 +7,9 @@ const damagedCharacter = createMockCharacter({
   name: "Damaged Character",
   cost: 2,
   strength: 2,
-  willpower: 5,
+  // Willpower 6 so the 5-damage fixture is not lethal: playing a card runs the
+  // game-state check, which banishes a character whose damage equals its willpower.
+  willpower: 6,
 });
 
 describe("Transformed Chef - Castle Stove", () => {
