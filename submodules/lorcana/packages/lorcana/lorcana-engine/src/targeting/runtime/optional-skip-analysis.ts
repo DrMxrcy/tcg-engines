@@ -18,7 +18,10 @@ import {
   passesFilter,
   resolveCandidateTargets,
 } from "./target-resolver";
-import { validateBasicCost } from "../../runtime-moves/rules/play-card-rules";
+import {
+  getEffectCostInkDropPayment,
+  validateBasicCost,
+} from "../../runtime-moves/rules/play-card-rules";
 
 export type OptionalSkipContext = Pick<
   MoveValidationContext<MoveInput> | MoveEnumerationContext,
@@ -244,13 +247,18 @@ function canPayNestedCost(
     return false;
   }
 
+  const costContext = {
+    // Validation contexts carry ink drops on G, not on framework.state.
+    G: (ctx as { G?: { inkDrops?: Record<string, number> } }).G,
+    framework: ctx.framework,
+    cards: ctx.cards,
+    playerId,
+  };
+  // Held ink drops pay ink too, so they keep an affordable optional open.
   return validateBasicCost(
-    {
-      framework: ctx.framework,
-      cards: ctx.cards,
-      playerId,
-    },
+    costContext,
     { ink, exertCards },
+    getEffectCostInkDropPayment(costContext, ink),
   ).valid;
 }
 

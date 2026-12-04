@@ -995,6 +995,27 @@ export function validateBasicCost(
 }
 
 /**
+ * The ink-drop payment for an ink cost paid while an effect resolves (a
+ * "you may pay N {I} to ..." inside a triggered ability). An ink drop pays ink
+ * the same as ink does, so an explicit claim is honoured as it is for playCard
+ * and activateAbility; with no claim, drops cover only what ready ink cannot,
+ * the one way left to pay a cost the player accepted.
+ * Official: https://www.disneylorcana.com/en-GB/news/2026/09/ink-drop-deep-dive
+ */
+export function getEffectCostInkDropPayment(
+  ctx: BasicCostValidationContext,
+  ink: number | undefined,
+  claimedDrops?: number,
+): InkPaymentOptions | undefined {
+  if (typeof claimedDrops === "number") {
+    return { inkDrops: claimedDrops };
+  }
+  const shortfall = Math.max(0, normalizeInkCost(ink) - getAvailableInk(ctx, ctx.playerId));
+  const drops = Math.min(shortfall, getAvailableInkDrops(ctx, ctx.playerId));
+  return drops > 0 ? { inkDrops: drops } : undefined;
+}
+
+/**
  * Pay ink and exert costs after validating that they can be paid.
  */
 export function payBasicCost(
