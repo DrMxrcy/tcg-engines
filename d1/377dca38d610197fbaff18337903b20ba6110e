@@ -1,0 +1,36 @@
+ROADMAP.md
+  s_f3fd4aee5da59d::t_e73e65f02be36b 15,24
+.roadmap/plans/020-promo-pocahontas-guiding-the-tribe-pd1-003-plays-a-character-with-cost-1-or-less-printed-text-says-cost-1.md
+  s_f3fd4aee5da59d::t_31c5498dbaa90c 31
+  s_f3fd4aee5da59d::t_beffd939ff71ee 28
+  s_f3fd4aee5da59d::t_e73e65f02be36b 6,42-43
+  s_f3fd4aee5da59d::t_9dbc5af5348d82 24,26,40-41
+CHANGELOG.internal.md
+  s_f3fd4aee5da59d::t_e73e65f02be36b 27
+.roadmap/config.json
+  s_f5c75ef0dbaa7b::t_dcc386f30e5fca 265
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d1377dca38d610197fbaff18337903b20ba6110e",
+  "prompts": {},
+  "sessions": {
+    "s_f3fd4aee5da59d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "00e653a5-4ade-46e1-8a41-64d69e691295",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    },
+    "s_f5c75ef0dbaa7b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7a1b343d-1c02-4f03-ad22-0d556bb19f06",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
