@@ -2,6 +2,11 @@
 
 _Full work log — every item, including internal/dev work. The curated public changelog is CHANGELOG.md._
 
+## v0.2.0 — (in progress)
+
+### ✨ New
+- (pending) From the CHORE-26 / FEAT-25 promo audit (dlpromos.ink 2026-12-04). Not reprints: need rules text from an official source before any card script.
+
 ## v0.1.0 — (in progress)
 
 ### ✨ New
@@ -32,6 +37,6 @@ _Full work log — every item, including internal/dev work. The curated public c
 - Review upstream public syncs 2026-W42 (#233) and W43 (#234) for Lorcana changes before the next rebase
 - (pending) Post the Ambush! upstream issue (blocked on owner OK)
 - (pending) Track upstream intake of #236, #237 and #238 so the app can return its pin to an upstream commit
-- (pending) Audit EPCOT and other park/event promos against the engine, and record Coconut as out of scope
+- Audit EPCOT and other park/event promos against the engine, and record Coconut as out of scope
 - (pending) Hand the app the 16 D23 promo to engine file mapping to settle the 13 fabricated D23 rows
 - Promo definitions: assert each promo equals its base card and remove 18 cosmetic drifts (163 of 182 promo files have no test)
