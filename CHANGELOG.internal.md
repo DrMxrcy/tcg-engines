@@ -16,11 +16,11 @@ _Full work log — every item, including internal/dev work. The curated public c
 - Lorcana: once-per-turn triggers are queued and resolve with no effect (group C, 4 card tests)
 - (pending) Lorcana card tests, group D: 3 tests assert an old event-log shape
 - (pending) Lorcana engine suite: 2 tests new at 6de59de1 fail
-- (pending) Lorcana: Leaning Tower of Cheese-a gives Ward at four or more copies, ruling says exactly four (set14-101)
-- (pending) Lorcana: Gigi - Best in Snow lost her printed Alert keyword (set11-189)
+- Lorcana: Leaning Tower of Cheese-a gives Ward at four or more copies, ruling says exactly four (set14-101)
+- Lorcana: Gigi - Best in Snow lost her printed Alert keyword (set11-189)
 - Lorcana: optional pay-cost inside a trigger cannot be paid with an ink drop (Arthur - Novice Blacksmith set14-185 and kin)
-- (pending) Lorcana: Anna - Diplomatic Queen pays 2 ink per mode, so the discard mode is free against an empty hand (set5-85)
-- (pending) Lorcana: Iago, Rapunzel and Gazelle gain-keyword/restriction durations are wrong (set1-80, set8-101, set6-88)
+- Lorcana: Anna - Diplomatic Queen pays 2 ink per mode, so the discard mode is free against an empty hand (set5-85)
+- Lorcana: Iago, Rapunzel and Gazelle gain-keyword/restriction durations are wrong (set1-80, set8-101, set6-88)
 - Lorcana: Dodge! asks Ward and Evasive as two choices and damage moves offer the wrong side (upstream issue #238, fork PR #1)
 - Lorcana: Jafar - Lamp Thief puts the wrong card on the bottom (upstream PR #236)
 - Lorcana: multi-card filtered scries may still stall the automated planner after the #235 fix (Abby Park, Fred, Belle, Mama Imelda, Roxanne)
