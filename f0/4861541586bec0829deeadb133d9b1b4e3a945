@@ -1,0 +1,30 @@
+.roadmap/plans/029-lorcana-alma-accepting-grandmother-triggers-once-per-singer-under-sing-together-printed-text-says-one-or-more-of-your.md
+  s_f3fd4aee5da59d::t_19371b1a6ab5ff 26
+  s_f3fd4aee5da59d::t_bf3b4c4c7425a7 30
+  s_f3fd4aee5da59d::t_091d37a7d91cb7 36-37
+  s_f3fd4aee5da59d::t_0545119656f5b3 6,38-39
+  s_f3fd4aee5da59d::t_c8747e1a67a20c 24
+  s_f3fd4aee5da59d::t_0f515fd867d5a6 28
+.roadmap/config.json
+  s_f3fd4aee5da59d::t_091d37a7d91cb7 265
+ROADMAP.md
+  s_f3fd4aee5da59d::t_0545119656f5b3 15,23
+CHANGELOG.internal.md
+  s_f3fd4aee5da59d::t_0545119656f5b3 30
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f04861541586bec0829deeadb133d9b1b4e3a945",
+  "prompts": {},
+  "sessions": {
+    "s_f3fd4aee5da59d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "00e653a5-4ade-46e1-8a41-64d69e691295",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
