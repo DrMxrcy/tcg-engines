@@ -1,0 +1,34 @@
+CHANGELOG.internal.md
+  s_f3fd4aee5da59d::t_b308171297377c 38
+ROADMAP.md
+  s_f3fd4aee5da59d::t_b308171297377c 15,35
+.roadmap/plans/007-lorcana-engine-suite-2-tests-new-at-6de59de1-fail.md
+  s_f3fd4aee5da59d::t_8175f7130905ee 44
+.roadmap/config.json
+  s_f3fd4aee5da59d::t_c92dbcaaede3a8 266
+.roadmap/plans/014-post-the-ambush-upstream-issue-blocked-on-owner-ok.md
+  s_f3fd4aee5da59d::t_17ce9e31825635 33-34
+  s_f3fd4aee5da59d::t_4e000c653c0ed4 41-44
+  s_f3fd4aee5da59d::t_c92dbcaaede3a8 31-32
+  s_f3fd4aee5da59d::t_61d8d05edb53ec 27
+  s_f3fd4aee5da59d::t_b308171297377c 6,35-36
+  s_f3fd4aee5da59d::t_1ee3bdcdb05049 23,25
+.roadmap/plans/001-lorcana-ambush-deals-the-exerted-character-s-strength-not-the-chosen-target-s.md
+  s_f3fd4aee5da59d::t_d918ee4ea813ec 46-49
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "4ac8782955c3601addde563e1e97449dcd0d0f0e",
+  "prompts": {},
+  "sessions": {
+    "s_f3fd4aee5da59d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "00e653a5-4ade-46e1-8a41-64d69e691295",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
