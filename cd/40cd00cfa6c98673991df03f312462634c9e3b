@@ -1,0 +1,23 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/014/items/101-leaning-tower-of-cheese-a.test.ts
+  s_f3fd4aee5da59d::t_78647691a7e5ad 418
+  s_f3fd4aee5da59d::t_1daa052bb8c64f 511-513
+  s_f3fd4aee5da59d::t_c1a725de318156 381-383
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/014/items/101-leaning-tower-of-cheese-a.ts
+  s_f3fd4aee5da59d::t_b43228987a8af9 75
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "cd40cd00cfa6c98673991df03f312462634c9e3b",
+  "prompts": {},
+  "sessions": {
+    "s_f3fd4aee5da59d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "00e653a5-4ade-46e1-8a41-64d69e691295",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/006/characters/088-gazelle-angel-with-horns.ts
+  s_f3fd4aee5da59d::t_ed947a581edacf 47
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/006/characters/088-gazelle-angel-with-horns.test.ts
+  s_f3fd4aee5da59d::t_90c91a7d69782f 64-89
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "400a5feb8c527bc99598abf38f47b33858100b77",
+  "prompts": {},
+  "sessions": {
+    "s_f3fd4aee5da59d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "00e653a5-4ade-46e1-8a41-64d69e691295",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}

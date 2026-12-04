@@ -1,0 +1,49 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/lorcana-engine-base.ts
+  s_f3fd4aee5da59d::t_f2caac5470ab5a 325-326,2693-2695,4082-4084
+submodules/lorcana/packages/lorcana/lorcana-engine/src/targeting/runtime/optional-skip-analysis.ts
+  s_f3fd4aee5da59d::t_81f2fb016de976 250,253-257,259,261
+  s_f3fd4aee5da59d::t_0e040344890ebb 21-24
+  s_f3fd4aee5da59d::t_40cbe589b42147 251-252
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/resolve-effect.ts
+  s_f3fd4aee5da59d::t_7ec76dc024e29e 739-741
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/014/characters/071-hiro-hamada-versatile-inventor.test.ts
+  s_f3fd4aee5da59d::t_b2c54d0955d797 274-313
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/014/characters/185-arthur-novice-blacksmith.test.ts
+  s_f3fd4aee5da59d::t_6edc2df8fac3bf 129-151,157-208
+  s_f3fd4aee5da59d::t_a599e87ca4a024 209
+  s_f3fd4aee5da59d::t_6447037e196205 152-156
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/rules/play-card-rules.ts
+  s_f3fd4aee5da59d::t_3cb063f0f41373 998-1017
+  s_733905ff6b51f1::t_ae9fc33c5c057a 997
+submodules/lorcana/packages/lorcana/lorcana-engine/src/types/runtime-state.ts
+  s_f3fd4aee5da59d::t_4ae1e2ebfa7ca7 506-507
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/composed-effect-resolver.ts
+  s_f3fd4aee5da59d::t_9d917400ed3160 169-173,878,880-888,890,895,926,931,3887,3889-3892,3894,3899
+  s_f3fd4aee5da59d::t_1f4e1d82559e40 879,3888
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/types.ts
+  s_f3fd4aee5da59d::t_0cf37f52aa9732 45-49
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e1a4b2befc13de112c2f269a1bb9712bff8a2bf3",
+  "prompts": {},
+  "sessions": {
+    "s_733905ff6b51f1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4cd42ca0-3086-4197-b852-60a5adbe028a",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    },
+    "s_f3fd4aee5da59d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "00e653a5-4ade-46e1-8a41-64d69e691295",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
