@@ -51,7 +51,7 @@ export const rapunzelHighClimberEnchanted: CharacterCard = {
     evasive,
     {
       effect: {
-        duration: "until-start-of-next-turn",
+        duration: "their-next-turn",
         restriction: "cant-quest",
         target: "CHOSEN_OPPOSING_CHARACTER",
         type: "restriction",
