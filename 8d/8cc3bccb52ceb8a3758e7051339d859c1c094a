@@ -1,0 +1,53 @@
+.roadmap/plans/007-lorcana-engine-suite-2-tests-new-at-6de59de1-fail.md
+  s_f3fd4aee5da59d::t_1fc1d8bfeff0e9 24
+  s_f3fd4aee5da59d::t_69b85789cf0f20 36-37
+  s_f3fd4aee5da59d::t_042380e33fd103 26
+  s_f3fd4aee5da59d::t_2b9d9cf1218fbb 40-43
+  s_f3fd4aee5da59d::t_b4778523e2cc7b 6,38-39
+  s_f3fd4aee5da59d::t_a66a643982a03c 34-35
+.roadmap/notes/upstream-issue-draft-match-admission-seats.md
+  s_f3fd4aee5da59d::t_cea66fdbef0063 1-13
+CHANGELOG.internal.md
+  s_f3fd4aee5da59d::t_d4168211acb39e 17
+  s_f3fd4aee5da59d::t_21a15bd6708ea5 15
+  s_f3fd4aee5da59d::t_6d00047f306bcc 14
+  s_f3fd4aee5da59d::t_b4778523e2cc7b 18
+.roadmap/plans/003-lorcana-card-tests-group-a-17-stale-look-scry-top-of-deck-tests-fail-at-6de59de1.md
+  s_f3fd4aee5da59d::t_6d00047f306bcc 6,40-41
+  s_f3fd4aee5da59d::t_92fd5b01ea29cb 29
+  s_f3fd4aee5da59d::t_601d7c0b72577b 24,26,36-39
+.roadmap/plans/004-lorcana-card-tests-group-b-5-fixtures-with-lethal-damage-are-banished-when-the-card-is-played.md
+  s_f3fd4aee5da59d::t_8f13401bfd46fc 28
+  s_f3fd4aee5da59d::t_21a15bd6708ea5 6,39-40
+  s_f3fd4aee5da59d::t_74c22e6f15a1a4 24,26
+  s_f3fd4aee5da59d::t_577070d0912f30 35-36
+  s_f3fd4aee5da59d::t_c0392980afb7db 37-38
+.roadmap/plans/006-lorcana-card-tests-group-d-3-tests-assert-an-old-event-log-shape.md
+  s_f3fd4aee5da59d::t_ee1a93091e1f49 24
+  s_f3fd4aee5da59d::t_d4168211acb39e 6,38-39
+  s_f3fd4aee5da59d::t_a602fb835e99ab 34-35
+  s_f3fd4aee5da59d::t_56056e9a3274e9 27,36-37
+ROADMAP.md
+  s_f3fd4aee5da59d::t_d4168211acb39e 32
+  s_f3fd4aee5da59d::t_21a15bd6708ea5 31
+  s_f3fd4aee5da59d::t_b4778523e2cc7b 15,33
+  s_f3fd4aee5da59d::t_6d00047f306bcc 30
+.roadmap/config.json
+  s_f3fd4aee5da59d::t_d0a0b4b46b6873 256
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "8d8cc3bccb52ceb8a3758e7051339d859c1c094a",
+  "prompts": {},
+  "sessions": {
+    "s_f3fd4aee5da59d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "00e653a5-4ade-46e1-8a41-64d69e691295",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
