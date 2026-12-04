@@ -12,7 +12,7 @@
 
 ## 📊 Versions
 
-### [ ] v0.1.0 — 60%
+### [ ] v0.1.0 — 62%
 - [x] **#5 Lorcana: once-per-turn triggers are queued and resolve with no effect (group C, 4 card tests)** `bug` — 100% ([plan](.roadmap/plans/005-lorcana-once-per-turn-triggers-are-queued-and-resolve-with-no-effect-group-c-4-card-tests.md))
 - [x] **#19 Lorcana: multi-card filtered scries may still stall the automated planner after the #235 fix (Abby Park, Fred, Belle, Mama Imelda, Roxanne)** `bug` — 100% ([plan](.roadmap/plans/019-lorcana-multi-card-filtered-scries-may-still-stall-the-automated-planner-after-the-235-fix-abby-park-fred-belle-mama.md))
 - [x] **#10 Lorcana: optional pay-cost inside a trigger cannot be paid with an ink drop (Arthur - Novice Blacksmith set14-185 and kin)** `bug` — 100% ([plan](.roadmap/plans/010-lorcana-optional-pay-cost-inside-a-trigger-cannot-be-paid-with-an-ink-drop-arthur-novice-blacksmith-set14-185-and-kin.md))
@@ -24,7 +24,7 @@
 - [x] **#20 Promo: Pocahontas - Guiding the Tribe (PD1-003) plays a character with cost 1 or less, printed text says cost 1** `bug` — 100% ([plan](.roadmap/plans/020-promo-pocahontas-guiding-the-tribe-pd1-003-plays-a-character-with-cost-1-or-less-printed-text-says-cost-1.md))
 - [x] **#21 Promo: D23 Oswald - The Lucky Rabbit (d23-006) carries older, different rules wording than its base card (and Bruno Madrigal d23-004)** `bug` — 100% ([plan](.roadmap/plans/021-promo-d23-oswald-the-lucky-rabbit-d23-006-carries-older-different-rules-wording-than-its-base-card-and-bruno-madrigal.md))
 - [ ] **#25 Promo printings with no engine file of their own: 22 across P1, P2, C2 and P4, plus 4 Challenge promos numbered differently** `feature` — 33% (+1 waiting) ([plan](.roadmap/plans/025-promo-printings-with-no-engine-file-of-their-own-22-across-p1-p2-c2-and-p4-plus-4-challenge-promos-numbered-differently.md))
-- [ ] **#28 Promo definitions: assert each promo equals its base card and remove 18 cosmetic drifts (163 of 182 promo files have no test)** `refactor` — 0% ([plan](.roadmap/plans/028-promo-definitions-assert-each-promo-equals-its-base-card-and-remove-18-cosmetic-drifts-163-of-182-promo-files-have-no.md))
+- [ ] **#28 Promo definitions: assert each promo equals its base card and remove 18 cosmetic drifts (163 of 182 promo files have no test)** `refactor` — 33% ([plan](.roadmap/plans/028-promo-definitions-assert-each-promo-equals-its-base-card-and-remove-18-cosmetic-drifts-163-of-182-promo-files-have-no.md))
 - [ ] **#27 Hand the app the 16 D23 promo to engine file mapping to settle the 13 fabricated D23 rows** `chore` — 33% (+1 waiting) ([plan](.roadmap/plans/027-hand-the-app-the-16-d23-promo-to-engine-file-mapping-to-settle-the-13-fabricated-d23-rows.md))
 - [ ] **#26 Audit EPCOT and other park/event promos against the engine, and record Coconut as out of scope** `chore` — 0% (+1 waiting) ([plan](.roadmap/plans/026-audit-epcot-and-other-park-event-promos-against-the-engine-and-record-coconut-as-out-of-scope.md))
 - [ ] **#3 Lorcana card tests, group A: 17 stale look/scry/top-of-deck tests fail at 6de59de1** `bug` — 0% ([plan](.roadmap/plans/003-lorcana-card-tests-group-a-17-stale-look-scry-top-of-deck-tests-fail-at-6de59de1.md))
