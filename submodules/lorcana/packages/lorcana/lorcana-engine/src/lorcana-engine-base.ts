@@ -322,6 +322,8 @@ export type ResolutionExecutionOptions = {
   choiceIndex?: number;
   destinations?: PlayCardDestinationInput[];
   bagIndex?: number;
+  /** Hyperia City: ink drops to remove to pay 1 {I} each of a cost inside the effect. */
+  inkDrops?: number;
 };
 export type PlayCardExecutionOptions = ResolutionExecutionOptions & {
   cost?: PlayCardCostInput;
@@ -2688,6 +2690,9 @@ export abstract class LorcanaEngineBase {
     if (typeof opts.amount === "number") {
       params.amount = opts.amount;
     }
+    if (typeof opts.inkDrops === "number") {
+      params.inkDrops = opts.inkDrops;
+    }
     if (typeof opts.namedCard === "string" && opts.namedCard.trim().length > 0) {
       params.namedCard = opts.namedCard.trim();
     }
@@ -4073,6 +4078,9 @@ export abstract class LorcanaEngineBase {
     const params: Record<string, unknown> = {};
     if (typeof opts.amount === "number") {
       params.amount = opts.amount;
+    }
+    if (typeof opts.inkDrops === "number") {
+      params.inkDrops = opts.inkDrops;
     }
     if (typeof opts.namedCard === "string" && opts.namedCard.trim().length > 0) {
       params.namedCard = opts.namedCard.trim();

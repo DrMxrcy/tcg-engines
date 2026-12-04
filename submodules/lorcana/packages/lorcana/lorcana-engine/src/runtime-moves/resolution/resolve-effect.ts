@@ -733,6 +733,9 @@ function normalizeResolveEffectParams(params: unknown): PendingActionResolutionI
   if (record.amount !== undefined) {
     normalized.amount = record.amount as PendingActionResolutionInput["amount"];
   }
+  if (typeof record.inkDrops === "number") {
+    normalized.inkDrops = record.inkDrops;
+  }
   if (typeof record.namedCard === "string" && record.namedCard.trim().length > 0) {
     normalized.namedCard = record.namedCard.trim();
   }

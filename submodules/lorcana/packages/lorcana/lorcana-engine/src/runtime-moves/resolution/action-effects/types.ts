@@ -35,6 +35,11 @@ type ActionResolutionInput = {
   enterPlayExerted?: boolean;
   choiceIndex?: number;
   preventAutoResolveTriggeredEffects?: boolean;
+  /**
+   * Ink drops (Hyperia City) the player claims to pay a cost inside the effect
+   * (pay-cost). Absent: drops cover only what ready ink cannot.
+   */
+  inkDrops?: number;
   destinations?: { zone: string; cards: CardInstanceId | CardInstanceId[] }[];
   effectType?: "play-card";
   sourceZone?: "discard";

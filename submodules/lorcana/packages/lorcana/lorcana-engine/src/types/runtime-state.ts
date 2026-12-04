@@ -502,6 +502,8 @@ export interface PendingActionResolutionInput {
   enterPlayExerted?: boolean;
   choiceIndex?: number;
   preventAutoResolveTriggeredEffects?: boolean;
+  /** Ink drops claimed to pay a cost inside the effect (pay-cost). */
+  inkDrops?: number;
   destinations?: {
     zone: string;
     cards: CardInstanceId | CardInstanceId[];

@@ -166,7 +166,11 @@ import {
 } from "./enable-play-from-under-effect";
 import { isPutOnBottomEffect, resolvePutOnBottomEffect } from "./put-on-bottom-effect";
 import { isReadyEffect, resolveReadyEffect } from "./ready-effect";
-import { payBasicCost, validateBasicCost } from "../../rules/play-card-rules";
+import {
+  getEffectCostInkDropPayment,
+  payBasicCost,
+  validateBasicCost,
+} from "../../rules/play-card-rules";
 import { isRevealHandEffect, resolveRevealHandEffect } from "./reveal-hand-effect";
 import { isRevealInkwellEffect, resolveRevealInkwellEffect } from "./reveal-inkwell-effect";
 import {
@@ -808,16 +812,24 @@ function resolvePayCostEffect(
   const actorId = getCurrentActionActorId(ctx, cardPlayed);
   const cost = effect.cost ?? {};
   const millTopDeckAmount = getPayCostMillTopDeckAmount(cost);
+  const costContext = {
+    G: ctx.G,
+    framework: ctx.framework,
+    cards: ctx.cards,
+    playerId: actorId,
+  };
+  const inkDropPayment = getEffectCostInkDropPayment(
+    costContext,
+    cost.ink ?? 0,
+    resolutionInput.inkDrops,
+  );
   const costValidation = validateBasicCost(
-    {
-      framework: ctx.framework,
-      cards: ctx.cards,
-      playerId: actorId,
-    },
+    costContext,
     {
       ink: cost.ink ?? 0,
       exertCards: cost.exert ? [{ cardId: cardPlayed.cardId, subject: "source" }] : undefined,
     },
+    inkDropPayment,
   );
   if (
     !costValidation.valid ||
@@ -848,15 +860,12 @@ function resolvePayCostEffect(
   }
 
   const payResult = payBasicCost(
-    {
-      framework: ctx.framework,
-      cards: ctx.cards,
-      playerId: actorId,
-    },
+    costContext,
     {
       ink: cost.ink ?? 0,
       exertCards: cost.exert ? [{ cardId: cardPlayed.cardId, subject: "source" }] : undefined,
     },
+    inkDropPayment,
   );
   if (!payResult.success) {
     return RESOLVED_ACTION_EFFECT;
@@ -3790,16 +3799,19 @@ function isEffectCurrentlyLegal(
     const payCostEffect = effect as PayCostEffect;
     const cost = payCostEffect.cost ?? {};
     const millTopDeckAmount = getPayCostMillTopDeckAmount(cost);
+    const costContext = {
+      G: ctx.G,
+      framework: ctx.framework,
+      cards: ctx.cards,
+      playerId: actorId,
+    };
     const costValidation = validateBasicCost(
-      {
-        framework: ctx.framework,
-        cards: ctx.cards,
-        playerId: actorId,
-      },
+      costContext,
       {
         ink: cost.ink ?? 0,
         exertCards: cost.exert ? [{ cardId: cardPlayed.cardId, subject: "source" }] : undefined,
       },
+      getEffectCostInkDropPayment(costContext, cost.ink ?? 0, resolutionInput.inkDrops),
     );
 
     return costValidation.valid && canPayMillTopDeckCost(ctx, actorId, millTopDeckAmount);
