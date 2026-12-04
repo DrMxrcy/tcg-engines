@@ -1,0 +1,32 @@
+ROADMAP.md
+  s_f3fd4aee5da59d::t_557f5bfe54385b 15,17
+.roadmap/config.json
+  s_f3fd4aee5da59d::t_267ea1a315e41e 265
+CHANGELOG.internal.md
+  s_f3fd4aee5da59d::t_557f5bfe54385b 26
+.roadmap/notes/2026-12-04-bug19-scry-planner-app-handoff.md
+  s_f3fd4aee5da59d::t_e3792cee5e3b22 1-29
+.roadmap/plans/019-lorcana-multi-card-filtered-scries-may-still-stall-the-automated-planner-after-the-235-fix-abby-park-fred-belle-mama.md
+  s_f3fd4aee5da59d::t_267ea1a315e41e 38-39
+  s_f3fd4aee5da59d::t_6b72891be4e578 28,31
+  s_f3fd4aee5da59d::t_59d97ebde82389 24
+  s_f3fd4aee5da59d::t_90cac8fbf0f6bf 26
+  s_f3fd4aee5da59d::t_bf9d0741dcc09f 40-41
+  s_f3fd4aee5da59d::t_557f5bfe54385b 6,42-43
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "08cbc434bb9596fdb333be6e59dda0daee6eb6ec",
+  "prompts": {},
+  "sessions": {
+    "s_f3fd4aee5da59d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "00e653a5-4ade-46e1-8a41-64d69e691295",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
