@@ -1,0 +1,32 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/006/actions/198-ambush.test.ts
+  s_f431a30684de22::t_5809b565ce701a 3-8,41-98
+  s_f5c75ef0dbaa7b::t_85fce8a1ace82a 99
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/composed-effect-resolver.ts
+  s_f431a30684de22::t_8eb7636c090e89 1515-1519
+  s_f431a30684de22::t_40500194334a15 1508-1509,1511-1514
+  s_f431a30684de22::t_ddbc5cb27261aa 526-553
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "03ff2a0a449223ec0587fd71f07e3e7fc3887792",
+  "prompts": {},
+  "sessions": {
+    "s_f431a30684de22": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "32ecb3b3-aa86-4d64-a383-618e5b23283f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    },
+    "s_f5c75ef0dbaa7b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7a1b343d-1c02-4f03-ad22-0d556bb19f06",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
