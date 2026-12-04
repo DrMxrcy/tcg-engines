@@ -462,3 +462,25 @@ describe("Cinderella - Unintentional Icon", () => {
     }
   });
 });
+
+// TheCardGoat/tcg-engines#235 follow-up: the automated actor filled the top and
+// bottom destinations first, had no card left for the inkwell's minimum of one,
+// built no plan and stalled in the end phase.
+it("BESPOKE DESIGN - the automated actor resolves the end-of-turn look without stalling", () => {
+  const game = LorcanaMultiplayerTestEngine.createWithFixture({
+    play: [{ card: cinderellaUnintentionalIcon, isDrying: false }],
+    deck: [topCard, secondCard, topCard, secondCard],
+  });
+
+  expect(game.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+  expect(game.asPlayerOne().getBagCount()).toBe(1);
+
+  const result = game.getServerEngine().takeAutomatedActionForCurrentActor();
+
+  expect(result.blocked).toBeUndefined();
+  expect(result.finalResult.success).toBe(true);
+  expect(game.asPlayerOne().getBagCount()).toBe(0);
+  // One card into the inkwell, the other back on the top or the bottom.
+  expect(game.getCardInstanceIdsInZone("inkwell", PLAYER_ONE)).toHaveLength(1);
+  expect(game.getCardInstanceIdsInZone("deck", PLAYER_ONE)).toHaveLength(3);
+});

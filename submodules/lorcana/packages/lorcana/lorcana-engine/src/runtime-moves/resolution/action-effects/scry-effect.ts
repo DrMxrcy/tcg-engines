@@ -166,14 +166,9 @@ function normalizeScryFilters(filters: unknown): Record<string, unknown>[] {
 }
 
 function evaluateSingleFilter(
-  ctx: ScryValidationContext,
-  cardId: CardInstanceId,
   cardDefinition: LorcanaCardDefinition | undefined,
   filter: Record<string, unknown>,
 ): boolean {
-  // Use ctx and cardId to satisfy reactive dependency tracking in callers
-  void ctx;
-  void cardId;
   const filterType = String(filter.type ?? "");
   const cardType = cardDefinition?.cardType;
   switch (filterType) {
@@ -181,7 +176,7 @@ function evaluateSingleFilter(
       const subFilters = Array.isArray(filter.filters)
         ? (filter.filters as Record<string, unknown>[])
         : [];
-      return subFilters.every((sub) => evaluateSingleFilter(ctx, cardId, cardDefinition, sub));
+      return subFilters.every((sub) => evaluateSingleFilter(cardDefinition, sub));
     }
     case "or": {
       const subFilters = Array.isArray(filter.filters)
@@ -189,7 +184,7 @@ function evaluateSingleFilter(
         : [];
       return (
         subFilters.length === 0 ||
-        subFilters.some((sub) => evaluateSingleFilter(ctx, cardId, cardDefinition, sub))
+        subFilters.some((sub) => evaluateSingleFilter(cardDefinition, sub))
       );
     }
     case "not": {
@@ -197,7 +192,7 @@ function evaluateSingleFilter(
       if (!inner || typeof inner !== "object") {
         return true;
       }
-      return !evaluateSingleFilter(ctx, cardId, cardDefinition, inner);
+      return !evaluateSingleFilter(cardDefinition, inner);
     }
     case "has-name":
       return (
@@ -259,10 +254,23 @@ function passesScryFilter(
 
   const cardDefinition = ctx.cards.getDefinition(cardId) as LorcanaCardDefinition | undefined;
 
-  return filters.every((filter) => evaluateSingleFilter(ctx, cardId, cardDefinition, filter));
+  return scryDestinationAcceptsDefinition(cardDefinition, destination);
 }
 
-function getScryDestinationMin(destination: ScryDestination, lookedAtCount: number): number {
+/**
+ * The destination filter validateScrySelection applies, for a caller that holds
+ * the card's definition (the automation planner), so a planned scry selection
+ * never fails validation on a filter.
+ */
+export function scryDestinationAcceptsDefinition(
+  cardDefinition: LorcanaCardDefinition | undefined,
+  destination: ScryDestination,
+): boolean {
+  const filters = normalizeScryFilters(destination.filters ?? destination.filter);
+  return filters.every((filter) => evaluateSingleFilter(cardDefinition, filter));
+}
+
+export function getScryDestinationMin(destination: ScryDestination, lookedAtCount: number): number {
   if (lookedAtCount < (destination.requiresLookedAtLeast ?? 0)) return 0;
   return typeof destination.min === "number" &&
     Number.isFinite(destination.min) &&
