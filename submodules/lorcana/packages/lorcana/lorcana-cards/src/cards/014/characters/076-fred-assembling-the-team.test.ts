@@ -285,3 +285,46 @@ it("direct bag resolution publicly reveals the selected Super and hides the rema
   expect(publicLog).toContain(picked);
   for (const id of hidden) expect(publicLog).not.toContain(id);
 });
+
+// TheCardGoat/tcg-engines#235 follow-up: the automated actor did not read
+// has-classification, so it could send any card to hand, every plan was rejected
+// and the actor stalled. It now plans with the validator's own filter.
+describe("Brain Trust - automated actor", () => {
+  it("keeps the Super character card and puts the rest on the bottom", () => {
+    const game = LorcanaMultiplayerTestEngine.createWithFixture({
+      hand: [fredAssemblingTheTeam],
+      inkwell: fredAssemblingTheTeam.cost,
+      deck: [plainCharacter, superAlly, landmark, plainCharacterB],
+    });
+
+    expect(game.asPlayerOne().playCard(fredAssemblingTheTeam)).toBeSuccessfulCommand();
+    expect(game.asPlayerOne().getBagCount()).toBe(1);
+
+    const result = game.getServerEngine().takeAutomatedActionForCurrentActor();
+
+    expect(result.blocked).toBeUndefined();
+    expect(result.finalResult.success).toBe(true);
+    expect(game.asPlayerOne().getBagCount()).toBe(0);
+    expect(game.asPlayerOne().getPendingEffects()).toHaveLength(0);
+    expect(game.asPlayerOne().getCardZone(superAlly)).toBe("hand");
+    expect(game.asPlayerOne().getCardZone(landmark)).toBe("deck");
+  });
+
+  it("puts all four on the bottom when none is a Super character or an item", () => {
+    const game = LorcanaMultiplayerTestEngine.createWithFixture({
+      hand: [fredAssemblingTheTeam],
+      inkwell: fredAssemblingTheTeam.cost,
+      deck: [plainCharacter, landmark, plainCharacterB, landmark],
+    });
+
+    expect(game.asPlayerOne().playCard(fredAssemblingTheTeam)).toBeSuccessfulCommand();
+
+    const result = game.getServerEngine().takeAutomatedActionForCurrentActor();
+
+    expect(result.blocked).toBeUndefined();
+    expect(result.finalResult.success).toBe(true);
+    expect(game.asPlayerOne().getBagCount()).toBe(0);
+    expect(game.getCardInstanceIdsInZone("hand", PLAYER_ONE)).toHaveLength(0);
+    expect(game.getCardInstanceIdsInZone("deck", PLAYER_ONE)).toHaveLength(4);
+  });
+});
