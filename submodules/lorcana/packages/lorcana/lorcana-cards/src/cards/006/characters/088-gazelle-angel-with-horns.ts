@@ -44,6 +44,7 @@ export const gazelleAngelWithHorns: CharacterCard = {
   abilities: [
     {
       effect: {
+        duration: "until-start-of-next-turn",
         keyword: "Evasive",
         target: {
           cardTypes: ["character"],
