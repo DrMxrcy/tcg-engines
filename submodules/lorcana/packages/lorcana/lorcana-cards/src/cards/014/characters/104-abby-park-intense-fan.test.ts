@@ -419,3 +419,25 @@ it("player two cannot route extra cards or duplicate the revealed card across de
   expect(game.asPlayerTwo().getCardZone(hidden)).toBe("deck");
   expect(game.asPlayerTwo().getPendingEffects()).toHaveLength(0);
 });
+
+// TheCardGoat/tcg-engines#235 follow-up: the automated actor read only some scry
+// filters, sent a card that fails the filter to hand, every plan was rejected and
+// the actor stalled. It now plans with the validator's own filter.
+it("DREAM COME TRUE - the automated actor puts a non-matching revealed card on the bottom", () => {
+  const game = LorcanaMultiplayerTestEngine.createWithFixture({
+    hand: [abbyParkIntenseFan],
+    inkwell: abbyParkIntenseFan.cost,
+    deck: [filler, plainCharacter],
+  });
+
+  expect(game.asPlayerOne().playCard(abbyParkIntenseFan)).toBeSuccessfulCommand();
+  expect(game.asPlayerOne().getBagCount()).toBe(1);
+
+  const result = game.getServerEngine().takeAutomatedActionForCurrentActor();
+
+  expect(result.blocked).toBeUndefined();
+  expect(result.finalResult.success).toBe(true);
+  expect(game.asPlayerOne().getBagCount()).toBe(0);
+  expect(game.asPlayerOne().getCardZone(plainCharacter)).toBe("deck");
+  expect(deckOrder(game)[0]).toBe(plainCharacter.id);
+});
