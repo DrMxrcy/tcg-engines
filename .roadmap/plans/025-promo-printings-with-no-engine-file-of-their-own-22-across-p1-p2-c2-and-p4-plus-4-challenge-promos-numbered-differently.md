@@ -3,7 +3,7 @@ id: 25
 title: Promo printings with no engine file of their own: 22 across P1, P2, C2 and P4, plus 4 Challenge promos numbered differently
 type: feature
 version: 0.1.0
-status: planned
+status: active
 created: 2026-12-03
 ---
 
@@ -25,10 +25,15 @@ created: 2026-12-03
 - **Fails if:** a missing printing is added with rules text not copied from its base
 
 ## 🚶 Step-by-Step Checklist
-- [ ] Step 1: Re-run the printing-key comparison and confirm each entry above (separate numbering mismatches from missing printings) -> target: scratch scan, record in plan
+- [x] Step 1: Re-run the printing-key comparison and confirm each entry above (separate numbering mismatches from missing printings) -> target: scratch scan, record in plan
+  > evidence: dlpromos.ink snapshot vs engine promo files (set prefix + collector number): 291 printings, 181 matched, 110 missing (106 reprints, 4 new cards). Per-printing list: .roadmap/notes/promo-sources/dlpromos-2026-12-04.tsv; summary README.md there. (2026-12-03)
 - [ ] Step 2: Ask the app owner whether the engine needs promo printings, or name resolution is enough -> target: ruling on this item
 - [ ] Step 3: Add the wanted printings and run item 28's test -> target: lorcana-cards/src/cards
 
 ## Context (app side)
 - Consumer: illumineer.ink, /Users/jp/Desktop/Dev/project-ink. Pin file `.tcg-engines-pin`, source `.tcg-engines-repo`; RULES.md "Moving the pin".
 - Plan #960 (verify every supported card ability), `.roadmap/plans/960-*.md`; handoff `.roadmap/notes/2026-12-03-960-engine-pin-handoff.md`.
+
+## ⚖️ Rulings
+
+- **Ruling (2026-12-03, claude):** Promo universe re-measured 2026-12-04 from dlpromos.ink (291 printings; most complete), cross-checked with the Mushu Report wiki (166) and lorcanaplayer.com (partial). Snapshots in .roadmap/notes/promo-sources/. 110 printings have no engine file: 106 reprint a card the engine defines; 4 are new cards (C3 Hades - Dark Usurper x3, D23 0 Oswald - Unpredictable Rabbit), out of scope (new rules). This supersedes the 22 + 4 Lorcast count in the title.

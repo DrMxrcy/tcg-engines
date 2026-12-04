@@ -1,0 +1,292 @@
+set	number	name	slug	foil	nonfoil	engine_file	base_in_engine
+c1	0	Mickey Mouse – Brave Little Tailor	mickey-mouse-brave-little-tailor	true	false	false	true
+c1	1	Dragon Fire	dragon-fire	true	false	true	true
+c1	2	Let It Go	let-it-go	true	false	true	true
+c1	3	Cinderella – Stouthearted	cinderella-stouthearted	true	true	true	true
+c1	4	Rapunzel – Gifted with Healing	rapunzel-gifted-with-healing	true	true	true	true
+c1	5	Mickey Mouse – Brave Little Tailor	mickey-mouse-brave-little-tailor	true	false	false	true
+c1	6	Invited to the Ball	invited-to-the-ball	true	false	true	true
+c1	7	Elsa's Ice Palace – Place of Solitude	elsas-ice-palace-place-of-solitude	true	false	true	true
+c1	8	Kuzco – Temperamental Emperor	kuzco-temperamental-emperor	true	true	true	true
+c1	9	Baymax – Armored Companion	baymax-armored-companion	true	true	true	true
+c1	10	A Whole New World	a-whole-new-world	true	true	true	true
+c2	0	Mickey Mouse – Brave Little Prince	mickey-mouse-brave-little-prince	true	false	false	true
+c2	1	Pegasus – Gift for Hercules	pegasus-gift-for-hercules	true	false	true	true
+c2	2	Elsa – Ice Maker	elsa-ice-maker	true	false	true	true
+c2	3	Mulan – Charging Ahead	mulan-charging-ahead	true	false	true	true
+c2	4	Simba – Pride Protector	simba-pride-protector	true	false	true	true
+c2	5	Pegasus – Gift for Hercules	pegasus-gift-for-hercules	false	true	true	true
+c2	6	Elsa – Ice Maker	elsa-ice-maker	false	true	true	true
+c2	7	Mulan – Charging Ahead	mulan-charging-ahead	false	true	true	true
+c2	8	Simba – Pride Protector	simba-pride-protector	false	true	true	true
+c2	9	Dragon Fire	dragon-fire	false	true	true	true
+c2	10	Let It Go	let-it-go	false	true	true	true
+c2	11	Stand Out	stand-out	true	false	false	true
+c2	12	Down In New Orleans	down-in-new-orleans	true	false	false	true
+c2	13	The Headless Horseman – Cursed Rider	the-headless-horseman-cursed-rider	true	false	false	true
+c2	14	Tinker Bell – Insistent Fairy	tinker-bell-insistent-fairy	true	false	false	true
+c2	15	Stand Out	stand-out	false	true	false	true
+c2	16	Down In New Orleans	down-in-new-orleans	false	true	false	true
+c2	17	The Headless Horseman – Cursed Rider	the-headless-horseman-cursed-rider	false	true	false	true
+c2	18	Tinker Bell – Insistent Fairy	tinker-bell-insistent-fairy	false	true	false	true
+c2	19	Minnie Mouse – Amethyst Champion	minnie-mouse-amethyst-champion	true	false	false	true
+c2	20	Minnie Mouse – Amethyst Champion	minnie-mouse-amethyst-champion	false	true	false	true
+c3	1	Mother Knows Best	mother-knows-best	false	true	false	true
+c3	2	Ursula – Deceiver	ursula-deceiver	false	true	false	true
+c3	3	Be Prepared	be-prepared	false	true	false	true
+c3	4	Gaston – Superior Archer	gaston-superior-archer	false	true	false	true
+c3	5	Madam Mim – Resourceful Trickster	madam-mim-resourceful-trickster	false	true	false	true
+c3	11	Syndrome – Out for Revenge	syndrome-out-for-revenge	false	true	false	true
+c3	12	Mickey Mouse – Brave Little Tailor	mickey-mouse-brave-little-tailor	false	true	false	true
+c3	13	Mother Knows Best	mother-knows-best	true	false	false	true
+c3	14	Ursula – Deceiver	ursula-deceiver	true	false	false	true
+c3	15	Be Prepared	be-prepared	true	false	false	true
+c3	16	Gaston – Superior Archer	gaston-superior-archer	true	false	false	true
+c3	17	Madam Mim – Resourceful Trickster	madam-mim-resourceful-trickster	true	false	false	true
+c3	23	Syndrome – Out for Revenge	syndrome-out-for-revenge	true	false	false	true
+c3	24	Mickey Mouse – Brave Little Tailor	mickey-mouse-brave-little-tailor	true	false	false	true
+c3	28a	Hades – Dark Usurper	hades-dark-usurper	true	false	false	false
+c3	28b	Hades – Dark Usurper	hades-dark-usurper	true	false	false	false
+c3	29	Hades – Dark Usurper	hades-dark-usurper	true	false	false	false
+cc1	1	Ariel – Spectacular Singer	ariel-spectacular-singer	true	false	true	true
+cc1	2	Elsa – Trusted Sister	elsa-trusted-sister	true	false	true	true
+cc1	3	Jasmine – Royal Seafarer	jasmine-royal-seafarer	true	false	true	true
+cc1	4	Mulan – Elite Archer	mulan-elite-archer	true	false	true	true
+cc1	5	Anna – Trusting Sister	anna-trusting-sister	true	false	true	true
+cc1	6	Tinker Bell – Giant Fairy	tinker-bell-giant-fairy	true	false	true	true
+cc2	1	Be Our Guest	be-our-guest	true	false	false	true
+cc2	2	Mrs. Potts – Enchanted Teapot	mrs-potts-enchanted-teapot	true	false	false	true
+cc2	3	Belle – Hidden Archer	belle-hidden-archer	true	false	false	true
+cc2	4	Lumiere – Fiery Friend	lumiere-fiery-friend	true	false	false	true
+cc2	5	Gaston – Intellectual Powerhouse	gaston-intellectual-powerhouse	true	false	false	true
+cc2	6	Beast – Tragic Hero	beast-tragic-hero	true	false	false	true
+d23	0	Oswald – Unpredictable Rabbit	oswald-unpredictable-rabbit	true	false	false	false
+d23	1	Mickey Mouse – Brave Little Tailor	mickey-mouse-brave-little-tailor	true	false	true	true
+d23	2	Cinderella – Stouthearted	cinderella-stouthearted	true	false	true	true
+d23	3	Ursula – Deceiver	ursula-deceiver	true	false	true	true
+d23	4	Bruno Madrigal – Undetected Uncle	bruno-madrigal-undetected-uncle	true	false	true	true
+d23	5	Vanellope von Schweetz – Sugar Rush Princess	vanellope-von-schweetz-sugar-rush-princess	true	false	true	true
+d23	6	Oswald – The Lucky Rabbit	oswald-the-lucky-rabbit	true	false	true	true
+d23	7	Mickey Mouse – Playful Sorcerer	mickey-mouse-playful-sorcerer	true	false	true	true
+d23	8	Iago – Out of Reach	iago-out-of-reach	true	false	true	true
+d23	9	Woody – Leader of the Toys	woody-leader-of-the-toys	true	false	true	true
+d23	10	Angel – Siren Singer	angel-siren-singer	true	false	true	true
+d23	11	Pocahontas – Following the Wind	pocahontas-following-the-wind	true	false	true	true
+d23	12	Mushu – Stealthy Dragon	mushu-stealthy-dragon	true	false	true	true
+d23	13	Hector Rivera – Gone to Pieces	hector-rivera-gone-to-pieces	true	false	true	true
+d23	14	Judy Hopps – Uncovering Clues	judy-hopps-uncovering-clues	true	false	true	true
+d23	15	Mr. Incredible – Taking Out the Trash	mr-incredible-taking-out-the-trash	true	false	true	true
+d23	16	Mad Hatter – Unruly Eccentric	mad-hatter-unruly-eccentric	true	false	true	true
+dis	1	Rapunzel – Appreciative Artist	rapunzel-appreciative-artist	true	false	false	true
+dis	2	Donald Duck – Pie Slinger	donald-duck-pie-slinger	true	false	false	true
+dis	3	Stitch – Rock Star	stitch-rock-star	true	false	false	true
+dis	4	Maleficent – Exultant Spellcaster	maleficent-exultant-spellcaster	true	false	false	true
+dis	5	Baymax – Lab Assistant	baymax-lab-assistant	true	false	false	true
+dis	6	Mickey Mouse – Amber Champion	mickey-mouse-amber-champion	true	false	false	true
+dis	7	Elsa – The Fifth Spirit	elsa-the-fifth-spirit	true	false	false	true
+dis	8	Buzz Lightyear – Providing Cover	buzz-lightyear-providing-cover	true	false	false	true
+dis	9	Tamatoa – So Shiny!	tamatoa-so-shiny	true	false	false	true
+dis	10	Moana – Kakamora Leader	moana-kakamora-leader	true	false	false	true
+dis	11	Maui – Stubborn Trickster	maui-stubborn-trickster	true	false	false	true
+dis	12	Lilo – Patient Weaver	lilo-patient-weaver	true	false	false	true
+dis	13	Stitch – Little Trickster	stitch-little-trickster	true	false	false	true
+dis	15	Minnie Mouse – Musical Artist	minnie-mouse-musical-artist	true	false	false	true
+dis	16	Alice – Tea Alchemist	alice-tea-alchemist	true	false	false	true
+dis	17	Belle – Reflective Writer	belle-reflective-writer	true	false	false	true
+dis	18	Mickey Mouse – Leader of the Band	mickey-mouse-leader-of-the-band	true	false	false	true
+dis	19	Creative Inspiration	creative-inspiration	true	false	false	true
+dis	20	Little John – Camp Cook	little-john-camp-cook	true	false	false	true
+dis	21	Powerline – Taking the Stage	powerline-taking-the-stage	true	false	false	true
+dis	22	Piglet – Cocoa Maker	piglet-cocoa-maker	true	false	false	true
+dis	23	Tiana – Diligent Waitress	tiana-diligent-waitress	true	false	false	true
+p1	1	Mickey Mouse – Brave Little Tailor	mickey-mouse-brave-little-tailor	false	true	false	true
+p1	2	Stitch – Rock Star	stitch-rock-star	true	false	false	true
+p1	3	Elsa – Snow Queen	elsa-snow-queen	true	false	false	true
+p1	4	Cruella de Vil – Miserable as Usual	cruella-de-vil-miserable-as-usual	true	false	false	true
+p1	5	Maleficent – Monstrous Dragon	maleficent-monstrous-dragon	true	false	false	true
+p1	6	Robin Hood – Unrivaled Archer	robin-hood-unrivaled-archer	true	false	false	true
+p1	7	Captain Hook – Forceful Duelist	captain-hook-forceful-duelist	true	false	false	true
+p1	8	Mickey Mouse – Detective	mickey-mouse-detective	true	false	true	true
+p1	9	Heihei – Boat Snack	heihei-boat-snack	true	false	true	true
+p1	10	Yzma – Alchemist	yzma-alchemist	true	false	true	true
+p1	11	Mickey Mouse – Musketeer	mickey-mouse-musketeer	false	true	true	true
+p1	12	Goofy – Musketeer	goofy-musketeer	false	true	true	true
+p1	13	Donald Duck – Musketeer	donald-duck-musketeer	false	true	true	true
+p1	14	Cinderella – Knight In Training	cinderella-knight-in-training	true	false	true	true
+p1	15	Bucky – Squirrel Squeak Tutor	bucky-squirrel-squeak-tutor	true	false	true	true
+p1	16	Minnie Mouse – Wide-Eyed Diver	minnie-mouse-wide-eyed-diver	true	false	true	true
+p1	17	Robin Hood – Capable Fighter	robin-hood-capable-fighter	true	false	true	true
+p1	18	Mickey Mouse – Friendly Face	mickey-mouse-friendly-face	true	false	true	true
+p1	19	Elsa – Gloves Off	elsa-gloves-off	true	false	true	true
+p1	20	Genie – Powers Unleashed	genie-powers-unleashed	true	false	true	true
+p1	21	Stitch – Abomination	stitch-abomination	true	false	true	true
+p1	22	Maleficent – Uninvited	maleficent-uninvited	true	false	true	true
+p1	23	Maui – Demigod	maui-demigod	true	false	true	true
+p1	24	Gaston – Arrogant Hunter	gaston-arrogant-hunter	true	false	true	true
+p1	25	Mickey Mouse – True Friend	mickey-mouse-true-friend	true	false	false	true
+p1	26	Kit Cloudkicker – Tough Guy	kit-cloudkicker-tough-guy	true	false	true	true
+p1	27	Jolly Roger – Hook's Ship	jolly-roger-hooks-ship	true	false	true	true
+p1	28	How Far I'll Go	how-far-ill-go	true	false	true	true
+p1	29	John Silver – Greedy Treasure Seeker	john-silver-greedy-treasure-seeker	true	false	true	true
+p1	30	Stitch – Rock Star	stitch-rock-star	true	false	true	true
+p1	31	Rapunzel – Gifted Artist	rapunzel-gifted-artist	true	false	true	true
+p1	32	Pinocchio – Talkative Puppet	pinocchio-talkative-puppet	true	false	true	true
+p1	33	Four Dozen Eggs	four-dozen-eggs	true	false	true	true
+p1	34	Mickey Mouse – Leader of the Band	mickey-mouse-leader-of-the-band	true	false	true	true
+p1	35	Ursula's Lair – Eye of the Storm	ursulas-lair-eye-of-the-storm	true	false	true	true
+p1	36	Hidden Inkcaster	hidden-inkcaster	true	false	true	true
+p1	37	Mulan – Enemy of Entanglement	mulan-enemy-of-entanglement	true	false	true	true
+p1	38	Ursula – Sea Witch Queen	ursula-sea-witch-queen	true	false	true	true
+p1	39	Scrooge McDuck – Uncle Moneybags	scrooge-mcduck-uncle-moneybags	true	false	true	true
+p1	40	Flotsam & Jetsam – Entangling Eels	flotsam-jetsam-entangling-eels	true	false	true	true
+p1	41	Snow White – Unexpected Houseguest	snow-white-unexpected-houseguest	true	false	false	true
+p2	1	Prince John – Gold Lover	prince-john-gold-lover	true	false	true	true
+p2	2	Kristoff – Reindeer Keeper	kristoff-reindeer-keeper	true	false	true	true
+p2	3	Nala – Mischievous Cub	nala-mischievous-cub	true	false	true	true
+p2	4	Finders Keepers	finders-keepers	true	false	true	true
+p2	5	Chicha – Dedicated Mother	chicha-dedicated-mother	true	false	true	true
+p2	6	Stitch – Team Underdog	stitch-team-underdog	true	false	true	true
+p2	7	Mirabel Madrigal – Family Gatherer	mirabel-madrigal-family-gatherer	true	false	true	true
+p2	8	Stitch – Alien Buccaneer	stitch-alien-buccaneer	true	false	true	true
+p2	9	Aladdin – Intrepid Commander	aladdin-intrepid-commander	true	false	true	true
+p2	10	Rescue Rangers Away!	rescue-rangers-away	true	false	true	true
+p2	11	Honey Lemon – Chemical Genius	honey-lemon-chemical-genius	true	false	true	true
+p2	12	Minnie Mouse – Pirate Lookout	minnie-mouse-pirate-lookout	true	false	true	true
+p2	13	Wasabi – Methodical Engineer	wasabi-methodical-engineer	true	false	true	true
+p2	14	Scar – Heartless Hunter	scar-heartless-hunter	true	false	true	true
+p2	15	Mickey Mouse – True Friend	mickey-mouse-true-friend	false	true	false	true
+p2	16	Elsa – Queen Regent	elsa-queen-regent	false	true	false	true
+p2	17	Anna – Braving the Storm	anna-braving-the-storm	false	true	false	true
+p2	18	Mickey Mouse – Pirate Captain	mickey-mouse-pirate-captain	true	false	true	true
+p2	19	Anna – Ice Breaker	anna-ice-breaker	true	false	true	true
+p2	20	Kronk – Laid Back	kronk-laid-back	true	false	true	true
+p2	21	Perdita – Playful Mother	perdita-playful-mother	true	false	true	true
+p2	22	Li Shang – Newly Promoted	li-shang-newly-promoted	true	false	true	true
+p2	23	Snow White – Fairest in the Land	snow-white-fairest-in-the-land	true	false	true	true
+p2	24a	Hiro Hamada – Armor Designer	hiro-hamada-armor-designer	false	true	false	true
+p2	24b	Hiro Hamada – Armor Designer	hiro-hamada-armor-designer	true	false	false	true
+p2	25	Lilo – Escape Artist	lilo-escape-artist	true	false	true	true
+p2	26	Moana – Adventurer of Land and Sea	moana-adventurer-of-land-and-sea	true	false	true	true
+p2	27	Pluto – Tried and True	pluto-tried-and-true	true	false	true	true
+p2	28	Lady – Decisive Dog	lady-decisive-dog	true	false	true	true
+p2	29	Aladdin – Vigilant Guard	aladdin-vigilant-guard	true	false	true	true
+p2	30	Patch – Playful Pup	patch-playful-pup	true	false	true	true
+p2	31	Pull the Lever!	pull-the-lever	true	false	true	true
+p2	32	Jafar – High Sultan of Lorcana	jafar-high-sultan-of-lorcana	false	true	true	true
+p2	33	Jafar – High Sultan of Lorcana	jafar-high-sultan-of-lorcana	true	false	true	true
+p2	34	Archimedes – Resourceful Owl	archimedes-resourceful-owl	true	false	true	true
+p2	35	Minnie Mouse – Daring Defender	minnie-mouse-daring-defender	true	false	true	true
+p2	36	Mickey Mouse – True Friend	mickey-mouse-true-friend	true	false	true	true
+p2	38	Elsa – Snow Queen	elsa-snow-queen	false	true	false	true
+p2	42	Snow White – Unexpected Houseguest	snow-white-unexpected-houseguest	true	false	false	true
+p2	43	Stitch – Little Rocket	stitch-little-rocket	true	false	false	true
+p2	44	Judy Hopps – Optimistic Officer	judy-hopps-optimistic-officer	true	false	false	true
+p3	1	Dumbo – The Flying Elephant	dumbo-the-flying-elephant	true	false	true	true
+p3	2	Alice – Accidentally Adrift	alice-accidentally-adrift	true	false	true	true
+p3	3	The Queen – Conceited Ruler	the-queen-conceited-ruler	true	false	true	true
+p3	4	Maleficent – Monstrous Dragon	maleficent-monstrous-dragon	false	true	true	true
+p3	5	Maleficent – Monstrous Dragon	maleficent-monstrous-dragon	true	false	true	true
+p3	6	Elsa – The Fifth Spirit	elsa-the-fifth-spirit	true	false	true	true
+p3	7	Cursed Merfolk – Ursula's Handiwork	cursed-merfolk-ursulas-handiwork	true	false	true	true
+p3	8	Strength of a Raging Fire	strength-of-a-raging-fire	true	false	true	true
+p3	9	Sisu – Daring Visitor	sisu-daring-visitor	true	false	true	true
+p3	10	Mickey Mouse – True Friend	mickey-mouse-true-friend	true	false	true	true
+p3	11	Tinker Bell – Giant Fairy	tinker-bell-giant-fairy	true	false	true	true
+p3	12	The Queen – Mirror Seeker	the-queen-mirror-seeker	true	false	true	true
+p3	13	Mickey Mouse – Pirate Captain	mickey-mouse-pirate-captain	true	false	true	true
+p3	14	Goofy – Expert Shipwright	goofy-expert-shipwright	true	false	true	true
+p3	15	Donald Duck – Buccaneer	donald-duck-buccaneer	true	false	true	true
+p3	16	Daisy Duck – Pirate Captain	daisy-duck-pirate-captain	true	false	true	true
+p3	17	Minnie Mouse – Pirate Lookout	minnie-mouse-pirate-lookout	true	false	true	true
+p3	18	Zeus – Missing His Spark	zeus-missing-his-spark	true	false	true	true
+p3	19	The Great Illuminary – Abandoned Laboratory	the-great-illuminary-abandoned-laboratory	true	false	true	true
+p3	20	The Horseman Strikes!	the-horseman-strikes	true	false	true	true
+p3	21	Scar – Eerily Prepared	scar-eerily-prepared	true	false	true	true
+p3	22	Elsa – Exploring the Unknown	elsa-exploring-the-unknown	true	false	true	true
+p3	23	Daisy Duck – Paranormal Investigator	daisy-duck-paranormal-investigator	false	true	true	true
+p3	24	Daisy Duck – Paranormal Investigator	daisy-duck-paranormal-investigator	true	false	true	true
+p3	25	Goofy – Emerald Champion	goofy-emerald-champion	true	false	true	true
+p3	26	Jasmine – Soothing Princess	jasmine-soothing-princess	true	false	true	true
+p3	27	Putting It All Together	putting-it-all-together	true	false	true	true
+p3	28	Gramma Tala – Connected to Nature	gramma-tala-connected-to-nature	true	false	true	true
+p3	29	White Rabbit – Late Again	white-rabbit-late-again	true	false	true	true
+p3	30	Elisa Maza – Transformed Gargoyle	elisa-maza-transformed-gargoyle	true	false	true	true
+p3	31	Beast – Snowfield Troublemaker	beast-snowfield-troublemaker	true	false	true	true
+p3	32	Timon – Snowball Swiper	timon-snowball-swiper	true	false	true	true
+p3	33	Tinker Bell – Snowflake Collector	tinker-bell-snowflake-collector	false	true	true	true
+p3	34	Tinker Bell – Snowflake Collector	tinker-bell-snowflake-collector	true	false	true	true
+p3	35	Stitch – High Badness Level	stitch-high-badness-level	true	false	true	true
+p3	36	Scrooge McDuck – S.H.U.S.H. Agent	scrooge-mcduck-shush-agent	true	false	true	true
+p3	37	Belle – Apprentice Inventor	belle-apprentice-inventor	true	false	true	true
+p3	38	Mulan – Disguised Soldier	mulan-disguised-soldier	true	false	true	true
+p3	39	Goofy – Set for Adventure	goofy-set-for-adventure	true	false	true	true
+p3	40	Beast – Gracious Prince	beast-gracious-prince	true	false	true	true
+p3	41	Belle – Accomplished Mystic	belle-accomplished-mystic	true	false	true	true
+p3	42	Stitch – Carefree Snowboarder	stitch-carefree-snowboarder	true	false	true	true
+p3	43	Ariel – Curious Traveler	ariel-curious-traveler	true	false	true	true
+p3	44	Maleficent – Imperious Traveler	maleficent-imperious-traveler	true	false	true	true
+p3	45	Cruella De Vil – Judgmental Traveler	cruella-de-vil-judgmental-traveler	true	false	true	true
+p3	46	Queen of Hearts – Impatient Traveler	queen-of-hearts-impatient-traveler	true	false	true	true
+p3	47	Cinderella – Resourceful Traveler	cinderella-resourceful-traveler	true	false	true	true
+p3	48	Pocahontas – Steadfast Traveler	pocahontas-steadfast-traveler	true	false	true	true
+p3	49	Lenny – Toy Binoculars	lenny-toy-binoculars	true	false	true	true
+p3	50	Zipper – Tiny Helper	zipper-tiny-helper	true	false	true	true
+p3	51	Will o' the Wisp – Forest Spirit	will-o-the-wisp-forest-spirit	true	false	true	true
+p3	52	Dash Parr – Lava Runner	dash-parr-lava-runner	true	false	true	true
+p3	53	Woody – Jungle Guide	woody-jungle-guide	false	true	true	true
+p3	54	Woody – Jungle Guide	woody-jungle-guide	true	false	true	true
+p3	55	Violet Parr – Learning New Powers	violet-parr-learning-new-powers	true	false	true	true
+p3	56	Buzz Lightyear – On the Way	buzz-lightyear-on-the-way	true	false	true	true
+p3	57	Buzz Lightyear – Space Ranger	buzz-lightyear-space-ranger	true	false	true	true
+p3	58	Sulley – The New Boss	sulley-the-new-boss	true	false	true	true
+p3	59	Elsa – Exploring the Unknown	elsa-exploring-the-unknown	true	false	false	true
+p3	60	Woody – Helping a Friend	woody-helping-a-friend	true	false	true	true
+p3	61	Maleficent – Monstrous Dragon	maleficent-monstrous-dragon	false	true	false	true
+p3	62	Maleficent – Monstrous Dragon	maleficent-monstrous-dragon	true	false	false	true
+p3	63	Buzz Lightyear – Space Ranger	buzz-lightyear-space-ranger	true	false	false	true
+p4	1	Donald Duck – Taxi Driver	donald-duck-taxi-driver	true	false	false	true
+p4	7	Daisy Duck – Paranormal Investigator	daisy-duck-paranormal-investigator	false	true	false	true
+p4	8	Daisy Duck – Paranormal Investigator	daisy-duck-paranormal-investigator	true	false	false	true
+p4	9	Morph – Little Imitator	morph-little-imitator	true	false	true	true
+p4	10	Meilin Lee – Lead Vocalist	meilin-lee-lead-vocalist	true	false	true	true
+p4	11	Randall Boggs – Scary Smart	randall-boggs-scary-smart	true	false	true	true
+p4	12	Tigger – Hunny Barbarian	tigger-hunny-barbarian	true	false	true	true
+p4	13	Belle – Always Reading	belle-always-reading	true	false	true	true
+p4	14	If I didn't Have You	if-i-didnt-have-you	true	false	true	true
+p4	15	Rapunzel – Escaping the Tower	rapunzel-escaping-the-tower	false	true	true	true
+p4	16	Rapunzel – Escaping the Tower	rapunzel-escaping-the-tower	true	false	true	true
+p4	17	Minnie Mouse – Urban Visionary	minnie-mouse-urban-visionary	true	false	false	true
+p5	1	Mickey Mouse – Brave Little Prince	mickey-mouse-brave-little-prince	true	false	false	true
+pd1	1	Beast – Snowfield Troublemaker	beast-snowfield-troublemaker	true	false	true	true
+pd1	2	Rapunzel – Ethereal Protector	rapunzel-ethereal-protector	true	false	true	true
+pd1	3	Pocahontas – Guiding the Tribe	pocahontas-guiding-the-tribe	true	false	true	true
+pd1	4	Vixey – Expert Fisher	vixey-expert-fisher	true	false	true	true
+pd1	5	Buzz Lightyear – Providing Cover	buzz-lightyear-providing-cover	true	false	true	true
+pd1	6	Boo – Energetic Child	boo-energetic-child	true	false	true	true
+pd1	7	Merlin – Envisioning the Future	merlin-envisioning-the-future	true	false	true	true
+pd1	8	Maximus – Relentless Stallion	maximus-relentless-stallion	true	false	true	true
+pd1	9	Nick Wilde – Inquisitive Harbormaster	nick-wilde-inquisitive-harbormaster	true	false	false	true
+pd1	10	Merlin – Ink Drop Tinkerer	merlin-ink-drop-tinkerer	true	false	false	true
+pd1	11	Above the Crowd	above-the-crowd	true	false	false	true
+pd1	12	Goofy – Dancing Superstar	goofy-dancing-superstar	true	false	false	true
+pd1	13	Judy Hopps – Day Camp Instructor	judy-hopps-day-camp-instructor	true	false	false	true
+pd1	14	Berlioz – Tiny Rascal	berlioz-tiny-rascal	true	false	false	true
+pd1	15	Pegasus – Searching High and Low	pegasus-searching-high-and-low	true	false	true	true
+pd1	16	With a Few Good Friends	with-a-few-good-friends	true	false	false	true
+pd1	17	The Beanstalk – Onward and Upward	the-beanstalk-onward-and-upward	true	false	false	true
+pd1	18	Sulley – Protective Monster	sulley-protective-monster	true	false	false	true
+pd1	19	Violet Parr – Super Resilient	violet-parr-super-resilient	true	false	false	true
+rph	1	Everyone Knows Juanita	everyone-knows-juanita	true	false	false	true
+rph	2	Tramp – Quick on His Feet	tramp-quick-on-his-feet	true	false	false	true
+rph	3	Arthur – Novice Blacksmith	arthur-novice-blacksmith	true	false	false	true
+rph	4	Minnie Mouse – Urban Visionary	minnie-mouse-urban-visionary	true	false	false	true
+rph	5	Nick Wilde – Providing Backup	nick-wilde-providing-backup	true	false	false	true
+rph	6	Honey Lemon – Testing the Limits	honey-lemon-testing-the-limits	false	true	false	true
+rph	7	Honey Lemon – Testing the Limits	honey-lemon-testing-the-limits	true	false	false	true
+204	5	Hades – King of Olympus	hades-king-of-olympus	true	false	false	true
+204	45	Dumbo – Ninth Wonder of the Universe	dumbo-ninth-wonder-of-the-universe	true	false	false	true
+204	89	Stitch – Covert Agent	stitch-covert-agent	true	false	false	true
+204	118	Mulan – Imperial Soldier	mulan-imperial-soldier	true	false	false	true
+204	142	Mulan – Considerate Diplomat	mulan-considerate-diplomat	true	false	false	true
+204	157	Tinker Bell – Very Clever Fairy	tinker-bell-very-clever-fairy	true	false	false	true
+204	210	Elsa – Snow Queen	elsa-snow-queen	true	false	false	true
