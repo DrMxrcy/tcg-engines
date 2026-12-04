@@ -58,11 +58,11 @@ export const pocahontasGuidingTheTribePD1Promo: CharacterCard = {
           type: "play-card",
           from: "hand",
           cardType: "character",
-          cost: "free",
-          filter: {
-            cardType: "character",
-            maxCost: 1,
+          costRestriction: {
+            comparison: "equal",
+            value: 1,
           },
+          cost: "free",
         },
       },
     },
