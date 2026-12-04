@@ -47,7 +47,7 @@ export const iagoLoudmouthedParrot: CharacterCard = {
         exert: true,
       },
       effect: {
-        duration: "until-start-of-next-turn",
+        duration: "their-next-turn",
         keyword: "Reckless",
         target: "CHOSEN_CHARACTER",
         type: "gain-keyword",
