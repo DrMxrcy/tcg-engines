@@ -1,0 +1,25 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/composed-effect-resolver.ts
+  s_f3fd4aee5da59d::t_17554cc4fc9df1 830-831
+  s_f3fd4aee5da59d::t_d4dd34abd2282c 832-844
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/005/characters/085-anna-diplomatic-queen.ts
+  s_f3fd4aee5da59d::t_6d4345bc8ac54e 72-79,87,100,115-116
+  s_f3fd4aee5da59d::t_5c4f04545d493b 67-71
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/005/characters/085-anna-diplomatic-queen.test.ts
+  s_f3fd4aee5da59d::t_91494c9113ee61 173-218
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "17c3318a6a0c7057d01a979569249260fdce32db",
+  "prompts": {},
+  "sessions": {
+    "s_f3fd4aee5da59d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "00e653a5-4ade-46e1-8a41-64d69e691295",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
