@@ -1,0 +1,30 @@
+.roadmap/plans/012-lorcana-iago-rapunzel-and-gazelle-gain-keyword-restriction-durations-are-wrong-set1-80-set8-101-set6-88.md
+  s_f3fd4aee5da59d::t_492f67b832b7e7 27
+  s_f3fd4aee5da59d::t_8ffcf4b1125d20 35
+  s_f3fd4aee5da59d::t_b9141e2c633753 29
+  s_f3fd4aee5da59d::t_a8b05d8de925da 43-44
+  s_f3fd4aee5da59d::t_fa15ee0534330e 31
+  s_f3fd4aee5da59d::t_607284ad047dc8 6,45-46
+ROADMAP.md
+  s_f3fd4aee5da59d::t_a8b05d8de925da 15,21
+.roadmap/config.json
+  s_f3fd4aee5da59d::t_a8b05d8de925da 265
+.roadmap/notes/2026-12-04-bug12-durations-app-handoff.md
+  s_f3fd4aee5da59d::t_444ad956d55af0 1-14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "bb5f4418243e8614891086d924f777601568d389",
+  "prompts": {},
+  "sessions": {
+    "s_f3fd4aee5da59d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "00e653a5-4ade-46e1-8a41-64d69e691295",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
