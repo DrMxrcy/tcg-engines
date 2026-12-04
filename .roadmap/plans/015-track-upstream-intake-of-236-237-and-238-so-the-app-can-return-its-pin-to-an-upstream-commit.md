@@ -3,7 +3,7 @@ id: 15
 title: Track upstream intake of #236, #237 and #238 so the app can return its pin to an upstream commit
 type: chore
 version: 0.1.0
-status: planned
+status: active
 created: 2026-12-03
 ---
 
@@ -24,10 +24,15 @@ created: 2026-12-03
 - **Fails if:** the check relies on PR state alone instead of reading the sync's files
 
 ## 🚶 Step-by-Step Checklist
-- [ ] Step 1: Record today's state of #235, #236, #237, #238 and fork PR #1 -> target: ruling on this item
-- [ ] Step 2: After each new upstream public sync, re-check the fixes in its files -> target: ruling on this item
+- [x] Step 1: Record today's state of #235, #236, #237, #238 and fork PR #1 -> target: ruling on this item
+  > evidence: gh api issues 235-238 + fork PR 1: all open, none merged; W42/W43 sync trees have 0 Lorcana source changes (git diff). Recorded in ruling. (2026-12-03)
+- [~] Step 2: After each new upstream public sync, re-check the fixes in its files -> target: ruling on this item (waiting until 2026-12-10: next upstream public sync (W44 or a merge of #233/#234): re-check its submodules/lorcana files for the #235-#238 fixes)
 - [ ] Step 3: When every fix is upstream, hand the app owner the pin-back recommendation -> target: ruling on this item
 
 ## Context (app side)
 - Consumer: illumineer.ink, /Users/jp/Desktop/Dev/project-ink. Pin file `.tcg-engines-pin`, source `.tcg-engines-repo`; RULES.md "Moving the pin".
 - Plan #960 (verify every supported card ability), `.roadmap/plans/960-*.md`; handoff `.roadmap/notes/2026-12-03-960-engine-pin-handoff.md`.
+
+## ⚖️ Rulings
+
+- **Ruling (2026-12-03, claude):** State 2026-12-04 (gh api, read-only): #235 issue OPEN (scry planner; fix in fork stack febf86cc6); #236 PR OPEN, unmerged (Jafar - Lamp Thief), last update 2026-11-17; #237 PR OPEN, unmerged (Pack Rush options), 2026-11-17; #238 issue OPEN (Dodge!/damage moves), 2026-11-26; fork PR DrMxrcy#1 OPEN. Upstream syncs after W41: W42 #233 and W43 #234, both OPEN and unmerged; their trees carry no Lorcana source change (CHORE-13), so none of these fixes is in upstream yet. Last merged sync: W41 #232 (6de59de1c). Fixes found 2026-12-03/04 (BUG-5..29, branches local) are not upstream either and need owner OK to post.

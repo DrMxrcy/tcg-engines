@@ -12,7 +12,7 @@
 
 ## 📊 Versions
 
-### [ ] v0.1.0 — 83%
+### [ ] v0.1.0 — 85%
 - [x] **#5 Lorcana: once-per-turn triggers are queued and resolve with no effect (group C, 4 card tests)** `bug` — 100% ([plan](.roadmap/plans/005-lorcana-once-per-turn-triggers-are-queued-and-resolve-with-no-effect-group-c-4-card-tests.md))
 - [x] **#19 Lorcana: multi-card filtered scries may still stall the automated planner after the #235 fix (Abby Park, Fred, Belle, Mama Imelda, Roxanne)** `bug` — 100% ([plan](.roadmap/plans/019-lorcana-multi-card-filtered-scries-may-still-stall-the-automated-planner-after-the-235-fix-abby-park-fred-belle-mama.md))
 - [x] **#10 Lorcana: optional pay-cost inside a trigger cannot be paid with an ink drop (Arthur - Novice Blacksmith set14-185 and kin)** `bug` — 100% ([plan](.roadmap/plans/010-lorcana-optional-pay-cost-inside-a-trigger-cannot-be-paid-with-an-ink-drop-arthur-novice-blacksmith-set14-185-and-kin.md))
@@ -33,7 +33,7 @@
 - [x] **#7 Lorcana engine suite: 2 tests new at 6de59de1 fail** `bug` — 100% ([plan](.roadmap/plans/007-lorcana-engine-suite-2-tests-new-at-6de59de1-fail.md))
 - [x] **#13 Review upstream public syncs 2026-W42 (#233) and W43 (#234) for Lorcana changes before the next rebase** `chore` — 100% ([plan](.roadmap/plans/013-review-upstream-public-syncs-2026-w42-233-and-w43-234-for-lorcana-changes-before-the-next-rebase.md))
 - [ ] **#14 Post the Ambush! upstream issue (blocked on owner OK)** `chore` — 0% (+1 waiting) ([plan](.roadmap/plans/014-post-the-ambush-upstream-issue-blocked-on-owner-ok.md))
-- [ ] **#15 Track upstream intake of #236, #237 and #238 so the app can return its pin to an upstream commit** `chore` — 0% ([plan](.roadmap/plans/015-track-upstream-intake-of-236-237-and-238-so-the-app-can-return-its-pin-to-an-upstream-commit.md))
+- [ ] **#15 Track upstream intake of #236, #237 and #238 so the app can return its pin to an upstream commit** `chore` — 33% (+1 waiting) ([plan](.roadmap/plans/015-track-upstream-intake-of-236-237-and-238-so-the-app-can-return-its-pin-to-an-upstream-commit.md))
 - [x] **#1 Lorcana: Ambush! deals the exerted character's strength, not the chosen target's** `bug` — 100% ([plan](.roadmap/plans/001-lorcana-ambush-deals-the-exerted-character-s-strength-not-the-chosen-target-s.md))
 - [x] **#2 Lorcana: automated scry planner reads the bottom of the deck (upstream #235)** `bug` — 100% ([plan](.roadmap/plans/002-lorcana-automated-scry-planner-reads-the-bottom-of-the-deck-upstream-235.md))
 - [x] **#16 Lorcana: Dodge! asks Ward and Evasive as two choices and damage moves offer the wrong side (upstream issue #238, fork PR #1)** `bug` — 100% ([plan](.roadmap/plans/016-lorcana-dodge-asks-ward-and-evasive-as-two-choices-and-damage-moves-offer-the-wrong-side-upstream-issue-238-fork-pr-1.md))
