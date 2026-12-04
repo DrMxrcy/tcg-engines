@@ -3,7 +3,7 @@ id: 29
 title: Lorcana: Alma - Accepting Grandmother triggers once per singer under Sing Together, printed text says one or more of your characters (set8-034, also Pepa set7-037)
 type: bug
 version: 0.1.0
-status: active
+status: done
 created: 2026-12-03
 ---
 
@@ -21,13 +21,19 @@ created: 2026-12-03
 
 ## ✅ Acceptance
 - **Passes when:** the repro steps above no longer reproduce the symptom
+  > accepted: 2026-12-03 e135ce19d: Sing Together with 2 singers queues 1 THE MIRACLE IS YOU and readies both singers
 - **Passes when:** the regression test fails on the old code and passes on the fix
+  > accepted: 2026-12-03 Alma Sing Together test fails on 6de59de1c (12 pass 1 fail), passes on fix (13 pass 0 fail)
 - **Passes when:** Lorcana card suite and engine suite (bun) show no new failure beyond the baseline (29 card + 2 engine named; 36/2 in this environment)
+  > accepted: 2026-12-03 cards 10538 pass / 35 fail (baseline minus the Alma failure), engine 1371 / 2; 0 new failures
 - **Passes when:** "whenever one of your characters sings" triggers (Isabela, Dolores, Antonio) still trigger per singer, and Alma's once-per-turn still holds
+  > accepted: 2026-12-03 Isabela, Dolores, Antonio tests pass unchanged (no once-per-song, dedupe not applied); Alma "only triggers once per turn" passes
 - **Fails if:** a previously green card or engine test goes red
 
 ## 🛠️ Checklist
 - [x] Step 1: Write a reproduction test
   > evidence: regression test: existing 008/034 Alma "readies all singers when multiple characters sing together" (one of the 29 baseline failures; expected bag 1, received 2) fails on 6de59de1c: Madrigal sing tests 12 pass 1 fail (hp bun). Branch fix/lorcana-one-or-more-singers-once-per-song e135ce19d. (2026-12-03)
-- [ ] Step 2: Apply the fix
-- [ ] Step 3: Verify suite is green
+- [x] Step 2: Apply the fix
+  > evidence: e135ce19d: sing triggers marked once-per-song dedupe per (source, ability, song) in finalizeResolutionBoundary (uses the declared deduplicatedSingBatches); usage key stays turn-wide when a per-turn limit is also present; Alma gets once-per-song. hp: Madrigal sing tests 13 pass 0 fail (Alma, Pepa, Antonio, Isabela, Dolores); engine + cards check-types 0; vp lint/fmt clean; stack apply-check passes. Review: verifier (sonnet, fresh context) CONFIRMED. (2026-12-03)
+- [x] Step 3: Verify suite is green
+  > evidence: hp bun suites on e135ce19d: cards 10538 pass / 35 fail, engine 1371 / 2; comm vs baseline: 0 new, 1 gone (the Alma Sing Together test). (2026-12-03)
