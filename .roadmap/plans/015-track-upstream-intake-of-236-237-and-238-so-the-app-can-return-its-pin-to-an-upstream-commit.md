@@ -36,3 +36,4 @@ created: 2026-12-03
 ## ⚖️ Rulings
 
 - **Ruling (2026-12-03, claude):** State 2026-12-04 (gh api, read-only): #235 issue OPEN (scry planner; fix in fork stack febf86cc6); #236 PR OPEN, unmerged (Jafar - Lamp Thief), last update 2026-11-17; #237 PR OPEN, unmerged (Pack Rush options), 2026-11-17; #238 issue OPEN (Dodge!/damage moves), 2026-11-26; fork PR DrMxrcy#1 OPEN. Upstream syncs after W41: W42 #233 and W43 #234, both OPEN and unmerged; their trees carry no Lorcana source change (CHORE-13), so none of these fixes is in upstream yet. Last merged sync: W41 #232 (6de59de1c). Fixes found 2026-12-03/04 (BUG-5..29, branches local) are not upstream either and need owner OK to post.
+- **Ruling (2026-12-04, claude):** 2026-12-04: also track upstream issues #240 (Ambush!, fix branch fix/lorcana-ambush-exerted-strength) and #241 (seat guard question). No new public sync since W43 (#234, open).

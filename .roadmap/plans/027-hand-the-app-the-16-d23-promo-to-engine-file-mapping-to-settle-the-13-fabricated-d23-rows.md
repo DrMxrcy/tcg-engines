@@ -39,7 +39,9 @@ created: 2026-12-03
 
 ## ✅ Acceptance
 - **Passes when:** the table is checked against `data/inputs/lorcast-input.json` (set D23, 16 cards) and sent to the app owner
+  > accepted: 2026-12-04 16/16 D23 checked against dlpromos.ink and Mushu Report (Lorcast snapshot not in this clone); mapping note handed to the owner
 - **Passes when:** the app owner records which of the 13 app rows map to which engine file, or that none do
+  > accepted: 2026-12-04 owner (delegated) recorded: none of the 13 rows maps to an engine file
 - **Fails if:** a mapping is guessed from names alone
 
 ## 🚶 Step-by-Step Checklist
@@ -52,3 +54,7 @@ created: 2026-12-03
 ## Context (app side)
 - Consumer: illumineer.ink, /Users/jp/Desktop/Dev/project-ink. Pin file `.tcg-engines-pin`, source `.tcg-engines-repo`; RULES.md "Moving the pin".
 - Plan #960 (verify every supported card ability), `.roadmap/plans/960-*.md`; handoff `.roadmap/notes/2026-12-03-960-engine-pin-handoff.md`.
+
+## ⚖️ Rulings
+
+- **Ruling (2026-12-04, owner):** Owner delegated the call on 2026-12-04 ("whatever you think"). Decision: none of the app's 13 D23-2022/D23-2024 rows maps to a specific engine file; their names are invented. The sets correspond only by product and count to the D23 Expo 2022 (P1 #1-7) and Expo 2024 (D23 #1-6) collector sets. The app deletes the 13 rows under its BUG-316 (script remove-fabricated-d23-promos.ts); real printings come from its normal promo import. No engine change.
