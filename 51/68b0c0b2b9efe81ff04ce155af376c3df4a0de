@@ -1,0 +1,32 @@
+.roadmap/plans/025-promo-printings-with-no-engine-file-of-their-own-22-across-p1-p2-c2-and-p4-plus-4-challenge-promos-numbered-differently.md
+  s_f3fd4aee5da59d::t_f2086e02792742 26
+  s_f3fd4aee5da59d::t_2d207cf03aca5a 32-33
+  s_f3fd4aee5da59d::t_5ad10d9d07e9b7 24
+  s_f3fd4aee5da59d::t_fa437eb8dfa490 6,34-35,44
+.roadmap/config.json
+  s_f3fd4aee5da59d::t_2d207cf03aca5a 266
+.roadmap/plans/027-hand-the-app-the-16-d23-promo-to-engine-file-mapping-to-settle-the-13-fabricated-d23-rows.md
+  s_f3fd4aee5da59d::t_3deb0c4fd3822d 48-49
+  s_f3fd4aee5da59d::t_d0a45e0fec28c6 50
+ROADMAP.md
+  s_f3fd4aee5da59d::t_d0a45e0fec28c6 28
+  s_f3fd4aee5da59d::t_3deb0c4fd3822d 15,26
+CHANGELOG.internal.md
+  s_f3fd4aee5da59d::t_46d854cfab0801 14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "5168b0c0b2b9efe81ff04ce155af376c3df4a0de",
+  "prompts": {},
+  "sessions": {
+    "s_f3fd4aee5da59d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "00e653a5-4ade-46e1-8a41-64d69e691295",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
