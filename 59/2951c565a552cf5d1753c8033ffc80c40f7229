@@ -1,0 +1,30 @@
+ROADMAP.md
+  s_f3fd4aee5da59d::t_ccd4a1b1bfbd78 15,19
+.roadmap/plans/009-lorcana-gigi-best-in-snow-lost-her-printed-alert-keyword-set11-189.md
+  s_f3fd4aee5da59d::t_2335309d40f3d8 24,26
+  s_f3fd4aee5da59d::t_a063766cf26054 28
+  s_f3fd4aee5da59d::t_6700b5cce78f7e 32
+  s_f3fd4aee5da59d::t_ccd4a1b1bfbd78 6,42-43
+  s_f3fd4aee5da59d::t_70f4445009ca0e 40-41
+.roadmap/notes/2026-12-04-bug9-gigi-alert-app-handoff.md
+  s_f3fd4aee5da59d::t_9255836a1bdb58 1-15
+  s_f3fd4aee5da59d::t_3d555fa6e4aaa3 16
+.roadmap/config.json
+  s_f3fd4aee5da59d::t_70f4445009ca0e 265
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "592951c565a552cf5d1753c8033ffc80c40f7229",
+  "prompts": {},
+  "sessions": {
+    "s_f3fd4aee5da59d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "00e653a5-4ade-46e1-8a41-64d69e691295",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
