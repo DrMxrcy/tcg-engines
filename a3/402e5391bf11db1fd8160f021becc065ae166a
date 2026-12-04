@@ -1,0 +1,24 @@
+.roadmap/plans/015-track-upstream-intake-of-236-237-and-238-so-the-app-can-return-its-pin-to-an-upstream-commit.md
+  s_f3fd4aee5da59d::t_5fceaf01e22cb2 35-38
+  s_f3fd4aee5da59d::t_e79be44938e6b1 6,27-29
+.roadmap/config.json
+  s_f3fd4aee5da59d::t_9e86b7090d736e 256
+ROADMAP.md
+  s_f3fd4aee5da59d::t_54a5369ba482af 15,36
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "a3402e5391bf11db1fd8160f021becc065ae166a",
+  "prompts": {},
+  "sessions": {
+    "s_f3fd4aee5da59d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "00e653a5-4ade-46e1-8a41-64d69e691295",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
