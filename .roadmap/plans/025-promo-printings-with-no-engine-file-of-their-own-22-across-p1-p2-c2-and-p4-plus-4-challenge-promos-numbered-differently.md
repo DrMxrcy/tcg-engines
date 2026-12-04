@@ -27,7 +27,7 @@ created: 2026-12-03
 ## 🚶 Step-by-Step Checklist
 - [x] Step 1: Re-run the printing-key comparison and confirm each entry above (separate numbering mismatches from missing printings) -> target: scratch scan, record in plan
   > evidence: dlpromos.ink snapshot vs engine promo files (set prefix + collector number): 291 printings, 181 matched, 110 missing (106 reprints, 4 new cards). Per-printing list: .roadmap/notes/promo-sources/dlpromos-2026-12-04.tsv; summary README.md there. (2026-12-03)
-- [ ] Step 2: Ask the app owner whether the engine needs promo printings, or name resolution is enough -> target: ruling on this item
+- [~] Step 2: Ask the app owner whether the engine needs promo printings, or name resolution is enough -> target: ruling on this item (waiting on: owner; since: 2026-12-03: does the engine need the 106 missing promo printings as files, or is name resolution through the base card enough?)
 - [ ] Step 3: Add the wanted printings and run item 28's test -> target: lorcana-cards/src/cards
 
 ## Context (app side)
