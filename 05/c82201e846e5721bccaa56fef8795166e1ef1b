@@ -1,0 +1,31 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/011/characters/189-gigi-best-in-snow.test.ts
+  s_f3fd4aee5da59d::t_e44d9ed45fa879 42-52
+  s_f3fd4aee5da59d::t_c13a588b7739fc 2-6,39-41,53-89
+  s_58d408d5bc3233::t_c6427a0e9684ed 90
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/011/characters/189-gigi-best-in-snow.ts
+  s_f3fd4aee5da59d::t_ca7c1b0ab59822 2,49
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "05c82201e846e5721bccaa56fef8795166e1ef1b",
+  "prompts": {},
+  "sessions": {
+    "s_58d408d5bc3233": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "24667108-0bd6-4207-bfde-d02910623c73",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    },
+    "s_f3fd4aee5da59d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "00e653a5-4ade-46e1-8a41-64d69e691295",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
