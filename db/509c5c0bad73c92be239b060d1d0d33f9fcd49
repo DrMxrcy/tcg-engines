@@ -1,0 +1,23 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/013/characters/093-mother-gothel-evil-as-ever.test.ts
+  s_f3fd4aee5da59d::t_5e87fa1fe0a913 132,136
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/002/characters/077-donald-duck-perfect-gentleman.test.ts
+  s_f3fd4aee5da59d::t_c0dd44fe56b0d6 215-218
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/013/characters/113-carl-fredricksen-on-the-move.test.ts
+  s_f3fd4aee5da59d::t_eaf1086d661f52 118
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "db509c5c0bad73c92be239b060d1d0d33f9fcd49",
+  "prompts": {},
+  "sessions": {
+    "s_f3fd4aee5da59d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "00e653a5-4ade-46e1-8a41-64d69e691295",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
