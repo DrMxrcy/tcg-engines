@@ -43,3 +43,7 @@ created: 2026-12-03
   > evidence: per app handoff 2026-12-03 and the commit/draft (not re-run in this setup): card suite de7debda 10474 pass / 31 fail before, 10476 pass / 29 fail after (only the 2 new Ambush cases changed); engine 1390 pass / 2 fail both; tsc --noEmit, vp fmt --check, vp lint clean on both packages; commit ad53549455a4b08a7024ab435f331a8ce61d852b (2026-12-03)
 - [x] Step 3: Verify suite is green
   > evidence: per app handoff 2026-12-03 and the commit/draft (not re-run in this setup): card suite de7debda 10474 pass / 31 fail before, 10476 pass / 29 fail after (only the 2 new Ambush cases changed); engine 1390 pass / 2 fail both; tsc --noEmit, vp fmt --check, vp lint clean on both packages; commit ad53549455a4b08a7024ab435f331a8ce61d852b (2026-12-03)
+
+## ⚖️ Rulings
+
+- **Ruling (2026-12-04, claude):** Ambush! issue posted upstream: https://github.com/TheCardGoat/tcg-engines/issues/240 (clean fix branch fix/lorcana-ambush-exerted-strength 03ff2a0a4 on the fork).
