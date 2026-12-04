@@ -3,7 +3,7 @@ id: 8
 title: Lorcana: Leaning Tower of Cheese-a gives Ward at four or more copies, ruling says exactly four (set14-101)
 type: bug
 version: 0.1.0
-status: planned
+status: active
 created: 2026-12-03
 ---
 
@@ -31,6 +31,11 @@ created: 2026-12-03
 - Plan #960 (verify every supported card ability), `.roadmap/plans/960-*.md`; handoff `.roadmap/notes/2026-12-03-960-engine-pin-handoff.md`.
 
 ## 🛠️ Checklist
-- [ ] Step 1: Write a reproduction test -> target: 014/items/101-leaning-tower-of-cheese-a.test.ts
+- [x] Step 1: Write a reproduction test -> target: 014/items/101-leaning-tower-of-cheese-a.test.ts
+  > evidence: fix/lorcana-leaning-tower-exactly-four 6a1ba8de8: five-copy tests updated to the ruling fail on 6de59de1c (15 pass 2 fail, hp bun) (2026-12-03)
 - [ ] Step 2: Apply the fix on a branch cut from upstream main -> target: 014/items/101-leaning-tower-of-cheese-a.ts
 - [ ] Step 3: Verify: Lorcana card suite and engine suite (bun) show no failure beyond the 29 + 2 already named
+
+## ⚖️ Rulings
+
+- **Ruling (2026-12-03, claude):** Rule source: Set 14 ruling quoted in the app note .roadmap/notes/2026-11-11-sweep-3/rules-set14.md: Leaning Tower of Cheese-a with more than 4 copies in play: "No. You must have exactly 4 copies". Two upstream tests asserted Ward at five copies; they encode the wrong rule and are updated with the fix (not a regression).
