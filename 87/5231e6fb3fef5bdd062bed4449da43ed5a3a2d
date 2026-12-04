@@ -1,0 +1,29 @@
+.roadmap/config.json
+  s_f3fd4aee5da59d::t_97fdc85a9b330e 256
+ROADMAP.md
+  s_f3fd4aee5da59d::t_4d70a89721422b 15,27
+.roadmap/plans/028-promo-definitions-assert-each-promo-equals-its-base-card-and-remove-18-cosmetic-drifts-163-of-182-promo-files-have-no.md
+  s_f3fd4aee5da59d::t_7ba94fb1da7048 26
+  s_f3fd4aee5da59d::t_8a73d4ec651340 28
+  s_f3fd4aee5da59d::t_4d70a89721422b 6,36-37
+  s_f3fd4aee5da59d::t_507a991c54e543 24
+  s_f3fd4aee5da59d::t_97fdc85a9b330e 34-35
+CHANGELOG.internal.md
+  s_f3fd4aee5da59d::t_4d70a89721422b 37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "875231e6fb3fef5bdd062bed4449da43ed5a3a2d",
+  "prompts": {},
+  "sessions": {
+    "s_f3fd4aee5da59d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "00e653a5-4ade-46e1-8a41-64d69e691295",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
