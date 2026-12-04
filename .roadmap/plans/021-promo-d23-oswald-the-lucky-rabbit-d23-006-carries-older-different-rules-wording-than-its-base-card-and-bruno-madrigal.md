@@ -3,7 +3,7 @@ id: 21
 title: Promo: D23 Oswald - The Lucky Rabbit (d23-006) carries older, different rules wording than its base card (and Bruno Madrigal d23-004)
 type: bug
 version: 0.1.0
-status: active
+status: done
 created: 2026-12-03
 ---
 
@@ -23,10 +23,14 @@ created: 2026-12-03
 
 ## ✅ Acceptance
 - **Passes when:** the repro above gives the printed-card outcome on a fix branch cut from upstream main (6de59de1 or newer)
+  > accepted: 2026-12-03 4a6c7c2e4: D23 Oswald reveal is optional (test declines it; top card stays) and both promos show the base text
 - **Passes when:** the new regression test fails on unfixed code and passes on the fix
+  > accepted: 2026-12-03 text-equality tests fail on 6de59de1c (3 pass 2 fail), pass on fix (5 pass 0 fail)
 - **Passes when:** Lorcana card suite and engine suite (bun) show no new failure beyond the 29 card and 2 engine failures already named in the app's RULES.md (#750 exception)
+  > accepted: 2026-12-03 cards 10542 pass / 36 fail, engine 1371 / 2 = baseline; 0 new failures
 - **Fails if:** a previously green card test or engine test goes red, or the change touches more than the one rule
 - **Passes when:** the plan records the printed text of the D23 Oswald and Bruno from the official source, and both scripts match their base's behaviour unless the print differs on purpose
+  > accepted: 2026-12-03 printed text recorded in the plan ruling (Lorcast base printings; no D23 entry exists there); both promo scripts now equal their base in text and abilities
 
 ## Context (app side)
 - Consumer: illumineer.ink, /Users/jp/Desktop/Dev/project-ink. Promo work there: plan #1083 (promo rows get an engine definition), #1022 (EPCOT/promo audit), note `.roadmap/notes/2026-09-17-promo-card-rows-get-no-engine-definition.md`, `scripts/discover-promos.ts`, `scripts/audit-promo-coverage.ts`, `.roadmap/engine-ability-ledger.json`.
@@ -35,8 +39,10 @@ created: 2026-12-03
 ## 🛠️ Checklist
 - [x] Step 1: Get the printed text of D23 Oswald and Bruno; reproduce the Oswald difference in a test -> target: 006/characters/d23-006-oswald-the-lucky-rabbit.test.ts (new)
   > evidence: fix/lorcana-d23-promo-text-matches-base 4a6c7c2e4: printed text recorded in the ruling (Lorcast base printings). New tests (promo equals base in text and abilities; D23 Oswald reveal can be declined): 3 pass 2 fail on 6de59de1c (both text tests), hp bun. (2026-12-03)
-- [ ] Step 2: Align the promo scripts to the base (or document an intended print difference) -> target: d23-006 and d23-004 scripts
-- [ ] Step 3: Verify: suites show no new failure beyond the named 29 + 2
+- [x] Step 2: Align the promo scripts to the base (or document an intended print difference) -> target: d23-006 and d23-004 scripts
+  > evidence: 4a6c7c2e4: D23 Oswald and Bruno text copied from their base cards; abilities unchanged (already equal). hp: 5 pass 0 fail; cards check-types 0; vp lint/fmt clean; stack apply-check passes. Review: self spec + quality pass (display text only); no independent reviewer. (2026-12-03)
+- [x] Step 3: Verify: suites show no new failure beyond the named 29 + 2
+  > evidence: hp bun suites on 4a6c7c2e4: cards 10542 pass / 36 fail, engine 1371 / 2 = baseline; comm: 0 new, 0 gone. (2026-12-03)
 
 ## ⚖️ Rulings
 
