@@ -827,16 +827,21 @@ function resolvePayCostEffect(
     return RESOLVED_ACTION_EFFECT;
   }
 
-  const nestedSelectionContext = buildResolutionSelectionContext({
-    origin: "pending-effect",
-    requestId: "pay-cost:preview",
-    sourceCardId: cardPlayed.cardId,
-    chooserId: actorId,
-    cardPlayed,
-    effect: effect.effect,
-    resolutionInput,
-    ctx,
-  });
+  // "Pay N {I} to choose one:" - the mode is chosen after the cost is paid
+  // (CR 6.1.5.1), so one mode having nothing to choose never waives the cost.
+  const nestedSelectionContext =
+    isChoiceLikeEffect(effect.effect) || isOrLikeEffect(effect.effect)
+      ? undefined
+      : buildResolutionSelectionContext({
+          origin: "pending-effect",
+          requestId: "pay-cost:preview",
+          sourceCardId: cardPlayed.cardId,
+          chooserId: actorId,
+          cardPlayed,
+          effect: effect.effect,
+          resolutionInput,
+          ctx,
+        });
   if (
     nestedSelectionContext &&
     (nestedSelectionContext.kind === "target-selection" ||
