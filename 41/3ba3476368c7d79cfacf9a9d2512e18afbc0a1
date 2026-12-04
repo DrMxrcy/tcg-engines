@@ -1,0 +1,19 @@
+.roadmap/notes/2026-12-04-app-stack-handoff.md
+  s_f3fd4aee5da59d::t_4271f6dfaee527 1-28
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "413ba3476368c7d79cfacf9a9d2512e18afbc0a1",
+  "prompts": {},
+  "sessions": {
+    "s_f3fd4aee5da59d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "00e653a5-4ade-46e1-8a41-64d69e691295",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
