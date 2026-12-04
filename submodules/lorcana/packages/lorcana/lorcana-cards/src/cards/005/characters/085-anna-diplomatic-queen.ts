@@ -64,19 +64,19 @@ export const annaDiplomaticQueen: CharacterCard = {
         type: "optional",
         chooser: "CONTROLLER",
         effect: {
-          type: "choice",
-          optionLabels: [
-            "Each opponent chooses and discards a card.",
-            "Chosen character gets +2 strength this turn.",
-            "Banish chosen damaged character.",
-          ],
-          options: [
-            {
-              type: "pay-cost",
-              cost: {
-                ink: 2,
-              },
-              effect: {
+          type: "pay-cost",
+          cost: {
+            ink: 2,
+          },
+          effect: {
+            type: "choice",
+            optionLabels: [
+              "Each opponent chooses and discards a card.",
+              "Chosen character gets +2 strength this turn.",
+              "Banish chosen damaged character.",
+            ],
+            options: [
+              {
                 type: "discard",
                 from: "hand",
                 amount: 1,
@@ -84,13 +84,7 @@ export const annaDiplomaticQueen: CharacterCard = {
                 chosenBy: "opponent",
                 target: "OPPONENT",
               },
-            },
-            {
-              type: "pay-cost",
-              cost: {
-                ink: 2,
-              },
-              effect: {
+              {
                 type: "modify-stat",
                 stat: "strength",
                 modifier: 2,
@@ -103,13 +97,7 @@ export const annaDiplomaticQueen: CharacterCard = {
                   cardTypes: ["character"],
                 },
               },
-            },
-            {
-              type: "pay-cost",
-              cost: {
-                ink: 2,
-              },
-              effect: {
+              {
                 type: "banish",
                 target: {
                   selector: "chosen",
@@ -124,8 +112,8 @@ export const annaDiplomaticQueen: CharacterCard = {
                   ],
                 },
               },
-            },
-          ],
+            ],
+          },
         },
       },
     },

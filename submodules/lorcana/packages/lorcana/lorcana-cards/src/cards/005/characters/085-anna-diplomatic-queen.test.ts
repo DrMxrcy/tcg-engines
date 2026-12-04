@@ -170,3 +170,75 @@ describe("Anna - Diplomatic Queen", () => {
     });
   });
 });
+
+// CR 6.1.5.1: "[A] to [B]" - [A] (pay 2 {I}) is paid as the effect resolves,
+// then [B] (choose one). The cost does not depend on the chosen mode.
+describe("Anna - Diplomatic Queen: ROYAL RESOLUTION pays before the choice", () => {
+  it("the discard mode against an empty opposing hand still costs 2 {I}", () => {
+    const game = LorcanaMultiplayerTestEngine.createWithFixture(
+      { inkwell: annaDiplomaticQueen.cost + 2, hand: [annaDiplomaticQueen], deck: 2 },
+      { deck: 2 },
+    );
+
+    expect(game.asPlayerOne().playCard(annaDiplomaticQueen)).toBeSuccessfulCommand();
+    expect(game.asServer().getAvailableInk("player_one")).toBe(2);
+    game
+      .asPlayerOne()
+      .resolvePendingByCard(annaDiplomaticQueen, { resolveOptional: true, choiceIndex: 0 });
+
+    expect(game.asServer().getAvailableInk("player_one")).toBe(0);
+    expect(game.asPlayerOne().getBagCount()).toBe(0);
+  });
+
+  it("accepting first, then choosing the mode, pays once", () => {
+    const game = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        inkwell: annaDiplomaticQueen.cost + 3,
+        hand: [annaDiplomaticQueen],
+        play: [targetCharacter],
+        deck: 2,
+      },
+      { deck: 2 },
+    );
+    const baseStrength = game.asPlayerOne().getCardStrength(targetCharacter);
+
+    expect(game.asPlayerOne().playCard(annaDiplomaticQueen)).toBeSuccessfulCommand();
+    expect(
+      game.asPlayerOne().resolvePendingByCard(annaDiplomaticQueen, { resolveOptional: true }),
+    ).toBeSuccessfulCommand();
+    expect(game.asServer().getAvailableInk("player_one")).toBe(1);
+    expect(game.asPlayerOne().resolveNextPending({ choiceIndex: 1 })).toBeSuccessfulCommand();
+    expect(
+      game.asPlayerOne().resolveNextPending({ targets: [targetCharacter] }),
+    ).toBeSuccessfulCommand();
+
+    expect(game.asPlayerOne().getCardStrength(targetCharacter)).toBe(baseStrength + 2);
+    expect(game.asServer().getAvailableInk("player_one")).toBe(1);
+  });
+
+  it("the strength mode spends exactly 2 {I}", () => {
+    const game = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        inkwell: annaDiplomaticQueen.cost + 3,
+        hand: [annaDiplomaticQueen],
+        play: [targetCharacter],
+        deck: 2,
+      },
+      { deck: 2 },
+    );
+    const baseStrength = game.asPlayerOne().getCardStrength(targetCharacter);
+
+    expect(game.asPlayerOne().playCard(annaDiplomaticQueen)).toBeSuccessfulCommand();
+    expect(
+      game
+        .asPlayerOne()
+        .resolvePendingByCard(annaDiplomaticQueen, { resolveOptional: true, choiceIndex: 1 }),
+    ).toBeSuccessfulCommand();
+    expect(
+      game.asPlayerOne().resolveNextPending({ targets: [targetCharacter] }),
+    ).toBeSuccessfulCommand();
+
+    expect(game.asPlayerOne().getCardStrength(targetCharacter)).toBe(baseStrength + 2);
+    expect(game.asServer().getAvailableInk("player_one")).toBe(1);
+  });
+});
