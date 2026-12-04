@@ -1,0 +1,38 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/006/characters/041-juju-mama-odies-companion.test.ts
+  s_f3fd4aee5da59d::t_77618961a8978e 2
+  s_f3fd4aee5da59d::t_a02a75b237d6c7 62,67
+  s_f3fd4aee5da59d::t_460b00e8062412 50
+  s_f3fd4aee5da59d::t_cfd93c4cc344c0 7-16
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/009/characters/040-belle-accomplished-mystic.test.ts
+  s_f3fd4aee5da59d::t_e6fe100d91108d 68
+  s_f3fd4aee5da59d::t_b66135165d659f 64
+  s_f3fd4aee5da59d::t_2442a4c9f78105 2-3
+  s_f3fd4aee5da59d::t_77b7819f5d9280 7-16
+  s_f3fd4aee5da59d::t_5456eeed8aeae2 51
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/002/characters/023-snow-white-lost-in-the-forest.test.ts
+  s_f3fd4aee5da59d::t_97f39b2751b558 36-37
+  s_f3fd4aee5da59d::t_44ae2d0dc78feb 2
+  s_f3fd4aee5da59d::t_453d32ef93a031 19,42
+  s_f3fd4aee5da59d::t_ce0be8c006e668 33
+  s_f3fd4aee5da59d::t_1f9e3a740dc127 61-62
+  s_f3fd4aee5da59d::t_33eba58fdcf29b 24,47
+  s_f3fd4aee5da59d::t_c7384dd903e86a 6-15
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/004/characters/157-transformed-chef-castle-stove.test.ts
+  s_f3fd4aee5da59d::t_248277e0115967 10-12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d6ddd6f98b92c5d5521cae8295728092259a1fc2",
+  "prompts": {},
+  "sessions": {
+    "s_f3fd4aee5da59d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "00e653a5-4ade-46e1-8a41-64d69e691295",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
