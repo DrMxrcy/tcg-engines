@@ -3,7 +3,7 @@ id: 11
 title: Lorcana: Anna - Diplomatic Queen pays 2 ink per mode, so the discard mode is free against an empty hand (set5-85)
 type: bug
 version: 0.1.0
-status: planned
+status: active
 created: 2026-12-03
 ---
 
@@ -31,6 +31,7 @@ created: 2026-12-03
 - Plan #960 (verify every supported card ability), `.roadmap/plans/960-*.md`; handoff `.roadmap/notes/2026-12-03-960-engine-pin-handoff.md`.
 
 ## 🛠️ Checklist
-- [ ] Step 1: Write a reproduction test -> target: 005/characters/085-anna-diplomatic-queen.test.ts
+- [x] Step 1: Write a reproduction test -> target: 005/characters/085-anna-diplomatic-queen.test.ts
+  > evidence: fix/lorcana-anna-pay-before-choice 17c3318a6: test "the discard mode against an empty opposing hand still costs 2 {I}" fails on 6de59de1c (6 pass 1 fail, hp bun; ink stays 2) (2026-12-03)
 - [ ] Step 2: Apply the fix on a branch cut from upstream main -> target: 005/characters/085-anna-diplomatic-queen.ts or composed-effect-resolver.ts
 - [ ] Step 3: Verify: Lorcana card suite and engine suite (bun) show no failure beyond the 29 + 2 already named
