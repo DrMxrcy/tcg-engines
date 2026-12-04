@@ -1007,10 +1007,18 @@ function validatePendingEffectParams(
     const optionalEffect = pendingEffect.effect as Record<string, unknown> | null | undefined;
     const innerEffect = optionalEffect?.effect;
     if (innerEffect) {
-      const innerRecord = innerEffect as { type?: unknown; chosen?: unknown };
+      const innerRecord = innerEffect as {
+        type?: unknown;
+        chosen?: unknown;
+        chosenBy?: unknown;
+      };
+      // "of your choice" (chosenBy: "you") hands the choice of another
+      // player's card to the controller; only otherwise must the chooser pick
+      // from their own hand.
       if (
         innerRecord.type === "discard" &&
         innerRecord.chosen === true &&
+        innerRecord.chosenBy !== "you" &&
         normalizeResolveEffectTargets(normalizedTargets).some(
           (id) =>
             ctx.framework.zones.getCardOwner(id as CardInstanceId) !== pendingEffect.chooserId,
