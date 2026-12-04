@@ -1,0 +1,23 @@
+.roadmap/notes/2026-12-04-bug23-moana-vaiana-not-a-bug.md
+  s_f3fd4aee5da59d::t_0c5b73f5f2e6e7 1-21
+.roadmap/notes/2026-12-03-lorcana-rules-does-vaiana-adventurer-of-land-and-sea-p2-026-en-own-printing-count-as-moana-for-name-effects-and-the-4.md
+  s_f3fd4aee5da59d::t_269b3f0702ec51 1-3
+ROADMAP.md
+  s_f3fd4aee5da59d::t_269b3f0702ec51 4-5,15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "08f1c425c5dee3203f3e8130a8b8d4ec49a65e24",
+  "prompts": {},
+  "sessions": {
+    "s_f3fd4aee5da59d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "00e653a5-4ade-46e1-8a41-64d69e691295",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
