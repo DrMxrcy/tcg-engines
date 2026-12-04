@@ -18,7 +18,8 @@ describe("Heart of Te Fiti", () => {
   it("puts the top card of your deck into your inkwell facedown and exerted", () => {
     const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
       inkwell: 2,
-      deck: [topDeckCard, secondDeckCard],
+      // Deck fixtures list cards bottom-first: the last entry is the top card.
+      deck: [secondDeckCard, topDeckCard],
       play: [heartOfTeFiti],
     });
     const topDeckId = testEngine.findCardInstanceId(topDeckCard, "deck", "player_one");

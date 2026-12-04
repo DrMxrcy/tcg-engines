@@ -11,12 +11,13 @@ import { beOurGuest } from "./031-be-our-guest";
 
 describe("Be Our Guest", () => {
   it("reveals a character from the top 4 cards and puts the rest on the bottom", () => {
+    // Deck fixtures list cards bottom-first: Duke is the bottom card, Aladdin the top.
     const initialDeckOrder = [
-      aladdinPrinceAli,
-      tinkerBellPeterPansAlly,
-      jetsamUrsulasSpy,
-      healingGlow,
       dukeOfWeseltonOpportunisticOfficial,
+      healingGlow,
+      jetsamUrsulasSpy,
+      tinkerBellPeterPansAlly,
+      aladdinPrinceAli,
     ];
     const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
       hand: [beOurGuest],

@@ -21,7 +21,8 @@ describe("Ursula's Shell Necklace (Set 1)", () => {
       hand: [oneJumpAhead],
       inkwell: oneJumpAhead.cost + 1,
       play: [ursulasShellNecklace],
-      deck: [inkedCard, drawnCard],
+      // Deck fixtures list cards bottom-first: the song inks the top card, then the draw takes the next one.
+      deck: [drawnCard, inkedCard],
     });
 
     expect(testEngine.asPlayerOne().playCard(oneJumpAhead)).toBeSuccessfulCommand();
@@ -44,7 +45,8 @@ describe("Ursula's Shell Necklace (Set 1)", () => {
       hand: [oneJumpAhead],
       inkwell: oneJumpAhead.cost,
       play: [ursulasShellNecklace],
-      deck: [inkedCard, drawnCard],
+      // Deck fixtures list cards bottom-first: the song inks the top card, then the draw takes the next one.
+      deck: [drawnCard, inkedCard],
     });
 
     expect(testEngine.asPlayerOne().playCard(oneJumpAhead)).toBeSuccessfulCommand();

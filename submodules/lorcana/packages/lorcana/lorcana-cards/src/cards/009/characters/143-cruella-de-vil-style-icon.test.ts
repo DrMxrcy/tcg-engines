@@ -113,7 +113,8 @@ describe("Cruella De Vil - Style Icon", () => {
     it("moves the top card of your deck into your inkwell the first time a low-cost character is banished", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
         {
-          deck: [deckCardOne, deckCardTwo],
+          // Deck fixtures list cards bottom-first: the last entry is the top card.
+          deck: [deckCardTwo, deckCardOne],
           hand: [banishChosenCharacterOne, banishChosenCharacterTwo],
           inkwell: 2,
           play: [cruellaDeVilStyleIcon],
