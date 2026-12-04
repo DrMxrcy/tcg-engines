@@ -61,3 +61,29 @@ describe("Gazelle - Angel with Horns", () => {
     });
   });
 });
+
+// Printed: "chosen character gains Evasive until the start of your next turn."
+describe("Gazelle - Angel with Horns: Evasive lasts through the opponent's turn", () => {
+  it("the chosen character keeps Evasive in the opponent's turn and loses it at the start of yours", () => {
+    const game = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        play: [targetCharacter],
+        hand: [gazelleAngelWithHorns],
+        inkwell: gazelleAngelWithHorns.cost,
+        deck: 5,
+      },
+      { deck: 5 },
+    );
+
+    expect(game.asPlayerOne().playCard(gazelleAngelWithHorns)).toBeSuccessfulCommand();
+    game.asPlayerOne().resolvePendingByCard(gazelleAngelWithHorns);
+    game.asPlayerOne().resolveNextPending({ targets: [targetCharacter] });
+    expect(game.hasKeyword(targetCharacter, "Evasive")).toBe(true);
+
+    expect(game.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+    expect(game.hasKeyword(targetCharacter, "Evasive")).toBe(true);
+
+    expect(game.asPlayerTwo().passTurn()).toBeSuccessfulCommand();
+    expect(game.hasKeyword(targetCharacter, "Evasive")).toBe(false);
+  });
+});
