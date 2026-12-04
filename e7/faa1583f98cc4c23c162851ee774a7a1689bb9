@@ -1,0 +1,30 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/013/characters/pd1-003-pocahontas-guiding-the-tribe-promo.ts
+  s_f3fd4aee5da59d::t_c8ac4a7be3d7b1 61-63,65
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/013/characters/pd1-003-pocahontas-guiding-the-tribe-promo.test.ts
+  s_f3fd4aee5da59d::t_2fd33b55233722 3,32-64
+  s_f5c75ef0dbaa7b::t_e1bda5132492ed 65
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e7faa1583f98cc4c23c162851ee774a7a1689bb9",
+  "prompts": {},
+  "sessions": {
+    "s_f3fd4aee5da59d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "00e653a5-4ade-46e1-8a41-64d69e691295",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    },
+    "s_f5c75ef0dbaa7b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7a1b343d-1c02-4f03-ad22-0d556bb19f06",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
