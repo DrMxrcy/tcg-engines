@@ -12,12 +12,12 @@
 
 ## 📊 Versions
 
-### [ ] v0.1.0 — 36%
+### [ ] v0.1.0 — 37%
 - [x] **#5 Lorcana: once-per-turn triggers are queued and resolve with no effect (group C, 4 card tests)** `bug` — 100% ([plan](.roadmap/plans/005-lorcana-once-per-turn-triggers-are-queued-and-resolve-with-no-effect-group-c-4-card-tests.md))
 - [x] **#19 Lorcana: multi-card filtered scries may still stall the automated planner after the #235 fix (Abby Park, Fred, Belle, Mama Imelda, Roxanne)** `bug` — 100% ([plan](.roadmap/plans/019-lorcana-multi-card-filtered-scries-may-still-stall-the-automated-planner-after-the-235-fix-abby-park-fred-belle-mama.md))
 - [x] **#10 Lorcana: optional pay-cost inside a trigger cannot be paid with an ink drop (Arthur - Novice Blacksmith set14-185 and kin)** `bug` — 100% ([plan](.roadmap/plans/010-lorcana-optional-pay-cost-inside-a-trigger-cannot-be-paid-with-an-ink-drop-arthur-novice-blacksmith-set14-185-and-kin.md))
 - [x] **#9 Lorcana: Gigi - Best in Snow lost her printed Alert keyword (set11-189)** `bug` — 100% ([plan](.roadmap/plans/009-lorcana-gigi-best-in-snow-lost-her-printed-alert-keyword-set11-189.md))
-- [ ] **#11 Lorcana: Anna - Diplomatic Queen pays 2 ink per mode, so the discard mode is free against an empty hand (set5-85)** `bug` — 67% ([plan](.roadmap/plans/011-lorcana-anna-diplomatic-queen-pays-2-ink-per-mode-so-the-discard-mode-is-free-against-an-empty-hand-set5-85.md))
+- [x] **#11 Lorcana: Anna - Diplomatic Queen pays 2 ink per mode, so the discard mode is free against an empty hand (set5-85)** `bug` — 100% ([plan](.roadmap/plans/011-lorcana-anna-diplomatic-queen-pays-2-ink-per-mode-so-the-discard-mode-is-free-against-an-empty-hand-set5-85.md))
 - [ ] **#12 Lorcana: Iago, Rapunzel and Gazelle gain-keyword/restriction durations are wrong (set1-80, set8-101, set6-88)** `bug` — 0% ([plan](.roadmap/plans/012-lorcana-iago-rapunzel-and-gazelle-gain-keyword-restriction-durations-are-wrong-set1-80-set8-101-set6-88.md))
 - [ ] **#8 Lorcana: Leaning Tower of Cheese-a gives Ward at four or more copies, ruling says exactly four (set14-101)** `bug` — 0% ([plan](.roadmap/plans/008-lorcana-leaning-tower-of-cheese-a-gives-ward-at-four-or-more-copies-ruling-says-exactly-four-set14-101.md))
 - [ ] **#29 Lorcana: Alma - Accepting Grandmother triggers once per singer under Sing Together, printed text says one or more of your characters (set8-034, also Pepa set7-037)** `bug` — 0% ([plan](.roadmap/plans/029-lorcana-alma-accepting-grandmother-triggers-once-per-singer-under-sing-together-printed-text-says-one-or-more-of-your.md))
