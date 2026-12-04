@@ -3,7 +3,7 @@ id: 12
 title: Lorcana: Iago, Rapunzel and Gazelle gain-keyword/restriction durations are wrong (set1-80, set8-101, set6-88)
 type: bug
 version: 0.1.0
-status: planned
+status: active
 created: 2026-12-03
 ---
 
@@ -34,6 +34,7 @@ created: 2026-12-03
 - Plan #960 (verify every supported card ability), `.roadmap/plans/960-*.md`; handoff `.roadmap/notes/2026-12-03-960-engine-pin-handoff.md`.
 
 ## 🛠️ Checklist
-- [ ] Step 1: Write a reproduction test -> target: the three card test files (one branch per card is fine)
+- [x] Step 1: Write a reproduction test -> target: the three card test files (one branch per card is fine)
+  > evidence: regression tests on 6de59de1c without fixes: 6 pass 5 fail (Iago x2, Rapunzel 101 + 214 Enchanted, Gazelle), hp bun. Branches: fix/lorcana-iago-reckless-duration bc56a8d38, fix/lorcana-rapunzel-cant-quest-duration 99c38b92f, fix/lorcana-gazelle-evasive-duration 9349fdccf (2026-12-03)
 - [ ] Step 2: Apply the fix on a branch cut from upstream main -> target: the three card scripts
 - [ ] Step 3: Verify: Lorcana card suite and engine suite (bun) show no failure beyond the 29 + 2 already named
