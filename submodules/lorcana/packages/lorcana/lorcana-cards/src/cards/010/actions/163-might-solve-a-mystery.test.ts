@@ -83,12 +83,13 @@ describe("Might Solve a Mystery", () => {
     const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
       hand: [mightSolveAMystery],
       inkwell: mightSolveAMystery.cost,
+      // Deck fixtures list cards bottom-first: the last entry is the top card.
       deck: [
-        mowgliManCub,
-        fairyGodmothersWand,
-        sleepyHollowTheBridge,
-        goofyKnightForADay,
         duckburgFunsosFunzone,
+        goofyKnightForADay,
+        sleepyHollowTheBridge,
+        fairyGodmothersWand,
+        mowgliManCub,
       ],
     });
 
@@ -118,12 +119,13 @@ describe("Might Solve a Mystery", () => {
     const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
       hand: [mightSolveAMystery],
       inkwell: mightSolveAMystery.cost,
+      // Deck fixtures list cards bottom-first: the last entry is the top card.
       deck: [
-        mowgliManCub,
-        fairyGodmothersWand,
-        sleepyHollowTheBridge,
-        goofyKnightForADay,
         duckburgFunsosFunzone,
+        goofyKnightForADay,
+        sleepyHollowTheBridge,
+        fairyGodmothersWand,
+        mowgliManCub,
       ],
     });
 
@@ -143,17 +145,19 @@ describe("Might Solve a Mystery", () => {
     const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
       hand: [mightSolveAMystery],
       inkwell: mightSolveAMystery.cost,
+      // Deck fixtures list cards bottom-first: the last entry is the top card.
       deck: [
-        mowgliManCub,
-        balooFriendAndGuardian,
-        fairyGodmothersWand,
-        goofyKnightForADay,
         duckburgFunsosFunzone,
+        goofyKnightForADay,
+        fairyGodmothersWand,
+        balooFriendAndGuardian,
+        mowgliManCub,
       ],
     });
 
-    // Try to put 2 characters in the first hand destination (max: 1)
-    const playResult = testEngine.asPlayerOne().playCardWithDestinations(
+    // Try to put 2 characters in the first hand destination (max: 1): the engine
+    // rejects the over-limit selection instead of truncating it.
+    const rejectedResult = testEngine.asPlayerOne().playCardWithDestinations(
       mightSolveAMystery,
       {
         zone: "hand",
@@ -165,14 +169,38 @@ describe("Might Solve a Mystery", () => {
       },
       {
         zone: "deck-bottom",
-        cards: [duckburgFunsosFunzone],
+        cards: [mowgliManCub],
+      },
+    );
+
+    expect(rejectedResult.success).toBe(false);
+    if (!rejectedResult.success) {
+      expect(rejectedResult.errorCode).toBe("INVALID_RESOLVE_EFFECT_SCRY_DESTINATIONS");
+      expect(rejectedResult.error).toBe("Too many cards were selected for scry destination hand.");
+    }
+    expect(testEngine.asPlayerOne().getCardZone(mightSolveAMystery)).toBe("hand");
+    expect(testEngine.asPlayerOne().getCardZone(balooFriendAndGuardian)).toBe("deck");
+    expect(testEngine.asPlayerOne().getCardZone(goofyKnightForADay)).toBe("deck");
+
+    // Taking only 1 character is legal; the excess character goes to the bottom.
+    const playResult = testEngine.asPlayerOne().playCardWithDestinations(
+      mightSolveAMystery,
+      {
+        zone: "hand",
+        cards: balooFriendAndGuardian,
+      },
+      {
+        zone: "hand",
+        cards: fairyGodmothersWand,
+      },
+      {
+        zone: "deck-bottom",
+        cards: [goofyKnightForADay, mowgliManCub],
       },
     );
 
     expect(playResult).toBeSuccessfulCommand();
-    // Only the first character should be taken (max: 1)
     expect(testEngine.asPlayerOne().getCardZone(balooFriendAndGuardian)).toBe("hand");
-    // The second character is silently truncated by the engine and goes to remainder (bottom)
     expect(testEngine.asPlayerOne().getCardZone(goofyKnightForADay)).not.toBe("hand");
     expect(testEngine.asPlayerOne().getCardZone(fairyGodmothersWand)).toBe("hand");
   });
@@ -181,17 +209,19 @@ describe("Might Solve a Mystery", () => {
     const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
       hand: [mightSolveAMystery],
       inkwell: mightSolveAMystery.cost,
+      // Deck fixtures list cards bottom-first: the last entry is the top card.
       deck: [
-        mowgliManCub,
-        fairyGodmothersWand,
-        recoveredPage,
-        goofyKnightForADay,
         duckburgFunsosFunzone,
+        goofyKnightForADay,
+        recoveredPage,
+        fairyGodmothersWand,
+        mowgliManCub,
       ],
     });
 
-    // Try to put 2 items in the second hand destination (max: 1)
-    const playResult = testEngine.asPlayerOne().playCardWithDestinations(
+    // Try to put 2 items in the second hand destination (max: 1): the engine
+    // rejects the over-limit selection instead of truncating it.
+    const rejectedResult = testEngine.asPlayerOne().playCardWithDestinations(
       mightSolveAMystery,
       {
         zone: "hand",
@@ -203,15 +233,39 @@ describe("Might Solve a Mystery", () => {
       },
       {
         zone: "deck-bottom",
-        cards: [duckburgFunsosFunzone],
+        cards: [mowgliManCub],
+      },
+    );
+
+    expect(rejectedResult.success).toBe(false);
+    if (!rejectedResult.success) {
+      expect(rejectedResult.errorCode).toBe("INVALID_RESOLVE_EFFECT_SCRY_DESTINATIONS");
+      expect(rejectedResult.error).toBe("Too many cards were selected for scry destination hand.");
+    }
+    expect(testEngine.asPlayerOne().getCardZone(mightSolveAMystery)).toBe("hand");
+    expect(testEngine.asPlayerOne().getCardZone(fairyGodmothersWand)).toBe("deck");
+    expect(testEngine.asPlayerOne().getCardZone(recoveredPage)).toBe("deck");
+
+    // Taking only 1 item is legal; the excess item goes to the bottom.
+    const playResult = testEngine.asPlayerOne().playCardWithDestinations(
+      mightSolveAMystery,
+      {
+        zone: "hand",
+        cards: goofyKnightForADay,
+      },
+      {
+        zone: "hand",
+        cards: fairyGodmothersWand,
+      },
+      {
+        zone: "deck-bottom",
+        cards: [recoveredPage, mowgliManCub],
       },
     );
 
     expect(playResult).toBeSuccessfulCommand();
     expect(testEngine.asPlayerOne().getCardZone(goofyKnightForADay)).toBe("hand");
-    // Only the first item should be taken (max: 1)
     expect(testEngine.asPlayerOne().getCardZone(fairyGodmothersWand)).toBe("hand");
-    // The second item is silently truncated by the engine and goes to remainder (bottom)
     expect(testEngine.asPlayerOne().getCardZone(recoveredPage)).not.toBe("hand");
   });
 });

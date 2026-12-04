@@ -8,7 +8,8 @@ describe("Develop Your Brain", () => {
     const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
       hand: [developYourBrain],
       inkwell: developYourBrain.cost,
-      deck: [aladdinPrinceAli, tinkerBellPeterPansAlly, healingGlow],
+      // Deck fixtures list cards bottom-first: Aladdin is the top card, Healing Glow the bottom.
+      deck: [healingGlow, tinkerBellPeterPansAlly, aladdinPrinceAli],
     });
 
     expect(
@@ -21,9 +22,10 @@ describe("Develop Your Brain", () => {
     ).toBeSuccessfulCommand();
 
     expect(testEngine.asPlayerOne().getCardZone(tinkerBellPeterPansAlly)).toBe("hand");
-    const lastDeckCardId = testEngine.getCardInstanceIdsInZone("deck", PLAYER_ONE).at(-1);
+    // Index 0 of the deck zone is the bottom card.
+    const bottomDeckCardId = testEngine.getCardInstanceIdsInZone("deck", PLAYER_ONE).at(0);
 
-    expect(lastDeckCardId).toBeDefined();
-    expect(testEngine.getCardDefinitionId(lastDeckCardId!)).toBe(aladdinPrinceAli.id);
+    expect(bottomDeckCardId).toBeDefined();
+    expect(testEngine.getCardDefinitionId(bottomDeckCardId!)).toBe(aladdinPrinceAli.id);
   });
 });
