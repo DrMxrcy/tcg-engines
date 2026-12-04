@@ -3,7 +3,7 @@ id: 13
 title: Review upstream public syncs 2026-W42 (#233) and W43 (#234) for Lorcana changes before the next rebase
 type: chore
 version: 0.1.0
-status: active
+status: done
 created: 2026-12-03
 ---
 
@@ -32,7 +32,8 @@ created: 2026-12-03
   > evidence: git diff --shortstat 6de59de1c 792c38757 -- submodules/lorcana: empty; 6de59de1c..98974cc17: 1 file (+1/-1, lorcana CI bun version). Whole-repo: W42 998 files, W43 1832. (2026-12-03)
 - [x] Step 2: Check each roadmap item (1-12) against the diffs -> target: ruling on this item
   > evidence: items 1-12 vs the W42/W43 diffs: all untouched (no Lorcana source or test changed), recorded in the ruling (2026-12-03)
-- [ ] Step 3: Write the rebase recommendation for the app owner -> target: ruling on this item
+- [x] Step 3: Write the rebase recommendation for the app owner -> target: ruling on this item
+  > evidence: rebase recommendation recorded as a ruling: no rebase needed for Lorcana; re-baseline on bun 1.4.3 if moving to W43. (2026-12-03)
 
 ## Context (app side)
 - Consumer: illumineer.ink, /Users/jp/Desktop/Dev/project-ink. Pin file `.tcg-engines-pin`, source `.tcg-engines-repo`; RULES.md "Moving the pin".

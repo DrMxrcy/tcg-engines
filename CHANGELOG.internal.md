@@ -29,7 +29,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 - Lorcana: Alma - Accepting Grandmother triggers once per singer under Sing Together, printed text says one or more of your characters (set8-034, also Pepa set7-037)
 
 ### ⚡ Improved
-- (pending) Review upstream public syncs 2026-W42 (#233) and W43 (#234) for Lorcana changes before the next rebase
+- Review upstream public syncs 2026-W42 (#233) and W43 (#234) for Lorcana changes before the next rebase
 - (pending) Post the Ambush! upstream issue (blocked on owner OK)
 - (pending) Track upstream intake of #236, #237 and #238 so the app can return its pin to an upstream commit
 - (pending) Audit EPCOT and other park/event promos against the engine, and record Coconut as out of scope
