@@ -3,7 +3,7 @@ id: 20
 title: Promo: Pocahontas - Guiding the Tribe (PD1-003) plays a character with cost 1 or less, printed text says cost 1
 type: bug
 version: 0.1.0
-status: planned
+status: active
 created: 2026-12-03
 ---
 
@@ -31,6 +31,7 @@ created: 2026-12-03
 - Method of the audit behind this item (2026-12-03): engine promo files read from `submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/*/*/{p1..p4,c1,c2,cc1,d23,pd1}-*.ts` (182 files); promo universe from `data/inputs/lorcast-input.json` (3326 cards; P1 41, P2 39, P3 56, P4 10, PD1 8, CC1 6, C2 14, cp 9, D23 16, DIS 3, Coconut 18); Quest rows from the app's local dev database, read-only. Name matching is on lower-cased Name - Version. Counts are for this snapshot, re-measure in step 1.
 
 ## 🛠️ Checklist
-- [ ] Step 1: Write a reproduction test -> target: 013/characters/pd1-003-pocahontas-guiding-the-tribe-promo.test.ts (exists; extend)
+- [x] Step 1: Write a reproduction test -> target: 013/characters/pd1-003-pocahontas-guiding-the-tribe-promo.test.ts (exists; extend)
+  > evidence: fix/lorcana-pocahontas-pd1-cost-exactly-one e7faa1583: parameterized test (promo + base x cost 0/1/2) fails on 6de59de1c: PD1 promo plays a cost 0 character (6 pass 1 fail, hp bun) (2026-12-03)
 - [ ] Step 2: Apply the fix on a branch cut from upstream main -> target: 013/characters/pd1-003-pocahontas-guiding-the-tribe-promo.ts
 - [ ] Step 3: Verify: Lorcana card suite and engine suite (bun) show no failure beyond the 29 + 2 already named
