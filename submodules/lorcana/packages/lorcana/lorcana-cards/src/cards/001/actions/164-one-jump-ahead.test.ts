@@ -10,7 +10,8 @@ import { oneJumpAhead } from "./164-one-jump-ahead";
 
 describe("One Jump Ahead", () => {
   it("puts the top card of your deck into your inkwell facedown and exerted", () => {
-    const initialDeckOrder = [aladdinPrinceAli, tinkerBellPeterPansAlly];
+    // Deck fixtures list cards bottom-first: the last entry is the top card.
+    const initialDeckOrder = [tinkerBellPeterPansAlly, aladdinPrinceAli];
     const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
       hand: [oneJumpAhead],
       inkwell: [captainColonelsLieutenant, arielOnHumanLegs],
