@@ -3,7 +3,7 @@ id: 9
 title: Lorcana: Gigi - Best in Snow lost her printed Alert keyword (set11-189)
 type: bug
 version: 0.1.0
-status: planned
+status: active
 created: 2026-12-03
 ---
 
@@ -31,6 +31,7 @@ created: 2026-12-03
 - Plan #960 (verify every supported card ability), `.roadmap/plans/960-*.md`; handoff `.roadmap/notes/2026-12-03-960-engine-pin-handoff.md`.
 
 ## 🛠️ Checklist
-- [ ] Step 1: Write a reproduction test -> target: 011/characters/189-gigi-best-in-snow.test.ts
+- [x] Step 1: Write a reproduction test -> target: 011/characters/189-gigi-best-in-snow.test.ts
+  > evidence: fix/lorcana-gigi-alert 05c82201e: regression test "lists Alert among her keyword abilities" fails on 6de59de1c (5 pass 1 fail, hp bun). Finding: gameplay already worked unfixed (probe: projected keywords ["Alert"], challenge of exerted Evasive succeeds) via printed-title fallback in card-utils.ts; bug is definition data only. (2026-12-03)
 - [ ] Step 2: Apply the fix on a branch cut from upstream main -> target: 011/characters/189-gigi-best-in-snow.ts
 - [ ] Step 3: Verify: Lorcana card suite and engine suite (bun) show no failure beyond the 29 + 2 already named
