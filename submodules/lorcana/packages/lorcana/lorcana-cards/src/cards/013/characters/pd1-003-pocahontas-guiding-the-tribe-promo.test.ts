@@ -1,5 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { LorcanaMultiplayerTestEngine, createMockCharacter } from "@tcg/lorcana-engine/testing";
+import { pocahontasGuidingTheTribe } from "./012-pocahontas-guiding-the-tribe";
 import { pocahontasGuidingTheTribePD1Promo } from "./pd1-003-pocahontas-guiding-the-tribe-promo";
 
 const freeCharacter = createMockCharacter({
@@ -27,4 +28,38 @@ describe("Pocahontas - Guiding the Tribe Promo", () => {
 
     expect(testEngine.asPlayerOne().getCardZone(freeCharacter)).toBe("play");
   });
+});
+
+// Printed: "you may play a character with cost 1 for free." The promo must
+// behave exactly like its base card (013/012): cost 1 only.
+describe("Pocahontas - Guiding the Tribe: promo and base offer only cost 1", () => {
+  for (const [label, card] of [
+    ["PD1 promo", pocahontasGuidingTheTribePD1Promo],
+    ["base 013/012", pocahontasGuidingTheTribe],
+  ] as const) {
+    for (const cost of [0, 1, 2]) {
+      it(`${label}: a cost ${cost} character ${cost === 1 ? "is" : "is not"} played for free`, () => {
+        const candidate = createMockCharacter({
+          id: `pocahontas-candidate-cost-${cost}`,
+          name: `Candidate Cost ${cost}`,
+          cost,
+        });
+        const game = LorcanaMultiplayerTestEngine.createWithFixture({
+          hand: [card, candidate],
+          inkwell: card.cost,
+          deck: 3,
+        });
+
+        expect(game.asPlayerOne().playCard(card)).toBeSuccessfulCommand();
+        if (game.asPlayerOne().getBagCount() > 0) {
+          game.asPlayerOne().resolvePendingByCard(card, {
+            resolveOptional: true,
+            targets: [candidate],
+          });
+        }
+
+        expect(game.asPlayerOne().getCardZone(candidate)).toBe(cost === 1 ? "play" : "hand");
+      });
+    }
+  }
 });
