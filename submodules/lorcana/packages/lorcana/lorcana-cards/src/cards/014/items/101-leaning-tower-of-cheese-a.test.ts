@@ -378,7 +378,9 @@ it("does not count matching names outside own item play zone", () => {
   expect(game.asPlayerOne()).not.toHaveKeyword({ card: other, keyword: "Ward" });
 });
 
-it("keeps protection at five copies and ignores non-chosen banishment", () => {
+// Set 14 ruling on EXTRA CHEESY with more than 4 copies in play: "No. You must
+// have exactly 4 copies."
+it("gives no protection at five copies and ignores non-chosen banishment", () => {
   const sweep = createMockAction({
     id: "cheese-sweep",
     name: "Sweep",
@@ -413,7 +415,7 @@ it("keeps protection at five copies and ignores non-chosen banishment", () => {
     },
     { hand: [sweep], inkwell: 1, deck: 6 },
   );
-  expect(game.asPlayerOne()).toHaveKeyword({ card: other, keyword: "Ward" });
+  expect(game.asPlayerOne()).not.toHaveKeyword({ card: other, keyword: "Ward" });
   expect(game.asPlayerOne().passTurn()).toBeSuccessfulCommand();
   expect(game.asPlayerTwo().playCard(sweep)).toBeSuccessfulCommand();
   expect(game.asPlayerOne().getZonesCardCount().play).toBe(0);
@@ -506,8 +508,9 @@ it("Player Two trades exact fourth/fifth copies and Ward blocks both opponents b
   expect(p2.resolvePendingByCard(fifth, { resolveOptional: false })).toBeSuccessfulCommand();
   expect(p2.getZonesCardCount().deck).toBe(deckBefore - 1);
   expect(game.getInkDrops(PLAYER_TWO)).toBe(0);
-  expect(p2).toHaveKeyword({ card: fifth, keyword: "Ward" });
-  expect(p2).toHaveKeyword({ card: ownItem, keyword: "Ward" });
+  // A fifth copy turns EXTRA CHEESY off (exactly 4); banishing it turns it back on.
+  expect(p2).not.toHaveKeyword({ card: fifth, keyword: "Ward" });
+  expect(p2).not.toHaveKeyword({ card: ownItem, keyword: "Ward" });
   expect(
     p2.playCard(game.findCardInstanceId(breakCard, "hand", PLAYER_TWO)!, { targets: [fifth] }),
   ).toBeSuccessfulCommand();

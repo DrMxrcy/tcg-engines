@@ -72,7 +72,7 @@ export const leaningTowerOfCheesea: ItemCard = {
             },
           ],
         },
-        comparison: { operator: "gte", value: 4 },
+        comparison: { operator: "eq", value: 4 },
       },
       effect: {
         type: "gain-keyword",
