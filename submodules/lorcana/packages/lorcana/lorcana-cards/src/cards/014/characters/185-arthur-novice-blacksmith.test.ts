@@ -126,3 +126,84 @@ describe("Arthur - Novice Blacksmith", () => {
     expect(g.asPlayerOne().getBagCount()).toBe(0);
   });
 });
+
+// "You may remove an ink drop to pay 1 {I}." Ink drops pay ink the same as ink:
+// https://www.disneylorcana.com/en-GB/news/2026/09/ink-drop-deep-dive
+describe("Arthur - Novice Blacksmith: CAREFUL CRAFTING paid with an ink drop", () => {
+  it("with no ready ink, a held drop pays the 1 {I} and the new drop is gained", () => {
+    const game = LorcanaMultiplayerTestEngine.createWithFixture({
+      hand: [arthurNoviceBlacksmith],
+      inkwell: arthurNoviceBlacksmith.cost,
+      inkDrops: 1,
+      deck: 3,
+    });
+
+    expect(game.asPlayerOne().playCard(arthurNoviceBlacksmith)).toBeSuccessfulCommand();
+    expect(game.asServer().getAvailableInk(PLAYER_ONE)).toBe(0);
+    // The optional is still offered: the held drop can pay its cost.
+    expect(game.asPlayerOne().getBagCount()).toBe(1);
+    expect(
+      game.asPlayerOne().resolvePendingByCard(arthurNoviceBlacksmith, { resolveOptional: true }),
+    ).toBeSuccessfulCommand();
+
+    // 1 held - 1 spent + 1 gained.
+    expect(game.getInkDrops(PLAYER_ONE)).toBe(1);
+    const log = JSON.stringify(
+      game
+        .getServerEngine()
+        .getRuntime()
+        .getMoveLogHistory()
+        .flatMap((entry) => entry.public),
+    );
+    expect(log).toContain("lorcana.outcome.inkDropsRemoved");
+    expect(log).toContain("lorcana.outcome.inkDropsGained");
+    expect(game.asPlayerOne().getBagCount()).toBe(0);
+  });
+
+  it("with ready ink, the ink pays unless a drop is claimed", () => {
+    const withInk = LorcanaMultiplayerTestEngine.createWithFixture({
+      hand: [arthurNoviceBlacksmith],
+      inkwell: arthurNoviceBlacksmith.cost + 1,
+      inkDrops: 1,
+      deck: 3,
+    });
+    expect(withInk.asPlayerOne().playCard(arthurNoviceBlacksmith)).toBeSuccessfulCommand();
+    expect(
+      withInk.asPlayerOne().resolvePendingByCard(arthurNoviceBlacksmith, { resolveOptional: true }),
+    ).toBeSuccessfulCommand();
+    expect(withInk.asServer().getAvailableInk(PLAYER_ONE)).toBe(0);
+    expect(withInk.getInkDrops(PLAYER_ONE)).toBe(2);
+
+    const claimed = LorcanaMultiplayerTestEngine.createWithFixture({
+      hand: [arthurNoviceBlacksmith],
+      inkwell: arthurNoviceBlacksmith.cost + 1,
+      inkDrops: 1,
+      deck: 3,
+    });
+    expect(claimed.asPlayerOne().playCard(arthurNoviceBlacksmith)).toBeSuccessfulCommand();
+    expect(
+      claimed.asPlayerOne().resolvePendingByCard(arthurNoviceBlacksmith, {
+        resolveOptional: true,
+        inkDrops: 1,
+      }),
+    ).toBeSuccessfulCommand();
+    expect(claimed.asServer().getAvailableInk(PLAYER_ONE)).toBe(1);
+    expect(claimed.getInkDrops(PLAYER_ONE)).toBe(1);
+  });
+
+  it("a claim for more drops than held pays nothing and gains nothing", () => {
+    const game = LorcanaMultiplayerTestEngine.createWithFixture({
+      hand: [arthurNoviceBlacksmith],
+      inkwell: arthurNoviceBlacksmith.cost,
+      inkDrops: 1,
+      deck: 3,
+    });
+    expect(game.asPlayerOne().playCard(arthurNoviceBlacksmith)).toBeSuccessfulCommand();
+    game.asPlayerOne().resolvePendingByCard(arthurNoviceBlacksmith, {
+      resolveOptional: true,
+      inkDrops: 2,
+    });
+    expect(game.getInkDrops(PLAYER_ONE)).toBe(1);
+    expect(game.asPlayerOne().getBagCount()).toBe(0);
+  });
+});
