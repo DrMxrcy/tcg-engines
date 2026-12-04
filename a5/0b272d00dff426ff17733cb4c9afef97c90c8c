@@ -1,0 +1,23 @@
+.roadmap/config.json
+  s_f3fd4aee5da59d::t_4ccf32a750b397 265
+.roadmap/plans/011-lorcana-anna-diplomatic-queen-pays-2-ink-per-mode-so-the-discard-mode-is-free-against-an-empty-hand-set5-85.md
+  s_f3fd4aee5da59d::t_6c179ae8d5c2c0 6,42-43
+ROADMAP.md
+  s_f3fd4aee5da59d::t_d6e390a937d32b 15,20
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "a50b272d00dff426ff17733cb4c9afef97c90c8c",
+  "prompts": {},
+  "sessions": {
+    "s_f3fd4aee5da59d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "00e653a5-4ade-46e1-8a41-64d69e691295",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
