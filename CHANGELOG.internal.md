@@ -18,7 +18,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 - (pending) Lorcana engine suite: 2 tests new at 6de59de1 fail
 - (pending) Lorcana: Leaning Tower of Cheese-a gives Ward at four or more copies, ruling says exactly four (set14-101)
 - (pending) Lorcana: Gigi - Best in Snow lost her printed Alert keyword (set11-189)
-- (pending) Lorcana: optional pay-cost inside a trigger cannot be paid with an ink drop (Arthur - Novice Blacksmith set14-185 and kin)
+- Lorcana: optional pay-cost inside a trigger cannot be paid with an ink drop (Arthur - Novice Blacksmith set14-185 and kin)
 - (pending) Lorcana: Anna - Diplomatic Queen pays 2 ink per mode, so the discard mode is free against an empty hand (set5-85)
 - (pending) Lorcana: Iago, Rapunzel and Gazelle gain-keyword/restriction durations are wrong (set1-80, set8-101, set6-88)
 - Lorcana: Dodge! asks Ward and Evasive as two choices and damage moves offer the wrong side (upstream issue #238, fork PR #1)
