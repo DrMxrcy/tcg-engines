@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "0.1.0",
-  "nextId": 30,
+  "nextId": 31,
   "items": [
     {
       "id": 1,
@@ -246,6 +246,16 @@
       "version": "0.1.0",
       "file": "plans/029-lorcana-alma-accepting-grandmother-triggers-once-per-singer-under-sing-together-printed-text-says-one-or-more-of-your.md",
       "order": 7
+    },
+    {
+      "id": 30,
+      "slug": "new-promo-only-cards-hades-dark-usurper-c3-28a-28b-29-and-oswald-unpredictable-rabbit-d23-0-have-no-engine-definition",
+      "title": "New promo-only cards: Hades - Dark Usurper (C3 28a/28b/29) and Oswald - Unpredictable Rabbit (D23 0) have no engine definition",
+      "type": "feature",
+      "version": "0.2.0",
+      "file": "plans/030-new-promo-only-cards-hades-dark-usurper-c3-28a-28b-29-and-oswald-unpredictable-rabbit-d23-0-have-no-engine-definition.md",
+      "note": "From the CHORE-26 / FEAT-25 promo audit (dlpromos.ink 2026-12-04). Not reprints: need rules text from an official source before any card script.",
+      "audience": "internal"
     }
   ],
   "settings": {
@@ -253,5 +263,5 @@
     "gitTagOnRelease": false,
     "requireAcceptance": true
   },
-  "last_seen_sha": "aea2b3c61f0b88d263c4ae80683ce292871c3083"
+  "last_seen_sha": "a3402e5391bf11db1fd8160f021becc065ae166a"
 }

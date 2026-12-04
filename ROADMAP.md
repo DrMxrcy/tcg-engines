@@ -12,7 +12,7 @@
 
 ## 📊 Versions
 
-### [ ] v0.1.0 — 85%
+### [ ] v0.1.0 — 88%
 - [x] **#5 Lorcana: once-per-turn triggers are queued and resolve with no effect (group C, 4 card tests)** `bug` — 100% ([plan](.roadmap/plans/005-lorcana-once-per-turn-triggers-are-queued-and-resolve-with-no-effect-group-c-4-card-tests.md))
 - [x] **#19 Lorcana: multi-card filtered scries may still stall the automated planner after the #235 fix (Abby Park, Fred, Belle, Mama Imelda, Roxanne)** `bug` — 100% ([plan](.roadmap/plans/019-lorcana-multi-card-filtered-scries-may-still-stall-the-automated-planner-after-the-235-fix-abby-park-fred-belle-mama.md))
 - [x] **#10 Lorcana: optional pay-cost inside a trigger cannot be paid with an ink drop (Arthur - Novice Blacksmith set14-185 and kin)** `bug` — 100% ([plan](.roadmap/plans/010-lorcana-optional-pay-cost-inside-a-trigger-cannot-be-paid-with-an-ink-drop-arthur-novice-blacksmith-set14-185-and-kin.md))
@@ -26,7 +26,7 @@
 - [ ] **#25 Promo printings with no engine file of their own: 22 across P1, P2, C2 and P4, plus 4 Challenge promos numbered differently** `feature` — 33% (+1 waiting) ([plan](.roadmap/plans/025-promo-printings-with-no-engine-file-of-their-own-22-across-p1-p2-c2-and-p4-plus-4-challenge-promos-numbered-differently.md))
 - [x] **#28 Promo definitions: assert each promo equals its base card and remove 18 cosmetic drifts (163 of 182 promo files have no test)** `refactor` — 100% ([plan](.roadmap/plans/028-promo-definitions-assert-each-promo-equals-its-base-card-and-remove-18-cosmetic-drifts-163-of-182-promo-files-have-no.md))
 - [ ] **#27 Hand the app the 16 D23 promo to engine file mapping to settle the 13 fabricated D23 rows** `chore` — 33% (+1 waiting) ([plan](.roadmap/plans/027-hand-the-app-the-16-d23-promo-to-engine-file-mapping-to-settle-the-13-fabricated-d23-rows.md))
-- [ ] **#26 Audit EPCOT and other park/event promos against the engine, and record Coconut as out of scope** `chore` — 0% (+1 waiting) ([plan](.roadmap/plans/026-audit-epcot-and-other-park-event-promos-against-the-engine-and-record-coconut-as-out-of-scope.md))
+- [x] **#26 Audit EPCOT and other park/event promos against the engine, and record Coconut as out of scope** `chore` — 100% ([plan](.roadmap/plans/026-audit-epcot-and-other-park-event-promos-against-the-engine-and-record-coconut-as-out-of-scope.md))
 - [x] **#3 Lorcana card tests, group A: 17 stale look/scry/top-of-deck tests fail at 6de59de1** `bug` — 100% ([plan](.roadmap/plans/003-lorcana-card-tests-group-a-17-stale-look-scry-top-of-deck-tests-fail-at-6de59de1.md))
 - [x] **#4 Lorcana card tests, group B: 5 fixtures with lethal damage are banished when the card is played** `bug` — 100% ([plan](.roadmap/plans/004-lorcana-card-tests-group-b-5-fixtures-with-lethal-damage-are-banished-when-the-card-is-played.md))
 - [x] **#6 Lorcana card tests, group D: 3 tests assert an old event-log shape** `bug` — 100% ([plan](.roadmap/plans/006-lorcana-card-tests-group-d-3-tests-assert-an-old-event-log-shape.md))
@@ -39,4 +39,7 @@
 - [x] **#16 Lorcana: Dodge! asks Ward and Evasive as two choices and damage moves offer the wrong side (upstream issue #238, fork PR #1)** `bug` — 100% ([plan](.roadmap/plans/016-lorcana-dodge-asks-ward-and-evasive-as-two-choices-and-damage-moves-offer-the-wrong-side-upstream-issue-238-fork-pr-1.md))
 - [x] **#17 Lorcana: Jafar - Lamp Thief puts the wrong card on the bottom (upstream PR #236)** `bug` — 100% ([plan](.roadmap/plans/017-lorcana-jafar-lamp-thief-puts-the-wrong-card-on-the-bottom-upstream-pr-236.md))
 - [x] **#18 Lorcana: match rule options for Pack Rush: hand size, lore goal, empty deck, starting ink (upstream PR #237)** `feature` — 100% ([plan](.roadmap/plans/018-lorcana-match-rule-options-for-pack-rush-hand-size-lore-goal-empty-deck-starting-ink-upstream-pr-237.md))
+
+### [ ] v0.2.0 — 0%
+- [ ] **#30 New promo-only cards: Hades - Dark Usurper (C3 28a/28b/29) and Oswald - Unpredictable Rabbit (D23 0) have no engine definition** `feature` — 0% ([plan](.roadmap/plans/030-new-promo-only-cards-hades-dark-usurper-c3-28a-28b-29-and-oswald-unpredictable-rabbit-d23-0-have-no-engine-definition.md))
 <!-- roadmap:auto:end -->
