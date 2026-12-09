@@ -40,6 +40,15 @@
 - [x] **#17 Lorcana: Jafar - Lamp Thief puts the wrong card on the bottom (upstream PR #236)** `bug` — 100% ([plan](.roadmap/plans/017-lorcana-jafar-lamp-thief-puts-the-wrong-card-on-the-bottom-upstream-pr-236.md))
 - [x] **#18 Lorcana: match rule options for Pack Rush: hand size, lore goal, empty deck, starting ink (upstream PR #237)** `feature` — 100% ([plan](.roadmap/plans/018-lorcana-match-rule-options-for-pack-rush-hand-size-lore-goal-empty-deck-starting-ink-upstream-pr-237.md))
 
+### [ ] v0.1.1 — 0%
+- [ ] **#31 Lorcana: "Choose one" activated abilities with a banish-this-item cost offer no mode (Hidden Trap set11-170, MegaBot set6-98)** `bug` — 0% ([plan](.roadmap/plans/031-lorcana-choose-one-activated-abilities-with-a-banish-this-item-cost-offer-no-mode-hidden-trap-set11-170-megabot-set6-98.md))
+- [ ] **#32 Lorcana: Héctor Rivera - Worldwide Sensation BIG HIT look offers none of the song cards on top (set14-106)** `bug` — 0% ([plan](.roadmap/plans/032-lorcana-h-ctor-rivera-worldwide-sensation-big-hit-look-offers-none-of-the-song-cards-on-top-set14-106.md))
+- [ ] **#33 Lorcana: activated abilities whose effect starts with "If ..." cannot be used while the condition is false (Absorbing Bloom and 7 more)** `bug` — 0% ([plan](.roadmap/plans/033-lorcana-activated-abilities-whose-effect-starts-with-if-cannot-be-used-while-the-condition-is-false-absorbing-bloom-and.md))
+- [ ] **#34 Lorcana: "choose and discard a card" on play is refused (Calhoun, David Xanatos, Milo Thatch, Rapunzel, Tod, Scrooge, Infra-Pink Specs)** `bug` — 0% ([plan](.roadmap/plans/034-lorcana-choose-and-discard-a-card-on-play-is-refused-calhoun-david-xanatos-milo-thatch-rapunzel-tod-scrooge-infra-pink.md))
+- [ ] **#35 Lorcana: return or play-for-free choices with cost 2 or less are refused (Woody - Helping a Friend, Woody - Jungle Guide, Lyle Rourke - Crystallized Commander)** `bug` — 0% ([plan](.roadmap/plans/035-lorcana-return-or-play-for-free-choices-with-cost-2-or-less-are-refused-woody-helping-a-friend-woody-jungle-guide-lyle.md))
+- [ ] **#36 Lorcana: deck-building abilities have no engine model (Microbots any number, The Glass Slipper max 2, Christopher Robin - Hunny Sage any ink)** `bug` — 0% ([plan](.roadmap/plans/036-lorcana-deck-building-abilities-have-no-engine-model-microbots-any-number-the-glass-slipper-max-2-christopher-robin.md))
+- [ ] **#37 Audit every ability the app ran with no verdict (1,574) and every refused move on pin 78dab91a0: sort engine bugs from audit-harness gaps** `chore` — 0% ([plan](.roadmap/plans/037-audit-every-ability-the-app-ran-with-no-verdict-1-574-and-every-refused-move-on-pin-78dab91a0-sort-engine-bugs-from.md))
+
 ### [ ] v0.2.0 — 0%
 - [ ] **#30 New promo-only cards: Hades - Dark Usurper (C3 28a/28b/29) and Oswald - Unpredictable Rabbit (D23 0) have no engine definition** `feature` — 0% ([plan](.roadmap/plans/030-new-promo-only-cards-hades-dark-usurper-c3-28a-28b-29-and-oswald-unpredictable-rabbit-d23-0-have-no-engine-definition.md))
 <!-- roadmap:auto:end -->
