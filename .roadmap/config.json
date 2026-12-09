@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "0.1.0",
-  "nextId": 31,
+  "nextId": 38,
   "items": [
     {
       "id": 1,
@@ -255,6 +255,76 @@
       "version": "0.2.0",
       "file": "plans/030-new-promo-only-cards-hades-dark-usurper-c3-28a-28b-29-and-oswald-unpredictable-rabbit-d23-0-have-no-engine-definition.md",
       "note": "From the CHORE-26 / FEAT-25 promo audit (dlpromos.ink 2026-12-04). Not reprints: need rules text from an official source before any card script.",
+      "audience": "internal"
+    },
+    {
+      "id": 31,
+      "slug": "lorcana-choose-one-activated-abilities-with-a-banish-this-item-cost-offer-no-mode-hidden-trap-set11-170-megabot-set6-98",
+      "title": "Lorcana: \"Choose one\" activated abilities with a banish-this-item cost offer no mode (Hidden Trap set11-170, MegaBot set6-98)",
+      "type": "bug",
+      "version": "0.1.1",
+      "file": "plans/031-lorcana-choose-one-activated-abilities-with-a-banish-this-item-cost-offer-no-mode-hidden-trap-set11-170-megabot-set6-98.md",
+      "note": "Hidden Trap and MegaBot let you pick one of their two effects again.",
+      "audience": "internal"
+    },
+    {
+      "id": 32,
+      "slug": "lorcana-h-ctor-rivera-worldwide-sensation-big-hit-look-offers-none-of-the-song-cards-on-top-set14-106",
+      "title": "Lorcana: H\u00e9ctor Rivera - Worldwide Sensation BIG HIT look offers none of the song cards on top (set14-106)",
+      "type": "bug",
+      "version": "0.1.1",
+      "file": "plans/032-lorcana-h-ctor-rivera-worldwide-sensation-big-hit-look-offers-none-of-the-song-cards-on-top-set14-106.md",
+      "note": "H\u00e9ctor Rivera lets you take a song from the cards he looks at.",
+      "audience": "internal"
+    },
+    {
+      "id": 33,
+      "slug": "lorcana-activated-abilities-whose-effect-starts-with-if-cannot-be-used-while-the-condition-is-false-absorbing-bloom-and",
+      "title": "Lorcana: activated abilities whose effect starts with \"If ...\" cannot be used while the condition is false (Absorbing Bloom and 7 more)",
+      "type": "bug",
+      "version": "0.1.1",
+      "file": "plans/033-lorcana-activated-abilities-whose-effect-starts-with-if-cannot-be-used-while-the-condition-is-false-absorbing-bloom-and.md",
+      "note": "Items whose effect depends on a condition can be used as the printed rules allow.",
+      "audience": "internal"
+    },
+    {
+      "id": 34,
+      "slug": "lorcana-choose-and-discard-a-card-on-play-is-refused-calhoun-david-xanatos-milo-thatch-rapunzel-tod-scrooge-infra-pink",
+      "title": "Lorcana: \"choose and discard a card\" on play is refused (Calhoun, David Xanatos, Milo Thatch, Rapunzel, Tod, Scrooge, Infra-Pink Specs)",
+      "type": "bug",
+      "version": "0.1.1",
+      "file": "plans/034-lorcana-choose-and-discard-a-card-on-play-is-refused-calhoun-david-xanatos-milo-thatch-rapunzel-tod-scrooge-infra-pink.md",
+      "note": "Characters that ask you to discard a card when played accept your choice.",
+      "audience": "internal"
+    },
+    {
+      "id": 35,
+      "slug": "lorcana-return-or-play-for-free-choices-with-cost-2-or-less-are-refused-woody-helping-a-friend-woody-jungle-guide-lyle",
+      "title": "Lorcana: return or play-for-free choices with cost 2 or less are refused (Woody - Helping a Friend, Woody - Jungle Guide, Lyle Rourke - Crystallized Commander)",
+      "type": "bug",
+      "version": "0.1.1",
+      "file": "plans/035-lorcana-return-or-play-for-free-choices-with-cost-2-or-less-are-refused-woody-helping-a-friend-woody-jungle-guide-lyle.md",
+      "note": "Woody and Lyle Rourke let you return or play the card you pick.",
+      "audience": "internal"
+    },
+    {
+      "id": 36,
+      "slug": "lorcana-deck-building-abilities-have-no-engine-model-microbots-any-number-the-glass-slipper-max-2-christopher-robin",
+      "title": "Lorcana: deck-building abilities have no engine model (Microbots any number, The Glass Slipper max 2, Christopher Robin - Hunny Sage any ink)",
+      "type": "bug",
+      "version": "0.1.1",
+      "file": "plans/036-lorcana-deck-building-abilities-have-no-engine-model-microbots-any-number-the-glass-slipper-max-2-christopher-robin.md",
+      "note": "Deck rules printed on cards are checked when a deck is built.",
+      "audience": "internal"
+    },
+    {
+      "id": 37,
+      "slug": "audit-every-ability-the-app-ran-with-no-verdict-1-574-and-every-refused-move-on-pin-78dab91a0-sort-engine-bugs-from",
+      "title": "Audit every ability the app ran with no verdict (1,574) and every refused move on pin 78dab91a0: sort engine bugs from audit-harness gaps",
+      "type": "chore",
+      "version": "0.1.1",
+      "file": "plans/037-audit-every-ability-the-app-ran-with-no-verdict-1-574-and-every-refused-move-on-pin-78dab91a0-sort-engine-bugs-from.md",
+      "note": "Every card ability is checked so hidden rules mistakes are found and fixed.",
       "audience": "internal"
     }
   ],

@@ -7,6 +7,19 @@ _Full work log — every item, including internal/dev work. The curated public c
 ### ✨ New
 - (pending) From the CHORE-26 / FEAT-25 promo audit (dlpromos.ink 2026-12-04). Not reprints: need rules text from an official source before any card script.
 
+## v0.1.1 — (in progress)
+
+### 🐛 Fixed
+- (pending) Hidden Trap and MegaBot let you pick one of their two effects again.
+- (pending) Héctor Rivera lets you take a song from the cards he looks at.
+- (pending) Items whose effect depends on a condition can be used as the printed rules allow.
+- (pending) Characters that ask you to discard a card when played accept your choice.
+- (pending) Woody and Lyle Rourke let you return or play the card you pick.
+- (pending) Deck rules printed on cards are checked when a deck is built.
+
+### ⚡ Improved
+- (pending) Every card ability is checked so hidden rules mistakes are found and fixed.
+
 ## v0.1.0 — (in progress)
 
 ### ✨ New
