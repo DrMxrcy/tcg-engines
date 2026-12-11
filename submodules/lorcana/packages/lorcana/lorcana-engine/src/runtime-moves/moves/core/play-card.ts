@@ -2379,7 +2379,11 @@ export const playCard: LorcanaMoveDefinition<"playCard"> = {
             playerId: currentPlayer,
             G: ctx.G as { inkDrops?: Record<string, number> },
           },
-          getStandardPlayCardBasicCost(cardDef, standardCostReduction),
+          getStandardPlayCardBasicCost(
+            cardDef,
+            standardCostReduction,
+            computeCostIncrease(ctx, cardDef, executeRegistry),
+          ),
           { inkDrops: params.inkDrops },
         );
         if (!payResult.success) {
