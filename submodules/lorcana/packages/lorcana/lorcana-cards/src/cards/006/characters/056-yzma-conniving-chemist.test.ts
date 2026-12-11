@@ -41,7 +41,8 @@ describe("Yzma - Conniving Chemist", () => {
       expect(testEngine.asPlayerOne().getZonesCardCount().hand).toBe(3);
     });
 
-    it("cannot activate when hand already has 3 or more cards", () => {
+    // CRD 4.4.3-4.4.4 + 6.7.2.1: the "If" clause is checked as the effect resolves, not to activate.
+    it("can be activated but does not draw when hand already has 3 or more cards", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
         play: [yzmaConnivingChemist],
         hand: [filler1, filler2, filler3],
@@ -51,7 +52,9 @@ describe("Yzma - Conniving Chemist", () => {
       const result = testEngine.asPlayerOne().activateAbility(yzmaConnivingChemist, {
         ability: "FEEL THE POWER",
       });
-      expect(result.success).toBe(false);
+      expect(result).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerOne().isExerted(yzmaConnivingChemist)).toBe(true);
+      expect(testEngine.asPlayerOne().getZonesCardCount().hand).toBe(3);
     });
   });
 });

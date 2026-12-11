@@ -40,17 +40,20 @@ export const enigmaticInkcaster: ItemCard = {
       cost: {
         exert: true,
       },
-      condition: {
-        type: "turn-metric",
-        metric: "played-cards",
-        comparison: {
-          operator: "gte",
-          value: 2,
-        },
-      },
       effect: {
-        amount: 1,
-        type: "gain-lore",
+        type: "conditional",
+        condition: {
+          type: "turn-metric",
+          metric: "played-cards",
+          comparison: {
+            operator: "gte",
+            value: 2,
+          },
+        },
+        then: {
+          amount: 1,
+          type: "gain-lore",
+        },
       },
       id: "Nmx-1",
       name: "ITS OWN REWARD",

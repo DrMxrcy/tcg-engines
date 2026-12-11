@@ -69,19 +69,22 @@ export const superSuit: ItemCard = {
         exert: true,
         ink: 2,
       },
-      condition: {
-        type: "turn-metric",
-        metric: "played-character-with-classification",
-        comparison: {
-          operator: "gte",
-          value: 1,
-        },
-        classification: "Hero",
-      },
       effect: {
-        type: "draw",
-        amount: 1,
-        target: "CONTROLLER",
+        type: "conditional",
+        condition: {
+          type: "turn-metric",
+          metric: "played-character-with-classification",
+          comparison: {
+            operator: "gte",
+            value: 1,
+          },
+          classification: "Hero",
+        },
+        then: {
+          type: "draw",
+          amount: 1,
+          target: "CONTROLLER",
+        },
       },
       text: "SUIT UP {E}, 2 {I} — If you played a Hero character this turn, draw a card.",
     },
