@@ -1,0 +1,33 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/effects/replacement-effects.ts
+  s_974bba26ab7d92::t_d78c7cdcc71548 588
+  s_974bba26ab7d92::t_90f2c0d227da5e 20
+submodules/lorcana/packages/lorcana/lorcana-engine/src/triggered-abilities/index.ts
+  s_974bba26ab7d92::t_5717bbb2c3767c 1447
+  s_974bba26ab7d92::t_cae22d800708a4 163-166
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/008/characters/018-chief-bogo-commanding-officer.test.ts
+  s_974bba26ab7d92::t_1825ebb908f58a 7
+  s_974bba26ab7d92::t_aa0cd6780b24b0 41-55
+  s_974bba26ab7d92::t_29740c796d098c 111-134
+  s_974bba26ab7d92::t_2bbfc3f3894138 109-110
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/011/characters/195-lilo-bundled-up.test.ts
+  s_974bba26ab7d92::t_3c359d1013be8c 78
+  s_974bba26ab7d92::t_8c32adb830e841 79
+  s_974bba26ab7d92::t_abff56fc2e8f77 46-77,80-82
+  s_974bba26ab7d92::t_a7f0f16ee225c0 10
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "fc9a5cf0cae084468747fbf2fd1d3812cbd70296",
+  "prompts": {},
+  "sessions": {
+    "s_974bba26ab7d92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d62bc4a-e629-4e66-b92e-e28a60805a0d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
