@@ -1,0 +1,22 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/moves/core/challenge.ts
+  s_974bba26ab7d92::t_bb9587c449d573 27,495-502,505-507
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/moves/core/challenge-after-challenge-bag-order.test.ts
+  s_974bba26ab7d92::t_97948b04d2c0bf 1-79,81-103,105-111,113-116,118-119
+  s_974bba26ab7d92::t_fe04413b714cc0 80,104,112,117
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e5fff2a742e0099aab949e32602786eabfcd59ee",
+  "prompts": {},
+  "sessions": {
+    "s_974bba26ab7d92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d62bc4a-e629-4e66-b92e-e28a60805a0d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
