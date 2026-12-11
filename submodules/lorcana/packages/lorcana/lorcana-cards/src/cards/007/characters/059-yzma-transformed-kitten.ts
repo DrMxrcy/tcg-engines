@@ -60,17 +60,17 @@ export const yzmaTransformedKitten: CharacterCard = {
         event: "banish",
         on: "SELF",
         timing: "when",
-        condition: {
-          type: "comparison",
-          left: {
-            type: "cards-in-hand",
-            controller: "you",
-          },
-          comparison: "greater-than",
-          right: {
-            type: "cards-in-hand",
-            controller: "opponent",
-          },
+      },
+      condition: {
+        type: "comparison",
+        left: {
+          type: "cards-in-hand",
+          controller: "you",
+        },
+        comparison: "greater-than",
+        right: {
+          type: "cards-in-hand",
+          controller: "opponent",
         },
       },
       type: "triggered",

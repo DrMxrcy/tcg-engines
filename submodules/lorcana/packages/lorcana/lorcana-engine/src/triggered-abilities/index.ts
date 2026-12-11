@@ -1548,8 +1548,9 @@ function evaluateTriggeredAbilityCondition(args: {
     case "put-card-under-self-this-turn":
     case "at-location":
     case "stat-threshold": {
-      // Board-state "if" conditions must be checked at trigger time per Lorcana rules:
-      // if the condition is not met when the event occurs, the ability should not trigger.
+      // Trigger-defining board-state filters are checked when the event occurs.
+      // Secondary "if" conditions (CR 6.2.4) on ability.condition skip this check
+      // (see isResolutionTimeSecondaryCondition) and are checked by resolveBag.
       const conditionCtx = buildConditionContext({
         ctx,
         playerId: candidate.controllerId,
@@ -1718,13 +1719,16 @@ function triggerMatchesEvent(
     return false;
   }
 
-  // A played-card-name secondary condition must wait for bag resolution
-  // (CR 2.2.0 6.2.4). Another bag effect can change the matching zone first.
-  // Conditions that define the trigger itself still use triggerCondition above.
+  // CR 6.2.4: "[Trigger Condition], if [Secondary Condition], [Effect]" checks the
+  // secondary condition only when the effect resolves (the bag entry carries
+  // ability.condition and resolveBag evaluates it). Another bag effect can change
+  // the game state first. Conditions that define the trigger itself still use
+  // triggerCondition above, or are checked here when the condition type is also
+  // used as a trigger-defining filter ("while ...", "named ...").
   const abilityCondition = candidate.ability.condition;
   if (
     abilityCondition &&
-    abilityCondition.type !== "played-card-name" &&
+    !isResolutionTimeSecondaryCondition(abilityCondition) &&
     !evaluateTriggeredAbilityCondition({
       ctx,
       candidate,
@@ -1739,6 +1743,40 @@ function triggerMatchesEvent(
   }
 
   return true;
+}
+
+/**
+ * Condition types that, on a triggered ability's own `condition`, only ever
+ * print as a secondary "if" clause (CR 6.2.4), never as a trigger-defining
+ * filter. They are skipped at trigger time and checked only at resolution.
+ * Mixed types (`target-query`, `at-location`, `is-exerted`, `turn-metric`,
+ * ...) also encode "while ..." / "named ..." trigger filters and keep their
+ * trigger-time check.
+ */
+const RESOLUTION_TIME_SECONDARY_CONDITION_TYPES: ReadonlySet<string> = new Set([
+  "played-card-name",
+  "comparison",
+  "resource-count",
+  "no-damage",
+  "has-named-character",
+  "has-character-count",
+  "has-character-with-classification",
+  "has-another-character",
+  "has-item-count",
+  "has-location-count",
+  "has-location-in-play",
+  "has-card-under",
+  "put-card-under-self-this-turn",
+]);
+
+function isResolutionTimeSecondaryCondition(condition: Condition): boolean {
+  if (condition.type === "and" || condition.type === "or") {
+    return (
+      condition.conditions.length > 0 &&
+      condition.conditions.every((entry) => isResolutionTimeSecondaryCondition(entry))
+    );
+  }
+  return RESOLUTION_TIME_SECONDARY_CONDITION_TYPES.has(condition.type);
 }
 
 function shouldDeduplicateDiscardBatch(trigger: Trigger, event: PendingTriggeredEvent): boolean {

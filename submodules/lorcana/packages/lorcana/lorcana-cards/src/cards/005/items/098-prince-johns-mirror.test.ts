@@ -113,7 +113,7 @@ describe("Prince John's Mirror", () => {
       expect(testEngine.asPlayerOne().getCardZone(handCard3)).toBe("hand");
     });
 
-    it("does not trigger when opponent has 3 or fewer cards in hand", () => {
+    it("resolves with no effect when opponent has 3 or fewer cards in hand", () => {
       // P2 owns the mirror; P1 ends their turn with exactly 3 cards
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
         {
@@ -128,8 +128,12 @@ describe("Prince John's Mirror", () => {
 
       expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
 
-      // Board-state condition is checked at trigger time, ability is not queued when condition is false.
+      // CR 6.2.4: the secondary "if" condition is checked as the ability resolves; it is
+      // queued and resolves with no effect.
+      expect(testEngine.asPlayerTwo().getBagCount()).toBe(1);
+      testEngine.asPlayerTwo().resolveAllBagEffects();
       expect(testEngine.asPlayerTwo().getBagCount()).toBe(0);
+      expect(testEngine.getCardInstanceIdsInZone("hand", "player_one")).toHaveLength(3);
     });
 
     it("forces the opponent to discard down to 3 cards (P1 owns mirror, P2 discards)", () => {

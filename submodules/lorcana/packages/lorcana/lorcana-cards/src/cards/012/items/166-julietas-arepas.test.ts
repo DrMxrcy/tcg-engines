@@ -71,6 +71,9 @@ describe("Julieta's Arepas", () => {
       expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
       expect(testEngine.asPlayerTwo().passTurn()).toBeSuccessfulCommand();
 
+      // CR 6.2.4: the "if" condition is checked as the ability resolves; it resolves with no effect.
+      expect(testEngine.asPlayerOne().getBagCount()).toBe(1);
+      testEngine.asPlayerOne().resolveAllBagEffects();
       expect(testEngine.asPlayerOne().getBagCount()).toBe(0);
 
       expect(testEngine.asPlayerOne()).toHaveDamage({ card: damagedAlly, value: 3 });
