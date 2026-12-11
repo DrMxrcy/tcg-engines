@@ -38,6 +38,15 @@ export const alterHand: LorcanaMoveDefinition<"alterHand"> = {
       return { valid: false, error: "Invalid player", errorCode: "INVALID_PLAYER" };
     }
 
+    // A player can only alter their own hand (CR 2.2.2.1).
+    if (ctx.playerId !== playerId) {
+      return {
+        valid: false,
+        error: "A player can only alter their own hand",
+        errorCode: "NOT_OWN_HAND",
+      };
+    }
+
     const pendingMulligan = ctx.framework.state.status.pendingMulligan ?? [];
     if (!pendingMulligan.includes(playerId as PlayerId)) {
       return {
@@ -47,12 +56,21 @@ export const alterHand: LorcanaMoveDefinition<"alterHand"> = {
       };
     }
 
-    // Validate cards are in hand
+    // Validate cards are in hand, each selected once
     const handCards = ctx.framework.zones.getCards({ zone: "hand", playerId });
+    const selected = new Set<CardInstanceId>();
     for (const cardId of cardsToMulligan) {
       if (!handCards.includes(cardId)) {
         return { valid: false, error: `Card ${cardId} not in hand`, errorCode: "CARD_NOT_IN_HAND" };
       }
+      if (selected.has(cardId)) {
+        return {
+          valid: false,
+          error: `Card ${cardId} selected more than once`,
+          errorCode: "DUPLICATE_CARD",
+        };
+      }
+      selected.add(cardId);
     }
 
     return { valid: true };
@@ -73,6 +91,11 @@ export const alterHand: LorcanaMoveDefinition<"alterHand"> = {
       to: { zone: "hand", playerId },
       count: cardsToMulligan.length,
     });
+
+    // CR 2.2.2.3: a player who altered their hand by 1 or more cards shuffles their deck.
+    if (cardsToMulligan.length > 0) {
+      ctx.framework.zones.shuffle(deckZone);
+    }
 
     const mulliganVisibility = {
       mode: "PUBLIC_WITH_OVERRIDES" as const,
