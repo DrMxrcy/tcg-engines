@@ -40,7 +40,7 @@
 - [x] **#17 Lorcana: Jafar - Lamp Thief puts the wrong card on the bottom (upstream PR #236)** `bug` — 100% ([plan](.roadmap/plans/017-lorcana-jafar-lamp-thief-puts-the-wrong-card-on-the-bottom-upstream-pr-236.md))
 - [x] **#18 Lorcana: match rule options for Pack Rush: hand size, lore goal, empty deck, starting ink (upstream PR #237)** `feature` — 100% ([plan](.roadmap/plans/018-lorcana-match-rule-options-for-pack-rush-hand-size-lore-goal-empty-deck-starting-ink-upstream-pr-237.md))
 
-### [ ] v0.1.1 — 0%
+### [ ] v0.1.1 — 2%
 - [ ] **#31 Lorcana: "Choose one" activated abilities with a banish-this-item cost offer no mode (Hidden Trap set11-170, MegaBot set6-98)** `bug` — 0% ([plan](.roadmap/plans/031-lorcana-choose-one-activated-abilities-with-a-banish-this-item-cost-offer-no-mode-hidden-trap-set11-170-megabot-set6-98.md))
 - [ ] **#32 Lorcana: Héctor Rivera - Worldwide Sensation BIG HIT look offers none of the song cards on top (set14-106)** `bug` — 0% ([plan](.roadmap/plans/032-lorcana-h-ctor-rivera-worldwide-sensation-big-hit-look-offers-none-of-the-song-cards-on-top-set14-106.md))
 - [ ] **#33 Lorcana: activated abilities whose effect starts with "If ..." cannot be used while the condition is false (Absorbing Bloom and 7 more)** `bug` — 0% ([plan](.roadmap/plans/033-lorcana-activated-abilities-whose-effect-starts-with-if-cannot-be-used-while-the-condition-is-false-absorbing-bloom-and.md))
@@ -68,7 +68,7 @@
 - [ ] **#55 Lorcana: when both players reach the lore goal from one effect, the winner is picked by object key order, not turn order** `bug` — 0% ([plan](.roadmap/plans/055-lorcana-when-both-players-reach-the-lore-goal-from-one-effect-the-winner-is-picked-by-object-key-order-not-turn-order.md))
 - [ ] **#78 Lorcana: a character whose willpower is reduced to 0 or below is not banished (no game state check on willpower changes)** `bug` — 0% ([plan](.roadmap/plans/078-lorcana-a-character-whose-willpower-is-reduced-to-0-or-below-is-not-banished-no-game-state-check-on-willpower-changes.md))
 - [ ] **#79 Lorcana: a delayed "at the start of your next turn" effect created on the opponent's turn fires a full round late** `bug` — 0% ([plan](.roadmap/plans/079-lorcana-a-delayed-at-the-start-of-your-next-turn-effect-created-on-the-opponent-s-turn-fires-a-full-round-late.md))
-- [ ] **#82 Lorcana: public fast-rollout APIs for the app bot (apply an enumerated automated-action candidate directly; fastRollout with a cheap seeded policy) — app plan #1266 step 4** `feature` — 0% ([plan](.roadmap/plans/082-lorcana-public-fast-rollout-apis-for-the-app-bot-apply-an-enumerated-automated-action-candidate-directly-fastrollout.md))
+- [x] **#82 Lorcana: public fast-rollout APIs for the app bot (apply an enumerated automated-action candidate directly; fastRollout with a cheap seeded policy) — app plan #1266 step 4** `feature` — 100% ([plan](.roadmap/plans/082-lorcana-public-fast-rollout-apis-for-the-app-bot-apply-an-enumerated-automated-action-candidate-directly-fastrollout.md))
 
 ### [ ] v0.1.2 — 0%
 - [ ] **#56 Lorcana: Chernabog - Creature of the Night makes no one exert and locks himself instead of the opposing character (007-050)** `bug` — 0% ([plan](.roadmap/plans/056-lorcana-chernabog-creature-of-the-night-makes-no-one-exert-and-locks-himself-instead-of-the-opposing-character-007-050.md))

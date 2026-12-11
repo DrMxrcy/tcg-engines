@@ -44,7 +44,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 ## v0.1.1 — (in progress)
 
 ### ✨ New
-- (pending) The app can simulate games forward much faster for its bot.
+- The app can simulate games forward much faster for its bot.
 
 ### 🐛 Fixed
 - (pending) Hidden Trap and MegaBot let you pick one of their two effects again.
