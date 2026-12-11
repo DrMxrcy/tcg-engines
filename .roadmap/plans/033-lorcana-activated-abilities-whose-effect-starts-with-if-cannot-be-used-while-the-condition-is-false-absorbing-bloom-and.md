@@ -54,3 +54,7 @@ created: 2026-12-09
 - [ ] Step 4: Fix and make the tests pass -> target: card files or activate-ability.ts
 - [ ] Step 5: Full card + engine suites and check-types on hp; record before/after counts against the baseline -> target: suite run on `fix/lorcana-activated-if-condition`
 - [ ] Step 6: Cherry-pick (-x) onto a new app stack and write the app handoff note -> target: `.roadmap/notes/`
+
+## ⚖️ Rulings
+
+- **Ruling (2026-12-10, audit):** Reproduced 2026-12-10 (notes/audit-2026-12-09/repro/extra/x1-bug33.test.ts): activate-ability.ts:939 refuses the ability with ABILITY_CONDITION_NOT_MET when the condition is false (Absorbing Bloom, Chief - Seasoned Tracker); CR 4.4.3/4.4.4/6.7.2.1 say pay the cost and resolve with no effect. Confirmed. Other six cards not yet tested.

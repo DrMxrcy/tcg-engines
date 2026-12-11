@@ -33,3 +33,7 @@ created: 2026-12-09
 - [ ] Step 4: Probe the "no check for this effect" (358) and "board/target/trigger not built" (732) groups by effect shape, one engine test per shape -> target: verdicts in note
 - [ ] Step 5: Seeded fuzz run on hp against the stack; triage every failure -> target: fuzz report in note
 - [ ] Step 6: File every (a) as a bug item, write the (b) app handoff note -> target: `roadmap.py bug`, `.roadmap/notes/`
+
+## ⚖️ Rulings
+
+- **Ruling (2026-12-09, audit):** Audit 2026-12-09 results filed as CHORE-38, BUG-39..74, CHORE-75; evidence in .roadmap/notes/audit-2026-12-09/README.md. Remaining: classify the 1,574 + 45 app rows (a/b/c) and test BUG-33, BUG-36.

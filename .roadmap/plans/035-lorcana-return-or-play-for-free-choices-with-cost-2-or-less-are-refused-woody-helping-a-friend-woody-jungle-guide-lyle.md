@@ -50,3 +50,7 @@ created: 2026-12-09
 - [ ] Step 3: Fix and make the tests pass -> target: card files or play-card / resolver
 - [ ] Step 4: Full card + engine suites and check-types on hp; record before/after counts against the baseline -> target: suite run on `fix/lorcana-cost-two-return-or-play-choices`
 - [ ] Step 5: Cherry-pick (-x) onto a new app stack and write the app handoff note (SHA, suite counts, which audit rows should flip to verified) -> target: `.roadmap/notes/`
+
+## ⚖️ Rulings
+
+- **Ruling (2026-12-09, audit):** Audit 2026-12-09 repro (repro/bot/b3235.test.ts): cost<=2 return/play choices resolve correctly in the engine; app harness gap. Close as not-a-bug.

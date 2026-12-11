@@ -50,3 +50,8 @@ created: 2026-12-09
 - [ ] Step 3: Model deck rules on the card definitions and read them in `validate-deck` -> target: lorcana-types, card files
 - [ ] Step 4: Full card + engine suites and check-types on hp; record before/after counts against the baseline -> target: suite run on `fix/lorcana-deck-building-card-rules`
 - [ ] Step 5: Cherry-pick (-x) onto a new app stack and write the app handoff note (SHA, suite counts, which audit rows should flip to verified) -> target: `.roadmap/notes/`
+
+## ⚖️ Rulings
+
+- **Ruling (2026-12-10, audit):** Reproduced 2026-12-10 (repro/extra/x2-bug36.test.ts): Microbots (cardCopyLimit no-limit) and The Glass Slipper (limit 2 across printings) are already enforced by validateDeckForFormat; only Christopher Robin - Hunny Sage (other Hunny characters of any ink) is missing. Narrow this item to Hunny Sage.
+- **Ruling (2026-12-10, audit):** 2026-12-10: Dalmatian Puppy - Tail Wagger (008/038) "up to 99 copies" is not modelled either (missingImplementation, no deckConstructionRules). Include it with Hunny Sage.

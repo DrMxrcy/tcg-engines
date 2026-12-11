@@ -1,0 +1,31 @@
+---
+id: 75
+title: Test the engine paths the app depends on that no suite runs (save/restore 2%, replay 5%, view filter 0%) and the 678 card files without active tests
+type: chore
+version: 0.2.0
+status: planned
+created: 2026-12-09
+---
+
+# Plan 75: Test the engine paths the app depends on that no suite runs (save/restore 2%, replay 5%, view filter 0%) and the 678 card files without active tests
+> Type: chore · Target: v0.2.0
+
+## 🎯 Target Scope & Boundaries
+- **Core objective:** From the 2026-12-09 coverage run (77% engine lines): persistence.ts, replay.ts, view-filter.ts, security.ts and network-state.ts are near 0%; the app restores games from snapshots. 145 card test files have no active tests (legacy, commented out) and 533 card files have none.
+- **Out of scope:** other cards or rules than named here unless the same root cause covers them (list those in a ruling); the app; anything sent upstream without the owner's OK.
+- **Found by:** the 2026-12-09 engine audit (CHORE-37), evidence in `.roadmap/notes/audit-2026-12-09/README.md`.
+
+## 🏗️ Architectural Blueprint
+- **Files:** `.roadmap/notes/audit-2026-12-09/README.md` coverage section (engine paths under `submodules/lorcana/packages/lorcana/lorcana-engine/src/`, cards under `lorcana-cards/src/cards/`)
+- **Downstream impact:** the app's games and bots on the next pin; the audit regression suite flips this item's repro to passing.
+
+## ✅ Acceptance
+- **Passes when:** a snapshot saved and loaded mid-game equals the live state including `G.staticEffectsVersion` (fuzz: 14 of 1,200 games, seeds 160, 215, 305, 370, 555, 615, 700, 775, 785, 865, 950, 1080, 1125, 1165, showed the loaded game one version ahead or behind after the next move; no gameplay difference seen, but the bot's state fingerprint hashes it)
+- **Passes when:** snapshot save/load round-trip tests for every pending-decision type
+- **Passes when:** card files with no active test reduced to a stated number, highest-risk (non-keyword abilities) first
+- **Fails if:** anything in the app repo or its worktrees is edited
+
+## 🚶 Step-by-Step Checklist
+- [ ] Step 1: List the 145 + 533 files ranked by ability complexity -> target: see scope
+- [ ] Step 2: Write the snapshot round-trip tests -> target: see scope
+- [ ] Step 3: Generate card tests in batches with the lorcana-test-generation skill -> target: see scope

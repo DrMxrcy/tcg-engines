@@ -50,3 +50,7 @@ created: 2026-12-09
 - [ ] Step 3: Fix and make the step-1 tests pass -> target: card file or filter
 - [ ] Step 4: Full card + engine suites and check-types on hp; record before/after counts against the baseline -> target: suite run on `fix/lorcana-hector-rivera-song-look`
 - [ ] Step 5: Cherry-pick (-x) onto a new app stack and write the app handoff note (SHA, suite counts, which audit rows should flip to verified) -> target: `.roadmap/notes/`
+
+## ⚖️ Rulings
+
+- **Ruling (2026-12-09, audit):** Audit 2026-12-09 repro (notes/audit-2026-12-09/repro/bot/b32.test.ts): engine resolves Héctor Rivera correctly; failure was the app ability-audit harness. Close as not-a-bug.

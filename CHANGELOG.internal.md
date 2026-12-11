@@ -7,7 +7,44 @@ _Full work log — every item, including internal/dev work. The curated public c
 ### ✨ New
 - (pending) From the CHORE-26 / FEAT-25 promo audit (dlpromos.ink 2026-12-04). Not reprints: need rules text from an official source before any card script.
 
+### ⚡ Improved
+- (pending) More of the engine and card catalog is covered by automated tests.
+
+## v0.1.3 — (in progress)
+
+### 🐛 Fixed
+- (pending) Cards revealed from a search are shown to every player.
+- (pending) Looking at an opponent's hand shows it only to you.
+- (pending) Your private looks at your deck stay private.
+- (pending) The computer opponent no longer gives up when it cannot use an optional ability.
+- (pending) The computer opponent no longer loops forever moving between locations.
+- (pending) The list of legal plays matches what the rules allow.
+- (pending) Desperate Plan resolves when you discard nothing.
+- (pending) The computer opponent can answer more kinds of choices instead of giving up.
+- (pending) Songs you can sing thanks to a sing-cost boost show up as playable.
+
+## v0.1.2 — (in progress)
+
+### 🐛 Fixed
+- (pending) Chernabog's ability works as printed.
+- (pending) Raya readies one of your characters at a location, as printed.
+- (pending) Honey Lemon's discard costs 2 ink.
+- (pending) Four cards' activated abilities cost what is printed.
+- (pending) Search and return effects only take the card type they name.
+- (pending) The Queen only discards a Princess or Queen, as printed.
+- (pending) Kenai readies the chosen character even when it has no damage.
+- (pending) Declining Prophetic Vision's play does nothing more.
+- (pending) King Candy's opponent must banish a character.
+- (pending) Namaari can only choose another character.
+- (pending) Isabela and Raya's protections last until your next turn.
+- (pending) "During your turn" abilities only trigger on your turn.
+- (pending) Moana's set 9 printing only affects the Princesses it readied.
+- (pending) Optional card effects ask before they happen.
+
 ## v0.1.1 — (in progress)
+
+### ✨ New
+- (pending) The app can simulate games forward much faster for its bot.
 
 ### 🐛 Fixed
 - (pending) Hidden Trap and MegaBot let you pick one of their two effects again.
@@ -16,9 +53,29 @@ _Full work log — every item, including internal/dev work. The curated public c
 - (pending) Characters that ask you to discard a card when played accept your choice.
 - (pending) Woody and Lyle Rourke let you return or play the card you pick.
 - (pending) Deck rules printed on cards are checked when a deck is built.
+- (pending) Mulligans shuffle the deck and only change your own hand.
+- (pending) Triggered abilities after a challenge resolve in the right player order.
+- (pending) Effects that last until your next turn end when that turn starts.
+- (pending) Temporary Resist and Challenger bonuses end at their own times.
+- (pending) Abilities with an "if" check it at the right moment.
+- (pending) Four cards whose bonus never happened now give it.
+- (pending) Chief Bogo triggers only on the opponent's turn.
+- (pending) Gantu's extra cost is actually paid.
+- (pending) One-time discounts are used by the next matching card, however it is played.
+- (pending) Location move discounts add up correctly and Raksha's works once a turn.
+- (pending) Reckless forces a challenge exactly when the card has Reckless.
+- (pending) Locations can still be challenged while Restoring Atlantis protects characters.
+- (pending) Items ready normally under Marshmallow's limit.
+- (pending) Mr. Big checks the challenger's current strength.
+- (pending) Peter Pan stops all lore gain, and blocked lore triggers nothing.
+- (pending) Bodyguard protects correctly against attackers that can challenge ready characters.
+- (pending) Simultaneous lore wins follow the rules' turn order.
+- (pending) Characters reduced to 0 willpower are banished as the rules say.
+- (pending) Delayed "start of your next turn" effects fire on your very next turn.
 
 ### ⚡ Improved
 - (pending) Every card ability is checked so hidden rules mistakes are found and fixed.
+- (pending) Every engine change is checked against a large set of known rules cases and simulated games.
 
 ## v0.1.0 — (in progress)
 
