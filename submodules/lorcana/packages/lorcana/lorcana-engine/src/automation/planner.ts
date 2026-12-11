@@ -3049,10 +3049,18 @@ function planAutomatedActions(
   const actorId = adapter.actorId;
   const strategy = options.strategy ?? deckAwareLoreRaceAutomatedActionStrategy;
   const informationPolicy = strategy.informationPolicy ?? "oracle";
-  const boardSnapshot = createAutomatedActionBoardSnapshot({
-    board: adapter.board,
-    state: adapter.state,
-  });
+  // The board snapshot only feeds decision traces; build it on first read so
+  // callers that never trace (fast rollouts) do not pay for it.
+  let boardSnapshotCache: PlannedAutomatedActions["boardSnapshot"] | undefined;
+  const getBoardSnapshot = (): PlannedAutomatedActions["boardSnapshot"] =>
+    (boardSnapshotCache ??= createAutomatedActionBoardSnapshot({
+      board: adapter.board,
+      state: adapter.state,
+    }));
+  if (options.ordering !== "enumeration") {
+    // Default path: snapshot the board up front, exactly as before.
+    getBoardSnapshot();
+  }
 
   if (!actorId) {
     diagnostics.push({
@@ -3061,7 +3069,9 @@ function planAutomatedActions(
       reason: "Unable to resolve an actor for automated action planning",
     });
     return {
-      boardSnapshot,
+      get boardSnapshot() {
+        return getBoardSnapshot();
+      },
       enumeration: summarizeDiagnostics({ actorId, candidates: [], diagnostics }),
       gameSegment: adapter.board.gameSegment,
       informationPolicy,
@@ -3070,6 +3080,45 @@ function planAutomatedActions(
       phase: adapter.board.phase,
       step: adapter.board.step,
       strategyName: strategy.name,
+      turnNumber: adapter.board.turnNumber,
+    };
+  }
+
+  const searchCaps = mergeSearchCaps(options.searchCaps);
+  const candidates: AutomatedActionCandidate[] = [];
+
+  enumerateChooseWhoGoesFirstCandidates({ actorId, adapter, diagnostics, candidates });
+  enumerateAlterHandCandidates({ actorId, adapter, diagnostics, candidates });
+  enumerateResolveBagCandidates({ actorId, adapter, diagnostics, candidates, searchCaps });
+  enumerateResolveEffectCandidates({ actorId, adapter, diagnostics, candidates, searchCaps });
+  enumerateQuestCandidates({ actorId, adapter, diagnostics, candidates });
+  enumeratePlayCardCandidates({ actorId, adapter, diagnostics, candidates, searchCaps });
+  enumerateActivateAbilityCandidates({ actorId, adapter, diagnostics, candidates, searchCaps });
+  enumeratePutInkCandidates({ actorId, adapter, diagnostics, candidates });
+  enumerateMoveCharacterToLocationCandidates({ actorId, adapter, diagnostics, candidates });
+  enumerateChallengeCandidates({ actorId, adapter, diagnostics, candidates });
+
+  const uniqueCandidates = [
+    ...new Map(candidates.map((candidate) => [getCandidateKey(candidate), candidate])).values(),
+  ];
+
+  if (options.ordering === "enumeration") {
+    // Fast path: no deck profiling and no strategy scoring. Candidates keep the
+    // planner's family enumeration order.
+    return {
+      get boardSnapshot() {
+        return getBoardSnapshot();
+      },
+      enumeration: summarizeDiagnostics({ actorId, candidates: uniqueCandidates, diagnostics }),
+      gameSegment: adapter.board.gameSegment,
+      informationPolicy,
+      opponentKnowledgeSource: "none",
+      orderedCandidateSummaries: uniqueCandidates.map((candidate) =>
+        createBasicCandidateSummary(candidate),
+      ),
+      phase: adapter.board.phase,
+      step: adapter.board.step,
+      strategyName: "enumeration-order",
       turnNumber: adapter.board.turnNumber,
     };
   }
@@ -3095,30 +3144,15 @@ function planAutomatedActions(
     step: adapter.board.step,
     turnNumber: adapter.board.turnNumber,
   };
-  const searchCaps = mergeSearchCaps(options.searchCaps);
-  const candidates: AutomatedActionCandidate[] = [];
-
-  enumerateChooseWhoGoesFirstCandidates({ actorId, adapter, diagnostics, candidates });
-  enumerateAlterHandCandidates({ actorId, adapter, diagnostics, candidates });
-  enumerateResolveBagCandidates({ actorId, adapter, diagnostics, candidates, searchCaps });
-  enumerateResolveEffectCandidates({ actorId, adapter, diagnostics, candidates, searchCaps });
-  enumerateQuestCandidates({ actorId, adapter, diagnostics, candidates });
-  enumeratePlayCardCandidates({ actorId, adapter, diagnostics, candidates, searchCaps });
-  enumerateActivateAbilityCandidates({ actorId, adapter, diagnostics, candidates, searchCaps });
-  enumeratePutInkCandidates({ actorId, adapter, diagnostics, candidates });
-  enumerateMoveCharacterToLocationCandidates({ actorId, adapter, diagnostics, candidates });
-  enumerateChallengeCandidates({ actorId, adapter, diagnostics, candidates });
-
-  const uniqueCandidates = [
-    ...new Map(candidates.map((candidate) => [getCandidateKey(candidate), candidate])).values(),
-  ];
   const orderedCandidateSummaries =
     strategy.summarizeCandidates(planningContext, uniqueCandidates) ??
     uniqueCandidates.map((candidate) => createBasicCandidateSummary(candidate));
 
   return {
     actorDeckSignature: planningContext.actorDeckProfile?.signature,
-    boardSnapshot,
+    get boardSnapshot() {
+      return getBoardSnapshot();
+    },
     enumeration: summarizeDiagnostics({
       actorId,
       candidates: orderedCandidateSummaries.map(({ candidate }) => candidate),

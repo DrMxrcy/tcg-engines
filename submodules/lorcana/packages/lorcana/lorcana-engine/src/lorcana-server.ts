@@ -42,6 +42,12 @@ import {
 } from "./automation/planner";
 import { buildAutomatedActionDeckPlanningMetadata } from "./automation/deck-profile";
 import { resolveAutomatedActionStrategyOption } from "./automation/strategy-registry";
+import {
+  runFastRollout,
+  type FastRolloutOptions,
+  type FastRolloutResult,
+} from "./automation/fast-rollout";
+import type { AutomatedActionCandidate } from "./automation/types";
 import type {
   AutomatedActionEnumerationOptions,
   AutomatedActionEnumerationResult,
@@ -448,6 +454,59 @@ export class LorcanaServer extends LorcanaEngineBase {
       },
       options,
       [actorResolution],
+    );
+  }
+
+  /**
+   * Apply one already-enumerated automated-action candidate for the current
+   * actor (or `options.actorId`) without re-running the planner. The candidate
+   * goes through the normal move validation and execution, with the same
+   * acting-player bag draining as `takeAutomatedActionForCurrentActor`; a
+   * stale or illegal candidate returns a failed CommandResult and changes
+   * nothing.
+   */
+  public executeAutomatedActionCandidateForCurrentActor(
+    candidate: AutomatedActionCandidate,
+    options: { actorId?: PlayerId } = {},
+  ): CommandResult {
+    const actorId = options.actorId ?? this.getCurrentActorId();
+    if (!actorId) {
+      return this.createErrorResult(
+        "Unable to resolve an actor for automated action execution",
+        "AUTOMATED_ACTION_ACTOR_UNRESOLVED",
+      );
+    }
+    return this.executeAutomatedActionCandidate(actorId, candidate, {
+      autoBagDrainResolverScope: "acting-player",
+    });
+  }
+
+  /**
+   * Play the current position forward with a cheap seeded policy until the game
+   * ends, `maxTurns` / `untilTurn` is reached, or `maxSteps` actions were
+   * applied. Uses candidate enumeration without deck profiling (unless the
+   * policy is `strategy`) and applies each pick directly. Mutates this server's
+   * state: run it on a restored or determinized copy. Same position and same
+   * seed give the same result.
+   */
+  public fastRollout(options: FastRolloutOptions): FastRolloutResult {
+    return runFastRollout(
+      {
+        enumerate: (enumerationOptions) =>
+          this.enumerateAutomatedActionsForCurrentActor(enumerationOptions),
+        execute: (actorId, candidate) =>
+          this.executeAutomatedActionCandidateForCurrentActor(candidate, { actorId }),
+        getCurrentActorId: () => this.getCurrentActorId(),
+        getLore: () => ({ ...((this.getState().G as LorcanaG).lore ?? {}) }),
+        getTurnNumber: () => this.getTurnNumber(),
+        getWinner: () => this.getWinner(),
+        hasGameEnded: () => this.hasGameEnded(),
+        passTurn: (actorId) =>
+          this.executeMoveInputForPlayer("passTurn", actorId, { args: {} }, undefined, {
+            autoBagDrainResolverScope: "acting-player",
+          }),
+      },
+      options,
     );
   }
 

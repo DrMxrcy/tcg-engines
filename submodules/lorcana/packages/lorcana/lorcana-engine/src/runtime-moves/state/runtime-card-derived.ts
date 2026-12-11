@@ -42,7 +42,8 @@ export function createLorcanaRuntimeCardDeriver(
     // construction). When no `registry` is passed, build directly from the raw
     // `state` rather than routing through `getOrBuildMoveRegistry`, which
     // requires a `framework.state` snapshot we don't have here.
-    const effectiveRegistry =
+    // Built lazily: only a projection cache miss needs the registry.
+    const getRegistry = (): StaticEffectRegistry =>
       registry ?? buildStaticEffectRegistry(state, getDefinitionByInstanceId);
     const projected = getOrBuildDerivedLorcanaCardProjection({
       runtimeCardCache: runtimeCardCache as
@@ -58,7 +59,8 @@ export function createLorcanaRuntimeCardDeriver(
       zoneID: card.zoneID,
       actorPlayerId: actorPlayerId as PlayerId | undefined,
       getDefinitionByInstanceId,
-      registry: effectiveRegistry,
+      registry: undefined,
+      getRegistry,
     });
 
     // Apply defaults to produce required LorcanaCardDerived (all fields present)

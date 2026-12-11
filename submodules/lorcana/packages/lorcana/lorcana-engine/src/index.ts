@@ -88,6 +88,17 @@ export {
   questOnlyTestAutomatedActionStrategy,
 } from "./automation";
 export type { AutomatedActionCandidateSummary, AutomatedActionStrategyOption } from "./automation";
+export { createFastRolloutRandom } from "./automation";
+export type {
+  AutomatedActionCandidate,
+  AutomatedActionEnumerationOptions,
+  AutomatedActionEnumerationResult,
+  FastRolloutDecisionContext,
+  FastRolloutOptions,
+  FastRolloutPolicy,
+  FastRolloutResult,
+  FastRolloutStopReason,
+} from "./automation";
 export type {
   AcceptedMoveRecord,
   EngineLogRecord,
