@@ -1,0 +1,27 @@
+ROADMAP.md
+  s_974bba26ab7d92::t_48b2289621aa50 46-47
+.roadmap/plans/031-lorcana-choose-one-activated-abilities-with-a-banish-this-item-cost-offer-no-mode-hidden-trap-set11-170-megabot-set6-98.md
+  s_974bba26ab7d92::t_05657050be5b00 31
+  s_974bba26ab7d92::t_8109e8abb7c8ec 57-58
+  s_974bba26ab7d92::t_c8e83a1496f1b3 34,55-56
+  s_974bba26ab7d92::t_bbf9a09faf3b2d 59-60
+  s_974bba26ab7d92::t_48b2289621aa50 61
+.roadmap/config.json
+  s_974bba26ab7d92::t_05657050be5b00 756
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f2bb72943f00868e2d3878b900da22a8743e85e3",
+  "prompts": {},
+  "sessions": {
+    "s_974bba26ab7d92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d62bc4a-e629-4e66-b92e-e28a60805a0d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
