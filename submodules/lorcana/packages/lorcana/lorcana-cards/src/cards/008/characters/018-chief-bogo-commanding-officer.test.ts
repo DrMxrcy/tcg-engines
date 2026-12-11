@@ -4,6 +4,7 @@ import {
   createMockAction,
   createMockCharacter,
 } from "@tcg/lorcana-engine/testing";
+import { cheshireCatNotAllThere } from "../../001/characters/071-cheshire-cat-not-all-there";
 import { chiefBogoCommandingOfficer } from "./018-chief-bogo-commanding-officer";
 
 const bodyguardCharacter = createMockCharacter({
@@ -35,6 +36,21 @@ const highCostCharacter = createMockCharacter({
   cost: 6,
   strength: 4,
   willpower: 4,
+});
+
+const bodyguardAttacker = createMockCharacter({
+  id: "chief-bogo-bodyguard-attacker",
+  name: "Bodyguard Attacker",
+  cost: 3,
+  strength: 6,
+  willpower: 6,
+  abilities: [
+    {
+      type: "keyword",
+      keyword: "Bodyguard",
+      text: "Bodyguard",
+    },
+  ],
 });
 
 const topDeckAction = createMockAction({
@@ -89,6 +105,32 @@ describe("Chief Bogo - Commanding Officer", () => {
     expect(testEngine.asServer().manualSetDamage(bodyguardId, 10)).toBeSuccessfulCommand();
 
     // Board-state condition is checked at trigger time, ability is not queued when condition is false.
+    expect(testEngine.asPlayerOne().getBagCount()).toBe(0);
+  });
+
+  it("does not trigger on your own turn while the opponent holds priority", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        play: [chiefBogoCommandingOfficer, bodyguardAttacker],
+        deck: [lowCostCharacter],
+      },
+      {
+        play: [{ card: cheshireCatNotAllThere, exerted: true }],
+        deck: 3,
+      },
+    );
+
+    // Your turn: your Bodyguard challenges and banishes Cheshire Cat; its LOSE SOMETHING?
+    // trigger (controlled by the opponent) banishes your Bodyguard while the opponent
+    // holds priority. It is still your turn, so SENDING BACKUP must not trigger.
+    expect(
+      testEngine.asPlayerOne().challenge(bodyguardAttacker, cheshireCatNotAllThere),
+    ).toBeSuccessfulCommand();
+    expect(
+      testEngine.asPlayerTwo().resolvePendingByCard(cheshireCatNotAllThere),
+    ).toBeSuccessfulCommand();
+
+    expect(testEngine.asPlayerOne().getCardZone(bodyguardAttacker)).toBe("discard");
     expect(testEngine.asPlayerOne().getBagCount()).toBe(0);
   });
 

@@ -166,7 +166,102 @@ const delayedBanishChosenSong = createMockSong({
   ],
 });
 
+const opponentEndOfTurnDrawCharacter = createMockCharacter({
+  id: "delayed-opponent-banish-end-draw",
+  name: "Opponent End Of Turn Drawer",
+  cost: 2,
+  strength: 1,
+  willpower: 1,
+  abilities: [
+    {
+      type: "triggered",
+      name: "LAST WORD",
+      text: "When this character is banished, at the end of the turn, draw a card.",
+      trigger: {
+        event: "banish",
+        on: "SELF",
+        timing: "when",
+      },
+      effect: {
+        type: "create-triggered-ability",
+        lifecycle: {
+          kind: "delayed",
+          timing: "end-of-turn",
+        },
+        ability: {
+          trigger: {
+            event: "end-turn",
+            on: "CONTROLLER",
+            timing: "at",
+          },
+          effect: {
+            amount: 1,
+            target: "CONTROLLER",
+            type: "draw",
+          },
+        },
+      },
+    },
+  ],
+});
+
+const ownTurnChallenger = createMockCharacter({
+  id: "delayed-own-turn-challenger",
+  name: "Own Turn Challenger",
+  cost: 2,
+  strength: 3,
+  willpower: 5,
+});
+
 describe("delayed triggers", () => {
+  it("an end-of-turn delayed trigger created while the opponent holds priority on your turn comes due at the end of this turn", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        play: [{ card: ownTurnChallenger, isDrying: false }],
+        deck: [fillerOne, fillerTwo],
+      },
+      {
+        play: [{ card: opponentEndOfTurnDrawCharacter, exerted: true }],
+        deck: [fillerOne, fillerTwo, fillerOne],
+      },
+    );
+
+    // Player one's turn: the opponent's character is banished in a challenge and its trigger,
+    // resolved by the opponent (who holds priority), creates "at the end of the turn" draw.
+    expect(
+      testEngine.asPlayerOne().challenge(ownTurnChallenger, opponentEndOfTurnDrawCharacter),
+    ).toBeSuccessfulCommand();
+    if (testEngine.asPlayerTwo().getBagCount() > 0) {
+      expect(
+        testEngine.asPlayerTwo().resolvePendingByCard(opponentEndOfTurnDrawCharacter),
+      ).toBeSuccessfulCommand();
+    }
+
+    const registrations = testEngine.asServer().getState().G.triggeredAbilities.registrations;
+    expect(registrations).toHaveLength(1);
+    expect(registrations[0]).toMatchObject({
+      controllerId: PLAYER_TWO,
+      lifecycle: { kind: "delayed", dueWindow: "end-of-turn", duePlayerId: PLAYER_ONE },
+    });
+
+    // It fires in the end-of-turn window of player one's turn; player two then draws for turn.
+    expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+    expect(testEngine.getCurrentPhase()).toBe("end");
+    expect(testEngine.asServer().getState().G.pendingTurnTransition).toMatchObject({
+      previousPlayer: PLAYER_ONE,
+      stage: "end-of-turn",
+    });
+    expect(testEngine.asPlayerTwo().getBagCount()).toBe(1);
+    expect(
+      testEngine.asPlayerTwo().resolvePendingByCard(opponentEndOfTurnDrawCharacter),
+    ).toBeSuccessfulCommand();
+
+    expect(testEngine.getActivePlayer()).toBe(PLAYER_TWO);
+    expect(testEngine.getCurrentPhase()).toBe("main");
+    expect(testEngine.asServer().getState().G.triggeredAbilities.registrations).toHaveLength(0);
+    expect(testEngine.asPlayerTwo().getZonesCardCount().hand).toBe(2);
+  });
+
   it("queues end-of-turn delayed triggers instead of resolving them immediately", () => {
     const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
       {

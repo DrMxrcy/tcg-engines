@@ -160,10 +160,10 @@ function getCurrentTurn(ctx: Pick<TriggerRuntimeContext, "framework">): number {
 }
 
 /**
- * Turn player for "during your turn" (`whose: "your"`) trigger restrictions — OTP + completed turns.
- * `framework.state.currentPlayer` follows priority and can differ from the turn player while
- * bag effects resolve (e.g. Cursed Mermaid — Poor Souls). Restrictions with `whose: "opponent"`
- * intentionally keep using `currentPlayer` (priority) for backward-compatible matching.
+ * Turn player for "during your turn" / "during an opponent's turn" trigger restrictions and
+ * conditions — OTP + completed turns. `framework.state.currentPlayer` follows priority and can
+ * differ from the turn player while bag effects resolve (e.g. Cursed Mermaid — Poor Souls, or
+ * an opponent's trigger resolving during your turn for Chief Bogo — Commanding Officer).
  */
 function resolveTurnPlayerForTriggerRestrictions(
   ctx: Pick<TriggerRuntimeContext, "framework" | "G">,
@@ -207,7 +207,9 @@ function getDelayedDuePlayerId(
   controllerId: PlayerId,
 ): PlayerId {
   if (timing === "end-of-turn") {
-    return ctx.framework.state.currentPlayer ?? controllerId;
+    // "At the end of the turn" is the turn player's turn, not the priority holder's: an
+    // opponent's trigger resolving during your turn still ends at the end of this turn.
+    return resolveTurnPlayerForTriggerRestrictions(ctx) ?? controllerId;
   }
 
   return controllerId;
@@ -1452,12 +1454,7 @@ function evaluateTriggeredAbilityCondition(args: {
       });
     case "during-turn":
     case "turn": {
-      const activePlayer =
-        condition.whose === "your"
-          ? resolveTurnPlayerForTriggerRestrictions(ctx)
-          : ((ctx.framework.state.priority.holder ?? ctx.framework.state.currentPlayer) as
-              | PlayerId
-              | undefined);
+      const activePlayer = resolveTurnPlayerForTriggerRestrictions(ctx);
       return relationMatches(activePlayer, candidate.controllerId, condition.whose);
     }
     case "your-turn":
