@@ -1,0 +1,38 @@
+CHANGELOG.internal.md
+  s_974bba26ab7d92::t_cb52c3b73d719d 47
+.roadmap/notes/2026-12-11-feat-82-app-1266-return-handoff.md
+  s_974bba26ab7d92::t_c99049520b3c93 1-85
+.roadmap/plans/082-lorcana-public-fast-rollout-apis-for-the-app-bot-apply-an-enumerated-automated-action-candidate-directly-fastrollout.md
+  s_974bba26ab7d92::t_cb52c3b73d719d 6,44-45
+  s_974bba26ab7d92::t_c05a503830bebb 32
+  s_974bba26ab7d92::t_80a107b0caf535 24,26,28,30,36-43
+ROADMAP.md
+  s_974bba26ab7d92::t_cb52c3b73d719d 71
+  s_974bba26ab7d92::t_df777feff499b8 43
+.roadmap/config.json
+  s_48f0d68efe74a2::t_cdbf73514b2913 786
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "9efb778090c5969cc551d5087def70b53ebefa81",
+  "prompts": {},
+  "sessions": {
+    "s_48f0d68efe74a2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "01665f35-c5e3-490f-be47-6cc7f6fc4dff",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    },
+    "s_974bba26ab7d92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d62bc4a-e629-4e66-b92e-e28a60805a0d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
