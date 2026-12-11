@@ -50,17 +50,20 @@ export const yzmaConnivingChemist: CharacterCard = {
       cost: {
         exert: true,
       },
-      condition: {
-        type: "resource-count",
-        what: "cards-in-hand",
-        controller: "you",
-        comparison: "less-than",
-        value: 3,
-      },
       effect: {
-        type: "draw-until-hand-size",
-        size: 3,
-        target: "CONTROLLER",
+        type: "conditional",
+        condition: {
+          type: "resource-count",
+          what: "cards-in-hand",
+          controller: "you",
+          comparison: "less-than",
+          value: 3,
+        },
+        then: {
+          type: "draw-until-hand-size",
+          size: 3,
+          target: "CONTROLLER",
+        },
       },
     },
   ],

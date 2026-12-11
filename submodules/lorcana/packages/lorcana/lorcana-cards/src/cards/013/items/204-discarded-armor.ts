@@ -44,21 +44,24 @@ export const discardedArmor: ItemCard = {
       cost: {
         exert: true,
       },
-      condition: {
-        type: "turn-metric",
-        metric: "discard-cards-entered",
-        ownerScope: "you",
-        comparison: {
-          operator: "gte",
-          value: 1,
-        },
-      },
       effect: {
-        type: "gain-keyword",
-        keyword: "Resist",
-        value: 1,
-        duration: "until-start-of-next-turn",
-        target: "CHOSEN_CHARACTER_OF_YOURS",
+        type: "conditional",
+        condition: {
+          type: "turn-metric",
+          metric: "discard-cards-entered",
+          ownerScope: "you",
+          comparison: {
+            operator: "gte",
+            value: 1,
+          },
+        },
+        then: {
+          type: "gain-keyword",
+          keyword: "Resist",
+          value: 1,
+          duration: "until-start-of-next-turn",
+          target: "CHOSEN_CHARACTER_OF_YOURS",
+        },
       },
     },
   ],

@@ -45,14 +45,17 @@ export const absorbingBloom: ItemCard = {
         exert: true,
         ink: 1,
       },
-      condition: {
-        type: "banished-in-challenge-this-turn",
-        owner: "any",
-      },
       effect: {
-        type: "draw",
-        amount: 1,
-        target: "CONTROLLER",
+        type: "conditional",
+        condition: {
+          type: "banished-in-challenge-this-turn",
+          owner: "any",
+        },
+        then: {
+          type: "draw",
+          amount: 1,
+          target: "CONTROLLER",
+        },
       },
     },
   ],

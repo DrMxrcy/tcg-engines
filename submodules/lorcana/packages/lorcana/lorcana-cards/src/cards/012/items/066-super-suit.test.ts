@@ -133,7 +133,8 @@ describe("Super Suit", () => {
       });
     });
 
-    it("cannot be activated when no Hero character was played this turn", () => {
+    // CRD 4.4.3-4.4.4 + 6.7.2.1: the "If" clause is checked as the effect resolves, not to activate.
+    it("can be activated with no effect when no Hero character was played this turn", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
         {
           hand: [nonHeroCharacter],
@@ -149,19 +150,18 @@ describe("Super Suit", () => {
       // Play a non-Hero character this turn (does not satisfy SUIT UP condition)
       expect(testEngine.asPlayerOne().playCard(nonHeroCharacter)).toBeSuccessfulCommand();
 
-      // Activating SUIT UP should fail since no Hero was played this turn
-      const result = testEngine.asPlayerOne().activateAbility(superSuit);
-      expect(result.success).toBe(false);
+      // SUIT UP can still be activated: costs are paid, the effect does nothing
+      expect(testEngine.asPlayerOne().activateAbility(superSuit)).toBeSuccessfulCommand();
 
-      // No card drawn; Super Suit stays ready
       expect(testEngine.asPlayerOne().getCardZone(deckCard)).toBe("deck");
+      expect(testEngine.asPlayerOne().getAvailableInk(PLAYER_ONE)).toBe(0);
       expect(testEngine.asPlayerOne().getCard(superSuit)).toMatchObject({
         zone: "play",
-        exerted: false,
+        exerted: true,
       });
     });
 
-    it("cannot be activated when no character was played this turn", () => {
+    it("can be activated with no effect when no character was played this turn", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
         {
           play: [superSuit],
@@ -174,10 +174,11 @@ describe("Super Suit", () => {
       );
 
       // No character played this turn
-      const result = testEngine.asPlayerOne().activateAbility(superSuit);
-      expect(result.success).toBe(false);
+      expect(testEngine.asPlayerOne().activateAbility(superSuit)).toBeSuccessfulCommand();
 
       expect(testEngine.asPlayerOne().getCardZone(deckCard)).toBe("deck");
+      expect(testEngine.asPlayerOne().getAvailableInk(PLAYER_ONE)).toBe(0);
+      expect(testEngine.asPlayerOne().isExerted(superSuit)).toBe(true);
     });
   });
 });

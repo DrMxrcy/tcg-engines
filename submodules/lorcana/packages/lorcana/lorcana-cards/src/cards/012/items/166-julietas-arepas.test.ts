@@ -158,12 +158,15 @@ describe("Julieta's Arepas", () => {
 
       expect(testEngine.asPlayerOne().getLore(PLAYER_ONE)).toBe(0);
 
-      // Activation should still be possible (condition checked on gain-lore, not on the ability's use).
-      // Activation succeeds syntactically; gaining lore depends on the condition.
-      testEngine.asPlayerOne().activateAbility(julietasArepas, {
-        ability: "THAT DID THE TRICK",
-      });
+      // CRD 4.4.3-4.4.4 + 6.7.2.1: the ability can be used; the "If" clause is checked as the
+      // effect resolves, so the costs are paid and no lore is gained.
+      expect(
+        testEngine.asPlayerOne().activateAbility(julietasArepas, {
+          ability: "THAT DID THE TRICK",
+        }),
+      ).toBeSuccessfulCommand();
 
+      expect(testEngine.asPlayerOne().isExerted(julietasArepas)).toBe(true);
       expect(testEngine.asPlayerOne().getLore(PLAYER_ONE)).toBe(0);
     });
   });

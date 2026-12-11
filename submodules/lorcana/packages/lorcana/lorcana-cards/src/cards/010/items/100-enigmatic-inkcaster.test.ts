@@ -60,7 +60,8 @@ describe("Enigmatic Inkcaster", () => {
     expect(testEngine.getLore(PLAYER_ONE)).toBe(loreBefore + 1);
   });
 
-  it("ITS OWN REWARD - does not gain lore when only 1 card has been played this turn", () => {
+  // CRD 4.4.3-4.4.4 + 6.7.2.1: the "If" clause is checked as the effect resolves, not to activate.
+  it("ITS OWN REWARD - can be activated but does not gain lore when only 1 card has been played this turn", () => {
     const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
       hand: [enigmaticInkcaster],
       inkwell: enigmaticInkcaster.cost,
@@ -70,13 +71,14 @@ describe("Enigmatic Inkcaster", () => {
 
     const loreBefore = testEngine.getLore(PLAYER_ONE);
 
-    // Only 1 card played this turn — condition gte 2 not met, activation is rejected
+    // Only 1 card played this turn — the ability is used, the condition fails on resolution
     expect(
       testEngine.asPlayerOne().activateAbility(enigmaticInkcaster, {
         ability: "ITS OWN REWARD",
       }),
-    ).not.toBeSuccessfulCommand();
+    ).toBeSuccessfulCommand();
 
+    expect(testEngine.asPlayerOne().isExerted(enigmaticInkcaster)).toBe(true);
     expect(testEngine.getLore(PLAYER_ONE)).toBe(loreBefore);
   });
 });

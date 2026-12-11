@@ -59,4 +59,18 @@ describe("Discarded Armor", () => {
 
     expect(testEngine.asPlayerOne().getKeywordValue(armorTarget, "Resist")).toBe(1);
   });
+
+  // CRD 4.4.3-4.4.4 + 6.7.2.1: the "If" clause is checked as the effect resolves, not to activate.
+  it("can be activated with no effect when you did not discard a card this turn", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      hand: [discardFodder],
+      play: [discardedArmor, armorTarget],
+    });
+
+    expect(testEngine.asPlayerOne().activateAbility(discardedArmor)).toBeSuccessfulCommand();
+
+    expect(testEngine.asPlayerOne().isExerted(discardedArmor)).toBe(true);
+    expect(testEngine.asPlayerOne().getPendingEffects()).toHaveLength(0);
+    expect(testEngine.asPlayerOne().getKeywordValue(armorTarget, "Resist") ?? 0).toBe(0);
+  });
 });
