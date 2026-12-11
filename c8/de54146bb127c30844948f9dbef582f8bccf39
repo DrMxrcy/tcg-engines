@@ -1,0 +1,69 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/__tests__/gain-keyword.test.ts
+  s_974bba26ab7d92::t_955ea564ee1faf 5-10,12,84-111
+  s_974bba26ab7d92::t_5dba69d2b779cd 112
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/gain-keyword-effect.ts
+  s_974bba26ab7d92::t_038791c53956ef 7,54,79-80
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/property-modification-effect.ts
+  s_974bba26ab7d92::t_4ee18666d0f312 9,57,67-69
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/__tests__/restriction.test.ts
+  s_974bba26ab7d92::t_621c4935e431b1 152
+  s_974bba26ab7d92::t_fbaaf97b97a833 5-10,98-125
+  s_974bba26ab7d92::t_05e17acec26af3 12-15,126-151
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/effects/temporary-effects.ts
+  s_974bba26ab7d92::t_c40d892a617cef 185-186
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/modify-stat-effect.ts
+  s_974bba26ab7d92::t_5792ab5a281e9d 84-85
+  s_974bba26ab7d92::t_b073e68bfc2ee3 10
+  s_974bba26ab7d92::t_5e0fb4486dfe2e 60
+submodules/lorcana/packages/lorcana/lorcana-engine/src/rules/effect-registry.ts
+  s_974bba26ab7d92::t_d958500f71bfa5 68-71
+  s_974bba26ab7d92::t_793dc7d02d7dd0 108
+  s_974bba26ab7d92::t_c16f5a36d6ff48 31-52,57-60
+  s_974bba26ab7d92::t_3d7c6c216e9e3a 53-56
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/effects/continuous-effects.test.ts
+  s_974bba26ab7d92::t_5fa6bd756cf6fa 65-102
+submodules/lorcana/packages/lorcana/lorcana-engine/src/testing/scoped-challenge-restriction.test.ts
+  s_974bba26ab7d92::t_8beabf4304bb73 110-121,123,146,169
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/lose-keyword-effect.ts
+  s_974bba26ab7d92::t_038a09f35ed4b9 9,51,61-63
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/002/characters/006-dopey-always-playful.test.ts
+  s_974bba26ab7d92::t_60fa2df54e9c4c 13-20
+  s_974bba26ab7d92::t_7c067cb121806f 81-93,97-109
+  s_974bba26ab7d92::t_145ee15cb24792 94-96
+  s_974bba26ab7d92::t_b79bcb94cb4a5b 2-6
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/restriction-effect.ts
+  s_974bba26ab7d92::t_6fe7fec5b696c1 12,45,64-66,105,126-127
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/grant-ability-effect.ts
+  s_974bba26ab7d92::t_aebbb65e58a510 6,59,80-82
+submodules/lorcana/packages/lorcana/lorcana-engine/src/rules/effect-registry.test.ts
+  s_974bba26ab7d92::t_007e9d8ac48367 40-50
+  s_974bba26ab7d92::t_7b7692be0f3c2e 1-39,51
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/__tests__/property-modification.test.ts
+  s_974bba26ab7d92::t_f344eaa19aa5e3 5-10,74-104
+  s_974bba26ab7d92::t_55acffe6223a56 105
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/__tests__/grant-ability.test.ts
+  s_974bba26ab7d92::t_4aef653f2a2838 100
+  s_974bba26ab7d92::t_5a130e999c03b7 5-10,12,72-99
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/effects/continuous-effects.ts
+  s_974bba26ab7d92::t_19884e7f888cd1 324-328
+  s_974bba26ab7d92::t_9c94667ddca2a8 134-136
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/__tests__/lose-keyword.test.ts
+  s_974bba26ab7d92::t_cb73d2cc6f7cef 5-10,12,72-99
+  s_974bba26ab7d92::t_c996e8c9f213b8 100
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c8de54146bb127c30844948f9dbef582f8bccf39",
+  "prompts": {},
+  "sessions": {
+    "s_974bba26ab7d92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d62bc4a-e629-4e66-b92e-e28a60805a0d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": null
+    }
+  }
+}
