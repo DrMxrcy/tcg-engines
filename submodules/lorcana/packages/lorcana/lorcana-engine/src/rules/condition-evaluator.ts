@@ -96,6 +96,91 @@ export const CONDITION_VARIANT_TYPES = [
 
 export type ConditionVariantType = (typeof CONDITION_VARIANT_TYPES)[number];
 
+/**
+ * Condition discriminators that `evaluateCondition` actually evaluates: the
+ * top-level `case` labels of its switch, minus the unsupported `"if"`
+ * placeholder. Card data must only use these (enforced by the card catalog test
+ * in lorcana-cards); `rules/conditions/__tests__/_coverage.test.ts` keeps this
+ * list in sync with the switch.
+ */
+export const EVALUATED_CONDITION_TYPES: readonly string[] = [
+  "and",
+  "at-location",
+  "banished-in-challenge-this-turn",
+  "being-challenged",
+  "comparison",
+  "damage-comparison",
+  "discarded-card-has-classification",
+  "discarded-card-is-card-type",
+  "during-turn",
+  "exerted",
+  "first-turn-non-otp",
+  "has-another-character",
+  "has-any-damage",
+  "has-card-under",
+  "has-character-count",
+  "has-character-with-classification",
+  "has-character-with-highest-cost",
+  "has-character-with-keyword",
+  "has-character-with-strength",
+  "has-granted-ability",
+  "has-item-count",
+  "has-location-count",
+  "has-location-in-play",
+  "has-named-character",
+  "has-named-item",
+  "has-no-damage",
+  "if-you-do",
+  "in-challenge",
+  "inkwell-count",
+  "is-exerted",
+  "is-named",
+  "no-damage",
+  "not",
+  "opponent-count",
+  "opponent-has-damaged-character",
+  "or",
+  "play-context",
+  "played-card-has-keyword",
+  "played-card-name",
+  "played-card-this-turn",
+  "previous-target-has-card-under",
+  "put-card-under-any-this-turn",
+  "put-card-under-self-this-turn",
+  "resource-count",
+  "returned-card-has-classification",
+  "returned-card-is-named",
+  "returned-card-is-princess",
+  "revealed-has-classification",
+  "revealed-has-keyword",
+  "revealed-is-card-type",
+  "revealed-is-character-named",
+  "revealed-matches-chosen-name",
+  "revealed-matches-named",
+  "self-has-damage",
+  "stat-threshold",
+  "target-aggregate-comparison",
+  "target-query",
+  "trigger-subject-had-card-under",
+  "turn",
+  "turn-metric",
+  "used-shift",
+  "your-turn",
+];
+
+/**
+ * An unsupported (`"if"`) or unknown condition type. Returns false, as before,
+ * except in development builds, where it throws so the bad card data surfaces.
+ */
+function unsupportedCondition(type: unknown): false {
+  if (process.env.NODE_ENV === "development") {
+    throw new Error(
+      `Unsupported condition type "${String(type)}": evaluateCondition has no case for it.`,
+    );
+  }
+  return false;
+}
+
 // Note: this list mirrors the runtime `evaluateCondition` switch below. Some
 // entries (e.g. `"strength"`, `"is-named"`, `"is-exerted"`) are legacy parser
 // aliases without a matching `Condition` interface; keeping them as plain
@@ -1772,8 +1857,8 @@ export function evaluateCondition(
     }
 
     case "if":
-      // Unsupported
-      return false;
+      // Free-text placeholder from the legacy parser; never evaluated.
+      return unsupportedCondition(condition.type);
 
     case "returned-card-is-princess": {
       const selectedTargets = getSelectedTargets(ctx);
@@ -1803,6 +1888,6 @@ export function evaluateCondition(
     }
 
     default:
-      return false;
+      return unsupportedCondition((condition as { type?: unknown }).type);
   }
 }

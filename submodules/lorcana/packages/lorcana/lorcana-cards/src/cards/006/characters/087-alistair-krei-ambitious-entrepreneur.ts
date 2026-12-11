@@ -44,8 +44,17 @@ export const alistairKreiAmbitiousEntrepreneur: CharacterCard = {
     {
       effect: {
         condition: {
-          expression: "an opponent has an item in play",
-          type: "if",
+          comparison: {
+            operator: "gte",
+            value: 1,
+          },
+          query: {
+            cardTypes: ["item"],
+            owner: "opponent",
+            selector: "all",
+            zones: ["play"],
+          },
+          type: "target-query",
         },
         then: {
           amount: 1,

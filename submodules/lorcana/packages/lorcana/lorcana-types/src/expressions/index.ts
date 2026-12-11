@@ -224,6 +224,10 @@ export interface ChallengedThisTurnFilterExpr {
   type: "challenged-this-turn";
 }
 
+export interface PlayedThisTurnFilterExpr {
+  type: "played-this-turn";
+}
+
 export interface NamedCardFilterExpr {
   type: "named-card";
 }
@@ -291,6 +295,7 @@ type CardOnlyFilterExpr =
   | ZoneFilterExpr
   | OwnerFilterExpr
   | ChallengedThisTurnFilterExpr
+  | PlayedThisTurnFilterExpr
   | NamedCardFilterExpr
   | UnderParentFilterExpr;
 
