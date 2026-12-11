@@ -3,6 +3,7 @@ import {
   LorcanaMultiplayerTestEngine,
   PLAYER_ONE,
   PLAYER_TWO,
+  createMockAction,
   createMockCharacter,
 } from "@tcg/lorcana-engine/testing";
 import { mushuMajesticDragon } from "./137-mushu-majestic-dragon";
@@ -64,6 +65,54 @@ describe("Mushu - Majestic Dragon", () => {
       expect(testEngine.asPlayerOne().getCardZone(defender)).toBe("discard");
       expect(testEngine.asPlayerOne().getDamage(attacker)).toBe(1);
       expect(testEngine.asPlayerOne().getKeywordValue(attacker, "Resist") ?? 0).toBe(0);
+    });
+
+    it("stacks with a longer Resist grant and leaves it in place after the challenge", () => {
+      const resistUntilNextTurn = createMockAction({
+        id: "mushu-test-resist-until-next-turn",
+        name: "Resist Until Next Turn",
+        cost: 1,
+        abilities: [
+          {
+            type: "action",
+            effect: {
+              type: "gain-keyword",
+              keyword: "Resist",
+              value: 1,
+              duration: "until-start-of-next-turn",
+              target: {
+                selector: "all",
+                count: "all",
+                owner: "you",
+                zones: ["play"],
+                cardTypes: ["character"],
+              },
+            },
+          },
+        ] as never,
+      });
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          hand: [resistUntilNextTurn],
+          inkwell: 1,
+          play: [mushuMajesticDragon, attacker],
+        },
+        {
+          play: [{ card: defender, exerted: true }],
+        },
+      );
+
+      expect(testEngine.asPlayerOne().playCard(resistUntilNextTurn)).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerOne().getKeywordValue(attacker, "Resist")).toBe(1);
+
+      // Resist +1 and Resist +2 stack during the challenge: 3 damage - 3 = 0.
+      expect(testEngine.asPlayerOne().challenge(attacker, defender)).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerOne().getDamage(attacker)).toBe(0);
+
+      // Only the during-challenge grant ends; Resist +1 lasts until the start of the next turn.
+      expect(testEngine.asPlayerOne().getKeywordValue(attacker, "Resist")).toBe(1);
+      expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerTwo().getKeywordValue(attacker, "Resist")).toBe(1);
     });
   });
 

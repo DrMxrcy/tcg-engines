@@ -241,6 +241,14 @@ export interface TemporaryKeywordPayload {
   duration?: unknown;
 }
 
+/** One temporary keyword grant with its own window, value and payload (CR 8.1.2, 6.1.13). */
+export interface TemporaryKeywordGrant {
+  startsAtTurn: number;
+  expiresAtTurn: number;
+  value?: number;
+  payload?: TemporaryKeywordPayload;
+}
+
 export interface TemporaryPlayerRestrictionPayload {
   type: string;
   sourceId?: CardInstanceId;
@@ -573,6 +581,11 @@ export interface LorcanaCardMeta extends Record<string, unknown> {
   temporaryKeywordValues?: Record<string, number>;
   /** Structured payloads for temporary keywords keyed by keyword name */
   temporaryKeywordPayloads?: Record<string, TemporaryKeywordPayload>;
+  /**
+   * Individual grants per keyword, each expiring on its own. The maps above hold their
+   * aggregate (latest expiry, earliest start, summed value, latest payload).
+   */
+  temporaryKeywordGrants?: Record<string, readonly TemporaryKeywordGrant[]>;
   /** Temporary lost keywords and their inclusive expiration turn */
   temporaryLostKeywords?: Record<string, number>;
   /** Inclusive start turns for temporary lost keywords */
