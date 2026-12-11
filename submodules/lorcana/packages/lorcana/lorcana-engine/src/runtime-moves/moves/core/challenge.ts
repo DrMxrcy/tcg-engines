@@ -24,6 +24,7 @@ import {
   finalizeResolutionBoundary,
   hasPendingBagItems,
   openWindow,
+  setLastBagResolver,
   snapshotTriggeredCandidatesForCard,
 } from "../../effects/triggered-abilities";
 import { projectLorcanaCardDerived } from "../../../projection/card-derived";
@@ -485,6 +486,16 @@ export function continuePendingChallengeResolution(ctx: ChallengeContinuationCon
   }
 
   if (challengeState.stage === "declaration") {
+    // CR 7.7.4.2 / 7.7.4.5: the declaration-step bag is empty, so the after-challenge
+    // bag starts fresh with the active player. The move-time currentPlayer snapshot
+    // may be the defender (it resolved a "whenever challenged" trigger), so anchor
+    // the bag order on the attacker's owner while it is built (the lethal-damage
+    // sweep inside resolveChallengeDamage can already flush triggers to the bag).
+    const anchorBagOnActivePlayer = !hasPendingBagItems(ctx);
+    if (anchorBagOnActivePlayer) {
+      setLastBagResolver(ctx, challengeState.attackerOwnerId);
+    }
+
     // Static abilities gated on `in-challenge` / stage depend on G.challengeState,
     // so bump the static-effect registry cache key whenever the challenge state changes.
     const damageState = { ...challengeState, stage: "damage" as const };
@@ -493,6 +504,9 @@ export function continuePendingChallengeResolution(ctx: ChallengeContinuationCon
     setChallengeState(ctx, { ...damageState, stage: "post-damage" });
     openWindow(ctx, { window: "after-challenge" });
     finalizeResolutionBoundary(ctx, { window: "after-challenge" });
+    if (anchorBagOnActivePlayer && !hasPendingBagItems(ctx)) {
+      ctx.G.triggeredAbilities.bag.lastResolvedPlayerId = undefined;
+    }
     if (hasPendingBagItems(ctx) || ctx.framework.state.priority.pendingChoice) {
       return;
     }
