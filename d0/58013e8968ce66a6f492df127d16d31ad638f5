@@ -1,0 +1,29 @@
+.roadmap/config.json
+  s_974bba26ab7d92::t_24b8ee801d6e1e 756
+ROADMAP.md
+  s_974bba26ab7d92::t_d0c48c2433fcd8 46,52
+.roadmap/plans/039-lorcana-mulligan-alterhand-never-shuffles-the-deck-accepts-duplicate-card-ids-and-lets-one-player-alter-the-other-s-hand.md
+  s_974bba26ab7d92::t_24b8ee801d6e1e 6,28-29,61-64
+  s_974bba26ab7d92::t_0adce3b93051d8 30-31
+  s_974bba26ab7d92::t_f6a9422e62811e 54-55
+  s_974bba26ab7d92::t_d0c48c2433fcd8 58-59
+  s_974bba26ab7d92::t_435ad37860e96a 14-16,19-20,25
+  s_974bba26ab7d92::t_81e3ac2fd45424 32-33,52-53
+  s_974bba26ab7d92::t_c7c3baae6b7b29 56-57
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d058013e8968ce66a6f492df127d16d31ad638f5",
+  "prompts": {},
+  "sessions": {
+    "s_974bba26ab7d92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d62bc4a-e629-4e66-b92e-e28a60805a0d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
