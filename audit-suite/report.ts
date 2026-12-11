@@ -79,14 +79,17 @@ function fuzz(dir: string, baselinePath: string): number {
   const kinds: Record<string, number> = {};
   for (const g of games) { ends[g.end] = (ends[g.end] ?? 0) + 1; for (const k of g.issues) kinds[k] = (kinds[k] ?? 0) + 1; }
   const inBase = games.filter((g) => base.has(g.seed));
-  const same = count(inBase, (g) => base.get(g.seed)!.fp === g.fp && base.get(g.seed)!.end === g.end);
+  // The state fingerprint embeds the match id (a timestamp), so compare the game's course instead.
+  const sameGame = (a: Reduced, b: Reduced) =>
+    a.end === b.end && a.winner === b.winner && a.turns === b.turns && a.actions === b.actions && a.fp.split(":")[0] === b.fp.split(":")[0];
+  const same = count(inBase, (g) => sameGame(base.get(g.seed)!, g));
   const baseOfRun = inBase.map((g) => base.get(g.seed)!);
   const baseEnds: Record<string, number> = {};
   for (const b of baseOfRun) baseEnds[b.end] = (baseEnds[b.end] ?? 0) + 1;
   console.log(`fuzz: ${games.length} games (${inBase.length} with a baseline at 78dab91a0)`);
   console.log("ends:     " + JSON.stringify(ends) + "   baseline, same seeds: " + JSON.stringify(baseEnds));
   console.log("issues:   " + JSON.stringify(kinds));
-  console.log(`identical to baseline (same end and final state): ${same} / ${inBase.length}`);
+  console.log(`same game as baseline (end, winner, turns, actions): ${same} / ${inBase.length}`);
   const lines: string[] = [];
   let hard = 0;
   for (const g of games.sort((a, b) => a.seed - b.seed)) {
@@ -94,6 +97,7 @@ function fuzz(dir: string, baselinePath: string): number {
     const newHard = g.issues.filter((k) => HARD.has(k) && !(b?.issues ?? []).includes(k));
     if (newHard.length) { hard++; lines.push(`REGRESSION seed ${g.seed}: new ${newHard.join(", ")} (end ${g.end})`); }
     if (b && b.end !== g.end) lines.push(`changed   seed ${g.seed}: ${b.end} -> ${g.end}`);
+    else if (b && !sameGame(b, g)) lines.push(`diverged  seed ${g.seed}: same end (${g.end}), turns ${b.turns} -> ${g.turns}, actions ${b.actions} -> ${g.actions}`);
   }
   if (lines.length) console.log("\n" + lines.join("\n"));
   const bad = (e: string) => games.filter((g) => g.end === e).map((g) => g.seed);

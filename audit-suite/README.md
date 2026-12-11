@@ -36,9 +36,9 @@ Do not run two gates on the same checkout at the same time: they share the copie
 
 The report also prints a per-item table of known failures against now-passing tests.
 
-**Fuzz:** the report prints end counts, issue counts, and how many games end identically to the baseline (same end and final-state fingerprint). Then:
+**Fuzz:** the report prints end counts, issue counts, and how many games played out the same as the baseline (same end, winner, turns and action count; the state fingerprint is not compared because it embeds the match id). Then:
 - `REGRESSION seed N`: a new hard issue in a game that did not have it at the baseline. Hard kinds are crash, card-count, limbo-stuck, lethal-not-banished, negative-lore, nondeterministic, snapshot-crash and snapshot-divergence. Exit code 1.
-- `changed seed N`: a different end. This is expected once a rules fix changes play; review it, it is not a failure.
+- `changed seed N` (a different end) or `diverged seed N` (same end, different course): expected once a rules fix changes play. Review them; they are not failures.
 - Concessions and action-limit games are known bot bugs (BUG-72, BUG-73, BUG-76, BUG-77). They are listed by seed but do not fail the gate.
 
 ## Updating
