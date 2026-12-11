@@ -1,0 +1,24 @@
+audit-suite/report.ts
+  s_974bba26ab7d92::t_30034b7b22698f 82-85
+  s_974bba26ab7d92::t_93cc8697dc851a 100
+  s_974bba26ab7d92::t_293e4d8fa3f7b5 92
+audit-suite/README.md
+  s_974bba26ab7d92::t_54b941649dc2a3 39
+  s_974bba26ab7d92::t_e7c1ef2ee88052 41
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "7e0bd58ef0e3bcbe27e6204f1a6a46b97cc85aa2",
+  "prompts": {},
+  "sessions": {
+    "s_974bba26ab7d92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d62bc4a-e629-4e66-b92e-e28a60805a0d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
