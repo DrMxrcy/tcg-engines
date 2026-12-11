@@ -268,16 +268,6 @@
       "audience": "internal"
     },
     {
-      "id": 32,
-      "slug": "lorcana-h-ctor-rivera-worldwide-sensation-big-hit-look-offers-none-of-the-song-cards-on-top-set14-106",
-      "title": "Lorcana: H\u00e9ctor Rivera - Worldwide Sensation BIG HIT look offers none of the song cards on top (set14-106)",
-      "type": "bug",
-      "version": "0.1.1",
-      "file": "plans/032-lorcana-h-ctor-rivera-worldwide-sensation-big-hit-look-offers-none-of-the-song-cards-on-top-set14-106.md",
-      "note": "H\u00e9ctor Rivera lets you take a song from the cards he looks at.",
-      "audience": "internal"
-    },
-    {
       "id": 33,
       "slug": "lorcana-activated-abilities-whose-effect-starts-with-if-cannot-be-used-while-the-condition-is-false-absorbing-bloom-and",
       "title": "Lorcana: activated abilities whose effect starts with \"If ...\" cannot be used while the condition is false (Absorbing Bloom and 7 more)",
@@ -285,26 +275,6 @@
       "version": "0.1.1",
       "file": "plans/033-lorcana-activated-abilities-whose-effect-starts-with-if-cannot-be-used-while-the-condition-is-false-absorbing-bloom-and.md",
       "note": "Items whose effect depends on a condition can be used as the printed rules allow.",
-      "audience": "internal"
-    },
-    {
-      "id": 34,
-      "slug": "lorcana-choose-and-discard-a-card-on-play-is-refused-calhoun-david-xanatos-milo-thatch-rapunzel-tod-scrooge-infra-pink",
-      "title": "Lorcana: \"choose and discard a card\" on play is refused (Calhoun, David Xanatos, Milo Thatch, Rapunzel, Tod, Scrooge, Infra-Pink Specs)",
-      "type": "bug",
-      "version": "0.1.1",
-      "file": "plans/034-lorcana-choose-and-discard-a-card-on-play-is-refused-calhoun-david-xanatos-milo-thatch-rapunzel-tod-scrooge-infra-pink.md",
-      "note": "Characters that ask you to discard a card when played accept your choice.",
-      "audience": "internal"
-    },
-    {
-      "id": 35,
-      "slug": "lorcana-return-or-play-for-free-choices-with-cost-2-or-less-are-refused-woody-helping-a-friend-woody-jungle-guide-lyle",
-      "title": "Lorcana: return or play-for-free choices with cost 2 or less are refused (Woody - Helping a Friend, Woody - Jungle Guide, Lyle Rourke - Crystallized Commander)",
-      "type": "bug",
-      "version": "0.1.1",
-      "file": "plans/035-lorcana-return-or-play-for-free-choices-with-cost-2-or-less-are-refused-woody-helping-a-friend-woody-jungle-guide-lyle.md",
-      "note": "Woody and Lyle Rourke let you return or play the card you pick.",
       "audience": "internal"
     },
     {
