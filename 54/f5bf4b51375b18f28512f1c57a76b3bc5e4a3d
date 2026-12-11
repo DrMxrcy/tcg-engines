@@ -1,0 +1,157 @@
+audit-suite/harness/diagnostics/zz-audit-snapreplay.test.ts
+  s_974bba26ab7d92::t_3c4a781bdeb513 1-36
+audit-suite/baseline/fuzz-78dab91a0.jsonl
+  s_974bba26ab7d92::t_6b5ba6bec61b01 1-1800
+audit-suite/repro/resolver/r5-look-hand.test.ts
+  s_974bba26ab7d92::t_3c4a781bdeb513 1-20
+audit-suite/repro/extra/x4-zero-willpower.test.ts
+  s_974bba26ab7d92::t_3c4a781bdeb513 1-51
+audit-suite/repro/triggers/t6b.test.ts
+  s_974bba26ab7d92::t_3c4a781bdeb513 1-26
+audit-suite/repro/moves/m5.test.ts
+  s_974bba26ab7d92::t_3c4a781bdeb513 1-49
+audit-suite/repro/extra/x9-sing-together.test.ts
+  s_974bba26ab7d92::t_3c4a781bdeb513 1-520
+audit-suite/repro/triggers/t1.test.ts
+  s_974bba26ab7d92::t_3c4a781bdeb513 1-54
+audit-suite/repro/triggers/t3b.test.ts
+  s_974bba26ab7d92::t_3c4a781bdeb513 1-57
+audit-suite/harness/diagnostics/zz-audit-fuzz2.test.ts
+  s_974bba26ab7d92::t_3c4a781bdeb513 1-133
+audit-suite/known-failures.json
+  s_974bba26ab7d92::t_f4d16761aa6b84 1-100,103-104
+  s_974bba26ab7d92::t_4ba871e3a4998d 101-102
+audit-suite/repro/bot/b34.test.ts
+  s_974bba26ab7d92::t_3c4a781bdeb513 1-53
+audit-suite/repro/cards/k5k10.test.ts
+  s_974bba26ab7d92::t_3c4a781bdeb513 1-116
+audit-suite/repro/triggers/t5.test.ts
+  s_974bba26ab7d92::t_3c4a781bdeb513 1-41
+audit-suite/repro/cards/k7k8.test.ts
+  s_974bba26ab7d92::t_3c4a781bdeb513 1-115
+audit-suite/run.sh
+  s_974bba26ab7d92::t_74d6f31cbe5a88 1-54
+audit-suite/repro/triggers/t3.test.ts
+  s_974bba26ab7d92::t_3c4a781bdeb513 1-35
+audit-suite/repro/cards/k11k14.test.ts
+  s_974bba26ab7d92::t_3c4a781bdeb513 1-125
+audit-suite/repro/moves/m8.test.ts
+  s_974bba26ab7d92::t_3c4a781bdeb513 1-28
+audit-suite/repro/extra/x2-bug36.test.ts
+  s_974bba26ab7d92::t_3c4a781bdeb513 1-53
+audit-suite/repro/bot/b2.test.ts
+  s_974bba26ab7d92::t_3c4a781bdeb513 1-81
+audit-suite/repro/triggers/t6.test.ts
+  s_974bba26ab7d92::t_3c4a781bdeb513 1-37
+audit-suite/repro/moves/m4.test.ts
+  s_974bba26ab7d92::t_3c4a781bdeb513 1-36
+audit-suite/harness/diagnostics/zz-audit-snapnames.test.ts
+  s_974bba26ab7d92::t_3c4a781bdeb513 1-36
+audit-suite/repro/resolver/r3-decline-fallback.test.ts
+  s_974bba26ab7d92::t_3c4a781bdeb513 1-31
+audit-suite/repro/extra/x5-first-time.test.ts
+  s_974bba26ab7d92::t_3c4a781bdeb513 1-52
+audit-suite/harness/diagnostics/zz-audit-diag.test.ts
+  s_974bba26ab7d92::t_3c4a781bdeb513 1-111
+audit-suite/report.ts
+  s_974bba26ab7d92::t_22324fcc809f19 34
+  s_974bba26ab7d92::t_0bf2cff07e1232 58
+  s_974bba26ab7d92::t_1f81355e7fdf43 115-117
+  s_974bba26ab7d92::t_3af32c7cf4898d 1-30,35-37,39-52,54-57,59-114,118-125
+  s_974bba26ab7d92::t_883bf7994ebdab 53
+  s_974bba26ab7d92::t_4addee0419608a 38
+  s_974bba26ab7d92::t_023ffd26370841 31-33
+audit-suite/repro/moves/m6.test.ts
+  s_974bba26ab7d92::t_3c4a781bdeb513 1-21
+audit-suite/repro/bot/b3235.test.ts
+  s_974bba26ab7d92::t_3c4a781bdeb513 1-101
+audit-suite/repro/bot/b1d.test.ts
+  s_974bba26ab7d92::t_3c4a781bdeb513 1-36
+audit-suite/harness/diagnostics/zz-audit-fuzz.test.ts
+  s_974bba26ab7d92::t_3c4a781bdeb513 1-110
+audit-suite/harness/fuzz.test.ts
+  s_974bba26ab7d92::t_14f1ed27628d32 1-137
+audit-suite/item-map.json
+  s_974bba26ab7d92::t_d38a4d41da874f 1-57
+audit-suite/repro/bot/b1.test.ts
+  s_974bba26ab7d92::t_3c4a781bdeb513 1-44
+audit-suite/repro/bot/b1c.test.ts
+  s_974bba26ab7d92::t_3c4a781bdeb513 1-30
+audit-suite/repro/extra/x1-bug33.test.ts
+  s_974bba26ab7d92::t_3c4a781bdeb513 1-72
+audit-suite/repro/moves/m3.test.ts
+  s_974bba26ab7d92::t_3c4a781bdeb513 1-61
+audit-suite/repro/extra/x6-delayed-next-turn.test.ts
+  s_974bba26ab7d92::t_3c4a781bdeb513 1-70
+audit-suite/repro/cards/k2k4.test.ts
+  s_974bba26ab7d92::t_3c4a781bdeb513 1-161
+audit-suite/repro/cards/k1k3.test.ts
+  s_974bba26ab7d92::t_3c4a781bdeb513 1-57
+audit-suite/repro/resolver/r2-kenai.test.ts
+  s_974bba26ab7d92::t_3c4a781bdeb513 1-23
+audit-suite/repro/triggers/t4.test.ts
+  s_974bba26ab7d92::t_3c4a781bdeb513 1-64
+audit-suite/repro/bot/b2b.test.ts
+  s_974bba26ab7d92::t_3c4a781bdeb513 1-29
+audit-suite/repro/bot/b3.test.ts
+  s_974bba26ab7d92::t_3c4a781bdeb513 1-60
+audit-suite/repro/extra/x8-singer.test.ts
+  s_974bba26ab7d92::t_3c4a781bdeb513 1-88
+audit-suite/repro/resolver/r7-scry-leak.test.ts
+  s_974bba26ab7d92::t_3c4a781bdeb513 1-29
+audit-suite/repro/extra/x10-card-lint.test.ts
+  s_974bba26ab7d92::t_3c4a781bdeb513 1-179
+audit-suite/repro/bot/b1b.test.ts
+  s_974bba26ab7d92::t_3c4a781bdeb513 1-58
+audit-suite/repro/moves/m7.test.ts
+  s_974bba26ab7d92::t_3c4a781bdeb513 1-63
+audit-suite/README.md
+  s_974bba26ab7d92::t_9565c4fce22519 27-28
+  s_974bba26ab7d92::t_132a5b655fba3f 1-26,29-56
+audit-suite/repro/bot/b2final.test.ts
+  s_974bba26ab7d92::t_3c4a781bdeb513 1-38
+audit-suite/repro/moves/m2.test.ts
+  s_974bba26ab7d92::t_3c4a781bdeb513 1-32
+audit-suite/repro/resolver/r4-search-reveal.test.ts
+  s_974bba26ab7d92::t_3c4a781bdeb513 1-49
+audit-suite/repro/extra/x3-lethal-sweep.test.ts
+  s_974bba26ab7d92::t_3c4a781bdeb513 1-74
+audit-suite/repro/resolver/r1-discard-filters.test.ts
+  s_974bba26ab7d92::t_3c4a781bdeb513 1-57
+audit-suite/repro/resolver/r6-temp-resist.test.ts
+  s_974bba26ab7d92::t_3c4a781bdeb513 1-17
+audit-suite/repro/moves/m1.test.ts
+  s_974bba26ab7d92::t_3c4a781bdeb513 1-27
+audit-suite/harness/exercised.json
+  s_974bba26ab7d92::t_3c4a781bdeb513 1
+audit-suite/repro/moves/m9.test.ts
+  s_974bba26ab7d92::t_3c4a781bdeb513 1-26
+audit-suite/repro/bot/b3b.test.ts
+  s_974bba26ab7d92::t_3c4a781bdeb513 1-44
+audit-suite/repro/extra/x7-shift-state.test.ts
+  s_974bba26ab7d92::t_3c4a781bdeb513 1-52
+audit-suite/harness/diagnostics/zz-audit-locnames.test.ts
+  s_974bba26ab7d92::t_3c4a781bdeb513 1-27
+audit-suite/repro/triggers/t7.test.ts
+  s_974bba26ab7d92::t_3c4a781bdeb513 1-24
+audit-suite/repro/triggers/t2.test.ts
+  s_974bba26ab7d92::t_3c4a781bdeb513 1-27
+audit-suite/repro/bot/b32.test.ts
+  s_974bba26ab7d92::t_3c4a781bdeb513 1-35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "54f5bf4b51375b18f28512f1c57a76b3bc5e4a3d",
+  "prompts": {},
+  "sessions": {
+    "s_974bba26ab7d92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d62bc4a-e629-4e66-b92e-e28a60805a0d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
