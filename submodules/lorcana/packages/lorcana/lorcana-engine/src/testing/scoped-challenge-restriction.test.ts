@@ -107,8 +107,20 @@ it("permits another opponent's defenders and rejects only the protected controll
     cardMeta: { attacker: { state: "ready", isDrying: false } },
   });
   ctx.framework.state.playerIds.push(third);
+  // Each source resolves on its controller's own turn, so its "until the start of
+  // your next turn" window spans the full three-player round (CR 3.2.1.3).
+  const duringTurnOf = (turnOwnerId: PlayerId, base = ctx) => ({
+    ...base,
+    framework: {
+      ...base.framework,
+      state: {
+        ...base.framework.state,
+        status: { ...base.framework.state.status, turnOwnerId },
+      },
+    },
+  });
   resolveRestrictionEffect(
-    ctx,
+    duringTurnOf(UNIT_ONE),
     createCardPlayed({ cardId: "source", playerId: UNIT_ONE }),
     {
       type: "restriction",
@@ -131,7 +143,7 @@ it("permits another opponent's defenders and rejects only the protected controll
     ),
   ).toBe(true);
   resolveGainKeywordEffect(
-    ctx,
+    duringTurnOf(UNIT_ONE),
     createCardPlayed({ cardId: "source", playerId: UNIT_ONE }),
     {
       type: "gain-keyword",
@@ -154,7 +166,7 @@ it("permits another opponent's defenders and rejects only the protected controll
   const intent = atTurn(1);
   expect(getLegalChallengeDefendersForAttacker(intent, attackId)).toEqual([otherId]);
   resolveRestrictionEffect(
-    atTurn(2),
+    duringTurnOf(third, atTurn(2)),
     createCardPlayed({ cardId: "second-source", playerId: third }),
     {
       type: "restriction",

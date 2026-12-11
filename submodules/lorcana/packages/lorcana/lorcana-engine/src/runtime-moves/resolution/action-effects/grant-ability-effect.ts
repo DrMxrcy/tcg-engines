@@ -3,6 +3,7 @@ import type { GrantAbilityEffect } from "@tcg/lorcana-types";
 import type { CardPlayedPayload } from "../../../types";
 import type { LorcanaCardMeta } from "../../../types";
 import { addTemporaryAbility, resolveTemporaryEffectWindow } from "../../effects/temporary-effects";
+import { resolveTurnOwnerId } from "../../../core/runtime/turn-owner";
 import type { ActionResolutionInput, PlayCardExecutionContext } from "./types";
 import { resolveEffectTargets } from "../../../targeting/runtime";
 import { getEffectTargetSelectionInput } from "./selection-state";
@@ -55,6 +56,7 @@ export function resolveGrantAbilityEffect(
 
   const currentTurn = ctx.framework.state.status.turn ?? 1;
   const currentPlayerId = ctx.framework.state.currentPlayer;
+  const turnPlayerId = resolveTurnOwnerId(ctx.framework.state, ctx.G);
 
   // Only structured triggered abilities can be granted multiple times by
   // different source cards (e.g. two Medallion Weights granting
@@ -75,6 +77,9 @@ export function resolveGrantAbilityEffect(
       {
         currentPlayerId,
         targetOwnerId,
+        controllerId: cardPlayed.playerId,
+        turnPlayerId,
+        playerIds: ctx.framework.state.playerIds,
       },
     );
     const currentMeta = (ctx.cards.require(targetId).meta ?? {}) as LorcanaCardMeta;

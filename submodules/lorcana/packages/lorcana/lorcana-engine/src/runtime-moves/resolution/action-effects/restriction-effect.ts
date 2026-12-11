@@ -9,6 +9,7 @@ import {
   addTemporaryRestriction,
   resolveTemporaryEffectWindow,
 } from "../../effects/temporary-effects";
+import { resolveTurnOwnerId } from "../../../core/runtime/turn-owner";
 import type { ActionResolutionInput, PlayCardExecutionContext } from "./types";
 import { isPlayerTargetDescriptor, resolveEffectTargets } from "../../../targeting/runtime";
 import { resolveTargetPlayerIds } from "./player-target-resolver";
@@ -41,6 +42,7 @@ export function resolveRestrictionEffect(
   if (effect.target && isPlayerTargetDescriptor(normalizeLorcanaTarget(effect.target))) {
     const currentTurn = ctx.framework.state.status.turn ?? 1;
     const currentPlayerId = ctx.framework.state.currentPlayer;
+    const turnPlayerId = resolveTurnOwnerId(ctx.framework.state, ctx.G);
     const targetPlayerIds = resolveTargetPlayerIds(
       ctx,
       cardPlayed,
@@ -59,6 +61,9 @@ export function resolveRestrictionEffect(
         {
           currentPlayerId,
           targetOwnerId: playerId,
+          controllerId: cardPlayed.playerId,
+          turnPlayerId,
+          playerIds: ctx.framework.state.playerIds,
         },
       );
       nextState = addTemporaryPlayerRestriction(
@@ -97,6 +102,7 @@ export function resolveRestrictionEffect(
 
   const currentTurn = ctx.framework.state.status.turn ?? 1;
   const currentPlayerId = ctx.framework.state.currentPlayer;
+  const turnPlayerId = resolveTurnOwnerId(ctx.framework.state, ctx.G);
 
   const restrictionKeys =
     restriction === "cant-challenge" && effect.defenderPlayers
@@ -117,6 +123,8 @@ export function resolveRestrictionEffect(
         currentPlayerId,
         targetOwnerId,
         playerIds: ctx.framework.state.playerIds,
+        controllerId: cardPlayed.playerId,
+        turnPlayerId,
       },
     );
     const currentMeta = (ctx.cards.require(targetId).meta ?? {}) as LorcanaCardMeta;

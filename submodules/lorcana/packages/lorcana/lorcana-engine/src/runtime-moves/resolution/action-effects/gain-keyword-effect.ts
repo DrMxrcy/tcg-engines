@@ -4,6 +4,7 @@ import type { CardPlayedPayload } from "../../../types";
 import { createLorcanaLogProjection } from "../../../types";
 import type { LorcanaCardMeta } from "../../../types";
 import { addTemporaryKeyword, resolveTemporaryEffectWindow } from "../../effects/temporary-effects";
+import { resolveTurnOwnerId } from "../../../core/runtime/turn-owner";
 import type { ActionResolutionInput, PlayCardExecutionContext } from "./types";
 import { resolveEffectTargets } from "../../../targeting/runtime";
 import { getEffectsForCard } from "../../../rules/static-effect-registry";
@@ -50,6 +51,7 @@ export function resolveGainKeywordEffect(
 
   const currentTurn = ctx.framework.state.status.turn ?? 1;
   const currentPlayerId = ctx.framework.state.currentPlayer;
+  const turnPlayerId = resolveTurnOwnerId(ctx.framework.state, ctx.G);
   const keywordValue =
     typeof effect.value === "number" && Number.isFinite(effect.value) && effect.value > 0
       ? effect.value
@@ -74,6 +76,8 @@ export function resolveGainKeywordEffect(
         currentPlayerId,
         playerIds: ctx.framework.state.playerIds,
         targetOwnerId,
+        controllerId: cardPlayed.playerId,
+        turnPlayerId,
       },
     );
     const currentMeta = (ctx.cards.require(targetId).meta ?? {}) as LorcanaCardMeta;
