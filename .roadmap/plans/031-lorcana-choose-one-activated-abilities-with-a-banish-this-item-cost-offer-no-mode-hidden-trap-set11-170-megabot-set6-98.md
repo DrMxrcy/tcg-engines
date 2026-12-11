@@ -51,3 +51,7 @@ created: 2026-12-09
 - [ ] Step 3: Fix and make the step-1 tests pass -> target: resolver / activate-ability
 - [ ] Step 4: Full card + engine suites and check-types on hp; record before/after counts against the baseline -> target: suite run on `fix/lorcana-modal-after-self-banish`
 - [ ] Step 5: Cherry-pick (-x) onto a new app stack and write the app handoff note (SHA, suite counts, which audit rows should flip to verified) -> target: `.roadmap/notes/`
+
+## ⚖️ Rulings
+
+- **Ruling (2026-12-09, audit):** Audit 2026-12-09: MegaBot refuted; Hidden Trap confirmed (repro/bot/b2final.test.ts: planner.ts:1062 treats a chosen-target banish as illegal, forcing mode 1 for player and bot). Narrow this item to Hidden Trap.

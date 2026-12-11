@@ -49,3 +49,7 @@ created: 2026-12-09
 - [ ] Step 3: Fix, add the missing tests for all 7 cards -> target: resolver or card files
 - [ ] Step 4: Full card + engine suites and check-types on hp; record before/after counts against the baseline -> target: suite run on `fix/lorcana-on-play-choose-and-discard`
 - [ ] Step 5: Cherry-pick (-x) onto a new app stack and write the app handoff note (SHA, suite counts, which audit rows should flip to verified) -> target: `.roadmap/notes/`
+
+## ⚖️ Rulings
+
+- **Ruling (2026-12-09, audit):** Audit 2026-12-09 repro (repro/bot/b34.test.ts): choose-and-discard on play resolves correctly in the engine; app harness gap. Close as not-a-bug.

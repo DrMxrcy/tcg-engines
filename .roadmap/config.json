@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "0.1.0",
-  "nextId": 38,
+  "nextId": 83,
   "items": [
     {
       "id": 1,
@@ -325,6 +325,456 @@
       "version": "0.1.1",
       "file": "plans/037-audit-every-ability-the-app-ran-with-no-verdict-1-574-and-every-refused-move-on-pin-78dab91a0-sort-engine-bugs-from.md",
       "note": "Every card ability is checked so hidden rules mistakes are found and fixed.",
+      "audience": "internal"
+    },
+    {
+      "id": 38,
+      "slug": "land-the-2026-12-09-audit-repro-tests-and-seeded-bot-game-fuzz-as-a-runnable-regression-suite-for-pin-candidates",
+      "title": "Land the 2026-12-09 audit repro tests and seeded bot-game fuzz as a runnable regression suite for pin candidates",
+      "type": "chore",
+      "version": "0.1.1",
+      "file": "plans/038-land-the-2026-12-09-audit-repro-tests-and-seeded-bot-game-fuzz-as-a-runnable-regression-suite-for-pin-candidates.md",
+      "note": "Every engine change is checked against a large set of known rules cases and simulated games.",
+      "audience": "internal"
+    },
+    {
+      "id": 39,
+      "slug": "lorcana-mulligan-alterhand-never-shuffles-the-deck-accepts-duplicate-card-ids-and-lets-one-player-alter-the-other-s-hand",
+      "title": "Lorcana: mulligan (alterHand) never shuffles the deck, accepts duplicate card ids, and lets one player alter the other's hand",
+      "type": "bug",
+      "version": "0.1.1",
+      "file": "plans/039-lorcana-mulligan-alterhand-never-shuffles-the-deck-accepts-duplicate-card-ids-and-lets-one-player-alter-the-other-s-hand.md",
+      "note": "Mulligans shuffle the deck and only change your own hand.",
+      "audience": "internal"
+    },
+    {
+      "id": 40,
+      "slug": "lorcana-after-a-challenge-where-the-defender-resolved-a-when-challenged-trigger-the-defender-resolves-first-in-the",
+      "title": "Lorcana: after a challenge where the defender resolved a \"when challenged\" trigger, the defender resolves first in the after-challenge bag",
+      "type": "bug",
+      "version": "0.1.1",
+      "file": "plans/040-lorcana-after-a-challenge-where-the-defender-resolved-a-when-challenged-trigger-the-defender-resolves-first-in-the.md",
+      "note": "Triggered abilities after a challenge resolve in the right player order.",
+      "audience": "internal"
+    },
+    {
+      "id": 41,
+      "slug": "lorcana-until-the-start-of-your-next-turn-created-during-the-opponent-s-turn-lasts-through-your-whole-next-turn-dopey",
+      "title": "Lorcana: \"until the start of your next turn\" created during the opponent's turn lasts through your whole next turn (Dopey - Always Playful)",
+      "type": "bug",
+      "version": "0.1.1",
+      "file": "plans/041-lorcana-until-the-start-of-your-next-turn-created-during-the-opponent-s-turn-lasts-through-your-whole-next-turn-dopey.md",
+      "note": "Effects that last until your next turn end when that turn starts.",
+      "audience": "internal"
+    },
+    {
+      "id": 42,
+      "slug": "lorcana-temporary-resist-challenger-grants-merge-into-one-value-with-the-longest-expiry",
+      "title": "Lorcana: temporary Resist/Challenger grants merge into one value with the longest expiry",
+      "type": "bug",
+      "version": "0.1.1",
+      "file": "plans/042-lorcana-temporary-resist-challenger-grants-merge-into-one-value-with-the-longest-expiry.md",
+      "note": "Temporary Resist and Challenger bonuses end at their own times.",
+      "audience": "internal"
+    },
+    {
+      "id": 43,
+      "slug": "lorcana-trigger-if-condition-effect-checks-the-condition-when-it-triggers-instead-of-when-it-resolves-yzma-transformed",
+      "title": "Lorcana: \"[trigger], if [condition], [effect]\" checks the condition when it triggers instead of when it resolves (Yzma - Transformed Kitten and ~120 abilities)",
+      "type": "bug",
+      "version": "0.1.1",
+      "file": "plans/043-lorcana-trigger-if-condition-effect-checks-the-condition-when-it-triggers-instead-of-when-it-resolves-yzma-transformed.md",
+      "note": "Abilities with an \"if\" check it at the right moment.",
+      "audience": "internal"
+    },
+    {
+      "id": 44,
+      "slug": "lorcana-conditions-of-type-if-always-evaluate-false-alistair-krei-bucky-squirrel-squeak-tutor-lena-sabrewing-ichabod",
+      "title": "Lorcana: conditions of type \"if\" always evaluate false (Alistair Krei, Bucky - Squirrel Squeak Tutor, Lena Sabrewing, Ichabod Crane)",
+      "type": "bug",
+      "version": "0.1.1",
+      "file": "plans/044-lorcana-conditions-of-type-if-always-evaluate-false-alistair-krei-bucky-squirrel-squeak-tutor-lena-sabrewing-ichabod.md",
+      "note": "Four cards whose bonus never happened now give it.",
+      "audience": "internal"
+    },
+    {
+      "id": 45,
+      "slug": "lorcana-chief-bogo-commanding-officer-s-opponent-turn-check-reads-the-priority-holder-so-it-fires-on-its-controller-s",
+      "title": "Lorcana: Chief Bogo - Commanding Officer's opponent-turn check reads the priority holder, so it fires on its controller's own turn",
+      "type": "bug",
+      "version": "0.1.1",
+      "file": "plans/045-lorcana-chief-bogo-commanding-officer-s-opponent-turn-check-reads-the-priority-holder-so-it-fires-on-its-controller-s.md",
+      "note": "Chief Bogo triggers only on the opponent's turn.",
+      "audience": "internal"
+    },
+    {
+      "id": 46,
+      "slug": "lorcana-gantu-experienced-enforcer-s-2-to-play-actions-or-items-is-required-but-never-paid-007-199",
+      "title": "Lorcana: Gantu - Experienced Enforcer's \"+2 to play actions or items\" is required but never paid (007-199)",
+      "type": "bug",
+      "version": "0.1.1",
+      "file": "plans/046-lorcana-gantu-experienced-enforcer-s-2-to-play-actions-or-items-is-required-but-never-paid-007-199.md",
+      "note": "Gantu's extra cost is actually paid.",
+      "audience": "internal"
+    },
+    {
+      "id": 47,
+      "slug": "lorcana-pay-less-for-the-next-card-you-play-is-not-used-up-when-that-card-is-played-for-an-alternate-cost-50-cards",
+      "title": "Lorcana: \"pay less for the next [card] you play\" is not used up when that card is played for an alternate cost (~50 cards)",
+      "type": "bug",
+      "version": "0.1.1",
+      "file": "plans/047-lorcana-pay-less-for-the-next-card-you-play-is-not-used-up-when-that-card-is-played-for-an-alternate-cost-50-cards.md",
+      "note": "One-time discounts are used by the next matching card, however it is played.",
+      "audience": "internal"
+    },
+    {
+      "id": 48,
+      "slug": "lorcana-move-to-location-cost-reductions-take-the-largest-instead-of-adding-up-and-raksha-fearless-mother-s-once-per",
+      "title": "Lorcana: move-to-location cost reductions take the largest instead of adding up, and Raksha - Fearless Mother's once-per-turn discount applies to every move",
+      "type": "bug",
+      "version": "0.1.1",
+      "file": "plans/048-lorcana-move-to-location-cost-reductions-take-the-largest-instead-of-adding-up-and-raksha-fearless-mother-s-once-per.md",
+      "note": "Location move discounts add up correctly and Raksha's works once a turn.",
+      "audience": "internal"
+    },
+    {
+      "id": 49,
+      "slug": "lorcana-the-reckless-must-challenge-pass-turn-check-ignores-reckless-granted-by-statics-and-still-applies-after",
+      "title": "Lorcana: the Reckless \"must challenge\" pass-turn check ignores Reckless granted by statics and still applies after Reckless was lost",
+      "type": "bug",
+      "version": "0.1.1",
+      "file": "plans/049-lorcana-the-reckless-must-challenge-pass-turn-check-ignores-reckless-granted-by-statics-and-still-applies-after.md",
+      "note": "Reckless forces a challenge exactly when the card has Reckless.",
+      "audience": "internal"
+    },
+    {
+      "id": 50,
+      "slug": "lorcana-restoring-atlantis-your-characters-can-t-be-challenged-also-stops-challenges-against-your-locations",
+      "title": "Lorcana: Restoring Atlantis (\"your characters can't be challenged\") also stops challenges against your locations",
+      "type": "bug",
+      "version": "0.1.1",
+      "file": "plans/050-lorcana-restoring-atlantis-your-characters-can-t-be-challenged-also-stops-challenges-against-your-locations.md",
+      "note": "Locations can still be challenged while Restoring Atlantis protects characters.",
+      "audience": "internal"
+    },
+    {
+      "id": 51,
+      "slug": "lorcana-marshmallow-cranky-climber-s-ready-only-1-character-limit-counts-and-blocks-items",
+      "title": "Lorcana: Marshmallow - Cranky Climber's \"ready only 1 character\" limit counts and blocks items",
+      "type": "bug",
+      "version": "0.1.1",
+      "file": "plans/051-lorcana-marshmallow-cranky-climber-s-ready-only-1-character-limit-counts-and-blocks-items.md",
+      "note": "Items ready normally under Marshmallow's limit.",
+      "audience": "internal"
+    },
+    {
+      "id": 52,
+      "slug": "lorcana-mr-big-shrewd-tycoon-s-can-t-be-challenged-by-characters-with-2-s-or-more-uses-printed-strength",
+      "title": "Lorcana: Mr. Big - Shrewd Tycoon's \"can't be challenged by characters with 2 {S} or more\" uses printed strength",
+      "type": "bug",
+      "version": "0.1.1",
+      "file": "plans/052-lorcana-mr-big-shrewd-tycoon-s-can-t-be-challenged-by-characters-with-2-s-or-more-uses-printed-strength.md",
+      "note": "Mr. Big checks the challenger's current strength.",
+      "audience": "internal"
+    },
+    {
+      "id": 53,
+      "slug": "lorcana-peter-pan-never-land-prankster-s-can-t-gain-lore-misses-location-lore-and-a-blocked-quest-still-fires-whenever",
+      "title": "Lorcana: Peter Pan - Never Land Prankster's \"can't gain lore\" misses location lore, and a blocked quest still fires \"whenever you gain lore\"",
+      "type": "bug",
+      "version": "0.1.1",
+      "file": "plans/053-lorcana-peter-pan-never-land-prankster-s-can-t-gain-lore-misses-location-lore-and-a-blocked-quest-still-fires-whenever.md",
+      "note": "Peter Pan stops all lore gain, and blocked lore triggers nothing.",
+      "audience": "internal"
+    },
+    {
+      "id": 54,
+      "slug": "lorcana-a-ready-bodyguard-is-ignored-when-the-attacker-can-challenge-ready-characters-namaari-morning-mist-and-kin",
+      "title": "Lorcana: a ready Bodyguard is ignored when the attacker can challenge ready characters (Namaari - Morning Mist and kin)",
+      "type": "bug",
+      "version": "0.1.1",
+      "file": "plans/054-lorcana-a-ready-bodyguard-is-ignored-when-the-attacker-can-challenge-ready-characters-namaari-morning-mist-and-kin.md",
+      "note": "Bodyguard protects correctly against attackers that can challenge ready characters.",
+      "audience": "internal"
+    },
+    {
+      "id": 55,
+      "slug": "lorcana-when-both-players-reach-the-lore-goal-from-one-effect-the-winner-is-picked-by-object-key-order-not-turn-order",
+      "title": "Lorcana: when both players reach the lore goal from one effect, the winner is picked by object key order, not turn order",
+      "type": "bug",
+      "version": "0.1.1",
+      "file": "plans/055-lorcana-when-both-players-reach-the-lore-goal-from-one-effect-the-winner-is-picked-by-object-key-order-not-turn-order.md",
+      "note": "Simultaneous lore wins follow the rules' turn order.",
+      "audience": "internal"
+    },
+    {
+      "id": 56,
+      "slug": "lorcana-chernabog-creature-of-the-night-makes-no-one-exert-and-locks-himself-instead-of-the-opposing-character-007-050",
+      "title": "Lorcana: Chernabog - Creature of the Night makes no one exert and locks himself instead of the opposing character (007-050)",
+      "type": "bug",
+      "version": "0.1.2",
+      "file": "plans/056-lorcana-chernabog-creature-of-the-night-makes-no-one-exert-and-locks-himself-instead-of-the-opposing-character-007-050.md",
+      "note": "Chernabog's ability works as printed.",
+      "audience": "internal"
+    },
+    {
+      "id": 57,
+      "slug": "lorcana-raya-guardian-of-the-dragon-gem-readies-any-character-and-puts-can-t-quest-on-herself-004-122",
+      "title": "Lorcana: Raya - Guardian of the Dragon Gem readies any character and puts \"can't quest\" on herself (004-122)",
+      "type": "bug",
+      "version": "0.1.2",
+      "file": "plans/057-lorcana-raya-guardian-of-the-dragon-gem-readies-any-character-and-puts-can-t-quest-on-herself-004-122.md",
+      "note": "Raya readies one of your characters at a location, as printed.",
+      "audience": "internal"
+    },
+    {
+      "id": 58,
+      "slug": "lorcana-honey-lemon-chemical-genius-makes-the-opponent-discard-without-paying-the-printed-2-ink-006-074-p2-011",
+      "title": "Lorcana: Honey Lemon - Chemical Genius makes the opponent discard without paying the printed 2 ink (006-074, P2-011)",
+      "type": "bug",
+      "version": "0.1.2",
+      "file": "plans/058-lorcana-honey-lemon-chemical-genius-makes-the-opponent-discard-without-paying-the-printed-2-ink-006-074-p2-011.md",
+      "note": "Honey Lemon's discard costs 2 ink.",
+      "audience": "internal"
+    },
+    {
+      "id": 59,
+      "slug": "lorcana-wrong-activated-ability-costs-on-maui-whale-obscurosphere-cobra-bubbles-former-cia-and-elsa-fierce-protector",
+      "title": "Lorcana: wrong activated-ability costs on Maui - Whale, Obscurosphere, Cobra Bubbles - Former CIA and Elsa - Fierce Protector",
+      "type": "bug",
+      "version": "0.1.2",
+      "file": "plans/059-lorcana-wrong-activated-ability-costs-on-maui-whale-obscurosphere-cobra-bubbles-former-cia-and-elsa-fierce-protector.md",
+      "note": "Four cards' activated abilities cost what is printed.",
+      "audience": "internal"
+    },
+    {
+      "id": 60,
+      "slug": "lorcana-alma-madrigal-family-matriarch-calhoun-courageous-rescuer-and-rolly-chubby-puppy-accept-any-card-instead-of-the",
+      "title": "Lorcana: Alma Madrigal - Family Matriarch, Calhoun - Courageous Rescuer and Rolly - Chubby Puppy accept any card instead of the printed card type",
+      "type": "bug",
+      "version": "0.1.2",
+      "file": "plans/060-lorcana-alma-madrigal-family-matriarch-calhoun-courageous-rescuer-and-rolly-chubby-puppy-accept-any-card-instead-of-the.md",
+      "note": "Search and return effects only take the card type they name.",
+      "audience": "internal"
+    },
+    {
+      "id": 61,
+      "slug": "lorcana-discard-effects-ignore-the-plural-filters-field-so-the-queen-conceited-ruler-can-discard-any-character-009-001",
+      "title": "Lorcana: discard effects ignore the plural \"filters\" field, so The Queen - Conceited Ruler can discard any character (009-001)",
+      "type": "bug",
+      "version": "0.1.2",
+      "file": "plans/061-lorcana-discard-effects-ignore-the-plural-filters-field-so-the-queen-conceited-ruler-can-discard-any-character-009-001.md",
+      "note": "The Queen only discards a Princess or Queen, as printed.",
+      "audience": "internal"
+    },
+    {
+      "id": 62,
+      "slug": "lorcana-kenai-protective-brother-only-readies-the-chosen-character-if-damage-was-removed-007-030",
+      "title": "Lorcana: Kenai - Protective Brother only readies the chosen character if damage was removed (007-030)",
+      "type": "bug",
+      "version": "0.1.2",
+      "file": "plans/062-lorcana-kenai-protective-brother-only-readies-the-chosen-character-if-damage-was-removed-007-030.md",
+      "note": "Kenai readies the chosen character even when it has no damage.",
+      "audience": "internal"
+    },
+    {
+      "id": 63,
+      "slug": "lorcana-declining-prophetic-vision-s-free-play-still-bottoms-the-card-and-swaps-lore-013-137",
+      "title": "Lorcana: declining Prophetic Vision's free play still bottoms the card and swaps lore (013-137)",
+      "type": "bug",
+      "version": "0.1.2",
+      "file": "plans/063-lorcana-declining-prophetic-vision-s-free-play-still-bottoms-the-card-and-swaps-lore-013-137.md",
+      "note": "Declining Prophetic Vision's play does nothing more.",
+      "audience": "internal"
+    },
+    {
+      "id": 64,
+      "slug": "lorcana-king-candy-royal-racer-lets-the-opponent-decline-the-banish-they-must-make-007-020",
+      "title": "Lorcana: King Candy - Royal Racer lets the opponent decline the banish they must make (007-020)",
+      "type": "bug",
+      "version": "0.1.2",
+      "file": "plans/064-lorcana-king-candy-royal-racer-lets-the-opponent-decline-the-banish-they-must-make-007-020.md",
+      "note": "King Candy's opponent must banish a character.",
+      "audience": "internal"
+    },
+    {
+      "id": 65,
+      "slug": "lorcana-namaari-heir-of-fang-can-choose-herself-for-another-chosen-character-004-117",
+      "title": "Lorcana: Namaari - Heir of Fang can choose herself for \"another chosen character\" (004-117)",
+      "type": "bug",
+      "version": "0.1.2",
+      "file": "plans/065-lorcana-namaari-heir-of-fang-can-choose-herself-for-another-chosen-character-004-117.md",
+      "note": "Namaari can only choose another character.",
+      "audience": "internal"
+    },
+    {
+      "id": 66,
+      "slug": "lorcana-isabela-madrigal-in-the-moment-and-raya-guidance-seeker-lose-their-until-the-start-of-your-next-turn-duration",
+      "title": "Lorcana: Isabela Madrigal - In the Moment and Raya - Guidance Seeker lose their \"until the start of your next turn\" duration (007-025, 007-186)",
+      "type": "bug",
+      "version": "0.1.2",
+      "file": "plans/066-lorcana-isabela-madrigal-in-the-moment-and-raya-guidance-seeker-lose-their-until-the-start-of-your-next-turn-duration.md",
+      "note": "Isabela and Raya's protections last until your next turn.",
+      "audience": "internal"
+    },
+    {
+      "id": 67,
+      "slug": "lorcana-during-your-turn-triggers-on-dawson-chief-tui-merida-and-ares-also-fire-on-the-opponent-s-turn",
+      "title": "Lorcana: \"During your turn\" triggers on Dawson, Chief Tui, Merida and Ares also fire on the opponent's turn",
+      "type": "bug",
+      "version": "0.1.2",
+      "file": "plans/067-lorcana-during-your-turn-triggers-on-dawson-chief-tui-merida-and-ares-also-fire-on-the-opponent-s-turn.md",
+      "note": "\"During your turn\" abilities only trigger on your turn.",
+      "audience": "internal"
+    },
+    {
+      "id": 68,
+      "slug": "lorcana-moana-of-motunui-set-9-printing-puts-can-t-quest-on-princesses-it-did-not-ready-009-020",
+      "title": "Lorcana: Moana - Of Motunui set-9 printing puts \"can't quest\" on Princesses it did not ready (009-020)",
+      "type": "bug",
+      "version": "0.1.2",
+      "file": "plans/068-lorcana-moana-of-motunui-set-9-printing-puts-can-t-quest-on-princesses-it-did-not-ready-009-020.md",
+      "note": "Moana's set 9 printing only affects the Princesses it readied.",
+      "audience": "internal"
+    },
+    {
+      "id": 69,
+      "slug": "lorcana-search-your-deck-and-reveal-it-to-all-players-only-reveals-to-the-searcher-don-t-be-nervous-the-glass-slipper",
+      "title": "Lorcana: \"search your deck \u2026 and reveal it to all players\" only reveals to the searcher (Don't Be Nervous, The Glass Slipper, Minnie Mouse - Drum Major and 6 more)",
+      "type": "bug",
+      "version": "0.1.3",
+      "file": "plans/069-lorcana-search-your-deck-and-reveal-it-to-all-players-only-reveals-to-the-searcher-don-t-be-nervous-the-glass-slipper.md",
+      "note": "Cards revealed from a search are shown to every player.",
+      "audience": "internal"
+    },
+    {
+      "id": 70,
+      "slug": "lorcana-look-at-an-opponent-s-hand-reveals-that-hand-to-all-players-diablo-maleficent-s-spy-dolores-madrigal-hears",
+      "title": "Lorcana: \"look at an opponent's hand\" reveals that hand to all players (Diablo - Maleficent's Spy, Dolores Madrigal - Hears Everything)",
+      "type": "bug",
+      "version": "0.1.3",
+      "file": "plans/070-lorcana-look-at-an-opponent-s-hand-reveals-that-hand-to-all-players-diablo-maleficent-s-spy-dolores-madrigal-hears.md",
+      "note": "Looking at an opponent's hand shows it only to you.",
+      "audience": "internal"
+    },
+    {
+      "id": 71,
+      "slug": "lorcana-the-opponent-s-projected-board-carries-the-names-costs-and-ids-of-cards-a-player-is-privately-looking-at-scry",
+      "title": "Lorcana: the opponent's projected board carries the names, costs and ids of cards a player is privately looking at (scry and deck search)",
+      "type": "bug",
+      "version": "0.1.3",
+      "file": "plans/071-lorcana-the-opponent-s-projected-board-carries-the-names-costs-and-ids-of-cards-a-player-is-privately-looking-at-scry.md",
+      "note": "Your private looks at your deck stay private.",
+      "audience": "internal"
+    },
+    {
+      "id": 72,
+      "slug": "lorcana-the-bot-finds-no-option-not-even-declining-for-some-optional-move-damage-triggers-and-concedes-mama-odie-voice",
+      "title": "Lorcana: the bot finds no option (not even declining) for some optional \"move damage\" triggers and concedes (Mama Odie - Voice of Wisdom, Heihei - Created by the Vine)",
+      "type": "bug",
+      "version": "0.1.3",
+      "file": "plans/072-lorcana-the-bot-finds-no-option-not-even-declining-for-some-optional-move-damage-triggers-and-concedes-mama-odie-voice.md",
+      "note": "The computer opponent no longer gives up when it cannot use an optional ability.",
+      "audience": "internal"
+    },
+    {
+      "id": 73,
+      "slug": "lorcana-the-bot-can-move-a-character-between-two-locations-thousands-of-times-in-one-turn-fuzz-seed-897",
+      "title": "Lorcana: the bot can move a character between two locations thousands of times in one turn (fuzz seed 897)",
+      "type": "bug",
+      "version": "0.1.3",
+      "file": "plans/073-lorcana-the-bot-can-move-a-character-between-two-locations-thousands-of-times-in-one-turn-fuzz-seed-897.md",
+      "note": "The computer opponent no longer loops forever moving between locations.",
+      "audience": "internal"
+    },
+    {
+      "id": 74,
+      "slug": "lorcana-the-legal-move-list-offers-alternate-cost-plays-belle-scrooge-hand-in-the-box-while-can-t-play-characters-is",
+      "title": "Lorcana: the legal-move list offers alternate-cost plays (Belle, Scrooge, Hand-in-the-Box) while \"can't play characters\" is active",
+      "type": "bug",
+      "version": "0.1.3",
+      "file": "plans/074-lorcana-the-legal-move-list-offers-alternate-cost-plays-belle-scrooge-hand-in-the-box-while-can-t-play-characters-is.md",
+      "note": "The list of legal plays matches what the rules allow.",
+      "audience": "internal"
+    },
+    {
+      "id": 75,
+      "slug": "test-the-engine-paths-the-app-depends-on-that-no-suite-runs-save-restore-2-replay-5-view-filter-0-and-the-678-card",
+      "title": "Test the engine paths the app depends on that no suite runs (save/restore 2%, replay 5%, view filter 0%) and the 678 card files without active tests",
+      "type": "chore",
+      "version": "0.2.0",
+      "file": "plans/075-test-the-engine-paths-the-app-depends-on-that-no-suite-runs-save-restore-2-replay-5-view-filter-0-and-the-678-card.md",
+      "note": "More of the engine and card catalog is covered by automated tests.",
+      "audience": "internal"
+    },
+    {
+      "id": 76,
+      "slug": "lorcana-resolving-desperate-plan-s-discard-any-number-choice-with-no-cards-re-creates-the-choice-forever-fuzz-4-games",
+      "title": "Lorcana: resolving Desperate Plan's \"discard any number\" choice with no cards re-creates the choice forever (fuzz: 4 games at the action limit)",
+      "type": "bug",
+      "version": "0.1.3",
+      "file": "plans/076-lorcana-resolving-desperate-plan-s-discard-any-number-choice-with-no-cards-re-creates-the-choice-forever-fuzz-4-games.md",
+      "note": "Desperate Plan resolves when you discard nothing.",
+      "audience": "internal"
+    },
+    {
+      "id": 77,
+      "slug": "lorcana-the-bot-finds-no-candidate-for-several-other-choices-and-concedes-taran-magically-armed-anna-diplomatic-queen",
+      "title": "Lorcana: the bot finds no candidate for several other choices and concedes (Taran - Magically Armed, Anna - Diplomatic Queen, Mam\u00e1 Imelda, Friar Tuck, Touch the Sky, Transport Pod, Roller Bob, Gruesome and Grim)",
+      "type": "bug",
+      "version": "0.1.3",
+      "file": "plans/077-lorcana-the-bot-finds-no-candidate-for-several-other-choices-and-concedes-taran-magically-armed-anna-diplomatic-queen.md",
+      "note": "The computer opponent can answer more kinds of choices instead of giving up.",
+      "audience": "internal"
+    },
+    {
+      "id": 78,
+      "slug": "lorcana-a-character-whose-willpower-is-reduced-to-0-or-below-is-not-banished-no-game-state-check-on-willpower-changes",
+      "title": "Lorcana: a character whose willpower is reduced to 0 or below is not banished (no game state check on willpower changes)",
+      "type": "bug",
+      "version": "0.1.1",
+      "file": "plans/078-lorcana-a-character-whose-willpower-is-reduced-to-0-or-below-is-not-banished-no-game-state-check-on-willpower-changes.md",
+      "note": "Characters reduced to 0 willpower are banished as the rules say.",
+      "audience": "internal"
+    },
+    {
+      "id": 79,
+      "slug": "lorcana-a-delayed-at-the-start-of-your-next-turn-effect-created-on-the-opponent-s-turn-fires-a-full-round-late",
+      "title": "Lorcana: a delayed \"at the start of your next turn\" effect created on the opponent's turn fires a full round late",
+      "type": "bug",
+      "version": "0.1.1",
+      "file": "plans/079-lorcana-a-delayed-at-the-start-of-your-next-turn-effect-created-on-the-opponent-s-turn-fires-a-full-round-late.md",
+      "note": "Delayed \"start of your next turn\" effects fire on your very next turn.",
+      "audience": "internal"
+    },
+    {
+      "id": 80,
+      "slug": "lorcana-the-planner-and-the-song-play-options-ignore-sing-cost-boosts-naveen-s-ukulele-atlantica-concert-hall-record",
+      "title": "Lorcana: the planner and the song play options ignore sing-cost boosts (Naveen's Ukulele, Atlantica Concert Hall, Record Player), so legal sings are hidden",
+      "type": "bug",
+      "version": "0.1.3",
+      "file": "plans/080-lorcana-the-planner-and-the-song-play-options-ignore-sing-cost-boosts-naveen-s-ukulele-atlantica-concert-hall-record.md",
+      "note": "Songs you can sing thanks to a sing-cost boost show up as playable.",
+      "audience": "internal"
+    },
+    {
+      "id": 81,
+      "slug": "lorcana-printed-you-may-effects-that-run-without-asking-anna-trusting-sister-mickey-mouse-musketeer-captain-bruno",
+      "title": "Lorcana: printed \"you may\" effects that run without asking (Anna - Trusting Sister, Mickey Mouse - Musketeer Captain, Bruno Madrigal - Out of the Shadows's granted return)",
+      "type": "bug",
+      "version": "0.1.2",
+      "file": "plans/081-lorcana-printed-you-may-effects-that-run-without-asking-anna-trusting-sister-mickey-mouse-musketeer-captain-bruno.md",
+      "note": "Optional card effects ask before they happen.",
+      "audience": "internal"
+    },
+    {
+      "id": 82,
+      "slug": "lorcana-public-fast-rollout-apis-for-the-app-bot-apply-an-enumerated-automated-action-candidate-directly-fastrollout",
+      "title": "Lorcana: public fast-rollout APIs for the app bot (apply an enumerated automated-action candidate directly; fastRollout with a cheap seeded policy) \u2014 app plan #1266 step 4",
+      "type": "feature",
+      "version": "0.1.1",
+      "file": "plans/082-lorcana-public-fast-rollout-apis-for-the-app-bot-apply-an-enumerated-automated-action-candidate-directly-fastrollout.md",
+      "note": "The app can simulate games forward much faster for its bot.",
       "audience": "internal"
     }
   ],
