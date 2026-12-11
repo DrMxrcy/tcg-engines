@@ -1,0 +1,47 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/002/characters/p1-015-bucky-squirrel-squeak-tutor-promo.ts
+  s_974bba26ab7d92::t_145ab2da2aeb12 49
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/002/characters/073-bucky-squirrel-squeak-tutor.ts
+  s_974bba26ab7d92::t_619edf7e3de1fc 48
+submodules/lorcana/packages/lorcana/lorcana-types/src/expressions/index.ts
+  s_974bba26ab7d92::t_2b333faa70d047 227-230
+  s_974bba26ab7d92::t_3d08a5aee382db 298
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/010/characters/148-ichabod-crane-bookish-schoolmaster.ts
+  s_974bba26ab7d92::t_a4383197fbe93c 48-58,60-69
+  s_974bba26ab7d92::t_ea2daf88c37bd0 59
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/010/characters/042-lena-sabrewing-mysterious-duck.ts
+  s_974bba26ab7d92::t_277c0e2724c40e 48-64
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/010/characters/148-ichabod-crane-bookish-schoolmaster.test.ts
+  s_974bba26ab7d92::t_89f45f02d8dcbe 1-21,25-41,45-56,60-64
+  s_974bba26ab7d92::t_a4cb7284dd502d 22-24,42-44,57-59
+  s_974bba26ab7d92::t_1ed9efe110ffe7 65
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/010/characters/042-lena-sabrewing-mysterious-duck.test.ts
+  s_974bba26ab7d92::t_327d4bb160df3d 1-6,12-23,27-39,43-53,57-61
+  s_974bba26ab7d92::t_b95f33392d1564 7-11,24-26,40-42,54-56
+  s_974bba26ab7d92::t_12a62be8aac41f 62
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/006/characters/087-alistair-krei-ambitious-entrepreneur.ts
+  s_974bba26ab7d92::t_ed1fd0efb3ac78 47-57
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/006/characters/087-alistair-krei-ambitious-entrepreneur.test.ts
+  s_974bba26ab7d92::t_789c94628257c6 1-20,26-28,32-38,44-46,50-65,69-73
+  s_974bba26ab7d92::t_21eb245068d79f 74
+  s_974bba26ab7d92::t_8899f758e2543c 21-25,29-31,39-43,47-49,66-68
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/002/characters/073-bucky-squirrel-squeak-tutor.test.ts
+  s_974bba26ab7d92::t_88618f33e457c1 83
+  s_974bba26ab7d92::t_c94e64f5108222 1-3,5,7-35,39-62,69-73,77-82
+  s_974bba26ab7d92::t_cfcfbd16d81a90 36-38,63-68,74-76
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "468a363fd42a087b76115e142532f71aa117ed03",
+  "prompts": {},
+  "sessions": {
+    "s_974bba26ab7d92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d62bc4a-e629-4e66-b92e-e28a60805a0d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
