@@ -45,8 +45,28 @@ export const ichabodCraneBookishSchoolmaster: CharacterCard = {
     {
       effect: {
         condition: {
-          expression: "you've played a character with cost 5 or more this turn",
-          type: "if",
+          comparison: {
+            operator: "gte",
+            value: 1,
+          },
+          query: {
+            cardTypes: ["character"],
+            filters: [
+              {
+                type: "played-this-turn",
+              },
+              {
+                comparison: "greater-or-equal",
+                type: "cost-comparison",
+                value: 5,
+              },
+            ],
+            owner: "you",
+            selector: "all",
+            // A character played this turn may have left play since; it still counts.
+            zones: ["play", "discard", "hand", "deck", "inkwell"],
+          },
+          type: "target-query",
         },
         then: {
           exerted: true,

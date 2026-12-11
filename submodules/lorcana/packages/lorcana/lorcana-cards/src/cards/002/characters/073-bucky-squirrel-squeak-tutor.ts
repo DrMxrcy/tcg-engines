@@ -45,8 +45,7 @@ export const buckySquirrelSqueakTutor: CharacterCard = {
     {
       effect: {
         condition: {
-          expression: "you used Shift to play them",
-          type: "if",
+          type: "used-shift",
         },
         then: {
           amount: 1,

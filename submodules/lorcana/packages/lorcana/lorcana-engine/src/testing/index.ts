@@ -27,6 +27,7 @@ export type {
   TimeControlConfig,
 } from "#core";
 export { normalizeBrowserTransportConfig, DEFAULT_DYNAMIC_CLOCK_CONFIG } from "#core";
+export { EVALUATED_CONDITION_TYPES } from "../rules/condition-evaluator";
 
 export {
   createMockAction,

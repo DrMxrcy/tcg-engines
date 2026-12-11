@@ -45,8 +45,23 @@ export const lenaSabrewingMysteriousDuck: CharacterCard = {
     {
       effect: {
         condition: {
-          expression: "you have a character or location in play with a card under them",
-          type: "if",
+          comparison: {
+            operator: "gte",
+            value: 1,
+          },
+          query: {
+            filters: [
+              {
+                comparison: "gte",
+                type: "cards-under",
+                value: 1,
+              },
+            ],
+            owner: "you",
+            selector: "all",
+            zones: ["play"],
+          },
+          type: "target-query",
         },
         then: {
           amount: 1,
