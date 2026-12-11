@@ -28,8 +28,10 @@ created: 2026-12-09
 - [x] Step 1: Write a reproduction test
   > evidence: 170-hidden-trap.test.ts on 6de59de1: 3 fail (FORCED_OR_BRANCH on mode 0; planner indices [1,1,1] and [1]) (2026-12-11)
 - [x] Step 2: Apply the fix
+  > evidence: fix/lorcana-modal-after-self-banish 4a922fd77: Hidden Trap + MegaBot 12 pass 0 fail; 12 other or+banish cards 62 pass; engine automation 208 pass; verifier CONFIRMED (sonnet, independent) (2026-12-11)
   > evidence: ruling 2026-12-11: shared option-legality check in engine-base and planner; census of type:"or" banish options: Hidden Trap, MegaBot only (2026-12-11)
 - [x] Step 3: Verify suite is green## 🎯 Target Scope & Boundaries
+  > evidence: hp on 6de59de1+fix: engine 1371 pass / 2 fail, cards 10541 / 36 vs upstream 1371/2, 10537/36: 0 new failures; tsc engine 0, cards 0 (2026-12-11)
   > evidence: fix/lorcana-modal-after-self-banish 4a922fd77: Hidden Trap + MegaBot 12 pass 0 fail; 12 other or+banish cards 62 pass; engine automation 208 pass; verifier CONFIRMED (sonnet, independent) (2026-12-11)
 - **Core objective:** Hidden Trap (set11-170) SNAP! and MegaBot (set6-98) DESTROY! are "⟳, Banish this item — Choose one: …". The app's audit activates them and then the engine offers no mode (`CHOOSE mode 0: no option the engine offered`). Prove whether a modal effect whose source paid a banish-self cost loses its modes (source gone from play when the choice is built), and fix it so both modes are offered and resolve.
 - **Out of scope:** other modal cards unless the same root cause covers them (list them in a ruling; fix them only if the same code path, same test style); the app's audit.
@@ -50,10 +52,14 @@ created: 2026-12-09
 
 ## 🚶 Step-by-Step Checklist
 - [x] Step 1: Reproduce: engine test activating SNAP! and DESTROY! through the real move, asserting both modes are offered. If the test passes on the current engine (the engine is right and the app's check was wrong), stop: record a ruling "not an engine bug", write the harness finding into the evidence note for the app, and close the item as not-a-bug (as BUG-23 was). -> target: `170-hidden-trap.test.ts`, `098-megabot.test.ts`
+  > evidence: 170-hidden-trap.test.ts on 6de59de1: 3 fail (FORCED_OR_BRANCH on mode 0; planner indices [1,1,1] and [1]) (2026-12-11)
   > evidence: hp on 6de59de1+fix: engine 1371 pass / 2 fail, cards 10541 / 36 vs upstream 1371/2, 10537/36: 0 new failures; tsc engine 0, cards 0 (2026-12-11)
-- [ ] Step 2: Find the root cause and list every card file with the same cost + modal shape -> target: ruling on this item
-- [ ] Step 3: Fix and make the step-1 tests pass -> target: resolver / activate-ability
-- [ ] Step 4: Full card + engine suites and check-types on hp; record before/after counts against the baseline -> target: suite run on `fix/lorcana-modal-after-self-banish`
+- [x] Step 2: Find the root cause and list every card file with the same cost + modal shape -> target: ruling on this item
+  > evidence: ruling 2026-12-11: shared option-legality check in engine-base and planner; census of type:"or" banish options: Hidden Trap, MegaBot only (2026-12-11)
+- [x] Step 3: Fix and make the step-1 tests pass -> target: resolver / activate-ability
+  > evidence: fix/lorcana-modal-after-self-banish 4a922fd77: Hidden Trap + MegaBot 12 pass 0 fail; 12 other or+banish cards 62 pass; engine automation 208 pass; verifier CONFIRMED (sonnet, independent) (2026-12-11)
+- [x] Step 4: Full card + engine suites and check-types on hp; record before/after counts against the baseline -> target: suite run on `fix/lorcana-modal-after-self-banish`
+  > evidence: hp on 6de59de1+fix: engine 1371 pass / 2 fail, cards 10541 / 36 vs upstream 1371/2, 10537/36: 0 new failures; tsc engine 0, cards 0 (2026-12-11)
 - [ ] Step 5: Cherry-pick (-x) onto a new app stack and write the app handoff note (SHA, suite counts, which audit rows should flip to verified) -> target: `.roadmap/notes/`
 
 ## ⚖️ Rulings
