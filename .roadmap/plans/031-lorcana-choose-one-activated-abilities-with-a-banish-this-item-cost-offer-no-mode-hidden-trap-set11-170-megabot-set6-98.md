@@ -3,7 +3,7 @@ id: 31
 title: Lorcana: "Choose one" activated abilities with a banish-this-item cost offer no mode (Hidden Trap set11-170, MegaBot set6-98)
 type: bug
 version: 0.1.1
-status: planned
+status: active
 created: 2026-12-09
 ---
 
@@ -11,23 +11,26 @@ created: 2026-12-09
 > Type: bug · Target: v0.1.1
 
 ## 🔍 Symptom & Reproduction
-- **Observed:**
-- **Expected:**
-- **Repro steps:**
+- **Observed:** Activating Hidden Trap SNAP! forces mode 1 (-2 {S}): answering the prompt with mode 0 fails with FORCED_OR_BRANCH and the bot only enumerates choiceIndex 1.
+- **Expected:** Both modes are offered when their targets exist (CR 6.1.5.2); mode 0 banishes the chosen item.
+- **Repro steps:** Hidden Trap and another item in play, an opposing character in play; activate SNAP!; respond with mode 0. Test: `011/items/170-hidden-trap.test.ts`.
 
 ## 🩺 Root Cause
-- **Culprit:**
-- **Why:**
+- **Culprit:** `isProjectedOrOptionLegal` in `lorcana-engine-base.ts` (~3919) and its copy in `automation/planner.ts` (~1090).
+- **Why:** The banish branch accepted only self-targeted banish options, so "banish chosen item" was always illegal and CR 6.1.5.2 forced the other mode.
 
 ## ✅ Acceptance
 - **Passes when:** the repro steps above no longer reproduce the symptom
 - **Passes when:** the regression test fails on the old code and passes on the fix
-- **Fails if:** <previously green test or adjacent behavior breaks>
+- **Fails if:** any other "choose one" card changes which modes it offers, or a previously green card or engine test fails
 
 ## 🛠️ Checklist
-- [ ] Step 1: Write a reproduction test
-- [ ] Step 2: Apply the fix
-- [ ] Step 3: Verify suite is green## 🎯 Target Scope & Boundaries
+- [x] Step 1: Write a reproduction test
+  > evidence: 170-hidden-trap.test.ts on 6de59de1: 3 fail (FORCED_OR_BRANCH on mode 0; planner indices [1,1,1] and [1]) (2026-12-11)
+- [x] Step 2: Apply the fix
+  > evidence: ruling 2026-12-11: shared option-legality check in engine-base and planner; census of type:"or" banish options: Hidden Trap, MegaBot only (2026-12-11)
+- [x] Step 3: Verify suite is green## 🎯 Target Scope & Boundaries
+  > evidence: fix/lorcana-modal-after-self-banish 4a922fd77: Hidden Trap + MegaBot 12 pass 0 fail; 12 other or+banish cards 62 pass; engine automation 208 pass; verifier CONFIRMED (sonnet, independent) (2026-12-11)
 - **Core objective:** Hidden Trap (set11-170) SNAP! and MegaBot (set6-98) DESTROY! are "⟳, Banish this item — Choose one: …". The app's audit activates them and then the engine offers no mode (`CHOOSE mode 0: no option the engine offered`). Prove whether a modal effect whose source paid a banish-self cost loses its modes (source gone from play when the choice is built), and fix it so both modes are offered and resolve.
 - **Out of scope:** other modal cards unless the same root cause covers them (list them in a ruling; fix them only if the same code path, same test style); the app's audit.
 
@@ -46,7 +49,8 @@ created: 2026-12-09
 - **Fails if:** any card outside this item changes behaviour, or a public export the app imports changes shape
 
 ## 🚶 Step-by-Step Checklist
-- [ ] Step 1: Reproduce: engine test activating SNAP! and DESTROY! through the real move, asserting both modes are offered. If the test passes on the current engine (the engine is right and the app's check was wrong), stop: record a ruling "not an engine bug", write the harness finding into the evidence note for the app, and close the item as not-a-bug (as BUG-23 was). -> target: `170-hidden-trap.test.ts`, `098-megabot.test.ts`
+- [x] Step 1: Reproduce: engine test activating SNAP! and DESTROY! through the real move, asserting both modes are offered. If the test passes on the current engine (the engine is right and the app's check was wrong), stop: record a ruling "not an engine bug", write the harness finding into the evidence note for the app, and close the item as not-a-bug (as BUG-23 was). -> target: `170-hidden-trap.test.ts`, `098-megabot.test.ts`
+  > evidence: hp on 6de59de1+fix: engine 1371 pass / 2 fail, cards 10541 / 36 vs upstream 1371/2, 10537/36: 0 new failures; tsc engine 0, cards 0 (2026-12-11)
 - [ ] Step 2: Find the root cause and list every card file with the same cost + modal shape -> target: ruling on this item
 - [ ] Step 3: Fix and make the step-1 tests pass -> target: resolver / activate-ability
 - [ ] Step 4: Full card + engine suites and check-types on hp; record before/after counts against the baseline -> target: suite run on `fix/lorcana-modal-after-self-banish`
@@ -55,3 +59,4 @@ created: 2026-12-09
 ## ⚖️ Rulings
 
 - **Ruling (2026-12-09, audit):** Audit 2026-12-09: MegaBot refuted; Hidden Trap confirmed (repro/bot/b2final.test.ts: planner.ts:1062 treats a chosen-target banish as illegal, forcing mode 1 for player and bot). Narrow this item to Hidden Trap.
+- **Ruling (2026-12-11, agent):** Root cause: isProjectedOrOptionLegal (lorcana-engine-base.ts ~3919, planner.ts ~1090) judged every non-self "banish" option illegal, so CR 6.1.5.2 forced mode 1 for player and bot. Fix: "banish chosen ..." options use the "return chosen ..." candidate count. Only Hidden Trap and MegaBot have a banish-chosen option; MegaBot unchanged (both modes legal when targets exist). Megara - Captivating Cynic planner/engine selector:self mismatch noted, not in scope.
