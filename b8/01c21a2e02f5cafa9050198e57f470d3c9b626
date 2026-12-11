@@ -1,0 +1,32 @@
+.roadmap/plans/038-land-the-2026-12-09-audit-repro-tests-and-seeded-bot-game-fuzz-as-a-runnable-regression-suite-for-pin-candidates.md
+  s_974bba26ab7d92::t_a8604f78435464 28
+  s_974bba26ab7d92::t_01d5d646c20833 24
+  s_974bba26ab7d92::t_3a271d4efcd82f 26
+  s_974bba26ab7d92::t_93924856d4ab13 6,36-37
+.roadmap/notes/pin-candidate-handoff-template.md
+  s_974bba26ab7d92::t_1079d8a63bb94e 31
+.roadmap/notes/2026-12-11-feat-82-app-1266-return-handoff.md
+  s_974bba26ab7d92::t_65cb4dc2cce68a 82-90
+.roadmap/config.json
+  s_974bba26ab7d92::t_199f62ae06bf01 786
+CHANGELOG.internal.md
+  s_974bba26ab7d92::t_fb4ddfb202616f 78
+ROADMAP.md
+  s_974bba26ab7d92::t_7ade944abf665b 43,51
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b801c21a2e02f5cafa9050198e57f470d3c9b626",
+  "prompts": {},
+  "sessions": {
+    "s_974bba26ab7d92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d62bc4a-e629-4e66-b92e-e28a60805a0d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
