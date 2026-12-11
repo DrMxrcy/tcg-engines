@@ -1023,7 +1023,15 @@ function isProjectedOrOptionLegal(
     );
   }
 
-  if (effectType === "return-to-hand") {
+  // A "banish chosen ..." option is legal exactly like a "return chosen ..." option:
+  // when enough candidates are in play (CR 6.1.5.2).
+  const isChosenBanish =
+    effectType === "banish" &&
+    !!effectRecord.target &&
+    typeof effectRecord.target === "object" &&
+    (effectRecord.target as Record<string, unknown>).selector === "chosen";
+
+  if (effectType === "return-to-hand" || isChosenBanish) {
     const target =
       effectRecord.target && typeof effectRecord.target === "object"
         ? (effectRecord.target as Record<string, unknown>)
