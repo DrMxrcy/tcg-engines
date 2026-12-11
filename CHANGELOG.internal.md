@@ -75,7 +75,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 
 ### ⚡ Improved
 - (pending) Every card ability is checked so hidden rules mistakes are found and fixed.
-- (pending) Every engine change is checked against a large set of known rules cases and simulated games.
+- Every engine change is checked against a large set of known rules cases and simulated games.
 
 ## v0.1.0 — (in progress)
 

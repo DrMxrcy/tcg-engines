@@ -79,6 +79,15 @@ Also exported as types: `AutomatedActionCandidate`, `AutomatedActionEnumerationO
   - check-types (engine `tsc --noEmit`): 0 errors.
 - Tests: `lorcana-engine/src/automation/fast-rollout.test.ts` (8 tests).
 
+## Audit regression gate (CHORE-38), run 2026-12-11 on `7c66366eb`
+
+- Repro: 240 tests, 144 pass, 93 known-fail, 0 fixed, **0 regression**, 3 ignored. This is identical to `78dab91a0`.
+- Fuzz: 1,200 seeded bot games (seeds 2000–3199). **1,200 / 1,200 played out the same as at `78dab91a0`** (same end, winner, turns and action count). GATE: PASS.
+  - Ends: 1,142 winners, 52 concessions, 6 action-limit games. These are the known bot bugs BUG-72/73/76/77.
+  - 23 games show snapshot-divergence, the same seeds as at the baseline.
+
+Together these support "no rules change": the bot plays every seeded game exactly as before.
+
 ## Known caveats
 
 - In 1 of 50 random rollouts the rollout stopped `blocked`: a pending choice where no candidate executes and passing is refused. This is the known BUG-72/77 class (bot no-candidate choices). The rollout returns `blocked` and does not concede, unlike `takeAutomatedAction`.

@@ -28,7 +28,7 @@ bash ~/ink-audit-suite/audit-suite/run.sh fuzz  ~/ink-engine-audit 2000 1200 4
 ```
 
 - **Repro:** paste the `repro:` summary line. List the `FIXED <item>` lines; they should match the items in this candidate. Paste any `REGRESSION` lines; a regression blocks the handoff.
-- **Fuzz:** paste the `fuzz:`, `ends:`, `issues:` and `identical to baseline` lines and the `GATE:` line. `GATE: FAIL` blocks the handoff. List the `changed seed` lines and give a one-line reason each.
+- **Fuzz:** paste the `fuzz:`, `ends:`, `issues:` and `same game as baseline` lines and the `GATE:` line. `GATE: FAIL` blocks the handoff. List the `changed seed` and `diverged seed` lines and give a one-line reason each.
 
 ## For the app
 
