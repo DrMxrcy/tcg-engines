@@ -7,6 +7,7 @@ import type {
   TemporaryRestrictionPayload,
   TemporaryPlayerRestrictionsState,
 } from "../../types";
+import type { TemporaryKeywordGrant } from "../../types/runtime-state";
 
 import {
   isEffectExpired,
@@ -106,6 +107,117 @@ function normalizeKeywordPayloadMap(raw: unknown): Record<string, TemporaryKeywo
   }
 
   return normalized;
+}
+
+function normalizeKeywordGrantMap(raw: unknown): Record<string, TemporaryKeywordGrant[]> {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+    return {};
+  }
+
+  const normalized: Record<string, TemporaryKeywordGrant[]> = {};
+  for (const [key, value] of Object.entries(raw as Record<string, unknown>)) {
+    if (typeof key !== "string" || key.length === 0 || !Array.isArray(value)) {
+      continue;
+    }
+
+    const grants: TemporaryKeywordGrant[] = [];
+    for (const entry of value) {
+      if (!entry || typeof entry !== "object") {
+        continue;
+      }
+      const grant = entry as Partial<TemporaryKeywordGrant>;
+      if (
+        typeof grant.startsAtTurn !== "number" ||
+        typeof grant.expiresAtTurn !== "number" ||
+        !Number.isFinite(grant.startsAtTurn) ||
+        !Number.isFinite(grant.expiresAtTurn)
+      ) {
+        continue;
+      }
+      grants.push({
+        startsAtTurn: grant.startsAtTurn,
+        expiresAtTurn: grant.expiresAtTurn,
+        ...(typeof grant.value === "number" && Number.isFinite(grant.value) && grant.value > 0
+          ? { value: grant.value }
+          : {}),
+        ...(grant.payload && typeof grant.payload.type === "string"
+          ? { payload: grant.payload }
+          : {}),
+      });
+    }
+    if (grants.length > 0) {
+      normalized[key] = grants;
+    }
+  }
+
+  return normalized;
+}
+
+function isKeywordGrantInWindow(grant: TemporaryKeywordGrant, currentTurn: number): boolean {
+  return currentTurn >= grant.startsAtTurn && currentTurn <= grant.expiresAtTurn;
+}
+
+/**
+ * Seeds the grant list of a keyword stored only in the aggregate maps, so a new grant
+ * stacks with it instead of overwriting its duration.
+ */
+function getKeywordGrants(meta: LorcanaCardMeta, keyword: string): TemporaryKeywordGrant[] {
+  const grants = normalizeKeywordGrantMap(meta.temporaryKeywordGrants)[keyword];
+  if (grants) {
+    return grants;
+  }
+
+  const expiresAtTurn = normalizeEffectMap(meta.temporaryKeywords)[keyword];
+  if (expiresAtTurn === undefined) {
+    return [];
+  }
+  const value = normalizeValueMap(meta.temporaryKeywordValues)[keyword];
+  const payload = normalizeKeywordPayloadMap(meta.temporaryKeywordPayloads)[keyword];
+  return [
+    {
+      startsAtTurn: normalizeEffectMap(meta.temporaryKeywordStarts)[keyword] ?? 1,
+      expiresAtTurn,
+      ...(typeof value === "number" && value > 0 ? { value } : {}),
+      ...(payload ? { payload } : {}),
+    },
+  ];
+}
+
+/** Writes the grants of one keyword and their aggregate into the keyword maps. */
+function setKeywordGrants(
+  maps: {
+    keywords: Record<string, number>;
+    starts: Record<string, number>;
+    values: Record<string, number>;
+    payloads: Record<string, TemporaryKeywordPayload>;
+    grants: Record<string, TemporaryKeywordGrant[]>;
+  },
+  keyword: string,
+  grants: TemporaryKeywordGrant[],
+): void {
+  delete maps.keywords[keyword];
+  delete maps.starts[keyword];
+  delete maps.values[keyword];
+  delete maps.payloads[keyword];
+  delete maps.grants[keyword];
+  if (grants.length === 0) {
+    return;
+  }
+
+  maps.grants[keyword] = grants;
+  maps.keywords[keyword] = Math.max(...grants.map((grant) => grant.expiresAtTurn));
+  maps.starts[keyword] = Math.min(...grants.map((grant) => grant.startsAtTurn));
+  const value = grants.reduce((sum, grant) => sum + (grant.value ?? 0), 0);
+  if (value > 0) {
+    maps.values[keyword] = value;
+  }
+  for (let index = grants.length - 1; index >= 0; index -= 1) {
+    const payload = grants[index]?.payload;
+    if (payload) {
+      maps.payloads[keyword] = payload;
+      break;
+    }
+  }
 }
 
 function normalizeRestrictionPayloadMap(raw: unknown): Record<string, TemporaryRestrictionPayload> {
@@ -226,35 +338,32 @@ export function addTemporaryKeyword(
     return meta;
   }
 
-  const keywordMap = normalizeEffectMap(meta.temporaryKeywords);
-  const keywordStarts = normalizeEffectMap(meta.temporaryKeywordStarts);
-  const currentExpiry = keywordMap[normalizedKeyword] ?? 0;
-  if (normalizedExpiresAtTurn > currentExpiry) {
-    keywordMap[normalizedKeyword] = normalizedExpiresAtTurn;
-    keywordStarts[normalizedKeyword] = normalizedStartsAtTurn;
-  } else if (normalizedExpiresAtTurn === currentExpiry) {
-    keywordStarts[normalizedKeyword] = Math.min(
-      keywordStarts[normalizedKeyword] ?? normalizedStartsAtTurn,
-      normalizedStartsAtTurn,
-    );
-  }
-
-  const keywordValues = normalizeValueMap(meta.temporaryKeywordValues);
-  if (typeof value === "number" && Number.isFinite(value) && value > 0) {
-    keywordValues[normalizedKeyword] = (keywordValues[normalizedKeyword] ?? 0) + value;
-  }
-
-  const keywordPayloads = normalizeKeywordPayloadMap(meta.temporaryKeywordPayloads);
-  if (payload && typeof payload.type === "string" && payload.type.trim().length > 0) {
-    keywordPayloads[normalizedKeyword] = payload;
-  }
+  // Each grant keeps its own window and value (CR 8.1.2: "Resist +1" and "Resist +2"
+  // stack; each effect ends with its own duration, CR 6.1.13).
+  const grant: TemporaryKeywordGrant = {
+    startsAtTurn: normalizedStartsAtTurn,
+    expiresAtTurn: normalizedExpiresAtTurn,
+    ...(typeof value === "number" && Number.isFinite(value) && value > 0 ? { value } : {}),
+    ...(payload && typeof payload.type === "string" && payload.type.trim().length > 0
+      ? { payload }
+      : {}),
+  };
+  const maps = {
+    keywords: normalizeEffectMap(meta.temporaryKeywords),
+    starts: normalizeEffectMap(meta.temporaryKeywordStarts),
+    values: normalizeValueMap(meta.temporaryKeywordValues),
+    payloads: normalizeKeywordPayloadMap(meta.temporaryKeywordPayloads),
+    grants: normalizeKeywordGrantMap(meta.temporaryKeywordGrants),
+  };
+  setKeywordGrants(maps, normalizedKeyword, [...getKeywordGrants(meta, normalizedKeyword), grant]);
 
   return {
     ...meta,
-    temporaryKeywords: keywordMap,
-    temporaryKeywordStarts: Object.keys(keywordStarts).length > 0 ? keywordStarts : undefined,
-    temporaryKeywordValues: Object.keys(keywordValues).length > 0 ? keywordValues : undefined,
-    temporaryKeywordPayloads: Object.keys(keywordPayloads).length > 0 ? keywordPayloads : undefined,
+    temporaryKeywords: maps.keywords,
+    temporaryKeywordStarts: Object.keys(maps.starts).length > 0 ? maps.starts : undefined,
+    temporaryKeywordValues: Object.keys(maps.values).length > 0 ? maps.values : undefined,
+    temporaryKeywordPayloads: Object.keys(maps.payloads).length > 0 ? maps.payloads : undefined,
+    temporaryKeywordGrants: Object.keys(maps.grants).length > 0 ? maps.grants : undefined,
   };
 }
 
@@ -395,6 +504,24 @@ export function hasTemporaryKeyword(
     return false;
   }
 
+  const grants = normalizeKeywordGrantMap(meta.temporaryKeywordGrants)[normalizedKeyword];
+  if (grants) {
+    return grants.some((grant) => {
+      if (!isKeywordGrantInWindow(grant, currentTurn)) {
+        return false;
+      }
+      const grantPayload = grant.payload;
+      if (
+        grantPayload?.activeWhileSourceInPlay &&
+        grantPayload.sourceId &&
+        options?.isSourceInPlay
+      ) {
+        return options.isSourceInPlay(grantPayload.sourceId);
+      }
+      return true;
+    });
+  }
+
   const payload = normalizeKeywordPayloadMap(meta.temporaryKeywordPayloads)[normalizedKeyword];
   if (payload?.activeWhileSourceInPlay && payload.sourceId && options?.isSourceInPlay) {
     return options.isSourceInPlay(payload.sourceId);
@@ -415,6 +542,13 @@ export function getTemporaryKeywordValue(
   const normalizedKeyword = normalizeTemporaryKey(keyword);
   if (!meta || !normalizedKeyword) {
     return 0;
+  }
+
+  const grants = normalizeKeywordGrantMap(meta.temporaryKeywordGrants)[normalizedKeyword];
+  if (grants) {
+    return grants
+      .filter((grant) => isKeywordGrantInWindow(grant, currentTurn))
+      .reduce((sum, grant) => sum + (grant.value ?? 0), 0);
   }
 
   const values = normalizeValueMap(meta.temporaryKeywordValues);
@@ -642,8 +776,30 @@ export function pruneExpiredTemporaryEffects(
     meta.temporaryRestrictionPayloads,
   );
   const temporaryKeywordValues = normalizeValueMap(meta.temporaryKeywordValues);
+  const temporaryKeywordGrants = normalizeKeywordGrantMap(meta.temporaryKeywordGrants);
+  const keywordMaps = {
+    keywords: temporaryKeywords,
+    starts: temporaryKeywordStarts,
+    values: temporaryKeywordValues,
+    payloads: temporaryKeywordPayloads,
+    grants: temporaryKeywordGrants,
+  };
 
   let changed = false;
+
+  // Expire each keyword grant on its own; the aggregate maps follow the grants that remain.
+  for (const [keyword, grants] of Object.entries(temporaryKeywordGrants)) {
+    if (!(keyword in temporaryKeywords)) {
+      delete temporaryKeywordGrants[keyword];
+      changed = true;
+      continue;
+    }
+    const remaining = grants.filter((grant) => !isEffectExpired(grant, currentTurn));
+    if (remaining.length !== grants.length) {
+      setKeywordGrants(keywordMaps, keyword, remaining);
+      changed = true;
+    }
+  }
 
   for (const [keyword, expiryTurn] of Object.entries(temporaryKeywords)) {
     if (isEffectExpired({ expiresAtTurn: expiryTurn }, currentTurn)) {
@@ -735,6 +891,8 @@ export function pruneExpiredTemporaryEffects(
       Object.keys(temporaryKeywordValues).length > 0 ? temporaryKeywordValues : undefined,
     temporaryKeywordPayloads:
       Object.keys(temporaryKeywordPayloads).length > 0 ? temporaryKeywordPayloads : undefined,
+    temporaryKeywordGrants:
+      Object.keys(temporaryKeywordGrants).length > 0 ? temporaryKeywordGrants : undefined,
     temporaryClassifications:
       Object.keys(temporaryClassifications).length > 0 ? temporaryClassifications : undefined,
     temporaryClassificationStarts:
@@ -769,10 +927,32 @@ export function pruneTemporaryEffectsByDuration(
   const temporaryKeywordStarts = normalizeEffectMap(meta.temporaryKeywordStarts);
   const temporaryKeywordPayloads = normalizeKeywordPayloadMap(meta.temporaryKeywordPayloads);
   const temporaryKeywordValues = normalizeValueMap(meta.temporaryKeywordValues);
+  const temporaryKeywordGrants = normalizeKeywordGrantMap(meta.temporaryKeywordGrants);
+  const keywordsWithGrants = new Set(Object.keys(temporaryKeywordGrants));
   let changed = false;
 
+  // Remove only the grants with this duration; other grants of the same keyword stay.
+  for (const [keyword, grants] of Object.entries(temporaryKeywordGrants)) {
+    const remaining = grants.filter((grant) => grant.payload?.duration !== duration);
+    if (remaining.length === grants.length) {
+      continue;
+    }
+    setKeywordGrants(
+      {
+        keywords: temporaryKeywords,
+        starts: temporaryKeywordStarts,
+        values: temporaryKeywordValues,
+        payloads: temporaryKeywordPayloads,
+        grants: temporaryKeywordGrants,
+      },
+      keyword,
+      remaining,
+    );
+    changed = true;
+  }
+
   for (const [keyword, payload] of Object.entries(temporaryKeywordPayloads)) {
-    if (payload.duration !== duration) {
+    if (keywordsWithGrants.has(keyword) || payload.duration !== duration) {
       continue;
     }
     delete temporaryKeywords[keyword];
@@ -795,6 +975,8 @@ export function pruneTemporaryEffectsByDuration(
       Object.keys(temporaryKeywordValues).length > 0 ? temporaryKeywordValues : undefined,
     temporaryKeywordPayloads:
       Object.keys(temporaryKeywordPayloads).length > 0 ? temporaryKeywordPayloads : undefined,
+    temporaryKeywordGrants:
+      Object.keys(temporaryKeywordGrants).length > 0 ? temporaryKeywordGrants : undefined,
   };
 }
 

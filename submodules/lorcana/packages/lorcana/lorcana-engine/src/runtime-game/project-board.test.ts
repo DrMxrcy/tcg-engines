@@ -6,6 +6,7 @@ import {
   CANONICAL_PLAYER_ONE,
   CANONICAL_PLAYER_TWO,
   LorcanaMultiplayerTestEngine,
+  createMockAction,
   createMockCharacter,
   createMockLocation,
 } from "../testing";
@@ -838,6 +839,66 @@ describe("projectLorcanaBoardView", () => {
         }),
       ]),
     );
+  });
+
+  it("projects a temporary keyword value as the sum of the grants active this turn", () => {
+    const target = createMockCharacter({
+      id: "projected-challenger-stack-target",
+      name: "Projected Challenger Stack Target",
+      cost: 1,
+    });
+    const grantChallenger = (id: string, value: number, duration: string) =>
+      createMockAction({
+        id,
+        name: id,
+        cost: 1,
+        abilities: [
+          {
+            type: "action",
+            effect: {
+              type: "gain-keyword",
+              keyword: "Challenger",
+              value,
+              duration,
+              target: {
+                selector: "all",
+                count: "all",
+                owner: "you",
+                zones: ["play"],
+                cardTypes: ["character"],
+              },
+            },
+          },
+        ] as never,
+      });
+    const thisTurn = grantChallenger("projected-challenger-this-turn", 2, "this-turn");
+    const nextTurn = grantChallenger("projected-challenger-next-turn", 3, "next-turn");
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        hand: [thisTurn, nextTurn],
+        inkwell: 2,
+        play: [{ card: target, isDrying: false }],
+        deck: 5,
+      },
+      { deck: 5 },
+    );
+
+    expect(testEngine.asPlayerOne().playCard(thisTurn)).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().playCard(nextTurn)).toBeSuccessfulCommand();
+
+    const board = testEngine.asPlayerOne().getBoard();
+    const targetId = board.players[CANONICAL_PLAYER_ONE]?.play.find(
+      (cardId) => board.cards[cardId]?.fullName === "Projected Challenger Stack Target",
+    );
+    const projected = board.activeEffects.find(
+      (effect) => effect.type === "temporary-keyword" && effect.targetCardId === targetId,
+    );
+
+    // Challenger +3 only starts next turn, so this turn the projected value is +2.
+    expect(projected?.payload).toEqual(
+      expect.objectContaining({ kind: "temporary-keyword", keyword: "Challenger", value: 2 }),
+    );
+    expect(testEngine.getKeywordValue(target, "Challenger")).toBe(2);
   });
 
   it("projects player-targeted cost reduction and restriction effects with source attribution", () => {

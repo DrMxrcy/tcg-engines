@@ -8,7 +8,8 @@ import type {
   EnginePendingEffectProjection,
   EngineProjectionSnapshot,
 } from "./contracts";
-import type { LorcanaG } from "../../types/runtime-state";
+import type { LorcanaCardMeta, LorcanaG } from "../../types/runtime-state";
+import { getTemporaryKeywordValue } from "../../runtime-moves/effects/temporary-effects";
 
 type ProjectableState = MatchState | FilteredMatchView;
 type ProjectionCardMeta = Record<string, unknown>;
@@ -379,7 +380,6 @@ export function extractActiveEffects(state: ProjectableState): EngineActiveEffec
   for (const [cardId, meta] of Object.entries(cardMeta)) {
     const temporaryKeywords = normalizeNumberMap(meta.temporaryKeywords);
     const temporaryKeywordStarts = normalizeNumberMap(meta.temporaryKeywordStarts);
-    const temporaryKeywordValues = normalizeNumberMap(meta.temporaryKeywordValues);
     const temporaryKeywordPayloads = normalizePayloadMap<{
       type?: string;
       sourceId?: string;
@@ -397,6 +397,9 @@ export function extractActiveEffects(state: ProjectableState): EngineActiveEffec
         continue;
       }
 
+      // Sum of the grants active this turn, as the rules read it (a waiting grant adds nothing).
+      const value = getTemporaryKeywordValue(meta as LorcanaCardMeta, currentTurn, keyword);
+
       effects.push({
         id: `temporary-keyword:${cardId}:${keyword}`,
         type: "temporary-keyword",
@@ -407,7 +410,7 @@ export function extractActiveEffects(state: ProjectableState): EngineActiveEffec
         payload: {
           kind: "temporary-keyword",
           keyword,
-          value: temporaryKeywordValues[keyword],
+          value: value > 0 ? value : undefined,
           sourceId: payload?.sourceId,
           duration: payload?.duration,
           activeWhileSourceInPlay: payload?.activeWhileSourceInPlay,
