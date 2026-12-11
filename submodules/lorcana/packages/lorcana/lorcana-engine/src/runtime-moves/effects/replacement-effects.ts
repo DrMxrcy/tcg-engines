@@ -17,6 +17,7 @@ import { buildConditionContext } from "../../rules/condition-context";
 import { createProjectionState, getEffectiveStrength } from "../../rules/derived-state";
 import { getOrBuildMoveRegistry } from "../rules/move-registry-cache";
 import { isEffectExpired, resolveEffectWindow } from "../../rules/effect-registry";
+import { resolveTurnOwnerId } from "../../core/runtime/turn-owner";
 import {
   createStateScopedValueCache,
   getOrBuildStateScopedValue,
@@ -584,7 +585,7 @@ function createPrintedReplacementCandidate(
 
     if (
       abilityKind.during === "opponents-turn" &&
-      ctx.framework.state.currentPlayer === controllerId
+      resolveTurnOwnerId(ctx.framework.state, ctx.G) === controllerId
     ) {
       return undefined;
     }

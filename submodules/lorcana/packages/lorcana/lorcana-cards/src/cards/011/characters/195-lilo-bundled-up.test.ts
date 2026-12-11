@@ -7,6 +7,7 @@ import {
   createMockLocation,
 } from "@tcg/lorcana-engine/testing";
 import { heiheiBoatSnack } from "@tcg/lorcana-cards/cards/001";
+import { bagheeraGuardianJaguar } from "../../007/characters/198-bagheera-guardian-jaguar";
 import { liloBundledUp } from "./195-lilo-bundled-up";
 
 describe("Lilo - Bundled Up", () => {
@@ -40,6 +41,43 @@ describe("Lilo - Bundled Up", () => {
     ).toBeSuccessfulCommand();
     expect(testEngine.asPlayerOne().getDamage(liloBundledUp)).toBe(1);
     expect(testEngine.asPlayerOne().getCardZone(liloBundledUp)).toBe("play");
+  });
+
+  it("does not prevent damage on your own turn while the opponent holds priority", () => {
+    const challenger = createMockCharacter({
+      id: "lilo-bundled-up-own-turn-challenger",
+      name: "Own Turn Challenger",
+      cost: 3,
+      strength: 3,
+      willpower: 10,
+    });
+
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        play: [
+          { card: liloBundledUp, isDrying: false },
+          { card: challenger, isDrying: false },
+        ],
+      },
+      {
+        play: [{ card: bagheeraGuardianJaguar, exerted: true }],
+      },
+    );
+
+    // Your turn: banish the opponent's Bagheera in a challenge. YOU MUST BE BRAVE (an
+    // opponent's turn for its controller) deals 2 damage to each of your characters while
+    // the opponent holds priority. It is your turn, so EXTRA LAYERS does not apply.
+    expect(
+      testEngine.asPlayerOne().challenge(challenger, bagheeraGuardianJaguar),
+    ).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerTwo().getCardZone(bagheeraGuardianJaguar)).toBe("discard");
+    expect(
+      testEngine.asPlayerTwo().resolvePendingByCard(bagheeraGuardianJaguar),
+    ).toBeSuccessfulCommand();
+
+    // Control: the trigger resolved (the challenger took 4 in the challenge + 2 from it).
+    expect(testEngine.asPlayerOne().getDamage(challenger)).toBe(6);
+    expect(testEngine.asPlayerOne().getCardZone(liloBundledUp)).toBe("discard");
   });
 
   it("regression: shield resets before ready phase each opponent turn, not at set phase", () => {
