@@ -40,10 +40,9 @@ describe("Pacha - Emperor's Guide", () => {
       expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
       expect(testEngine.asPlayerTwo().passTurn()).toBeSuccessfulCommand();
 
-      // Board-state condition is checked at trigger time, ability is not queued when condition is false.
-      // HELPFUL SUPPLIES (item) condition is met so it's enqueued; PERFECT DIRECTIONS (location)
-      // condition is NOT met so it's NOT enqueued. Only 1 lore is gained.
-      expect(testEngine.asPlayerOne().getBagCount()).toBe(1);
+      // CR 6.2.4: both abilities trigger; each checks its "if" condition as it resolves.
+      // PERFECT DIRECTIONS (location) resolves with no effect. Only 1 lore is gained.
+      expect(testEngine.asPlayerOne().getBagCount()).toBe(2);
       testEngine.asPlayerOne().resolveAllBagEffects();
 
       // At start of player one's next turn, HELPFUL SUPPLIES should have fired
@@ -90,10 +89,9 @@ describe("Pacha - Emperor's Guide", () => {
       expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
       expect(testEngine.asPlayerTwo().passTurn()).toBeSuccessfulCommand();
 
-      // Board-state condition is checked at trigger time, ability is not queued when condition is false.
-      // HELPFUL SUPPLIES (item) condition is NOT met; PERFECT DIRECTIONS (location) condition
-      // IS met so it's enqueued. Only 1 lore is gained.
-      expect(testEngine.asPlayerOne().getBagCount()).toBe(1);
+      // CR 6.2.4: both abilities trigger; each checks its "if" condition as it resolves.
+      // HELPFUL SUPPLIES (item) resolves with no effect. Only 1 lore is gained.
+      expect(testEngine.asPlayerOne().getBagCount()).toBe(2);
       testEngine.asPlayerOne().resolveAllBagEffects();
 
       // At start of player one's next turn, PERFECT DIRECTIONS should have fired
