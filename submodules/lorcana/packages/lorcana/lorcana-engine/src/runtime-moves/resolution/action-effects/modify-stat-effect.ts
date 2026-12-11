@@ -7,6 +7,7 @@ import {
   cleanupDanglingTargetEffects,
   cleanupExpiredEffects,
 } from "../../effects/continuous-effects";
+import { resolveTurnOwnerId } from "../../../core/runtime/turn-owner";
 import type { PlayCardExecutionContext } from "./types";
 
 type ResolvedModifyStatEffectInput = {
@@ -56,6 +57,7 @@ export function resolveModifyStatEffect(
   }
 
   const currentTurn = ctx.framework.state.status.turn ?? 1;
+  const turnPlayerId = resolveTurnOwnerId(ctx.framework.state, ctx.G);
   cleanupExpiredEffects(ctx, currentTurn);
   cleanupDanglingTargetEffects(ctx);
 
@@ -79,6 +81,8 @@ export function resolveModifyStatEffect(
       duration,
       currentTurn,
       nonStacking: effect.nonStacking === true,
+      turnPlayerId,
+      playerIds: ctx.framework.state.playerIds,
     });
     if (stat === "lore" && duration === "this-turn" && !effect.condition && !effect.nonStacking) {
       ctx.framework.log(

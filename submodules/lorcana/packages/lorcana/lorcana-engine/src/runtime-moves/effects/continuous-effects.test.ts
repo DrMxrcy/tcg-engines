@@ -62,6 +62,44 @@ describe("continuous-effects", () => {
     expect(state.G.continuousEffects.instances).toHaveLength(0);
   });
 
+  it("ends an until-start-of-next-turn modifier created on an opponent's turn when the controller's turn starts", () => {
+    const state = buildState(2);
+    const created = addStatModifierEffect(state, {
+      sourceId: SOURCE_CARD,
+      targetId: TARGET_CARD,
+      controllerId: PLAYER_ONE,
+      turnPlayerId: PLAYER_TWO,
+      playerIds: [PLAYER_ONE, PLAYER_TWO],
+      stat: "strength",
+      modifier: 2,
+      duration: "until-start-of-next-turn",
+      currentTurn: 2,
+    });
+
+    expect(created?.expiresAtTurn).toBe(2);
+    expect(getActiveStatModifierTotal(state, TARGET_CARD, "strength")).toBe(2);
+
+    cleanupExpiredEffects(state, 3);
+    expect(state.G.continuousEffects.instances).toHaveLength(0);
+  });
+
+  it("keeps an until-start-of-next-turn modifier created on the controller's turn through the opponent's turn", () => {
+    const state = buildState(1);
+    const created = addStatModifierEffect(state, {
+      sourceId: SOURCE_CARD,
+      targetId: TARGET_CARD,
+      controllerId: PLAYER_ONE,
+      turnPlayerId: PLAYER_ONE,
+      playerIds: [PLAYER_ONE, PLAYER_TWO],
+      stat: "strength",
+      modifier: 2,
+      duration: "until-start-of-next-turn",
+      currentTurn: 1,
+    });
+
+    expect(created?.expiresAtTurn).toBe(2);
+  });
+
   it("only applies conditioned stat modifiers while the target is challenging a location", () => {
     const state = buildState(1);
     const defenderZone = `play:${PLAYER_TWO}`;

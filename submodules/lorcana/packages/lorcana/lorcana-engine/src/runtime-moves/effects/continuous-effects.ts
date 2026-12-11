@@ -131,6 +131,9 @@ export type AddStatModifierEffectInput = {
   duration: "this-turn" | "until-start-of-next-turn";
   currentTurn: number;
   nonStacking?: boolean;
+  /** Player whose turn it is; anchors "until the start of your next turn" (CR 3.2.1.3). */
+  turnPlayerId?: PlayerId;
+  playerIds?: readonly PlayerId[];
 };
 
 const DEFAULT_CONTINUOUS_EFFECT_STATE: ContinuousEffectState = {
@@ -318,7 +321,11 @@ export function addStatModifierEffect(
 
   const effectId = createEffectId(effects.nextSeq);
   effects.nextSeq += 1;
-  const { expiresAtTurn } = resolveEffectWindow(input.currentTurn, input.duration);
+  const { expiresAtTurn } = resolveEffectWindow(input.currentTurn, input.duration, {
+    controllerId: input.controllerId,
+    turnPlayerId: input.turnPlayerId,
+    playerIds: input.playerIds,
+  });
 
   const created: StatModifierContinuousEffectInstance = {
     id: effectId,

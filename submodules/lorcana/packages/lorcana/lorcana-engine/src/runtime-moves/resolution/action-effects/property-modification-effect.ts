@@ -6,6 +6,7 @@ import {
   addTemporaryClassification,
   resolveTemporaryEffectWindow,
 } from "../../effects/temporary-effects";
+import { resolveTurnOwnerId } from "../../../core/runtime/turn-owner";
 import type { ActionResolutionInput, PlayCardExecutionContext } from "./types";
 import { resolveEffectTargets } from "../../../targeting/runtime";
 import { getEffectTargetSelectionInput } from "./selection-state";
@@ -53,6 +54,7 @@ export function resolvePropertyModificationEffect(
 
   const currentTurn = ctx.framework.state.status.turn ?? 1;
   const currentPlayerId = ctx.framework.state.currentPlayer;
+  const turnPlayerId = resolveTurnOwnerId(ctx.framework.state, ctx.G);
 
   for (const targetId of resolvedTargets) {
     const targetOwnerId = ctx.framework.zones.getCardOwner(targetId) as PlayerId | undefined;
@@ -62,6 +64,9 @@ export function resolvePropertyModificationEffect(
       {
         currentPlayerId,
         targetOwnerId,
+        controllerId: cardPlayed.playerId,
+        turnPlayerId,
+        playerIds: ctx.framework.state.playerIds,
       },
     );
     const currentMeta = (ctx.cards.require(targetId).meta ?? {}) as LorcanaCardMeta;
