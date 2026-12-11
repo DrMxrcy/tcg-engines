@@ -3,15 +3,8 @@ id: 38
 title: Land the 2026-12-09 audit repro tests and seeded bot-game fuzz as a runnable regression suite for pin candidates
 type: chore
 version: 0.1.1
-status: active
+status: done
 created: 2026-12-09
-claim_stage: fixing
-claim_branch: ink/audit-suite
-claim_updated: 2026-12-11
-claim_owner: DrMxrcy
-claim_refreshed: 2026-12-11T20:54:35Z
-claim_token: 4893709e14785eb2
-claim_rev: 6de59de1c203827edc1bc6faa1bc6184cd126a5f
 ---
 
 # Plan 38: Land the 2026-12-09 audit repro tests and seeded bot-game fuzz as a runnable regression suite for pin candidates
@@ -28,8 +21,11 @@ claim_rev: 6de59de1c203827edc1bc6faa1bc6184cd126a5f
 
 ## ✅ Acceptance
 - **Passes when:** each repro test runs on hp from a documented one-line command and reports pass/known-fail per roadmap item
+  > accepted: 2026-12-11 hp: bash ~/ink-audit-suite/audit-suite/run.sh repro ~/ink-engine-audit -> per-item KNOWN-FAIL/FIXED table, 42 items, exit 0; self-test with a removed key -> REGRESSION exit 1
 - **Passes when:** the fuzz run takes a seed range and reports concessions, action-limit hits, snapshot divergence and non-determinism; 1,200 games run on a pin candidate
+  > accepted: 2026-12-11 hp: run.sh fuzz ~/ink-engine-audit 2000 1200 4 on pin candidate 7c66366eb: 1,200 games; report lists concessions (52), action-limit (6), snapshot-divergence (23), nondeterministic check every 20th seed (0); GATE PASS
 - **Passes when:** the suite lives on the stack/app branch only, never in a clean upstream fix branch
+  > accepted: 2026-12-11 suite only on branch ink/audit-suite (54f5bf4b5+), overlaid and removed by run.sh; no fix branch or pin contains it (ruling 2026-12-11)
 - **Fails if:** anything in the app repo or its worktrees is edited
 
 ## 🚶 Step-by-Step Checklist
@@ -37,7 +33,8 @@ claim_rev: 6de59de1c203827edc1bc6faa1bc6184cd126a5f
   > evidence: ruling 2026-12-11: suite on branch ink/audit-suite as top-level audit-suite/, overlaid on any pin checkout by run.sh; known-failures.json maps failing tests to items (2026-12-11)
 - [x] Step 2: Port the repro files and fuzz harness; record the baseline (which tests fail on 78dab91a0) -> target: see scope
   > evidence: hp run.sh repro on 78dab91a0: 240 tests, 144 pass, 93 known-fail (42 items), 0 regression, 3 ignored; same on candidate 7c66366eb; self-test with one key removed -> 1 REGRESSION, exit 1; fuzz baseline = 1,800 reduced games from the 2026-12-10 run (2026-12-11)
-- [ ] Step 3: Write the run command and the pin-candidate gate into the app handoff template -> target: see scope
+- [x] Step 3: Write the run command and the pin-candidate gate into the app handoff template -> target: see scope
+  > evidence: run.sh documented in audit-suite/README.md and .roadmap/notes/pin-candidate-handoff-template.md; on hp via the documented path: repro on 7c66366eb 240 tests / 93 known-fail / 0 regression; fuzz 1,200 games (2000-3199) on 7c66366eb: 1200/1200 same game as 78dab91a0 baseline, GATE PASS (2026-12-11)
 
 ## ⚖️ Rulings
 
