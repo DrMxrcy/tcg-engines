@@ -1,0 +1,25 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/moves/setup/alter-hand.ts
+  s_974bba26ab7d92::t_9ab40970dad32e 41-49
+  s_974bba26ab7d92::t_5822701e679c01 59,61,66-73
+  s_974bba26ab7d92::t_8e3298be7a6f4e 95-99
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/moves/setup/alter-hand.test.ts
+  s_974bba26ab7d92::t_6c95f3ef601efa 171-220,222-249,251-283
+  s_974bba26ab7d92::t_2c69c6087ee1a5 250
+  s_974bba26ab7d92::t_9f26493c167b1e 221
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "35b5fe66341a0e03761ba2fda6c3c3fcbc43b254",
+  "prompts": {},
+  "sessions": {
+    "s_974bba26ab7d92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d62bc4a-e629-4e66-b92e-e28a60805a0d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
