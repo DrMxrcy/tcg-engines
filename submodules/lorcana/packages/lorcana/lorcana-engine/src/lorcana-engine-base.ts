@@ -1312,6 +1312,11 @@ export abstract class LorcanaEngineBase {
     const logResult = (result: CommandResult): CommandResult => {
       if (result.success) {
         this.invalidateMoveCaches();
+        // The post-move summary projects the whole board; build it only when
+        // debug logging will actually emit it.
+        if (!logger.isEnabledFor("debug")) {
+          return result;
+        }
         const snapshot = summarizePostMoveState();
         logger.debug(
           "Move {moveId} OK player={playerId} stateID={stateID} bag={bag} pendingEffects={pendingEffects} pendingChoice={pendingChoice} turnPlayer={turnPlayer} priorityPlayer={priorityPlayer} phase={phase} step={step}",

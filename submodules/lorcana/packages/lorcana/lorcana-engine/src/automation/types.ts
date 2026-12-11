@@ -372,6 +372,13 @@ export interface AutomatedActionTraceSink {
 }
 
 export interface AutomatedActionEnumerationOptions {
+  /**
+   * How candidates are ordered. `"strategy"` (default) builds deck profiles
+   * and scores candidates with `strategy`. `"enumeration"` skips deck
+   * profiling and strategy scoring and returns the validated candidates in the
+   * planner's family enumeration order: the cheap path for fast rollouts.
+   */
+  ordering?: "strategy" | "enumeration";
   searchCaps?: Partial<AutomatedActionSearchCaps>;
   strategy?: AutomatedActionStrategy;
   traceSink?: AutomatedActionTraceSink;

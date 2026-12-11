@@ -23,6 +23,12 @@ export function getOrBuildDerivedLorcanaCardProjection(args: {
   actorPlayerId?: PlayerId;
   getDefinitionByInstanceId: (cardId: CardInstanceId) => LorcanaCardDefinition | undefined;
   registry: StaticEffectRegistry | undefined;
+  /**
+   * Lazily supplies the registry when `registry` is undefined. Called only when
+   * the projection is actually built (a cache miss), so a cached projection
+   * never pays for a registry build.
+   */
+  getRegistry?: () => StaticEffectRegistry | undefined;
 }): ProjectedLorcanaCardDerived {
   const buildProjection = () =>
     projectLorcanaCardDerived({
@@ -35,7 +41,7 @@ export function getOrBuildDerivedLorcanaCardProjection(args: {
       zoneID: args.zoneID,
       actorPlayerId: args.actorPlayerId,
       getDefinitionByInstanceId: args.getDefinitionByInstanceId,
-      registry: args.registry,
+      registry: args.registry ?? args.getRegistry?.(),
     });
 
   if (!args.runtimeCardCache || !args.cardInstanceId) {
