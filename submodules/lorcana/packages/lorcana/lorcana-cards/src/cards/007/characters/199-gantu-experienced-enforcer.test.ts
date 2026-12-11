@@ -172,6 +172,56 @@ describe("Gantu - Experienced Enforcer", () => {
       expect(testEngine.asPlayerTwo().playCard(item)).toBeSuccessfulCommand();
     });
 
+    it("pays the extra 2 ink when playing an action (exerts base cost + 2)", () => {
+      const costlyAction = createMockAction({
+        id: "gantu-enforcer-costly-action",
+        name: "Costly Action",
+        cost: 3,
+        text: "A Test Action",
+      });
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        { play: [gantuExperiencedEnforcer], hand: [costlyAction], inkwell: 5, deck: 2 },
+        { deck: 2 },
+      );
+      const exertedInk = () =>
+        testEngine
+          .getCardInstanceIdsInZone("inkwell", "player_one")
+          .filter((id) => testEngine.isExertedByInstance(id)).length;
+
+      expect(exertedInk()).toBe(0);
+      expect(testEngine.asPlayerOne().playCard(costlyAction)).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerOne().getCardZone(costlyAction)).toBe("discard");
+      expect(exertedInk()).toBe(5);
+    });
+
+    it("pays the extra 2 ink when playing an item (exerts base cost + 2)", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        { play: [gantuExperiencedEnforcer], hand: [item], inkwell: item.cost + 3, deck: 2 },
+        { deck: 2 },
+      );
+      const exertedInk = () =>
+        testEngine
+          .getCardInstanceIdsInZone("inkwell", "player_one")
+          .filter((id) => testEngine.isExertedByInstance(id)).length;
+
+      expect(testEngine.asPlayerOne().playCard(item)).toBeSuccessfulCommand();
+      expect(exertedInk()).toBe(item.cost + 2);
+    });
+
+    it("pays only the base cost when playing a character", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        { play: [gantuExperiencedEnforcer], hand: [character], inkwell: 5, deck: 2 },
+        { deck: 2 },
+      );
+      const exertedInk = () =>
+        testEngine
+          .getCardInstanceIdsInZone("inkwell", "player_one")
+          .filter((id) => testEngine.isExertedByInstance(id)).length;
+
+      expect(testEngine.asPlayerOne().playCard(character)).toBeSuccessfulCommand();
+      expect(exertedInk()).toBe(character.cost);
+    });
+
     it("stacks when two copies are in play", () => {
       const gantu2 = createMockCharacter({
         id: "gantu-experienced-enforcer-2",
