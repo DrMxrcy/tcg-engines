@@ -182,6 +182,8 @@ export function resolveTemporaryEffectWindow(
     currentPlayerId?: PlayerId;
     targetOwnerId?: PlayerId;
     playerIds?: readonly PlayerId[];
+    controllerId?: PlayerId;
+    turnPlayerId?: PlayerId;
   },
 ): { startsAtTurn: number; expiresAtTurn: number } {
   return resolveEffectWindow(currentTurn, duration, options);
