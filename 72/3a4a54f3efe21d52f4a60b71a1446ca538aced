@@ -1,0 +1,37 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/effects/continuous-effects.test.ts
+  s_974bba26ab7d92::t_5fa6bd756cf6fa 65-102
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/modify-stat-effect.ts
+  s_974bba26ab7d92::t_b073e68bfc2ee3 10
+  s_974bba26ab7d92::t_5792ab5a281e9d 84-85
+  s_974bba26ab7d92::t_5e0fb4486dfe2e 60
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/002/characters/006-dopey-always-playful.test.ts
+  s_974bba26ab7d92::t_7c067cb121806f 81-93,97-109
+  s_974bba26ab7d92::t_60fa2df54e9c4c 13-20
+  s_974bba26ab7d92::t_145ee15cb24792 94-96
+  s_974bba26ab7d92::t_b79bcb94cb4a5b 2-6
+submodules/lorcana/packages/lorcana/lorcana-engine/src/rules/effect-registry.ts
+  s_974bba26ab7d92::t_c16f5a36d6ff48 31-57
+  s_974bba26ab7d92::t_793dc7d02d7dd0 105
+  s_974bba26ab7d92::t_d958500f71bfa5 65-68
+submodules/lorcana/packages/lorcana/lorcana-engine/src/rules/effect-registry.test.ts
+  s_974bba26ab7d92::t_7b7692be0f3c2e 1-40
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/effects/continuous-effects.ts
+  s_974bba26ab7d92::t_19884e7f888cd1 324-328
+  s_974bba26ab7d92::t_9c94667ddca2a8 134-136
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "723a4a54f3efe21d52f4a60b71a1446ca538aced",
+  "prompts": {},
+  "sessions": {
+    "s_974bba26ab7d92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d62bc4a-e629-4e66-b92e-e28a60805a0d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
