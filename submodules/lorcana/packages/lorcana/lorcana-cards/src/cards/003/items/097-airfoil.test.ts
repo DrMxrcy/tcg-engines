@@ -5,7 +5,8 @@ import { simbaScrappyCub } from "../characters";
 import { airfoil } from "./097-airfoil";
 
 describe("Airfoil", () => {
-  it("does not draw a card if you have played fewer than 2 actions this turn", () => {
+  // CRD 4.4.3-4.4.4 + 6.7.2.1: the "If" clause is checked as the effect resolves, not to activate.
+  it("can be activated but does not draw a card if you have played fewer than 2 actions this turn", () => {
     const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
       deck: 1,
       hand: [bosssOrders],
@@ -23,10 +24,8 @@ describe("Airfoil", () => {
       ability: "I GOT TO BE GOING",
     });
 
-    expect(result.success).toBe(false);
-    if (!result.success) {
-      expect(result.errorCode).toBe("ABILITY_CONDITION_NOT_MET");
-    }
+    expect(result).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().isExerted(airfoil)).toBe(true);
     expect(testEngine.asPlayerOne()).toHaveZoneCounts({ hand: 0, deck: 1 });
   });
 

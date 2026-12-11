@@ -78,19 +78,22 @@ export const julietasArepas: ItemCard = {
       cost: {
         exert: true,
       },
-      condition: {
-        type: "turn-metric",
-        metric: "damage-removed-by-player",
-        playerScope: "you",
-        comparison: {
-          operator: "gte",
-          value: 1,
-        },
-      },
       effect: {
-        type: "gain-lore",
-        amount: 1,
-        target: "CONTROLLER",
+        type: "conditional",
+        condition: {
+          type: "turn-metric",
+          metric: "damage-removed-by-player",
+          playerScope: "you",
+          comparison: {
+            operator: "gte",
+            value: 1,
+          },
+        },
+        then: {
+          type: "gain-lore",
+          amount: 1,
+          target: "CONTROLLER",
+        },
       },
       text: "THAT DID THE TRICK {E} — If you removed damage from a character this turn, gain 1 lore.",
     },

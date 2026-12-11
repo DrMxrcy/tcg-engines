@@ -1,5 +1,9 @@
 import { describe, expect, it } from "bun:test";
-import { LorcanaMultiplayerTestEngine, createMockCharacter } from "@tcg/lorcana-engine/testing";
+import {
+  LorcanaMultiplayerTestEngine,
+  PLAYER_ONE,
+  createMockCharacter,
+} from "@tcg/lorcana-engine/testing";
 import { beastsMirror } from "./201-beasts-mirror";
 
 const drawnCard = createMockCharacter({
@@ -35,7 +39,8 @@ describe("Beast's Mirror", () => {
     expect(testEngine.asPlayerOne().getCardZone(drawnCard)).toBe("hand");
   });
 
-  it("cannot activate SHOW ME when you have cards in hand", () => {
+  // CRD 4.4.3-4.4.4 + 6.7.2.1: the "If" clause is checked as the effect resolves, not to activate.
+  it("can activate SHOW ME with no effect when you have cards in hand", () => {
     const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
       hand: [cardInHand],
       deck: [drawnCard],
@@ -43,9 +48,11 @@ describe("Beast's Mirror", () => {
       play: [beastsMirror],
     });
 
-    expect(testEngine.asPlayerOne().activateAbility(beastsMirror).success).toBe(false);
+    expect(testEngine.asPlayerOne().activateAbility(beastsMirror)).toBeSuccessfulCommand();
 
-    expect(testEngine.asPlayerOne().isExerted(beastsMirror)).toBe(false);
+    expect(testEngine.asPlayerOne().isExerted(beastsMirror)).toBe(true);
+    expect(testEngine.asPlayerOne().getAvailableInk(PLAYER_ONE)).toBe(0);
+    expect(testEngine.asPlayerOne().getCardZone(cardInHand)).toBe("hand");
     expect(testEngine.asPlayerOne().getCardZone(drawnCard)).toBe("deck");
   });
 });

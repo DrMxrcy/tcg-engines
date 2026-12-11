@@ -150,7 +150,8 @@ describe("The Thunderquack", () => {
       expect(testEngine.getLore(PLAYER_ONE)).toBe(1);
     });
 
-    it("does not gain lore when no character was banished in a challenge this turn", () => {
+    // CRD 4.4.3-4.4.4 + 6.7.2.1: the "If" clause is checked as the effect resolves, not to activate.
+    it("can be activated but does not gain lore when no character was banished in a challenge this turn", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
         {
           play: [theThunderquack],
@@ -160,11 +161,8 @@ describe("The Thunderquack", () => {
         },
       );
 
-      const result = testEngine.asPlayerOne().activateAbility(theThunderquack);
-      expect(result.success).toBe(false);
-      if (!result.success) {
-        expect(result.errorCode).toBe("ABILITY_CONDITION_NOT_MET");
-      }
+      expect(testEngine.asPlayerOne().activateAbility(theThunderquack)).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerOne().isExerted(theThunderquack)).toBe(true);
       expect(testEngine.getLore(PLAYER_ONE)).toBe(0);
     });
 

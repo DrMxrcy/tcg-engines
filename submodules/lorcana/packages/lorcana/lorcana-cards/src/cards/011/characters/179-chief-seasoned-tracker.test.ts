@@ -19,7 +19,8 @@ const chiefAttacker = createMockCharacter({
 });
 
 describe("Chief - Seasoned Tracker", () => {
-  it("does not draw when no opposing character was banished in a challenge this turn", () => {
+  // CRD 4.4.3-4.4.4 + 6.7.2.1: the "If" clause is checked as the effect resolves, not to activate.
+  it("can be activated but does not draw when no opposing character was banished in a challenge this turn", () => {
     const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
       play: [chiefSeasonedTracker],
       deck: 5,
@@ -27,11 +28,8 @@ describe("Chief - Seasoned Tracker", () => {
 
     const handBefore = testEngine.asPlayerOne().getZonesCardCount().hand;
 
-    const result = testEngine.asPlayerOne().activateAbility(chiefSeasonedTracker);
-    expect(result.success).toBe(false);
-    if (!result.success) {
-      expect(result.errorCode).toBe("ABILITY_CONDITION_NOT_MET");
-    }
+    expect(testEngine.asPlayerOne().activateAbility(chiefSeasonedTracker)).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().isExerted(chiefSeasonedTracker)).toBe(true);
 
     const handAfter = testEngine.asPlayerOne().getZonesCardCount().hand;
     expect(handAfter).toBe(handBefore);

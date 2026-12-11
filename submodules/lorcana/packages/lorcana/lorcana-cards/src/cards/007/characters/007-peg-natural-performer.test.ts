@@ -40,7 +40,8 @@ describe("Peg - Natural Performer", () => {
       expect(testEngine.asPlayerOne().getZonesCardCount().hand).toBe(1);
     });
 
-    it("cannot activate when there are fewer than 3 other characters in play", () => {
+    // CRD 4.4.3-4.4.4 + 6.7.2.1: the "If" clause is checked as the effect resolves, not to activate.
+    it("can be activated but does not draw when there are fewer than 3 other characters in play", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
         play: [{ card: pegNaturalPerformer, isDrying: false }, filler, filler],
         hand: [],
@@ -50,10 +51,10 @@ describe("Peg - Natural Performer", () => {
       const result = testEngine
         .asPlayerOne()
         .activateAbility(pegNaturalPerformer, "CAPTIVE AUDIENCE");
-      expect(result.success).toBe(false);
+      expect(result).toBeSuccessfulCommand();
 
-      // Peg should NOT be exerted (ability did not activate)
-      expect(testEngine.asPlayerOne().isExerted(pegNaturalPerformer)).toBe(false);
+      // Peg is exerted to pay the cost
+      expect(testEngine.asPlayerOne().isExerted(pegNaturalPerformer)).toBe(true);
 
       // Player should NOT have drawn a card
       expect(testEngine.asPlayerOne().getZonesCardCount().hand).toBe(0);
