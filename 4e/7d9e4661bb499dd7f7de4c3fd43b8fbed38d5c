@@ -1,0 +1,30 @@
+ROADMAP.md
+  s_974bba26ab7d92::t_05e37e608e2c0a 46,53
+.roadmap/plans/040-lorcana-after-a-challenge-where-the-defender-resolved-a-when-challenged-trigger-the-defender-resolves-first-in-the.md
+  s_974bba26ab7d92::t_fb7a59ee201602 51-52
+  s_974bba26ab7d92::t_05e37e608e2c0a 55-56
+  s_974bba26ab7d92::t_37319b1d3a32a6 14-16,19-20,25
+  s_974bba26ab7d92::t_31068e56981f34 32-33
+  s_974bba26ab7d92::t_4da34be8193696 53-54
+  s_974bba26ab7d92::t_584ce62d28158a 30-31
+  s_974bba26ab7d92::t_87717afbd2d755 6,28-29,60-62
+  s_974bba26ab7d92::t_6d4a0e583db61b 57-58,63
+.roadmap/config.json
+  s_974bba26ab7d92::t_87717afbd2d755 756
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "4e7d9e4661bb499dd7f7de4c3fd43b8fbed38d5c",
+  "prompts": {},
+  "sessions": {
+    "s_974bba26ab7d92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d62bc4a-e629-4e66-b92e-e28a60805a0d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
