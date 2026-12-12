@@ -1,0 +1,939 @@
+[
+ {
+  "key": "ALADDINGENIEMISCHIEVOUSPALS|SLEIGHTOFHAND",
+  "card": "Aladdin & Genie - Mischievous Pals",
+  "ability": "SLEIGHT OF HAND",
+  "kind": "triggered",
+  "printings": [
+   "13-232"
+  ],
+  "group": "choice | choice",
+  "appReason": "a put-on-bottom another player chooses or orders",
+  "cardFile": "013/characters/059-aladdin-genie-mischievous-pals.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "ALADDINGENIEMISCHIEVOUSPALS|SLEIGHTOFHAND@13-59",
+  "card": "Aladdin & Genie - Mischievous Pals",
+  "ability": "SLEIGHT OF HAND",
+  "kind": "triggered",
+  "printings": [
+   "13-59"
+  ],
+  "group": "choice | choice",
+  "appReason": "a put-on-bottom another player chooses or orders",
+  "cardFile": "013/characters/059-aladdin-genie-mischievous-pals.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "ELLIEFREDRICKSENADVENTUREPARTNER|ALWAYSWITHYOU",
+  "card": "Ellie Fredricksen - Adventure Partner",
+  "ability": "ALWAYS WITH YOU",
+  "kind": "triggered",
+  "printings": [
+   "13-149"
+  ],
+  "group": "choice | choice",
+  "appReason": "was banished: the control run did not resolve (waits on a choice the check does not make)",
+  "cardFile": "013/characters/149-ellie-fredricksen-adventure-partner.ts",
+  "existingTest": "no-active-test"
+ },
+ {
+  "key": "GENIEWONDERFULTRICKSTER|FORBIDDENTREASURE",
+  "card": "Genie - Wonderful Trickster",
+  "ability": "FORBIDDEN TREASURE",
+  "kind": "triggered",
+  "printings": [
+   "6-61"
+  ],
+  "group": "choice | choice",
+  "appReason": "a put-on-bottom another player chooses or orders",
+  "cardFile": "006/characters/061-genie-wonderful-trickster.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "HUEYSAVVYNEPHEW|THREENEPHEWS",
+  "card": "Huey - Savvy Nephew",
+  "ability": "THREE NEPHEWS",
+  "kind": "triggered",
+  "printings": [
+   "3-145",
+   "9-138"
+  ],
+  "group": "choice | choice",
+  "appReason": "quested: waits on a choice the check does not make",
+  "cardFile": "009/characters/138-huey-savvy-nephew.i18n.ts",
+  "existingTest": "no-active-test"
+ },
+ {
+  "key": "HUEYSAVVYNEPHEW|keyword:Support",
+  "card": "Huey - Savvy Nephew",
+  "ability": "keyword:Support",
+  "kind": "keyword",
+  "printings": [
+   "3-145",
+   "9-138"
+  ],
+  "group": "choice | choice",
+  "appReason": "waits on a choice the check does not make",
+  "cardFile": "009/characters/138-huey-savvy-nephew.i18n.ts",
+  "existingTest": "no-active-test"
+ },
+ {
+  "key": "ICHABODCRANESCAREDOUTOFHISMIND|CHILLINGTALE",
+  "card": "Ichabod Crane - Scared Out of His Mind",
+  "ability": "CHILLING TALE",
+  "kind": "triggered",
+  "printings": [
+   "10-152"
+  ],
+  "group": "choice | choice",
+  "appReason": "was banished: the control run did not resolve (waits on a choice the check does not make)",
+  "cardFile": "010/characters/152-ichabod-crane-scared-out-of-his-mind.ts",
+  "existingTest": "no-active-test"
+ },
+ {
+  "key": "IDUNACARINGMOTHER|ENDURINGLOVE",
+  "card": "Iduna - Caring Mother",
+  "ability": "ENDURING LOVE",
+  "kind": "triggered",
+  "printings": [
+   "4-147"
+  ],
+  "group": "choice | choice",
+  "appReason": "was banished: the control run did not resolve (waits on a choice the check does not make)",
+  "cardFile": "004/characters/147-iduna-caring-mother.i18n.ts",
+  "existingTest": "no-active-test"
+ },
+ {
+  "key": "POWERLINEWORLDSGREATESTROCKSTAR|keyword:Singer",
+  "card": "Powerline - World's Greatest Rock Star",
+  "ability": "keyword:Singer",
+  "kind": "keyword",
+  "printings": [
+   "9-110",
+   "9-233"
+  ],
+  "group": "choice | choice",
+  "appReason": "waits on a choice the check does not make",
+  "cardFile": "009/characters/110-powerline-worlds-greatest-rock-star.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "RAPUNZELFLYNNRIDERUNLIKELYPAIR|CLEVERSWAP",
+  "card": "Rapunzel & Flynn Rider - Unlikely Pair",
+  "ability": "CLEVER SWAP",
+  "kind": "triggered",
+  "printings": [
+   "13-100"
+  ],
+  "group": "choice | choice",
+  "appReason": "quested: waits on a choice the check does not make",
+  "cardFile": "013/characters/100-rapunzel-flynn-rider-unlikely-pair.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "RAPUNZELFLYNNRIDERUNLIKELYPAIR|CLEVERSWAP@13-239",
+  "card": "Rapunzel & Flynn Rider - Unlikely Pair",
+  "ability": "CLEVER SWAP",
+  "kind": "triggered",
+  "printings": [
+   "13-239"
+  ],
+  "group": "choice | choice",
+  "appReason": "quested: waits on a choice the check does not make",
+  "cardFile": "013/characters/100-rapunzel-flynn-rider-unlikely-pair.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "THEFAMILYSCATTERED|action#1",
+  "card": "The Family Scattered",
+  "ability": "action:sequence",
+  "kind": "action",
+  "printings": [
+   "12-231"
+  ],
+  "group": "choice | choice",
+  "appReason": "a put-on-bottom another player chooses or orders",
+  "cardFile": "012/actions/097-the-family-scattered.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "THEFAMILYSCATTERED|action#1@12-97",
+  "card": "The Family Scattered",
+  "ability": "action:sequence",
+  "kind": "action",
+  "printings": [
+   "12-97"
+  ],
+  "group": "choice | choice",
+  "appReason": "a put-on-bottom another player chooses or orders",
+  "cardFile": "012/actions/097-the-family-scattered.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "UNDERTHESEA|ACTION",
+  "card": "Under the Sea",
+  "ability": "ACTION",
+  "kind": "action",
+  "printings": [
+   "4-95",
+   "9-97"
+  ],
+  "group": "choice | choice",
+  "appReason": "a put-on-bottom another player chooses or orders",
+  "cardFile": "009/actions/097-under-the-sea.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "WINNIETHEPOOHHUNNYPIRATE|WEREPIRATESYOUSEE",
+  "card": "Winnie the Pooh - Hunny Pirate",
+  "ability": "WE'RE PIRATES, YOU SEE",
+  "kind": "triggered",
+  "printings": [
+   "6-3"
+  ],
+  "group": "choice | choice",
+  "appReason": "quested, then a card it names with 0 ink: with the card waits on a choice the check does not make...",
+  "cardFile": "006/characters/003-winnie-the-pooh-hunny-pirate.ts",
+  "existingTest": "no-active-test"
+ },
+ {
+  "key": "ALLFUNNEDOUT|action#1",
+  "card": "All Funned Out",
+  "ability": "action:put-into-inkwell",
+  "kind": "action",
+  "printings": [
+   "5-164"
+  ],
+  "group": "not-built | into-inkwell",
+  "appReason": "a card from \"chosen-card-in-play\" into the inkwell is not set up by this slice",
+  "cardFile": "005/actions/164-all-funned-out.i18n.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "ALLISFOUND|action#1",
+  "card": "All Is Found",
+  "ability": "action:put-into-inkwell",
+  "kind": "action",
+  "printings": [
+   "7-178"
+  ],
+  "group": "not-built | into-inkwell",
+  "appReason": "a card from \"discard\" into the inkwell is not set up by this slice",
+  "cardFile": "007/actions/178-all-is-found.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "ALLISFOUND|action#1@7-220",
+  "card": "All Is Found",
+  "ability": "action:put-into-inkwell",
+  "kind": "action",
+  "printings": [
+   "7-220"
+  ],
+  "group": "not-built | into-inkwell",
+  "appReason": "a card from \"discard\" into the inkwell is not set up by this slice",
+  "cardFile": "007/actions/178-all-is-found.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "ESCAPEPLAN|action#1",
+  "card": "Escape Plan",
+  "ability": "action:sequence",
+  "kind": "action",
+  "printings": [
+   "12-164"
+  ],
+  "group": "not-built | into-inkwell",
+  "appReason": "a card from \"chosen-character\" into the inkwell is not set up by this slice",
+  "cardFile": "012/actions/164-escape-plan.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "HIDEAWAY|action#1",
+  "card": "Hide Away",
+  "ability": "action:put-into-inkwell",
+  "kind": "action",
+  "printings": [
+   "5-163"
+  ],
+  "group": "not-built | into-inkwell",
+  "appReason": "a card from \"chosen-card-in-play\" into the inkwell is not set up by this slice",
+  "cardFile": "005/actions/163-hide-away.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "INTOTHEUNKNOWN|action#1",
+  "card": "Into the Unknown",
+  "ability": "action:put-into-inkwell",
+  "kind": "action",
+  "printings": [
+   "8-213"
+  ],
+  "group": "not-built | into-inkwell",
+  "appReason": "a card from \"chosen-character\" into the inkwell is not set up by this slice",
+  "cardFile": "008/actions/081-into-the-unknown.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "INTOTHEUNKNOWN|action#1@8-81",
+  "card": "Into the Unknown",
+  "ability": "action:put-into-inkwell",
+  "kind": "action",
+  "printings": [
+   "8-81"
+  ],
+  "group": "not-built | into-inkwell",
+  "appReason": "a card from \"chosen-character\" into the inkwell is not set up by this slice",
+  "cardFile": "008/actions/081-into-the-unknown.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "LETITGO|action#1",
+  "card": "Let it Go",
+  "ability": "action:put-into-inkwell",
+  "kind": "action",
+  "printings": [
+   "1-10-C2",
+   "1-163",
+   "1-2-C1"
+  ],
+  "group": "not-built | into-inkwell",
+  "appReason": "a card from \"chosen-character\" into the inkwell is not set up by this slice",
+  "cardFile": "001/actions/163-let-it-go.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "LETITGO|action#1@11-163",
+  "card": "Let It Go",
+  "ability": "action:put-into-inkwell",
+  "kind": "action",
+  "printings": [
+   "11-163"
+  ],
+  "group": "not-built | into-inkwell",
+  "appReason": "a card from \"chosen-character\" into the inkwell is not set up by this slice",
+  "cardFile": "001/actions/163-let-it-go.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "RANDALLBOGGSSCARYSMART|GETOUTTAHERE",
+  "card": "Randall Boggs - Scary Smart",
+  "ability": "GET OUTTA HERE!",
+  "kind": "triggered",
+  "printings": [
+   "13-11-P4",
+   "13-153"
+  ],
+  "group": "not-built | into-inkwell",
+  "appReason": "a card from \"chosen-card-in-play\" into the inkwell is not set up by this slice",
+  "cardFile": "013/characters/p4-011-randall-boggs-scary-smart-challenge.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "SPOOKYSIGHT|action#1",
+  "card": "Spooky Sight",
+  "ability": "action:put-into-inkwell",
+  "kind": "action",
+  "printings": [
+   "10-165"
+  ],
+  "group": "not-built | into-inkwell",
+  "appReason": "a card from \"chosen-character\" into the inkwell is not set up by this slice",
+  "cardFile": "010/actions/165-spooky-sight.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "SPOOKYSIGHT|action#1@10-237",
+  "card": "Spooky Sight",
+  "ability": "action:put-into-inkwell",
+  "kind": "action",
+  "printings": [
+   "10-237"
+  ],
+  "group": "not-built | into-inkwell",
+  "appReason": "a card from \"chosen-character\" into the inkwell is not set up by this slice",
+  "cardFile": "010/actions/165-spooky-sight.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "WEVEGOTALOTTODO|action#1",
+  "card": "We've Got a Lot to Do!",
+  "ability": "action:put-into-inkwell",
+  "kind": "action",
+  "printings": [
+   "13-168"
+  ],
+  "group": "not-built | into-inkwell",
+  "appReason": "a card from \"chosen-card-in-play\" into the inkwell is not set up by this slice",
+  "cardFile": "013/actions/168-weve-got-a-lot-to-do.ts",
+  "existingTest": "no-active-test"
+ },
+ {
+  "key": "ANDYSROOMHOMEBASE|ANDYSFAVORITE",
+  "card": "Andy's Room - Home Base",
+  "ability": "ANDY'S FAVORITE",
+  "kind": "static",
+  "printings": [
+   "12-34"
+  ],
+  "group": "not-built | filter/target same-location-as-source",
+  "appReason": "a same-location-as-source filter is not built by this slice",
+  "cardFile": "012/locations/034-andys-room-home-base.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "ANDYSROOMHOMEBASE|ANDYSFAVORITE#2",
+  "card": "Andy's Room - Home Base",
+  "ability": "ANDY'S FAVORITE",
+  "kind": "static",
+  "printings": [
+   "12-34"
+  ],
+  "group": "not-built | filter/target same-location-as-source",
+  "appReason": "a same-location-as-source filter is not built by this slice",
+  "cardFile": "012/locations/034-andys-room-home-base.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "CARLFREDRICKSENRUSSELLINTREPIDEXPLORERS|OUTDOORSKILLS",
+  "card": "Carl Fredricksen & Russell - Intrepid Explorers",
+  "ability": "OUTDOOR SKILLS",
+  "kind": "static",
+  "printings": [
+   "13-237"
+  ],
+  "group": "not-built | filter/target same-location-as-source",
+  "appReason": "a same-location-as-source filter is not built by this slice",
+  "cardFile": "013/characters/098-carl-fredricksen-russell-intrepid-explorers.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "CARLFREDRICKSENRUSSELLINTREPIDEXPLORERS|OUTDOORSKILLS#2",
+  "card": "Carl Fredricksen & Russell - Intrepid Explorers",
+  "ability": "OUTDOOR SKILLS",
+  "kind": "static",
+  "printings": [
+   "13-237"
+  ],
+  "group": "not-built | filter/target same-location-as-source",
+  "appReason": "a same-location-as-source filter is not built by this slice",
+  "cardFile": "013/characters/098-carl-fredricksen-russell-intrepid-explorers.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "CARLFREDRICKSENRUSSELLINTREPIDEXPLORERS|OUTDOORSKILLS#2@13-98",
+  "card": "Carl Fredricksen & Russell - Intrepid Explorers",
+  "ability": "OUTDOOR SKILLS",
+  "kind": "static",
+  "printings": [
+   "13-98"
+  ],
+  "group": "not-built | filter/target same-location-as-source",
+  "appReason": "a same-location-as-source filter is not built by this slice",
+  "cardFile": "013/characters/098-carl-fredricksen-russell-intrepid-explorers.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "CARLFREDRICKSENRUSSELLINTREPIDEXPLORERS|OUTDOORSKILLS@13-98",
+  "card": "Carl Fredricksen & Russell - Intrepid Explorers",
+  "ability": "OUTDOOR SKILLS",
+  "kind": "static",
+  "printings": [
+   "13-98"
+  ],
+  "group": "not-built | filter/target same-location-as-source",
+  "appReason": "a same-location-as-source filter is not built by this slice",
+  "cardFile": "013/characters/098-carl-fredricksen-russell-intrepid-explorers.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "HUNDREDACREWOODHUNNYCAMPSITE|HUNNYQUEST",
+  "card": "Hundred Acre Wood - Hunny Campsite",
+  "ability": "HUNNY QUEST",
+  "kind": "static",
+  "printings": [
+   "13-175",
+   "13-222"
+  ],
+  "group": "not-built | filter/target same-location-as-source",
+  "appReason": "a same-location-as-source filter is not built by this slice",
+  "cardFile": "013/locations/175-hundred-acre-wood-hunny-campsite.i18n.ts",
+  "existingTest": "no-active-test"
+ },
+ {
+  "key": "INSTITUTEOFTECHNOLOGYPRESTIGIOUSUNIVERSITY|WELCOMETOTHELAB",
+  "card": "Institute of Technology - Prestigious University",
+  "ability": "WELCOME TO THE LAB",
+  "kind": "static",
+  "printings": [
+   "6-170"
+  ],
+  "group": "not-built | filter/target same-location-as-source",
+  "appReason": "a same-location-as-source filter is not built by this slice",
+  "cardFile": "006/locations/170-institute-of-technology-prestigious-university.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "THEGREATILLUMINARYRADIANTBALLROOM|WARMWELCOME",
+  "card": "The Great Illuminary - Radiant Ballroom",
+  "ability": "WARM WELCOME",
+  "kind": "static",
+  "printings": [
+   "5-169"
+  ],
+  "group": "not-built | filter/target same-location-as-source",
+  "appReason": "a same-location-as-source filter is not built by this slice",
+  "cardFile": "005/locations/169-the-great-illuminary-radiant-ballroom.i18n.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "THEGREATILLUMINARYRADIANTBALLROOM|WARMWELCOME#2",
+  "card": "The Great Illuminary - Radiant Ballroom",
+  "ability": "WARM WELCOME",
+  "kind": "static",
+  "printings": [
+   "5-169"
+  ],
+  "group": "not-built | filter/target same-location-as-source",
+  "appReason": "a same-location-as-source filter is not built by this slice",
+  "cardFile": "005/locations/169-the-great-illuminary-radiant-ballroom.i18n.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "URSULASLAIREYEOFTHESTORM|SEATOFPOWER",
+  "card": "Ursula's Lair - Eye of the Storm",
+  "ability": "SEAT OF POWER",
+  "kind": "static",
+  "printings": [
+   "4-35-P1",
+   "4-68"
+  ],
+  "group": "not-built | filter/target same-location-as-source",
+  "appReason": "a same-location-as-source filter is not built by this slice",
+  "cardFile": "004/locations/068-ursulas-lair-eye-of-the-storm.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "FLOTSAMURSULASBABY|OMINOUSPAIR",
+  "card": "Flotsam - Ursula's \"Baby\"",
+  "ability": "OMINOUS PAIR",
+  "kind": "triggered",
+  "printings": [
+   "4-43"
+  ],
+  "group": "not-built | filter/target undefined",
+  "appReason": "a undefined target is not aimed by this slice",
+  "cardFile": null,
+  "existingTest": "no-card"
+ },
+ {
+  "key": "FLOTSAMURSULASBABY|QUICKESCAPE",
+  "card": "Flotsam - Ursula's \"Baby\"",
+  "ability": "QUICK ESCAPE",
+  "kind": "triggered",
+  "printings": [
+   "4-43"
+  ],
+  "group": "not-built | filter/target undefined",
+  "appReason": "a undefined target is not aimed by this slice",
+  "cardFile": null,
+  "existingTest": "no-card"
+ },
+ {
+  "key": "HELGASINCLAIRVENGEFULPARTNER|NOTHINGPERSONAL",
+  "card": "Helga Sinclair - Vengeful Partner",
+  "ability": "NOTHING PERSONAL",
+  "kind": "triggered",
+  "printings": [
+   "3-75"
+  ],
+  "group": "not-built | filter/target undefined",
+  "appReason": "a undefined target is not aimed by this slice",
+  "cardFile": "003/characters/075-helga-sinclair-vengeful-partner.ts",
+  "existingTest": "no-active-test"
+ },
+ {
+  "key": "JAFARNEWLYCROWNED|THISISNOTDONEYET",
+  "card": "Jafar - Newly Crowned",
+  "ability": "THIS IS NOT DONE YET",
+  "kind": "triggered",
+  "printings": [
+   "7-210"
+  ],
+  "group": "not-built | filter/target undefined",
+  "appReason": "a undefined target is not aimed by this slice",
+  "cardFile": "007/characters/051-jafar-newly-crowned.i18n.ts",
+  "existingTest": "no-active-test"
+ },
+ {
+  "key": "JAFARNEWLYCROWNED|THISISNOTDONEYET@7-51",
+  "card": "Jafar - Newly Crowned",
+  "ability": "THIS IS NOT DONE YET",
+  "kind": "triggered",
+  "printings": [
+   "7-51"
+  ],
+  "group": "not-built | filter/target undefined",
+  "appReason": "a undefined target is not aimed by this slice",
+  "cardFile": "007/characters/051-jafar-newly-crowned.i18n.ts",
+  "existingTest": "no-active-test"
+ },
+ {
+  "key": "KUZCOSPALACEHOMEOFTHEEMPEROR|CITYWALLS",
+  "card": "Kuzco's Palace - Home of the Emperor",
+  "ability": "CITY WALLS",
+  "kind": "triggered",
+  "printings": [
+   "3-102"
+  ],
+  "group": "not-built | filter/target undefined",
+  "appReason": "a undefined target is not aimed by this slice",
+  "cardFile": "003/locations/102-kuzcos-palace-home-of-the-emperor.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "KUZCOSPALACEHOMEOFTHEEMPEROR|CITYWALLS@3-213",
+  "card": "Kuzco's Palace - Home of the Emperor",
+  "ability": "CITY WALLS",
+  "kind": "triggered",
+  "printings": [
+   "3-213"
+  ],
+  "group": "not-built | filter/target undefined",
+  "appReason": "a undefined target is not aimed by this slice",
+  "cardFile": "003/locations/102-kuzcos-palace-home-of-the-emperor.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "SHENZISCARSACCOMPLICE|EASYPICKINGS",
+  "card": "Shenzi - Scar's Accomplice",
+  "ability": "EASY PICKINGS",
+  "kind": "static",
+  "printings": [
+   "5-70"
+  ],
+  "group": "not-built | filter/target undefined",
+  "appReason": "a undefined target is not built by this slice",
+  "cardFile": "005/characters/070-shenzi-scars-accomplice.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "AURORADELIGHTFULMUSICIAN|JOYOUSRECEPTION",
+  "card": "Aurora - Delightful Musician",
+  "ability": "JOYOUS RECEPTION",
+  "kind": "triggered",
+  "printings": [
+   "14-19",
+   "14-223"
+  ],
+  "group": "condition | cond gain-lore",
+  "appReason": "your turn ended: p1 lore +0; its condition is not met on the bare board (gain-lore 1)",
+  "cardFile": "014/characters/019-aurora-delightful-musician.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "CASAMADRIGALCASITA|OURHOME",
+  "card": "Casa Madrigal - Casita",
+  "ability": "OUR HOME",
+  "kind": "triggered",
+  "printings": [
+   "4-67"
+  ],
+  "group": "condition | cond gain-lore",
+  "appReason": "your turn started: p1 lore +0; its condition is not met on the bare board (gain-lore 1)",
+  "cardFile": "009/locations/068-casa-madrigal-casita.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "CASAMADRIGALCASITA|OURHOME@9-68",
+  "card": "Casa Madrigal - Casita",
+  "ability": "OUR HOME",
+  "kind": "triggered",
+  "printings": [
+   "9-68"
+  ],
+  "group": "condition | cond gain-lore",
+  "appReason": "your turn started: p1 lore +0; its condition is not met on the bare board (gain-lore 1)",
+  "cardFile": "009/locations/068-casa-madrigal-casita.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "INSTITUTEOFTECHNOLOGYPRESTIGIOUSUNIVERSITY|PUSHTHEBOUNDARIES",
+  "card": "Institute of Technology - Prestigious University",
+  "ability": "PUSH THE BOUNDARIES",
+  "kind": "triggered",
+  "printings": [
+   "6-170"
+  ],
+  "group": "condition | cond gain-lore",
+  "appReason": "your turn started: p1 lore +0; its condition is not met on the bare board (gain-lore 1)",
+  "cardFile": "006/locations/170-institute-of-technology-prestigious-university.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "OWLISLANDSECLUDEDENTRANCE|LOTSTOLEARN",
+  "card": "Owl Island - Secluded Entrance",
+  "ability": "LOTS TO LEARN",
+  "kind": "triggered",
+  "printings": [
+   "6-102"
+  ],
+  "group": "condition | cond gain-lore",
+  "appReason": "a song was played: p1 lore +0; its condition is not met on the bare board (gain-lore 3)",
+  "cardFile": "006/locations/102-owl-island-secluded-entrance.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "CHICHADEDICATEDMOTHER|ONEONTHEWAY",
+  "card": "Chicha - Dedicated Mother",
+  "ability": "ONE ON THE WAY",
+  "kind": "triggered",
+  "printings": [
+   "5-146",
+   "5-5-P2"
+  ],
+  "group": "not-built | trigger ink",
+  "appReason": "a when:ink trigger on CONTROLLER: not set up by this slice",
+  "cardFile": "005/characters/p2-005-chicha-dedicated-mother-challenge.i18n.ts",
+  "existingTest": "no-active-test"
+ },
+ {
+  "key": "JAFARPOWERHUNGRYVIZIER|YOUWILLBEPAIDWHENTHETIMECOMES",
+  "card": "Jafar - Power-Hungry Vizier",
+  "ability": "YOU WILL BE PAID WHEN THE TIME COMES",
+  "kind": "triggered",
+  "printings": [
+   "6-193"
+  ],
+  "group": "not-built | trigger ink",
+  "appReason": "a whenever:ink trigger on CONTROLLER: not set up by this slice",
+  "cardFile": "006/characters/193-jafar-power-hungry-vizier.i18n.ts",
+  "existingTest": "no-active-test"
+ },
+ {
+  "key": "RAYAGUIDANCESEEKER|AGREATERPURPOSE",
+  "card": "Raya - Guidance Seeker",
+  "ability": "A GREATER PURPOSE",
+  "kind": "triggered",
+  "printings": [
+   "7-186"
+  ],
+  "group": "not-built | trigger ink",
+  "appReason": "a whenever:ink trigger on CONTROLLER: not set up by this slice",
+  "cardFile": "007/characters/186-raya-guidance-seeker.i18n.ts",
+  "existingTest": "no-active-test"
+ },
+ {
+  "key": "RAYAKUMANDRANRIDER|COMEONLETSDOTHIS",
+  "card": "Raya - Kumandran Rider",
+  "ability": "COME ON, LET'S DO THIS",
+  "kind": "triggered",
+  "printings": [
+   "6-107"
+  ],
+  "group": "not-built | trigger ink",
+  "appReason": "a whenever:ink trigger on CONTROLLER: not set up by this slice",
+  "cardFile": "006/characters/214-raya-kumandran-rider-enchanted.i18n.ts",
+  "existingTest": "no-active-test"
+ },
+ {
+  "key": "RAYAKUMANDRANRIDER|COMEONLETSDOTHIS@6-214",
+  "card": "Raya - Kumandran Rider",
+  "ability": "COME ON, LET'S DO THIS",
+  "kind": "triggered",
+  "printings": [
+   "6-214"
+  ],
+  "group": "not-built | trigger ink",
+  "appReason": "a whenever:ink trigger on CONTROLLER: not set up by this slice",
+  "cardFile": "006/characters/214-raya-kumandran-rider-enchanted.i18n.ts",
+  "existingTest": "no-active-test"
+ },
+ {
+  "key": "GOOFYSETFORADVENTURE|FAMILYVACATIONONCE",
+  "card": "Goofy - Set for Adventure",
+  "ability": "FAMILY VACATION Once",
+  "kind": "triggered",
+  "printings": [
+   "9-211"
+  ],
+  "group": "not-built | trigger move",
+  "appReason": "a whenever:move trigger: not set up by this slice",
+  "cardFile": "009/characters/211-goofy-set-for-adventure-epic.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "GOOFYSETFORADVENTURE|FAMILYVACATIONONCE@9-39-P3",
+  "card": "Goofy - Set for Adventure",
+  "ability": "FAMILY VACATION Once",
+  "kind": "triggered",
+  "printings": [
+   "9-39-P3",
+   "9-74"
+  ],
+  "group": "not-built | trigger move",
+  "appReason": "a whenever:move trigger: not set up by this slice",
+  "cardFile": "009/characters/211-goofy-set-for-adventure-epic.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "HEIHEIACCIDENTALEXPLORER|MINDLESSWANDERING",
+  "card": "HeiHei - Accidental Explorer",
+  "ability": "MINDLESS WANDERING",
+  "kind": "triggered",
+  "printings": [
+   "3-107"
+  ],
+  "group": "not-built | trigger move",
+  "appReason": "a when:move trigger: not set up by this slice",
+  "cardFile": "003/characters/107-heihei-accidental-explorer.ts",
+  "existingTest": "no-active-test"
+ },
+ {
+  "key": "4TOWNHOTTESTBANDOFTHEYEAR|STARPERFORMANCE",
+  "card": "4*Town - Hottest Band of the Year",
+  "ability": "STAR PERFORMANCE",
+  "kind": "triggered",
+  "printings": [
+   "13-17"
+  ],
+  "group": "condition | cond draw",
+  "appReason": "sang: p1 hand +0; its condition is not met on the bare board (draw 1)",
+  "cardFile": "013/characters/017-4town-hottest-band-of-the-year.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "NICKWILDETOYDRIVEOFFICER|COMMUNITYOUTREACH",
+  "card": "Nick Wilde - Toy Drive Officer",
+  "ability": "Community Outreach",
+  "kind": "triggered",
+  "printings": [
+   "14-14"
+  ],
+  "group": "condition | cond draw",
+  "appReason": "your turn ended: p1 hand +0; its condition is not met on the bare board (draw 1)",
+  "cardFile": "014/characters/014-nick-wilde-toy-drive-officer.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "MERLINSCOTTAGETHEWIZARDSHOME|KNOWLEDGEISPOWER",
+  "card": "Merlin's Cottage - The Wizard's Home",
+  "ability": "KNOWLEDGE IS POWER",
+  "kind": "static",
+  "printings": [
+   "5-170"
+  ],
+  "group": "no-check | static reveal-top-card",
+  "appReason": "a static reveal-top-card: no check for that effect yet",
+  "cardFile": "005/locations/170-merlins-cottage-the-wizards-home.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "ROZALWAYSWATCHING|ALWAYS",
+  "card": "Roz - Always Watching",
+  "ability": "ALWAYS",
+  "kind": "static",
+  "printings": [
+   "13-145",
+   "13-221"
+  ],
+  "group": "no-check | static reveal-top-card",
+  "appReason": "a static reveal-top-card: no check for that effect yet",
+  "cardFile": "013/characters/145-roz-always-watching.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "ITMEANSNOWORRIES|action#1",
+  "card": "It Means No Worries",
+  "ability": "action:sequence",
+  "kind": "action",
+  "printings": [
+   "8-208"
+  ],
+  "group": "not-built | return setup",
+  "appReason": "a return of several cards is not set up by this slice",
+  "cardFile": "008/actions/042-it-means-no-worries.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "ITMEANSNOWORRIES|action#1@8-42",
+  "card": "It Means No Worries",
+  "ability": "action:sequence",
+  "kind": "action",
+  "printings": [
+   "8-42"
+  ],
+  "group": "not-built | return setup",
+  "appReason": "a return of several cards is not set up by this slice",
+  "cardFile": "008/actions/042-it-means-no-worries.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "DONALDDUCKPIESLINGERMAGICALPLACES2026|HUMBLEPIE",
+  "card": "Donald Duck - Pie Slinger (Magical Places 2026)",
+  "ability": "HUMBLE PIE",
+  "kind": "triggered",
+  "printings": [
+   "MP-2026-2"
+  ],
+  "group": "condition | cond lose-lore",
+  "appReason": "played: p2 lore +0; its condition is not met on the bare board (lose-lore 2)",
+  "cardFile": null,
+  "existingTest": "no-card"
+ },
+ {
+  "key": "OMNIDROIDULTIMATEITERATION|RETURNONINVESTMENT",
+  "card": "Omnidroid - Ultimate Iteration",
+  "ability": "RETURN ON INVESTMENT",
+  "kind": "triggered",
+  "printings": [
+   "13-196"
+  ],
+  "group": "no-check | move-cards-from-under",
+  "appReason": "a move-cards-from-under step has no check yet",
+  "cardFile": "013/characters/196-omnidroid-ultimate-iteration.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "MOANACURIOUSEXPLORER|ANCESTRALLEGACY",
+  "card": "Moana - Curious Explorer",
+  "ability": "ANCESTRAL LEGACY",
+  "kind": "static",
+  "printings": [
+   "11-155",
+   "11-242"
+  ],
+  "group": "no-check | static grant-discard-inkability",
+  "appReason": "a static grant-discard-inkability: no check for that effect yet",
+  "cardFile": "011/characters/242-moana-curious-explorer-iconic.i18n.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "ERNESTODELACRUZRUTHLESSMUSICIAN|WHATEVERITTAKES",
+  "card": "Ernesto de la Cruz - Ruthless Musician",
+  "ability": "WHATEVER IT TAKES",
+  "kind": "triggered",
+  "printings": [
+   "14-120"
+  ],
+  "group": "not-built | filter/target has-keyword",
+  "appReason": "a has-keyword filter is not aimed by this slice",
+  "cardFile": "014/characters/120-ernesto-de-la-cruz-ruthless-musician.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "ISABELAMADRIGALINTHEMOMENT|IMTIREDOFPERFECT",
+  "card": "Isabela Madrigal - In the Moment",
+  "ability": "I'M TIRED OF PERFECT",
+  "kind": "triggered",
+  "printings": [
+   "7-25"
+  ],
+  "group": "not-built | trigger sing",
+  "appReason": "a whenever:sing trigger on YOUR_CHARACTERS: not set up by this slice",
+  "cardFile": "007/characters/025-isabela-madrigal-in-the-moment.i18n.ts",
+  "existingTest": "no-active-test"
+ }
+]

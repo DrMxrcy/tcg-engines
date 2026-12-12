@@ -1,0 +1,942 @@
+[
+ {
+  "key": "ALPHAPACKLEADER|WHOWANTSATREAT",
+  "card": "Alpha - Pack Leader",
+  "ability": "WHO WANTS A TREAT?",
+  "kind": "triggered",
+  "printings": [
+   "13-151"
+  ],
+  "group": "not-built | trigger-filter",
+  "appReason": "a trigger on {\"cardType\":\"item\",\"controller\":\"you\"}: a item is not set up by this slice",
+  "cardFile": "013/characters/151-alpha-pack-leader.i18n.ts",
+  "existingTest": "no-active-test"
+ },
+ {
+  "key": "ARIELCOLLECTOROFODDITIES|ONEOFAKIND",
+  "card": "Ariel - Collector of Oddities",
+  "ability": "One of a Kind",
+  "kind": "triggered",
+  "printings": [
+   "14-156",
+   "14-236"
+  ],
+  "group": "not-built | trigger-filter",
+  "appReason": "a trigger on {\"cardType\":\"item\",\"controller\":\"you\"}: a item is not set up by this slice",
+  "cardFile": "014/characters/156-ariel-collector-of-oddities.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "CHARLESMUNTZOBSESSIVEEXPLORER|USEFULGEAR",
+  "card": "Charles Muntz - Obsessive Explorer",
+  "ability": "USEFUL GEAR",
+  "kind": "triggered",
+  "printings": [
+   "13-162"
+  ],
+  "group": "not-built | trigger-filter",
+  "appReason": "a trigger on {\"cardType\":\"item\",\"controller\":\"you\"}: a item is not set up by this slice",
+  "cardFile": "013/characters/162-charles-muntz-obsessive-explorer.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "DAISYDUCKPARANORMALINVESTIGATOR|STRANGEHAPPENINGS",
+  "card": "Daisy Duck - Paranormal Investigator",
+  "ability": "STRANGE HAPPENINGS",
+  "kind": "triggered",
+  "printings": [
+   "10-154",
+   "10-23-P3",
+   "10-24-P3"
+  ],
+  "group": "not-built | trigger-filter",
+  "appReason": "a trigger on OPPONENT: not set up by this slice",
+  "cardFile": "010/characters/p3-023-daisy-duck-paranormal-investigator-challenge.ts",
+  "existingTest": "no-active-test"
+ },
+ {
+  "key": "GRANDMAWUWISEGRANDMOTHER|ANCESTRALUNDERSTANDING",
+  "card": "Grandma Wu - Wise Grandmother",
+  "ability": "ANCESTRAL UNDERSTANDING",
+  "kind": "triggered",
+  "printings": [
+   "13-53"
+  ],
+  "group": "not-built | trigger-filter",
+  "appReason": "a trigger on {\"cardType\":\"character\",\"controller\":\"you\",\"shiftedOntoSelf\":true}: its filter (shif...",
+  "cardFile": "013/characters/053-grandma-wu-wise-grandmother.i18n.ts",
+  "existingTest": "no-active-test"
+ },
+ {
+  "key": "GRAVEYARDOFCHRISTMASFUTURELONELYRESTINGPLACE|NEWARRIVAL",
+  "card": "Graveyard of Christmas Future - Lonely Resting Place",
+  "ability": "NEW ARRIVAL",
+  "kind": "triggered",
+  "printings": [
+   "11-135"
+  ],
+  "group": "not-built | trigger-filter",
+  "appReason": "a trigger on CHARACTERS_HERE: not set up by this slice",
+  "cardFile": "011/locations/135-graveyard-of-christmas-future-lonely-resting-place.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "HERACREATEDBYTHEVINE|MYSTICALBOON#2",
+  "card": "Hera - Created by the Vine",
+  "ability": "MYSTICAL BOON",
+  "kind": "triggered",
+  "printings": [
+   "13-55"
+  ],
+  "group": "not-built | trigger-filter",
+  "appReason": "a trigger on {\"controller\":\"you\",\"cardType\":\"character\",\"filters\":[{\"type\":\"has-classificatio: it...",
+  "cardFile": "013/characters/055-hera-created-by-the-vine.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "INGENIOUSDEVICE|TIMEGROWSSHORT",
+  "card": "Ingenious Device",
+  "ability": "TIME GROWS SHORT",
+  "kind": "triggered",
+  "printings": [
+   "10-201"
+  ],
+  "group": "not-built | trigger-filter",
+  "appReason": "a banish trigger on a card that is not a character",
+  "cardFile": "010/items/201-ingenious-device.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "LEVIATHANSLAIRDANGEROUSGROUND|LOSTTOTHEDUNES",
+  "card": "Leviathan's Lair - Dangerous Ground",
+  "ability": "LOST TO THE DUNES",
+  "kind": "triggered",
+  "printings": [
+   "12-136"
+  ],
+  "group": "not-built | trigger-filter",
+  "appReason": "a banish trigger on a card that is not a character",
+  "cardFile": "012/locations/136-leviathans-lair-dangerous-ground.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "MULANCREATEDBYTHEVINE|DEMOLISH#2",
+  "card": "Mulan - Created by the Vine",
+  "ability": "DEMOLISH",
+  "kind": "triggered",
+  "printings": [
+   "13-192",
+   "13-224"
+  ],
+  "group": "not-built | trigger-filter",
+  "appReason": "a trigger on {\"controller\":\"you\",\"cardType\":\"character\",\"filters\":[{\"type\":\"has-classificatio: it...",
+  "cardFile": "013/characters/192-mulan-created-by-the-vine.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "RUSSELLSENIORWILDERNESSEXPLORER|GOODLEADERSHIP",
+  "card": "Russell - Senior Wilderness Explorer",
+  "ability": "GOOD LEADERSHIP",
+  "kind": "triggered",
+  "printings": [
+   "13-79"
+  ],
+  "group": "not-built | trigger-filter",
+  "appReason": "a trigger on {\"controller\":\"you\",\"cardType\":\"character\",\"filters\":[{\"type\":\"strength-comparis: it...",
+  "cardFile": "013/characters/079-russell-senior-wilderness-explorer.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "STITCHROCKSTARMAGICALPLACES2026|ADORINGFANS",
+  "card": "Stitch - Rock Star (Magical Places 2026)",
+  "ability": "ADORING FANS",
+  "kind": "triggered",
+  "printings": [
+   "MP-2026-3"
+  ],
+  "group": "not-built | trigger-filter",
+  "appReason": "a trigger on {\"cardType\":\"character\",\"controller\":\"you\",\"filters\":[{\"type\":\"cost-comparison\",: it...",
+  "cardFile": null,
+  "existingTest": "no-card"
+ },
+ {
+  "key": "SUGARRUSHSPEEDWAYFINISHLINE|BRINGITHOMELITTLEONE",
+  "card": "Sugar Rush Speedway - Finish Line",
+  "ability": "BRING IT HOME, LITTLE ONE!",
+  "kind": "triggered",
+  "printings": [
+   "6-207"
+  ],
+  "group": "not-built | trigger-filter",
+  "appReason": "a trigger on CHARACTERS_HERE: not set up by this slice",
+  "cardFile": "006/locations/035-sugar-rush-speedway-finish-line.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "SUGARRUSHSPEEDWAYFINISHLINE|BRINGITHOMELITTLEONE@6-35",
+  "card": "Sugar Rush Speedway - Finish Line",
+  "ability": "BRING IT HOME, LITTLE ONE!",
+  "kind": "triggered",
+  "printings": [
+   "6-35"
+  ],
+  "group": "not-built | trigger-filter",
+  "appReason": "a trigger on CHARACTERS_HERE: not set up by this slice",
+  "cardFile": "006/locations/035-sugar-rush-speedway-finish-line.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "THEVINETOWERINGSTALK|HOSTILESWARM",
+  "card": "The Vine - Towering Stalk",
+  "ability": "HOSTILE SWARM",
+  "kind": "triggered",
+  "printings": [
+   "13-197"
+  ],
+  "group": "not-built | trigger-filter",
+  "appReason": "a trigger on {\"controller\":\"you\",\"cardType\":\"character\",\"filters\":[{\"type\":\"has-classificatio: it...",
+  "cardFile": "013/characters/197-the-vine-towering-stalk.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "VINEENTRANCEOMINOUSPASSAGEWAY|ROOTOFPOWER",
+  "card": "Vine Entrance - Ominous Passageway",
+  "ability": "ROOT OF POWER",
+  "kind": "triggered",
+  "printings": [
+   "13-207"
+  ],
+  "group": "not-built | trigger-filter",
+  "appReason": "a trigger on CHARACTERS_HERE: not set up by this slice",
+  "cardFile": "013/locations/207-vine-entrance-ominous-passageway.i18n.ts",
+  "existingTest": "no-active-test"
+ },
+ {
+  "key": "CASTLEWYVERNABOVETHECLOUDS|PROTECTTHISCASTLE",
+  "card": "Castle Wyvern - Above the Clouds",
+  "ability": "PROTECT THIS CASTLE",
+  "kind": "static",
+  "printings": [
+   "10-204"
+  ],
+  "group": "not-built | target CHARACTERS_HERE",
+  "appReason": "a target the check does not build (\"CHARACTERS_HERE\")",
+  "cardFile": "010/locations/204-castle-wyvern-above-the-clouds.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "CASTLEWYVERNABOVETHECLOUDS|PROTECTTHISCASTLE#2",
+  "card": "Castle Wyvern - Above the Clouds",
+  "ability": "PROTECT THIS CASTLE",
+  "kind": "static",
+  "printings": [
+   "10-204"
+  ],
+  "group": "not-built | target CHARACTERS_HERE",
+  "appReason": "a target the check does not build (\"CHARACTERS_HERE\")",
+  "cardFile": "010/locations/204-castle-wyvern-above-the-clouds.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "FANGRIVERCITY|static#1",
+  "card": "Fang - River City",
+  "ability": "static:gain-keyword",
+  "kind": "static",
+  "printings": [
+   "3-101"
+  ],
+  "group": "not-built | target CHARACTERS_HERE",
+  "appReason": "a target the check does not build (\"CHARACTERS_HERE\")",
+  "cardFile": "003/locations/101-fang-river-city.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "FANGRIVERCITY|static#2",
+  "card": "Fang - River City",
+  "ability": "static:gain-keyword",
+  "kind": "static",
+  "printings": [
+   "3-101"
+  ],
+  "group": "not-built | target CHARACTERS_HERE",
+  "appReason": "a target the check does not build (\"CHARACTERS_HERE\")",
+  "cardFile": "003/locations/101-fang-river-city.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "HIDDENCOVETRANQUILHAVEN|REVITALIZINGWATERS",
+  "card": "Hidden Cove - Tranquil Haven",
+  "ability": "REVITALIZING WATERS",
+  "kind": "static",
+  "printings": [
+   "4-101",
+   "9-102"
+  ],
+  "group": "not-built | target CHARACTERS_HERE",
+  "appReason": "a target the check does not build (\"CHARACTERS_HERE\")",
+  "cardFile": "009/locations/102-hidden-cove-tranquil-haven.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "HIDDENCOVETRANQUILHAVEN|REVITALIZINGWATERS#2",
+  "card": "Hidden Cove - Tranquil Haven",
+  "ability": "REVITALIZING WATERS",
+  "kind": "static",
+  "printings": [
+   "4-101",
+   "9-102"
+  ],
+  "group": "not-built | target CHARACTERS_HERE",
+  "appReason": "a target the check does not build (\"CHARACTERS_HERE\")",
+  "cardFile": "009/locations/102-hidden-cove-tranquil-haven.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "HUNDREDACREWOODHUNNYCAMPSITE|HOMEAWAYFROMHOME",
+  "card": "Hundred Acre Wood - Hunny Campsite",
+  "ability": "HOME AWAY FROM HOME",
+  "kind": "static",
+  "printings": [
+   "13-175",
+   "13-222"
+  ],
+  "group": "not-built | target CHARACTERS_HERE",
+  "appReason": "a target the check does not build (\"CHARACTERS_HERE\")",
+  "cardFile": "013/locations/175-hundred-acre-wood-hunny-campsite.i18n.ts",
+  "existingTest": "no-active-test"
+ },
+ {
+  "key": "JOLLYROGERHOOKSSHIP|LOOKALIVEYOUSWABS",
+  "card": "Jolly Roger - Hook's Ship",
+  "ability": "LOOK ALIVE, YOU SWABS!",
+  "kind": "static",
+  "printings": [
+   "3-135",
+   "3-27-P1"
+  ],
+  "group": "not-built | target CHARACTERS_HERE",
+  "appReason": "a target the check does not build (\"CHARACTERS_HERE\")",
+  "cardFile": "003/locations/135-jolly-roger-hooks-ship.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "PRIDELANDSPRIDEROCK|WEAREALLCONNECTED",
+  "card": "Pride Lands - Pride Rock",
+  "ability": "WE ARE ALL CONNECTED",
+  "kind": "static",
+  "printings": [
+   "3-207",
+   "3-33"
+  ],
+  "group": "not-built | target CHARACTERS_HERE",
+  "appReason": "a target the check does not build (\"CHARACTERS_HERE\")",
+  "cardFile": "003/locations/033-pride-lands-pride-rock.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "RLSLEGACYSOLARGALLEON|THISISOURSHIP",
+  "card": "RLS Legacy - Solar Galleon",
+  "ability": "THIS IS OUR SHIP",
+  "kind": "static",
+  "printings": [
+   "3-136",
+   "3-216"
+  ],
+  "group": "not-built | target CHARACTERS_HERE",
+  "appReason": "a target the check does not build (\"CHARACTERS_HERE\")",
+  "cardFile": "003/locations/136-rls-legacy-solar-galleon.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "SKULLROCKISOLATEDFORTRESS|FAMILIARGROUND",
+  "card": "Skull Rock - Isolated Fortress",
+  "ability": "FAMILIAR GROUND",
+  "kind": "static",
+  "printings": [
+   "6-136"
+  ],
+  "group": "not-built | target CHARACTERS_HERE",
+  "appReason": "a target the check does not build (\"CHARACTERS_HERE\")",
+  "cardFile": "006/locations/136-skull-rock-isolated-fortress.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "THESORCERERSTOWERWONDROUSWORKSPACE|MAGICALPOWER",
+  "card": "The Sorcerer's Tower - Wondrous Workspace",
+  "ability": "MAGICAL POWER",
+  "kind": "static",
+  "printings": [
+   "3-68"
+  ],
+  "group": "not-built | target CHARACTERS_HERE",
+  "appReason": "a target the check does not build (\"CHARACTERS_HERE\")",
+  "cardFile": "003/locations/068-the-sorcerers-tower-wondrous-workspace.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "DESPERATEPLAN|action#1",
+  "card": "Desperate Plan",
+  "ability": "action:conditional",
+  "kind": "action",
+  "printings": [
+   "8-201"
+  ],
+  "group": "no-check | conditional",
+  "appReason": "a conditional step has no check yet",
+  "cardFile": "008/actions/222-desperate-plan-enchanted.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "DESPERATEPLAN|action#1@8-222",
+  "card": "Desperate Plan",
+  "ability": "action:conditional",
+  "kind": "action",
+  "printings": [
+   "8-222"
+  ],
+  "group": "no-check | conditional",
+  "appReason": "a conditional step has no check yet",
+  "cardFile": "008/actions/222-desperate-plan-enchanted.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "EVILCOMESPREPARED|action#1",
+  "card": "Evil Comes Prepared",
+  "ability": "action:sequence",
+  "kind": "action",
+  "printings": [
+   "5-128"
+  ],
+  "group": "no-check | conditional",
+  "appReason": "a conditional step has no check yet",
+  "cardFile": "005/actions/128-evil-comes-prepared.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "HANASINKCASTER|REJUVENATINGFLOURISH",
+  "card": "Hana's Inkcaster",
+  "ability": "REJUVENATING FLOURISH",
+  "kind": "activated",
+  "printings": [
+   "13-171"
+  ],
+  "group": "no-check | conditional",
+  "appReason": "a conditional step has no check yet",
+  "cardFile": "013/items/171-hanas-inkcaster.i18n.ts",
+  "existingTest": "no-active-test"
+ },
+ {
+  "key": "I2I|action#1",
+  "card": "I2I",
+  "ability": "action:sequence",
+  "kind": "action",
+  "printings": [
+   "9-130"
+  ],
+  "group": "no-check | conditional",
+  "appReason": "a conditional step has no check yet",
+  "cardFile": "009/actions/130-i2i.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "I2I|action#1@9-234",
+  "card": "I2I",
+  "ability": "action:sequence",
+  "kind": "action",
+  "printings": [
+   "9-234"
+  ],
+  "group": "no-check | conditional",
+  "appReason": "a conditional step has no check yet",
+  "cardFile": "009/actions/130-i2i.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "ONELASTHOPE|action#1",
+  "card": "One Last Hope",
+  "ability": "action:sequence",
+  "kind": "action",
+  "printings": [
+   "4-197"
+  ],
+  "group": "no-check | conditional",
+  "appReason": "a conditional step has no check yet",
+  "cardFile": "009/actions/197-one-last-hope.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "ONELASTHOPE|action#1@9-197",
+  "card": "One Last Hope",
+  "ability": "action:sequence",
+  "kind": "action",
+  "printings": [
+   "9-197"
+  ],
+  "group": "no-check | conditional",
+  "appReason": "a conditional step has no check yet",
+  "cardFile": "009/actions/197-one-last-hope.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "ONELASTHOPE|action#1@9-222",
+  "card": "One Last Hope",
+  "ability": "action:sequence",
+  "kind": "action",
+  "printings": [
+   "9-222"
+  ],
+  "group": "no-check | conditional",
+  "appReason": "a conditional step has no check yet",
+  "cardFile": "009/actions/197-one-last-hope.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "SUPERRELOCATIONPROGRAM|action#1",
+  "card": "Super Relocation Program",
+  "ability": "action:sequence",
+  "kind": "action",
+  "printings": [
+   "12-63"
+  ],
+  "group": "no-check | conditional",
+  "appReason": "a conditional step has no check yet",
+  "cardFile": "012/actions/063-super-relocation-program.ts",
+  "existingTest": "no-active-test"
+ },
+ {
+  "key": "TIMETOGO|action#1",
+  "card": "Time to Go!",
+  "ability": "action:conditional",
+  "kind": "action",
+  "printings": [
+   "10-131"
+  ],
+  "group": "no-check | conditional",
+  "appReason": "a conditional step has no check yet",
+  "cardFile": "010/actions/131-time-to-go.i18n.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "ATTACKOFTHEVINE|action#1",
+  "card": "Attack of the Vine!",
+  "ability": "action:sequence",
+  "kind": "action",
+  "printings": [
+   "13-202"
+  ],
+  "group": "no-check | grant-ability",
+  "appReason": "a grant-ability step has no check yet",
+  "cardFile": "013/actions/202-attack-of-the-vine.i18n.ts",
+  "existingTest": "no-active-test"
+ },
+ {
+  "key": "CINDERELLASTOUTHEARTED|THESINGINGSWORD",
+  "card": "Cinderella - Stouthearted",
+  "ability": "THE SINGING SWORD",
+  "kind": "triggered",
+  "printings": [
+   "2-177",
+   "2-3-C1"
+  ],
+  "group": "no-check | grant-ability",
+  "appReason": "a grant-ability step has no check yet",
+  "cardFile": "002/characters/177-cinderella-stouthearted.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "CINDERELLASTOUTHEARTED|THESINGINGSWORD@2-2-D23",
+  "card": "Cinderella - Stouthearted",
+  "ability": "THE SINGING SWORD",
+  "kind": "triggered",
+  "printings": [
+   "2-2-D23"
+  ],
+  "group": "no-check | grant-ability",
+  "appReason": "a grant-ability step has no check yet",
+  "cardFile": "002/characters/177-cinderella-stouthearted.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "MEDALLIONWEIGHTS|DISCIPLINEANDSTRENGTH",
+  "card": "Medallion Weights",
+  "ability": "DISCIPLINE AND STRENGTH",
+  "kind": "activated",
+  "printings": [
+   "4-132"
+  ],
+  "group": "no-check | grant-ability",
+  "appReason": "a grant-ability step has no check yet",
+  "cardFile": "009/items/134-medallion-weights.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "MEDALLIONWEIGHTS|DISCIPLINEANDSTRENGTH@9-134",
+  "card": "Medallion Weights",
+  "ability": "DISCIPLINE AND STRENGTH",
+  "kind": "activated",
+  "printings": [
+   "9-134"
+  ],
+  "group": "no-check | grant-ability",
+  "appReason": "a grant-ability step has no check yet",
+  "cardFile": "009/items/134-medallion-weights.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "MULANMARTIALARTSMASTER|WAYOFTHEHERO",
+  "card": "Mulan - Martial Arts Master",
+  "ability": "Way of the Hero",
+  "kind": "triggered",
+  "printings": [
+   "14-127"
+  ],
+  "group": "no-check | grant-ability",
+  "appReason": "a grant-ability step has no check yet",
+  "cardFile": "014/characters/127-mulan-martial-arts-master.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "MULANMARTIALARTSMASTER|WAYOFTHEHERO@14-234",
+  "card": "Mulan - Martial Arts Master",
+  "ability": "Way of the Hero",
+  "kind": "triggered",
+  "printings": [
+   "14-234"
+  ],
+  "group": "no-check | grant-ability",
+  "appReason": "a grant-ability step has no check yet",
+  "cardFile": "014/characters/127-mulan-martial-arts-master.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "NOTHINGWEWONTDO|action#1",
+  "card": "Nothing We Won't Do",
+  "ability": "action:sequence",
+  "kind": "action",
+  "printings": [
+   "8-147"
+  ],
+  "group": "no-check | grant-ability",
+  "appReason": "a grant-ability step has no check yet",
+  "cardFile": "008/actions/147-nothing-we-wont-do.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "CYBUGINVASIVEENEMY|HIVEMIND",
+  "card": "Cy-Bug - Invasive Enemy",
+  "ability": "HIVE MIND",
+  "kind": "static",
+  "printings": [
+   "7-127"
+  ],
+  "group": "computed | computed filtered-count",
+  "appReason": "a computed modifier ({\"type\":\"filtered-count\",\"owner\":\"you\",\"zones\":[\"play\"],\"car)",
+  "cardFile": "007/characters/127-cy-bug-invasive-enemy.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "ILLUMINARYTUNNELSLINKEDCAVERNS|SUBTERRANEANNETWORK",
+  "card": "Illuminary Tunnels - Linked Caverns",
+  "ability": "SUBTERRANEAN NETWORK",
+  "kind": "static",
+  "printings": [
+   "10-202"
+  ],
+  "group": "computed | computed filtered-count",
+  "appReason": "a computed modifier ({\"type\":\"filtered-count\",\"owner\":\"you\",\"zones\":[\"play\"],\"car)",
+  "cardFile": "010/locations/202-illuminary-tunnels-linked-caverns.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "JOHNSILVERGREEDYTREASURESEEKER|CHARTYOUROWNCOURSE",
+  "card": "John Silver - Greedy Treasure Seeker",
+  "ability": "CHART YOUR OWN COURSE",
+  "kind": "static",
+  "printings": [
+   "3-176",
+   "3-29-P1",
+   "9-192"
+  ],
+  "group": "computed | computed filtered-count",
+  "appReason": "a computed modifier ({\"type\":\"filtered-count\",\"filters\":[],\"owner\":\"you\",\"cardTyp)",
+  "cardFile": "009/characters/192-john-silver-greedy-treasure-seeker.i18n.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "ROBINHOODSNEAKYSLEUTH|CLEVERPLAN",
+  "card": "Robin Hood - Sneaky Sleuth",
+  "ability": "CLEVER PLAN",
+  "kind": "static",
+  "printings": [
+   "5-88"
+  ],
+  "group": "computed | computed filtered-count",
+  "appReason": "a computed modifier ({\"type\":\"filtered-count\",\"filters\":[{\"type\":\"status\",\"status)",
+  "cardFile": "005/characters/088-robin-hood-sneaky-sleuth.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "TRITONCHAMPIONOFATLANTICA|IMPOSINGPRESENCE",
+  "card": "Triton - Champion of Atlantica",
+  "ability": "IMPOSING PRESENCE",
+  "kind": "static",
+  "printings": [
+   "4-158"
+  ],
+  "group": "computed | computed filtered-count",
+  "appReason": "a computed modifier ({\"type\":\"filtered-count\",\"filters\":[],\"owner\":\"you\",\"cardTyp)",
+  "cardFile": "004/characters/158-triton-champion-of-atlantica.i18n.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "THERETURNOFHERCULES|action#1",
+  "card": "The Return of Hercules",
+  "ability": "action:sequence",
+  "kind": "action",
+  "printings": [
+   "7-118"
+  ],
+  "group": "not-built | play setup",
+  "appReason": "a play with target is not set up by this slice",
+  "cardFile": "007/actions/118-the-return-of-hercules.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "THERETURNOFHERCULES|action#1@7-215",
+  "card": "The Return of Hercules",
+  "ability": "action:sequence",
+  "kind": "action",
+  "printings": [
+   "7-215"
+  ],
+  "group": "not-built | play setup",
+  "appReason": "a play with target is not set up by this slice",
+  "cardFile": "007/actions/118-the-return-of-hercules.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "VINEPOD|REGENERATE",
+  "card": "Vine Pod",
+  "ability": "REGENERATE",
+  "kind": "activated",
+  "printings": [
+   "13-107"
+  ],
+  "group": "not-built | play setup",
+  "appReason": "a play filter not set up by this slice",
+  "cardFile": "013/items/107-vine-pod.ts",
+  "existingTest": "no-active-test"
+ },
+ {
+  "key": "WOODYBUZZLIGHTYEARBESTBUDDIES|ANDBEYOND",
+  "card": "Woody & Buzz Lightyear - Best Buddies",
+  "ability": "AND BEYOND!",
+  "kind": "triggered",
+  "printings": [
+   "13-228"
+  ],
+  "group": "not-built | play setup",
+  "appReason": "a play of a null is not set up by this slice",
+  "cardFile": "013/characters/028-woody-buzz-lightyear-best-buddies.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "WOODYBUZZLIGHTYEARBESTBUDDIES|ANDBEYOND@13-28",
+  "card": "Woody & Buzz Lightyear - Best Buddies",
+  "ability": "AND BEYOND!",
+  "kind": "triggered",
+  "printings": [
+   "13-28"
+  ],
+  "group": "not-built | play setup",
+  "appReason": "a play of a null is not set up by this slice",
+  "cardFile": "013/characters/028-woody-buzz-lightyear-best-buddies.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "SPROUTEXPERIMENT509|BOTANICALEVIL",
+  "card": "Sprout - Experiment 509",
+  "ability": "Botanical Evil",
+  "kind": "triggered",
+  "printings": [
+   "13-179"
+  ],
+  "group": "not-built | discard setup",
+  "appReason": "a discard with filter is not set up by this slice",
+  "cardFile": "013/characters/179-sprout-experiment-509.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "WEDONTTALKABOUTBRUNO|action#1",
+  "card": "We Don't Talk About Bruno",
+  "ability": "action:sequence",
+  "kind": "action",
+  "printings": [
+   "4-213"
+  ],
+  "group": "not-built | discard setup",
+  "appReason": "a discard with random is not set up by this slice",
+  "cardFile": "004/actions/213-we-dont-talk-about-bruno-enchanted.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "WEDONTTALKABOUTBRUNO|action#1@4-97",
+  "card": "We Don't Talk About Bruno",
+  "ability": "action:sequence",
+  "kind": "action",
+  "printings": [
+   "4-97"
+  ],
+  "group": "not-built | discard setup",
+  "appReason": "a discard with random is not set up by this slice",
+  "cardFile": "004/actions/213-we-dont-talk-about-bruno-enchanted.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "TADASHIHAMADABAYMAXINVENTOR|LETSGETBACKTOWORK",
+  "card": "Tadashi Hamada - Baymax Inventor",
+  "ability": "LET'S GET BACK TO WORK",
+  "kind": "static",
+  "printings": [
+   "6-153"
+  ],
+  "group": "computed | computed items-in-play",
+  "appReason": "a computed modifier ({\"type\":\"items-in-play\",\"controller\":\"you\"})",
+  "cardFile": "006/characters/153-tadashi-hamada-baymax-inventor.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "TADASHIHAMADABAYMAXINVENTOR|LETSGETBACKTOWORK#2",
+  "card": "Tadashi Hamada - Baymax Inventor",
+  "ability": "LET'S GET BACK TO WORK",
+  "kind": "static",
+  "printings": [
+   "6-153"
+  ],
+  "group": "computed | computed items-in-play",
+  "appReason": "a computed modifier ({\"type\":\"items-in-play\",\"controller\":\"you\"})",
+  "cardFile": "006/characters/153-tadashi-hamada-baymax-inventor.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "LISHANGNEWLYPROMOTED|IWONTLETYOUDOWN",
+  "card": "Li Shang - Newly Promoted",
+  "ability": "I WON'T LET YOU DOWN",
+  "kind": "static",
+  "printings": [
+   "7-133",
+   "7-22-P2"
+  ],
+  "group": "no-check | static grant-ability",
+  "appReason": "a static grant-ability: no check for that effect yet",
+  "cardFile": "007/characters/p2-022-li-shang-newly-promoted-challenge.i18n.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "MAXIMUSRELENTLESSSTALLION|NOESCAPE#2",
+  "card": "Maximus - Relentless Stallion",
+  "ability": "NO ESCAPE",
+  "kind": "static",
+  "printings": [
+   "13-195",
+   "13-8-PD1"
+  ],
+  "group": "no-check | static grant-ability",
+  "appReason": "a static grant-ability: no check for that effect yet",
+  "cardFile": "013/characters/195-maximus-relentless-stallion.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "GRANDDUKEADVISORTOTHEKING|YESYOURMAJESTY",
+  "card": "Grand Duke - Advisor to the King",
+  "ability": "YES, YOUR MAJESTY",
+  "kind": "static",
+  "printings": [
+   "2-9"
+  ],
+  "group": "not-built | filter/target or",
+  "appReason": "a or filter is not built by this slice",
+  "cardFile": "002/characters/009-grand-duke-advisor-to-the-king.i18n.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "KINGSSENSORCORE|SYMBOLOFROYALTY",
+  "card": "King's Sensor Core",
+  "ability": "SYMBOL OF ROYALTY",
+  "kind": "static",
+  "printings": [
+   "6-200"
+  ],
+  "group": "not-built | filter/target or",
+  "appReason": "a or filter is not built by this slice",
+  "cardFile": "006/items/200-kings-sensor-core.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "JUDYHOPPSALWAYSVIGILANT|GOTYOUNOW",
+  "card": "Judy Hopps - Always Vigilant",
+  "ability": "GOT YOU NOW",
+  "kind": "triggered",
+  "printings": [
+   "14-206",
+   "14-24"
+  ],
+  "group": "condition | cond banished",
+  "appReason": "played: a opposing probe in play; its condition is not met on the bare board (banished)",
+  "cardFile": "014/characters/024-judy-hopps-always-vigilant.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "ANGELANIGHTWARRIOR|SHADOWPOWER",
+  "card": "Angela - Night Warrior",
+  "ability": "SHADOW POWER",
+  "kind": "triggered",
+  "printings": [
+   "11-187"
+  ],
+  "group": "no-check | gain-keywords",
+  "appReason": "a gain-keywords step has no check yet",
+  "cardFile": "011/characters/187-angela-night-warrior.i18n.ts",
+  "existingTest": "no-active-test"
+ },
+ {
+  "key": "FREDGIANTSIZED|ILIKEWHERETHISISHEADING",
+  "card": "Fred - Giant-Sized",
+  "ability": "I LIKE WHERE THIS IS HEADING",
+  "kind": "triggered",
+  "printings": [
+   "8-98"
+  ],
+  "group": "no-check | reveal-until-match",
+  "appReason": "a reveal-until-match step has no check yet",
+  "cardFile": "008/characters/098-fred-giant-sized.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "BOPEEPCARINGSHEPHERD|SOMEBODYDOSOMETHING",
+  "card": "Bo Peep - Caring Shepherd",
+  "ability": "SOMEBODY DO SOMETHING!",
+  "kind": "static",
+  "printings": [
+   "12-13"
+  ],
+  "group": "not-built | filter/target attribute",
+  "appReason": "a attribute filter is not built by this slice",
+  "cardFile": "012/characters/013-bo-peep-caring-shepherd.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "THEMADRIGALFAMILYEVERYGENERATION|FAMILYBLESSINGS",
+  "card": "The Madrigal Family - Every Generation",
+  "ability": "FAMILY BLESSINGS",
+  "kind": "triggered",
+  "printings": [
+   "13-230",
+   "13-30"
+  ],
+  "group": "not-built | trigger remove-damage",
+  "appReason": "a whenever:remove-damage trigger on YOUR_CHARACTERS: not set up by this slice",
+  "cardFile": "013/characters/030-the-madrigal-family-every-generation.ts",
+  "existingTest": "test-unnamed"
+ }
+]

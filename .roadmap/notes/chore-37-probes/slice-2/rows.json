@@ -1,0 +1,933 @@
+[
+ {
+  "key": "ALADDINCREATEDBYTHEVINE|THEVINEPROVIDES",
+  "card": "Aladdin - Created by the Vine",
+  "ability": "THE VINE PROVIDES",
+  "kind": "triggered",
+  "printings": [
+   "13-177"
+  ],
+  "group": "other | other",
+  "appReason": "another of your characters quested: p1.deck 57->57; p1.discard 0->0; p1.hand[0].zone hand->hand; ...",
+  "cardFile": "013/characters/177-aladdin-created-by-the-vine.i18n.ts",
+  "existingTest": "no-active-test"
+ },
+ {
+  "key": "ANCESTRALGUITAR|FROMTHEHEART",
+  "card": "Ancestral Guitar",
+  "ability": "From the Heart",
+  "kind": "activated",
+  "printings": [
+   "14-207",
+   "14-31"
+  ],
+  "group": "other | other",
+  "appReason": "the ability was used: a singer-threshold modifier",
+  "cardFile": "014/items/031-ancestral-guitar.ts",
+  "existingTest": "probe-named"
+ },
+ {
+  "key": "BAYMAXGIANTROBOT|FUNCTIONALITYIMPROVED",
+  "card": "Baymax - Giant Robot",
+  "ability": "FUNCTIONALITY IMPROVED",
+  "kind": "triggered",
+  "printings": [
+   "7-104"
+  ],
+  "group": "other | other",
+  "appReason": "played: the printed steps change nothing on this board",
+  "cardFile": "007/characters/104-baymax-giant-robot.ts",
+  "existingTest": "probe-named"
+ },
+ {
+  "key": "BERNARDBRANDNEWAGENT|ILLCHECKITOUT",
+  "card": "Bernard - Brand-New Agent",
+  "ability": "I'LL CHECK IT OUT",
+  "kind": "triggered",
+  "printings": [
+   "3-2"
+  ],
+  "group": "other | other",
+  "appReason": "your turn ended: the turn passes after the effect, so a this-turn change or an exerted state cann...",
+  "cardFile": "003/characters/002-bernard-brand-new-agent.ts",
+  "existingTest": "probe-named"
+ },
+ {
+  "key": "BLINDINGCHEMBALL|DESTABILIZE",
+  "card": "Blinding Chem Ball",
+  "ability": "Destabilize",
+  "kind": "activated",
+  "printings": [
+   "14-166"
+  ],
+  "group": "other | other",
+  "appReason": "no effect to check",
+  "cardFile": "014/items/166-blinding-chem-ball.ts",
+  "existingTest": "probe-named"
+ },
+ {
+  "key": "CHIEFBOGOCALLINGTHESHOTS|MYJURISDICTION",
+  "card": "Chief Bogo - Calling the Shots",
+  "ability": "MY JURISDICTION",
+  "kind": "static",
+  "printings": [
+   "10-185"
+  ],
+  "group": "other | other",
+  "appReason": "it is challenged: the control takes no damage either",
+  "cardFile": "010/characters/185-chief-bogo-calling-the-shots.i18n.ts",
+  "existingTest": "no-active-test"
+ },
+ {
+  "key": "CLARABELLENEWSREPORTER|BREAKINGSTORY",
+  "card": "Clarabelle - News Reporter",
+  "ability": "BREAKING STORY",
+  "kind": "static",
+  "printings": [
+   "7-153"
+  ],
+  "group": "other | other",
+  "appReason": "a friendly probe strength 7 (with 1 matching characters), and the same on the bare board, which m...",
+  "cardFile": "007/characters/153-clarabelle-news-reporter.ts",
+  "existingTest": "probe-named"
+ },
+ {
+  "key": "DARKWINGSCHAIRSET|SUDDENSPIN",
+  "card": "Darkwing's Chair Set",
+  "ability": "SUDDEN SPIN",
+  "kind": "activated",
+  "printings": [
+   "11-168"
+  ],
+  "group": "other | other",
+  "appReason": "the ability was used: an amount another card's name replaces",
+  "cardFile": "011/items/168-darkwings-chair-set.ts",
+  "existingTest": "probe-named"
+ },
+ {
+  "key": "ELSAICESURFER|THATSNOBLIZZARD",
+  "card": "Elsa - Ice Surfer",
+  "ability": "THAT'S NO BLIZZARD",
+  "kind": "triggered",
+  "printings": [
+   "1-109"
+  ],
+  "group": "other | other",
+  "appReason": "another matching card was played: p1.play[0].exerted true->true; p1.play[0].restrictions ->; its ...",
+  "cardFile": "001/characters/109-elsa-ice-surfer.i18n.ts",
+  "existingTest": "no-active-test"
+ },
+ {
+  "key": "FIREFLYSWARM|action#1",
+  "card": "Firefly Swarm",
+  "ability": "action:choice",
+  "kind": "action",
+  "printings": [
+   "12-130"
+  ],
+  "group": "other | other",
+  "appReason": "option 1: pass, the action was played: p2.discard 0->1; p2.play[0].zone play->discard | option 2:...",
+  "cardFile": "012/actions/130-firefly-swarm.ts",
+  "existingTest": "probe-single"
+ },
+ {
+  "key": "GANTUEXPERIENCEDENFORCER|CLOSEALLCHANNELS",
+  "card": "Gantu - Experienced Enforcer",
+  "ability": "CLOSE ALL CHANNELS",
+  "kind": "triggered",
+  "printings": [
+   "7-199"
+  ],
+  "group": "other | other",
+  "appReason": "played: p2.play[0].restrictions ->cant-sing as printed, and a change no step accounts for: p1.han...",
+  "cardFile": "007/characters/199-gantu-experienced-enforcer.ts",
+  "existingTest": "probe-named"
+ },
+ {
+  "key": "GLEAN|action#1",
+  "card": "Glean",
+  "ability": "action:sequence",
+  "kind": "action",
+  "printings": [
+   "4-163"
+  ],
+  "group": "other | other",
+  "appReason": "the action was played: a gain-lore target the check does not count (\"CARD_OWNER\")",
+  "cardFile": "004/actions/163-glean.ts",
+  "existingTest": "probe-single"
+ },
+ {
+  "key": "HAMISHHUBERTHARRISMAKINGMISCHIEF|CLEVERTRAP",
+  "card": "Hamish, Hubert & Harris - Making Mischief",
+  "ability": "CLEVER TRAP",
+  "kind": "triggered",
+  "printings": [
+   "12-50"
+  ],
+  "group": "other | other",
+  "appReason": "your turn ended: the turn already passes, so their next turn is not reached",
+  "cardFile": "012/characters/050-hamish-hubert-harris-making-mischief.ts",
+  "existingTest": "probe-named"
+ },
+ {
+  "key": "HEIHEINOTSOTRICKYCHICKEN|EATANYTHING",
+  "card": "HeiHei - Not-So-Tricky Chicken",
+  "ability": "EAT ANYTHING",
+  "kind": "triggered",
+  "printings": [
+   "6-146"
+  ],
+  "group": "other | other",
+  "appReason": "played: the turn passes after the effect, so a this-turn change or an exerted state cannot be read",
+  "cardFile": "006/characters/146-heihei-not-so-tricky-chicken.ts",
+  "existingTest": "probe-named"
+ },
+ {
+  "key": "JUDYHOPPSRESOURCEFULRABBIT|NEEDSOMEHELP",
+  "card": "Judy Hopps - Resourceful Rabbit",
+  "ability": "NEED SOME HELP?",
+  "kind": "triggered",
+  "printings": [
+   "6-15"
+  ],
+  "group": "other | other",
+  "appReason": "your turn ended: the turn passes after the effect, so a this-turn change or an exerted state cann...",
+  "cardFile": "006/characters/015-judy-hopps-resourceful-rabbit.ts",
+  "existingTest": "probe-named"
+ },
+ {
+  "key": "LADYTREMAINESCORNFULSNOB|HARSHCRITIQUE",
+  "card": "Lady Tremaine - Scornful Snob",
+  "ability": "HARSH CRITIQUE",
+  "kind": "static",
+  "printings": [
+   "14-126"
+  ],
+  "group": "other | other",
+  "appReason": "other cards entering with damage ({\"selector\":\"all\",\"count\":\"all\",\"owner\":\"opponent\",\"zones\":[) a...",
+  "cardFile": "014/characters/126-lady-tremaine-scornful-snob.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "LUCIFERCUNNINGCAT|MOUSECATCHER",
+  "card": "Lucifer - Cunning Cat",
+  "ability": "MOUSE CATCHER",
+  "kind": "triggered",
+  "printings": [
+   "2-85"
+  ],
+  "group": "other | other",
+  "appReason": "option 1: pass, played: p2.hand 2->0; p2.discard 0->2 | option 2: inconclusive, a discard with fi...",
+  "cardFile": "002/characters/085-lucifer-cunning-cat.ts",
+  "existingTest": "probe-single"
+ },
+ {
+  "key": "MADAMMIMPURPLEDRAGON|IWINIWIN",
+  "card": "Madam Mim - Purple Dragon",
+  "ability": "I WIN, I WIN!",
+  "kind": "triggered",
+  "printings": [
+   "2-208"
+  ],
+  "group": "other | other",
+  "appReason": "option 1: pass, played: p1.discard 0->1; p1.hand[0].zone play->discard | option 2: inconclusive, ...",
+  "cardFile": "002/characters/047-madam-mim-purple-dragon.ts",
+  "existingTest": "probe-named"
+ },
+ {
+  "key": "MADAMMIMPURPLEDRAGON|IWINIWIN@2-47",
+  "card": "Madam Mim - Purple Dragon",
+  "ability": "I WIN, I WIN!",
+  "kind": "triggered",
+  "printings": [
+   "2-47"
+  ],
+  "group": "other | other",
+  "appReason": "option 1: pass, played: p1.discard 0->1; p1.hand[0].zone play->discard | option 2: inconclusive, ...",
+  "cardFile": "002/characters/047-madam-mim-purple-dragon.ts",
+  "existingTest": "probe-named"
+ },
+ {
+  "key": "MAXIMUSTEAMCHAMPION|ROYALLYBIGREWARDS",
+  "card": "Maximus - Team Champion",
+  "ability": "ROYALLY BIG REWARDS",
+  "kind": "triggered",
+  "printings": [
+   "5-105"
+  ],
+  "group": "other | other",
+  "appReason": "your turn ended: p1.lore 0->2 (printed p1.lore 0->5); with 1 matching characters on the board it ...",
+  "cardFile": "005/characters/105-maximus-team-champion.ts",
+  "existingTest": "probe-named"
+ },
+ {
+  "key": "MEEKOSKITTISHSCROUNGER|BOTTOMLESSPIT",
+  "card": "Meeko - Skittish Scrounger",
+  "ability": "BOTTOMLESS PIT",
+  "kind": "triggered",
+  "printings": [
+   "11-46"
+  ],
+  "group": "other | other",
+  "appReason": "option 1: inconclusive, your turn ended: p1.hand 1->1; p1.discard 0->0; p1.hand[0].zone hand->han...",
+  "cardFile": "011/characters/046-meeko-skittish-scrounger.ts",
+  "existingTest": "probe-named"
+ },
+ {
+  "key": "MEGARACAPTIVATINGCYNIC|SHADYDEAL",
+  "card": "Megara - Captivating Cynic",
+  "ability": "SHADY DEAL",
+  "kind": "triggered",
+  "printings": [
+   "4-79"
+  ],
+  "group": "other | other",
+  "appReason": "option 1: pass, played: p1.hand 1->0; p1.discard 0->1; p1.hand[1].zone hand->discard | option 2: ...",
+  "cardFile": "004/characters/079-megara-captivating-cynic.ts",
+  "existingTest": "probe-single"
+ },
+ {
+  "key": "MEILINLEELEADVOCALIST|keyword:Singer",
+  "card": "Meilin Lee - Lead Vocalist",
+  "ability": "keyword:Singer",
+  "kind": "keyword",
+  "printings": [
+   "13-10-P4",
+   "13-7"
+  ],
+  "group": "other | other",
+  "appReason": "its own text restricts its singing; the plain-song check does not apply",
+  "cardFile": "013/characters/007-meilin-lee-lead-vocalist.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "MICKEYMOUSEMINNIEMOUSEADVENTURINGDUO|keyword:Shift",
+  "card": "Mickey Mouse & Minnie Mouse - Adventuring Duo",
+  "ability": "keyword:Shift",
+  "kind": "keyword",
+  "printings": [
+   "13-238"
+  ],
+  "group": "other | other",
+  "appReason": "it shifts onto 2 characters at once; a scenario SHIFT names one",
+  "cardFile": "013/characters/099-mickey-mouse-minnie-mouse-adventuring-duo.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "MICKEYMOUSEMINNIEMOUSEADVENTURINGDUO|keyword:Shift@13-99",
+  "card": "Mickey Mouse & Minnie Mouse - Adventuring Duo",
+  "ability": "keyword:Shift",
+  "kind": "keyword",
+  "printings": [
+   "13-99"
+  ],
+  "group": "other | other",
+  "appReason": "it shifts onto 2 characters at once; a scenario SHIFT names one",
+  "cardFile": "013/characters/099-mickey-mouse-minnie-mouse-adventuring-duo.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "MRLITWAKARCADEOWNER|THEGANGSALLHERE",
+  "card": "Mr. Litwak - Arcade Owner",
+  "ability": "THE GANG’S ALL HERE",
+  "kind": "triggered",
+  "printings": [
+   "6-24"
+  ],
+  "group": "other | other",
+  "appReason": "another of your characters was played: p1.play[0].exerted true->false as printed, and a change no...",
+  "cardFile": "006/characters/024-mr-litwak-arcade-owner.ts",
+  "existingTest": "probe-named"
+ },
+ {
+  "key": "MYSTICALROSE|DISPELTHEENTANGLEMENT",
+  "card": "Mystical Rose",
+  "ability": "DISPEL THE ENTANGLEMENT",
+  "kind": "activated",
+  "printings": [
+   "4-64"
+  ],
+  "group": "other | other",
+  "appReason": "the ability was used: p1.play[2].damage 3->0; p2.play[0].lore 3->5; p2.play[1].damage 0->3; with ...",
+  "cardFile": "004/items/064-mystical-rose.ts",
+  "existingTest": "probe-single"
+ },
+ {
+  "key": "NAMAARISINGLEMINDEDRIVAL|STRATEGICEDGE",
+  "card": "Namaari - Single-Minded Rival",
+  "ability": "STRATEGIC EDGE",
+  "kind": "triggered",
+  "printings": [
+   "8-198"
+  ],
+  "group": "other | other",
+  "appReason": "played: p1.deck 53->52; p1.discard 0->1; p1.hand[1].zone hand->discard as printed, and a change n...",
+  "cardFile": "008/characters/198-namaari-single-minded-rival.ts",
+  "existingTest": "probe-named"
+ },
+ {
+  "key": "NAMAARISINGLEMINDEDRIVAL|STRATEGICEDGE#2",
+  "card": "Namaari - Single-Minded Rival",
+  "ability": "STRATEGIC EDGE",
+  "kind": "triggered",
+  "printings": [
+   "8-198"
+  ],
+  "group": "other | other",
+  "appReason": "your turn started: p1.deck 57->56; p1.discard 0->1; p1.hand[0].zone hand->discard as printed, and...",
+  "cardFile": "008/characters/198-namaari-single-minded-rival.ts",
+  "existingTest": "probe-named"
+ },
+ {
+  "key": "NAVEENSUKULELE|MAKEITSING1",
+  "card": "Naveen's Ukulele",
+  "ability": "MAKE IT SING 1",
+  "kind": "activated",
+  "printings": [
+   "6-31"
+  ],
+  "group": "other | other",
+  "appReason": "a singer-threshold modifier",
+  "cardFile": "006/items/031-naveens-ukulele.ts",
+  "existingTest": "probe-named"
+ },
+ {
+  "key": "OHANAMEANSFAMILY|action#1",
+  "card": "Ohana Means Family",
+  "ability": "action:sequence",
+  "kind": "action",
+  "printings": [
+   "11-224"
+  ],
+  "group": "other | other",
+  "appReason": "the action was played: invalid",
+  "cardFile": "011/actions/224-ohana-means-family-enchanted.i18n.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "OHANAMEANSFAMILY|action#1@11-32",
+  "card": "Ohana Means Family",
+  "ability": "action:sequence",
+  "kind": "action",
+  "printings": [
+   "11-32"
+  ],
+  "group": "other | other",
+  "appReason": "the action was played: invalid",
+  "cardFile": "011/actions/224-ohana-means-family-enchanted.i18n.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "PROTOTYPECHEMBALL|DESTABILIZE",
+  "card": "Prototype Chem Ball",
+  "ability": "Destabilize",
+  "kind": "activated",
+  "printings": [
+   "14-167"
+  ],
+  "group": "other | other",
+  "appReason": "no effect to check",
+  "cardFile": "014/items/167-prototype-chem-ball.ts",
+  "existingTest": "probe-named"
+ },
+ {
+  "key": "REDALERT|action#1",
+  "card": "Red Alert",
+  "ability": "action:sequence",
+  "kind": "action",
+  "printings": [
+   "13-135"
+  ],
+  "group": "other | other",
+  "appReason": "the action was played: p2.discard 0->1; p2.play[0].zone play->discard as printed, and a change no...",
+  "cardFile": "013/actions/135-red-alert.i18n.ts",
+  "existingTest": "no-active-test"
+ },
+ {
+  "key": "RIVERAFAMILYPHOTO|HONORTHEPAST",
+  "card": "Rivera Family Photo",
+  "ability": "Honor the Past",
+  "kind": "activated",
+  "printings": [
+   "14-132"
+  ],
+  "group": "other | other",
+  "appReason": "option 1: pass, the ability was used: p1.deck 58->56; p1.discard 0->2 | option 2: inconclusive, a...",
+  "cardFile": "014/items/132-rivera-family-photo.ts",
+  "existingTest": "probe-named"
+ },
+ {
+  "key": "SECONDSTARTOTHERIGHT|action#1",
+  "card": "Second Star to the Right",
+  "ability": "action:draw",
+  "kind": "action",
+  "printings": [
+   "4-210",
+   "4-61",
+   "9-60"
+  ],
+  "group": "other | other",
+  "appReason": "a target the check does not count (\"CHOSEN_PLAYER\")",
+  "cardFile": "004/actions/061-second-star-to-the-right.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "SIMBAPRIDEPROTECTOR|UNDERSTANDTHEBALANCE",
+  "card": "Simba - Pride Protector",
+  "ability": "UNDERSTAND THE BALANCE",
+  "kind": "triggered",
+  "printings": [
+   "6-20",
+   "6-4-C2",
+   "6-8-C2"
+  ],
+  "group": "other | other",
+  "appReason": "your turn ended: the turn passes after the effect, so a this-turn change or an exerted state cann...",
+  "cardFile": "006/characters/020-simba-pride-protector.ts",
+  "existingTest": "probe-named"
+ },
+ {
+  "key": "SNOWBALLFIGHT|action#1",
+  "card": "Snowball Fight",
+  "ability": "action:sequence",
+  "kind": "action",
+  "printings": [
+   "11-95"
+  ],
+  "group": "other | other",
+  "appReason": "the action was played: p1.lore 0->1; p2.hand 1->0; p2.discard 0->1; p2.hand[0].zone hand->discard...",
+  "cardFile": "011/actions/095-snowball-fight.ts",
+  "existingTest": "probe-single"
+ },
+ {
+  "key": "THELAMP|GOODOREVIL",
+  "card": "The Lamp",
+  "ability": "GOOD OR EVIL",
+  "kind": "activated",
+  "printings": [
+   "3-64"
+  ],
+  "group": "other | other",
+  "appReason": "no effect to check",
+  "cardFile": "003/items/064-the-lamp.ts",
+  "existingTest": "probe-named"
+ },
+ {
+  "key": "THEQUEENCOMMANDINGPRESENCE|WHOISTHEFAIREST",
+  "card": "The Queen - Commanding Presence",
+  "ability": "WHO IS THE FAIREST?",
+  "kind": "triggered",
+  "printings": [
+   "2-26"
+  ],
+  "group": "other | other",
+  "appReason": "quested: the printed steps change nothing on this board",
+  "cardFile": "002/characters/026-the-queen-commanding-presence.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "WASABIMETHODICALENGINEER|BLADESOFFURY",
+  "card": "Wasabi - Methodical Engineer",
+  "ability": "BLADES OF FURY",
+  "kind": "triggered",
+  "printings": [
+   "6-13-P2",
+   "6-149"
+  ],
+  "group": "other | other",
+  "appReason": "played: a gain-lore target the check does not count (\"CARD_OWNER\")",
+  "cardFile": "006/characters/149-wasabi-methodical-engineer.ts",
+  "existingTest": "probe-named"
+ },
+ {
+  "key": "WECOULDBEIMMORTALS|YOURINVENTOR",
+  "card": "We Could Be Immortals",
+  "ability": "Your Inventor",
+  "kind": "action",
+  "printings": [
+   "6-162"
+  ],
+  "group": "other | other",
+  "appReason": "this card into the inkwell with the card not in play",
+  "cardFile": "006/actions/219-we-could-be-immortals-enchanted.ts",
+  "existingTest": "probe-named"
+ },
+ {
+  "key": "WECOULDBEIMMORTALS|YOURINVENTOR@6-219",
+  "card": "We Could Be Immortals",
+  "ability": "Your Inventor",
+  "kind": "action",
+  "printings": [
+   "6-219"
+  ],
+  "group": "other | other",
+  "appReason": "this card into the inkwell with the card not in play",
+  "cardFile": "006/actions/219-we-could-be-immortals-enchanted.ts",
+  "existingTest": "probe-named"
+ },
+ {
+  "key": "WRONGLEVER|action#1",
+  "card": "Wrong Lever!",
+  "ability": "action:choice",
+  "kind": "action",
+  "printings": [
+   "8-116"
+  ],
+  "group": "other | other",
+  "appReason": "option 1: pass, the action was played: p2.hand 0->1; p2.play[0].zone play->hand | option 2: incon...",
+  "cardFile": "008/actions/116-wrong-lever.i18n.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "WRONGLEVER|action#1@8-216",
+  "card": "Wrong Lever!",
+  "ability": "action:choice",
+  "kind": "action",
+  "printings": [
+   "8-216"
+  ],
+  "group": "other | other",
+  "appReason": "option 1: pass, the action was played: p2.hand 0->1; p2.play[0].zone play->hand | option 2: incon...",
+  "cardFile": "008/actions/116-wrong-lever.i18n.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "CHERNABOGEVILDOER|SUMMONTHESPIRITS",
+  "card": "Chernabog - Evildoer",
+  "ability": "SUMMON THE SPIRITS",
+  "kind": "triggered",
+  "printings": [
+   "3-205"
+  ],
+  "group": "no-check | shuffle-into-deck",
+  "appReason": "a shuffle-into-deck step has no check yet",
+  "cardFile": "003/characters/205-chernabog-evildoer-enchanted.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "CHERNABOGEVILDOER|SUMMONTHESPIRITS@3-3",
+  "card": "Chernabog - Evildoer",
+  "ability": "SUMMON THE SPIRITS",
+  "kind": "triggered",
+  "printings": [
+   "3-3"
+  ],
+  "group": "no-check | shuffle-into-deck",
+  "appReason": "a shuffle-into-deck step has no check yet",
+  "cardFile": "003/characters/205-chernabog-evildoer-enchanted.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "LETSGETDANGEROUS|action#1",
+  "card": "Let's Get Dangerous",
+  "ability": "action:sequence",
+  "kind": "action",
+  "printings": [
+   "11-198"
+  ],
+  "group": "no-check | shuffle-into-deck",
+  "appReason": "a shuffle-into-deck step has no check yet",
+  "cardFile": "011/actions/198-lets-get-dangerous.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "LETSGETDANGEROUS|action#1@11-240",
+  "card": "Let's Get Dangerous",
+  "ability": "action:sequence",
+  "kind": "action",
+  "printings": [
+   "11-240"
+  ],
+  "group": "no-check | shuffle-into-deck",
+  "appReason": "a shuffle-into-deck step has no check yet",
+  "cardFile": "011/actions/198-lets-get-dangerous.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "YOUREWELCOME|action#1",
+  "card": "You're Welcome",
+  "ability": "action:sequence",
+  "kind": "action",
+  "printings": [
+   "5-213"
+  ],
+  "group": "no-check | shuffle-into-deck",
+  "appReason": "a shuffle-into-deck step has no check yet",
+  "cardFile": "005/actions/213-youre-welcome-enchanted.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "YOUREWELCOME|action#1@5-96",
+  "card": "You're Welcome",
+  "ability": "action:sequence",
+  "kind": "action",
+  "printings": [
+   "5-96"
+  ],
+  "group": "no-check | shuffle-into-deck",
+  "appReason": "a shuffle-into-deck step has no check yet",
+  "cardFile": "005/actions/213-youre-welcome-enchanted.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "YZMASCARYBEYONDALLREASON|CRUELIRONY",
+  "card": "Yzma - Scary Beyond All Reason",
+  "ability": "CRUEL IRONY",
+  "kind": "triggered",
+  "printings": [
+   "2-60"
+  ],
+  "group": "no-check | shuffle-into-deck",
+  "appReason": "a shuffle-into-deck step has no check yet",
+  "cardFile": "002/characters/060-yzma-scary-beyond-all-reason.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "BUNCHOFBALLOONS|FLOATAWAY",
+  "card": "Bunch of Balloons",
+  "ability": "FLOAT AWAY",
+  "kind": "triggered",
+  "printings": [
+   "13-140"
+  ],
+  "group": "not-built | filter/target location",
+  "appReason": "a location target is not aimed by this slice",
+  "cardFile": "013/items/140-bunch-of-balloons.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "FATCATCRIMINALBUSINESSMAN|WORTHYINVESTMENT",
+  "card": "Fat Cat - Criminal Businessman",
+  "ability": "WORTHY INVESTMENT",
+  "kind": "static",
+  "printings": [
+   "12-187"
+  ],
+  "group": "not-built | filter/target location",
+  "appReason": "a location target is not built by this slice",
+  "cardFile": "012/characters/187-fat-cat-criminal-businessman.i18n.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "FREEZETHEVINE|action#1",
+  "card": "Freeze the Vine",
+  "ability": "action:sequence",
+  "kind": "action",
+  "printings": [
+   "11-231"
+  ],
+  "group": "not-built | filter/target location",
+  "appReason": "a location target is not aimed by this slice",
+  "cardFile": "011/actions/096-freeze-the-vine.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "FREEZETHEVINE|action#1@11-96",
+  "card": "Freeze the Vine",
+  "ability": "action:sequence",
+  "kind": "action",
+  "printings": [
+   "11-96"
+  ],
+  "group": "not-built | filter/target location",
+  "appReason": "a location target is not aimed by this slice",
+  "cardFile": "011/actions/096-freeze-the-vine.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "LAUNCHPADHIDEOUTDEFENDER|STANDGUARD",
+  "card": "Launchpad - Hideout Defender",
+  "ability": "STAND GUARD",
+  "kind": "static",
+  "printings": [
+   "11-172"
+  ],
+  "group": "not-built | filter/target location",
+  "appReason": "a location target is not built by this slice",
+  "cardFile": "011/characters/172-launchpad-hideout-defender.i18n.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "IMNEVERNOTBYYOURSIDE|action#1",
+  "card": "I'm Never Not by Your Side",
+  "ability": "action:sequence",
+  "kind": "action",
+  "printings": [
+   "13-33"
+  ],
+  "group": "computed | computed for-each",
+  "appReason": "the action was played: a computed amount ({\"type\":\"for-each\",\"counter\":{\"type\":\"damage-removed\"}})",
+  "cardFile": "013/actions/033-im-never-not-by-your-side.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "ROYALTANTRUM|action#1",
+  "card": "Royal Tantrum",
+  "ability": "action:sequence",
+  "kind": "action",
+  "printings": [
+   "5-161"
+  ],
+  "group": "computed | computed for-each",
+  "appReason": "the action was played: a computed amount ({\"type\":\"for-each\",\"counter\":{\"type\":\"banished-this-way...",
+  "cardFile": "005/actions/161-royal-tantrum.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "ROYALTANTRUM|action#1@5-219",
+  "card": "Royal Tantrum",
+  "ability": "action:sequence",
+  "kind": "action",
+  "printings": [
+   "5-219"
+  ],
+  "group": "computed | computed for-each",
+  "appReason": "the action was played: a computed amount ({\"type\":\"for-each\",\"counter\":{\"type\":\"banished-this-way...",
+  "cardFile": "005/actions/161-royal-tantrum.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "MULANRESOURCEFULRECRUIT|RIGOROUSTRAINING",
+  "card": "Mulan - Resourceful Recruit",
+  "ability": "RIGOROUS TRAINING",
+  "kind": "triggered",
+  "printings": [
+   "11-229"
+  ],
+  "group": "computed | computed clamp",
+  "appReason": "a computed amount ({\"type\":\"clamp\",\"value\":{\"type\":\"strength-of\",\"target\":{\"ref)",
+  "cardFile": "011/characters/069-mulan-resourceful-recruit.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "MULANRESOURCEFULRECRUIT|RIGOROUSTRAINING@11-69",
+  "card": "Mulan - Resourceful Recruit",
+  "ability": "RIGOROUS TRAINING",
+  "kind": "triggered",
+  "printings": [
+   "11-69"
+  ],
+  "group": "computed | computed clamp",
+  "appReason": "a computed amount ({\"type\":\"clamp\",\"value\":{\"type\":\"strength-of\",\"target\":{\"ref)",
+  "cardFile": "011/characters/069-mulan-resourceful-recruit.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "FANTASTICALANDMAGICAL|action#1",
+  "card": "Fantastical and Magical",
+  "ability": "action:for-each",
+  "kind": "action",
+  "printings": [
+   "8-212"
+  ],
+  "group": "no-check | for-each",
+  "appReason": "a for-each step has no check yet",
+  "cardFile": "008/actions/079-fantastical-and-magical.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "FANTASTICALANDMAGICAL|action#1@8-79",
+  "card": "Fantastical and Magical",
+  "ability": "action:for-each",
+  "kind": "action",
+  "printings": [
+   "8-79"
+  ],
+  "group": "no-check | for-each",
+  "appReason": "a for-each step has no check yet",
+  "cardFile": "008/actions/079-fantastical-and-magical.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "DONALDDUCKFLUSTEREDSORCERER|OBFUSCATE",
+  "card": "Donald Duck - Flustered Sorcerer",
+  "ability": "OBFUSCATE!",
+  "kind": "static",
+  "printings": [
+   "7-209"
+  ],
+  "group": "no-check | static win-condition-modification",
+  "appReason": "a static win-condition-modification: no check for that effect yet",
+  "cardFile": "007/characters/073-donald-duck-flustered-sorcerer.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "DONALDDUCKFLUSTEREDSORCERER|OBFUSCATE@7-73",
+  "card": "Donald Duck - Flustered Sorcerer",
+  "ability": "OBFUSCATE!",
+  "kind": "static",
+  "printings": [
+   "7-73"
+  ],
+  "group": "no-check | static win-condition-modification",
+  "appReason": "a static win-condition-modification: no check for that effect yet",
+  "cardFile": "007/characters/073-donald-duck-flustered-sorcerer.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "TRAMPSTREETSMARTDOG|HOWSPICKINGS",
+  "card": "Tramp - Street-Smart Dog",
+  "ability": "HOW'S PICKINGS?",
+  "kind": "triggered",
+  "printings": [
+   "7-10"
+  ],
+  "group": "computed | computed",
+  "appReason": "a computed discard amount",
+  "cardFile": "007/characters/010-tramp-street-smart-dog.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "THECLAW|THECLAWCHOOSES",
+  "card": "The Claw",
+  "ability": "THE CLAW CHOOSES",
+  "kind": "activated",
+  "printings": [
+   "12-99"
+  ],
+  "group": "cost | cost banishCharacter",
+  "appReason": "an activation cost the check does not pay (banishCharacter)",
+  "cardFile": "012/items/099-the-claw.i18n.ts",
+  "existingTest": "no-active-test"
+ },
+ {
+  "key": "LAUGHCANISTER|COPYCAT",
+  "card": "Laugh Canister",
+  "ability": "COPYCAT",
+  "kind": "activated",
+  "printings": [
+   "13-172"
+  ],
+  "group": "no-check | optional",
+  "appReason": "a optional step has no check yet",
+  "cardFile": "013/items/172-laugh-canister.i18n.ts",
+  "existingTest": "no-active-test"
+ },
+ {
+  "key": "FLASHEFFICIENTCLERK|TAKEYOURTIME",
+  "card": "Flash - Efficient Clerk",
+  "ability": "Take... Your... Time",
+  "kind": "static",
+  "printings": [
+   "14-171",
+   "14-222"
+  ],
+  "group": "no-check | static lose-keyword",
+  "appReason": "a static lose-keyword: no check for that effect yet",
+  "cardFile": "014/characters/171-flash-efficient-clerk.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "LADYTREMAINESCORNFULSNOB|DELICATESENSIBILITIES",
+  "card": "Lady Tremaine - Scornful Snob",
+  "ability": "DELICATE SENSIBILITIES",
+  "kind": "triggered",
+  "printings": [
+   "14-126"
+  ],
+  "group": "not-built | filter/target self",
+  "appReason": "a self target is not aimed by this slice",
+  "cardFile": "014/characters/126-lady-tremaine-scornful-snob.ts",
+  "existingTest": "test-unnamed"
+ }
+]
