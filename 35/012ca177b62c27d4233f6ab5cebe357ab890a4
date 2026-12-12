@@ -1,0 +1,24 @@
+.roadmap/plans/076-lorcana-resolving-desperate-plan-s-discard-any-number-choice-with-no-cards-re-creates-the-choice-forever-fuzz-4-games.md
+  s_974bba26ab7d92::t_6b38958a7c259e 53-56
+.roadmap/plans/075-test-the-engine-paths-the-app-depends-on-that-no-suite-runs-save-restore-2-replay-5-view-filter-0-and-the-678-card.md
+  s_974bba26ab7d92::t_ed925786c4cb82 32-35
+.roadmap/notes/2026-12-11-pin-candidate-a95906d9b.md
+  s_974bba26ab7d92::t_2dfd28526f5c52 1-53,57-72
+  s_974bba26ab7d92::t_6f2bdcc90357a1 54-56
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "35012ca177b62c27d4233f6ab5cebe357ab890a4",
+  "prompts": {},
+  "sessions": {
+    "s_974bba26ab7d92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d62bc4a-e629-4e66-b92e-e28a60805a0d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
