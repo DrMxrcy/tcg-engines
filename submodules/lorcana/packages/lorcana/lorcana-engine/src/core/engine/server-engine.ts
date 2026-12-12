@@ -650,7 +650,10 @@ export class ServerEngine implements GameEngine {
 
     if (result.success) {
       this.notifyStateUpdate(this.runtime.getCurrentStateID());
-      return { success: true, result: { ...result, processedCommand: command, animations: [] } };
+      return {
+        success: true,
+        result: { ...result, undoable: false, processedCommand: command, animations: [] },
+      };
     }
 
     return { success: false, reason: result.error, code: result.errorCode };

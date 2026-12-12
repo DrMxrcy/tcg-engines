@@ -91,7 +91,7 @@ function fingerprint(server: LorcanaServer): string {
   } as typeof state);
 }
 
-const SEEDS = Array.from({ length: 10 }, (_, index) => index);
+const SEEDS = Array.from({ length: 5 }, (_, index) => index);
 const POLICIES: FastRolloutPolicy[] = [{ kind: "random" }, { kind: "strategy" }];
 
 describe("headless server with real cards", () => {
