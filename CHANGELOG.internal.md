@@ -46,10 +46,11 @@ _Full work log — every item, including internal/dev work. The curated public c
 - (pending) Lorcana: Closet Door Portal plays a revealed card of any cost for free (cost 6 or less not enforced)
 - (pending) Lorcana: a card put into the inkwell from play by an effect is not counted as inked this turn (Chicha - Dedicated Mother and "second card inked" checks)
 
-## v0.1.1 — 2026-12-11
+## v0.1.1 — (in progress)
 
 ### ✨ New
 - The app can simulate games forward much faster for its bot.
+- (pending) Lorcana: headless sim speedups for the app's CPU sim corpus (#1323) and swap gauntlet (#1326): headless option, reusable match template, per-game telemetry summary
 
 ### 🐛 Fixed
 - Hidden Trap and MegaBot let you pick one of their two effects again.
