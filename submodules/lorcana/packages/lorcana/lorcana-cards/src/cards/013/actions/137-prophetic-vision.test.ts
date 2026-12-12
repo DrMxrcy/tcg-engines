@@ -48,6 +48,38 @@ describe("Prophetic Vision", () => {
     expect(testEngine.asPlayerTwo().getLore(PLAYER_TWO)).toBe(2);
   });
 
+  it("leaves a revealed action on top and changes no lore when the free play is declined", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        hand: [propheticVision],
+        inkwell: propheticVision.cost,
+        deck: [revealedAction],
+      },
+      {
+        startingLore: {
+          [PLAYER_ONE]: 0,
+          [PLAYER_TWO]: 2,
+        },
+      },
+    );
+
+    expect(testEngine.asPlayerOne().playCard(propheticVision)).toBeSuccessfulCommand();
+    expect(
+      testEngine.asPlayerOne().resolveNextPending({
+        resolveOptional: false,
+      }),
+    ).toBeSuccessfulCommand();
+
+    // CR 6.1.4: declining the "may" performs no part of that sentence, and
+    // "Otherwise" only applies when the revealed card is not an action.
+    expect(testEngine.asPlayerOne().getCardZone(revealedAction)).toBe("deck");
+    expect(testEngine.getCardInstanceIdsInZone("deck", PLAYER_ONE).at(-1)).toBe(
+      testEngine.findCardInstanceId(revealedAction, "deck", PLAYER_ONE),
+    );
+    expect(testEngine.asPlayerOne().getLore(PLAYER_ONE)).toBe(0);
+    expect(testEngine.asPlayerTwo().getLore(PLAYER_TWO)).toBe(2);
+  });
+
   it("puts a non-action on the bottom, makes each opponent lose 1 lore, and gains 1 lore", () => {
     const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
       {

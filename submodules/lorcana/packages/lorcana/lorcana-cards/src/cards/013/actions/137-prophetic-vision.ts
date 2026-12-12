@@ -56,33 +56,33 @@ export const propheticVision: ActionCard = {
                 },
                 optional: true,
               },
+              {
+                condition: {
+                  type: "not",
+                  condition: {
+                    type: "revealed-is-card-type",
+                    cardType: "action",
+                  },
+                },
+                destination: {
+                  zone: "deck-bottom",
+                },
+                sideEffects: [
+                  {
+                    type: "lose-lore",
+                    amount: 1,
+                    target: "EACH_OPPONENT",
+                  },
+                  {
+                    type: "gain-lore",
+                    amount: 1,
+                    target: "CONTROLLER",
+                  },
+                ],
+              },
             ],
             fallback: {
-              zone: "deck-bottom",
-            },
-          },
-          {
-            type: "conditional",
-            condition: {
-              type: "not",
-              condition: {
-                type: "if-you-do",
-              },
-            },
-            then: {
-              type: "sequence",
-              steps: [
-                {
-                  type: "lose-lore",
-                  amount: 1,
-                  target: "EACH_OPPONENT",
-                },
-                {
-                  type: "gain-lore",
-                  amount: 1,
-                  target: "CONTROLLER",
-                },
-              ],
+              zone: "deck-top",
             },
           },
         ],
