@@ -19,6 +19,7 @@ import {
   CANONICAL_PLAYER_ONE,
   CANONICAL_PLAYER_TWO,
   LorcanaMultiplayerTestEngine,
+  createMockAction,
   createMockCharacter,
   createMockLocation,
 } from "../../testing";
@@ -88,6 +89,35 @@ describe("checkLoreWinCondition (§1.8.1.1)", () => {
     expect(result).toBeDefined();
     expect(result!.winner).toBe(PLAYER_TWO);
     expect(result!.loreToWin).toBe(20);
+  });
+
+  // §1.8.4: results across players occur in turn order, starting from the
+  // active player (Archazia's Island set notes, Donald Duck – Flustered
+  // Sorcerer: "whichever is first in turn order starting from the active
+  // player would be the winner").
+  it("picks the active player when several players reach the lore goal at once (§1.8.4)", () => {
+    const G = { lore: { [PLAYER_ONE]: 20, [PLAYER_TWO]: 20 }, loreToWin: undefined };
+    const playerIds = [PLAYER_ONE, PLAYER_TWO];
+
+    expect(checkLoreWinCondition(G, { activePlayerId: PLAYER_TWO, playerIds })!.winner).toBe(
+      PLAYER_TWO,
+    );
+    expect(checkLoreWinCondition(G, { activePlayerId: PLAYER_ONE, playerIds })!.winner).toBe(
+      PLAYER_ONE,
+    );
+  });
+
+  it("follows turn order from the active player in a multiplayer tie (§1.8.4)", () => {
+    const PLAYER_THREE = "player_three" as PlayerId;
+    const G = {
+      lore: { [PLAYER_ONE]: 20, [PLAYER_TWO]: 5, [PLAYER_THREE]: 20 },
+      loreToWin: undefined,
+    };
+    const result = checkLoreWinCondition(G, {
+      activePlayerId: PLAYER_TWO,
+      playerIds: [PLAYER_ONE, PLAYER_TWO, PLAYER_THREE],
+    });
+    expect(result!.winner).toBe(PLAYER_THREE);
   });
 });
 
@@ -403,6 +433,33 @@ describe("Lore win condition integration (§1.8.1.1)", () => {
 
     expect(serverEngine.isGameOver()).toBe(false);
     expect(engine.getLore(PLAYER_ONE)).toBe(19);
+  });
+
+  it("the active player wins when one effect brings both players to 20 lore (§1.8.4)", () => {
+    const eachPlayerGains = createMockAction({
+      id: "gsc-each-player-gains-lore",
+      name: "Each Player Gains Lore",
+      cost: 1,
+      abilities: [
+        {
+          type: "action",
+          effect: { type: "gain-lore", amount: 1, target: "EACH_PLAYER" },
+        },
+      ],
+    });
+
+    engine = LorcanaMultiplayerTestEngine.createWithFixture(
+      { lore: 19, deck: 3 },
+      { lore: 19, hand: [eachPlayerGains], inkwell: 1, deck: 3 },
+    );
+
+    expect(engine.asLorcanaPlayerOne().passTurn().success).toBe(true);
+    expect(engine.asLorcanaPlayerTwo().playCard(eachPlayerGains).success).toBe(true);
+
+    expect(engine.getLore(PLAYER_ONE)).toBe(20);
+    expect(engine.getLore(PLAYER_TWO)).toBe(20);
+    expect(engine.asServer().isGameOver()).toBe(true);
+    expect(engine.asServer().getWinner()).toBe(PLAYER_TWO);
   });
 });
 
