@@ -1,0 +1,35 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/004/characters/016-mickey-mouse-musketeer-captain.test.ts
+  s_974bba26ab7d92::t_fbde444ed6c52f 2-7,10-41,64-97
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/004/characters/016-mickey-mouse-musketeer-captain.ts
+  s_974bba26ab7d92::t_3ef45c06f95370 62-73,75
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/008/characters/157-anna-trusting-sister.test.ts
+  s_974bba26ab7d92::t_3f497a9a195ac7 86-145
+  s_974bba26ab7d92::t_8c1537adfde531 85
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/008/characters/157-anna-trusting-sister.ts
+  s_974bba26ab7d92::t_ffd6c48f59906f 52-60
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/008/characters/cc1-005-anna-trusting-sister-promo.test.ts
+  s_974bba26ab7d92::t_fc9c9556eb59d6 1-64
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/008/characters/cc1-005-anna-trusting-sister-promo.ts
+  s_974bba26ab7d92::t_5d551d5461cdf5 53-61
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/004/characters/038-bruno-madrigal-out-of-the-shadows.ts
+  s_974bba26ab7d92::t_b5407363be9a1e 47-72
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/004/characters/038-bruno-madrigal-out-of-the-shadows.test.ts
+  s_974bba26ab7d92::t_7c2ce78263b5c7 49-51,54,83-90,94-125,127,153-155
+  s_974bba26ab7d92::t_f40689383a9801 126,128,160-162
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "946b0e72b2ddb666a9f2cfae9997192180e04ff2",
+  "prompts": {},
+  "sessions": {
+    "s_974bba26ab7d92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d62bc4a-e629-4e66-b92e-e28a60805a0d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
