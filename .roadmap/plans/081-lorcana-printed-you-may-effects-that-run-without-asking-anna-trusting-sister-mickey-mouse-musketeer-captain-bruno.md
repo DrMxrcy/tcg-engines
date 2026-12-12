@@ -3,7 +3,7 @@ id: 81
 title: Lorcana: printed "you may" effects that run without asking (Anna - Trusting Sister, Mickey Mouse - Musketeer Captain, Bruno Madrigal - Out of the Shadows's granted return)
 type: bug
 version: 0.1.2
-status: active
+status: done
 created: 2026-12-10
 ---
 
@@ -21,7 +21,9 @@ created: 2026-12-10
 
 ## ✅ Acceptance
 - **Passes when:** the repro steps above no longer reproduce the symptom
+  > accepted: 2026-12-12 2026-12-12 audit repro on ink/app 52dec9483: BUG-81 repros pass (or no repro entry), 0 regression
 - **Passes when:** the regression test fails on the old code and passes on the fix
+  > accepted: 2026-12-12 2026-12-12 BUG-81: regression test failed on upstream 6de59de1 and passes on the fix branch and on ink/app (b9a768136)
 - **Fails if:** Forest Duel, Magical Aid, Fairy Godmother - Mystic Armorer or Mother Gothel - Knows What's Best (mandatory returns) start asking, or the effects stop working when accepted
 
 ## 🛠️ Checklist
@@ -54,7 +56,8 @@ created: 2026-12-10
   > evidence: fix/lorcana-printed-may-effects-ask 946b0e72b: 16 pass / 0 fail; X10-3/X10-4 pass (X10-5 assertions encode the old behaviour, see ruling); tsc 0/0; vp fmt clean; verifier (sonnet) CONFIRMED (2026-12-12)
 - [x] Step 4: Full suites and check-types on hp; record before/after counts -> target: suite run
   > evidence: hp review 6de59de1+946b0e72b: engine 1371 pass / 2 fail, cards 10546 / 36 vs upstream 1371/2, 10537/36: 0 new failures; tsc 0/0 (2026-12-12)
-- [ ] Step 5: Cherry-pick (-x) onto the app stack and add to the next handoff note -> target: `.roadmap/notes/`
+- [x] Step 5: Cherry-pick (-x) onto the app stack and add to the next handoff note -> target: `.roadmap/notes/`
+  > evidence: cherry-picked as b9a768136; on ink/app 52dec9483 (pushed): stack suites engine 1504/1, cards 10966/7 vs fd9638fe8 1448/1, 10881/7: 0 new failures, tsc 0/0; audit repro 240 tests 218 pass 19 known-fail 0 regression; fuzz 1200 GATE PASS (concessions 47->46, same 9 action-limit seeds); handoff .roadmap/notes/2026-12-12-v0.1.2-pin-candidate-52dec9483.md (2026-12-12)
 
 ## ⚖️ Rulings
 

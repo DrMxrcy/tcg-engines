@@ -3,7 +3,7 @@ id: 65
 title: Lorcana: Namaari - Heir of Fang can choose herself for "another chosen character" (004-117)
 type: bug
 version: 0.1.2
-status: active
+status: done
 created: 2026-12-09
 ---
 
@@ -21,7 +21,9 @@ created: 2026-12-09
 
 ## ✅ Acceptance
 - **Passes when:** the repro steps above no longer reproduce the symptom
+  > accepted: 2026-12-12 2026-12-12 audit repro on ink/app 52dec9483: BUG-65 repros pass (or no repro entry), 0 regression
 - **Passes when:** the regression test fails on the old code and passes on the fix
+  > accepted: 2026-12-12 2026-12-12 BUG-65: regression test failed on upstream 6de59de1 and passes on the fix branch and on ink/app (943f58467)
 - **Fails if:** the challenged character stops being a legal choice, or a card other than Namaari and Shere Khan changes
 
 ## 🛠️ Checklist
@@ -57,7 +59,8 @@ created: 2026-12-09
   > evidence: fix/lorcana-namaari-heir-another-chosen 4110ae9fd: 9 pass / 0 fail; K14 + X10-1 pass; tsc 0/0; vp fmt clean; review: parent self-review of the data diff (2026-12-12)
 - [x] Step 4: Full card + engine suites and check-types on hp; record before/after counts -> target: suite run
   > evidence: hp review 6de59de1+4110ae9fd: engine 1371 pass / 2 fail, cards 10539 / 36 vs upstream 1371/2, 10537/36: 0 new failures; tsc 0/0 (2026-12-12)
-- [ ] Step 5: Cherry-pick (-x) onto the app stack and add to the next app handoff note -> target: `.roadmap/notes/`
+- [x] Step 5: Cherry-pick (-x) onto the app stack and add to the next app handoff note -> target: `.roadmap/notes/`
+  > evidence: cherry-picked as 943f58467; on ink/app 52dec9483 (pushed): stack suites engine 1504/1, cards 10966/7 vs fd9638fe8 1448/1, 10881/7: 0 new failures, tsc 0/0; audit repro 240 tests 218 pass 19 known-fail 0 regression; fuzz 1200 GATE PASS (concessions 47->46, same 9 action-limit seeds); handoff .roadmap/notes/2026-12-12-v0.1.2-pin-candidate-52dec9483.md (2026-12-12)
 
 ## ⚖️ Rulings
 

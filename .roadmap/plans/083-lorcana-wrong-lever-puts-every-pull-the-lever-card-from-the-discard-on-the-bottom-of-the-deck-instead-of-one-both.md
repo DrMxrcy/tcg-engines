@@ -3,7 +3,7 @@ id: 83
 title: Lorcana: Wrong Lever! puts every Pull the Lever! card from the discard on the bottom of the deck instead of one (both printings)
 type: bug
 version: 0.1.2
-status: active
+status: done
 created: 2026-12-11
 ---
 
@@ -21,7 +21,9 @@ created: 2026-12-11
 
 ## ✅ Acceptance
 - **Passes when:** the repro steps above no longer reproduce the symptom
+  > accepted: 2026-12-12 2026-12-12 audit repro on ink/app 52dec9483: BUG-83 repros pass (or no repro entry), 0 regression
 - **Passes when:** the regression test fails on the old code and passes on the fix
+  > accepted: 2026-12-12 2026-12-12 BUG-83: regression test failed on upstream 6de59de1 and passes on the fix branch and on ink/app (a650442ae)
 - **Fails if:** mode 2 stops being playable with an empty discard, the character moves when no Pull the Lever! was put on the bottom, or any other selector-all effect changes
 
 ## 🛠️ Checklist
@@ -29,7 +31,8 @@ created: 2026-12-11
   > evidence: executor on hp review4: probe "Expected length: 4 / Received length: 5" and new tests "Expected length: 2 / Received length: 3" on 6de59de1; engine unit test fails on the old resolver (2026-12-12)
 - [x] Step 2: Apply the fix
   > evidence: fix/lorcana-wrong-lever-one-card ece8ab444: 14 pass / 0 fail; engine targeting + action-effects 278 pass / 0 fail; tsc 0/0; vp fmt clean; verifier (sonnet) PARTIAL: engine change correct, census holds (2026-12-12)
-- [ ] Step 3: Verify suite is green
+- [x] Step 3: Verify suite is green
+  > evidence: cherry-picked as a650442ae; on ink/app 52dec9483 (pushed): stack suites engine 1504/1, cards 10966/7 vs fd9638fe8 1448/1, 10881/7: 0 new failures, tsc 0/0; audit repro 240 tests 218 pass 19 known-fail 0 regression; fuzz 1200 GATE PASS (concessions 47->46, same 9 action-limit seeds); handoff .roadmap/notes/2026-12-12-v0.1.2-pin-candidate-52dec9483.md (2026-12-12)
 
 ## ⚖️ Rulings
 

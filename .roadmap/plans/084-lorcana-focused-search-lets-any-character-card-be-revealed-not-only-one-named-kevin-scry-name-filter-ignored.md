@@ -3,7 +3,7 @@ id: 84
 title: Lorcana: Focused Search lets any character card be revealed, not only one named Kevin (scry name filter ignored)
 type: bug
 version: 0.1.2
-status: active
+status: done
 created: 2026-12-11
 ---
 
@@ -21,7 +21,9 @@ created: 2026-12-11
 
 ## ✅ Acceptance
 - **Passes when:** the repro steps above no longer reproduce the symptom
+  > accepted: 2026-12-12 2026-12-12 audit repro on ink/app 52dec9483: BUG-84 repros pass (or no repro entry), 0 regression
 - **Passes when:** the regression test fails on the old code and passes on the fix
+  > accepted: 2026-12-12 2026-12-12 BUG-84: regression test failed on upstream 6de59de1 and passes on the fix branch and on ink/app (c322a4881)
 - **Fails if:** Kevin or an item is refused, or a scry filter other than name/has-name changes
 
 ## 🛠️ Checklist
@@ -29,7 +31,8 @@ created: 2026-12-11
   > evidence: executor on hp review3: probe "a character NOT named Kevin must be refused" Expected false Received true on 6de59de1; card + engine tests fail before (2026-12-12)
 - [x] Step 2: Apply the fix
   > evidence: fix/lorcana-focused-search-name-filter 19e989884: cards 82 pass / 0 fail; engine test 10/0; tsc 0/0; vp fmt clean; verifier (sonnet) PARTIAL: fix correct, residual planner gap filed BUG-91; suites hp review3 6de59de1+19e989884: engine 1373/2, cards 10541/36 vs 1371/2, 10537/36: 0 new failures (2026-12-12)
-- [ ] Step 3: Verify suite is green
+- [x] Step 3: Verify suite is green
+  > evidence: cherry-picked as c322a4881; on ink/app 52dec9483 (pushed): stack suites engine 1504/1, cards 10966/7 vs fd9638fe8 1448/1, 10881/7: 0 new failures, tsc 0/0; audit repro 240 tests 218 pass 19 known-fail 0 regression; fuzz 1200 GATE PASS (concessions 47->46, same 9 action-limit seeds); handoff .roadmap/notes/2026-12-12-v0.1.2-pin-candidate-52dec9483.md (2026-12-12)
 
 ## ⚖️ Rulings
 
