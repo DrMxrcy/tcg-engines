@@ -9,11 +9,13 @@ import type {
   PlayerId,
   RuntimeValidationResult,
 } from "#core";
-import { hasKeyword, isLocation } from "../../../card-utils";
+import { isLocation } from "../../../card-utils";
 import { deriveLore, createProjectionState } from "../../../rules/derived-state";
+import { projectLorcanaCardDerived } from "../../../projection/card-derived";
 import {
   createLorcanaLogProjection,
   type LorcanaCard,
+  type LorcanaCardDefinition,
   type LorcanaCardMeta,
   type LorcanaMoveDefinition,
   type LorcanaRuntimeMoveInputs,
@@ -36,7 +38,6 @@ import {
   pruneExpiredTriggerRegistrations,
 } from "../../effects/triggered-abilities";
 import {
-  hasTemporaryKeyword,
   hasTemporaryPlayerRestriction,
   pruneExpiredTemporaryPlayerRestrictions,
   hasTemporaryRestriction,
@@ -756,9 +757,6 @@ function getPassTurnFailure(ctx: PassTurnIntentContext): PassTurnFailure | null 
 
   const registry = getOrBuildMoveRegistry(ctx);
   const recklessAttackerCanChallenge = getEligibleChallengeAttackers(ctx).some((attackerId) => {
-    const attackerDef = ctx.cards.getDefinition(attackerId);
-    const hasStaticReckless = attackerDef ? hasKeyword(attackerDef, "Reckless") : false;
-    const attackerMeta = ctx.cards.require(attackerId).meta;
     const currentTurn = ctx.framework.state.status.turn ?? 1;
     const controllerId = ctx.cards.require(attackerId).controllerID as PlayerId | undefined;
     const controllerCantChallenge =
@@ -779,7 +777,21 @@ function getPassTurnFailure(ctx: PassTurnIntentContext): PassTurnFailure | null 
       return false;
     }
 
-    return hasStaticReckless || hasTemporaryKeyword(attackerMeta, currentTurn, "Reckless");
+    // CR 8.7.3: read Reckless from the derived keywords (printed, temporary and static
+    // grants, minus keywords lost this turn or by a static ability).
+    const attacker = ctx.cards.require(attackerId);
+    const derived = projectLorcanaCardDerived({
+      definition: attacker.definition as LorcanaCardDefinition,
+      meta: attacker.meta as LorcanaCardMeta,
+      state: createProjectionState(ctx.framework.state, ctx.G),
+      cardInstanceId: attackerId,
+      ownerID: attacker.ownerID as PlayerId,
+      controllerID: attacker.controllerID as PlayerId,
+      zoneID: attacker.zoneID,
+      getDefinitionByInstanceId: (instanceId) => ctx.cards.getDefinition(instanceId),
+      registry,
+    });
+    return derived.keywords?.includes("Reckless") ?? false;
   });
 
   if (recklessAttackerCanChallenge) {

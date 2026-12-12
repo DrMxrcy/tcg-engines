@@ -10,7 +10,10 @@ import {
   isParameterizedKeywordAbility,
   isValueKeywordAbility,
 } from "../card-utils";
-import { getTemporaryKeywordValue } from "../runtime-moves/effects/temporary-effects";
+import {
+  getTemporaryKeywordValue,
+  hasTemporaryLostKeyword,
+} from "../runtime-moves/effects/temporary-effects";
 import type {
   LorcanaCardDefinition,
   LorcanaCardMeta,
@@ -246,6 +249,12 @@ export function projectLorcanaCardDerived(args: {
     ]),
   ]
     .filter((keyword) => !staticKeywordLosses.includes(keyword))
+    // "loses <keyword> this turn" (e.g. Maui - Soaring Demigod's IN MA BELLY) removes the
+    // printed or statically granted keyword; a temporary grant still applies, matching quest.
+    .filter(
+      (keyword) =>
+        temporaryKeywords.includes(keyword) || !hasTemporaryLostKeyword(meta, currentTurn, keyword),
+    )
     .sort((left, right) => left.localeCompare(right));
   derived.hasSupport = derived.keywords.includes("Support");
   derived.hasReckless = derived.keywords.includes("Reckless");

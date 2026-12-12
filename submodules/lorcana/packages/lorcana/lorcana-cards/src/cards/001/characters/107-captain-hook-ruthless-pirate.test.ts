@@ -45,5 +45,26 @@ describe("Captain Hook - Ruthless Pirate", () => {
       expect(testEngine.hasKeyword(minnieMouseAlwaysClassy, "Evasive")).toBe(false);
       expect(testEngine.hasKeyword(minnieMouseAlwaysClassy, "Reckless")).toBe(false);
     });
+
+    it("an opposing Evasive character that gained Reckless must challenge if able before its controller can pass turn (CR 8.7.3)", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          play: [{ card: captainHookRuthlessPirate, exerted: true, isDrying: false }],
+          deck: 3,
+        },
+        {
+          play: [{ card: goofyDaredevil, isDrying: false }],
+          deck: 3,
+        },
+      );
+
+      expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+
+      expect(testEngine.hasKeyword(goofyDaredevil, "Reckless")).toBe(true);
+      expect(testEngine.asPlayerTwo().canChallenge(goofyDaredevil, captainHookRuthlessPirate)).toBe(
+        true,
+      );
+      expect(testEngine.asPlayerTwo().passTurn().success).toBe(false);
+    });
   });
 });
