@@ -75,7 +75,7 @@ export const namaariHeirOfFang: CharacterCard = {
             owner: "any",
             zones: ["play"],
             cardTypes: ["character"],
-            excludeChallenger: true,
+            excludeSelf: true,
           },
         },
       },
