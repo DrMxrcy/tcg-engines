@@ -28,3 +28,7 @@ created: 2026-12-11
 - [ ] Step 1: Write a reproduction test
 - [ ] Step 2: Apply the fix
 - [ ] Step 3: Verify suite is green
+
+## ⚖️ Rulings
+
+- **Ruling (2026-12-12, agent):** Printed Wrong Lever! 008-116/216 mode 2. CR 6.1.5.1 ("[A] to [B]"): [A] must happen for [B]. Cause: card data count "all" and selectTargets (target-resolver.ts) ignored a finite count for selector "all"/"each". Fix: card data count { upTo: 1 } (keeps an empty discard legal; the if-you-do check then skips the character move) plus selectTargets caps an automatic all/each selection at a finite count (count "all" or none still means every card). Rejected: selector "chosen" (forces a pick with one copy, breaks the empty-discard upstream test) and count 1. Census (verifier re-checked 510 selector all/each literals): only the two Wrong Lever! printings have a finite count without a reference; reference-based ones return before the cap; engine-built all-selectors use count "all" or none. Verifier (sonnet) PARTIAL: engine change correct, no other card changes; empty-discard case is covered only by the existing 116 test.
