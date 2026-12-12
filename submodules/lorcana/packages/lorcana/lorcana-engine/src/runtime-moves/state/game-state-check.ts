@@ -94,6 +94,14 @@ export function runGameStateCheck(
 /** Default lore required to win (§1.8.1.1). */
 export const DEFAULT_LORE_TO_WIN = 20;
 
+/** Turn-order information used to break simultaneous lore wins (§1.8.4). */
+export type LoreWinTurnOrder = {
+  /** The player whose turn it is; checked first. */
+  activePlayerId?: PlayerId;
+  /** Seat order of the game; turn order proceeds through it from the active player. */
+  playerIds?: readonly PlayerId[];
+};
+
 /**
  * Check whether any player has reached the lore threshold required to win
  * (§1.8.1.1).
@@ -102,19 +110,43 @@ export const DEFAULT_LORE_TO_WIN = 20;
  * per-player by win-condition-modification static abilities (e.g. Donald Duck –
  * Flustered Sorcerer). Modified thresholds are stored in `G.loreToWin`.
  *
- * Returns `{ winner, loreToWin }` for the first player whose lore meets the
- * threshold, or `undefined` if no player has won yet.
+ * When several players meet their threshold in the same check, results occur
+ * in turn order (§1.8.4), starting from the active player (Archazia's Island
+ * set notes, Donald Duck – Flustered Sorcerer: "whichever is first in turn
+ * order starting from the active player would be the winner"). Players are
+ * therefore checked in turn order from `turnOrder.activePlayerId`; without
+ * turn-order information the order of `G.lore` is used.
+ *
+ * Returns `{ winner, loreToWin }` for the first such player, or `undefined`
+ * if no player has won yet.
  */
 export function checkLoreWinCondition(
   G: Pick<LorcanaG, "lore" | "loreToWin">,
+  turnOrder: LoreWinTurnOrder = {},
 ): { winner: PlayerId; loreToWin: number } | undefined {
-  for (const [playerId, lore] of Object.entries(G.lore)) {
-    const loreToWin = G.loreToWin?.[playerId as PlayerId] ?? DEFAULT_LORE_TO_WIN;
+  for (const playerId of playersInTurnOrder(G, turnOrder)) {
+    const lore = G.lore[playerId];
+    if (lore === undefined) continue;
+    const loreToWin = G.loreToWin?.[playerId] ?? DEFAULT_LORE_TO_WIN;
     if (lore >= loreToWin) {
-      return { winner: playerId as PlayerId, loreToWin };
+      return { winner: playerId, loreToWin };
     }
   }
   return undefined;
+}
+
+function playersInTurnOrder(
+  G: Pick<LorcanaG, "lore">,
+  { activePlayerId, playerIds }: LoreWinTurnOrder,
+): PlayerId[] {
+  const seats =
+    playerIds && playerIds.length > 0 ? [...playerIds] : (Object.keys(G.lore) as PlayerId[]);
+  for (const playerId of Object.keys(G.lore) as PlayerId[]) {
+    if (!seats.includes(playerId)) seats.push(playerId);
+  }
+  const start = activePlayerId ? seats.indexOf(activePlayerId) : -1;
+  if (start <= 0) return seats;
+  return [...seats.slice(start), ...seats.slice(0, start)];
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
