@@ -236,6 +236,8 @@ export function resolveRevealAndRouteEffect(
 
     // Non-optional route or non-play destination: move card directly
     moveCardToDestination(ctx, topCard, route.destination, targetPlayerId);
+    // A route to the bottom of the deck logs like the bottom fallback does.
+    logRevealAndRouteFallback(ctx, cardPlayed, topCard, route.destination, targetPlayerId);
     markLastEffectPerformed(resolutionInput.eventSnapshot, true);
 
     // Execute side effects
