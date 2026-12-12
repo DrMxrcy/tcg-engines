@@ -1,0 +1,22 @@
+.roadmap/plans/090-lorcana-cache-the-static-effect-registry-so-bot-sims-skip-rebuilding-it-each-move-app-1323-1326.md
+  s_974bba26ab7d92::t_2983525690ed65 32-33
+  s_974bba26ab7d92::t_7267e525af921e 40
+.roadmap/config.json
+  s_974bba26ab7d92::t_2983525690ed65 836
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "89e8c139889b19639e950283ab81f874639f6de8",
+  "prompts": {},
+  "sessions": {
+    "s_974bba26ab7d92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d62bc4a-e629-4e66-b92e-e28a60805a0d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
