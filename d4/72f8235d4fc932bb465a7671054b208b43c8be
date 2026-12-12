@@ -1,0 +1,39 @@
+.roadmap/notes/chore-37-probes/slice-5/rows.json
+  s_974bba26ab7d92::t_99d2d644a2e7ef 1-942
+.roadmap/notes/chore-37-probes/slice-1/rows.json
+  s_974bba26ab7d92::t_9d44202edde715 1-937
+.roadmap/notes/chore-37-probes/slice-4/rows.json
+  s_974bba26ab7d92::t_65501d8ba3e6e6 1-937
+.roadmap/notes/chore-37-probes/slice-2/rows.json
+  s_974bba26ab7d92::t_17166521c83b15 1-933
+.roadmap/notes/chore-37-probes/slice-6/rows.json
+  s_974bba26ab7d92::t_d9a0f17e810a8b 1-939
+.roadmap/notes/chore-37-probes/rows-all.json
+  s_974bba26ab7d92::t_2d0c4a92380a41 1-15742
+.roadmap/notes/2026-12-11-full-ability-audit.md
+  s_974bba26ab7d92::t_dcccc99a88b17b 1-189
+.roadmap/notes/chore-37-probes/slice-3/rows.json
+  s_974bba26ab7d92::t_4f4b236f83e979 1-941
+.roadmap/config.json
+  s_974bba26ab7d92::t_20acb576102363 756
+.roadmap/plans/037-audit-every-ability-the-app-ran-with-no-verdict-1-574-and-every-refused-move-on-pin-78dab91a0-sort-engine-bugs-from.md
+  s_974bba26ab7d92::t_d346f92f5b2426 6,30-31
+ROADMAP.md
+  s_974bba26ab7d92::t_e4b78db42ba172 46,50
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d472f8235d4fc932bb465a7671054b208b43c8be",
+  "prompts": {},
+  "sessions": {
+    "s_974bba26ab7d92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d62bc4a-e629-4e66-b92e-e28a60805a0d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
