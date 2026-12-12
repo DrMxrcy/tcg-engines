@@ -1,0 +1,173 @@
+.roadmap/plans/043-lorcana-trigger-if-condition-effect-checks-the-condition-when-it-triggers-instead-of-when-it-resolves-yzma-transformed.md
+  s_974bba26ab7d92::t_7d88ff0f34ee53 6,62-63
+  s_974bba26ab7d92::t_8d7230f8e92a42 26
+  s_974bba26ab7d92::t_340a1cbc8d8880 24
+.roadmap/plans/058-lorcana-honey-lemon-chemical-genius-makes-the-opponent-discard-without-paying-the-printed-2-ink-006-074-p2-011.md
+  s_974bba26ab7d92::t_8441692218c89c 26
+  s_974bba26ab7d92::t_c6d4981bafb7a7 6,60-61
+  s_974bba26ab7d92::t_696e4b60ee144a 24
+.roadmap/plans/039-lorcana-mulligan-alterhand-never-shuffles-the-deck-accepts-duplicate-card-ids-and-lets-one-player-alter-the-other-s-hand.md
+  s_974bba26ab7d92::t_1349737607827e 6,62-63
+  s_974bba26ab7d92::t_f8ee6e0d5c7e52 24
+  s_974bba26ab7d92::t_319dce2fb118a6 26
+.roadmap/plans/052-lorcana-mr-big-shrewd-tycoon-s-can-t-be-challenged-by-characters-with-2-s-or-more-uses-printed-strength.md
+  s_974bba26ab7d92::t_557690bee100fc 6,60-61
+  s_974bba26ab7d92::t_7a516dab28eb3e 24
+  s_974bba26ab7d92::t_0fd37a25c916bc 26
+.roadmap/plans/079-lorcana-a-delayed-at-the-start-of-your-next-turn-effect-created-on-the-opponent-s-turn-fires-a-full-round-late.md
+  s_974bba26ab7d92::t_ba8404d919bc2d 6,61-62
+  s_974bba26ab7d92::t_5af1c6bc7e76a0 24
+  s_974bba26ab7d92::t_88baee3223da71 26
+.roadmap/plans/059-lorcana-wrong-activated-ability-costs-on-maui-whale-obscurosphere-cobra-bubbles-former-cia-and-elsa-fierce-protector.md
+  s_974bba26ab7d92::t_a63423b7a1ade3 6,61-62
+  s_974bba26ab7d92::t_79c42d5cb326f6 24
+  s_974bba26ab7d92::t_c5f2300b4ccbe6 26
+.roadmap/plans/056-lorcana-chernabog-creature-of-the-night-makes-no-one-exert-and-locks-himself-instead-of-the-opposing-character-007-050.md
+  s_974bba26ab7d92::t_320cb0234bc770 24
+  s_974bba26ab7d92::t_825afbd952ffcb 26
+  s_974bba26ab7d92::t_2eaa3e8d09731e 6,61-62
+.roadmap/plans/045-lorcana-chief-bogo-commanding-officer-s-opponent-turn-check-reads-the-priority-holder-so-it-fires-on-its-controller-s.md
+  s_974bba26ab7d92::t_48e352553e39ce 24
+  s_974bba26ab7d92::t_ab226827d30776 6,61-62
+  s_974bba26ab7d92::t_b2142822ba1e16 26
+.roadmap/plans/046-lorcana-gantu-experienced-enforcer-s-2-to-play-actions-or-items-is-required-but-never-paid-007-199.md
+  s_974bba26ab7d92::t_882b5d62ab6241 24,26
+  s_974bba26ab7d92::t_c4bc18384dc75a 6,61-62
+.roadmap/plans/044-lorcana-conditions-of-type-if-always-evaluate-false-alistair-krei-bucky-squirrel-squeak-tutor-lena-sabrewing-ichabod.md
+  s_974bba26ab7d92::t_f24ee96e9279ab 24
+  s_974bba26ab7d92::t_cd6f17b0016009 26
+  s_974bba26ab7d92::t_61d2c6a1efef7c 6,62-63
+.roadmap/plans/047-lorcana-pay-less-for-the-next-card-you-play-is-not-used-up-when-that-card-is-played-for-an-alternate-cost-50-cards.md
+  s_974bba26ab7d92::t_ce0c447bdb00b6 6,61-62
+  s_974bba26ab7d92::t_02229d2a4c9892 24
+  s_974bba26ab7d92::t_8fbcd5ef539ab7 26
+.roadmap/plans/055-lorcana-when-both-players-reach-the-lore-goal-from-one-effect-the-winner-is-picked-by-object-key-order-not-turn-order.md
+  s_974bba26ab7d92::t_d7ff5a6aa65be8 24,26
+  s_974bba26ab7d92::t_9d04f723bdb194 6,61-62
+.roadmap/plans/057-lorcana-raya-guardian-of-the-dragon-gem-readies-any-character-and-puts-can-t-quest-on-herself-004-122.md
+  s_974bba26ab7d92::t_880dcf79832b00 24
+  s_974bba26ab7d92::t_6ccbb317152cff 6,61-62
+  s_974bba26ab7d92::t_f2bebc6c1de628 26
+ROADMAP.md
+  s_974bba26ab7d92::t_7d88ff0f34ee53 56
+  s_974bba26ab7d92::t_1c6aa05a2c538e 55
+  s_974bba26ab7d92::t_ba8404d919bc2d 68,70
+  s_974bba26ab7d92::t_c6d4981bafb7a7 76
+  s_974bba26ab7d92::t_8652f02286d033 47
+  s_974bba26ab7d92::t_cb20a18de87b12 53
+  s_974bba26ab7d92::t_1f7553fd0989eb 61
+  s_974bba26ab7d92::t_b756a6ec6e6fab 62,64
+  s_974bba26ab7d92::t_1349737607827e 52
+  s_974bba26ab7d92::t_4de7a48577e776 54
+  s_974bba26ab7d92::t_98cf66c7d8d194 69
+  s_974bba26ab7d92::t_a47829c81112b8 67
+  s_974bba26ab7d92::t_982707bee96e4c 46,50
+  s_974bba26ab7d92::t_9dcb360675f502 63
+  s_974bba26ab7d92::t_ab226827d30776 58
+  s_974bba26ab7d92::t_557690bee100fc 65
+  s_974bba26ab7d92::t_12b503b40419c2 49,66
+  s_974bba26ab7d92::t_61d2c6a1efef7c 57,59
+  s_974bba26ab7d92::t_2eaa3e8d09731e 74
+  s_974bba26ab7d92::t_2ecaab35be9ddd 48
+  s_974bba26ab7d92::t_ce0c447bdb00b6 60
+  s_974bba26ab7d92::t_a63423b7a1ade3 73,77
+  s_974bba26ab7d92::t_6ccbb317152cff 75
+.roadmap/plans/078-lorcana-a-character-whose-willpower-is-reduced-to-0-or-below-is-not-banished-no-game-state-check-on-willpower-changes.md
+  s_974bba26ab7d92::t_98cf66c7d8d194 6,62-63
+  s_974bba26ab7d92::t_3caf315551bbdf 24
+  s_974bba26ab7d92::t_81258ff2a6f87c 26
+.roadmap/plans/040-lorcana-after-a-challenge-where-the-defender-resolved-a-when-challenged-trigger-the-defender-resolves-first-in-the.md
+  s_974bba26ab7d92::t_f765a33e47171f 24
+  s_974bba26ab7d92::t_e0a1d58fa9e541 26
+  s_974bba26ab7d92::t_cb20a18de87b12 6,61-62
+.roadmap/plans/048-lorcana-move-to-location-cost-reductions-take-the-largest-instead-of-adding-up-and-raksha-fearless-mother-s-once-per.md
+  s_974bba26ab7d92::t_1f7553fd0989eb 6,61-62
+  s_974bba26ab7d92::t_72dacc9de8a1a9 26
+  s_974bba26ab7d92::t_ddfdbf2c5ab3d2 24
+.roadmap/plans/037-audit-every-ability-the-app-ran-with-no-verdict-1-574-and-every-refused-move-on-pin-78dab91a0-sort-engine-bugs-from.md
+  s_974bba26ab7d92::t_982707bee96e4c 6,28,41-42
+  s_974bba26ab7d92::t_fe0d51fdbfa76e 24
+  s_974bba26ab7d92::t_e3756692a557a1 26
+CHANGELOG.md
+  s_974bba26ab7d92::t_982707bee96e4c 15
+.roadmap/config.json
+  s_974bba26ab7d92::t_982707bee96e4c 796-799
+.roadmap/plans/031-lorcana-choose-one-activated-abilities-with-a-banish-this-item-cost-offer-no-mode-hidden-trap-set11-170-megabot-set6-98.md
+  s_974bba26ab7d92::t_43a7206a508950 26
+  s_974bba26ab7d92::t_8652f02286d033 6,65-66
+  s_974bba26ab7d92::t_9f7e4417e7bd96 24
+.roadmap/plans/042-lorcana-temporary-resist-challenger-grants-merge-into-one-value-with-the-longest-expiry.md
+  s_974bba26ab7d92::t_1c6aa05a2c538e 6,61-62
+  s_974bba26ab7d92::t_eceac34c7bd14a 24
+  s_974bba26ab7d92::t_95763ffb6000a0 26
+.roadmap/plans/036-lorcana-deck-building-abilities-have-no-engine-model-microbots-any-number-the-glass-slipper-max-2-christopher-robin.md
+  s_974bba26ab7d92::t_12b503b40419c2 6,61-62
+  s_974bba26ab7d92::t_2f3ca2cb29c911 24
+  s_974bba26ab7d92::t_884f6f5deca371 26
+.roadmap/plans/033-lorcana-activated-abilities-whose-effect-starts-with-if-cannot-be-used-while-the-condition-is-false-absorbing-bloom-and.md
+  s_974bba26ab7d92::t_2ecaab35be9ddd 6,66-67
+  s_974bba26ab7d92::t_369c3550bfbe9c 26
+  s_974bba26ab7d92::t_4f947325a7ae95 24
+.roadmap/plans/051-lorcana-marshmallow-cranky-climber-s-ready-only-1-character-limit-counts-and-blocks-items.md
+  s_974bba26ab7d92::t_fe550779e5a223 24,26
+  s_974bba26ab7d92::t_1993323335d9ad 6,60-61
+CHANGELOG.internal.md
+  s_974bba26ab7d92::t_61d2c6a1efef7c 63,65
+  s_974bba26ab7d92::t_98cf66c7d8d194 75
+  s_974bba26ab7d92::t_cb20a18de87b12 59
+  s_974bba26ab7d92::t_8652f02286d033 55
+  s_974bba26ab7d92::t_7d88ff0f34ee53 62
+  s_974bba26ab7d92::t_b756a6ec6e6fab 68,70
+  s_974bba26ab7d92::t_9dcb360675f502 69
+  s_974bba26ab7d92::t_1c6aa05a2c538e 61
+  s_974bba26ab7d92::t_a47829c81112b8 73
+  s_974bba26ab7d92::t_1f7553fd0989eb 67
+  s_974bba26ab7d92::t_ce0c447bdb00b6 66
+  s_974bba26ab7d92::t_4de7a48577e776 60
+  s_974bba26ab7d92::t_2ecaab35be9ddd 56
+  s_974bba26ab7d92::t_982707bee96e4c 49,79
+  s_974bba26ab7d92::t_ab226827d30776 64
+  s_974bba26ab7d92::t_557690bee100fc 71
+  s_974bba26ab7d92::t_1349737607827e 58
+  s_974bba26ab7d92::t_ba8404d919bc2d 74,76
+  s_974bba26ab7d92::t_a63423b7a1ade3 32
+  s_974bba26ab7d92::t_12b503b40419c2 57,72
+  s_974bba26ab7d92::t_2eaa3e8d09731e 29
+  s_974bba26ab7d92::t_6ccbb317152cff 30
+  s_974bba26ab7d92::t_c6d4981bafb7a7 31
+.roadmap/plans/054-lorcana-a-ready-bodyguard-is-ignored-when-the-attacker-can-challenge-ready-characters-namaari-morning-mist-and-kin.md
+  s_974bba26ab7d92::t_b9e864c124721f 26
+  s_974bba26ab7d92::t_a47829c81112b8 6,61-62
+  s_974bba26ab7d92::t_93b131be1f1c83 24
+.roadmap/plans/053-lorcana-peter-pan-never-land-prankster-s-can-t-gain-lore-misses-location-lore-and-a-blocked-quest-still-fires-whenever.md
+  s_974bba26ab7d92::t_66b42b0240da2f 24,26
+  s_974bba26ab7d92::t_904e28d51bb366 6,61-62
+.roadmap/plans/041-lorcana-until-the-start-of-your-next-turn-created-during-the-opponent-s-turn-lasts-through-your-whole-next-turn-dopey.md
+  s_974bba26ab7d92::t_557eab00288067 26
+  s_974bba26ab7d92::t_5785fb2b88df7b 24
+  s_974bba26ab7d92::t_4de7a48577e776 6,61-62
+.roadmap/plans/050-lorcana-restoring-atlantis-your-characters-can-t-be-challenged-also-stops-challenges-against-your-locations.md
+  s_974bba26ab7d92::t_388f19b8acd19b 26
+  s_974bba26ab7d92::t_9dcb360675f502 6,61-62
+  s_974bba26ab7d92::t_0118b5fa38336b 24
+.roadmap/plans/049-lorcana-the-reckless-must-challenge-pass-turn-check-ignores-reckless-granted-by-statics-and-still-applies-after.md
+  s_974bba26ab7d92::t_b756a6ec6e6fab 6,62-63
+  s_974bba26ab7d92::t_a95e93a36a3a8f 26
+  s_974bba26ab7d92::t_ab36e6f5436a3a 24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b1e10dfea469760ad6ee8d6a220cfe19a338dbee",
+  "prompts": {},
+  "sessions": {
+    "s_974bba26ab7d92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d62bc4a-e629-4e66-b92e-e28a60805a0d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
