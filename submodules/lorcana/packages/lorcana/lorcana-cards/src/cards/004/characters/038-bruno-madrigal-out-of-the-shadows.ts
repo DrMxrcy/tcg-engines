@@ -44,7 +44,32 @@ export const brunoMadrigalOutOfTheShadows: CharacterCard = {
   abilities: [
     {
       effect: {
-        ability: "return-to-hand-when-banished",
+        ability: {
+          id: "may-return-to-hand-when-banished",
+          type: "triggered",
+          text: "When this character is banished in a challenge, you may return this card to your hand.",
+          sourceZones: ["play", "discard"],
+          trigger: {
+            event: "banish",
+            on: "SELF",
+            restrictions: [
+              {
+                type: "in-challenge",
+              },
+            ],
+            timing: "when",
+          },
+          effect: {
+            chooser: "CONTROLLER",
+            effect: {
+              target: {
+                ref: "self",
+              },
+              type: "return-to-hand",
+            },
+            type: "optional",
+          },
+        },
         duration: "this-turn",
         target: {
           selector: "chosen",
