@@ -1,0 +1,30 @@
+ROADMAP.md
+  s_974bba26ab7d92::t_2af06e539062ab 57
+  s_974bba26ab7d92::t_747cad701af3cd 46
+.roadmap/config.json
+  s_974bba26ab7d92::t_c1066e426016e5 756
+.roadmap/plans/044-lorcana-conditions-of-type-if-always-evaluate-false-alistair-krei-bucky-squirrel-squeak-tutor-lena-sabrewing-ichabod.md
+  s_974bba26ab7d92::t_2af06e539062ab 56-57
+  s_974bba26ab7d92::t_677f3a37b3e476 30-31
+  s_974bba26ab7d92::t_c1066e426016e5 6,28-29
+  s_974bba26ab7d92::t_d37853dd2c5fe5 32-33
+  s_974bba26ab7d92::t_a2f1533aeef526 14-16,19-20,25
+  s_974bba26ab7d92::t_bf18b49033a00b 52-53
+  s_974bba26ab7d92::t_eea347fb7118b5 54-55,58-59,61-64
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "bd78b506abaedc7ca5cc6d060989d09641a63bbf",
+  "prompts": {},
+  "sessions": {
+    "s_974bba26ab7d92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d62bc4a-e629-4e66-b92e-e28a60805a0d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
