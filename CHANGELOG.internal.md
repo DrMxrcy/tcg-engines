@@ -25,6 +25,9 @@ _Full work log — every item, including internal/dev work. The curated public c
 
 ## v0.1.2 — (in progress)
 
+### ✨ New
+- (pending) Asked by the app (project-ink #1323 nightly sim corpus, #1326 chat gauntlet), 2026-12-12. FEAT-88 profiling on hp: buildStaticEffectRegistry is rebuilt on every rules evaluation, about 15-20% of per-move time in bot-vs-bot games. Cache it per state and invalidate on any change to cards in play or active effects. Shared rules code: needs an exact-equivalence gate (audit repro suite plus the 1,200-game seeded fuzz with identical per-seed outcomes before and after) and a benchmark showing the gain. Lands on ink/app.
+
 ### 🐛 Fixed
 - Chernabog's ability works as printed.
 - Raya readies one of your characters at a location, as printed.
