@@ -37,7 +37,7 @@ describe("Gazelle - Angel with Horns", () => {
       expect(testEngine.asPlayerOne().hasKeyword(targetCharacter, "Evasive")).toBe(true);
     });
 
-    it("Evasive expires at the start of your next turn", () => {
+    it("Evasive lasts through the opponent's turn and expires at the start of your next turn", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
         {
           play: [targetCharacter],
@@ -54,8 +54,11 @@ describe("Gazelle - Angel with Horns", () => {
 
       expect(testEngine.asPlayerOne().hasKeyword(targetCharacter, "Evasive")).toBe(true);
 
-      testEngine.asPlayerOne().passTurn();
-      testEngine.asPlayerTwo().passTurn();
+      expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+      // Opponent's turn: Evasive still holds.
+      expect(testEngine.asPlayerTwo().hasKeyword(targetCharacter, "Evasive")).toBe(true);
+
+      expect(testEngine.asPlayerTwo().passTurn()).toBeSuccessfulCommand();
 
       expect(testEngine.asPlayerOne().hasKeyword(targetCharacter, "Evasive")).toBe(false);
     });

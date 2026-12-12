@@ -45,6 +45,7 @@ export const rayaGuidanceSeeker: CharacterCard = {
     {
       effect: {
         keyword: "Resist",
+        duration: "until-start-of-next-turn",
         target: "SELF",
         type: "gain-keyword",
         value: 1,
