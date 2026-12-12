@@ -7,7 +7,7 @@ import type {
 } from "./types";
 import type { LorcanaCardDerived } from "./types/projected-board";
 import { projectLorcanaCardDerived } from "./projection/card-derived";
-import { buildRegistryFromMatchState } from "./runtime-moves/rules/move-registry-cache";
+import { getOrBuildCommittedStateRegistry } from "./rules/static-effect-registry-cache";
 
 /**
  * Build a runtime card view for a Lorcana card instance.
@@ -43,7 +43,11 @@ export function buildLorcanaRuntimeCardView(args: {
   const meta: LorcanaCardMeta =
     (state.ctx?.zones?.private?.cardMeta?.[cardInstanceId] as LorcanaCardMeta) ?? {};
 
-  const registry = buildRegistryFromMatchState(state, getDefinitionByInstanceId);
+  const registry = getOrBuildCommittedStateRegistry({
+    state,
+    definitionsKey: getDefinitionByInstanceId,
+    getDefinitionByInstanceId,
+  });
   const projected = projectLorcanaCardDerived({
     definition,
     meta,

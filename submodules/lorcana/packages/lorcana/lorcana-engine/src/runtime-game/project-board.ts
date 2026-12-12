@@ -43,7 +43,8 @@ import {
 } from "../runtime-moves/state/runtime-card-derived";
 import { getOrBuildDerivedLorcanaCardProjection } from "../runtime-moves/state/derived-card-cache";
 import type { StateScopedValueCache } from "../core/runtime/state-scoped-value-cache";
-import { buildStaticEffectRegistry } from "../rules/static-effect-registry";
+import type { buildStaticEffectRegistry } from "../rules/static-effect-registry";
+import { getOrBuildCommittedStateRegistry } from "../rules/static-effect-registry-cache";
 import { buildZoneRegistry } from "../core/runtime/zone-registry";
 import { lorcanaRuntimeZones } from "../zones";
 
@@ -105,9 +106,13 @@ function createSelectionRuntimeContext(
       : undefined;
   };
   // Projection paths run outside move execution, so `state` is the raw
-  // projection state rather than a `MoveRegistryCtx`. Build directly — the
-  // cached registry would require a `framework.state` snapshot we don't have.
-  const selectionRegistry = buildStaticEffectRegistry(state, selectionGetDefn);
+  // projection state rather than a `MoveRegistryCtx`; the registry is the one
+  // shared by the committed state (built fresh for any other state).
+  const selectionRegistry = getOrBuildCommittedStateRegistry({
+    state,
+    definitionsKey: staticResources,
+    getDefinitionByInstanceId: selectionGetDefn,
+  });
   const rawCards = createCardQueryAPIForState(
     state,
     staticResources,
@@ -836,9 +841,15 @@ export function projectLorcanaBoardView(
     },
     G: state.G,
   };
-  // Same projection-path rationale as the earlier site in this file: no
-  // `MoveRegistryCtx` available here, so build directly.
-  const registry = buildStaticEffectRegistry(derivedStateCtx, getDefinitionByInstanceId);
+  // Same projection-path rationale as the earlier site in this file. Every
+  // input of `derivedStateCtx` comes from `state`, so its registry is cached
+  // with that committed state (as its own entry: it has no playerIds).
+  const registry = getOrBuildCommittedStateRegistry({
+    state: derivedStateCtx,
+    committedState: state,
+    definitionsKey: staticResources,
+    getDefinitionByInstanceId,
+  });
 
   const rawCards = createCardQueryAPIForState(
     state,

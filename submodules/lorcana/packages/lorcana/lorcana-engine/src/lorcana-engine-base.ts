@@ -92,7 +92,8 @@ import {
   hasStaticCardRestriction,
   toStaticAbilityState,
 } from "./runtime-moves/rules/static-ability-utils";
-import { buildRegistryFromMatchState } from "./runtime-moves/rules/move-registry-cache";
+import { getOrBuildCommittedStateRegistry } from "./rules/static-effect-registry-cache";
+import type { StaticEffectRegistry } from "./rules/static-effect-registry";
 import { buildValidationContext } from "./core/runtime/match-runtime.utils";
 import { getBanishCharacterCostCandidateIds } from "./runtime-moves/moves/abilities/banish-character-cost-candidates";
 import { lorcanaRuntimeConfig } from "./runtime-game";
@@ -2203,6 +2204,18 @@ export abstract class LorcanaEngineBase {
     return `cmd-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
   }
 
+  /**
+   * Static effect registry of the current authoritative state, shared by every
+   * query on the same committed state (see `static-effect-registry-cache.ts`).
+   */
+  private getCurrentStaticEffectRegistry(): StaticEffectRegistry {
+    return getOrBuildCommittedStateRegistry({
+      state: this.getAuthoritativeState(),
+      definitionsKey: this,
+      getDefinitionByInstanceId: (id) => this.getCardDefinitionByInstanceId(id),
+    });
+  }
+
   getCardDefinitionByInstanceId(cardId: CardInstanceId): LorcanaCardDefinition {
     const definitionId = this.cardInstanceToDefinitionId.get(cardId);
 
@@ -3434,9 +3447,7 @@ export abstract class LorcanaEngineBase {
     const printedAbilities = (definition.abilities ?? []).filter(
       (entry): entry is ActivatedAbilityDefinition => entry.type === "activated",
     );
-    const registry = buildRegistryFromMatchState(this.getAuthoritativeState(), (id) =>
-      this.getCardDefinitionByInstanceId(id),
-    );
+    const registry = this.getCurrentStaticEffectRegistry();
     const grantedAbilities = getGrantedActivatedAbilities({
       state: toStaticAbilityState(this.getAuthoritativeState()),
       cardId,
@@ -3496,9 +3507,7 @@ export abstract class LorcanaEngineBase {
     const printedAbilities = (definition.abilities ?? []).filter(
       (entry): entry is ActivatedAbilityDefinition => entry.type === "activated",
     );
-    const registry = buildRegistryFromMatchState(this.getAuthoritativeState(), (id) =>
-      this.getCardDefinitionByInstanceId(id),
-    );
+    const registry = this.getCurrentStaticEffectRegistry();
     const grantedAbilities = getGrantedActivatedAbilities({
       state: toStaticAbilityState(this.getAuthoritativeState()),
       cardId,
@@ -5179,9 +5188,7 @@ export abstract class LorcanaEngineBase {
 
       if (moveId === "activateAbility") {
         const activatableCardIds: CardInstanceId[] = [];
-        const activateRegistry = buildRegistryFromMatchState(this.getAuthoritativeState(), (id) =>
-          this.getCardDefinitionByInstanceId(id),
-        );
+        const activateRegistry = this.getCurrentStaticEffectRegistry();
         for (const cardId of playerBoard.play) {
           const id = cardId as CardInstanceId;
           const definition = this.getCardDefinitionByInstanceId(id);
@@ -5317,10 +5324,7 @@ export abstract class LorcanaEngineBase {
         const printedAbilities = (definition.abilities ?? []).filter(
           (a: { type: string }) => a.type === "activated",
         );
-        const moveOptionsRegistry = buildRegistryFromMatchState(
-          this.getAuthoritativeState(),
-          (id) => this.getCardDefinitionByInstanceId(id),
-        );
+        const moveOptionsRegistry = this.getCurrentStaticEffectRegistry();
         const grantedAbilities = getGrantedActivatedAbilities({
           state: toStaticAbilityState(this.getAuthoritativeState()),
           cardId,
@@ -5518,9 +5522,7 @@ export abstract class LorcanaEngineBase {
     const printedAbilities = (definition.abilities ?? []).filter(
       (a: { type: string }) => a.type === "activated",
     );
-    const moveOptionsRegistry = buildRegistryFromMatchState(this.getAuthoritativeState(), (id) =>
-      this.getCardDefinitionByInstanceId(id),
-    );
+    const moveOptionsRegistry = this.getCurrentStaticEffectRegistry();
     const grantedAbilities = getGrantedActivatedAbilities({
       state: toStaticAbilityState(this.getAuthoritativeState()),
       cardId,
@@ -5570,9 +5572,7 @@ export abstract class LorcanaEngineBase {
 
     const singTogetherThreshold = getSingTogetherThreshold(songDefinition);
     const staticAbilityState = toStaticAbilityState(this.getAuthoritativeState());
-    const songPlayRegistry = buildRegistryFromMatchState(this.getAuthoritativeState(), (id) =>
-      this.getCardDefinitionByInstanceId(id),
-    );
+    const songPlayRegistry = this.getCurrentStaticEffectRegistry();
     const singleSingerIds: CardInstanceId[] = [];
     const eligibleSingleSingerIds: CardInstanceId[] = [];
     const singTogetherSingers: MoveOptionSingTogether["singers"] = [];

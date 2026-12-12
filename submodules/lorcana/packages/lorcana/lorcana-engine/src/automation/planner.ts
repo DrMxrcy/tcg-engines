@@ -24,7 +24,7 @@ import {
   hasStaticChallengerFilteredRestriction,
   toStaticAbilityState,
 } from "../runtime-moves/rules/static-ability-utils";
-import { buildRegistryFromMatchState } from "../runtime-moves/rules/move-registry-cache";
+import { getOrBuildCommittedStateRegistry } from "../rules/static-effect-registry-cache";
 import {
   getScryDestinationMin,
   scryDestinationAcceptsDefinition,
@@ -263,9 +263,11 @@ function getStandardCostReductionTolerance(
   cardId: CardInstanceId,
 ): number {
   const projected = getProjectedCard(adapter.board, cardId);
-  const registry = buildRegistryFromMatchState(adapter.state as LorcanaMatchState, (id) =>
-    adapter.getDefinitionByInstanceId(id),
-  );
+  const registry = getOrBuildCommittedStateRegistry({
+    state: adapter.state as LorcanaMatchState,
+    definitionsKey: adapter,
+    getDefinitionByInstanceId: (id) => adapter.getDefinitionByInstanceId(id),
+  });
   const application = getAppliedCostReductions({
     definition: cardDef,
     state: adapter.state as LorcanaMatchState,
@@ -2345,9 +2347,11 @@ function getActivatedAbilitiesForCard(
   const printedAbilities = (definition.abilities ?? []).filter(
     (ability): ability is ActivatedAbilityDefinition => ability.type === "activated",
   );
-  const registry = buildRegistryFromMatchState(adapter.state as LorcanaMatchState, (id) =>
-    adapter.getDefinitionByInstanceId(id),
-  );
+  const registry = getOrBuildCommittedStateRegistry({
+    state: adapter.state as LorcanaMatchState,
+    definitionsKey: adapter,
+    getDefinitionByInstanceId: (id) => adapter.getDefinitionByInstanceId(id),
+  });
   const grantedAbilities = getGrantedActivatedAbilities({
     state: toStaticAbilityState(adapter.state as LorcanaMatchState),
     cardId,

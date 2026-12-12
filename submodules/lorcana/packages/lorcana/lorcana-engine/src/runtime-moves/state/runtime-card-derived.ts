@@ -11,7 +11,7 @@ import type { PlayerId } from "#core";
 import type { StateScopedValueCache } from "../../core/runtime/state-scoped-value-cache";
 import { getOrBuildDerivedLorcanaCardProjection } from "./derived-card-cache";
 import type { StaticEffectRegistry } from "../../rules/static-effect-registry";
-import { buildStaticEffectRegistry } from "../../rules/static-effect-registry";
+import { getOrBuildStaticEffectRegistry } from "../../rules/static-effect-registry-cache";
 
 export const INKWELL_CANDIDATE_QUERY_DSL = {
   selector: "chosen",
@@ -37,14 +37,18 @@ export function createLorcanaRuntimeCardDeriver(
       const definitionId = staticResources.instances.get(instanceId)?.definitionId;
       return definitionId ? staticResources.cards.get(definitionId) : undefined;
     };
-    // Fallback fresh build kept on purpose: this deriver is invoked from paths
-    // that don't carry a `MoveRegistryCtx` (e.g. projection / card-query API
-    // construction). When no `registry` is passed, build directly from the raw
-    // `state` rather than routing through `getOrBuildMoveRegistry`, which
-    // requires a `framework.state` snapshot we don't have here.
+    // This deriver is invoked from paths that don't carry a `MoveRegistryCtx`
+    // (e.g. projection / card-query API construction). When no `registry` is
+    // passed, use the registry of the raw `state`: shared by every card of a
+    // committed state or of a move draft, built fresh for any other state.
     // Built lazily: only a projection cache miss needs the registry.
     const getRegistry = (): StaticEffectRegistry =>
-      registry ?? buildStaticEffectRegistry(state, getDefinitionByInstanceId);
+      registry ??
+      getOrBuildStaticEffectRegistry({
+        state,
+        definitionsKey: staticResources,
+        getDefinitionByInstanceId,
+      });
     const projected = getOrBuildDerivedLorcanaCardProjection({
       runtimeCardCache: runtimeCardCache as
         | StateScopedValueCache<ProjectedLorcanaCardDerived>
