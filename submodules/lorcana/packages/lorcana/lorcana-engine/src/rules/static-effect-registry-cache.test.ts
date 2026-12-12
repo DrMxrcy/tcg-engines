@@ -64,6 +64,44 @@ const ally = createMockCharacter({
   willpower: 4,
 });
 
+const ragingDuck = createMockCharacter({
+  id: "registry-cache-raging-duck",
+  name: "Raging Duck",
+  cost: 5,
+  strength: 3,
+  willpower: 6,
+  abilities: [
+    {
+      // Donald Duck - Pie Slinger (005/107), RAGING DUCK
+      name: "RAGING DUCK",
+      type: "static",
+      effect: { type: "modify-stat", stat: "strength", modifier: 6, target: "SELF" },
+      condition: {
+        type: "comparison",
+        comparison: "greater-or-equal",
+        left: { type: "lore", controller: "opponent" },
+        right: { type: "constant", value: 10 },
+      },
+    },
+  ],
+});
+const generousGiant = createMockCharacter({
+  id: "registry-cache-generous-giant",
+  name: "Generous Giant",
+  cost: 4,
+  strength: 7,
+  willpower: 7,
+  abilities: [
+    {
+      // Willie the Giant - Ghost of Christmas Present (011/126), THE FOOD OF GENEROSITY
+      name: "THE FOOD OF GENEROSITY",
+      type: "static",
+      effect: { type: "restriction", restriction: "cant-quest-or-challenge", target: "SELF" },
+      condition: { type: "not", condition: { type: "put-card-under-self-this-turn" } },
+    },
+  ],
+});
+
 type Setup = {
   engine: LorcanaMultiplayerTestEngine;
   getDefinitionByInstanceId: (
@@ -348,6 +386,59 @@ describe("static effect registry cache", () => {
     expect(getOrBuildDraftStateRegistry(args(copy))).not.toBe(
       getOrBuildDraftStateRegistry(args(copy)),
     );
+  });
+
+  it("sees a lore change within a move (Donald Duck - Pie Slinger)", () => {
+    const engine = LorcanaMultiplayerTestEngine.createWithFixture(
+      { play: [ragingDuck], deck: 5 },
+      { play: [ally], deck: 5, lore: 9 },
+    );
+    const server = engine.getServerEngine();
+    const duckId = engine.findCardInstanceId(ragingDuck, "play", PLAYER_ONE);
+    const definitionsKey = {};
+    const strengthBoosts = (registry: StaticEffectRegistry) =>
+      (registry.byTarget.get(duckId) ?? []).filter((effect) => effect.kind === "modify-stat")
+        .length;
+    createRuntimeState(engine.getServerState() as LorcanaMatchState, (draft) => {
+      const draftState = draft as unknown as LorcanaMatchState;
+      const args = {
+        state: draftState,
+        definitionsKey,
+        getDefinitionByInstanceId: (id: CardInstanceId) => server.getCardDefinitionByInstanceId(id),
+      };
+      expect(strengthBoosts(getOrBuildDraftStateRegistry(args))).toBe(0);
+      const version = draftState.G.staticEffectsVersion;
+      draftState.G.lore[PLAYER_TWO as PlayerId] = 10;
+      expect(draftState.G.staticEffectsVersion).toBe(version);
+      expect(strengthBoosts(getOrBuildDraftStateRegistry(args))).toBe(1);
+    });
+  });
+
+  it("sees a card put under within a move (Willie the Giant - Ghost of Christmas Present)", () => {
+    const engine = LorcanaMultiplayerTestEngine.createWithFixture(
+      { play: [generousGiant, filler], deck: 5 },
+      { play: [ally], deck: 5 },
+    );
+    const server = engine.getServerEngine();
+    const giantId = engine.findCardInstanceId(generousGiant, "play", PLAYER_ONE);
+    const fillerId = engine.findCardInstanceId(filler, "play", PLAYER_ONE);
+    const definitionsKey = {};
+    const restrictions = (registry: StaticEffectRegistry) =>
+      (registry.byTarget.get(giantId) ?? []).filter((effect) => effect.kind === "restriction")
+        .length;
+    createRuntimeState(engine.getServerState() as LorcanaMatchState, (draft) => {
+      const draftState = draft as unknown as LorcanaMatchState;
+      const args = {
+        state: draftState,
+        definitionsKey,
+        getDefinitionByInstanceId: (id: CardInstanceId) => server.getCardDefinitionByInstanceId(id),
+      };
+      expect(restrictions(getOrBuildDraftStateRegistry(args))).toBe(1);
+      const version = draftState.G.staticEffectsVersion;
+      draftState.G.turnMetadata.cardsUnderThisTurn = { [giantId]: [fillerId] };
+      expect(draftState.G.staticEffectsVersion).toBe(version);
+      expect(restrictions(getOrBuildDraftStateRegistry(args))).toBe(0);
+    });
   });
 
   it("reports a stale registry with its key in verify mode", () => {

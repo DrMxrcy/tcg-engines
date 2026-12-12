@@ -12,9 +12,9 @@
  *   objects as when it was built. Mutative gives every changed subtree a new
  *   object, so any change to an input misses; undo and restore produce other
  *   objects and never see a newer registry.
- * - Mutative drafts (inside a move): one registry per draft, `_stateID` and
- *   `staticEffectsVersion`, the key the card view cache in
- *   `core/runtime/card-runtime.ts` already uses for the same draft.
+ * - Mutative drafts (inside a move): one registry per draft, `_stateID`,
+ *   `staticEffectsVersion` and a fingerprint of the inputs a move changes
+ *   without a version bump (lore, turn metadata, status, card meta in play...).
  *
  * Any other state is built fresh. Synthetic states (the challenge registry in
  * `challenge-rules.ts`, gain-keyword's `buildFresh`) do not come through here.
@@ -55,6 +55,7 @@ type CommittedRegistryEntry = {
 type DraftRegistryEntry = {
   stateID: number;
   staticEffectsVersion: number;
+  inputs: string;
   definitionsKey: object;
   registry: StaticEffectRegistry;
 };
@@ -181,8 +182,48 @@ export function getOrBuildCommittedStateRegistry(
 }
 
 /**
- * Registry for a Mutative draft, reused while the draft's `_stateID` and
- * `staticEffectsVersion` stay the same. Builds fresh for any other state.
+ * The registry inputs a move can change without bumping `staticEffectsVersion`:
+ * lore, ink drops, lore to win, turn metadata, completed turns, challenge state,
+ * `ctx.status` (turn, phase, step, turn owner), the priority holder, player
+ * order, zone sizes, and the index entry and whole meta of every card in play
+ * (cardsUnder, stackParentId, playedViaShift, playedCostType, lastKnownStrength,
+ * publicFaceState, ...).
+ */
+function draftInputFingerprint(state: DerivedStateContext): string {
+  const G = state.G as Record<string, unknown> | undefined;
+  const zones = state.ctx.zones?.private;
+  const cardIndex = zones?.cardIndex ?? {};
+  const inPlay: unknown[] = [];
+  for (const cardId of Object.keys(cardIndex)) {
+    const entry = cardIndex[cardId];
+    const zoneKey = entry?.zoneKey;
+    if (zoneKey === "play" || zoneKey?.startsWith("play:")) {
+      inPlay.push(cardId, entry, zones?.cardMeta?.[cardId]);
+    }
+  }
+  const zoneSizes: unknown[] = [];
+  for (const [zoneKey, cards] of Object.entries(zones?.zoneCards ?? {})) {
+    zoneSizes.push(zoneKey, cards?.length ?? 0);
+  }
+  return JSON.stringify([
+    G?.lore,
+    G?.inkDrops,
+    G?.loreToWin,
+    G?.turnMetadata,
+    G?.turnsCompletedByPlayer,
+    G?.challengeState,
+    state.ctx.status,
+    state.ctx.priority?.holder,
+    state.ctx.playerIds,
+    zoneSizes,
+    inPlay,
+  ]);
+}
+
+/**
+ * Registry for a Mutative draft, reused while the draft's `_stateID`,
+ * `staticEffectsVersion` and the inputs that change without a version bump
+ * (`draftInputFingerprint`) stay the same. Builds fresh for any other state.
  */
 export function getOrBuildDraftStateRegistry(args: RegistryCacheArgs): StaticEffectRegistry {
   const { state, definitionsKey, getDefinitionByInstanceId } = args;
@@ -192,18 +233,20 @@ export function getOrBuildDraftStateRegistry(args: RegistryCacheArgs): StaticEff
     return buildStaticEffectRegistry(state, getDefinitionByInstanceId);
   }
 
+  const inputs = draftInputFingerprint(state);
   const entry = draftRegistries.get(state);
   if (
     entry &&
     entry.stateID === stateID &&
     entry.staticEffectsVersion === staticEffectsVersion &&
-    entry.definitionsKey === definitionsKey
+    entry.definitionsKey === definitionsKey &&
+    entry.inputs === inputs
   ) {
     return verifyHit(args, entry.registry, "move draft");
   }
 
   const registry = buildStaticEffectRegistry(state, getDefinitionByInstanceId);
-  draftRegistries.set(state, { stateID, staticEffectsVersion, definitionsKey, registry });
+  draftRegistries.set(state, { stateID, staticEffectsVersion, inputs, definitionsKey, registry });
   return registry;
 }
 
