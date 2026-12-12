@@ -1,8 +1,9 @@
 import { describe, expect, it } from "bun:test";
-import { LorcanaMultiplayerTestEngine } from "@tcg/lorcana-engine/testing";
+import { LorcanaMultiplayerTestEngine, createMockCharacter } from "@tcg/lorcana-engine/testing";
 import { simbaScrappyCub } from "../characters";
 import { bellesHouseMauricesWorkshop } from "../locations/168-belles-house-maurices-workshop";
 import { mcduckManorScroogesMansion } from "../locations/169-mcduck-manor-scrooges-mansion";
+import { rlsLegacySolarGalleon } from "../locations/136-rls-legacy-solar-galleon";
 import { mapOfTreasurePlanet } from "./201-map-of-treasure-planet";
 
 describe("Map of Treasure Planet", () => {
@@ -59,6 +60,26 @@ describe("Map of Treasure Planet", () => {
         testEngine
           .asPlayerOne()
           .moveCharacterToLocation(simbaScrappyCub, bellesHouseMauricesWorkshop),
+      ).toBeSuccessfulCommand();
+    });
+
+    it("stacks with other move-cost reductions (CR 4.3.2.3: all payment modifiers apply)", () => {
+      const crewmate = createMockCharacter({ id: "map-crewmate", name: "Crewmate", cost: 2 });
+      const mover = createMockCharacter({ id: "map-mover", name: "Mover", cost: 2 });
+      // RLS Legacy: move cost 3, "pay 2 less" while you have a character here; Map: "pay 1 less".
+      // 3 - 2 - 1 = 0, so the move needs no ink at all.
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+        play: [
+          mapOfTreasurePlanet,
+          rlsLegacySolarGalleon,
+          { card: crewmate, atLocation: rlsLegacySolarGalleon },
+          mover,
+        ],
+        inkwell: 0,
+      });
+
+      expect(
+        testEngine.asPlayerOne().moveCharacterToLocation(mover, rlsLegacySolarGalleon),
       ).toBeSuccessfulCommand();
     });
 

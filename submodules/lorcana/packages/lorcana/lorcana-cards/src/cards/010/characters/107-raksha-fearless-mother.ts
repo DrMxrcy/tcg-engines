@@ -51,6 +51,7 @@ export const rakshaFearlessMother: CharacterCard = {
         type: "move-cost-reduction",
         reduction: 1,
         target: "SELF",
+        oncePerTurn: true,
       },
     },
   ],

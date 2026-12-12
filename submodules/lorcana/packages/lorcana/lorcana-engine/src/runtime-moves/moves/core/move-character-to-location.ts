@@ -62,6 +62,21 @@ type StaticMoveCostReductionEffect = {
   filters?: readonly CardFilter[];
   /** When "SELF", reduction only applies when the source card itself is the moving character */
   target?: "SELF";
+  /** "Once during your turn": applies to one move per turn (CR 6.1.13.2) */
+  oncePerTurn?: boolean;
+};
+
+type OncePerTurnMoveCostReduction = {
+  sourceId: CardInstanceId;
+  abilityKey: string;
+  reduction: number;
+};
+
+type MoveCostPayment = {
+  /** Ink to pay after every applicable payment modifier, never below 0 */
+  cost: number;
+  /** Once-per-turn reductions that lowered this payment and must be marked used */
+  oncePerTurnUses: OncePerTurnMoveCostReduction[];
 };
 
 function getCardOwnerId(ctx: MoveReadableContext, cardId: CardInstanceId): PlayerId | undefined {
@@ -123,14 +138,38 @@ function matchesMoveCostReductionFilters(
   return true;
 }
 
-function getStaticMoveCostReduction(
+function getCurrentTurn(ctx: MoveReadableContext): number {
+  return ctx.framework.state.status.turn ?? 1;
+}
+
+function isOncePerTurnReductionUsed(
+  ctx: MoveReadableContext,
+  sourceId: CardInstanceId,
+  abilityKey: string,
+): boolean {
+  const meta = ctx.cards.get(sourceId)?.meta as
+    | { activatedAbilityUseTurns?: Record<string, number> }
+    | undefined;
+  return meta?.activatedAbilityUseTurns?.[abilityKey] === getCurrentTurn(ctx);
+}
+
+/**
+ * Total ink to pay for a move. Every applicable payment modifier adds up
+ * (CR 1.5.4, 4.3.2.3); "for free" ignores the cost entirely (CR 4.7.3.2).
+ * A once-per-turn reduction is only taken when it still lowers the payment,
+ * since it is optional ("you may") and using it on a free move would waste it.
+ */
+function getMoveCostPayment(
   ctx: MoveReadableContext,
   characterId: CardInstanceId,
   locationId: CardInstanceId,
   currentPlayer: PlayerId,
-): number {
+  baseMoveCost: number,
+): MoveCostPayment {
   const characterDefinition = getCardDefinition(ctx, characterId);
   let reduction = 0;
+  let free = false;
+  const oncePerTurnCandidates: OncePerTurnMoveCostReduction[] = [];
 
   const playCards = ctx.framework.zones.getCards({
     zone: "play",
@@ -142,7 +181,7 @@ function getStaticMoveCostReduction(
       continue;
     }
 
-    for (const ability of sourceDefinition.abilities ?? []) {
+    for (const [abilityIndex, ability] of (sourceDefinition.abilities ?? []).entries()) {
       if (ability.type !== "static" || ability.effect?.type !== "move-cost-reduction") {
         continue;
       }
@@ -200,14 +239,59 @@ function getStaticMoveCostReduction(
         continue;
       }
 
-      reduction = Math.max(
-        reduction,
-        effect.reduction === "free" ? Number.MAX_SAFE_INTEGER : (effect.reduction ?? 0),
-      );
+      if (effect.reduction === "free") {
+        free = true;
+        continue;
+      }
+
+      const amount = effect.reduction ?? 0;
+      if (effect.oncePerTurn) {
+        const abilityKey = (ability as { id?: string }).id ?? `move-cost-reduction-${abilityIndex}`;
+        if (!isOncePerTurnReductionUsed(ctx, sourceId, abilityKey)) {
+          oncePerTurnCandidates.push({ sourceId, abilityKey, reduction: amount });
+        }
+        continue;
+      }
+
+      reduction += amount;
     }
   }
 
-  return reduction;
+  if (free) {
+    return { cost: 0, oncePerTurnUses: [] };
+  }
+
+  let cost = Math.max(0, baseMoveCost - reduction);
+  const oncePerTurnUses: OncePerTurnMoveCostReduction[] = [];
+  for (const candidate of oncePerTurnCandidates) {
+    if (cost <= 0 || candidate.reduction <= 0) {
+      continue;
+    }
+    cost = Math.max(0, cost - candidate.reduction);
+    oncePerTurnUses.push(candidate);
+  }
+
+  return { cost, oncePerTurnUses };
+}
+
+function markOncePerTurnReductionsUsed(
+  ctx: MoveExecutionContext,
+  uses: readonly OncePerTurnMoveCostReduction[],
+): void {
+  const currentTurn = getCurrentTurn(ctx);
+  for (const use of uses) {
+    const currentMeta = (ctx.cards.require(use.sourceId).meta ?? {}) as {
+      activatedAbilityUses?: Record<string, number>;
+      activatedAbilityUseTurns?: Record<string, number>;
+    };
+    ctx.cards.patchMeta(use.sourceId, {
+      activatedAbilityUses: { ...currentMeta.activatedAbilityUses, [use.abilityKey]: 1 },
+      activatedAbilityUseTurns: {
+        ...currentMeta.activatedAbilityUseTurns,
+        [use.abilityKey]: currentTurn,
+      },
+    });
+  }
 }
 
 function validateMoveCharacterToLocation(
@@ -320,10 +404,13 @@ function validateMoveCharacterToLocation(
   }
 
   const baseMoveCost = getMoveCost(locationDefinition) ?? 0;
-  const moveCost = Math.max(
-    0,
-    baseMoveCost - getStaticMoveCostReduction(ctx, characterId, locationId, currentPlayer),
-  );
+  const moveCost = getMoveCostPayment(
+    ctx,
+    characterId,
+    locationId,
+    currentPlayer,
+    baseMoveCost,
+  ).cost;
   // Only the explicitly requested drop count may cover the shortfall; holding
   // drops without opting in must not make a move appear affordable.
   const requestedInkDrops = Math.max(0, Math.floor(inkDrops ?? 0) || 0);
@@ -369,15 +456,12 @@ export const moveCharacterToLocation: LorcanaMoveDefinition<"moveCharacterToLoca
 
     const locationDefinition = getCardDefinition(ctx, locationId as CardInstanceId);
     const baseMoveCost = locationDefinition ? (getMoveCost(locationDefinition) ?? 0) : 0;
-    const moveCost = Math.max(
-      0,
-      baseMoveCost -
-        getStaticMoveCostReduction(
-          ctx,
-          characterId as CardInstanceId,
-          locationId as CardInstanceId,
-          currentPlayer,
-        ),
+    const { cost: moveCost, oncePerTurnUses } = getMoveCostPayment(
+      ctx,
+      characterId as CardInstanceId,
+      locationId as CardInstanceId,
+      currentPlayer,
+      baseMoveCost,
     );
     const currentLocationId = ctx.cards.require(characterId as CardInstanceId).meta
       ?.atLocationId as CardInstanceId | undefined;
@@ -402,6 +486,8 @@ export const moveCharacterToLocation: LorcanaMoveDefinition<"moveCharacterToLoca
         );
       }
     }
+
+    markOncePerTurnReductionsUsed(ctx, oncePerTurnUses);
 
     ctx.cards.patchMeta(characterId as CardInstanceId, {
       atLocationId: locationId as CardInstanceId,
