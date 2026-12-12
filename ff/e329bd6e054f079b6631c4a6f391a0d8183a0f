@@ -1,0 +1,22 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/002/characters/189-namaari-morning-mist.test.ts
+  s_974bba26ab7d92::t_13603560440155 3,131-194
+  s_974bba26ab7d92::t_6ae05ef59eca3d 195
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/rules/challenge-rules.ts
+  s_974bba26ab7d92::t_50312321dff6a1 597-599,601-604
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ffe329bd6e054f079b6631c4a6f391a0d8183a0f",
+  "prompts": {},
+  "sessions": {
+    "s_974bba26ab7d92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d62bc4a-e629-4e66-b92e-e28a60805a0d",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
