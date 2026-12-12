@@ -1,0 +1,22 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/004/characters/122-raya-guardian-of-the-dragon-gem.test.ts
+  s_974bba26ab7d92::t_c8af7362165166 1-79
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/004/characters/122-raya-guardian-of-the-dragon-gem.ts
+  s_974bba26ab7d92::t_98a39d1feb8fbe 52,55-59
+  s_974bba26ab7d92::t_c6e4677cd2c528 66-68
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "06f228834247a233c3db16fe602a890b8d86cfc0",
+  "prompts": {},
+  "sessions": {
+    "s_974bba26ab7d92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d62bc4a-e629-4e66-b92e-e28a60805a0d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
