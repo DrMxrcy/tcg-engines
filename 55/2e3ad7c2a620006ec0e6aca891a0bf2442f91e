@@ -1,0 +1,31 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/006/characters/088-gazelle-angel-with-horns.ts
+  s_974bba26ab7d92::t_2fa0f8afafa3ee 48
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/007/characters/025-isabela-madrigal-in-the-moment.test.ts
+  s_974bba26ab7d92::t_3ee08c63b38f6b 1-9,16-49,53-63
+  s_974bba26ab7d92::t_49f49a1440203f 10-15,50-52
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/007/characters/186-raya-guidance-seeker.test.ts
+  s_974bba26ab7d92::t_2f0338d574b77f 1-46
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/006/characters/088-gazelle-angel-with-horns.test.ts
+  s_974bba26ab7d92::t_9103a017156f1a 40
+  s_974bba26ab7d92::t_d338f2512ed3c5 57-61
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/007/characters/186-raya-guidance-seeker.ts
+  s_974bba26ab7d92::t_c89072118c5b64 48
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/007/characters/025-isabela-madrigal-in-the-moment.ts
+  s_974bba26ab7d92::t_74c9b1f404671f 48
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "552e3ad7c2a620006ec0e6aca891a0bf2442f91e",
+  "prompts": {},
+  "sessions": {
+    "s_974bba26ab7d92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d62bc4a-e629-4e66-b92e-e28a60805a0d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
