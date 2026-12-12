@@ -1,0 +1,29 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/006/characters/074-honey-lemon-chemical-genius.test.ts
+  s_974bba26ab7d92::t_a553724e76dad5 68-70
+  s_974bba26ab7d92::t_e37a075d1f9698 1-67,71-100
+  s_974bba26ab7d92::t_f2b42dc06d017f 101-104
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/006/characters/074-honey-lemon-chemical-genius.ts
+  s_974bba26ab7d92::t_9ead04e383362a 49-58
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/006/characters/p2-011-honey-lemon-chemical-genius-challenge.ts
+  s_974bba26ab7d92::t_0eb26a18acac92 50-59
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/006/characters/p2-011-honey-lemon-chemical-genius-challenge.test.ts
+  s_974bba26ab7d92::t_08ffbbb68a3d7e 68-70
+  s_974bba26ab7d92::t_2b821901aa3b9f 1-67,71-100
+  s_974bba26ab7d92::t_e6647d1b78e6d5 101-110
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c1f69f51579eb5bc0fdc8f7ad19748a431a63f04",
+  "prompts": {},
+  "sessions": {
+    "s_974bba26ab7d92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d62bc4a-e629-4e66-b92e-e28a60805a0d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
