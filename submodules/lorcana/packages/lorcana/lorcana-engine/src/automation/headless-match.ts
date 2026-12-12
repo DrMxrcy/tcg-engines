@@ -13,6 +13,8 @@ import type { CardCatalog, MatchStaticResources, Player, PlayerId } from "#core"
 import { resolveLorcanaStaticResources, type LorcanaCardsMaps } from "../engine-initialization";
 import { LorcanaServer } from "../lorcana-server";
 import type { LorcanaMatchRulesInput } from "../types";
+import type { FastRolloutOptions, FastRolloutResult } from "./fast-rollout";
+import { createGameTelemetryCollector, type HeadlessGameTelemetry } from "./game-telemetry";
 
 /** One seat's deck: definition ids, one entry per copy. */
 export interface LorcanaMatchTemplateDeck {
@@ -50,6 +52,26 @@ export interface LorcanaMatchTemplateServerOptions {
   gameID?: string;
 }
 
+/** One seeded game from a template: rollout options plus the game's setup. */
+export interface LorcanaMatchTemplateRunOptions
+  extends LorcanaMatchTemplateServerOptions, Omit<FastRolloutOptions, "seed"> {
+  /** The player who goes first. Default: the player who chooses (`goingFirst`). */
+  firstPlayer?: PlayerId;
+  /** Seeds the rollout policy. Default: `seed`. */
+  rolloutSeed?: string | number;
+  /**
+   * Collect a per-game telemetry summary (see `createGameTelemetryCollector`).
+   * It names both players' cards: for self-play simulations only.
+   */
+  telemetry?: boolean;
+}
+
+export interface LorcanaMatchTemplateGameResult {
+  server: LorcanaServer;
+  rollout: FastRolloutResult;
+  telemetry?: HeadlessGameTelemetry;
+}
+
 export interface LorcanaMatchTemplate {
   readonly cardCatalog: CardCatalog;
   /** Frozen; shared by every server of the template. */
@@ -65,6 +87,15 @@ export interface LorcanaMatchTemplate {
    * resources; its game state is its own.
    */
   createServer(options: LorcanaMatchTemplateServerOptions): LorcanaServer;
+  /**
+   * Play one seeded game: a fresh server, the first-player choice, then
+   * `fastRollout` (mulligans included) until the game ends or a rollout limit
+   * stops it. With `telemetry: true` the result carries the game's summary.
+   */
+  runGame(
+    options: LorcanaMatchTemplateRunOptions & { telemetry: true },
+  ): LorcanaMatchTemplateGameResult & { telemetry: HeadlessGameTelemetry };
+  runGame(options: LorcanaMatchTemplateRunOptions): LorcanaMatchTemplateGameResult;
 }
 
 let templateSequence = 0;
@@ -121,6 +152,50 @@ export function createLorcanaMatchTemplate(
   const templateId = `lorcana-template-${++templateSequence}`;
   let gameSequence = 0;
 
+  const createServer = (serverOptions: LorcanaMatchTemplateServerOptions): LorcanaServer => {
+    gameSequence += 1;
+    const matchID = serverOptions.matchID ?? `${templateId}-match-${gameSequence}`;
+    return new LorcanaServer({
+      seed: String(serverOptions.seed),
+      matchID,
+      gameID: serverOptions.gameID ?? `${matchID}-game`,
+      goingFirst: serverOptions.goingFirst ?? (players[0]!.id as PlayerId),
+      cardCatalog,
+      players: players.map((player) => ({ ...player })),
+      cardsMaps,
+      staticResources,
+      ...(matchRules ? { matchRules } : {}),
+      headless,
+    });
+  };
+
+  const runGame = (runOptions: LorcanaMatchTemplateRunOptions): LorcanaMatchTemplateGameResult => {
+    const {
+      seed,
+      goingFirst,
+      matchID,
+      gameID,
+      firstPlayer,
+      rolloutSeed,
+      telemetry,
+      ...rolloutOptions
+    } = runOptions;
+    const server = createServer({ seed, goingFirst, matchID, gameID });
+    const collector = telemetry ? createGameTelemetryCollector() : undefined;
+    collector?.attach(server);
+    const chooser = goingFirst ?? (players[0]!.id as PlayerId);
+    const chosen = server.chooseFirstPlayer(chooser, firstPlayer ?? chooser);
+    if (!chosen.success) {
+      throw new Error(`runGame: first-player choice refused (${chosen.error})`);
+    }
+    const rollout = server.fastRollout({ ...rolloutOptions, seed: rolloutSeed ?? seed });
+    return {
+      server,
+      rollout,
+      ...(collector ? { telemetry: collector.summarize(rollout.stopReason) } : {}),
+    };
+  };
+
   return {
     cardCatalog,
     cardsMaps,
@@ -128,21 +203,7 @@ export function createLorcanaMatchTemplate(
     players,
     headless,
     ...(matchRules ? { matchRules } : {}),
-    createServer(serverOptions) {
-      gameSequence += 1;
-      const matchID = serverOptions.matchID ?? `${templateId}-match-${gameSequence}`;
-      return new LorcanaServer({
-        seed: String(serverOptions.seed),
-        matchID,
-        gameID: serverOptions.gameID ?? `${matchID}-game`,
-        goingFirst: serverOptions.goingFirst ?? (players[0]!.id as PlayerId),
-        cardCatalog,
-        players: players.map((player) => ({ ...player })),
-        cardsMaps,
-        staticResources,
-        ...(matchRules ? { matchRules } : {}),
-        headless,
-      });
-    },
+    createServer,
+    runGame: runGame as LorcanaMatchTemplate["runGame"],
   };
 }

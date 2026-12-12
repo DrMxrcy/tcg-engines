@@ -1,0 +1,316 @@
+/**
+ * Per-game telemetry for headless simulations.
+ *
+ * A collector observes every command a server processes (its published game
+ * events and the state after it, through `LorcanaServer.onGameEvents`) and
+ * keeps running per-player counts, so a summary never walks the move log.
+ *
+ * The summary names the cards in BOTH players' hands. It is meant for
+ * self-play simulations where the caller owns both decks; never send it to a
+ * player. `FastRolloutResult` itself stays free of card identities.
+ */
+
+import type { PlayerId, PublishedGameEvent } from "#core";
+import type { LorcanaServer } from "../lorcana-server";
+import type { LorcanaMatchState } from "../types";
+import type { FastRolloutStopReason } from "./fast-rollout";
+
+/** Per-copy counts for one card definition in one player's games. */
+export interface HeadlessCardTelemetry {
+  /**
+   * Copies that entered the player's hand at least once (opening hand,
+   * mulligan redraws, draws, anything returned to hand). A copy counts once.
+   */
+  seen: number;
+  /**
+   * Copies played from the player's hand: characters, items, locations,
+   * actions and songs, by any cost (ink, shift, singing, free plays from hand).
+   * Plays from anywhere else (discard, deck, under a card) do not count.
+   */
+  played: number;
+  /** Copies put into the player's inkwell from their hand, by the ink action or an effect. */
+  inked: number;
+  /** Copies in the player's hand when the summary is taken that were never played nor inked. */
+  deadInHand: number;
+}
+
+export interface HeadlessPlayerTelemetry {
+  /**
+   * Lore right after the player's own 4th turn ended (the state after the
+   * command that passed the turn, end-of-turn effects included). Absent if
+   * that turn never ended; a game won during a turn does not end that turn.
+   */
+  turn4Lore?: number;
+  finalLore: number;
+  /**
+   * Own turns that ended with no card put into the inkwell from hand during
+   * that turn while the player still held at least one inkable card in hand
+   * (read from the state after the passing command).
+   */
+  inkStallTurns: number;
+  /** Own turns started (the one the game ends in included). */
+  ownTurns: number;
+  /** Keyed by card definition id; only definitions with a seen copy. */
+  cards: Record<string, HeadlessCardTelemetry>;
+}
+
+export interface HeadlessGameTelemetry {
+  winner?: PlayerId;
+  /** The turn number when the summary is taken. */
+  totalTurns: number;
+  endReason: FastRolloutStopReason;
+  players: Record<PlayerId, HeadlessPlayerTelemetry>;
+}
+
+export interface GameTelemetryCollector {
+  /**
+   * Start observing a server (once per collector). Attach before the first
+   * command to see the opening hands drawn; attached later, the counts start
+   * from the hands and turn at that moment. Undo or a restored snapshot
+   * after attaching is not supported. Returns a detach function.
+   */
+  attach(server: LorcanaServer): () => void;
+  /** The summary of what was observed, with the state of the server now. */
+  summarize(endReason: FastRolloutStopReason): HeadlessGameTelemetry;
+}
+
+interface PlayerTracker {
+  seen: Set<string>;
+  played: Set<string>;
+  inked: Set<string>;
+  hand: readonly string[];
+  ownTurns: number;
+  endedTurns: number;
+  inkStallTurns: number;
+  inkedThisTurn: boolean;
+  turn4Lore?: number;
+}
+
+/** The player of an owner-scoped zone id such as `hand:player_one`. */
+function zonePlayer(zoneId: string | undefined, zone: "hand" | "inkwell"): string | undefined {
+  if (!zoneId || !zoneId.startsWith(`${zone}:`)) {
+    return undefined;
+  }
+  return zoneId.slice(zone.length + 1);
+}
+
+function readHand(state: LorcanaMatchState, playerId: string): readonly string[] {
+  return state.ctx.zones.private.zoneCards[`hand:${playerId}`] ?? [];
+}
+
+function readLore(state: LorcanaMatchState, playerId: string): number {
+  return (state.G.lore as Record<string, number> | undefined)?.[playerId] ?? 0;
+}
+
+function readTurn(state: LorcanaMatchState): { owner?: string; turn: number } {
+  const status = state.ctx.status;
+  return {
+    owner: status.gameSegment === "mainGame" ? status.turnOwnerId : undefined,
+    turn: status.turn ?? 0,
+  };
+}
+
+/**
+ * A telemetry collector for one game. Opt-in: attach it to a server, play
+ * (e.g. `server.fastRollout`), then `summarize`. It only reads; the game
+ * is the same with or without it.
+ */
+export function createGameTelemetryCollector(): GameTelemetryCollector {
+  let server: LorcanaServer | undefined;
+  const players = new Map<string, PlayerTracker>();
+  let currentOwner: string | undefined;
+  let currentTurn = 0;
+  const firstFromZone = new Map<string, string>();
+
+  const tracker = (playerId: string): PlayerTracker => {
+    let entry = players.get(playerId);
+    if (!entry) {
+      entry = {
+        seen: new Set(),
+        played: new Set(),
+        inked: new Set(),
+        hand: [],
+        ownTurns: 0,
+        endedTurns: 0,
+        inkStallTurns: 0,
+        inkedThisTurn: false,
+      };
+      players.set(playerId, entry);
+    }
+    return entry;
+  };
+
+  const definitionOf = (instanceId: string): string =>
+    server?.staticResources.instances.get(instanceId)?.definitionId ?? instanceId;
+
+  const isInkable = (instanceId: string): boolean => {
+    const definition = server?.staticResources.cards.get(definitionOf(instanceId)) as
+      | { inkable?: boolean }
+      | undefined;
+    return definition?.inkable === true;
+  };
+
+  /** The player whose hand held the card when the command started. */
+  const handHolder = (instanceId: string): string | undefined => {
+    for (const [playerId, entry] of players) {
+      if (entry.hand.includes(instanceId)) {
+        return playerId;
+      }
+    }
+    return undefined;
+  };
+
+  const syncHands = (state: LorcanaMatchState) => {
+    for (const [playerId, entry] of players) {
+      entry.hand = readHand(state, playerId);
+      for (const instanceId of entry.hand) {
+        entry.seen.add(instanceId);
+      }
+    }
+  };
+
+  const syncTurn = (state: LorcanaMatchState) => {
+    const { owner, turn } = readTurn(state);
+    if (owner === currentOwner && turn === currentTurn) {
+      return;
+    }
+    if (currentOwner !== undefined) {
+      const ended = tracker(currentOwner);
+      ended.endedTurns += 1;
+      if (ended.endedTurns === 4) {
+        ended.turn4Lore = readLore(state, currentOwner);
+      }
+      if (!ended.inkedThisTurn && ended.hand.some(isInkable)) {
+        ended.inkStallTurns += 1;
+      }
+    }
+    if (owner !== undefined) {
+      const started = tracker(owner);
+      started.ownTurns += 1;
+      started.inkedThisTurn = false;
+    }
+    currentOwner = owner;
+    currentTurn = turn;
+  };
+
+  const observe = (events: readonly PublishedGameEvent[], state: LorcanaMatchState) => {
+    firstFromZone.clear();
+    for (const { event } of events) {
+      switch (event.kind) {
+        case "CARD_MOVED": {
+          if (!firstFromZone.has(event.cardId)) {
+            firstFromZone.set(event.cardId, event.fromZone ?? "");
+          }
+          const toHand = zonePlayer(event.toZone, "hand");
+          if (toHand !== undefined) {
+            tracker(toHand).seen.add(event.cardId);
+          }
+          const fromHand = zonePlayer(event.fromZone, "hand");
+          if (fromHand !== undefined && zonePlayer(event.toZone, "inkwell") !== undefined) {
+            const entry = tracker(fromHand);
+            entry.inked.add(event.cardId);
+            entry.inkedThisTurn = true;
+          }
+          break;
+        }
+        case "CARDS_DRAWN": {
+          const toHand = zonePlayer(event.toZone, "hand");
+          if (toHand !== undefined) {
+            for (const cardId of event.cardIds) {
+              tracker(toHand).seen.add(cardId);
+            }
+          }
+          break;
+        }
+        case "CUSTOM": {
+          if (event.customType !== "cardPlayed") {
+            break;
+          }
+          const cardId = (event.data as { cardId?: string }).cardId;
+          if (!cardId) {
+            break;
+          }
+          // Where the card was when this command first moved it; a card the
+          // command never moved before the play is where it started.
+          const from = firstFromZone.get(cardId);
+          const holder = from !== undefined ? zonePlayer(from, "hand") : handHolder(cardId);
+          if (holder !== undefined) {
+            tracker(holder).played.add(cardId);
+          }
+          break;
+        }
+        default:
+          break;
+      }
+    }
+    syncHands(state);
+    syncTurn(state);
+  };
+
+  return {
+    attach(target) {
+      if (server) {
+        throw new Error("GameTelemetryCollector: already attached");
+      }
+      server = target;
+      const state = target.getState() as LorcanaMatchState;
+      for (const playerId of state.ctx.playerIds) {
+        tracker(playerId);
+      }
+      syncHands(state);
+      const { owner, turn } = readTurn(state);
+      currentOwner = owner;
+      currentTurn = turn;
+      if (owner !== undefined) {
+        tracker(owner).ownTurns += 1;
+      }
+      return target.onGameEvents(observe);
+    },
+
+    summarize(endReason) {
+      if (!server) {
+        throw new Error("GameTelemetryCollector: not attached");
+      }
+      const state = server.getState() as LorcanaMatchState;
+      const summary: HeadlessGameTelemetry = {
+        totalTurns: state.ctx.status.turn ?? 0,
+        endReason,
+        players: {} as Record<PlayerId, HeadlessPlayerTelemetry>,
+      };
+      const winner = server.getWinner();
+      if (winner) {
+        summary.winner = winner;
+      }
+      for (const [playerId, entry] of players) {
+        const cards: Record<string, HeadlessCardTelemetry> = {};
+        const card = (instanceId: string): HeadlessCardTelemetry => {
+          const definitionId = definitionOf(instanceId);
+          cards[definitionId] ??= { seen: 0, played: 0, inked: 0, deadInHand: 0 };
+          return cards[definitionId];
+        };
+        for (const instanceId of entry.seen) {
+          card(instanceId).seen += 1;
+        }
+        for (const instanceId of entry.played) {
+          card(instanceId).played += 1;
+        }
+        for (const instanceId of entry.inked) {
+          card(instanceId).inked += 1;
+        }
+        for (const instanceId of readHand(state, playerId)) {
+          if (!entry.played.has(instanceId) && !entry.inked.has(instanceId)) {
+            card(instanceId).deadInHand += 1;
+          }
+        }
+        summary.players[playerId as PlayerId] = {
+          ...(entry.turn4Lore !== undefined ? { turn4Lore: entry.turn4Lore } : {}),
+          finalLore: readLore(state, playerId),
+          inkStallTurns: entry.inkStallTurns,
+          ownTurns: entry.ownTurns,
+          cards,
+        };
+      }
+      return summary;
+    },
+  };
+}

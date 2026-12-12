@@ -90,9 +90,18 @@ export {
 export type { AutomatedActionCandidateSummary, AutomatedActionStrategyOption } from "./automation";
 export { createFastRolloutRandom } from "./automation";
 export { createLorcanaMatchTemplate } from "./automation/headless-match";
+export { createGameTelemetryCollector } from "./automation/game-telemetry";
+export type {
+  GameTelemetryCollector,
+  HeadlessCardTelemetry,
+  HeadlessGameTelemetry,
+  HeadlessPlayerTelemetry,
+} from "./automation/game-telemetry";
 export type {
   LorcanaMatchTemplate,
   LorcanaMatchTemplateDeck,
+  LorcanaMatchTemplateGameResult,
+  LorcanaMatchTemplateRunOptions,
   LorcanaMatchTemplateOptions,
   LorcanaMatchTemplateServerOptions,
 } from "./automation/headless-match";
