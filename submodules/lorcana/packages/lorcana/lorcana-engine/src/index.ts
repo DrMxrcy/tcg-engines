@@ -89,6 +89,13 @@ export {
 } from "./automation";
 export type { AutomatedActionCandidateSummary, AutomatedActionStrategyOption } from "./automation";
 export { createFastRolloutRandom } from "./automation";
+export { createLorcanaMatchTemplate } from "./automation/headless-match";
+export type {
+  LorcanaMatchTemplate,
+  LorcanaMatchTemplateDeck,
+  LorcanaMatchTemplateOptions,
+  LorcanaMatchTemplateServerOptions,
+} from "./automation/headless-match";
 export type {
   AutomatedActionCandidate,
   AutomatedActionEnumerationOptions,

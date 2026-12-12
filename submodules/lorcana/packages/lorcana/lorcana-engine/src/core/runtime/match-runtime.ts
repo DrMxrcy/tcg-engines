@@ -170,11 +170,9 @@ export class MatchRuntime {
       return;
     }
 
-    this.staticResources = createMatchStaticResourcesFromCardsMaps(
-      init.cardsMaps,
-      init.cardCatalog,
-      config.zones,
-    );
+    this.staticResources =
+      init._prebuiltStaticResources ??
+      createMatchStaticResourcesFromCardsMaps(init.cardsMaps, init.cardCatalog, config.zones);
 
     const { state, board } = initializeMatchState({
       config: config as unknown as MatchRuntimeConfig,

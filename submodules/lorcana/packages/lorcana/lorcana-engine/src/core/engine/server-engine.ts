@@ -90,6 +90,13 @@ export interface ServerEngineConfig {
    * `undo` / `undoToTurnStart` are refused. Rules outcomes are unchanged.
    */
   headless?: boolean;
+  /**
+   * Use `staticResources` as given instead of rebuilding them from their
+   * cards maps. Static resources are immutable, so engines built for the same
+   * cards (e.g. from one match template) can share one instance. Omitted: they
+   * are rebuilt, as before.
+   */
+  reuseStaticResources?: boolean;
 }
 
 export interface StateSnapshot {
@@ -161,9 +168,12 @@ export class ServerEngine implements GameEngine {
       matchID: config.matchID,
       capturePatches: config.capturePatches ?? false,
       //TODO: We could pass both `cardsMaps` and `cardCatalog` from constructuror
-      cardsMaps: createCardsMapsFromStaticResources(config.staticResources),
+      cardsMaps: config.reuseStaticResources
+        ? { cardInstances: {}, owners: {} }
+        : createCardsMapsFromStaticResources(config.staticResources),
       cardCatalog: config.staticResources.cards,
       choosingFirstPlayer: config.choosingFirstPlayer,
+      ...(config.reuseStaticResources ? { _prebuiltStaticResources: config.staticResources } : {}),
     });
 
     this.stateHistory.push({

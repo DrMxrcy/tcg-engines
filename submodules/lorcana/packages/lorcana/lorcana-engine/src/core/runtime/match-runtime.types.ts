@@ -311,7 +311,12 @@ export interface MatchRuntimeInit {
    * Must be paired with `_prebuiltStaticResources`.
    */
   _skipInitialization?: boolean;
-  /** Pre-built static resources — avoids rebuilding from cardsMaps when `_skipInitialization` is set. */
+  /**
+   * Pre-built static resources, used as given instead of being rebuilt from
+   * `cardsMaps` (they are immutable, so several runtimes may share them).
+   * Required with `_skipInitialization`; on the normal path `cardsMaps` is
+   * then ignored.
+   */
   _prebuiltStaticResources?: MatchStaticResources;
 }
 
