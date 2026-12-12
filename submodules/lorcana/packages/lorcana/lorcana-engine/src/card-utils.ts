@@ -496,6 +496,30 @@ export function cardHasName(card: LorcanaCardDefinition, name: string): boolean 
 }
 
 /**
+ * Match a `{ type: "name", equals | contains }` card filter (Rule 5.2.6, 5.2.6.1).
+ * A name filter that names nothing matches nothing, so it never broadens a selection.
+ */
+export function cardMatchesNameFilter(
+  card: LorcanaCardDefinition,
+  filter: { equals?: unknown; contains?: unknown; name?: unknown },
+): boolean {
+  if (typeof filter.equals === "string") {
+    return cardHasName(card, filter.equals);
+  }
+  if (typeof filter.name === "string") {
+    return cardHasName(card, filter.name);
+  }
+  if (typeof filter.contains === "string") {
+    const needle = normalizeCardName(filter.contains);
+    return (
+      needle.length > 0 &&
+      getCardNameVariants(card).some((variant) => normalizeCardName(variant).includes(needle))
+    );
+  }
+  return false;
+}
+
+/**
  * Check if a card has a two-part name with ampersand (Rule 5.2.6.1)
  * e.g., "Flotsam & Jetsam"
  */

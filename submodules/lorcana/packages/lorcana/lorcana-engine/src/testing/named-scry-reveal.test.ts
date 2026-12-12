@@ -155,3 +155,63 @@ for (const revealAll of [false, true]) {
     expect(game.getCardInstanceIdsInZone("deck", "player_one")[0]).toBe(cardId);
   });
 }
+
+describe('scry destination with a { type: "name" } filter', () => {
+  const named = createMockCharacter({ id: "name-filter-named", name: "Kevin", cost: 1 });
+  const unnamed = createMockCharacter({ id: "name-filter-unnamed", name: "Russell", cost: 1 });
+  const source = createMockCharacter({
+    id: "name-filter-scout",
+    name: "Name Filter Scout",
+    cost: 1,
+    abilities: [
+      {
+        type: "triggered",
+        trigger: { event: "play", on: "SELF", timing: "when" },
+        effect: {
+          type: "scry",
+          amount: 2,
+          destinations: [
+            {
+              zone: "hand",
+              min: 0,
+              max: 1,
+              filter: {
+                type: "and",
+                filters: [
+                  { type: "card-type", cardType: "character" },
+                  { type: "name", equals: "Kevin" },
+                ],
+              },
+            },
+            { zone: "deck-bottom", remainder: true },
+          ],
+        },
+      },
+    ],
+  });
+
+  for (const pick of [named, unnamed]) {
+    it(`${pick === named ? "accepts" : "refuses"} ${pick.name}`, () => {
+      const game = LorcanaMultiplayerTestEngine.createWithFixture({
+        hand: [source],
+        deck: [named, unnamed],
+        inkwell: 1,
+      });
+      expect(game.asPlayerOne().playCard(source)).toBeSuccessfulCommand();
+      const rest = pick === named ? unnamed : named;
+      const result = game.asPlayerOne().resolvePendingByCard(source, {
+        destinations: [
+          { zone: "hand", cards: [pick] },
+          { zone: "deck-bottom", cards: [rest] },
+        ],
+      });
+      if (pick === named) {
+        expect(result).toBeSuccessfulCommand();
+        expect(game.asPlayerOne().getCardZone(pick)).toBe("hand");
+      } else {
+        expect(result).not.toBeSuccessfulCommand();
+        expect(game.asPlayerOne().getCardZone(pick)).toBe("deck");
+      }
+    });
+  }
+});
