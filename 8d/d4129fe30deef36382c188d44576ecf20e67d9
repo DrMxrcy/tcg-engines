@@ -1,0 +1,26 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/moves/turn/pass-turn.ts
+  s_974bba26ab7d92::t_05cb6e5bc75ab4 288
+  s_974bba26ab7d92::t_ad79af203f0b2b 12
+  s_974bba26ab7d92::t_9127594623b94d 283
+  s_974bba26ab7d92::t_d31384beba3a05 255-263
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/011/characters/053-marshmallow-cranky-climber.test.ts
+  s_974bba26ab7d92::t_f33b9317dddc4f 2-6
+  s_974bba26ab7d92::t_905d4e352fad11 37-42
+  s_974bba26ab7d92::t_4f0ec18c67c887 238-295
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "8dd4129fe30deef36382c188d44576ecf20e67d9",
+  "prompts": {},
+  "sessions": {
+    "s_974bba26ab7d92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d62bc4a-e629-4e66-b92e-e28a60805a0d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
