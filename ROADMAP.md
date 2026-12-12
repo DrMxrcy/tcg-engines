@@ -19,7 +19,7 @@
 
 ### [x] v0.1.1 — 100% · 26 items · shipped 2026-12-12 ([history](CHANGELOG.internal.md))
 
-### [ ] v0.1.2 — 78%
+### [ ] v0.1.2 — 80%
 - [x] **#56 Lorcana: Chernabog - Creature of the Night makes no one exert and locks himself instead of the opposing character (007-050)** `bug` — 100% ([plan](.roadmap/plans/056-lorcana-chernabog-creature-of-the-night-makes-no-one-exert-and-locks-himself-instead-of-the-opposing-character-007-050.md))
 - [x] **#57 Lorcana: Raya - Guardian of the Dragon Gem readies any character and puts "can't quest" on herself (004-122)** `bug` — 100% ([plan](.roadmap/plans/057-lorcana-raya-guardian-of-the-dragon-gem-readies-any-character-and-puts-can-t-quest-on-herself-004-122.md))
 - [x] **#58 Lorcana: Honey Lemon - Chemical Genius makes the opponent discard without paying the printed 2 ink (006-074, P2-011)** `bug` — 100% ([plan](.roadmap/plans/058-lorcana-honey-lemon-chemical-genius-makes-the-opponent-discard-without-paying-the-printed-2-ink-006-074-p2-011.md))
@@ -34,7 +34,7 @@
 - [ ] **#67 Lorcana: "During your turn" triggers on Dawson, Chief Tui, Merida and Ares also fire on the opponent's turn** `bug` — 88% ([plan](.roadmap/plans/067-lorcana-during-your-turn-triggers-on-dawson-chief-tui-merida-and-ares-also-fire-on-the-opponent-s-turn.md))
 - [ ] **#68 Lorcana: Moana - Of Motunui set-9 printing puts "can't quest" on Princesses it did not ready (009-020)** `bug` — 88% ([plan](.roadmap/plans/068-lorcana-moana-of-motunui-set-9-printing-puts-can-t-quest-on-princesses-it-did-not-ready-009-020.md))
 - [ ] **#81 Lorcana: printed "you may" effects that run without asking (Anna - Trusting Sister, Mickey Mouse - Musketeer Captain, Bruno Madrigal - Out of the Shadows's granted return)** `bug` — 88% ([plan](.roadmap/plans/081-lorcana-printed-you-may-effects-that-run-without-asking-anna-trusting-sister-mickey-mouse-musketeer-captain-bruno.md))
-- [ ] **#83 Lorcana: Wrong Lever! puts every Pull the Lever! card from the discard on the bottom of the deck instead of one (both printings)** `bug` — 0% ([plan](.roadmap/plans/083-lorcana-wrong-lever-puts-every-pull-the-lever-card-from-the-discard-on-the-bottom-of-the-deck-instead-of-one-both.md))
+- [ ] **#83 Lorcana: Wrong Lever! puts every Pull the Lever! card from the discard on the bottom of the deck instead of one (both printings)** `bug` — 67% ([plan](.roadmap/plans/083-lorcana-wrong-lever-puts-every-pull-the-lever-card-from-the-discard-on-the-bottom-of-the-deck-instead-of-one-both.md))
 - [ ] **#84 Lorcana: Focused Search lets any character card be revealed, not only one named Kevin (scry name filter ignored)** `bug` — 0% ([plan](.roadmap/plans/084-lorcana-focused-search-lets-any-character-card-be-revealed-not-only-one-named-kevin-scry-name-filter-ignored.md))
 - [ ] **#85 Lorcana: Ursula's Lair - Eye of the Storm returns characters banished here by any means, not only in a challenge** `bug` — 0% ([plan](.roadmap/plans/085-lorcana-ursula-s-lair-eye-of-the-storm-returns-characters-banished-here-by-any-means-not-only-in-a-challenge.md))
 - [ ] **#86 Lorcana: Closet Door Portal plays a revealed card of any cost for free (cost 6 or less not enforced)** `bug` — 0% ([plan](.roadmap/plans/086-lorcana-closet-door-portal-plays-a-revealed-card-of-any-cost-for-free-cost-6-or-less-not-enforced.md))
