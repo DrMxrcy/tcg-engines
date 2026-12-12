@@ -97,9 +97,11 @@ describe("property-modification", () => {
       { targets: [TGT] },
     );
 
-    const classifications = (ctx.cards.get(TGT)?.meta as {
-      temporaryClassifications?: Record<string, number>;
-    })?.temporaryClassifications;
+    const classifications = (
+      ctx.cards.get(TGT)?.meta as {
+        temporaryClassifications?: Record<string, number>;
+      }
+    )?.temporaryClassifications;
     // Expires at the end of the opponent's turn: gone when the controller's turn 3 starts.
     expect(classifications?.Princess).toBe(2);
   });
