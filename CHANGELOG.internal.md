@@ -22,6 +22,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 - (pending) Desperate Plan resolves when you discard nothing.
 - (pending) The computer opponent can answer more kinds of choices instead of giving up.
 - (pending) Songs you can sing thanks to a sing-cost boost show up as playable.
+- (pending) Found by the BUG-84 review (2026-12-12): planner.ts matchesScryFilter default branch returns true for filter types the manual validator (scry-effect.ts) does check: has-classification (11 destination filters), has-keyword, is-song. The bot can plan a choice the move refuses; may feed BUG-77 bot concessions. Fix: make the planner use the same filter evaluation as the validator.
 
 ## v0.1.2 — (in progress)
 
