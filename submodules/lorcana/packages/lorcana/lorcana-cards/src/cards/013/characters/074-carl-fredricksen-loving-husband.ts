@@ -57,7 +57,6 @@ export const carlFredricksenLovingHusband: CharacterCard = {
         amount: 2,
         cardType: "character",
         cardName: "Ellie Fredricksen",
-        playMethod: "standard",
         duration: "next-play-this-turn",
       },
     },

@@ -1,5 +1,10 @@
 import { describe, expect, it } from "bun:test";
-import { LorcanaMultiplayerTestEngine, PLAYER_ONE } from "@tcg/lorcana-engine/testing";
+import {
+  LorcanaMultiplayerTestEngine,
+  PLAYER_ONE,
+  createMockCharacter,
+} from "@tcg/lorcana-engine/testing";
+import { lantern } from "../../001/items/033-lantern";
 import { goofyKnightForADay } from "../../002";
 import { duckburgFunsosFunzone } from "../../010/locations/034-duckburg-funsos-funzone";
 import { fairyGodmothersWand } from "../../010/items/168-fairy-godmothers-wand";
@@ -9,7 +14,45 @@ import { wrongLever } from "./116-wrong-lever";
 import { desperatePlan } from "./201-desperate-plan";
 import { kuzcoImpulsiveLlama } from "../characters/067-kuzco-impulsive-llama";
 
+const freePlayCharacter = createMockCharacter({
+  id: "down-in-new-orleans-free-play-character",
+  name: "Down in New Orleans Free Play Character",
+  cost: 3,
+});
+
+const nextCharacter = createMockCharacter({
+  id: "down-in-new-orleans-next-character",
+  name: "Down in New Orleans Next Character",
+  cost: 3,
+});
+
 describe("Down in New Orleans", () => {
+  // CR 4.3.6: "next character you play" reductions are used up by a character played for free.
+  it("uses up a pending next-character discount (Lantern) on the character it plays for free", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      hand: [downInNewOrleans, nextCharacter],
+      play: [lantern],
+      inkwell: downInNewOrleans.cost + nextCharacter.cost - 1,
+      deck: [freePlayCharacter, fairyGodmothersWand, duckburgFunsosFunzone],
+    });
+
+    expect(
+      testEngine.asPlayerOne().activateAbility(lantern, { ability: "BIRTHDAY LIGHTS" }),
+    ).toBeSuccessfulCommand();
+    expect(
+      testEngine
+        .asPlayerOne()
+        .playCardWithDestinations(
+          downInNewOrleans,
+          { zone: "play", cards: freePlayCharacter },
+          { zone: "deck-bottom", cards: [fairyGodmothersWand, duckburgFunsosFunzone] },
+        ).success,
+    ).toBe(true);
+    expect(testEngine.asPlayerOne().getCardZone(freePlayCharacter)).toBe("play");
+
+    expect(testEngine.asPlayerOne().canPlayCard(nextCharacter)).toBe(false);
+  });
+
   it("plays one eligible card for free and puts the rest on the bottom in the chosen order", () => {
     const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
       hand: [downInNewOrleans],

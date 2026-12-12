@@ -1066,6 +1066,54 @@ export type CostReductionApplication = {
   consumeIndexes: number[];
 };
 
+/**
+ * Pending "next [card] you play" reductions that match a card being played, whatever zone it
+ * is played from. CR 4.3.6: they apply to (and are used up by) that play even when it is paid
+ * with an alternate cost, so play paths that skip the ink-cost calculation (free plays, Shift
+ * through an effect, scry plays) use this to find the entries to consume.
+ */
+export function getMatchingPendingCostReductions(args: {
+  definition: LorcanaCardDefinition;
+  state: DerivedStateContext;
+  actorPlayerId: PlayerId;
+  playMethod?: "shift" | "standard";
+}): CostReductionApplication {
+  const { definition, state, actorPlayerId, playMethod } = args;
+  const currentTurn = state.ctx.status?.turn ?? 1;
+  const pendingReductions = getPendingCostReductions(state, actorPlayerId);
+  const normalizedPlayMethod = playMethod ?? "standard";
+  let reductionAmount = 0;
+  const consumeIndexes: number[] = [];
+
+  pendingReductions.forEach((reduction, index) => {
+    if (reduction.expiresAtTurn < currentTurn) {
+      return;
+    }
+    if (!matchesCostReductionCardType(definition, reduction.cardType)) {
+      return;
+    }
+    if (!matchesCostReductionClassification(definition, reduction.classification)) {
+      return;
+    }
+    if (!matchesCostReductionName(definition, reduction.cardName)) {
+      return;
+    }
+    if (
+      reduction.playMethod !== undefined &&
+      reduction.playMethod !== "either" &&
+      normalizedPlayMethod !== reduction.playMethod
+    ) {
+      return;
+    }
+    reductionAmount += reduction.amount;
+    if (reduction.consumeOnUse) {
+      consumeIndexes.push(index);
+    }
+  });
+
+  return { reductionAmount, consumeIndexes };
+}
+
 export function getAppliedCostReductions(args: {
   definition?: LorcanaCardDefinition;
   state: DerivedStateContext;
@@ -1101,36 +1149,11 @@ export function getAppliedCostReductions(args: {
     return { reductionAmount: 0, consumeIndexes: [] };
   }
 
-  const currentTurn = state.ctx.status?.turn ?? 1;
-  const pendingReductions = getPendingCostReductions(state, actorPlayerId);
-  const normalizedPlayMethod = playMethod ?? "standard";
-  let pendingAmount = 0;
-  const consumeIndexes: number[] = [];
-
-  pendingReductions.forEach((reduction, index) => {
-    if (reduction.expiresAtTurn < currentTurn) {
-      return;
-    }
-    if (!matchesCostReductionCardType(definition, reduction.cardType)) {
-      return;
-    }
-    if (!matchesCostReductionClassification(definition, reduction.classification)) {
-      return;
-    }
-    if (!matchesCostReductionName(definition, reduction.cardName)) {
-      return;
-    }
-    if (
-      reduction.playMethod !== undefined &&
-      reduction.playMethod !== "either" &&
-      normalizedPlayMethod !== reduction.playMethod
-    ) {
-      return;
-    }
-    pendingAmount += reduction.amount;
-    if (reduction.consumeOnUse) {
-      consumeIndexes.push(index);
-    }
+  const { reductionAmount: pendingAmount, consumeIndexes } = getMatchingPendingCostReductions({
+    definition,
+    state,
+    actorPlayerId,
+    playMethod,
   });
 
   const staticReduction = registry
