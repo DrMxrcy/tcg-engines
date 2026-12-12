@@ -45,6 +45,7 @@ export const isabelaMadrigalInTheMoment: CharacterCard = {
     {
       effect: {
         restriction: "cant-be-challenged",
+        duration: "until-start-of-next-turn",
         target: "SELF",
         type: "restriction",
       },
