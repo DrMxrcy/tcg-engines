@@ -801,6 +801,8 @@
     "gitTagOnRelease": false,
     "requireAcceptance": true
   },
-  "last_seen_sha": "3776160fa79b9df83d31a08528b4da7a82c6e7d2",
-  "versionDates": {}
+  "last_seen_sha": "a94286725cc91787abce70c36fdf9c07e83b8aa6",
+  "versionDates": {
+    "0.1.1": "2026-12-12"
+  }
 }
