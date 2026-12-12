@@ -1,0 +1,45 @@
+.roadmap/plans/081-lorcana-printed-you-may-effects-that-run-without-asking-anna-trusting-sister-mickey-mouse-musketeer-captain-bruno.md
+  s_974bba26ab7d92::t_d2df7e8a1bdfdc 51-52
+  s_974bba26ab7d92::t_bf8fee437b0620 14-16,19-20,25
+  s_974bba26ab7d92::t_3ed8715a31eee4 49-50
+  s_974bba26ab7d92::t_d5b7fe3b117138 53-55
+  s_e7df8ef64b1de6::t_6aaf786801b482 6,28-33,56,62
+.roadmap/plans/083-lorcana-wrong-lever-puts-every-pull-the-lever-card-from-the-discard-on-the-bottom-of-the-deck-instead-of-one-both.md
+  s_974bba26ab7d92::t_f5da804589e438 31-34
+.roadmap/config.json
+  s_4a4af1c9bfa67b::t_4973b27ec97590 826
+ROADMAP.md
+  s_e7df8ef64b1de6::t_acfefcd3690036 22,36
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c2cadea317d0e95f07472f6d4738c18a60272694",
+  "prompts": {},
+  "sessions": {
+    "s_4a4af1c9bfa67b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "421fafcc-0c7a-4b5a-bc9f-81aff72ecf43",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    },
+    "s_974bba26ab7d92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d62bc4a-e629-4e66-b92e-e28a60805a0d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    },
+    "s_e7df8ef64b1de6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-aa3c9f9e7bfaf2312",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
