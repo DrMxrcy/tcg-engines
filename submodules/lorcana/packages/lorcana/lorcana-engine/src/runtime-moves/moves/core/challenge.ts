@@ -34,6 +34,7 @@ import type { StaticEffectRegistry } from "../../../rules/static-effect-registry
 import { sweepLethalDamageInPlay } from "../../state/lethal-damage-sweep";
 import { invalidateStaticEffects } from "../../rules/static-effects-invalidation";
 import { getOrBuildMoveRegistry } from "../../rules/move-registry-cache";
+import { isPlayerBlockedFromGainingLore } from "../../rules/lore-gain-restriction";
 import {
   applyChallengeDamage,
   applyStaticRestrictionBypass,
@@ -381,7 +382,8 @@ function resolveChallengeDamage(
     if (
       attackerHasGainTwoLoreOnBanish &&
       attackerToDefenderDamage > 0 &&
-      finalDefenderTargetDef?.cardType === "character"
+      finalDefenderTargetDef?.cardType === "character" &&
+      !isPlayerBlockedFromGainingLore(ctx, attackerOwnerId)
     ) {
       gainLore(ctx, attackerOwnerId, 2);
     }
@@ -451,7 +453,8 @@ function resolveChallengeDamage(
     if (
       defenderHasGainTwoLoreOnBanish &&
       defenderToAttackerDamage > 0 &&
-      finalAttackerTargetDef?.cardType === "character"
+      finalAttackerTargetDef?.cardType === "character" &&
+      !isPlayerBlockedFromGainingLore(ctx, defenderOwnerId)
     ) {
       gainLore(ctx, defenderOwnerId, 2);
     }
@@ -554,7 +557,9 @@ export const challenge: LorcanaMoveDefinition<"challenge"> = {
       defenderDefinition?.cardType === "character" &&
       hasTempAbility(attackerMetaAfterExert, currentTurn, "gain-lore-when-challenging")
     ) {
-      gainLore(ctx, attackerOwnerId, 1);
+      if (!isPlayerBlockedFromGainingLore(ctx, attackerOwnerId)) {
+        gainLore(ctx, attackerOwnerId, 1);
+      }
       consumeTemporaryAbility(ctx, attackerId, "gain-lore-when-challenging");
     }
 
