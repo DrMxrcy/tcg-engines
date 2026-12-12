@@ -3,8 +3,9 @@ id: 15
 title: Track upstream intake of #236, #237 and #238 so the app can return its pin to an upstream commit
 type: chore
 version: 0.1.0
-status: active
+status: done
 created: 2026-12-03
+follow_ups: 89
 ---
 
 # Plan 15: Track upstream intake of #236, #237 and #238 so the app can return its pin to an upstream commit
@@ -26,8 +27,8 @@ created: 2026-12-03
 ## 🚶 Step-by-Step Checklist
 - [x] Step 1: Record today's state of #235, #236, #237, #238 and fork PR #1 -> target: ruling on this item
   > evidence: gh api issues 235-238 + fork PR 1: all open, none merged; W42/W43 sync trees have 0 Lorcana source changes (git diff). Recorded in ruling. (2026-12-03)
-- [~] Step 2: After each new upstream public sync, re-check the fixes in its files -> target: ruling on this item (waiting until 2026-12-10: next upstream public sync (W44 or a merge of #233/#234): re-check its submodules/lorcana files for the #235-#238 fixes)
-- [ ] Step 3: When every fix is upstream, hand the app owner the pin-back recommendation -> target: ruling on this item
+- ↪ Moved to follow-up #89 (v0.1.2): Step 2: After each new upstream public sync, re-check the fixes in its files -> target: ruling on this item
+- ↪ Moved to follow-up #89 (v0.1.2): Step 3: When every fix is upstream, hand the app owner the pin-back recommendation -> target: ruling on this item
 
 ## Context (app side)
 - Consumer: illumineer.ink, /Users/jp/Desktop/Dev/project-ink. Pin file `.tcg-engines-pin`, source `.tcg-engines-repo`; RULES.md "Moving the pin".
