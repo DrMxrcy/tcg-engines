@@ -1,0 +1,941 @@
+[
+ {
+  "key": "ANGELSIRENSINGER|UNDERDOG",
+  "card": "Angel - Siren Singer",
+  "ability": "UNDERDOG",
+  "kind": "static",
+  "printings": [
+   "11-10-D23",
+   "11-25"
+  ],
+  "group": "refused | refused",
+  "appReason": "it is played with 1 ink: with the card refused: PLAY p1.hand[0]: Not enough ink (have 1, need 2);...",
+  "cardFile": "011/characters/025-angel-siren-singer.ts",
+  "existingTest": "probe-named"
+ },
+ {
+  "key": "BUZZSARM|MISSINGPIECE",
+  "card": "Buzz's Arm",
+  "ability": "MISSING PIECE",
+  "kind": "static",
+  "printings": [
+   "12-98"
+  ],
+  "group": "refused | refused",
+  "appReason": "it is played with 0 ink: with the card refused: PLAY p1.hand[0]: Not enough ink (have 0, need 2);...",
+  "cardFile": "012/items/098-buzzs-arm.ts",
+  "existingTest": "probe-named"
+ },
+ {
+  "key": "CALHOUNBATTLETESTED|TACTICALADVANTAGE",
+  "card": "Calhoun - Battle-Tested",
+  "ability": "TACTICAL ADVANTAGE",
+  "kind": "triggered",
+  "printings": [
+   "7-36"
+  ],
+  "group": "refused | refused",
+  "appReason": "played: refused: CHOOSE p1.hand[1]: no option the engine offered matches the choice",
+  "cardFile": "007/characters/036-calhoun-battle-tested.ts",
+  "existingTest": "probe-named"
+ },
+ {
+  "key": "CHRISTOPHERROBINJOININGTHEFUN|UNDERDOG",
+  "card": "Christopher Robin - Joining the Fun",
+  "ability": "UNDERDOG",
+  "kind": "static",
+  "printings": [
+   "11-55"
+  ],
+  "group": "refused | refused",
+  "appReason": "it is played with 1 ink: with the card refused: PLAY p1.hand[0]: Not enough ink (have 1, need 2);...",
+  "cardFile": "011/characters/055-christopher-robin-joining-the-fun.ts",
+  "existingTest": "probe-single"
+ },
+ {
+  "key": "DAVIDXANATOSSTEELCLANLEADER|MINORINCONVENIENCE",
+  "card": "David Xanatos - Steel Clan Leader",
+  "ability": "MINOR INCONVENIENCE",
+  "kind": "triggered",
+  "printings": [
+   "10-184"
+  ],
+  "group": "refused | refused",
+  "appReason": "played: refused: CHOOSE p1.hand[1]: no option the engine offered matches the choice",
+  "cardFile": "010/characters/184-david-xanatos-steel-clan-leader.ts",
+  "existingTest": "probe-named"
+ },
+ {
+  "key": "HCTORRIVERAWORLDWIDESENSATION|BIGHIT#2",
+  "card": "Héctor Rivera - Worldwide Sensation",
+  "ability": "Big Hit",
+  "kind": "triggered",
+  "printings": [
+   "14-106"
+  ],
+  "group": "refused | refused",
+  "appReason": "sang: the look offers none of the cards set on top for it, only an empty answer (refused: CHOOSE ...",
+  "cardFile": "014/characters/106-hector-rivera-worldwide-sensation.ts",
+  "existingTest": "probe-named"
+ },
+ {
+  "key": "HCTORRIVERAWORLDWIDESENSATION|BIGHIT#2@14-232",
+  "card": "Héctor Rivera - Worldwide Sensation",
+  "ability": "Big Hit",
+  "kind": "triggered",
+  "printings": [
+   "14-232"
+  ],
+  "group": "refused | refused",
+  "appReason": "sang: the look offers none of the cards set on top for it, only an empty answer (refused: CHOOSE ...",
+  "cardFile": "014/characters/106-hector-rivera-worldwide-sensation.ts",
+  "existingTest": "probe-named"
+ },
+ {
+  "key": "HELGASINCLAIRNOBACKUPNEEDED|CRISISMANAGEMENT",
+  "card": "Helga Sinclair - No Backup Needed",
+  "ability": "CRISIS MANAGEMENT",
+  "kind": "static",
+  "printings": [
+   "12-73"
+  ],
+  "group": "refused | refused",
+  "appReason": "it is played with 2 ink: with the card refused: PLAY p1.hand[0]: Not enough ink (have 2, need 4);...",
+  "cardFile": "012/characters/073-helga-sinclair-no-backup-needed.ts",
+  "existingTest": "probe-named"
+ },
+ {
+  "key": "HIDDENTRAP|SNAP",
+  "card": "Hidden Trap",
+  "ability": "SNAP!",
+  "kind": "activated",
+  "printings": [
+   "11-170"
+  ],
+  "group": "refused | refused",
+  "appReason": "option 1: inconclusive, the ability was used: refused: CHOOSE mode 0: no option the engine offere...",
+  "cardFile": "011/items/170-hidden-trap.ts",
+  "existingTest": "probe-named"
+ },
+ {
+  "key": "I2I|keyword:Sing Together",
+  "card": "I2I",
+  "ability": "Sing Together",
+  "kind": "keyword",
+  "printings": [
+   "9-130"
+  ],
+  "group": "refused | refused",
+  "appReason": "two singers of total cost 9 sang it and total 8 was refused; the song readies characters itself, ...",
+  "cardFile": "009/actions/130-i2i.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "I2I|keyword:Sing Together@9-234",
+  "card": "I2I",
+  "ability": "Sing Together",
+  "kind": "keyword",
+  "printings": [
+   "9-234"
+  ],
+  "group": "refused | refused",
+  "appReason": "two singers of total cost 9 sang it and total 8 was refused; the song readies characters itself, ...",
+  "cardFile": "009/actions/130-i2i.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "INFRAPINKULTRASCANSPECS|DETECTINGEVIDENCE",
+  "card": "Infra-Pink Ultra Scan Specs",
+  "ability": "DETECTING EVIDENCE",
+  "kind": "triggered",
+  "printings": [
+   "11-201"
+  ],
+  "group": "refused | refused",
+  "appReason": "played: refused: CHOOSE p1.hand[1]: no option the engine offered matches the choice",
+  "cardFile": "011/items/201-infra-pink-ultra-scan-specs.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "JOHNSILVERVENGEFULPIRATE|DRAWNTOAFIGHT",
+  "card": "John Silver - Vengeful Pirate",
+  "ability": "DRAWN TO A FIGHT",
+  "kind": "static",
+  "printings": [
+   "7-109"
+  ],
+  "group": "refused | refused",
+  "appReason": "a card it names is played with 1 ink: with the card refused: PLAY p1.hand[0]: Not enough ink (hav...",
+  "cardFile": "007/characters/109-john-silver-vengeful-pirate.ts",
+  "existingTest": "probe-named"
+ },
+ {
+  "key": "JUDYHOPPSSNOWBALLPATROL|UNDERDOG",
+  "card": "Judy Hopps - Snowball Patrol",
+  "ability": "UNDERDOG",
+  "kind": "static",
+  "printings": [
+   "11-194",
+   "11-221"
+  ],
+  "group": "refused | refused",
+  "appReason": "it is played with 1 ink: with the card refused: PLAY p1.hand[0]: Not enough ink (have 1, need 2);...",
+  "cardFile": "011/characters/194-judy-hopps-snowball-patrol.ts",
+  "existingTest": "probe-named"
+ },
+ {
+  "key": "LEFOUOPPORTUNISTICFLUNKY|ILEARNEDFROMTHEBEST",
+  "card": "LeFou - Opportunistic Flunky",
+  "ability": "I LEARNED FROM THE BEST",
+  "kind": "static",
+  "printings": [
+   "4-181"
+  ],
+  "group": "refused | refused",
+  "appReason": "it is played with 0 ink: with the card refused: PLAY p1.hand[0]: Not enough ink (have 0, need 3);...",
+  "cardFile": "004/characters/181-lefou-opportunistic-flunky.ts",
+  "existingTest": "no-active-test"
+ },
+ {
+  "key": "LILOCAUSINGANUPROAR|STOMPINTIME",
+  "card": "Lilo - Causing an Uproar",
+  "ability": "STOMPIN' TIME!",
+  "kind": "static",
+  "printings": [
+   "8-137"
+  ],
+  "group": "refused | refused",
+  "appReason": "it is played with 0 ink: with the card refused: PLAY p1.hand[0]: Not enough ink (have 0, need 5);...",
+  "cardFile": "008/characters/137-lilo-causing-an-uproar.ts",
+  "existingTest": "probe-named"
+ },
+ {
+  "key": "LILOCAUSINGANUPROAR|STOMPINTIME@8-217",
+  "card": "Lilo - Causing an Uproar",
+  "ability": "STOMPIN' TIME!",
+  "kind": "static",
+  "printings": [
+   "8-217"
+  ],
+  "group": "refused | refused",
+  "appReason": "it is played with 0 ink: with the card refused: PLAY p1.hand[0]: Not enough ink (have 0, need 5);...",
+  "cardFile": "008/characters/137-lilo-causing-an-uproar.ts",
+  "existingTest": "probe-named"
+ },
+ {
+  "key": "LIQUIDATORICEDOVER|UNDERDOG",
+  "card": "Liquidator - Iced Over",
+  "ability": "UNDERDOG",
+  "kind": "static",
+  "printings": [
+   "11-111"
+  ],
+  "group": "refused | refused",
+  "appReason": "it is played with 1 ink: with the card refused: PLAY p1.hand[0]: Not enough ink (have 1, need 2);...",
+  "cardFile": "011/characters/111-liquidator-iced-over.ts",
+  "existingTest": "probe-named"
+ },
+ {
+  "key": "LYLETIBERIUSROURKECRYSTALLIZEDCOMMANDER|PLANSCHANGED",
+  "card": "Lyle Tiberius Rourke - Crystallized Commander",
+  "ability": "Plan's Changed",
+  "kind": "triggered",
+  "printings": [
+   "12-103",
+   "12-214"
+  ],
+  "group": "refused | refused",
+  "appReason": "played: refused: CHOOSE p1.discard[0] yes: no option the engine offered matches the choice",
+  "cardFile": "012/characters/103-lyle-tiberius-rourke-crystallized-commander.ts",
+  "existingTest": "probe-named"
+ },
+ {
+  "key": "MEGABOT|DESTROY",
+  "card": "MegaBot",
+  "ability": "DESTROY!",
+  "kind": "activated",
+  "printings": [
+   "6-98"
+  ],
+  "group": "refused | refused",
+  "appReason": "option 1: inconclusive, the ability was used: refused: CHOOSE mode 0: no option the engine offere...",
+  "cardFile": "006/items/098-megabot.ts",
+  "existingTest": "probe-named"
+ },
+ {
+  "key": "MILOTHATCHGETTINGHISHANDSDIRTY|SCHOLARSGAMBIT",
+  "card": "Milo Thatch - Getting His Hands Dirty",
+  "ability": "SCHOLAR'S GAMBIT",
+  "kind": "triggered",
+  "printings": [
+   "12-230"
+  ],
+  "group": "refused | refused",
+  "appReason": "played: refused: CHOOSE p1.hand[1]: no option the engine offered matches the choice",
+  "cardFile": "012/characters/082-milo-thatch-getting-his-hands-dirty.ts",
+  "existingTest": "probe-named"
+ },
+ {
+  "key": "MILOTHATCHGETTINGHISHANDSDIRTY|SCHOLARSGAMBIT@12-82",
+  "card": "Milo Thatch - Getting His Hands Dirty",
+  "ability": "SCHOLAR'S GAMBIT",
+  "kind": "triggered",
+  "printings": [
+   "12-82"
+  ],
+  "group": "refused | refused",
+  "appReason": "played: refused: CHOOSE p1.hand[1]: no option the engine offered matches the choice",
+  "cardFile": "012/characters/082-milo-thatch-getting-his-hands-dirty.ts",
+  "existingTest": "probe-named"
+ },
+ {
+  "key": "MINGLEEGIANTREDPANDA|PATHOFDESTRUCTION",
+  "card": "Ming Lee - Giant Red Panda",
+  "ability": "Path of Destruction",
+  "kind": "triggered",
+  "printings": [
+   "13-129"
+  ],
+  "group": "refused | refused",
+  "appReason": "challenged: refused: CHALLENGE p1.play[0] -> p2.play[0]: Not a legal move right now",
+  "cardFile": "013/characters/129-ming-lee-giant-red-panda.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "MINGLEEPROUDPARENT|FOLLOWTHEMUSIC",
+  "card": "Ming Lee - Proud Parent",
+  "ability": "FOLLOW THE MUSIC",
+  "kind": "static",
+  "printings": [
+   "13-2"
+  ],
+  "group": "refused | refused",
+  "appReason": "it is played with 2 ink: with the card refused: PLAY p1.hand[0]: Not enough ink (have 2, need 3);...",
+  "cardFile": "013/characters/002-ming-lee-proud-parent.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "MULANREADYFORBATTLE|FIGHTINGSPIRIT",
+  "card": "Mulan - Ready for Battle",
+  "ability": "FIGHTING SPIRIT",
+  "kind": "static",
+  "printings": [
+   "11-108"
+  ],
+  "group": "refused | refused",
+  "appReason": "it is played with 3 ink: with the card refused: PLAY p1.hand[0]: Not enough ink (have 3, need 4);...",
+  "cardFile": "011/characters/108-mulan-ready-for-battle.ts",
+  "existingTest": "probe-named"
+ },
+ {
+  "key": "NOTHINGWEWONTDO|keyword:Sing Together",
+  "card": "Nothing We Won't Do",
+  "ability": "Sing Together",
+  "kind": "keyword",
+  "printings": [
+   "8-147"
+  ],
+  "group": "refused | refused",
+  "appReason": "two singers of total cost 8 sang it and total 7 was refused; the song readies characters itself, ...",
+  "cardFile": "008/actions/147-nothing-we-wont-do.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "PRIDELANDSPRIDEROCK|LIONHOME",
+  "card": "Pride Lands - Pride Rock",
+  "ability": "LION HOME",
+  "kind": "static",
+  "printings": [
+   "3-207",
+   "3-33"
+  ],
+  "group": "refused | refused",
+  "appReason": "a card it names is played with 2 ink: with the card refused: PLAY p1.hand[0]: Not enough ink (hav...",
+  "cardFile": "003/locations/033-pride-lands-pride-rock.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "PRINCEPHILLIPSWORDSMANOFTHEREALM|PRESSINGTHEADVANTAGE",
+  "card": "Prince Phillip - Swordsman of the Realm",
+  "ability": "PRESSING THE ADVANTAGE",
+  "kind": "triggered",
+  "printings": [
+   "5-83"
+  ],
+  "group": "refused | refused",
+  "appReason": "challenged: refused: CHALLENGE p1.play[0] -> p2.play[0]: Not a legal move right now",
+  "cardFile": "005/characters/083-prince-phillip-swordsman-of-the-realm.ts",
+  "existingTest": "probe-named"
+ },
+ {
+  "key": "RAPUNZELTOWERDEFENDER|THEFATESDESIGN",
+  "card": "Rapunzel - Tower Defender",
+  "ability": "THE FATE'S DESIGN",
+  "kind": "triggered",
+  "printings": [
+   "13-80"
+  ],
+  "group": "refused | refused",
+  "appReason": "played: refused: CHOOSE p1.hand[1]: no option the engine offered matches the choice",
+  "cardFile": "013/characters/080-rapunzel-tower-defender.ts",
+  "existingTest": "probe-single"
+ },
+ {
+  "key": "SCARVICIOUSCHEATER|DADDYISNTHERETOSAVEYOU",
+  "card": "Scar - Vicious Cheater",
+  "ability": "DADDY ISN'T HERE TO SAVE YOU",
+  "kind": "triggered",
+  "printings": [
+   "2-125"
+  ],
+  "group": "refused | refused",
+  "appReason": "banished a character in a challenge: refused: CHALLENGE p1.play[0] -> p2.play[0]: Not a legal mov...",
+  "cardFile": "002/characters/125-scar-vicious-cheater.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "SCROOGEMCDUCKSHUSHAGENT|BACKUPPLAN",
+  "card": "Scrooge McDuck - S.H.U.S.H. Agent",
+  "ability": "BACKUP PLAN",
+  "kind": "triggered",
+  "printings": [
+   "10-36-P3",
+   "10-89"
+  ],
+  "group": "refused | refused",
+  "appReason": "played: refused: CHOOSE p1.hand[1]: no option the engine offered matches the choice",
+  "cardFile": "010/characters/089-scrooge-mcduck-shush-agent.ts",
+  "existingTest": "probe-named"
+ },
+ {
+  "key": "SPLATTERPHOENIXREJECTEDARTIST|UNDERDOG",
+  "card": "Splatter Phoenix - Rejected Artist",
+  "ability": "UNDERDOG",
+  "kind": "static",
+  "printings": [
+   "11-153"
+  ],
+  "group": "refused | refused",
+  "appReason": "it is played with 1 ink: with the card refused: PLAY p1.hand[0]: Not enough ink (have 1, need 2);...",
+  "cardFile": "011/characters/153-splatter-phoenix-rejected-artist.ts",
+  "existingTest": "probe-named"
+ },
+ {
+  "key": "TODCLEVERFOX|PROBLEMSOLVING",
+  "card": "Tod - Clever Fox",
+  "ability": "PROBLEM SOLVING",
+  "kind": "triggered",
+  "printings": [
+   "13-81"
+  ],
+  "group": "refused | refused",
+  "appReason": "played: refused: CHOOSE p1.hand[1]: no option the engine offered matches the choice",
+  "cardFile": "013/characters/081-tod-clever-fox.ts",
+  "existingTest": "no-active-test"
+ },
+ {
+  "key": "WHITERABBITLATEAGAIN|UNDERDOG",
+  "card": "White Rabbit - Late Again",
+  "ability": "UNDERDOG",
+  "kind": "static",
+  "printings": [
+   "11-29-P3",
+   "11-89"
+  ],
+  "group": "refused | refused",
+  "appReason": "it is played with 1 ink: with the card refused: PLAY p1.hand[0]: Not enough ink (have 1, need 2);...",
+  "cardFile": "011/characters/089-white-rabbit-late-again.ts",
+  "existingTest": "probe-named"
+ },
+ {
+  "key": "WINDUPFROGSIDSTOY|ADDEDTRACTION",
+  "card": "Wind-Up Frog - Sid's Toy",
+  "ability": "Added Traction",
+  "kind": "static",
+  "printings": [
+   "12-112"
+  ],
+  "group": "refused | refused",
+  "appReason": "it is played with 0 ink: with the card refused: PLAY p1.hand[0]: Not enough ink (have 0, need 2);...",
+  "cardFile": "012/characters/112-wind-up-frog-sids-toy.ts",
+  "existingTest": "probe-named"
+ },
+ {
+  "key": "WOODYHELPINGAFRIEND|HANGON",
+  "card": "Woody - Helping a Friend",
+  "ability": "HANG ON!",
+  "kind": "triggered",
+  "printings": [
+   "13-1",
+   "13-60-P3"
+  ],
+  "group": "refused | refused",
+  "appReason": "played: refused: CHOOSE p1.discard[0] yes: no option the engine offered matches the choice",
+  "cardFile": "013/characters/001-woody-helping-a-friend.ts",
+  "existingTest": "probe-single"
+ },
+ {
+  "key": "WOODYJUNGLEGUIDE|LETSGETMOVIN",
+  "card": "Woody - Jungle Guide",
+  "ability": "LET'S GET MOVIN'",
+  "kind": "triggered",
+  "printings": [
+   "12-15",
+   "12-53-P3",
+   "12-54-P3"
+  ],
+  "group": "refused | refused",
+  "appReason": "quested: refused: CHOOSE p1.hand[0] yes: no option the engine offered matches the choice",
+  "cardFile": "012/characters/015-woody-jungle-guide.ts",
+  "existingTest": "probe-named"
+ },
+ {
+  "key": "DASHPARRVIOLETPARRSUPERSIBLINGS|INCREDIBLETACTICS",
+  "card": "Dash Parr & Violet Parr - Super Siblings",
+  "ability": "INCREDIBLE TACTICS",
+  "kind": "triggered",
+  "printings": [
+   "13-133"
+  ],
+  "group": "computed | computed cards-under-self",
+  "appReason": "a computed amount ({\"type\":\"cards-under-self\"})",
+  "cardFile": "013/characters/133-dash-parr-violet-parr-super-siblings.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "DASHPARRVIOLETPARRSUPERSIBLINGS|INCREDIBLETACTICS#2",
+  "card": "Dash Parr & Violet Parr - Super Siblings",
+  "ability": "INCREDIBLE TACTICS",
+  "kind": "triggered",
+  "printings": [
+   "13-133"
+  ],
+  "group": "computed | computed cards-under-self",
+  "appReason": "a computed amount ({\"type\":\"cards-under-self\"})",
+  "cardFile": "013/characters/133-dash-parr-violet-parr-super-siblings.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "DASHPARRVIOLETPARRSUPERSIBLINGS|INCREDIBLETACTICS#2@13-241",
+  "card": "Dash Parr & Violet Parr - Super Siblings",
+  "ability": "INCREDIBLE TACTICS",
+  "kind": "triggered",
+  "printings": [
+   "13-241"
+  ],
+  "group": "computed | computed cards-under-self",
+  "appReason": "a computed amount ({\"type\":\"cards-under-self\"})",
+  "cardFile": "013/characters/133-dash-parr-violet-parr-super-siblings.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "DASHPARRVIOLETPARRSUPERSIBLINGS|INCREDIBLETACTICS@13-241",
+  "card": "Dash Parr & Violet Parr - Super Siblings",
+  "ability": "INCREDIBLE TACTICS",
+  "kind": "triggered",
+  "printings": [
+   "13-241"
+  ],
+  "group": "computed | computed cards-under-self",
+  "appReason": "a computed amount ({\"type\":\"cards-under-self\"})",
+  "cardFile": "013/characters/133-dash-parr-violet-parr-super-siblings.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "GENIEMAGICALRESEARCHER|INCREASINGWISDOM",
+  "card": "Genie - Magical Researcher",
+  "ability": "INCREASING WISDOM",
+  "kind": "static",
+  "printings": [
+   "11-210",
+   "11-49"
+  ],
+  "group": "computed | computed cards-under-self",
+  "appReason": "a computed modifier ({\"type\":\"cards-under-self\"})",
+  "cardFile": "011/characters/049-genie-magical-researcher.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "SCROOGEMCDUCKGHOSTLYEBENEZER|COUNTINGCOINS",
+  "card": "Scrooge McDuck - Ghostly Ebenezer",
+  "ability": "COUNTING COINS",
+  "kind": "static",
+  "printings": [
+   "11-104"
+  ],
+  "group": "computed | computed cards-under-self",
+  "appReason": "a computed modifier ({\"type\":\"cards-under-self\"})",
+  "cardFile": "011/characters/104-scrooge-mcduck-ghostly-ebenezer.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "SCROOGEMCDUCKGHOSTLYEBENEZER|COUNTINGCOINS#2",
+  "card": "Scrooge McDuck - Ghostly Ebenezer",
+  "ability": "COUNTING COINS",
+  "kind": "static",
+  "printings": [
+   "11-104"
+  ],
+  "group": "computed | computed cards-under-self",
+  "appReason": "a computed modifier ({\"type\":\"cards-under-self\"})",
+  "cardFile": "011/characters/104-scrooge-mcduck-ghostly-ebenezer.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "SCROOGESCOUNTINGHOUSEEBENEZERSOFFICE|static#1",
+  "card": "Scrooge's Counting House - Ebenezer's Office",
+  "ability": "static:modify-stat",
+  "kind": "static",
+  "printings": [
+   "11-134"
+  ],
+  "group": "computed | computed cards-under-self",
+  "appReason": "a computed modifier ({\"type\":\"cards-under-self\"})",
+  "cardFile": "011/locations/134-scrooges-counting-house-ebenezers-office.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "SCROOGESCOUNTINGHOUSEEBENEZERSOFFICE|static#2",
+  "card": "Scrooge's Counting House - Ebenezer's Office",
+  "ability": "static:modify-stat",
+  "kind": "static",
+  "printings": [
+   "11-134"
+  ],
+  "group": "computed | computed cards-under-self",
+  "appReason": "a computed modifier ({\"type\":\"cards-under-self\"})",
+  "cardFile": "011/locations/134-scrooges-counting-house-ebenezers-office.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "WRECKITRALPHRAGINGWRECKER|POWEREDUP",
+  "card": "Wreck-It Ralph - Raging Wrecker",
+  "ability": "POWERED UP",
+  "kind": "static",
+  "printings": [
+   "11-103"
+  ],
+  "group": "computed | computed cards-under-self",
+  "appReason": "a computed modifier ({\"type\":\"cards-under-self\"})",
+  "cardFile": "011/characters/103-wreck-it-ralph-raging-wrecker.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "BILLTHELIZARDCHIMNEYSWEEP|NOTHINGTOIT",
+  "card": "Bill the Lizard - Chimney Sweep",
+  "ability": "NOTHING TO IT",
+  "kind": "static",
+  "printings": [
+   "8-90"
+  ],
+  "group": "condition | cond gains",
+  "appReason": "itself keywords []; its condition is not met on the bare board (gains Evasive)",
+  "cardFile": "008/characters/090-bill-the-lizard-chimney-sweep.i18n.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "GOPHERHUNNYCOOK|FORTIFYINGMEAL",
+  "card": "Gopher - Hunny Cook",
+  "ability": "FORTIFYING MEAL",
+  "kind": "static",
+  "printings": [
+   "13-78"
+  ],
+  "group": "condition | cond gains",
+  "appReason": "a friendly probe keywords []; its condition is not met on the bare board (gains Resist)",
+  "cardFile": "013/characters/078-gopher-hunny-cook.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "LUMIERENIMBLECANDELABRA|QUICKSTEP",
+  "card": "Lumiere - Nimble Candelabra",
+  "ability": "QUICK-STEP",
+  "kind": "static",
+  "printings": [
+   "8-128"
+  ],
+  "group": "condition | cond gains",
+  "appReason": "itself keywords []; its condition is not met on the bare board (gains Evasive)",
+  "cardFile": "008/characters/128-lumiere-nimble-candelabra.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "MIGUELRIVERASTREETMUSICIAN|SHARETHEMUSIC#2",
+  "card": "Miguel Rivera - Street Musician",
+  "ability": "Share the Music",
+  "kind": "static",
+  "printings": [
+   "14-21"
+  ],
+  "group": "condition | cond gains",
+  "appReason": "itself keywords []; its condition is not met on the bare board (gains Singer)",
+  "cardFile": "014/characters/021-miguel-rivera-street-musician.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "MIGUELRIVERASTREETMUSICIAN|SHARETHEMUSIC#2@14-224",
+  "card": "Miguel Rivera - Street Musician",
+  "ability": "Share the Music",
+  "kind": "static",
+  "printings": [
+   "14-224"
+  ],
+  "group": "condition | cond gains",
+  "appReason": "itself keywords []; its condition is not met on the bare board (gains Singer)",
+  "cardFile": "014/characters/021-miguel-rivera-street-musician.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "SULLEYPROTECTIVEMONSTER|RILEDUP",
+  "card": "Sulley - Protective Monster",
+  "ability": "RILED UP",
+  "kind": "static",
+  "printings": [
+   "13-128",
+   "13-18-PD1"
+  ],
+  "group": "condition | cond gains",
+  "appReason": "itself keywords []; its condition is not met on the bare board (gains Rush)",
+  "cardFile": "013/characters/128-sulley-protective-monster.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "FLYNNRIDERHISOWNBIGGESTFAN|ONELASTBIGSCORE",
+  "card": "Flynn Rider - His Own Biggest Fan",
+  "ability": "ONE LAST, BIG SCORE",
+  "kind": "static",
+  "printings": [
+   "2-82"
+  ],
+  "group": "computed | computed cards-in-hand",
+  "appReason": "a computed modifier ({\"type\":\"cards-in-hand\",\"controller\":\"opponents\",\"modifier\":)",
+  "cardFile": "002/characters/082-flynn-rider-his-own-biggest-fan.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "JAFARKEEPEROFSECRETS|HIDDENWONDERS",
+  "card": "Jafar - Keeper of Secrets",
+  "ability": "HIDDEN WONDERS",
+  "kind": "static",
+  "printings": [
+   "1-44",
+   "9-38"
+  ],
+  "group": "computed | computed cards-in-hand",
+  "appReason": "a computed modifier ({\"type\":\"cards-in-hand\",\"controller\":\"you\"})",
+  "cardFile": "009/characters/038-jafar-keeper-of-secrets.i18n.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "MARSHMALLOWTERRIFYINGSNOWMAN|BEHEMOTH",
+  "card": "Marshmallow - Terrifying Snowman",
+  "ability": "BEHEMOTH",
+  "kind": "static",
+  "printings": [
+   "4-51"
+  ],
+  "group": "computed | computed cards-in-hand",
+  "appReason": "a computed modifier ({\"type\":\"cards-in-hand\",\"controller\":\"you\"})",
+  "cardFile": "004/characters/051-marshmallow-terrifying-snowman.i18n.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "SISUEMBOLDENEDWARRIOR|SURGEOFPOWER",
+  "card": "Sisu - Emboldened Warrior",
+  "ability": "SURGE OF POWER",
+  "kind": "static",
+  "printings": [
+   "4-124",
+   "9-118"
+  ],
+  "group": "computed | computed cards-in-hand",
+  "appReason": "a computed modifier ({\"type\":\"cards-in-hand\",\"controller\":\"opponents\"})",
+  "cardFile": "009/characters/118-sisu-emboldened-warrior.i18n.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "MARIECAUGHTINTHEACT|ALITTLETREAT",
+  "card": "Marie - Caught in the Act",
+  "ability": "A LITTLE TREAT",
+  "kind": "triggered",
+  "printings": [
+   "14-187"
+  ],
+  "group": "condition | cond printed",
+  "appReason": "quested: p1.inkDrops 0->0; its condition is not met on the bare board (printed p1.inkDrops 0->1)",
+  "cardFile": "014/characters/187-marie-caught-in-the-act.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "MARIECAUGHTINTHEACT|ALITTLETREAT@14-238",
+  "card": "Marie - Caught in the Act",
+  "ability": "A LITTLE TREAT",
+  "kind": "triggered",
+  "printings": [
+   "14-238"
+  ],
+  "group": "condition | cond printed",
+  "appReason": "quested: p1.inkDrops 0->0; its condition is not met on the bare board (printed p1.inkDrops 0->1)",
+  "cardFile": "014/characters/187-marie-caught-in-the-act.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "MERLININKDROPTINKERER|WHATADISCOVERY#2",
+  "card": "Merlin - Ink Drop Tinkerer",
+  "ability": "WHAT A DISCOVERY!",
+  "kind": "triggered",
+  "printings": [
+   "14-10-PD1",
+   "14-52"
+  ],
+  "group": "condition | cond printed",
+  "appReason": "played: p1.inkDrops 1->1; its condition is not met on the bare board (printed p1.inkDrops 1->3)",
+  "cardFile": "014/characters/052-merlin-ink-drop-tinkerer.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "ARIELCOLLECTOROFODDITIES|PERSONALCOLLECTION",
+  "card": "Ariel - Collector of Oddities",
+  "ability": "Personal Collection",
+  "kind": "static",
+  "printings": [
+   "14-156",
+   "14-236"
+  ],
+  "group": "computed | computed count",
+  "appReason": "a computed modifier ({\"type\":\"count\",\"what\":\"distinct-item-names-in-play\",\"contro)",
+  "cardFile": "014/characters/156-ariel-collector-of-oddities.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "WINNIETHEPOOHPIGLETHUNNYMAGES|MAGICALMIX",
+  "card": "Winnie the Pooh & Piglet - Hunny Mages",
+  "ability": "MAGICAL MIX",
+  "kind": "static",
+  "printings": [
+   "13-234",
+   "13-62"
+  ],
+  "group": "computed | computed count",
+  "appReason": "a computed modifier ({\"type\":\"count\",\"what\":\"distinct-character-ink-types\",\"contr)",
+  "cardFile": "013/characters/062-winnie-the-pooh-piglet-hunny-mages.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "ALADDINDOINGHISPART|CLEARITOUT",
+  "card": "Aladdin - Doing His Part",
+  "ability": "CLEAR IT OUT",
+  "kind": "triggered",
+  "printings": [
+   "13-85"
+  ],
+  "group": "no-check | pay-cost",
+  "appReason": "a pay-cost step has no check yet",
+  "cardFile": "013/characters/085-aladdin-doing-his-part.i18n.ts",
+  "existingTest": "no-active-test"
+ },
+ {
+  "key": "GOGOTOMAGODARTINGDYNAMO|STOPWHININGWOMANUP",
+  "card": "Go Go Tomago - Darting Dynamo",
+  "ability": "STOP WHINING, WOMAN UP",
+  "kind": "triggered",
+  "printings": [
+   "6-73"
+  ],
+  "group": "no-check | pay-cost",
+  "appReason": "a pay-cost step has no check yet",
+  "cardFile": "006/characters/073-go-go-tomago-darting-dynamo.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "GRUMPYSKEPTICALKNIGHT|BOONOFRESILIENCE",
+  "card": "Grumpy - Skeptical Knight",
+  "ability": "BOON OF RESILIENCE",
+  "kind": "static",
+  "printings": [
+   "5-186"
+  ],
+  "group": "not-built | filter/target at-location",
+  "appReason": "a at-location filter is not built by this slice",
+  "cardFile": "005/characters/186-grumpy-skeptical-knight.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "RUSSELLSENIORWILDERNESSEXPLORER|BASECAMP",
+  "card": "Russell - Senior Wilderness Explorer",
+  "ability": "BASE CAMP",
+  "kind": "static",
+  "printings": [
+   "13-79"
+  ],
+  "group": "not-built | filter/target at-location",
+  "appReason": "a at-location filter is not built by this slice",
+  "cardFile": "013/characters/079-russell-senior-wilderness-explorer.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "SEEKINGTHEHALFCROWN|static#1",
+  "card": "Seeking the Half Crown",
+  "ability": "static:cost-reduction",
+  "kind": "static",
+  "printings": [
+   "6-64"
+  ],
+  "group": "computed | computed classification-character-count",
+  "appReason": "a computed amount ({\"type\":\"classification-character-count\",\"classification\":\"S)",
+  "cardFile": "006/actions/064-seeking-the-half-crown.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "SAPPHIRECHROMICON|SAPPHIRELIGHT",
+  "card": "Sapphire Chromicon",
+  "ability": "SAPPHIRE LIGHT",
+  "kind": "activated",
+  "printings": [
+   "5-168"
+  ],
+  "group": "cost | cost banishItem",
+  "appReason": "an activation cost the check does not pay (banishItem)",
+  "cardFile": "005/items/168-sapphire-chromicon.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "BLESSEDBAGPIPES|MCDUCKHEIRLOOM",
+  "card": "Blessed Bagpipes",
+  "ability": "MCDUCK HEIRLOOM",
+  "kind": "triggered",
+  "printings": [
+   "10-101"
+  ],
+  "group": "no-check | put-under",
+  "appReason": "a put-under step has no check yet",
+  "cardFile": "010/items/101-blessed-bagpipes.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "CHIEFBOGOCALLINGTHESHOTS|DEPUTIZE",
+  "card": "Chief Bogo - Calling the Shots",
+  "ability": "DEPUTIZE",
+  "kind": "static",
+  "printings": [
+   "10-185"
+  ],
+  "group": "no-check | static property-modification",
+  "appReason": "a static property-modification: no check for that effect yet",
+  "cardFile": "010/characters/185-chief-bogo-calling-the-shots.i18n.ts",
+  "existingTest": "no-active-test"
+ },
+ {
+  "key": "FIXITFELIXJRNICELANDSTEWARD|BUILDINGTOGETHER",
+  "card": "Fix-It Felix, Jr. - Niceland Steward",
+  "ability": "BUILDING TOGETHER",
+  "kind": "static",
+  "printings": [
+   "5-12"
+  ],
+  "group": "not-built | target YOUR_LOCATIONS",
+  "appReason": "a target the check does not build (\"YOUR_LOCATIONS\")",
+  "cardFile": "005/characters/012-fix-it-felix-jr-niceland-steward.i18n.ts",
+  "existingTest": "test-no-moves"
+ }
+]

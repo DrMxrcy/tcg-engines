@@ -1,0 +1,937 @@
+[
+ {
+  "key": "AGNARRKINGOFARENDELLE|PROTECTIVEINSTINCT",
+  "card": "Agnarr - King of Arendelle",
+  "ability": "PROTECTIVE INSTINCT",
+  "kind": "static",
+  "printings": [
+   "11-114"
+  ],
+  "group": "condition | cond -",
+  "appReason": "itself strength 3; its condition is not met on the bare board (3 +2 = 5)",
+  "cardFile": "011/characters/114-agnarr-king-of-arendelle.i18n.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "ALICEGROWINGGIRL|WHATDIDIDO",
+  "card": "Alice - Growing Girl",
+  "ability": "WHAT DID I DO?",
+  "kind": "static",
+  "printings": [
+   "2-137",
+   "9-160"
+  ],
+  "group": "condition | cond -",
+  "appReason": "itself lore 1; its condition is not met on the bare board (1 +4 = 5)",
+  "cardFile": "009/characters/160-alice-growing-girl.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "ALICEGROWINGGIRL|WHATDIDIDO@2-213",
+  "card": "Alice - Growing Girl",
+  "ability": "WHAT DID I DO?",
+  "kind": "static",
+  "printings": [
+   "2-213"
+  ],
+  "group": "condition | cond -",
+  "appReason": "itself lore 1; its condition is not met on the bare board (1 +4 = 5)",
+  "cardFile": "009/characters/160-alice-growing-girl.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "ANNASOOTHINGSISTER|keyword:Shift",
+  "card": "Anna - Soothing Sister",
+  "ability": "keyword:Shift",
+  "kind": "keyword",
+  "printings": [
+   "11-227"
+  ],
+  "group": "condition | cond -",
+  "appReason": "a conditional Shift: the check does not set its condition up",
+  "cardFile": "011/characters/227-anna-soothing-sister-enchanted.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "ANNASOOTHINGSISTER|keyword:Shift@11-50",
+  "card": "Anna - Soothing Sister",
+  "ability": "keyword:Shift",
+  "kind": "keyword",
+  "printings": [
+   "11-50"
+  ],
+  "group": "condition | cond -",
+  "appReason": "a conditional Shift: the check does not set its condition up",
+  "cardFile": "011/characters/227-anna-soothing-sister-enchanted.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "ARIELETHEREALVOICE|COMMANDPERFORMANCEONCE",
+  "card": "Ariel - Ethereal Voice",
+  "ability": "COMMAND PERFORMANCE Once",
+  "kind": "triggered",
+  "printings": [
+   "10-17"
+  ],
+  "group": "condition | cond -",
+  "appReason": "a song was played: no \"may\" prompt; its condition is not met on the bare board",
+  "cardFile": "010/characters/241-ariel-ethereal-voice-iconic.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "ARIELETHEREALVOICE|COMMANDPERFORMANCEONCE@10-241",
+  "card": "Ariel - Ethereal Voice",
+  "ability": "COMMAND PERFORMANCE Once",
+  "kind": "triggered",
+  "printings": [
+   "10-241"
+  ],
+  "group": "condition | cond -",
+  "appReason": "a song was played: no \"may\" prompt; its condition is not met on the bare board",
+  "cardFile": "010/characters/241-ariel-ethereal-voice-iconic.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "ARIELTREASURECOLLECTOR|THEGIRLWHOHASEVERYTHING",
+  "card": "Ariel - Treasure Collector",
+  "ability": "THE GIRL WHO HAS EVERYTHING",
+  "kind": "static",
+  "printings": [
+   "4-139"
+  ],
+  "group": "condition | cond -",
+  "appReason": "itself lore 3; its condition is not met on the bare board (3 +2 = 5)",
+  "cardFile": "004/characters/139-ariel-treasure-collector.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "ARIELSGROTTOASECRETPLACE|TREASURETROVE",
+  "card": "Ariel's Grotto - A Secret Place",
+  "ability": "TREASURE TROVE",
+  "kind": "static",
+  "printings": [
+   "4-169",
+   "4-219"
+  ],
+  "group": "condition | cond -",
+  "appReason": "itself lore 0; its condition is not met on the bare board (0 +2 = 2)",
+  "cardFile": "004/locations/219-ariels-grotto-a-secret-place-enchanted.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "BOOHUMANCHILD|MAKINGMEMORIES",
+  "card": "Boo - Human Child",
+  "ability": "MAKING MEMORIES",
+  "kind": "static",
+  "printings": [
+   "13-160"
+  ],
+  "group": "condition | cond -",
+  "appReason": "itself lore 1; its condition is not met on the bare board (1 +2 = 3)",
+  "cardFile": "013/characters/160-boo-human-child.i18n.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "BUCKYNUTTYRASCAL|POP",
+  "card": "Bucky - Nutty Rascal",
+  "ability": "POP!",
+  "kind": "triggered",
+  "printings": [
+   "7-60"
+  ],
+  "group": "condition | cond -",
+  "appReason": "was banished: no \"may\" prompt; its condition is not met on the bare board",
+  "cardFile": "007/characters/060-bucky-nutty-rascal.i18n.ts",
+  "existingTest": "no-active-test"
+ },
+ {
+  "key": "CARDSOLDIERSROYALTROOPS|TAKEPOINT",
+  "card": "Card Soldiers - Royal Troops",
+  "ability": "TAKE POINT",
+  "kind": "static",
+  "printings": [
+   "7-129"
+  ],
+  "group": "condition | cond -",
+  "appReason": "itself strength 1; its condition is not met on the bare board (1 +2 = 3)",
+  "cardFile": "007/characters/129-card-soldiers-royal-troops.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "COGSWORTHCLIMBINGCLOCK|STILLUSEFUL",
+  "card": "Cogsworth - Climbing Clock",
+  "ability": "STILL USEFUL",
+  "kind": "static",
+  "printings": [
+   "7-130"
+  ],
+  "group": "condition | cond -",
+  "appReason": "itself strength 3; its condition is not met on the bare board (3 +2 = 5)",
+  "cardFile": "007/characters/130-cogsworth-climbing-clock.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "DANTESTRANGEANDENDEARING|DIGGINGINTHETRASH",
+  "card": "Dante - Strange and Endearing",
+  "ability": "Digging in the Trash",
+  "kind": "static",
+  "printings": [
+   "14-48"
+  ],
+  "group": "condition | cond -",
+  "appReason": "itself lore 1; its condition is not met on the bare board (1 +1 = 2)",
+  "cardFile": "014/characters/048-dante-strange-and-endearing.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "DONALDDUCKFIRSTMATE|CAPTAINONDECK",
+  "card": "Donald Duck - First Mate",
+  "ability": "CAPTAIN ON DECK",
+  "kind": "static",
+  "printings": [
+   "6-80"
+  ],
+  "group": "condition | cond -",
+  "appReason": "itself lore 1; its condition is not met on the bare board (1 +2 = 3)",
+  "cardFile": "006/characters/080-donald-duck-first-mate.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "DONALDDUCKPIESLINGERMAGICALPLACES2026|RAGINGDUCK",
+  "card": "Donald Duck - Pie Slinger (Magical Places 2026)",
+  "ability": "RAGING DUCK",
+  "kind": "static",
+  "printings": [
+   "MP-2026-2"
+  ],
+  "group": "condition | cond -",
+  "appReason": "itself strength 3; its condition is not met on the bare board (3 +6 = 9)",
+  "cardFile": null,
+  "existingTest": "no-card"
+ },
+ {
+  "key": "ERNESTODELACRUZIDOLOFMILLIONS|TOPTHECHARTS",
+  "card": "Ernesto de la Cruz - Idol of Millions",
+  "ability": "Top the Charts",
+  "kind": "static",
+  "printings": [
+   "14-118"
+  ],
+  "group": "condition | cond -",
+  "appReason": "itself lore 1; its condition is not met on the bare board (1 +1 = 2)",
+  "cardFile": "014/characters/118-ernesto-de-la-cruz-idol-of-millions.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "HEIHEICREATEDBYTHEVINE|BOTANICALREMEDY",
+  "card": "HeiHei - Created by the Vine",
+  "ability": "BOTANICAL REMEDY",
+  "kind": "triggered",
+  "printings": [
+   "13-211",
+   "13-54"
+  ],
+  "group": "condition | cond -",
+  "appReason": "another of your characters quested: p1.play[2].damage 2->2; p2.play[0].damage 0->0; its condition...",
+  "cardFile": "013/characters/054-heihei-created-by-the-vine.ts",
+  "existingTest": "no-active-test"
+ },
+ {
+  "key": "HONEYLEMONCHEMISTRYWHIZ|PRETTYGREATHUH",
+  "card": "Honey Lemon - Chemistry Whiz",
+  "ability": "PRETTY GREAT, HUH?",
+  "kind": "triggered",
+  "printings": [
+   "7-169"
+  ],
+  "group": "condition | cond -",
+  "appReason": "another matching card was played: p2.play[0].damage 3->3; its condition is not met on the bare bo...",
+  "cardFile": "007/characters/169-honey-lemon-chemistry-whiz.ts",
+  "existingTest": "no-active-test"
+ },
+ {
+  "key": "MICKEYMOUSECOURAGEOUSSAILOR|SOLIDGROUND",
+  "card": "Mickey Mouse - Courageous Sailor",
+  "ability": "SOLID GROUND",
+  "kind": "static",
+  "printings": [
+   "6-115"
+  ],
+  "group": "condition | cond -",
+  "appReason": "itself strength 2; its condition is not met on the bare board (2 +2 = 4)",
+  "cardFile": "006/characters/115-mickey-mouse-courageous-sailor.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "MICKEYMOUSEEXPERIENCEDTRAVELER|LIGHTINGTHEWAY",
+  "card": "Mickey Mouse - Experienced Traveler",
+  "ability": "Lighting the Way",
+  "kind": "triggered",
+  "printings": [
+   "12-52"
+  ],
+  "group": "condition | cond -",
+  "appReason": "quested: no \"may\" prompt; its condition is not met on the bare board",
+  "cardFile": "012/characters/052-mickey-mouse-experienced-traveler.i18n.ts",
+  "existingTest": "no-active-test"
+ },
+ {
+  "key": "MIGUELRIVERASTREETMUSICIAN|SHARETHEMUSIC",
+  "card": "Miguel Rivera - Street Musician",
+  "ability": "Share the Music",
+  "kind": "static",
+  "printings": [
+   "14-21"
+  ],
+  "group": "condition | cond -",
+  "appReason": "itself lore 1; its condition is not met on the bare board (1 +1 = 2)",
+  "cardFile": "014/characters/021-miguel-rivera-street-musician.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "MIGUELRIVERASTREETMUSICIAN|SHARETHEMUSIC@14-224",
+  "card": "Miguel Rivera - Street Musician",
+  "ability": "Share the Music",
+  "kind": "static",
+  "printings": [
+   "14-224"
+  ],
+  "group": "condition | cond -",
+  "appReason": "itself lore 1; its condition is not met on the bare board (1 +1 = 2)",
+  "cardFile": "014/characters/021-miguel-rivera-street-musician.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "MILOTHATCHCOURAGEOUSEXPLORER|FASCINATINGDISCOVERY",
+  "card": "Milo Thatch - Courageous Explorer",
+  "ability": "FASCINATING DISCOVERY",
+  "kind": "static",
+  "printings": [
+   "12-108"
+  ],
+  "group": "condition | cond -",
+  "appReason": "itself lore 1; its condition is not met on the bare board (1 +1 = 2)",
+  "cardFile": "012/characters/108-milo-thatch-courageous-explorer.ts",
+  "existingTest": "no-active-test"
+ },
+ {
+  "key": "MILOTHATCHSPIRITEDSCHOLAR|IMYOURMAN",
+  "card": "Milo Thatch - Spirited Scholar",
+  "ability": "I'M YOUR MAN!",
+  "kind": "static",
+  "printings": [
+   "3-115"
+  ],
+  "group": "condition | cond -",
+  "appReason": "itself strength 2; its condition is not met on the bare board (2 +2 = 4)",
+  "cardFile": "003/characters/115-milo-thatch-spirited-scholar.i18n.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "MUSHUSTEALTHYDRAGON|TIPTHESCALES",
+  "card": "Mushu - Stealthy Dragon",
+  "ability": "TIP THE SCALES",
+  "kind": "triggered",
+  "printings": [
+   "13-12-D23",
+   "13-97"
+  ],
+  "group": "condition | cond -",
+  "appReason": "quested: no \"may\" prompt; its condition is not met on the bare board",
+  "cardFile": "013/characters/097-mushu-stealthy-dragon.i18n.ts",
+  "existingTest": "no-active-test"
+ },
+ {
+  "key": "PACHATREKMATE|FULLPACK",
+  "card": "Pacha - Trekmate",
+  "ability": "FULL PACK",
+  "kind": "static",
+  "printings": [
+   "7-102"
+  ],
+  "group": "condition | cond -",
+  "appReason": "itself lore 1; its condition is not met on the bare board (1 +2 = 3)",
+  "cardFile": "007/characters/102-pacha-trekmate.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "PAINUNDERWORLDIMP|COMINGYOURMOSTLUGUBRIOUSNESS",
+  "card": "Pain - Underworld Imp",
+  "ability": "COMING, YOUR MOST LUGUBRIOUSNESS",
+  "kind": "static",
+  "printings": [
+   "2-86"
+  ],
+  "group": "condition | cond -",
+  "appReason": "itself lore 1; its condition is not met on the bare board (1 +2 = 3)",
+  "cardFile": "002/characters/086-pain-underworld-imp.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "PARADISEFALLSEXOTICDESTINATION|QUITEASIGHT",
+  "card": "Paradise Falls - Exotic Destination",
+  "ability": "QUITE A SIGHT",
+  "kind": "static",
+  "printings": [
+   "13-108"
+  ],
+  "group": "condition | cond -",
+  "appReason": "itself lore 1; its condition is not met on the bare board (1 +3 = 4)",
+  "cardFile": "013/locations/108-paradise-falls-exotic-destination.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "PEPITAIMELDASRIGHTHAND|ANCESTRALWISDOM",
+  "card": "Pepita - Imelda's Right Hand",
+  "ability": "Ancestral Wisdom",
+  "kind": "static",
+  "printings": [
+   "14-119"
+  ],
+  "group": "condition | cond -",
+  "appReason": "itself strength 4; its condition is not met on the bare board (4 +2 = 6)",
+  "cardFile": "014/characters/119-pepita-imeldas-right-hand.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "PEPITAIMELDASRIGHTHAND|ANCESTRALWISDOM#2",
+  "card": "Pepita - Imelda's Right Hand",
+  "ability": "Ancestral Wisdom",
+  "kind": "static",
+  "printings": [
+   "14-119"
+  ],
+  "group": "condition | cond -",
+  "appReason": "itself lore 1; its condition is not met on the bare board (1 +2 = 3)",
+  "cardFile": "014/characters/119-pepita-imeldas-right-hand.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "PEPITAIMELDASRIGHTHAND|ANCESTRALWISDOM#2@14-233",
+  "card": "Pepita - Imelda's Right Hand",
+  "ability": "Ancestral Wisdom",
+  "kind": "static",
+  "printings": [
+   "14-233"
+  ],
+  "group": "condition | cond -",
+  "appReason": "itself lore 1; its condition is not met on the bare board (1 +2 = 3)",
+  "cardFile": "014/characters/119-pepita-imeldas-right-hand.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "PEPITAIMELDASRIGHTHAND|ANCESTRALWISDOM@14-233",
+  "card": "Pepita - Imelda's Right Hand",
+  "ability": "Ancestral Wisdom",
+  "kind": "static",
+  "printings": [
+   "14-233"
+  ],
+  "group": "condition | cond -",
+  "appReason": "itself strength 4; its condition is not met on the bare board (4 +2 = 6)",
+  "cardFile": "014/characters/119-pepita-imeldas-right-hand.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "QUEENOFHEARTSHAUGHTYMONARCH|COUNTOFF",
+  "card": "Queen of Hearts - Haughty Monarch",
+  "ability": "COUNT OFF!",
+  "kind": "static",
+  "printings": [
+   "8-105"
+  ],
+  "group": "condition | cond -",
+  "appReason": "itself lore 3; its condition is not met on the bare board (3 +3 = 6)",
+  "cardFile": "008/characters/105-queen-of-hearts-haughty-monarch.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "QUEENOFHEARTSLOSINGHERTEMPER|ROYALPAIN",
+  "card": "Queen of Hearts - Losing Her Temper",
+  "ability": "ROYAL PAIN",
+  "kind": "static",
+  "printings": [
+   "7-122"
+  ],
+  "group": "condition | cond -",
+  "appReason": "itself strength 1; its condition is not met on the bare board (1 +3 = 4)",
+  "cardFile": "007/characters/122-queen-of-hearts-losing-her-temper.i18n.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "RANDALLBOGGSENVIOUSCOWORKER|AFTERHOURSPROJECT",
+  "card": "Randall Boggs - Envious Coworker",
+  "ability": "AFTER-HOURS PROJECT",
+  "kind": "static",
+  "printings": [
+   "13-123",
+   "13-217"
+  ],
+  "group": "condition | cond -",
+  "appReason": "itself lore 0; its condition is not met on the bare board (0 +2 = 2)",
+  "cardFile": "013/characters/123-randall-boggs-envious-coworker.i18n.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "RATIGANSPARTYSEEDYBACKROOM|MISFITSREVELRY",
+  "card": "Ratigan's Party - Seedy Back Room",
+  "ability": "MISFITS' REVELRY",
+  "kind": "static",
+  "printings": [
+   "5-136",
+   "5-216"
+  ],
+  "group": "condition | cond -",
+  "appReason": "itself lore 0; its condition is not met on the bare board (0 +2 = 2)",
+  "cardFile": "005/locations/136-ratigans-party-seedy-back-room.i18n.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "ROXANNEPOWERLINEFAN|CONCERTLOVER",
+  "card": "Roxanne - Powerline Fan",
+  "ability": "CONCERT LOVER",
+  "kind": "static",
+  "printings": [
+   "9-113"
+  ],
+  "group": "condition | cond -",
+  "appReason": "itself strength 2; its condition is not met on the bare board (2 +1 = 3)",
+  "cardFile": "009/characters/113-roxanne-powerline-fan.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "ROXANNEPOWERLINEFAN|CONCERTLOVER#2",
+  "card": "Roxanne - Powerline Fan",
+  "ability": "CONCERT LOVER",
+  "kind": "static",
+  "printings": [
+   "9-113"
+  ],
+  "group": "condition | cond -",
+  "appReason": "itself lore 1; its condition is not met on the bare board (1 +1 = 2)",
+  "cardFile": "009/characters/113-roxanne-powerline-fan.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "SCARCREATEDBYTHEVINE|VICTORSREWARD",
+  "card": "Scar - Created by the Vine",
+  "ability": "VICTOR'S REWARD",
+  "kind": "triggered",
+  "printings": [
+   "13-194",
+   "13-243"
+  ],
+  "group": "condition | cond -",
+  "appReason": "another of your characters banished a character in a challenge: p1 lore +0; its condition is not ...",
+  "cardFile": "013/characters/194-scar-created-by-the-vine.ts",
+  "existingTest": "no-active-test"
+ },
+ {
+  "key": "STARKEYHOOKSHENCHMAN|AYEAYECAPTAIN",
+  "card": "Starkey - Hook's Henchman",
+  "ability": "AYE AYE, CAPTAIN",
+  "kind": "static",
+  "printings": [
+   "1-191"
+  ],
+  "group": "condition | cond -",
+  "appReason": "itself lore 1; its condition is not met on the bare board (1 +1 = 2)",
+  "cardFile": "001/characters/191-starkey-hooks-henchman.i18n.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "SULLEYSTRATEGICSCARER|JUMPSCARE",
+  "card": "Sulley - Strategic Scarer",
+  "ability": "JUMP SCARE",
+  "kind": "static",
+  "printings": [
+   "13-152"
+  ],
+  "group": "condition | cond -",
+  "appReason": "itself strength 4; its condition is not met on the bare board (4 +2 = 6)",
+  "cardFile": "013/characters/152-sulley-strategic-scarer.i18n.ts",
+  "existingTest": "no-active-test"
+ },
+ {
+  "key": "THEQUEENEVILRULER|UNEQUALEDCRUELTY",
+  "card": "The Queen - Evil Ruler",
+  "ability": "UNEQUALED CRUELTY",
+  "kind": "static",
+  "printings": [
+   "12-75"
+  ],
+  "group": "condition | cond -",
+  "appReason": "itself strength 2; its condition is not met on the bare board (2 +2 = 4)",
+  "cardFile": "012/characters/075-the-queen-evil-ruler.ts",
+  "existingTest": "no-active-test"
+ },
+ {
+  "key": "TINKERBELLSNOWFLAKECOLLECTOR|SPECTACULARFIND",
+  "card": "Tinker Bell - Snowflake Collector",
+  "ability": "SPECTACULAR FIND",
+  "kind": "static",
+  "printings": [
+   "11-33-P3",
+   "11-34-P3",
+   "11-48"
+  ],
+  "group": "condition | cond -",
+  "appReason": "itself lore 1; its condition is not met on the bare board (1 +3 = 4)",
+  "cardFile": "011/characters/p3-033-tinker-bell-snowflake-collector-challenge.i18n.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "URSULASGARDENFULLOFTHEUNFORTUNATE|ABANDONHOPE",
+  "card": "Ursula's Garden - Full of the Unfortunate",
+  "ability": "ABANDON HOPE",
+  "kind": "static",
+  "printings": [
+   "4-102"
+  ],
+  "group": "condition | cond -",
+  "appReason": "a opposing probe lore 1; its condition is not met on the bare board (1 -1 = 0)",
+  "cardFile": "004/locations/102-ursulas-garden-full-of-the-unfortunate.i18n.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "WASABICALLEDINTOBATTLE|BRINGTHEHEAT",
+  "card": "Wasabi - Called into Battle",
+  "ability": "BRING THE HEAT",
+  "kind": "static",
+  "printings": [
+   "14-125"
+  ],
+  "group": "condition | cond -",
+  "appReason": "itself strength 4; its condition is not met on the bare board (4 +2 = 6)",
+  "cardFile": "014/characters/125-wasabi-called-into-battle.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "DIGALITTLEDEEPER|action#1",
+  "card": "Dig a Little Deeper",
+  "ability": "action:scry",
+  "kind": "action",
+  "printings": [
+   "4-162"
+  ],
+  "group": "computed | computed other",
+  "appReason": "a computed look amount",
+  "cardFile": "009/actions/166-dig-a-little-deeper.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "DIGALITTLEDEEPER|action#1@9-166",
+  "card": "Dig a Little Deeper",
+  "ability": "action:scry",
+  "kind": "action",
+  "printings": [
+   "9-166"
+  ],
+  "group": "computed | computed other",
+  "appReason": "a computed look amount",
+  "cardFile": "009/actions/166-dig-a-little-deeper.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "MICKEYMOUSEMUSKETEERCAPTAIN|MUSKETEERSUNITED",
+  "card": "Mickey Mouse - Musketeer Captain",
+  "ability": "MUSKETEERS UNITED",
+  "kind": "triggered",
+  "printings": [
+   "4-16"
+  ],
+  "group": "computed | computed other",
+  "appReason": "a computed amount ({\"cardTypes\":[\"character\"],\"excludeSelf\":false,\"filters\":[{\")",
+  "cardFile": "004/characters/016-mickey-mouse-musketeer-captain.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "MICKEYMOUSESTALWARTEXPLORER|LETSTAKEALOOK",
+  "card": "Mickey Mouse - Stalwart Explorer",
+  "ability": "LET'S TAKE A LOOK",
+  "kind": "static",
+  "printings": [
+   "3-181"
+  ],
+  "group": "computed | computed other",
+  "appReason": "a computed modifier ({\"cardType\":\"location\",\"filters\":[],\"owner\":\"you\",\"type\":\"fi)",
+  "cardFile": "003/characters/181-mickey-mouse-stalwart-explorer.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "NEVERTOOFARAPART|action#1",
+  "card": "Never Too Far Apart",
+  "ability": "action:scry",
+  "kind": "action",
+  "printings": [
+   "14-28"
+  ],
+  "group": "computed | computed other",
+  "appReason": "a computed look amount",
+  "cardFile": "014/actions/028-never-too-far-apart.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "THEQUEENFAIRESTOFALL|REFLECTIONSOFVANITY",
+  "card": "The Queen - Fairest of All",
+  "ability": "REFLECTIONS OF VANITY",
+  "kind": "static",
+  "printings": [
+   "5-144"
+  ],
+  "group": "computed | computed other",
+  "appReason": "a computed modifier ({\"name\":\"The Queen\",\"controller\":\"you\",\"excludeSelf\":true,\"t)",
+  "cardFile": "005/characters/144-the-queen-fairest-of-all.i18n.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "JOLLYROGERHOOKSSHIP|ALLHANDSONDECK",
+  "card": "Jolly Roger - Hook's Ship",
+  "ability": "ALL HANDS ON DECK!",
+  "kind": "static",
+  "printings": [
+   "3-135",
+   "3-27-P1"
+  ],
+  "group": "no-check | static move-cost-reduction",
+  "appReason": "a static move-cost-reduction: no check for that effect yet",
+  "cardFile": "003/locations/135-jolly-roger-hooks-ship.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "PIZZAPLANETSPACEPORT|YOUARECLEAREDTOENTER",
+  "card": "Pizza Planet - Spaceport",
+  "ability": "YOU ARE CLEARED TO ENTER",
+  "kind": "static",
+  "printings": [
+   "12-102"
+  ],
+  "group": "no-check | static move-cost-reduction",
+  "appReason": "a static move-cost-reduction: no check for that effect yet",
+  "cardFile": "012/locations/102-pizza-planet-spaceport.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "RLSLEGACYSOLARGALLEON|HEAVETOGETHERNOW",
+  "card": "RLS Legacy - Solar Galleon",
+  "ability": "HEAVE TOGETHER NOW",
+  "kind": "static",
+  "printings": [
+   "3-136",
+   "3-216"
+  ],
+  "group": "no-check | static move-cost-reduction",
+  "appReason": "a static move-cost-reduction: no check for that effect yet",
+  "cardFile": "003/locations/136-rls-legacy-solar-galleon.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "SHERWOODFORESTOUTLAWHIDEAWAY|FORESTHOME",
+  "card": "Sherwood Forest - Outlaw Hideaway",
+  "ability": "FOREST HOME",
+  "kind": "static",
+  "printings": [
+   "5-101"
+  ],
+  "group": "no-check | static move-cost-reduction",
+  "appReason": "a static move-cost-reduction: no check for that effect yet",
+  "cardFile": "005/locations/101-sherwood-forest-outlaw-hideaway.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "THESORCERERSTOWERWONDROUSWORKSPACE|BROOMCLOSET",
+  "card": "The Sorcerer's Tower - Wondrous Workspace",
+  "ability": "BROOM CLOSET",
+  "kind": "static",
+  "printings": [
+   "3-68"
+  ],
+  "group": "no-check | static move-cost-reduction",
+  "appReason": "a static move-cost-reduction: no check for that effect yet",
+  "cardFile": "003/locations/068-the-sorcerers-tower-wondrous-workspace.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "DONALDDUCKNOTAGAIN|PHOOEY",
+  "card": "Donald Duck - Not Again!",
+  "ability": "PHOOEY!",
+  "kind": "static",
+  "printings": [
+   "2-106"
+  ],
+  "group": "computed | computed damage-on-self",
+  "appReason": "a computed modifier ({\"type\":\"damage-on-self\"})",
+  "cardFile": "002/characters/106-donald-duck-not-again.i18n.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "MINNIEMOUSEDARINGDEFENDER|TRUEVALOR",
+  "card": "Minnie Mouse - Daring Defender",
+  "ability": "TRUE VALOR",
+  "kind": "static",
+  "printings": [
+   "8-35-P2",
+   "8-6"
+  ],
+  "group": "computed | computed damage-on-self",
+  "appReason": "a computed modifier ({\"type\":\"damage-on-self\"})",
+  "cardFile": "008/characters/006-minnie-mouse-daring-defender.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "THEDODOOUTLANDISHSTORYTELLER|EXTRAORDINARYSITUATION",
+  "card": "The Dodo - Outlandish Storyteller",
+  "ability": "EXTRAORDINARY SITUATION",
+  "kind": "static",
+  "printings": [
+   "8-126"
+  ],
+  "group": "computed | computed damage-on-self",
+  "appReason": "a computed modifier ({\"type\":\"damage-on-self\"})",
+  "cardFile": "008/characters/126-the-dodo-outlandish-storyteller.i18n.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "BRUNOMADRIGALSINGINGSEER|BRIGHTFUTURE",
+  "card": "Bruno Madrigal - Singing Seer",
+  "ability": "BRIGHT FUTURE",
+  "kind": "triggered",
+  "printings": [
+   "8-20"
+  ],
+  "group": "computed | computed characters-in-play",
+  "appReason": "a computed amount ({\"controller\":\"you\",\"type\":\"characters-in-play\"})",
+  "cardFile": "008/characters/020-bruno-madrigal-singing-seer.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "TRAMPSTREETSMARTDOG|NOWITSAPARTY",
+  "card": "Tramp - Street-Smart Dog",
+  "ability": "NOW IT'S A PARTY",
+  "kind": "static",
+  "printings": [
+   "7-10"
+  ],
+  "group": "computed | computed characters-in-play",
+  "appReason": "a computed amount ({\"controller\":\"you\",\"type\":\"characters-in-play\"})",
+  "cardFile": "007/characters/010-tramp-street-smart-dog.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "REMEMBERME|action#1",
+  "card": "Remember Me",
+  "ability": "action:enable-play-from-discard",
+  "kind": "action",
+  "printings": [
+   "14-225"
+  ],
+  "group": "no-check | enable-play-from-discard",
+  "appReason": "a enable-play-from-discard step has no check yet",
+  "cardFile": "014/actions/029-remember-me.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "REMEMBERME|action#1@14-29",
+  "card": "Remember Me",
+  "ability": "action:enable-play-from-discard",
+  "kind": "action",
+  "printings": [
+   "14-29"
+  ],
+  "group": "no-check | enable-play-from-discard",
+  "appReason": "a enable-play-from-discard step has no check yet",
+  "cardFile": "014/actions/029-remember-me.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "CLAWHAUSERSAFETYOFFICER|EVERYONESBUDDY",
+  "card": "Clawhauser - Safety Officer",
+  "ability": "Everyone's Buddy",
+  "kind": "static",
+  "printings": [
+   "14-15"
+  ],
+  "group": "no-check | static self-play-condition",
+  "appReason": "a static self-play-condition: no check for that effect yet",
+  "cardFile": "014/characters/015-clawhauser-safety-officer.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "ESCAPEPLAN|static#1",
+  "card": "Escape Plan",
+  "ability": "static:self-play-condition",
+  "kind": "static",
+  "printings": [
+   "12-164"
+  ],
+  "group": "no-check | static self-play-condition",
+  "appReason": "a static self-play-condition: no check for that effect yet",
+  "cardFile": "012/actions/164-escape-plan.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "RAPUNZELFLYNNRIDERUNLIKELYPAIR|FRESHSTART",
+  "card": "Rapunzel & Flynn Rider - Unlikely Pair",
+  "ability": "FRESH START",
+  "kind": "triggered",
+  "printings": [
+   "13-100"
+  ],
+  "group": "not-built | trigger discard",
+  "appReason": "a whenever:discard trigger on CONTROLLER: not set up by this slice",
+  "cardFile": "013/characters/100-rapunzel-flynn-rider-unlikely-pair.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "RAPUNZELFLYNNRIDERUNLIKELYPAIR|FRESHSTART@13-239",
+  "card": "Rapunzel & Flynn Rider - Unlikely Pair",
+  "ability": "FRESH START",
+  "kind": "triggered",
+  "printings": [
+   "13-239"
+  ],
+  "group": "not-built | trigger discard",
+  "appReason": "a whenever:discard trigger on CONTROLLER: not set up by this slice",
+  "cardFile": "013/characters/100-rapunzel-flynn-rider-unlikely-pair.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "IWILLFINDMYWAY|action#1",
+  "card": "I Will Find My Way",
+  "ability": "action:sequence",
+  "kind": "action",
+  "printings": [
+   "3-95"
+  ],
+  "group": "no-check | move-to-location",
+  "appReason": "a move-to-location step has no check yet",
+  "cardFile": "003/actions/095-i-will-find-my-way.i18n.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "MADAMMIMHUMMINGBIRD|JUSTHOWILIKEIT",
+  "card": "Madam Mim - Hummingbird",
+  "ability": "JUST HOW I LIKE IT",
+  "kind": "static",
+  "printings": [
+   "13-86"
+  ],
+  "group": "no-check | static grant-hand-inkability",
+  "appReason": "a static grant-hand-inkability: no check for that effect yet",
+  "cardFile": "013/characters/086-madam-mim-hummingbird.ts",
+  "existingTest": "no-active-test"
+ },
+ {
+  "key": "TUGOFWAR|action#1",
+  "card": "Tug-of-War",
+  "ability": "action:choice",
+  "kind": "action",
+  "printings": [
+   "5-196"
+  ],
+  "group": "not-built | filter/target not",
+  "appReason": "option 1: inconclusive, a not filter is not aimed by this slice | option 2: pass, the action was ...",
+  "cardFile": "005/actions/196-tug-of-war.i18n.ts",
+  "existingTest": "test-no-moves"
+ }
+]

@@ -1,0 +1,937 @@
+[
+ {
+  "key": "ABUWISESULTAN|RULERFORADAY",
+  "card": "Abu - Wise Sultan",
+  "ability": "RULER FOR A DAY",
+  "kind": "triggered",
+  "printings": [
+   "13-43"
+  ],
+  "group": "not-built | not-built other",
+  "appReason": "an effect on itself is not read by this slice",
+  "cardFile": "013/characters/043-abu-wise-sultan.i18n.ts",
+  "existingTest": "no-active-test"
+ },
+ {
+  "key": "BELLEBEASTCERTAINASTHESUN|INSPIRINGDANCE",
+  "card": "Belle & Beast - Certain as the Sun",
+  "ability": "INSPIRING DANCE",
+  "kind": "triggered",
+  "printings": [
+   "13-132",
+   "13-245"
+  ],
+  "group": "not-built | not-built other",
+  "appReason": "a target in inkwell is not aimed by this slice",
+  "cardFile": "013/characters/132-belle-beast-certain-as-the-sun.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "BLUESMOKE|THEATRICALENTRANCE",
+  "card": "Blue Smoke",
+  "ability": "THEATRICAL ENTRANCE",
+  "kind": "static",
+  "printings": [
+   "11-166"
+  ],
+  "group": "not-built | not-built other",
+  "appReason": "a reduction for a item is not set up by this slice",
+  "cardFile": "011/items/166-blue-smoke.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "BROKENPOD|RENEWALPROCESS",
+  "card": "Broken Pod",
+  "ability": "RENEWAL PROCESS",
+  "kind": "activated",
+  "printings": [
+   "13-70"
+  ],
+  "group": "not-built | not-built other",
+  "appReason": "a target in discard is not aimed by this slice",
+  "cardFile": "013/items/070-broken-pod.ts",
+  "existingTest": "no-active-test"
+ },
+ {
+  "key": "BRUNOSRETURN|action#1",
+  "card": "Bruno's Return",
+  "ability": "action:sequence",
+  "kind": "action",
+  "printings": [
+   "4-26"
+  ],
+  "group": "not-built | not-built other",
+  "appReason": "a target in discard is not aimed by this slice",
+  "cardFile": "009/actions/029-brunos-return.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "BRUNOSRETURN|action#1@9-29",
+  "card": "Bruno's Return",
+  "ability": "action:sequence",
+  "kind": "action",
+  "printings": [
+   "9-29"
+  ],
+  "group": "not-built | not-built other",
+  "appReason": "a target in discard is not aimed by this slice",
+  "cardFile": "009/actions/029-brunos-return.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "FOCUSEDSEARCH|action#1",
+  "card": "Focused Search",
+  "ability": "action:scry",
+  "kind": "action",
+  "printings": [
+   "13-167"
+  ],
+  "group": "not-built | not-built other",
+  "appReason": "a or filter on the card it takes is not set up by this slice",
+  "cardFile": "013/actions/167-focused-search.ts",
+  "existingTest": "no-active-test"
+ },
+ {
+  "key": "GOPHERHUNNYCOOK|DOWNTHEHOLE",
+  "card": "Gopher - Hunny Cook",
+  "ability": "DOWN THE HOLE",
+  "kind": "static",
+  "printings": [
+   "13-78"
+  ],
+  "group": "not-built | not-built other",
+  "appReason": "a may-enter-play-exerted restriction is not set up by this slice",
+  "cardFile": "013/characters/078-gopher-hunny-cook.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "GREATSTONEDRAGON|AWAKEN",
+  "card": "Great Stone Dragon",
+  "ability": "AWAKEN",
+  "kind": "activated",
+  "printings": [
+   "4-167"
+  ],
+  "group": "not-built | not-built other",
+  "appReason": "a target in discard is not aimed by this slice",
+  "cardFile": "004/items/167-great-stone-dragon.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "HEIHEIEXPANDEDCONSCIOUSNESS|CLEARYOURMIND",
+  "card": "HeiHei - Expanded Consciousness",
+  "ability": "CLEAR YOUR MIND",
+  "kind": "triggered",
+  "printings": [
+   "7-163"
+  ],
+  "group": "not-built | not-built other",
+  "appReason": "a target in hand is not aimed by this slice",
+  "cardFile": "007/characters/163-heihei-expanded-consciousness.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "ILLUMINARYTUNNELSLINKEDCAVERNS|LOCUS",
+  "card": "Illuminary Tunnels - Linked Caverns",
+  "ability": "LOCUS",
+  "kind": "static",
+  "printings": [
+   "10-202"
+  ],
+  "group": "not-built | not-built other",
+  "appReason": "a reduction for a location is not set up by this slice",
+  "cardFile": "010/locations/202-illuminary-tunnels-linked-caverns.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "KINGSSENSORCORE|ROYALSEARCH",
+  "card": "King's Sensor Core",
+  "ability": "ROYAL SEARCH",
+  "kind": "activated",
+  "printings": [
+   "6-200"
+  ],
+  "group": "not-built | not-built other",
+  "appReason": "a remainder to deck-top is not set up by this slice",
+  "cardFile": "006/items/200-kings-sensor-core.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "MAXGOOFROCKINTEEN|IJUSTWANNASTAYHOME",
+  "card": "Max Goof - Rockin' Teen",
+  "ability": "I JUST WANNA STAY HOME",
+  "kind": "static",
+  "printings": [
+   "9-112",
+   "9-214"
+  ],
+  "group": "not-built | not-built other",
+  "appReason": "a cant-move restriction is not set up by this slice",
+  "cardFile": "009/characters/112-max-goof-rockin-teen.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "MEILINLEELEADVOCALIST|BANDLOYALTY",
+  "card": "Meilin Lee - Lead Vocalist",
+  "ability": "BAND LOYALTY",
+  "kind": "static",
+  "printings": [
+   "13-10-P4",
+   "13-7"
+  ],
+  "group": "not-built | not-built other",
+  "appReason": "a cant-sing-without-sing-together restriction is not set up by this slice",
+  "cardFile": "013/characters/007-meilin-lee-lead-vocalist.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "MERLINENVISIONINGTHEFUTURE|AGEOFINCONVENIENCE",
+  "card": "Merlin - Envisioning the Future",
+  "ability": "AGE OF INCONVENIENCE",
+  "kind": "triggered",
+  "printings": [
+   "13-146",
+   "13-7-PD1"
+  ],
+  "group": "not-built | not-built other",
+  "appReason": "a target that refers to the trigger-subject is not aimed by this slice",
+  "cardFile": "013/characters/pd1-007-merlin-envisioning-the-future-promo.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "MIGUELRIVERAACCOMPLISHEDMUSICIAN|TRANSCENDENTPERFORMANCE",
+  "card": "Miguel Rivera - Accomplished Musician",
+  "ability": "Transcendent Performance",
+  "kind": "triggered",
+  "printings": [
+   "14-26"
+  ],
+  "group": "not-built | not-built other",
+  "appReason": "a target in discard is not aimed by this slice",
+  "cardFile": "014/characters/026-miguel-rivera-accomplished-musician.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "NEVERGONNALETYOUCRY|action#1",
+  "card": "Never Gonna Let You Cry",
+  "ability": "action:return-to-hand",
+  "kind": "action",
+  "printings": [
+   "14-30"
+  ],
+  "group": "not-built | not-built other",
+  "appReason": "a target in discard is not aimed by this slice",
+  "cardFile": "014/actions/030-never-gonna-let-you-cry.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "OWLISLANDSECLUDEDENTRANCE|TEAMWORK",
+  "card": "Owl Island - Secluded Entrance",
+  "ability": "TEAMWORK",
+  "kind": "static",
+  "printings": [
+   "6-102"
+  ],
+  "group": "not-built | not-built other",
+  "appReason": "a count ({\"type\":\"filtered-count\",\"owner\":\"you\",\"zones\":[\"play\"],\"cardType\":\"character\",\") not se...",
+  "cardFile": "006/locations/102-owl-island-secluded-entrance.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "PETERPANNEVERLANDPRANKSTER|CANTTAKEAJOKE",
+  "card": "Peter Pan - Never Land Prankster",
+  "ability": "CAN'T TAKE A JOKE?",
+  "kind": "static",
+  "printings": [
+   "6-85"
+  ],
+  "group": "not-built | not-built other",
+  "appReason": "a OPPONENTS target is not set up by this slice",
+  "cardFile": "006/characters/085-peter-pan-never-land-prankster.ts",
+  "existingTest": "no-active-test"
+ },
+ {
+  "key": "POWERLINEMEGASTAR|BACKUPSINGERS",
+  "card": "Powerline - Megastar",
+  "ability": "BACKUP SINGERS",
+  "kind": "triggered",
+  "printings": [
+   "14-17"
+  ],
+  "group": "not-built | not-built other",
+  "appReason": "a target in discard is not aimed by this slice",
+  "cardFile": "014/characters/017-powerline-megastar.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "PRINCEJOHNSMIRROR|YOULOOKREGAL",
+  "card": "Prince John's Mirror",
+  "ability": "YOU LOOK REGAL",
+  "kind": "static",
+  "printings": [
+   "5-98"
+  ],
+  "group": "not-built | not-built other",
+  "appReason": "a reduction for a item is not set up by this slice",
+  "cardFile": "005/items/098-prince-johns-mirror.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "QUACKERJACKLOONYTOYMAKER|EVILDESIGN",
+  "card": "Quackerjack - Loony Toymaker",
+  "ability": "EVIL DESIGN",
+  "kind": "triggered",
+  "printings": [
+   "13-147"
+  ],
+  "group": "not-built | not-built other",
+  "appReason": "a when-or-whenever:undefined trigger: not set up by this slice",
+  "cardFile": "013/characters/147-quackerjack-loony-toymaker.ts",
+  "existingTest": "no-active-test"
+ },
+ {
+  "key": "RESTORINGATLANTIS|action#1",
+  "card": "Restoring Atlantis",
+  "ability": "action:restriction",
+  "kind": "action",
+  "printings": [
+   "7-201"
+  ],
+  "group": "not-built | not-built other",
+  "appReason": "a restriction on a player (CONTROLLER) is not read by this slice",
+  "cardFile": "007/actions/201-restoring-atlantis.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "RESTORINGATLANTIS|action#1@7-222",
+  "card": "Restoring Atlantis",
+  "ability": "action:restriction",
+  "kind": "action",
+  "printings": [
+   "7-222"
+  ],
+  "group": "not-built | not-built other",
+  "appReason": "a restriction on a player (CONTROLLER) is not read by this slice",
+  "cardFile": "007/actions/201-restoring-atlantis.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "THECOLDNEVERBOTHEREDME|action#1",
+  "card": "The Cold Never Bothered Me",
+  "ability": "action:sequence",
+  "kind": "action",
+  "printings": [
+   "11-130"
+  ],
+  "group": "not-built | not-built other",
+  "appReason": "a card-type filter on the card it takes is not set up by this slice",
+  "cardFile": "011/actions/130-the-cold-never-bothered-me.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "THECOLDNEVERBOTHEREDME|action#1@11-234",
+  "card": "The Cold Never Bothered Me",
+  "ability": "action:sequence",
+  "kind": "action",
+  "printings": [
+   "11-234"
+  ],
+  "group": "not-built | not-built other",
+  "appReason": "a card-type filter on the card it takes is not set up by this slice",
+  "cardFile": "011/actions/130-the-cold-never-bothered-me.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "THENEPHEWSPIGGYBANK|INSIDEJOB",
+  "card": "The Nephews' Piggy Bank",
+  "ability": "INSIDE JOB",
+  "kind": "static",
+  "printings": [
+   "8-44"
+  ],
+  "group": "not-built | not-built other",
+  "appReason": "a reduction for a item is not set up by this slice",
+  "cardFile": "008/items/044-the-nephews-piggy-bank.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "TIGGERHUNNYBARBARIAN|PROTECTIVECHARGE",
+  "card": "Tigger - Hunny Barbarian",
+  "ability": "PROTECTIVE CHARGE",
+  "kind": "triggered",
+  "printings": [
+   "13-12-P4",
+   "13-126"
+  ],
+  "group": "not-built | not-built other",
+  "appReason": "a target that refers to the selected-first is not aimed by this slice",
+  "cardFile": "013/characters/126-tigger-hunny-barbarian.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "URSULASLAIREYEOFTHESTORM|SLIPPERYHALLS",
+  "card": "Ursula's Lair - Eye of the Storm",
+  "ability": "SLIPPERY HALLS",
+  "kind": "triggered",
+  "printings": [
+   "4-35-P1",
+   "4-68"
+  ],
+  "group": "not-built | not-built other",
+  "appReason": "a target that refers to the trigger-subject is not aimed by this slice",
+  "cardFile": "004/locations/068-ursulas-lair-eye-of-the-storm.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "BRUNOMADRIGALSEEINGTHEFUTURE|CHANGETHEOUTCOME",
+  "card": "Bruno Madrigal - Seeing the Future",
+  "ability": "CHANGE THE OUTCOME",
+  "kind": "triggered",
+  "printings": [
+   "12-156"
+  ],
+  "group": "not-built | look setup",
+  "appReason": "a look at CHOSEN_PLAYER's deck is not set up by this slice",
+  "cardFile": "012/characters/156-bruno-madrigal-seeing-the-future.ts",
+  "existingTest": "no-active-test"
+ },
+ {
+  "key": "CLOSETDOORPORTAL|WHOSTHERE",
+  "card": "Closet Door Portal",
+  "ability": "WHO'S THERE?",
+  "kind": "activated",
+  "printings": [
+   "13-170"
+  ],
+  "group": "not-built | look setup",
+  "appReason": "a look into play is not set up by this slice",
+  "cardFile": "013/items/170-closet-door-portal.ts",
+  "existingTest": "no-active-test"
+ },
+ {
+  "key": "HENWENSVISIONS|action#1",
+  "card": "Hen Wen's Visions",
+  "ability": "action:scry",
+  "kind": "action",
+  "printings": [
+   "10-161"
+  ],
+  "group": "not-built | look setup",
+  "appReason": "a look with no single zone that takes a card is not read (top or bottom of the deck is not in the...",
+  "cardFile": "010/actions/161-hen-wens-visions.i18n.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "HIROHAMADATEAMLEADER|activated#1",
+  "card": "Hiro Hamada - Team Leader",
+  "ability": "activated:scry",
+  "kind": "activated",
+  "printings": [
+   "6-154"
+  ],
+  "group": "not-built | look setup",
+  "appReason": "a look with no single zone that takes a card is not read (top or bottom of the deck is not in the...",
+  "cardFile": "006/characters/154-hiro-hamada-team-leader.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "LOOKATTHISFAMILY|action#1",
+  "card": "Look at This Family",
+  "ability": "action:scry",
+  "kind": "action",
+  "printings": [
+   "4-207",
+   "4-28",
+   "9-25"
+  ],
+  "group": "not-built | look setup",
+  "appReason": "a look that takes 2 cards is not set up by this slice",
+  "cardFile": "009/actions/025-look-at-this-family.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "MIGHTSOLVEAMYSTERY|action#1",
+  "card": "Might Solve a Mystery",
+  "ability": "action:scry",
+  "kind": "action",
+  "printings": [
+   "10-163"
+  ],
+  "group": "not-built | look setup",
+  "appReason": "a look with no single zone that takes a card is not read (top or bottom of the deck is not in the...",
+  "cardFile": "010/actions/163-might-solve-a-mystery.i18n.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "REFLECTION|action#1",
+  "card": "Reflection",
+  "ability": "action:scry",
+  "kind": "action",
+  "printings": [
+   "1-65"
+  ],
+  "group": "not-built | look setup",
+  "appReason": "a look with no single zone that takes a card is not read (top or bottom of the deck is not in the...",
+  "cardFile": "001/actions/065-reflection.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "WHATELSECANIDO|action#1",
+  "card": "What Else Can I Do?",
+  "ability": "action:sequence",
+  "kind": "action",
+  "printings": [
+   "12-163"
+  ],
+  "group": "not-built | look setup",
+  "appReason": "a look with no single zone that takes a card is not read (top or bottom of the deck is not in the...",
+  "cardFile": "012/actions/163-what-else-can-i-do.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "WHATELSECANIDO|action#1@12-237",
+  "card": "What Else Can I Do?",
+  "ability": "action:sequence",
+  "kind": "action",
+  "printings": [
+   "12-237"
+  ],
+  "group": "not-built | look setup",
+  "appReason": "a look with no single zone that takes a card is not read (top or bottom of the deck is not in the...",
+  "cardFile": "012/actions/163-what-else-can-i-do.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "YOUVEGOTAFRIENDINME|action#1",
+  "card": "You've Got a Friend in Me",
+  "ability": "action:scry",
+  "kind": "action",
+  "printings": [
+   "12-225"
+  ],
+  "group": "not-built | look setup",
+  "appReason": "a look that takes 2 cards is not set up by this slice",
+  "cardFile": "012/actions/225-youve-got-a-friend-in-me-enchanted.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "YOUVEGOTAFRIENDINME|action#1@12-30",
+  "card": "You've Got a Friend in Me",
+  "ability": "action:scry",
+  "kind": "action",
+  "printings": [
+   "12-30"
+  ],
+  "group": "not-built | look setup",
+  "appReason": "a look that takes 2 cards is not set up by this slice",
+  "cardFile": "012/actions/225-youve-got-a-friend-in-me-enchanted.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "MICKEYMOUSEBRAVELITTLEPRINCE|CROWNINGACHIEVEMENT",
+  "card": "Mickey Mouse - Brave Little Prince",
+  "ability": "CROWNING ACHIEVEMENT",
+  "kind": "static",
+  "printings": [
+   "9-111"
+  ],
+  "group": "condition | cond a",
+  "appReason": "the condition (a card put under it by its Boost this turn) needs the card to have Boost",
+  "cardFile": "009/characters/242-mickey-mouse-brave-little-prince-iconic.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "MICKEYMOUSEBRAVELITTLEPRINCE|CROWNINGACHIEVEMENT#2",
+  "card": "Mickey Mouse - Brave Little Prince",
+  "ability": "CROWNING ACHIEVEMENT",
+  "kind": "static",
+  "printings": [
+   "9-111"
+  ],
+  "group": "condition | cond a",
+  "appReason": "the condition (a card put under it by its Boost this turn) needs the card to have Boost",
+  "cardFile": "009/characters/242-mickey-mouse-brave-little-prince-iconic.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "MICKEYMOUSEBRAVELITTLEPRINCE|CROWNINGACHIEVEMENT#2@9-242",
+  "card": "Mickey Mouse - Brave Little Prince",
+  "ability": "CROWNING ACHIEVEMENT",
+  "kind": "static",
+  "printings": [
+   "9-242"
+  ],
+  "group": "condition | cond a",
+  "appReason": "the condition (a card put under it by its Boost this turn) needs the card to have Boost",
+  "cardFile": "009/characters/242-mickey-mouse-brave-little-prince-iconic.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "MICKEYMOUSEBRAVELITTLEPRINCE|CROWNINGACHIEVEMENT#3",
+  "card": "Mickey Mouse - Brave Little Prince",
+  "ability": "CROWNING ACHIEVEMENT",
+  "kind": "static",
+  "printings": [
+   "9-111"
+  ],
+  "group": "condition | cond a",
+  "appReason": "the condition (a card put under it by its Boost this turn) needs the card to have Boost",
+  "cardFile": "009/characters/242-mickey-mouse-brave-little-prince-iconic.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "MICKEYMOUSEBRAVELITTLEPRINCE|CROWNINGACHIEVEMENT#3@9-242",
+  "card": "Mickey Mouse - Brave Little Prince",
+  "ability": "CROWNING ACHIEVEMENT",
+  "kind": "static",
+  "printings": [
+   "9-242"
+  ],
+  "group": "condition | cond a",
+  "appReason": "the condition (a card put under it by its Boost this turn) needs the card to have Boost",
+  "cardFile": "009/characters/242-mickey-mouse-brave-little-prince-iconic.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "MICKEYMOUSEBRAVELITTLEPRINCE|CROWNINGACHIEVEMENT@9-242",
+  "card": "Mickey Mouse - Brave Little Prince",
+  "ability": "CROWNING ACHIEVEMENT",
+  "kind": "static",
+  "printings": [
+   "9-242"
+  ],
+  "group": "condition | cond a",
+  "appReason": "the condition (a card put under it by its Boost this turn) needs the card to have Boost",
+  "cardFile": "009/characters/242-mickey-mouse-brave-little-prince-iconic.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "OMNIDROIDV10|ELECTROARMOR",
+  "card": "Omnidroid - V.10",
+  "ability": "ELECTRO-ARMOR",
+  "kind": "static",
+  "printings": [
+   "12-190"
+  ],
+  "group": "condition | cond a",
+  "appReason": "the condition (a card put under it by its Boost this turn) needs the card to have Boost",
+  "cardFile": "012/characters/190-omnidroid-v10.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "ALADDINBRAVERESCUER|keyword:Shift",
+  "card": "Aladdin - Brave Rescuer",
+  "ability": "keyword:Shift",
+  "kind": "keyword",
+  "printings": [
+   "4-171"
+  ],
+  "group": "cost | cost discardCards",
+  "appReason": "a Shift cost the scenario cannot pay (discardCards, discardCardType)",
+  "cardFile": "004/characters/171-aladdin-brave-rescuer.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "DEMONAIMPERIOUSSPELLCASTER|IMPETUSIMPROVISUS",
+  "card": "Demona - Imperious Spellcaster",
+  "ability": "Impetus Improvisus",
+  "kind": "activated",
+  "printings": [
+   "14-56"
+  ],
+  "group": "cost | cost discardCards",
+  "appReason": "an activation cost the check does not pay (discardCards, discardChosen)",
+  "cardFile": "014/characters/056-demona-imperious-spellcaster.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "DIABLODEVOTEDHERALD|keyword:Shift",
+  "card": "Diablo - Devoted Herald",
+  "ability": "keyword:Shift",
+  "kind": "keyword",
+  "printings": [
+   "4-211",
+   "4-70"
+  ],
+  "group": "cost | cost discardCards",
+  "appReason": "a Shift cost the scenario cannot pay (discardCards, discardChosen, discardCardType)",
+  "cardFile": "004/characters/070-diablo-devoted-herald.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "LISHANGVALOROUSGENERAL|keyword:Shift",
+  "card": "Li Shang - Valorous General",
+  "ability": "keyword:Shift",
+  "kind": "keyword",
+  "printings": [
+   "4-112"
+  ],
+  "group": "cost | cost discardCards",
+  "appReason": "a Shift cost the scenario cannot pay (discardCards, discardCardType)",
+  "cardFile": "004/characters/112-li-shang-valorous-general.i18n.ts",
+  "existingTest": "no-active-test"
+ },
+ {
+  "key": "OLAFCARROTENTHUSIAST|keyword:Shift",
+  "card": "Olaf - Carrot Enthusiast",
+  "ability": "keyword:Shift",
+  "kind": "keyword",
+  "printings": [
+   "4-149"
+  ],
+  "group": "cost | cost discardCards",
+  "appReason": "a Shift cost the scenario cannot pay (discardCards, discardCardType)",
+  "cardFile": "004/characters/149-olaf-carrot-enthusiast.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "URSULAERICSBRIDE|keyword:Shift",
+  "card": "Ursula - Eric's Bride",
+  "ability": "keyword:Shift",
+  "kind": "keyword",
+  "printings": [
+   "4-24"
+  ],
+  "group": "cost | cost discardCards",
+  "appReason": "a Shift cost the scenario cannot pay (discardCards, discardCardType)",
+  "cardFile": "004/characters/024-ursula-erics-bride.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "HADESLOOKINGFORADEAL|WHATDYASAY",
+  "card": "Hades - Looking for a Deal",
+  "ability": "WHAT D'YA SAY?",
+  "kind": "triggered",
+  "printings": [
+   "10-242"
+  ],
+  "group": "no-check | select-target",
+  "appReason": "a select-target step has no check yet",
+  "cardFile": "010/characters/056-hades-looking-for-a-deal.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "HADESLOOKINGFORADEAL|WHATDYASAY@10-56",
+  "card": "Hades - Looking for a Deal",
+  "ability": "WHAT D'YA SAY?",
+  "kind": "triggered",
+  "printings": [
+   "10-56"
+  ],
+  "group": "no-check | select-target",
+  "appReason": "a select-target step has no check yet",
+  "cardFile": "010/characters/056-hades-looking-for-a-deal.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "UNPOCOLOCO|action#1",
+  "card": "Un Poco Loco",
+  "ability": "action:sequence",
+  "kind": "action",
+  "printings": [
+   "14-228"
+  ],
+  "group": "no-check | select-target",
+  "appReason": "a select-target step has no check yet",
+  "cardFile": "014/actions/063-un-poco-loco.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "UNPOCOLOCO|action#1@14-63",
+  "card": "Un Poco Loco",
+  "ability": "action:sequence",
+  "kind": "action",
+  "printings": [
+   "14-63"
+  ],
+  "group": "no-check | select-target",
+  "appReason": "a select-target step has no check yet",
+  "cardFile": "014/actions/063-un-poco-loco.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "ALMAMADRIGALFAMILYMATRIARCH|TOTHETABLE",
+  "card": "Alma Madrigal - Family Matriarch",
+  "ability": "TO THE TABLE",
+  "kind": "triggered",
+  "printings": [
+   "4-2"
+  ],
+  "group": "no-check | search-deck",
+  "appReason": "a search-deck step has no check yet",
+  "cardFile": "004/characters/002-alma-madrigal-family-matriarch.ts",
+  "existingTest": "no-active-test"
+ },
+ {
+  "key": "THEISLANDSIPULLEDFROMTHESEA|action#1",
+  "card": "The Islands I Pulled from the Sea",
+  "ability": "action:search-deck",
+  "kind": "action",
+  "printings": [
+   "6-130"
+  ],
+  "group": "no-check | search-deck",
+  "appReason": "a search-deck step has no check yet",
+  "cardFile": "006/actions/130-the-islands-i-pulled-from-the-sea.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "THEISLANDSIPULLEDFROMTHESEA|action#1@6-216",
+  "card": "The Islands I Pulled From the Sea",
+  "ability": "action:search-deck",
+  "kind": "action",
+  "printings": [
+   "6-216"
+  ],
+  "group": "no-check | search-deck",
+  "appReason": "a search-deck step has no check yet",
+  "cardFile": "006/actions/130-the-islands-i-pulled-from-the-sea.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "WOODYBUZZLIGHTYEARBESTBUDDIES|TOINFINITY",
+  "card": "Woody & Buzz Lightyear - Best Buddies",
+  "ability": "TO INFINITY...",
+  "kind": "triggered",
+  "printings": [
+   "13-228"
+  ],
+  "group": "computed | computed difference",
+  "appReason": "a computed amount ({\"type\":\"difference\",\"left\":{\"type\":\"cards-in-hand\",\"control)",
+  "cardFile": "013/characters/028-woody-buzz-lightyear-best-buddies.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "WOODYBUZZLIGHTYEARBESTBUDDIES|TOINFINITY@13-28",
+  "card": "Woody & Buzz Lightyear - Best Buddies",
+  "ability": "TO INFINITY...",
+  "kind": "triggered",
+  "printings": [
+   "13-28"
+  ],
+  "group": "computed | computed difference",
+  "appReason": "a computed amount ({\"type\":\"difference\",\"left\":{\"type\":\"cards-in-hand\",\"control)",
+  "cardFile": "013/characters/028-woody-buzz-lightyear-best-buddies.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "COLORSOFTHEWIND|action#1",
+  "card": "Colors of the Wind",
+  "ability": "action:sequence",
+  "kind": "action",
+  "printings": [
+   "11-228"
+  ],
+  "group": "no-check | reveal-top-card",
+  "appReason": "a reveal-top-card step has no check yet",
+  "cardFile": "011/actions/064-colors-of-the-wind.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "COLORSOFTHEWIND|action#1@11-64",
+  "card": "Colors of the Wind",
+  "ability": "action:sequence",
+  "kind": "action",
+  "printings": [
+   "11-64"
+  ],
+  "group": "no-check | reveal-top-card",
+  "appReason": "a reveal-top-card step has no check yet",
+  "cardFile": "011/actions/064-colors-of-the-wind.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "DONALDDUCKRUBYCHAMPION|HIGHENERGY",
+  "card": "Donald Duck - Ruby Champion",
+  "ability": "HIGH ENERGY",
+  "kind": "static",
+  "printings": [
+   "10-121"
+  ],
+  "group": "not-built | filter/target ink-type",
+  "appReason": "a ink-type filter is not built by this slice",
+  "cardFile": "010/characters/121-donald-duck-ruby-champion.i18n.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "DONALDDUCKRUBYCHAMPION|POWERFULREWARD",
+  "card": "Donald Duck - Ruby Champion",
+  "ability": "POWERFUL REWARD",
+  "kind": "static",
+  "printings": [
+   "10-121"
+  ],
+  "group": "not-built | filter/target ink-type",
+  "appReason": "a ink-type filter is not built by this slice",
+  "cardFile": "010/characters/121-donald-duck-ruby-champion.i18n.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "CARLFREDRICKSENONTHEMOVE|ADVENTUREAWAITS",
+  "card": "Carl Fredricksen - On the Move",
+  "ability": "ADVENTURE AWAITS",
+  "kind": "triggered",
+  "printings": [
+   "13-113"
+  ],
+  "group": "computed | computed source-attribute",
+  "appReason": "a computed amount ({\"type\":\"source-attribute\",\"attribute\":\"location-lore\"})",
+  "cardFile": "013/characters/113-carl-fredricksen-on-the-move.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "WITHAFEWGOODFRIENDS|action#1",
+  "card": "With a Few Good Friends",
+  "ability": "action:sequence",
+  "kind": "action",
+  "printings": [
+   "13-16-PD1",
+   "13-65"
+  ],
+  "group": "no-check | count",
+  "appReason": "a count step has no check yet",
+  "cardFile": "013/actions/065-with-a-few-good-friends.i18n.ts",
+  "existingTest": "test-no-moves"
+ },
+ {
+  "key": "MINNIEMOUSEURBANVISIONARY|ALLBYDESIGN",
+  "card": "Minnie Mouse - Urban Visionary",
+  "ability": "ALL BY DESIGN",
+  "kind": "triggered",
+  "printings": [
+   "14-155",
+   "14-4-RPH"
+  ],
+  "group": "no-check | reveal-inkwell",
+  "appReason": "a reveal-inkwell step has no check yet",
+  "cardFile": "014/characters/155-minnie-mouse-urban-visionary.ts",
+  "existingTest": "test-unnamed"
+ },
+ {
+  "key": "ANGELANIGHTWARRIOR|ETERNALNIGHT",
+  "card": "Angela - Night Warrior",
+  "ability": "ETERNAL NIGHT",
+  "kind": "static",
+  "printings": [
+   "11-187"
+  ],
+  "group": "no-check | static suppress-ability",
+  "appReason": "a static suppress-ability: no check for that effect yet",
+  "cardFile": "011/characters/187-angela-night-warrior.i18n.ts",
+  "existingTest": "no-active-test"
+ },
+ {
+  "key": "SCARCREATEDBYTHEVINE|FILLTHERANKS",
+  "card": "Scar - Created by the Vine",
+  "ability": "FILL THE RANKS",
+  "kind": "triggered",
+  "printings": [
+   "13-194",
+   "13-243"
+  ],
+  "group": "not-built | trigger banish",
+  "appReason": "a whenever:banish trigger on YOUR_CHARACTERS: not set up by this slice",
+  "cardFile": "013/characters/194-scar-created-by-the-vine.ts",
+  "existingTest": "no-active-test"
+ }
+]

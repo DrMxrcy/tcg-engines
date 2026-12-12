@@ -3,7 +3,7 @@ id: 37
 title: Audit every ability the app ran with no verdict (1,574) and every refused move on pin 78dab91a0: sort engine bugs from audit-harness gaps
 type: chore
 version: 0.1.1
-status: planned
+status: active
 created: 2026-12-09
 ---
 
@@ -27,7 +27,8 @@ created: 2026-12-09
 - **Fails if:** anything in the app repo or its worktrees is edited
 
 ## 🚶 Step-by-Step Checklist
-- [ ] Step 1: Group the 1,574 + 45 by reason and effect shape; record group sizes -> target: audit note
+- [x] Step 1: Group the 1,574 + 45 by reason and effect shape; record group sizes -> target: audit note
+  > evidence: .roadmap/notes/2026-12-11-full-ability-audit.md: 1,574 rows in 157 groups across the app's 8 buckets (sum 1574); per-row map chore-37-probes/rows-all.json; 1148 rows have a move-driving card test, 426 go to probes (2026-12-11)
 - [ ] Step 2: Probe the refused-move groups not already covered by BUG-31..36 (cost reductions, challenges, Sing Together) -> target: probe tests (scratch branch), verdicts in note
 - [ ] Step 3: Probe the "condition not met", "computed amount", "waits on a choice", "cost not paid" and "other" groups (about 450) -> target: verdicts in note
 - [ ] Step 4: Probe the "no check for this effect" (358) and "board/target/trigger not built" (732) groups by effect shape, one engine test per shape -> target: verdicts in note
