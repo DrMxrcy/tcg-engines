@@ -2718,6 +2718,17 @@ function isDefenderUnchallengeableForAttacker(
     cardId: defenderId,
     attackerId,
     getDefinitionByInstanceId: (candidateId) => adapter.getDefinitionByInstanceId(candidateId),
+    // Projected strength includes temporary and static modifiers (CR 6.6.1.1).
+    getAttackerStrength: (candidateId) => {
+      const projectedStrength = getProjectedCard(adapter.board, candidateId)?.strength;
+      if (typeof projectedStrength === "number") {
+        return projectedStrength;
+      }
+      const definition = adapter.getDefinitionByInstanceId(candidateId);
+      return definition?.cardType === "character" && typeof definition.strength === "number"
+        ? definition.strength
+        : 0;
+    },
   });
 }
 
