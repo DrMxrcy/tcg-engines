@@ -1,0 +1,31 @@
+.roadmap/config.json
+  s_974bba26ab7d92::t_4770019f091a41 756
+ROADMAP.md
+  s_974bba26ab7d92::t_06424fcb53250d 73-74
+.roadmap/plans/056-lorcana-chernabog-creature-of-the-night-makes-no-one-exert-and-locks-himself-instead-of-the-opposing-character-007-050.md
+  s_974bba26ab7d92::t_06424fcb53250d 55-56
+  s_974bba26ab7d92::t_22d378f0846ffc 53-54
+  s_974bba26ab7d92::t_783289e82fe5b1 60-62
+  s_974bba26ab7d92::t_4b73ed78f8ee25 30-31
+  s_974bba26ab7d92::t_b29b2b19833529 51-52
+  s_974bba26ab7d92::t_232f64e83ab34c 32-33
+  s_974bba26ab7d92::t_4770019f091a41 6,28-29
+  s_974bba26ab7d92::t_335d621cb220c3 14-16,19-20,25
+  s_974bba26ab7d92::t_6aec4b7a44196d 57-58,63
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "62a1c150b60bd5cf9c6ec58d88084b5e78f3f04a",
+  "prompts": {},
+  "sessions": {
+    "s_974bba26ab7d92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d62bc4a-e629-4e66-b92e-e28a60805a0d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
