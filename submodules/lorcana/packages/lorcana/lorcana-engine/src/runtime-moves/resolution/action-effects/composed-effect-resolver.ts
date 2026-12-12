@@ -227,6 +227,7 @@ import {
   resolveSelectedPlayerIds,
   resolveTargetBounds,
 } from "../../../targeting/runtime";
+import { passesFilter } from "../../../targeting/runtime/target-resolver";
 import {
   clearCurrentSelectionTargets,
   getEffectTargetSelectionInput,
@@ -3854,6 +3855,20 @@ function isEffectCurrentlyLegal(
 
         const definition = ctx.cards.getDefinition(cardId) as CardDefinitionLike | undefined;
         if (!definition) {
+          return false;
+        }
+
+        if (
+          Array.isArray(effect.filters) &&
+          !effect.filters.every((entry) =>
+            passesFilter(
+              ctx,
+              cardId,
+              entry as unknown as Record<string, unknown>,
+              cardPlayed.playerId,
+            ),
+          )
+        ) {
           return false;
         }
 

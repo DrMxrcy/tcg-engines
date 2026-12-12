@@ -67,6 +67,8 @@ type DiscardTargetDescriptor = {
     maxCost?: number;
     classification?: string;
   };
+  /** Plural `filters` entries of the discard effect, applied as target filters. */
+  filters?: readonly unknown[];
 };
 
 type PlayCardSelectionDescriptor = {
@@ -457,6 +459,9 @@ function buildDiscardTargetDsl(descriptor: DiscardTargetDescriptor): LorcanaCard
       classification: descriptor.filter.classification,
     });
   }
+  for (const entry of descriptor.filters ?? []) {
+    target = appendTargetFilter(target, entry);
+  }
 
   return target;
 }
@@ -821,6 +826,9 @@ function normalizeDiscardTargetDescriptor(
     minAmount: anyNumberChosen || isComputedAmount ? 0 : amount,
     maxAmount: anyNumberChosen || isComputedAmount ? Number.MAX_SAFE_INTEGER : amount,
     ...(normalizedFilter ? { filter: normalizedFilter } : {}),
+    ...(Array.isArray(effect.filters) && effect.filters.length > 0
+      ? { filters: effect.filters as readonly unknown[] }
+      : {}),
   };
 }
 

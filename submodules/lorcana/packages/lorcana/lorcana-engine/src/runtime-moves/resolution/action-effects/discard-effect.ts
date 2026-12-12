@@ -48,6 +48,17 @@ function matchesDiscardFilter(
   effect: DiscardEffect,
   controllerId: PlayerId,
 ): boolean {
+  // The plural `filters` list (e.g. ROYAL SUMMONS' Princess-or-Queen `or`
+  // filter) narrows the discardable cards on top of the singular `filter`.
+  if (
+    Array.isArray(effect.filters) &&
+    !effect.filters.every((entry) =>
+      passesFilter(ctx, cardId, entry as unknown as Record<string, unknown>, controllerId),
+    )
+  ) {
+    return false;
+  }
+
   const rawFilter = effect.filter;
   if (
     rawFilter &&
