@@ -81,6 +81,15 @@ export interface ServerEngineConfig {
   ) => void;
   /** Evaluated against the pre-command state. */
   shouldPostProcessClientCommand?: (playerId: string, command: CommandEnvelope) => boolean;
+  /**
+   * Simulation mode for engines with no connected clients (bot-vs-bot games,
+   * rollouts). `executeMoveForPlayer` then skips packet animations, the
+   * state/move history, the undo stack and turn-start checkpoints, and the
+   * transport broadcast (state-update handlers still run). Undo is therefore
+   * never available: `canUndo` / `canUndoToTurnStart` return false and
+   * `undo` / `undoToTurnStart` are refused. Rules outcomes are unchanged.
+   */
+  headless?: boolean;
 }
 
 export interface StateSnapshot {
@@ -115,10 +124,12 @@ export class ServerEngine implements GameEngine {
   private undoStack: UndoStackEntry[] = [];
   private turnStartCheckpoint: UndoStackEntry | null = null;
   private turnStartStateID: number | null = null;
+  private readonly headless: boolean;
   private static readonly UNDO_STACK_MAX_ENTRIES = 25;
 
   constructor(config: ServerEngineConfig) {
     this.debug = config.debugMode ?? false;
+    this.headless = config.headless ?? false;
     this.staticResources = config.staticResources;
     this.postProcessClientCommand = config.postProcessClientCommand;
     this.shouldPostProcessClientCommand = config.shouldPostProcessClientCommand;
@@ -327,12 +338,23 @@ export class ServerEngine implements GameEngine {
     } as ErrorMessage);
   }
 
+  /** True when the engine runs in headless simulation mode (see ServerEngineConfig.headless). */
+  isHeadless(): boolean {
+    return this.headless;
+  }
+
   canUndo(playerId: string): boolean {
+    if (this.headless) {
+      return false;
+    }
     const topEntry = this.undoStack.at(-1);
     return topEntry !== undefined && topEntry.playerId === playerId;
   }
 
   canUndoToTurnStart(playerId: string): boolean {
+    if (this.headless) {
+      return false;
+    }
     const checkpoint = this.turnStartCheckpoint;
     const state = this.runtime.getState();
     return (
@@ -561,6 +583,9 @@ export class ServerEngine implements GameEngine {
       move: moveId as keyof InferMoveInputMap<MoveRecord> & string,
       input,
     };
+    if (this.headless) {
+      return this.executeHeadlessMove(command, playerId, actorRole);
+    }
     const previousState = this.runtime.getState();
     const previousStateID = this.runtime.getCurrentStateID();
     const runtimeSnapshotBeforeMove = this.runtime.createRuntimeSnapshot();
@@ -603,6 +628,31 @@ export class ServerEngine implements GameEngine {
     }
 
     // TODO: Reply to sender with the error.
+    return { success: false, reason: result.error, code: result.errorCode };
+  }
+
+  /**
+   * Headless variant of executeMoveForPlayer: same command processing, without
+   * packet animations, history/undo bookkeeping or the transport broadcast.
+   */
+  private executeHeadlessMove(
+    command: CommandEnvelope,
+    playerId: string,
+    actorRole: RuntimeActorRole,
+  ): EngineMoveExecutionResult {
+    const result = this.runtime.processCommand(
+      command,
+      playerId,
+      this.runtime.getCurrentStateID(),
+      Date.now(),
+      actorRole,
+    );
+
+    if (result.success) {
+      this.notifyStateUpdate(this.runtime.getCurrentStateID());
+      return { success: true, result: { ...result, processedCommand: command, animations: [] } };
+    }
+
     return { success: false, reason: result.error, code: result.errorCode };
   }
 
