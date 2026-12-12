@@ -1,0 +1,22 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/007/characters/030-kenai-protective-brother.test.ts
+  s_974bba26ab7d92::t_fe1efaf3e4aa22 14-22
+  s_974bba26ab7d92::t_b889d4c064c530 58-85
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/007/characters/030-kenai-protective-brother.ts
+  s_974bba26ab7d92::t_4aec2c65d7fdad 52-72
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "68c57a9683b64d8b0a54f6d0b2fd486e37c1358f",
+  "prompts": {},
+  "sessions": {
+    "s_974bba26ab7d92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d62bc4a-e629-4e66-b92e-e28a60805a0d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
