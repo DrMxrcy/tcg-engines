@@ -104,6 +104,9 @@ function moveCardIntoInkwell(
     for (const movedCardId of movedCardIds) {
       ctx.cards.patchMeta(movedCardId, { state, publicFaceState });
     }
+    if (movedCardIds.includes(cardId)) {
+      recordCardPutIntoInkwellThisTurn(ctx, cardId);
+    }
 
     // Reveal the moved card (face-down in inkwell) to all players for the rest
     // of the turn so both players understand what was put into the inkwell.
