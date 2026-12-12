@@ -960,7 +960,7 @@ export class LorcanaMultiplayerTestEngine {
       return;
     }
 
-    const state = this.asServer().getState() as LorcanaMatchState;
+    const state = structuredClone(this.asServer().getState()) as LorcanaMatchState;
     const cardIndex = state.ctx.zones.private.cardIndex;
     const cardMeta = state.ctx.zones.private.cardMeta;
     const childIndexEntry = cardIndex[childId];
