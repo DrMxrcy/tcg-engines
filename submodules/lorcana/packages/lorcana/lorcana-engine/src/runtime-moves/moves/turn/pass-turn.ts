@@ -51,6 +51,7 @@ import {
   hasStaticPlayerRestriction,
 } from "../../rules/static-ability-utils";
 import { getOrBuildMoveRegistry } from "../../rules/move-registry-cache";
+import { isPlayerBlockedFromGainingLore } from "../../rules/lore-gain-restriction";
 import { invalidateStaticEffects } from "../../rules/static-effects-invalidation";
 import { recordCardDrawnThisTurn } from "../../state/turn-metrics";
 import { detachTemporaryShiftTopCard } from "../../state/shift-stack";
@@ -454,6 +455,12 @@ function gainLoreFromLocations(ctx: PassTurnExecutionContext, playerId: PlayerId
   }, 0);
 
   if (loreGain <= 0) {
+    return;
+  }
+
+  // A "can't gain lore" restriction (e.g. Peter Pan - Never Land Prankster)
+  // applies to every lore source, including locations at the Set step.
+  if (isPlayerBlockedFromGainingLore(ctx, playerId)) {
     return;
   }
 

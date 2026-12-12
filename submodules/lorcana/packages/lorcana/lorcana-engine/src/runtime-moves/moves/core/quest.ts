@@ -26,14 +26,12 @@ import { getEffectsForCard } from "../../../rules/static-effect-registry";
 import {
   hasStaticSelfRestriction,
   hasStaticCardRestriction,
-  hasOpponentStaticPlayRestriction,
   getStaticSelfRestrictionBypass,
 } from "../../rules/static-ability-utils";
 import { getAvailableInk, spendInk } from "../../rules/play-card-rules";
 import {
   hasTemporaryKeyword,
   hasTemporaryLostKeyword,
-  hasTemporaryPlayerRestriction,
   hasTemporaryRestriction,
 } from "../../effects/temporary-effects";
 import {
@@ -48,6 +46,7 @@ import {
   validateNoPendingEffects,
 } from "../../../operations";
 import { getOrBuildMoveRegistry } from "../../rules/move-registry-cache";
+import { isPlayerBlockedFromGainingLore } from "../../rules/lore-gain-restriction";
 import type { PlayCardExecutionContext } from "../../resolution/action-effects/types";
 import { validateExertCost } from "../../rules/play-card-rules";
 import {
@@ -213,38 +212,6 @@ function validateQuestCard(
   return { valid: true };
 }
 
-function isPlayerBlockedFromGainingLore(
-  ctx: PlayCardExecutionContext,
-  playerId: PlayerId,
-): boolean {
-  const staticAbilityState = {
-    priority: ctx.framework.state.priority,
-    status: ctx.framework.state.status,
-    _zonesPrivate: ctx.framework.state._zonesPrivate,
-    _zonesPublic: ctx.framework.state._zonesPublic,
-    G: ctx.G,
-  };
-  const registry = getOrBuildMoveRegistry(ctx);
-
-  if (
-    hasTemporaryPlayerRestriction(
-      ctx.G.temporaryPlayerRestrictions,
-      playerId,
-      ctx.framework.state.status.turn ?? 1,
-      "cant-gain-lore",
-    )
-  ) {
-    return true;
-  }
-
-  return hasOpponentStaticPlayRestriction({
-    state: staticAbilityState,
-    playerId,
-    restriction: "cant-gain-lore",
-    registry,
-  });
-}
-
 function executeQuestCard(ctx: PlayCardExecutionContext, cardId: CardInstanceId): number {
   const currentPlayer: PlayerId = ctx.framework.state.currentPlayer!;
   const { registry, projectionState: execProjectionState } = buildStaticContexts(ctx);
@@ -286,7 +253,7 @@ function executeQuestCard(ctx: PlayCardExecutionContext, cardId: CardInstanceId)
     {
       playerId: currentPlayer,
       cardId,
-      loreGained: loreValue,
+      loreGained: effectiveLoreGain,
     },
     [
       {
@@ -299,14 +266,14 @@ function executeQuestCard(ctx: PlayCardExecutionContext, cardId: CardInstanceId)
         playerId: currentPlayer,
         subjectCardId: cardId,
       },
-      ...(loreValue > 0
+      ...(effectiveLoreGain > 0
         ? [
             {
               event: "gain-lore" as const,
               playerId: currentPlayer as PlayerId,
               triggerSourceCardId: cardId,
               eventSnapshot: {
-                triggerAmount: loreValue,
+                triggerAmount: effectiveLoreGain,
               },
             },
           ]
@@ -315,7 +282,7 @@ function executeQuestCard(ctx: PlayCardExecutionContext, cardId: CardInstanceId)
   );
   flushTriggeredEventsToBag(ctx);
 
-  return loreValue;
+  return effectiveLoreGain;
 }
 
 function getQuestableCharacterIds(ctx: QuestReadableContext): CardInstanceId[] {
