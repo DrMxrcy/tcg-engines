@@ -2,6 +2,7 @@ submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/state/game-
   s_974bba26ab7d92::t_3e1c2032c5143f 144-145
   s_974bba26ab7d92::t_d402ead3026c74 97-104,114-122,126,129-131,134,140-143,146-151
   s_974bba26ab7d92::t_e3f82fa35dee09 152-153
+  s_974bba26ab7d92::t_ce08e161293de2 132
 submodules/lorcana/packages/lorcana/lorcana-engine/src/flow/runtime-flow-config.ts
   s_974bba26ab7d92::t_d2b24075d6d344 278-282
 submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/state/game-state-check.test.ts
