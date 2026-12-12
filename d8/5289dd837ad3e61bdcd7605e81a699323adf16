@@ -1,0 +1,23 @@
+.roadmap/config.json
+  s_974bba26ab7d92::t_3607391e55e0a8 756
+.roadmap/plans/033-lorcana-activated-abilities-whose-effect-starts-with-if-cannot-be-used-while-the-condition-is-false-absorbing-bloom-and.md
+  s_974bba26ab7d92::t_0546edf71dc90a 62-63
+ROADMAP.md
+  s_974bba26ab7d92::t_fa14a16f2c4366 48
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d85289dd837ad3e61bdcd7605e81a699323adf16",
+  "prompts": {},
+  "sessions": {
+    "s_974bba26ab7d92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d62bc4a-e629-4e66-b92e-e28a60805a0d",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
