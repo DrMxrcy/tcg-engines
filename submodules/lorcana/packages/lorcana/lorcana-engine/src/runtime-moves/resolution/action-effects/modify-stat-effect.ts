@@ -8,6 +8,7 @@ import {
   cleanupExpiredEffects,
 } from "../../effects/continuous-effects";
 import { resolveTurnOwnerId } from "../../../core/runtime/turn-owner";
+import { sweepLethalDamageInPlay } from "../../state/lethal-damage-sweep";
 import type { PlayCardExecutionContext } from "./types";
 
 type ResolvedModifyStatEffectInput = {
@@ -60,6 +61,7 @@ export function resolveModifyStatEffect(
   const turnPlayerId = resolveTurnOwnerId(ctx.framework.state, ctx.G);
   cleanupExpiredEffects(ctx, currentTurn);
   cleanupDanglingTargetEffects(ctx);
+  let reducedWillpower = false;
 
   for (const targetId of targets) {
     const resolvedModifier = resolvedInput.modifierByTarget?.[targetId];
@@ -84,6 +86,9 @@ export function resolveModifyStatEffect(
       turnPlayerId,
       playerIds: ctx.framework.state.playerIds,
     });
+    if (stat === "willpower" && modifier < 0) {
+      reducedWillpower = true;
+    }
     if (stat === "lore" && duration === "this-turn" && !effect.condition && !effect.nonStacking) {
       ctx.framework.log(
         createLorcanaLogProjection(
@@ -104,5 +109,11 @@ export function resolveModifyStatEffect(
         ),
       );
     }
+  }
+
+  // §1.8.1.4: lowering Willpower can make damage >= Willpower (0 >= 0 with no damage),
+  // so the game state check must banish those characters once the reduction applies.
+  if (reducedWillpower) {
+    sweepLethalDamageInPlay(ctx, { reasonCardId: cardPlayed.cardId });
   }
 }

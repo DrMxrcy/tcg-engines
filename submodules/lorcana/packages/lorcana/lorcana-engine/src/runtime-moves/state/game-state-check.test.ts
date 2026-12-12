@@ -574,3 +574,159 @@ describe("Effective Willpower check in lethal banishment (§1.8.1.4 + static mod
     expect(serverEngine.getDamage(tankId)).toBe(2);
   });
 });
+
+// ─────────────────────────────────────────────────────────────────────────────
+// §1.8.1.4 — Willpower reduced to 0 or below (no damage on the character)
+// ─────────────────────────────────────────────────────────────────────────────
+
+describe("Willpower reduced to 0 or below banishes an undamaged character (§1.8.1.4)", () => {
+  let engine: LorcanaMultiplayerTestEngine;
+
+  afterEach(() => {
+    engine?.dispose();
+  });
+
+  const shrink = (amount: number) =>
+    createMockAction({
+      id: `gsc-shrink-${amount}`,
+      name: `Shrink ${amount}`,
+      cost: 1,
+      abilities: [
+        {
+          type: "action",
+          effect: {
+            type: "modify-stat",
+            stat: "willpower",
+            modifier: -amount,
+            duration: "this-turn",
+            target: {
+              selector: "chosen",
+              count: 1,
+              owner: "any",
+              zones: ["play"],
+              cardTypes: ["character"],
+            },
+          },
+        },
+      ],
+    });
+
+  const target = (id: string) =>
+    createMockCharacter({ id, name: id, cost: 1, strength: 1, willpower: 3 });
+
+  it("keeps a character whose Willpower stays above 0 (-2 on 3 {W})", () => {
+    const shrinkTwo = shrink(2);
+    const character = target("gsc-shrink-survivor");
+    engine = LorcanaMultiplayerTestEngine.createWithFixture(
+      { hand: [shrinkTwo], inkwell: 1, deck: 2 },
+      { play: [character], deck: 2 },
+    );
+
+    expect(
+      engine.asPlayerOne().playCard(shrinkTwo, { targets: [character] }),
+    ).toBeSuccessfulCommand();
+
+    expect(engine.asPlayerOne().getDerivedWillpowerForCard(character)).toBe(1);
+    expect(engine.asPlayerTwo().getCardZone(character)).toBe("play");
+  });
+
+  it("banishes a character with 0 damage whose Willpower is reduced to exactly 0", () => {
+    const shrinkThree = shrink(3);
+    const character = target("gsc-shrink-zero");
+    engine = LorcanaMultiplayerTestEngine.createWithFixture(
+      { hand: [shrinkThree], inkwell: 1, deck: 2 },
+      { play: [character], deck: 2 },
+    );
+
+    expect(
+      engine.asPlayerOne().playCard(shrinkThree, { targets: [character] }),
+    ).toBeSuccessfulCommand();
+
+    // 0 damage >= 0 {W} → banished at the game state check after the action resolves.
+    expect(engine.asPlayerTwo().getCardZone(character)).toBe("discard");
+  });
+
+  it("banishes a character with 0 damage whose Willpower is reduced below 0", () => {
+    const shrinkFive = shrink(5);
+    const character = target("gsc-shrink-negative");
+    engine = LorcanaMultiplayerTestEngine.createWithFixture(
+      { hand: [shrinkFive], inkwell: 1, deck: 2 },
+      { play: [character], deck: 2 },
+    );
+
+    expect(
+      engine.asPlayerOne().playCard(shrinkFive, { targets: [character] }),
+    ).toBeSuccessfulCommand();
+
+    expect(engine.asPlayerTwo().getCardZone(character)).toBe("discard");
+  });
+
+  it("banishes a damaged character once a reduction brings its Willpower down to its damage", () => {
+    const shrinkTwo = shrink(2);
+    const character = target("gsc-shrink-damaged");
+    engine = LorcanaMultiplayerTestEngine.createWithFixture(
+      { hand: [shrinkTwo], inkwell: 1, deck: 2 },
+      { play: [character], deck: 2 },
+    );
+    const serverEngine = engine.getServerEngine();
+    const characterId = engine
+      .getCardInstanceIdsInZone("play", PLAYER_TWO)
+      .find((id) => engine.getCardDefinitionId(id) === character.id) as CardInstanceId;
+    serverEngine.engine.executeMove("manualSetDamage", {
+      args: { cardId: characterId, damage: 1 },
+    });
+    expect(serverEngine.getCardZone(characterId)).toBe("play");
+
+    expect(
+      engine.asPlayerOne().playCard(shrinkTwo, { targets: [character] }),
+    ).toBeSuccessfulCommand();
+
+    // 1 damage >= 1 {W} → banished.
+    expect(serverEngine.getCardZone(characterId)).toBe("discard");
+  });
+
+  it("banishes an undamaged character when a +{W} static that kept it above 0 leaves play", () => {
+    const shrinkThree = shrink(3);
+    const character = target("gsc-shrink-aura-held");
+    const aura = createMockCharacter({
+      id: "gsc-shrink-aura-source",
+      name: "Shrink Aura Source",
+      cost: 3,
+      strength: 1,
+      willpower: 3,
+      abilities: [
+        {
+          id: "gsc-shrink-aura-source-1",
+          text: "Your other characters get +2 {W}.",
+          type: "static",
+          effect: {
+            type: "modify-stat",
+            stat: "willpower",
+            modifier: 2,
+            target: "YOUR_OTHER_CHARACTERS",
+          },
+        },
+      ],
+    });
+    engine = LorcanaMultiplayerTestEngine.createWithFixture(
+      { hand: [shrinkThree], inkwell: 1, deck: 2 },
+      { play: [character, aura], deck: 2 },
+    );
+
+    expect(
+      engine.asPlayerOne().playCard(shrinkThree, { targets: [character] }),
+    ).toBeSuccessfulCommand();
+    // 3 - 3 + 2 = 2 {W}: still in play.
+    expect(engine.asPlayerTwo().getCardZone(character)).toBe("play");
+
+    const serverEngine = engine.getServerEngine();
+    const auraId = engine
+      .getCardInstanceIdsInZone("play", PLAYER_TWO)
+      .find((id) => engine.getCardDefinitionId(id) === aura.id) as CardInstanceId;
+    serverEngine.engine.executeMove("manualSetDamage", { args: { cardId: auraId, damage: 3 } });
+
+    // The aura is banished; the character drops to 0 {W} with 0 damage → banished too.
+    expect(serverEngine.getCardZone(auraId)).toBe("discard");
+    expect(engine.asPlayerTwo().getCardZone(character)).toBe("discard");
+  });
+});
