@@ -2651,14 +2651,14 @@ export const playCard: LorcanaMoveDefinition<"playCard"> = {
       singerIds,
     });
 
-    if (cost === "standard" || cost === "shift") {
-      consumeAppliedCostReductions(
-        ctx.G.turnMetadata,
-        currentPlayer,
-        costReduction.consumeIndexes,
-        currentTurn,
-      );
-    }
+    // CR 4.3.6: "next [card] you play" payment modifiers apply to (and are used up by)
+    // that card even when it is played for an alternate cost (sing, free, sacrifice, ...).
+    consumeAppliedCostReductions(
+      ctx.G.turnMetadata,
+      currentPlayer,
+      costReduction.consumeIndexes,
+      currentTurn,
+    );
 
     const cardPlayedPayload: CardPlayedPayload = {
       playerId: currentPlayer,

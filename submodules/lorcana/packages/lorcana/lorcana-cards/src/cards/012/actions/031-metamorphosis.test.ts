@@ -1,6 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { LorcanaMultiplayerTestEngine, createMockCharacter } from "@tcg/lorcana-engine/testing";
 import { shift } from "../../../helpers/abilities/shift";
+import { mrsIncredibleCreatedByTheVine } from "../../013/characters/051-mrs-incredible-created-by-the-vine";
 import { metamorphosis } from "./031-metamorphosis";
 import { omnidroidV8 } from "../characters/173-omnidroid-v8";
 import { omnidroidV9 } from "../characters/184-omnidroid-v9";
@@ -49,7 +50,50 @@ const nonShiftSameNameAsBase = createMockCharacter({
   abilities: [],
 });
 
+const otherShiftBase = createMockCharacter({
+  id: "metamorphosis-other-shift-base",
+  name: "Other Hero",
+  cost: 2,
+});
+
+const otherShifter = createMockCharacter({
+  id: "metamorphosis-other-shifter",
+  name: "Other Hero",
+  version: "Upgraded",
+  cost: 4,
+  abilities: [shift(2)],
+});
+
 describe("Metamorphosis", () => {
+  // CR 4.3.6: "the next character you shift" (Mrs. Incredible - TORRENT) is used up by a
+  // character shifted for free through Metamorphosis, so the next Shift pays full cost.
+  it("uses up a pending next-shift discount on the character it shifts", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      hand: [metamorphosis, otherShifter],
+      inkwell: metamorphosis.cost + 1,
+      discard: [shiftableCharacter],
+      play: [{ card: mrsIncredibleCreatedByTheVine, isDrying: false }, shiftTarget, otherShiftBase],
+      deck: 3,
+    });
+
+    expect(testEngine.asPlayerOne().quest(mrsIncredibleCreatedByTheVine)).toBeSuccessfulCommand();
+    expect(
+      testEngine.asPlayerOne().playCard(metamorphosis, {
+        targets: [shiftableCharacter, shiftTarget],
+      }),
+    ).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().getCardZone(shiftableCharacter)).toBe("play");
+
+    // 1 ink left: Shift 2 is only payable if the TORRENT discount were still pending.
+    const otherShiftTarget = testEngine.findCardInstanceId(otherShiftBase, "play");
+    expect(
+      testEngine
+        .asPlayerOne()
+        .playCard(otherShifter, { cost: { cost: "shift", shiftTarget: otherShiftTarget } }),
+    ).not.toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().getCardZone(otherShifter)).toBe("hand");
+  });
+
   it("does NOT offer non-Shift characters in discard as targets (BUG-11 regression)", () => {
     const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
       hand: [metamorphosis],
