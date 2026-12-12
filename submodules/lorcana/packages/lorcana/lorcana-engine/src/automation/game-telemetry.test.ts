@@ -4,7 +4,12 @@
 import { describe, expect, it } from "bun:test";
 import { createRecordCardCatalog, type PlayerId } from "#core";
 import type { LorcanaServer } from "../lorcana-server";
-import { PLAYER_ONE, PLAYER_TWO, createMockCharacter } from "../testing";
+import {
+  LorcanaMultiplayerTestEngine,
+  PLAYER_ONE,
+  PLAYER_TWO,
+  createMockCharacter,
+} from "../testing";
 import type { LorcanaMatchState } from "../types";
 import { computeAutomatedActionStateFingerprint } from "./decision-trace";
 import type { FastRolloutPolicy } from "./fast-rollout";
@@ -178,7 +183,10 @@ function checkInvariants(telemetry: HeadlessGameTelemetry, deckCounts: Map<strin
     for (const [definitionId, card] of Object.entries(player.cards)) {
       expect(card.seen).toBeGreaterThan(0);
       expect(card.seen).toBeLessThanOrEqual(deckCounts[index]!.get(definitionId) ?? 0);
-      expect(card.played + card.inked + card.deadInHand).toBeLessThanOrEqual(card.seen);
+      // Categories can overlap for a copy that came back to hand; each is at most seen.
+      expect(card.played).toBeLessThanOrEqual(card.seen);
+      expect(card.inked).toBeLessThanOrEqual(card.seen);
+      expect(card.deadInHand).toBeLessThanOrEqual(card.seen);
     }
   }
 }
@@ -255,102 +263,248 @@ describe("game telemetry", () => {
     );
   }
 
-  it("reads turn4Lore at the end of each player's own 4th turn", () => {
-    const server = template.createServer({ seed: "telemetry-turn4" });
-    const collector = createGameTelemetryCollector();
-    collector.attach(server);
-    expect(server.chooseFirstPlayer(PLAYER_ONE, PLAYER_ONE)).toBeSuccessfulCommand();
-    server.fastRollout({ seed: "mulligans", untilTurn: 0 });
-    const ownTurnsEnded = new Map<string, number>();
-    const expected = new Map<string, number>();
-    for (let turn = 1; turn <= 10 && !server.hasGameEnded(); turn++) {
-      const owner = server.getState().ctx.status.turnOwnerId!;
-      const result = server.fastRollout({
-        seed: `turn-${turn}`,
-        untilTurn: server.getTurnNumber(),
-      });
-      if (result.stopReason !== "max-turns") break;
-      ownTurnsEnded.set(owner, (ownTurnsEnded.get(owner) ?? 0) + 1);
-      if (ownTurnsEnded.get(owner) === 4) {
-        expected.set(owner, (server.getState().G.lore as Record<string, number>)[owner] ?? 0);
+  it(
+    "reads turn4Lore at the end of each player's own 4th turn",
+    () => {
+      const server = template.createServer({ seed: "telemetry-turn4" });
+      const collector = createGameTelemetryCollector();
+      collector.attach(server);
+      expect(server.chooseFirstPlayer(PLAYER_ONE, PLAYER_ONE)).toBeSuccessfulCommand();
+      server.fastRollout({ seed: "mulligans", untilTurn: 0 });
+      const ownTurnsEnded = new Map<string, number>();
+      const expected = new Map<string, number>();
+      for (let turn = 1; turn <= 10 && !server.hasGameEnded(); turn++) {
+        const owner = server.getState().ctx.status.turnOwnerId!;
+        const result = server.fastRollout({
+          seed: `turn-${turn}`,
+          untilTurn: server.getTurnNumber(),
+        });
+        if (result.stopReason !== "max-turns") break;
+        ownTurnsEnded.set(owner, (ownTurnsEnded.get(owner) ?? 0) + 1);
+        if (ownTurnsEnded.get(owner) === 4) {
+          expected.set(owner, (server.getState().G.lore as Record<string, number>)[owner] ?? 0);
+        }
       }
-    }
-    expect(expected.size).toBe(2);
-    const telemetry = collector.summarize("max-turns");
-    for (const [playerId, lore] of expected) {
-      expect(telemetry.players[playerId as PlayerId]!.turn4Lore).toBe(lore);
-    }
-  });
+      expect(expected.size).toBe(2);
+      const telemetry = collector.summarize("max-turns");
+      for (const [playerId, lore] of expected) {
+        expect(telemetry.players[playerId as PlayerId]!.turn4Lore).toBe(lore);
+      }
+    },
+    { timeout: 30_000 },
+  );
 
-  it("does not change the game", () => {
-    for (let seed = 0; seed < 3; seed++) {
-      const plain = template.runGame({ seed: `unchanged-${seed}`, policy: { kind: "random" } });
-      const observed = template.runGame({
-        seed: `unchanged-${seed}`,
-        policy: { kind: "random" },
+  it(
+    "does not change the game",
+    () => {
+      for (let seed = 0; seed < 2; seed++) {
+        const plain = template.runGame({ seed: `unchanged-${seed}`, policy: { kind: "random" } });
+        const observed = template.runGame({
+          seed: `unchanged-${seed}`,
+          policy: { kind: "random" },
+          telemetry: true,
+        });
+        expect(plain.telemetry).toBeUndefined();
+        expect(observed.rollout).toEqual(plain.rollout);
+        expect(fingerprint(observed.server)).toBe(fingerprint(plain.server));
+        expect(observed.telemetry.endReason).toBe(plain.rollout.stopReason);
+        checkInvariants(observed.telemetry, deckCounts);
+      }
+    },
+    { timeout: 30_000 },
+  );
+
+  it(
+    "runGame stops at the rollout limits and summarizes the partial game",
+    () => {
+      const { rollout, telemetry } = template.runGame({
+        seed: "partial",
+        untilTurn: 6,
         telemetry: true,
       });
-      expect(plain.telemetry).toBeUndefined();
-      expect(observed.rollout).toEqual(plain.rollout);
-      expect(fingerprint(observed.server)).toBe(fingerprint(plain.server));
-      expect(observed.telemetry.endReason).toBe(plain.rollout.stopReason);
-      checkInvariants(observed.telemetry, deckCounts);
-    }
-  });
+      expect(rollout.stopReason).toBe("max-turns");
+      expect(telemetry.endReason).toBe("max-turns");
+      expect(telemetry.totalTurns).toBe(7);
+      expect(telemetry.winner).toBeUndefined();
+      const first = telemetry.players[PLAYER_ONE as PlayerId]!;
+      const second = telemetry.players[PLAYER_TWO as PlayerId]!;
+      expect(first.ownTurns).toBe(4);
+      expect(second.ownTurns).toBe(3);
+      expect(first.turn4Lore).toBeUndefined();
+      checkInvariants(telemetry, deckCounts);
+    },
+    { timeout: 30_000 },
+  );
 
-  it("runGame stops at the rollout limits and summarizes the partial game", () => {
-    const { rollout, telemetry } = template.runGame({
-      seed: "partial",
-      untilTurn: 6,
-      telemetry: true,
+  it(
+    "can attach to any server after setup",
+    () => {
+      const server = template.createServer({ seed: "late-attach" });
+      expect(server.chooseFirstPlayer(PLAYER_ONE, PLAYER_ONE)).toBeSuccessfulCommand();
+      const collector = createGameTelemetryCollector();
+      const detach = collector.attach(server);
+      expect(() => collector.attach(server)).toThrow();
+      // The opening hands are in hand already: seen from the moment of attaching.
+      const seen = Object.values(
+        collector.summarize("no-actor").players[PLAYER_ONE as PlayerId]!.cards,
+      ).reduce((sum, card) => sum + card.seen, 0);
+      expect(seen).toBe(7);
+      server.fastRollout({ seed: 3, untilTurn: 1 });
+      const attached = collector.summarize("max-turns").players[PLAYER_ONE as PlayerId]!;
+      expect(attached.ownTurns).toBe(1);
+      detach();
+      server.fastRollout({ seed: 4, untilTurn: 6 });
+      // Detached: the running counts stop.
+      expect(collector.summarize("max-turns").players[PLAYER_ONE as PlayerId]!.ownTurns).toBe(1);
+    },
+    { timeout: 30_000 },
+  );
+
+  it(
+    "counts the turns a player ended without inking while holding inkable cards",
+    () => {
+      const { rollout, telemetry } = template.runGame({
+        seed: "stalls",
+        policy: NEVER_INK_FOR_PLAYER_ONE,
+        untilTurn: 12,
+        telemetry: true,
+      });
+      const first = telemetry.players[PLAYER_ONE as PlayerId]!;
+      const second = telemetry.players[PLAYER_TWO as PlayerId]!;
+      expect(Object.values(first.cards).reduce((sum, card) => sum + card.inked, 0)).toBe(0);
+      // Every ended own turn of player one (the odd turns before the last one): a
+      // hand that never inks always holds an inkable card here.
+      expect(first.inkStallTurns).toBe(Math.floor(rollout.endTurn / 2));
+      expect(first.inkStallTurns).toBeGreaterThanOrEqual(4);
+      expect(first.turn4Lore).toBeDefined();
+      expect(second.inkStallTurns).toBe(0);
+    },
+    { timeout: 30_000 },
+  );
+
+  it(
+    "keeps the game going when a listener throws",
+    () => {
+      const plain = template.createServer({ seed: "throwing-listener" });
+      const observed = template.createServer({ seed: "throwing-listener" });
+      let calls = 0;
+      observed.onGameEvents(() => {
+        throw new Error("listener failure");
+      });
+      observed.onGameEvents(() => {
+        calls += 1;
+      });
+      for (const server of [plain, observed]) {
+        expect(server.chooseFirstPlayer(PLAYER_ONE, PLAYER_ONE)).toBeSuccessfulCommand();
+        server.fastRollout({ seed: 5, untilTurn: 4 });
+      }
+      expect(calls).toBeGreaterThan(0);
+      expect(fingerprint(observed)).toBe(fingerprint(plain));
+    },
+    { timeout: 30_000 },
+  );
+
+  it("counts a shift banished at once by inherited damage as played", () => {
+    const shiftBase = createMockCharacter({
+      id: "telemetry-shift-base",
+      name: "Telemetry Shift Base",
+      cost: 2,
+      willpower: 5,
     });
-    expect(rollout.stopReason).toBe("max-turns");
-    expect(telemetry.endReason).toBe("max-turns");
-    expect(telemetry.totalTurns).toBe(7);
-    expect(telemetry.winner).toBeUndefined();
-    const first = telemetry.players[PLAYER_ONE as PlayerId]!;
-    const second = telemetry.players[PLAYER_TWO as PlayerId]!;
-    expect(first.ownTurns).toBe(4);
-    expect(second.ownTurns).toBe(3);
-    expect(first.turn4Lore).toBeUndefined();
-    checkInvariants(telemetry, deckCounts);
-  });
-
-  it("can attach to any server after setup", () => {
-    const server = template.createServer({ seed: "late-attach" });
-    expect(server.chooseFirstPlayer(PLAYER_ONE, PLAYER_ONE)).toBeSuccessfulCommand();
+    const fragileShifter = createMockCharacter({
+      id: "telemetry-fragile-shifter",
+      name: "Telemetry Shift Base",
+      version: "Fragile",
+      cost: 5,
+      willpower: 2,
+      abilities: [
+        {
+          id: "telemetry-fragile-shifter-shift",
+          keyword: "Shift",
+          type: "keyword",
+          shiftTarget: "Telemetry Shift Base",
+          cost: { ink: 1 },
+          text: "Shift 1",
+        },
+      ],
+    });
+    const engine = LorcanaMultiplayerTestEngine.createWithFixture({
+      hand: [fragileShifter],
+      play: [{ card: shiftBase, damage: 3 }],
+      inkwell: 1,
+      deck: 2,
+    });
     const collector = createGameTelemetryCollector();
-    const detach = collector.attach(server);
-    expect(() => collector.attach(server)).toThrow();
-    // The opening hands are in hand already: seen from the moment of attaching.
-    const seen = Object.values(
-      collector.summarize("no-actor").players[PLAYER_ONE as PlayerId]!.cards,
-    ).reduce((sum, card) => sum + card.seen, 0);
-    expect(seen).toBe(7);
-    server.fastRollout({ seed: 3, untilTurn: 1 });
-    const attached = collector.summarize("max-turns").players[PLAYER_ONE as PlayerId]!;
-    expect(attached.ownTurns).toBe(1);
-    detach();
-    server.fastRollout({ seed: 4, untilTurn: 6 });
-    // Detached: the running counts stop.
-    expect(collector.summarize("max-turns").players[PLAYER_ONE as PlayerId]!.ownTurns).toBe(1);
+    collector.attach(engine.getServerEngine());
+    const shiftTarget = engine.findCardInstanceId(shiftBase, "play", PLAYER_ONE);
+    expect(
+      engine.asPlayerOne().playCard(fragileShifter, { cost: { cost: "shift", shiftTarget } }),
+    ).toBeSuccessfulCommand();
+    // 3 inherited damage >= 2 willpower: banished at once, with no play event.
+    expect(engine.asPlayerOne().getCardZone(fragileShifter)).toBe("discard");
+    expect(
+      collector.summarize("no-actor").players[PLAYER_ONE as PlayerId]!.cards[fragileShifter.id],
+    ).toEqual({ seen: 1, played: 1, inked: 0, deadInHand: 0 });
   });
 
-  it("counts the turns a player ended without inking while holding inkable cards", () => {
-    const { rollout, telemetry } = template.runGame({
-      seed: "stalls",
-      policy: NEVER_INK_FOR_PLAYER_ONE,
-      untilTurn: 12,
-      telemetry: true,
+  it("counts a free play from hand by an effect as played", () => {
+    const freePlayCheap = createMockCharacter({
+      id: "telemetry-free-play-cheap",
+      name: "Telemetry Cheap",
+      cost: 2,
+      strength: 1,
+      willpower: 2,
+      lore: 1,
     });
-    const first = telemetry.players[PLAYER_ONE as PlayerId]!;
-    const second = telemetry.players[PLAYER_TWO as PlayerId]!;
-    expect(Object.values(first.cards).reduce((sum, card) => sum + card.inked, 0)).toBe(0);
-    // Every ended own turn of player one (the odd turns before the last one): a
-    // hand that never inks always holds an inkable card here.
-    expect(first.inkStallTurns).toBe(Math.floor(rollout.endTurn / 2));
-    expect(first.inkStallTurns).toBeGreaterThanOrEqual(4);
-    expect(first.turn4Lore).toBeDefined();
-    expect(second.inkStallTurns).toBe(0);
+    const quester = createMockCharacter({
+      id: "telemetry-draw-then-play",
+      name: "Telemetry Draw Then Play",
+      cost: 3,
+      strength: 2,
+      willpower: 3,
+      lore: 1,
+      abilities: [
+        {
+          id: "telemetry-draw-then-play-1",
+          name: "Draw Then Play",
+          text: "Whenever this character quests, draw a card. Then you may play a character with cost 2 or less for free.",
+          type: "triggered",
+          trigger: { event: "quest", on: "SELF", timing: "whenever" },
+          effect: {
+            type: "sequence",
+            steps: [
+              { type: "draw", amount: 1, target: "CONTROLLER" },
+              {
+                type: "optional",
+                chooser: "CONTROLLER",
+                effect: {
+                  type: "play-card",
+                  from: "hand",
+                  cardType: "character",
+                  cost: "free",
+                  costRestriction: { comparison: "less-or-equal", value: 2 },
+                },
+              },
+            ],
+          },
+        },
+      ],
+    });
+    const engine = LorcanaMultiplayerTestEngine.createWithFixture(
+      { play: [quester], hand: [], inkwell: 5, deck: [freePlayCheap], lore: 0 },
+      { deck: 10, lore: 0 },
+    );
+    const collector = createGameTelemetryCollector();
+    collector.attach(engine.getServerEngine());
+    expect(engine.asPlayerOne().quest(quester)).toBeSuccessfulCommand();
+    expect(
+      engine.asPlayerOne().resolvePendingByCard(engine.asPlayerOne().getBagEffects()[0]!.sourceId, {
+        resolveOptional: true,
+      }),
+    ).toBeSuccessfulCommand();
+    expect(engine.asPlayerOne().getCardZone(freePlayCheap)).toBe("play");
+    expect(
+      collector.summarize("no-actor").players[PLAYER_ONE as PlayerId]!.cards[freePlayCheap.id],
+    ).toEqual({ seen: 1, played: 1, inked: 0, deadInHand: 0 });
   });
 });

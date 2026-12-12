@@ -15,7 +15,12 @@ import type { LorcanaServer } from "../lorcana-server";
 import type { LorcanaMatchState } from "../types";
 import type { FastRolloutStopReason } from "./fast-rollout";
 
-/** Per-copy counts for one card definition in one player's games. */
+/**
+ * Per-copy counts for one card definition in one player's game. Each category
+ * is at most `seen`, but the categories can overlap for a copy that comes back
+ * to hand: inked, returned from the inkwell to hand and then played counts as
+ * both inked and played.
+ */
 export interface HeadlessCardTelemetry {
   /**
    * Copies that entered the player's hand at least once (opening hand,
@@ -25,7 +30,9 @@ export interface HeadlessCardTelemetry {
   /**
    * Copies played from the player's hand: characters, items, locations,
    * actions and songs, by any cost (ink, shift, singing, free plays from hand).
-   * Plays from anywhere else (discard, deck, under a card) do not count.
+   * A copy moved from hand straight into play counts too (a shifted character
+   * banished at once by inherited damage emits no play event). Plays from
+   * anywhere else (discard, deck, under a card) do not count.
    */
   played: number;
   /** Copies put into the player's inkwell from their hand, by the ink action or an effect. */
@@ -87,7 +94,10 @@ interface PlayerTracker {
 }
 
 /** The player of an owner-scoped zone id such as `hand:player_one`. */
-function zonePlayer(zoneId: string | undefined, zone: "hand" | "inkwell"): string | undefined {
+function zonePlayer(
+  zoneId: string | undefined,
+  zone: "hand" | "inkwell" | "play",
+): string | undefined {
   if (!zoneId || !zoneId.startsWith(`${zone}:`)) {
     return undefined;
   }
@@ -210,6 +220,11 @@ export function createGameTelemetryCollector(): GameTelemetryCollector {
             const entry = tracker(fromHand);
             entry.inked.add(event.cardId);
             entry.inkedThisTurn = true;
+          }
+          // Straight from hand into play is a play even when no play event
+          // follows (a shifted character banished at once by inherited damage).
+          if (fromHand !== undefined && zonePlayer(event.toZone, "play") !== undefined) {
+            tracker(fromHand).played.add(event.cardId);
           }
           break;
         }
