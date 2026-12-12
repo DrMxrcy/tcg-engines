@@ -1,0 +1,32 @@
+.roadmap/config.json
+  s_974bba26ab7d92::t_a6c298cbcd845e 756
+ROADMAP.md
+  s_974bba26ab7d92::t_1f6b50ebb46909 46
+  s_974bba26ab7d92::t_990b8aa5492668 66
+.roadmap/plans/053-lorcana-peter-pan-never-land-prankster-s-can-t-gain-lore-misses-location-lore-and-a-blocked-quest-still-fires-whenever.md
+  s_974bba26ab7d92::t_22c9ad65af3c8d 30-31
+  s_974bba26ab7d92::t_990b8aa5492668 57-58
+  s_974bba26ab7d92::t_6a76c695834681 60-63
+  s_974bba26ab7d92::t_7cfd7810ced93b 14-16,19-20,25
+  s_974bba26ab7d92::t_2f58b70a649ff5 32-33
+  s_974bba26ab7d92::t_cc76789f83bbdd 51-52
+  s_974bba26ab7d92::t_a6c298cbcd845e 6,28-29
+  s_974bba26ab7d92::t_1f6b50ebb46909 55-56
+  s_974bba26ab7d92::t_3511afc9b1cab2 53-54
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ef1702bb68fffbc0003897ba32f87edecc3c22b5",
+  "prompts": {},
+  "sessions": {
+    "s_974bba26ab7d92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d62bc4a-e629-4e66-b92e-e28a60805a0d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
