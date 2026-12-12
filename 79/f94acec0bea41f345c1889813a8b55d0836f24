@@ -1,0 +1,31 @@
+ROADMAP.md
+  s_974bba26ab7d92::t_95e45952b3cf93 73,75
+.roadmap/plans/057-lorcana-raya-guardian-of-the-dragon-gem-readies-any-character-and-puts-can-t-quest-on-herself-004-122.md
+  s_974bba26ab7d92::t_19d838dbea24f2 32-33
+  s_974bba26ab7d92::t_861ad05cdf251e 51-52
+  s_974bba26ab7d92::t_4031a05e102b0a 30-31
+  s_974bba26ab7d92::t_90697172526317 53-54
+  s_974bba26ab7d92::t_10325cb3ff12cb 14-16,19-20,25
+  s_974bba26ab7d92::t_8c1b3a22b26bd6 55-56
+  s_974bba26ab7d92::t_95e45952b3cf93 57-58
+  s_974bba26ab7d92::t_740d945b6e1b6d 6,28-29
+  s_974bba26ab7d92::t_2c7db6ddcf9f88 60-63
+.roadmap/config.json
+  s_974bba26ab7d92::t_740d945b6e1b6d 756
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "79f94acec0bea41f345c1889813a8b55d0836f24",
+  "prompts": {},
+  "sessions": {
+    "s_974bba26ab7d92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d62bc4a-e629-4e66-b92e-e28a60805a0d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
