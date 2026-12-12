@@ -1,0 +1,31 @@
+.roadmap/plans/047-lorcana-pay-less-for-the-next-card-you-play-is-not-used-up-when-that-card-is-played-for-an-alternate-cost-50-cards.md
+  s_974bba26ab7d92::t_ccadd86c1f11e9 57-58
+  s_974bba26ab7d92::t_2222ff67554edf 6,28-29
+  s_974bba26ab7d92::t_d3d88fd23be059 32-33
+  s_974bba26ab7d92::t_93e705b00879c1 53-56
+  s_974bba26ab7d92::t_3acd37bb765b80 60-63
+  s_974bba26ab7d92::t_565ed4bf3685b8 14-16,19-20,25
+  s_974bba26ab7d92::t_2a773169d2a25d 30-31
+  s_974bba26ab7d92::t_1d61f76bc8ed81 51-52
+ROADMAP.md
+  s_974bba26ab7d92::t_ccadd86c1f11e9 60
+  s_974bba26ab7d92::t_93e705b00879c1 46
+.roadmap/config.json
+  s_974bba26ab7d92::t_2222ff67554edf 756
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "dcf7c4af5696ca50ed942a53c6c60fdd8f326ef0",
+  "prompts": {},
+  "sessions": {
+    "s_974bba26ab7d92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d62bc4a-e629-4e66-b92e-e28a60805a0d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
