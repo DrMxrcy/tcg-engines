@@ -3,7 +3,7 @@ id: 36
 title: Lorcana: deck-building abilities have no engine model (Microbots any number, The Glass Slipper max 2, Christopher Robin - Hunny Sage any ink)
 type: bug
 version: 0.1.1
-status: active
+status: done
 created: 2026-12-09
 ---
 
@@ -21,7 +21,9 @@ created: 2026-12-09
 
 ## ✅ Acceptance
 - **Passes when:** the repro steps above no longer reproduce the symptom
+  > accepted: 2026-12-11 audit-suite repro on stack a95906d9b: BUG-36 repro(s) reported FIXED, 0 regression; after pruning known failures 196 pass / 41 known-fail (open items only) / 0 regression
 - **Passes when:** the regression test fails on the old code and passes on the fix
+  > accepted: 2026-12-11 BUG-36: regression test failed on upstream 6de59de1 and passes on the fix branch (plan step 1 and fix-step evidence); also passes on the stack (361cdb51d)
 - **Fails if:** a deck without Christopher Robin may exceed two inks, or a previously green test fails
 
 ## 🛠️ Checklist
@@ -56,7 +58,8 @@ created: 2026-12-09
   > evidence: fix/lorcana-deck-building-card-rules 9f1c62ff0: 5 deck-rule card files 14 pass; lorcana-types decks 43 pass; audit x2 4 pass; tsc cards 0; vp fmt --check 0; review: parent self-review (data-only change) (2026-12-11)
 - [x] Step 4: Full card + engine suites and check-types on hp; record before/after counts against the baseline -> target: suite run on `fix/lorcana-deck-building-card-rules`
   > evidence: hp on 6de59de1+fix: engine 1371 pass / 2 fail, cards 10545 / 36 vs upstream 1371/2, 10537/36: 0 new failures (2026-12-11)
-- [ ] Step 5: Cherry-pick (-x) onto a new app stack and write the app handoff note (SHA, suite counts, which audit rows should flip to verified) -> target: `.roadmap/notes/`
+- [x] Step 5: Cherry-pick (-x) onto a new app stack and write the app handoff note (SHA, suite counts, which audit rows should flip to verified) -> target: `.roadmap/notes/`
+  > evidence: on ink/app-stack-2026-12-11 as 361cdb51d (pushed, head a95906d9b); stack suites engine 1448/1, cards 10881/7 = baseline; audit repro 196 pass 0 regression; fuzz GATE PASS; handoff .roadmap/notes/2026-12-11-pin-candidate-a95906d9b.md (2026-12-11)
 
 ## ⚖️ Rulings
 

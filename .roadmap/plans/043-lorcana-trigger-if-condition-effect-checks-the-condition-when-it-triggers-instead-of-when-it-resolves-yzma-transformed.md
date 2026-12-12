@@ -3,7 +3,7 @@ id: 43
 title: Lorcana: "[trigger], if [condition], [effect]" checks the condition when it triggers instead of when it resolves (Yzma - Transformed Kitten and ~120 abilities)
 type: bug
 version: 0.1.1
-status: active
+status: done
 created: 2026-12-09
 ---
 
@@ -21,7 +21,9 @@ created: 2026-12-09
 
 ## ✅ Acceptance
 - **Passes when:** the repro steps above no longer reproduce the symptom
+  > accepted: 2026-12-11 audit-suite repro on stack a95906d9b: BUG-43 repro(s) reported FIXED, 0 regression; after pruning known failures 196 pass / 41 known-fail (open items only) / 0 regression
 - **Passes when:** the regression test fails on the old code and passes on the fix
+  > accepted: 2026-12-11 BUG-43: regression test failed on upstream 6de59de1 and passes on the fix branch (plan step 1 and fix-step evidence); also passes on the stack (44ca321ae)
 - **Fails if:** a trigger-defining filter (during/while/named) starts queuing when it should not, or a previously green test fails
 
 ## 🛠️ Checklist
@@ -57,7 +59,8 @@ created: 2026-12-09
   > evidence: fix/lorcana-secondary-if-condition-at-resolution f5b12ad83: 58 affected abilities 329 pass 0 fail; engine triggered/resolution 260 pass 0 fail; tsc 0/0; verifier PARTIAL (fix correct; residual mixed-type scope -> ruling + follow-up item) (2026-12-11)
 - [x] Step 4: Full card + engine suites and check-types on hp; record before/after counts -> target: suite run
   > evidence: hp on 6de59de1+fix: engine 1371 pass / 2 fail, cards 10539 / 36 vs upstream 1371/2, 10537/36: 0 new failures (2026-12-11)
-- [ ] Step 5: Cherry-pick (-x) onto the app stack and add to the next app handoff note -> target: `.roadmap/notes/`
+- [x] Step 5: Cherry-pick (-x) onto the app stack and add to the next app handoff note -> target: `.roadmap/notes/`
+  > evidence: on ink/app-stack-2026-12-11 as 44ca321ae (pushed, head a95906d9b); stack suites engine 1448/1, cards 10881/7 = baseline; audit repro 196 pass 0 regression; fuzz GATE PASS; handoff .roadmap/notes/2026-12-11-pin-candidate-a95906d9b.md (2026-12-11)
 
 ## ⚖️ Rulings
 

@@ -26,10 +26,10 @@ _Full work log — every item, including internal/dev work. The curated public c
 ## v0.1.2 — (in progress)
 
 ### 🐛 Fixed
-- (pending) Chernabog's ability works as printed.
-- (pending) Raya readies one of your characters at a location, as printed.
-- (pending) Honey Lemon's discard costs 2 ink.
-- (pending) Four cards' activated abilities cost what is printed.
+- Chernabog's ability works as printed.
+- Raya readies one of your characters at a location, as printed.
+- Honey Lemon's discard costs 2 ink.
+- Four cards' activated abilities cost what is printed.
 - (pending) Search and return effects only take the card type they name.
 - (pending) The Queen only discards a Princess or Queen, as printed.
 - (pending) Kenai readies the chosen character even when it has no damage.
@@ -46,37 +46,37 @@ _Full work log — every item, including internal/dev work. The curated public c
 - (pending) Lorcana: Closet Door Portal plays a revealed card of any cost for free (cost 6 or less not enforced)
 - (pending) Lorcana: a card put into the inkwell from play by an effect is not counted as inked this turn (Chicha - Dedicated Mother and "second card inked" checks)
 
-## v0.1.1 — (in progress)
+## v0.1.1 — 2026-12-11
 
 ### ✨ New
 - The app can simulate games forward much faster for its bot.
 
 ### 🐛 Fixed
-- (pending) Hidden Trap and MegaBot let you pick one of their two effects again.
-- (pending) Items whose effect depends on a condition can be used as the printed rules allow.
-- (pending) Deck rules printed on cards are checked when a deck is built.
-- (pending) Mulligans shuffle the deck and only change your own hand.
-- (pending) Triggered abilities after a challenge resolve in the right player order.
-- (pending) Effects that last until your next turn end when that turn starts.
-- (pending) Temporary Resist and Challenger bonuses end at their own times.
-- (pending) Abilities with an "if" check it at the right moment.
-- (pending) Four cards whose bonus never happened now give it.
-- (pending) Chief Bogo triggers only on the opponent's turn.
-- (pending) Gantu's extra cost is actually paid.
-- (pending) One-time discounts are used by the next matching card, however it is played.
-- (pending) Location move discounts add up correctly and Raksha's works once a turn.
-- (pending) Reckless forces a challenge exactly when the card has Reckless.
-- (pending) Locations can still be challenged while Restoring Atlantis protects characters.
-- (pending) Items ready normally under Marshmallow's limit.
-- (pending) Mr. Big checks the challenger's current strength.
-- (pending) Peter Pan stops all lore gain, and blocked lore triggers nothing.
-- (pending) Bodyguard protects correctly against attackers that can challenge ready characters.
-- (pending) Simultaneous lore wins follow the rules' turn order.
-- (pending) Characters reduced to 0 willpower are banished as the rules say.
-- (pending) Delayed "start of your next turn" effects fire on your very next turn.
+- Hidden Trap and MegaBot let you pick one of their two effects again.
+- Items whose effect depends on a condition can be used as the printed rules allow.
+- Deck rules printed on cards are checked when a deck is built.
+- Mulligans shuffle the deck and only change your own hand.
+- Triggered abilities after a challenge resolve in the right player order.
+- Effects that last until your next turn end when that turn starts.
+- Temporary Resist and Challenger bonuses end at their own times.
+- Abilities with an "if" check it at the right moment.
+- Four cards whose bonus never happened now give it.
+- Chief Bogo triggers only on the opponent's turn.
+- Gantu's extra cost is actually paid.
+- One-time discounts are used by the next matching card, however it is played.
+- Location move discounts add up correctly and Raksha's works once a turn.
+- Reckless forces a challenge exactly when the card has Reckless.
+- Locations can still be challenged while Restoring Atlantis protects characters.
+- Items ready normally under Marshmallow's limit.
+- Mr. Big checks the challenger's current strength.
+- Peter Pan stops all lore gain, and blocked lore triggers nothing.
+- Bodyguard protects correctly against attackers that can challenge ready characters.
+- Simultaneous lore wins follow the rules' turn order.
+- Characters reduced to 0 willpower are banished as the rules say.
+- Delayed "start of your next turn" effects fire on your very next turn.
 
 ### ⚡ Improved
-- (pending) Every card ability is checked so hidden rules mistakes are found and fixed.
+- Every card ability is checked so hidden rules mistakes are found and fixed.
 - Every engine change is checked against a large set of known rules cases and simulated games.
 
 ## v0.1.0 — (in progress)

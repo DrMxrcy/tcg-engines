@@ -3,7 +3,7 @@ id: 37
 title: Audit every ability the app ran with no verdict (1,574) and every refused move on pin 78dab91a0: sort engine bugs from audit-harness gaps
 type: chore
 version: 0.1.1
-status: active
+status: done
 created: 2026-12-09
 ---
 
@@ -21,8 +21,11 @@ created: 2026-12-09
 
 ## ✅ Acceptance
 - **Passes when:** every one of the 1,574 unverified abilities and 45 refused moves is in exactly one group with a verdict (a)/(b)/(c); counts add up
+  > accepted: 2026-12-11 verdicts-all.json: 1,574 rows, each in exactly one of 157 groups with one verdict: 11 a + 1,496 b + 65 c + 2 unprobed (promo printings with no engine card; reason recorded) = 1,574. The plan's 45 refused moves are 37 rows in the refused bucket on the 2026-12-11 audit revision; all 37 probed.
 - **Passes when:** every (a) group has a bug item whose first step is a failing engine test, and every (b) group is in an app handoff note
+  > accepted: 2026-12-11 each (a) maps to an item whose first step is the failing probe engine test: BUG-83..87 (new, probe paths in Observed), BUG-60/66/81 (rulings with probe paths), BUG-31 (fixed on the stack); every (b) group listed in .roadmap/notes/2026-12-11-chore-37-app-handoff.md
 - **Passes when:** a seeded fuzz run of at least 1,000 games on the stack reports its result; each crash/softlock seed is filed as a bug with the seed to replay
+  > accepted: 2026-12-11 audit-suite fuzz on stack a95906d9b, 1,200 games: GATE PASS; no crash seeds; softlock (action-limit) seeds 2129 2310 2524 2553 2662 2808 2826 3046 3166 recorded on BUG-76 (ruling 2026-12-11); snapshot-version-only seeds recorded on CHORE-75
 - **Fails if:** a group is marked (b) or (c) without a probe test or a rules citation
 - **Fails if:** anything in the app repo or its worktrees is edited
 
@@ -35,7 +38,8 @@ created: 2026-12-09
   > evidence: condition/computed/choice/cost/other buckets (447 rows): (a) 4 (BUG-81 Mickey Musketeer, BUG-83 Wrong Lever! x2, BUG-87 Chicha), (b) 381, (c) 62, unprobed 1 (MP-2026 printing, no engine card); 6 probe slices, 551 probe tests, every probe passes except the (a) ones (2026-12-11)
 - [x] Step 4: Probe the "no check for this effect" (358) and "board/target/trigger not built" (732) groups by effect shape, one engine test per shape -> target: verdicts in note
   > evidence: no-check (358) and not-built (732) buckets: (a) 7 rows (BUG-84 Focused Search, BUG-85 Ursula's Lair, BUG-86 Closet Door Portal, BUG-60 Alma, BUG-66 Raya/Isabela, BUG-81 shared), (b) 1082, unprobed 1; 1,148 rows across all buckets backed by an existing move-driving card test (method in the audit note) (2026-12-11)
-- [ ] Step 5: Seeded fuzz run on hp against the stack; triage every failure -> target: fuzz report in note
+- [x] Step 5: Seeded fuzz run on hp against the stack; triage every failure -> target: fuzz report in note
+  > evidence: audit-suite fuzz on stack a95906d9b (hp, seeds 2000-3199, 1,200 games): GATE PASS after report fix c9fbd2368; ends winner 1144 / concede 47 (BUG-72/77) / action-limit 9 (BUG-73/76); 19 snapshot divergences all G.staticEffectsVersion-only = CHORE-75; no crash, card-count, limbo, lethal-not-banished or negative-lore (2026-12-11)
 - [x] Step 6: File every (a) as a bug item, write the (b) app handoff note -> target: `roadmap.py bug`, `.roadmap/notes/`
   > evidence: filed BUG-83..87 via roadmap.py bug (v0.1.2); rulings added to BUG-60, BUG-66, BUG-81; app handoff .roadmap/notes/2026-12-11-chore-37-app-handoff.md (1,496 b / 65 c by group); full note .roadmap/notes/2026-12-11-full-ability-audit.md: 11 a + 1,496 b + 65 c + 2 unprobed = 1,574 (2026-12-11)
 

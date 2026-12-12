@@ -3,7 +3,7 @@ id: 56
 title: Lorcana: Chernabog - Creature of the Night makes no one exert and locks himself instead of the opposing character (007-050)
 type: bug
 version: 0.1.2
-status: active
+status: done
 created: 2026-12-09
 ---
 
@@ -21,7 +21,9 @@ created: 2026-12-09
 
 ## ✅ Acceptance
 - **Passes when:** the repro steps above no longer reproduce the symptom
+  > accepted: 2026-12-11 audit-suite repro on stack a95906d9b: BUG-56 repro(s) reported FIXED, 0 regression; after pruning known failures 196 pass / 41 known-fail (open items only) / 0 regression
 - **Passes when:** the regression test fails on the old code and passes on the fix
+  > accepted: 2026-12-11 BUG-56: regression test failed on upstream 6de59de1 and passes on the fix branch (plan step 1 and fix-step evidence); also passes on the stack (772c287dc)
 - **Fails if:** Chernabog gets the restriction, or the opponent's chosen character readies at the start of their next turn
 
 ## 🛠️ Checklist
@@ -56,7 +58,8 @@ created: 2026-12-09
   > evidence: fix/lorcana-chernabog-creature-of-the-night 2ec15c160: Chernabog + 4 same-shape cards 17 pass; tsc cards 0; vp fmt --check 0; on stack: 0 fail; review: parent self-review of the data diff (2026-12-11)
 - [x] Step 4: Full card + engine suites and check-types on hp; record before/after counts -> target: suite run
   > evidence: hp on 6de59de1+fix: engine 1371 pass / 2 fail, cards 10541 / 36 vs upstream 1371/2, 10537/36: 0 new failures (2026-12-11)
-- [ ] Step 5: Cherry-pick (-x) onto the app stack and add to the next app handoff note -> target: `.roadmap/notes/`
+- [x] Step 5: Cherry-pick (-x) onto the app stack and add to the next app handoff note -> target: `.roadmap/notes/`
+  > evidence: on ink/app-stack-2026-12-11 as 772c287dc (pushed, head a95906d9b); stack suites engine 1448/1, cards 10881/7 = baseline; audit repro 196 pass 0 regression; fuzz GATE PASS; handoff .roadmap/notes/2026-12-11-pin-candidate-a95906d9b.md (2026-12-11)
 
 ## ⚖️ Rulings
 
