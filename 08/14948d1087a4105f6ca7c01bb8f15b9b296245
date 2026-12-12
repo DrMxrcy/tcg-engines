@@ -1,0 +1,44 @@
+.roadmap/config.json
+  s_974bba26ab7d92::t_4646e073cdb0f7 836
+  s_974bba26ab7d92::t_ac19499677a9de 4,819-827
+  s_974bba26ab7d92::t_6631e28af59380 828
+.roadmap/plans/085-lorcana-ursula-s-lair-eye-of-the-storm-returns-characters-banished-here-by-any-means-not-only-in-a-challenge.md
+  s_974bba26ab7d92::t_724cf602b4abd3 6,28-29
+  s_974bba26ab7d92::t_82f13750d29d56 33-36
+  s_974bba26ab7d92::t_6c2ae78a89186e 15-16,19-20,25
+  s_974bba26ab7d92::t_4672b9646b27ce 30-31
+.roadmap/plans/086-lorcana-closet-door-portal-plays-a-revealed-card-of-any-cost-for-free-cost-6-or-less-not-enforced.md
+  s_974bba26ab7d92::t_d8cd6d30ac3892 15-16,19-20,25
+  s_974bba26ab7d92::t_d024d71f05bdae 33-36
+  s_974bba26ab7d92::t_a9665c33e3bb94 6,28-31
+.roadmap/plans/084-lorcana-focused-search-lets-any-character-card-be-revealed-not-only-one-named-kevin-scry-name-filter-ignored.md
+  s_974bba26ab7d92::t_3f930c4a50af6a 15-16,19-20,25
+  s_974bba26ab7d92::t_023633c28f84d9 33-36
+  s_974bba26ab7d92::t_4646e073cdb0f7 6,28-29
+  s_974bba26ab7d92::t_525070a4d89c80 30-31
+ROADMAP.md
+  s_974bba26ab7d92::t_ac19499677a9de 55
+  s_974bba26ab7d92::t_525070a4d89c80 38
+  s_974bba26ab7d92::t_4672b9646b27ce 39
+  s_974bba26ab7d92::t_97553a866a96b1 22,40
+.roadmap/plans/091-lorcana-the-scry-planner-accepts-any-card-for-has-classification-has-keyword-and-is-song-destination-filters-so-bots.md
+  s_974bba26ab7d92::t_ac19499677a9de 1-30
+CHANGELOG.internal.md
+  s_974bba26ab7d92::t_ac19499677a9de 25
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "0814948d1087a4105f6ca7c01bb8f15b9b296245",
+  "prompts": {},
+  "sessions": {
+    "s_974bba26ab7d92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d62bc4a-e629-4e66-b92e-e28a60805a0d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
