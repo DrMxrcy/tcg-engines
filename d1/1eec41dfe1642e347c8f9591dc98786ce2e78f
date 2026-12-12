@@ -1,0 +1,24 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/004/locations/068-ursulas-lair-eye-of-the-storm.test.ts
+  s_974bba26ab7d92::t_816f41865420fe 5,66,68-125
+  s_974bba26ab7d92::t_09095f0faa7350 9,67
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/004/locations/p1-035-ursulas-lair-eye-of-the-storm-promo.ts
+  s_974bba26ab7d92::t_2734e06192af15 57-61
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/004/locations/068-ursulas-lair-eye-of-the-storm.ts
+  s_974bba26ab7d92::t_b42dcd945a2cff 56-60
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d11eec41dfe1642e347c8f9591dc98786ce2e78f",
+  "prompts": {},
+  "sessions": {
+    "s_974bba26ab7d92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d62bc4a-e629-4e66-b92e-e28a60805a0d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
