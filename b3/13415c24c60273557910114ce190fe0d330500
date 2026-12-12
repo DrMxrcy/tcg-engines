@@ -1,0 +1,29 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/rules/challenge-rules.ts
+  s_974bba26ab7d92::t_7b745b42649f3b 14
+  s_974bba26ab7d92::t_c14b4cedd45535 407-414
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/planner.ts
+  s_974bba26ab7d92::t_129d8ac077920b 2751-2761
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/006/characters/174-mr-big-shrewd-tycoon.test.ts
+  s_974bba26ab7d92::t_68d724f4cae322 3-4,68-126
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/rules/static-ability-utils.ts
+  s_974bba26ab7d92::t_cd114dcdda3535 1045-1050,1052
+  s_974bba26ab7d92::t_c43782bea6edae 1066-1068
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/automated-actions.test.ts
+  s_974bba26ab7d92::t_54b7d2082a06eb 1919-2000
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b313415c24c60273557910114ce190fe0d330500",
+  "prompts": {},
+  "sessions": {
+    "s_974bba26ab7d92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d62bc4a-e629-4e66-b92e-e28a60805a0d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": null
+    }
+  }
+}
