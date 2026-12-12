@@ -43,7 +43,6 @@ export const elsaFierceProtector: CharacterCard = {
   abilities: [
     {
       cost: {
-        exert: true,
         ink: 1,
         discardCards: 1,
         discardChosen: true,

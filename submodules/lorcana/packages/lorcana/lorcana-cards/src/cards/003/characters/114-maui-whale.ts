@@ -58,7 +58,7 @@ export const mauiWhale: CharacterCard = {
     },
     {
       cost: {
-        ink: 1,
+        ink: 2,
       },
       effect: {
         steps: [

@@ -26,12 +26,12 @@ describe("Maui - Whale (Set 9)", () => {
     });
   });
 
-  describe("I GOT YOUR BACK 2 — {1} — Ready this character. He can't quest for the rest of this turn.", () => {
+  describe("I GOT YOUR BACK 2 {I} — Ready this character. He can't quest for the rest of this turn.", () => {
     it("readies Maui when the activated ability is used", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
         {
           play: [{ card: mauiWhale, exerted: true }],
-          inkwell: 1,
+          inkwell: 2,
           deck: 3,
         },
         { deck: 3 },
@@ -54,7 +54,7 @@ describe("Maui - Whale (Set 9)", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
         {
           play: [{ card: mauiWhale, exerted: true }],
-          inkwell: 1,
+          inkwell: 2,
           deck: 3,
         },
         { deck: 3 },
@@ -75,7 +75,7 @@ describe("Maui - Whale (Set 9)", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
         {
           play: [{ card: mauiWhale, exerted: true }],
-          inkwell: 1,
+          inkwell: 2,
           deck: 3,
         },
         { deck: 3 },
@@ -95,11 +95,30 @@ describe("Maui - Whale (Set 9)", () => {
       expect(testEngine.asPlayerOne().getCard(mauiWhale).hasQuestRestriction).toBe(false);
     });
 
-    it("costs 1 ink to activate", () => {
+    it("costs 2 ink to activate", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
         {
           play: [{ card: mauiWhale, exerted: true }],
-          inkwell: 0,
+          inkwell: 2,
+          deck: 3,
+        },
+        { deck: 3 },
+      );
+
+      expect(
+        testEngine.asPlayerOne().activateAbility(mauiWhale, {
+          ability: "I GOT YOUR BACK 2",
+        }),
+      ).toBeSuccessfulCommand();
+
+      expect(testEngine.asPlayerOne().getAvailableInk(PLAYER_ONE)).toBe(0);
+    });
+
+    it("cannot be activated with only 1 ink", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          play: [{ card: mauiWhale, exerted: true }],
+          inkwell: 1,
           deck: 3,
         },
         { deck: 3 },

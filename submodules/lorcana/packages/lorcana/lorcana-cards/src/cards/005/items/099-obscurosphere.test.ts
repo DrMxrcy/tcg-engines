@@ -13,7 +13,7 @@ describe("Obscurosphere", () => {
     const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
       {
         deck: 2,
-        inkwell: 1,
+        inkwell: 2,
         play: [obscurosphere, protectedAlly],
       },
       {
@@ -31,5 +31,41 @@ describe("Obscurosphere", () => {
 
     expect(testEngine.asPlayerTwo().passTurn()).toBeSuccessfulCommand();
     expect(testEngine.asPlayerOne().hasKeyword(protectedAlly, "Ward")).toBe(false);
+  });
+
+  describe("EXTRACT OF EMERALD 2 {I}, Banish this item — cost", () => {
+    it("costs exactly 2 ink", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+        deck: 2,
+        inkwell: 2,
+        play: [obscurosphere, protectedAlly],
+      });
+
+      expect(
+        testEngine.asPlayerOne().activateAbility(obscurosphere, {
+          ability: "EXTRACT OF EMERALD 2",
+        }),
+      ).toBeSuccessfulCommand();
+
+      expect(testEngine.asPlayerOne().getCardZone(obscurosphere)).toBe("discard");
+      expect(testEngine.asPlayerOne().getAvailableInk("player_one")).toBe(0);
+    });
+
+    it("cannot be activated with only 1 ink", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+        deck: 2,
+        inkwell: 1,
+        play: [obscurosphere, protectedAlly],
+      });
+
+      expect(
+        testEngine.asPlayerOne().activateAbility(obscurosphere, {
+          ability: "EXTRACT OF EMERALD 2",
+        }),
+      ).not.toBeSuccessfulCommand();
+
+      expect(testEngine.asPlayerOne().getCardZone(obscurosphere)).toBe("play");
+      expect(testEngine.asPlayerOne().hasKeyword(protectedAlly, "Ward")).toBe(false);
+    });
   });
 });
