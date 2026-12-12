@@ -2,9 +2,11 @@ import { describe, expect, it } from "bun:test";
 import {
   LorcanaMultiplayerTestEngine,
   PLAYER_ONE,
+  createMockAction,
   createMockCharacter,
 } from "@tcg/lorcana-engine/testing";
 import { ursulasLairEyeOfTheStorm } from "./068-ursulas-lair-eye-of-the-storm";
+import { ursulasLairEyeOfTheStormP1Promo } from "./p1-035-ursulas-lair-eye-of-the-storm-promo";
 
 const ursulaGuest = createMockCharacter({
   id: "ursulas-lair-ursula",
@@ -61,4 +63,64 @@ describe("Ursula's Lair - Eye of the Storm", () => {
     expect(testEngine.asPlayerOne().getCardZone(banishedResident)).toBe("hand");
     expect(testEngine.asPlayerOne().getLore(PLAYER_ONE)).toBe(0);
   });
+
+  for (const lair of [ursulasLairEyeOfTheStorm, ursulasLairEyeOfTheStormP1Promo]) {
+    describe(`SLIPPERY HALLS (${lair.id} ${lair.printings[0]?.id})`, () => {
+      it("returns a character banished here in a challenge", () => {
+        const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+          {
+            play: [lair, { card: banishedResident, atLocation: lair, exerted: true }],
+            deck: 1,
+          },
+          { play: [invadingAttacker], deck: 1 },
+        );
+
+        expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+        expect(
+          testEngine.asPlayerTwo().challenge(invadingAttacker, banishedResident),
+        ).toBeSuccessfulCommand();
+        expect(testEngine.asPlayerOne().getBagCount()).toBe(1);
+        expect(testEngine.asPlayerOne().resolvePendingByCard(lair)).toBeSuccessfulCommand();
+        expect(testEngine.asPlayerOne().getCardZone(banishedResident)).toBe("hand");
+      });
+
+      it("does not trigger when a character here is banished by an action, not in a challenge", () => {
+        const banishAction = createMockAction({
+          id: "ursulas-lair-banish-action",
+          name: "Banish Action",
+          cost: 1,
+          abilities: [
+            {
+              type: "action",
+              effect: {
+                type: "banish",
+                target: {
+                  selector: "chosen",
+                  count: 1,
+                  owner: "any",
+                  zones: ["play"],
+                  cardTypes: ["character"],
+                },
+              },
+            },
+          ],
+        });
+        const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+          {
+            play: [lair, { card: banishedResident, atLocation: lair }],
+            deck: 1,
+          },
+          { hand: [banishAction], inkwell: 1, deck: 1 },
+        );
+
+        expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+        expect(
+          testEngine.asPlayerTwo().playCard(banishAction, { targets: [banishedResident] }),
+        ).toBeSuccessfulCommand();
+        expect(testEngine.asPlayerOne().getCardZone(banishedResident)).toBe("discard");
+        expect(testEngine.asPlayerOne().getBagCount()).toBe(0);
+        expect(testEngine.asPlayerTwo().getBagCount()).toBe(0);
+      });
+    });
+  }
 });

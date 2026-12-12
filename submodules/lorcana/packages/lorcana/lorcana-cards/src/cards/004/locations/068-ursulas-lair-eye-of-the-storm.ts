@@ -53,6 +53,11 @@ export const ursulasLairEyeOfTheStorm: LocationCard = {
       trigger: {
         event: "banish",
         on: "CHARACTERS_HERE",
+        restrictions: [
+          {
+            type: "in-challenge",
+          },
+        ],
         timing: "whenever",
       },
       effect: {
