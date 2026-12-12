@@ -90,6 +90,58 @@ describe("Calhoun - Courageous Rescuer", () => {
     expect(testEngine.asPlayerOne().getCardZone(racerInDiscard)).toBe("discard");
   });
 
+  it("BACK TO START POSITIONS! - cannot return a non-Racer character card", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        play: [calhounCourageousRescuer],
+        discard: [{ card: racerInDiscard }, { card: nonRacerInDiscard }],
+        deck: 1,
+      },
+      {
+        play: [{ card: defender, exerted: true }],
+        deck: 1,
+      },
+    );
+
+    expect(
+      testEngine.asPlayerOne().challenge(calhounCourageousRescuer, defender),
+    ).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().getBagCount()).toBe(1);
+
+    testEngine.asPlayerOne().resolveNextBag({
+      resolveOptional: true,
+      targets: [nonRacerInDiscard],
+    });
+
+    expect(testEngine.asPlayerOne().getCardZone(nonRacerInDiscard)).toBe("discard");
+  });
+
+  it("BACK TO START POSITIONS! - returns nothing when no Racer is in the discard", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        play: [calhounCourageousRescuer],
+        discard: [{ card: nonRacerInDiscard }],
+        deck: 1,
+      },
+      {
+        play: [{ card: defender, exerted: true }],
+        deck: 1,
+      },
+    );
+
+    expect(
+      testEngine.asPlayerOne().challenge(calhounCourageousRescuer, defender),
+    ).toBeSuccessfulCommand();
+
+    testEngine.asPlayerOne().resolveNextBag({
+      resolveOptional: true,
+      targets: [nonRacerInDiscard],
+    });
+
+    expect(testEngine.asPlayerOne().getCardZone(nonRacerInDiscard)).toBe("discard");
+    expect(testEngine.asPlayerOne().getZonesCardCount().hand).toBe(0);
+  });
+
   it("BACK TO START POSITIONS! - does not trigger when not challenging", () => {
     const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
       play: [calhounCourageousRescuer],

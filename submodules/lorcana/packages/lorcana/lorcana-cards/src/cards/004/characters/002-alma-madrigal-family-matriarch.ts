@@ -46,7 +46,10 @@ export const almaMadrigalFamilyMatriarch: CharacterCard = {
       effect: {
         chooser: "CONTROLLER",
         effect: {
-          putInto: "hand",
+          cardType: "character",
+          classification: "Madrigal",
+          putInto: "top-of-deck",
+          reveal: true,
           shuffle: true,
           type: "search-deck",
         },

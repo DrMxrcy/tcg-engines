@@ -52,6 +52,10 @@ export const calhounCourageousRescuer: CharacterCard = {
       effect: {
         chooser: "CONTROLLER",
         effect: {
+          cardType: "character",
+          filter: {
+            classification: "Racer",
+          },
           target: "CONTROLLER",
           type: "return-from-discard",
         },

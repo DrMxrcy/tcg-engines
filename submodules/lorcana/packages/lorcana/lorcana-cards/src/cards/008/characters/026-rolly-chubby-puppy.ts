@@ -52,6 +52,7 @@ export const rollyChubbyPuppy: CharacterCard = {
       effect: {
         chooser: "CONTROLLER",
         effect: {
+          cardType: "character",
           exerted: true,
           facedown: true,
           source: "discard",

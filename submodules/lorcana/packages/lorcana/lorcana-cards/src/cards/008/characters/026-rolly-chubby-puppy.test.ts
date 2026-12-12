@@ -2,6 +2,7 @@ import { describe, expect, it } from "bun:test";
 import {
   LorcanaMultiplayerTestEngine,
   LorcanaTestEngine,
+  createMockAction,
   createMockCharacter,
 } from "@tcg/lorcana-engine/testing";
 import { rollyChubbyPuppy } from "./026-rolly-chubby-puppy";
@@ -22,6 +23,12 @@ const anotherCharacterInDiscard = createMockCharacter({
   strength: 1,
   willpower: 3,
   lore: 1,
+});
+
+const actionInDiscard = createMockAction({
+  id: "rolly-cp-discard-action",
+  name: "Action In Discard",
+  cost: 2,
 });
 
 describe("Rolly - Chubby Puppy", () => {
@@ -130,6 +137,25 @@ describe("Rolly - Chubby Puppy", () => {
       expect(testEngine.asPlayerOne().isExerted(characterInDiscard)).toBe(true);
       // Inkwell count should have increased (spent cost for Rolly, but gained 1 from ability)
       expect(testEngine.asPlayerOne().getZonesCardCount().discard).toBe(0);
+    });
+
+    it("cannot put a non-character card from discard into the inkwell", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+        hand: [rollyChubbyPuppy],
+        inkwell: rollyChubbyPuppy.cost,
+        discard: [actionInDiscard, characterInDiscard],
+        deck: 1,
+      });
+
+      expect(testEngine.asPlayerOne().playCard(rollyChubbyPuppy)).toBeSuccessfulCommand();
+
+      testEngine.asPlayerOne().resolvePendingByCard(rollyChubbyPuppy, {
+        resolveOptional: true,
+        targets: [actionInDiscard],
+      });
+
+      expect(testEngine.asPlayerOne().getCardZone(actionInDiscard)).toBe("discard");
+      expect(testEngine.asPlayerOne().getZonesCardCount().inkwell).toBe(rollyChubbyPuppy.cost);
     });
 
     it("does not trigger when there are no character cards in discard", () => {
