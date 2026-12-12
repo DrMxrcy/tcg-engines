@@ -3,7 +3,7 @@ id: 66
 title: Lorcana: Isabela Madrigal - In the Moment and Raya - Guidance Seeker lose their "until the start of your next turn" duration (007-025, 007-186)
 type: bug
 version: 0.1.2
-status: planned
+status: active
 created: 2026-12-09
 ---
 
@@ -25,9 +25,12 @@ created: 2026-12-09
 - **Fails if:** the effect lasts past the start of your next turn, or a card other than those named in the ruling changes
 
 ## 🛠️ Checklist
-- [ ] Step 1: Write a reproduction test
-- [ ] Step 2: Apply the fix
-- [ ] Step 3: Verify suite is green## 🎯 Target Scope & Boundaries
+- [x] Step 1: Write a reproduction test
+  > evidence: executor on hp review4: repro K8 2 fail on 6de59de1 (Isabela challengeable, Raya resist null in opponent turn); new tests 1 pass / 3 fail (2026-12-12)
+- [x] Step 2: Apply the fix
+  > evidence: fix/lorcana-missing-until-next-turn-durations 552e3ad7c + c3c3e917b: 4 pass / 0 fail, K8 2 pass, Hunny Staff 4/0; tsc 0/0; vp fmt clean; review: parent self-review of the data diff (2026-12-12)
+- [x] Step 3: Verify suite is green## 🎯 Target Scope & Boundaries
+  > evidence: hp review2 6de59de1+552e3ad7c+c3c3e917b: engine 1371 pass / 2 fail, cards 10540 / 36 vs upstream 1371/2, 10537/36: 0 new failures; tsc 0/0 (2026-12-12)
 - **Core objective:** Both models omit duration, which defaults to this turn, so Isabela can be challenged on the opponent's turn and Raya's Resist +1 is gone. Sweep for other abilities whose printed text has a duration the model lacks.
 - **Out of scope:** other cards or rules than named here unless the same root cause covers them (list those in a ruling); the app; anything sent upstream without the owner's OK.
 - **Found by:** the 2026-12-09 engine audit (CHORE-37), evidence in `.roadmap/notes/audit-2026-12-09/README.md`.
@@ -45,16 +48,22 @@ created: 2026-12-09
 - **Fails if:** any other card changes behaviour without being listed in a ruling, or a public export the app imports changes shape
 
 ## 🚶 Step-by-Step Checklist
-- [ ] Step 1: Re-run the repro on the current stack and confirm it still fails for the stated reason -> target: hp run, ruling
-- [ ] Step 2: Find the root cause and census every card sharing it -> target: ruling on this item
-- [ ] Step 3: Fix on `fix/lorcana-missing-until-next-turn-durations`; move the repro into the card's or engine's own test file -> target: engine/card files
-- [ ] Step 4: Full card + engine suites and check-types on hp; record before/after counts -> target: suite run
+- [x] Step 1: Re-run the repro on the current stack and confirm it still fails for the stated reason -> target: hp run, ruling
+  > evidence: executor on hp review4: repro K8 2 fail on 6de59de1 (Isabela challengeable, Raya resist null in opponent turn); new tests 1 pass / 3 fail (2026-12-12)
+- [x] Step 2: Find the root cause and census every card sharing it -> target: ruling on this item
+  > evidence: ruling 2026-12-12: missing duration defaults to this turn; census Isabela, Raya, Gazelle (2026-12-12)
+- [x] Step 3: Fix on `fix/lorcana-missing-until-next-turn-durations`; move the repro into the card's or engine's own test file -> target: engine/card files
+  > evidence: fix/lorcana-missing-until-next-turn-durations 552e3ad7c + c3c3e917b: 4 pass / 0 fail, K8 2 pass, Hunny Staff 4/0; tsc 0/0; vp fmt clean; review: parent self-review of the data diff (2026-12-12)
+- [x] Step 4: Full card + engine suites and check-types on hp; record before/after counts -> target: suite run
+  > evidence: hp review2 6de59de1+552e3ad7c+c3c3e917b: engine 1371 pass / 2 fail, cards 10540 / 36 vs upstream 1371/2, 10537/36: 0 new failures; tsc 0/0 (2026-12-12)
 - [ ] Step 5: Cherry-pick (-x) onto the app stack and add to the next app handoff note -> target: `.roadmap/notes/`
-- [ ] Step 9: Fix: Lorcana: Magical Hunny Staff - GIFT OF THE HIVE classification gain has no duration (013-071) -> target: TBD
+- [x] Step 9: Fix: Lorcana: Magical Hunny Staff - GIFT OF THE HIVE classification gain has no duration (013-071) -> target: TBD
+  > evidence: Magical Hunny Staff needs no fix: engine always applies the next-turn window (property-modification-effect.ts:58-65); test added c3c3e917b, 4 pass; suites 0 new failures (2026-12-12)
 
 ## ⚖️ Rulings
 
 - **Ruling (2026-12-11, agent):** CHORE-37 probe (2026-12-11, stack a95906d9b) confirms both cards on the current stack: Raya - Guidance Seeker A GREATER PURPOSE gain-keyword Resist +1 has no duration (gone on the opponent turn), Isabela Madrigal - In the Moment cant-be-challenged has no duration (lapses at end of turn). Probes: chore-37-probes/slice-6/p6-ink-move-misc.test.ts and p5-combat-sing.test.ts.
+- **Ruling (2026-12-12, agent):** Printed "until the start of your next turn" on Isabela Madrigal - In the Moment 007-025, Raya - Guidance Seeker 007-186 and Gazelle - Angel with Horns 006-088. Cause: their restriction / gain-keyword effects had no duration and rules/effect-registry.ts defaults to this turn. Fix: card data only, duration "until-start-of-next-turn" (engine support used by 178 cards). Census of every "until the start of your/their next turn" text against next-turn durations: only these three. Gazelle is already fixed the same way on ink/app (400a5feb8, BUG-12), so its part may be dropped at cherry-pick. Magical Hunny Staff 013-071 (filed as step 9) needs no change: property-modification-effect.ts:58-65 always applies the until-start-of-next-turn window and PropertyModificationEffect has no duration field; a test now locks that in (c3c3e917b).
 
 ## 🐞 Found during build
 
