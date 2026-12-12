@@ -3,7 +3,7 @@ id: 55
 title: Lorcana: when both players reach the lore goal from one effect, the winner is picked by object key order, not turn order
 type: bug
 version: 0.1.1
-status: planned
+status: active
 created: 2026-12-09
 ---
 
@@ -11,23 +11,26 @@ created: 2026-12-09
 > Type: bug · Target: v0.1.1
 
 ## 🔍 Symptom & Reproduction
-- **Observed:**
-- **Expected:**
-- **Repro steps:**
+- **Observed:** When one effect brings both players to the lore goal, the winner is whoever is listed first in G.lore, not decided by turn order.
+- **Expected:** CR 1.8.4: each player's results occur in turn order; set notes (Donald Duck - Flustered Sorcerer Q&A, unofficial) start from the active player.
+- **Repro steps:** Audit `repro/triggers/t7.test.ts`; `runtime-moves/state/game-state-check.test.ts`.
 
 ## 🩺 Root Cause
-- **Culprit:**
-- **Why:**
+- **Culprit:** `runtime-moves/state/game-state-check.ts` checkLoreWinCondition (~108).
+- **Why:** It iterated Object.entries(G.lore).
 
 ## ✅ Acceptance
 - **Passes when:** the repro steps above no longer reproduce the symptom
 - **Passes when:** the regression test fails on the old code and passes on the fix
-- **Fails if:** <previously green test or adjacent behavior breaks>
+- **Fails if:** a single player reaching the goal changes outcome, or a previously green test fails
 
 ## 🛠️ Checklist
-- [ ] Step 1: Write a reproduction test
-- [ ] Step 2: Apply the fix
-- [ ] Step 3: Verify suite is green## 🎯 Target Scope & Boundaries
+- [x] Step 1: Write a reproduction test
+  > evidence: game-state-check tests on 6de59de1: 18 pass 3 fail (Expected player_two Received player_one) (2026-12-11)
+- [x] Step 2: Apply the fix
+  > evidence: fix/lorcana-lore-win-tie-turn-order ac73e41a7: game-state-check 21 pass; turn/concede engine 38 pass; I2I/Donald/Snowball Fight cards 41 pass; tsc 0/0; vp fmt --check 0; review: parent self-review of the diff (2026-12-11)
+- [x] Step 3: Verify suite is green## 🎯 Target Scope & Boundaries
+  > evidence: hp on 6de59de1+fix: engine 1374 pass / 2 fail, cards 10537 / 36 vs upstream 1371/2, 10537/36: 0 new failures (2026-12-11)
 - **Core objective:** CR 1.8.4: results occur in turn order. game-state-check returns the first entry of G.lore. Needs a ruling on what "in turn order" decides for a tie before changing code.
 - **Out of scope:** other cards or rules than named here unless the same root cause covers them (list those in a ruling); the app; anything sent upstream without the owner's OK.
 - **Found by:** the 2026-12-09 engine audit (CHORE-37), evidence in `.roadmap/notes/audit-2026-12-09/README.md`.
@@ -45,8 +48,16 @@ created: 2026-12-09
 - **Fails if:** any other card changes behaviour without being listed in a ruling, or a public export the app imports changes shape
 
 ## 🚶 Step-by-Step Checklist
-- [ ] Step 1: Re-run the repro on the current stack and confirm it still fails for the stated reason -> target: hp run, ruling
-- [ ] Step 2: Find the root cause and census every card sharing it -> target: ruling on this item
-- [ ] Step 3: Fix on `fix/lorcana-lore-win-tie-turn-order`; move the repro into the card's or engine's own test file -> target: engine/card files
-- [ ] Step 4: Full card + engine suites and check-types on hp; record before/after counts -> target: suite run
+- [x] Step 1: Re-run the repro on the current stack and confirm it still fails for the stated reason -> target: hp run, ruling
+  > evidence: audit-suite repro on 78dab91a0 and 7c66366eb: t7 KNOWN-FAIL BUG-55 (2026-12-11)
+- [x] Step 2: Find the root cause and census every card sharing it -> target: ruling on this item
+  > evidence: ruling 2026-12-11: CR 1.8.4 turn order from the active player; only multi-player lore effects (I2I) and Donald Duck threshold drops reach a tie (2026-12-11)
+- [x] Step 3: Fix on `fix/lorcana-lore-win-tie-turn-order`; move the repro into the card's or engine's own test file -> target: engine/card files
+  > evidence: fix/lorcana-lore-win-tie-turn-order ac73e41a7: game-state-check 21 pass; turn/concede engine 38 pass; I2I/Donald/Snowball Fight cards 41 pass; tsc 0/0; vp fmt --check 0; review: parent self-review of the diff (2026-12-11)
+- [x] Step 4: Full card + engine suites and check-types on hp; record before/after counts -> target: suite run
+  > evidence: hp on 6de59de1+fix: engine 1374 pass / 2 fail, cards 10537 / 36 vs upstream 1371/2, 10537/36: 0 new failures (2026-12-11)
 - [ ] Step 5: Cherry-pick (-x) onto the app stack and add to the next app handoff note -> target: `.roadmap/notes/`
+
+## ⚖️ Rulings
+
+- **Ruling (2026-12-11, agent):** Rules: CR 1.8.4 says simultaneous results occur "in turn order"; CR 2.1.3 defines turn order from the starting player, but the Archazia's Island set notes (Donald Duck - Flustered Sorcerer Q&A, marked unofficial in the skill references) say "whichever is first in turn order starting from the active player", matching CR 6.7.5 and 7.7.4 (active player first). Implemented: active player first, then turn order. Owner may want to confirm this reading before an upstream PR. Fix: checkLoreWinCondition takes optional turn order (active player via resolveTurnOwnerId, ctx.playerIds); runtime-flow-config passes it. Left: runtime-flow-config.ts:267 ended-without-winner fallback still uses Object.keys(lore)[0].
