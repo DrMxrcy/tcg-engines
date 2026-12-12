@@ -3,7 +3,7 @@ id: 88
 title: Lorcana: headless sim speedups for the app's CPU sim corpus (#1323) and swap gauntlet (#1326): headless option, reusable match template, per-game telemetry summary
 type: feature
 version: 0.1.1
-status: active
+status: done
 created: 2026-12-12
 ---
 
@@ -27,10 +27,15 @@ created: 2026-12-12
 
 ## ✅ Acceptance
 - **Passes when:** a seeded game run headless ends in the same final state (fingerprint), winner and turn count as the same seed run without the headless option, over many seeds with real cards (test)
+  > accepted: 2026-12-12 automation/headless.test.ts 25 pass (mock, 10 seeds x random/first) + lorcana-cards headless-sim.test.ts 10 pass (real cards, 5 seeds x random/strategy): identical fingerprint, winner, turn, stateID (hp 2026-12-12)
 - **Passes when:** N games started from one match template equal N games each built from scratch with the same seeds (state fingerprint per game), and the template does not rebuild card definitions per game (test + bench)
+  > accepted: 2026-12-12 headless-match.test.ts: template games == fresh games per seed (fingerprint), interleaved independent, static resources built once (cards.has spy); cards headless-template.test.ts pass; bench create 1.8 ms either way, setup 10.8 vs 10.2 ms (hp 2026-12-12)
 - **Passes when:** the telemetry summary matches a slow reference computed from the move log / zone walk for seeded games (test), and `fastRollout` without telemetry still carries no card identities
+  > accepted: 2026-12-12 game-telemetry.test.ts + cards headless-telemetry.test.ts: telemetry == independent zone-walk reference (mock+real, shift banished at once, free play, ink stalls>0); fast-rollout.test.ts "no card identities" still passes (hp 2026-12-12)
 - **Passes when:** a bench on hp (docker `--cpus 1`, real decks) reports per-game time before/after for bot-vs-bot to game end and 50 goldfish rollouts
+  > accepted: 2026-12-12 hp --cpus 1 real decks p50/game: 50 goldfish to T10 406.6 (per-game normal) / 419.7 (template+headless) / 416.5 ms (+telemetry); 20 full games 2587 / 2558 / 2132 ms; headless vs normal same branch -1.3% full, -2.7% goldfish (2026-12-12)
 - **Passes when:** full engine + card suites and check-types on hp show no new failure against the stack baseline (engine 1448/1, cards 10881/7, tsc 0), and the CHORE-38 repro and fuzz gates pass on the new stack head
+  > accepted: 2026-12-12 stack fd9638fe8: engine 1500/1 (#241), cards 10897/7, tsc 0/0, no new failures vs 1448/1, 10881/7; repro 196 pass 41 known 0 regression; fuzz 1200 GATE PASS and every per-seed report line identical to the a95906d9b run (fuzz-stk11.out diff: only the since-reclassified snapshot-version lines) (2026-12-12)
 - **Fails if:** any rules outcome or default behaviour of an existing API changes, or the fuzz gate shows a game that plays out differently from `a95906d9b`
 
 ## 🚶 Step-by-Step Checklist
@@ -42,8 +47,10 @@ created: 2026-12-12
   > evidence: feat/lorcana-headless-sim 2490b989e + 0291830cd: createLorcanaMatchTemplate; static-resource reuse explicit opt-in (reuseStaticResources), default/harness path rebuilds as before (test); hp headless-match tests pass (template==fresh fingerprints, interleaved games independent, resources built once); verifier PARTIAL -> fixes applied (opt-in, timeouts); engine full 1500/1 (#241), tsc 0 both (2026-12-12) (2026-12-12)
 - [x] Step 4: Per-game telemetry summary from the headless runner with a reference test -> target: automation/headless-match.ts, fast-rollout.ts
   > evidence: feat/lorcana-headless-sim ff5d3fc42 + fd9638fe8: createGameTelemetryCollector + template.runGame telemetry; onGameEvents hook (bag drains included, throwing listener isolated); hp engine 60 pass (telemetry==zone-walk reference, game unchanged, shift banished at once counted played, free play from hand counted), cards 6 pass 20.7s (real cards incl. inkStallTurns>0); verifier PARTIAL -> fixed per-category invariant, shift gap; fastRollout no-identity test still passes (2026-12-12) (2026-12-12)
-- [ ] Step 5: Full suites, check-types, CHORE-38 repro + fuzz gates and the bench on hp -> target: suite run
-- [ ] Step 6: Push the branch, land it on ink/app-stack-2026-12-11, write the app handoff with the full SHA -> target: .roadmap/notes/
+- [x] Step 5: Full suites, check-types, CHORE-38 repro + fuzz gates and the bench on hp -> target: suite run
+  > evidence: stack fd9638fe8 on hp: engine 1500 pass / 1 fail (#241), cards 10897 / 7 (generate-legacy-card-map env-only), tsc 0/0, no new failures vs stack baseline 1448/1, 10881/7; repro gate 240: 196 pass, 41 known-fail, 0 regression (same as a95906d9b); fuzz 1200 GATE PASS, 47 concessions + same 9 action-limit seeds as a95906d9b; bench --cpus 1: goldfish p50 ~407-420 ms either way, full game 2587 -> 2558 ms (template+headless) / 2132 ms with telemetry run (noise-level) (2026-12-12) (2026-12-12)
+- [x] Step 6: Push the branch, land it on ink/app-stack-2026-12-11, write the app handoff with the full SHA -> target: .roadmap/notes/
+  > evidence: pushed origin feat/lorcana-headless-sim and ink/app-stack-2026-12-11 at fd9638fe821792103edb1994b5c3ec68e1b36d56; handoff .roadmap/notes/2026-12-12-feat-88-app-1323-1326-return-handoff.md (copy /Users/jp/Desktop/Dev/handoff-2026-12-10-v110/TCG-ENGINES-1323-1326-RETURN.md) (2026-12-12) (2026-12-12)
 
 ## ⚖️ Rulings
 - **Ruling (2026-12-12, owner):** Owner asked on 2026-12-12 for this app request to ship with v0.1.1. Base on the app stack ink/app-stack-2026-12-11 a95906d9b (fastRollout exists only there), fork-only like FEAT-82; no upstream PR.
