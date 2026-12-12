@@ -49,16 +49,23 @@ export const rayaGuardianOfTheDragonGem: CharacterCard = {
             target: {
               selector: "chosen",
               count: 1,
-              owner: "any",
+              owner: "you",
               zones: ["play"],
               cardTypes: ["character"],
+              filter: [
+                {
+                  type: "at-location",
+                },
+              ],
             },
             type: "ready",
           },
           {
             duration: "this-turn",
             restriction: "cant-quest",
-            target: "SELF",
+            target: {
+              ref: "previous-target",
+            },
             type: "restriction",
           },
         ],
