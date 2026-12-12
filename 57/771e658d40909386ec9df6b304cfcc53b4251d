@@ -1,0 +1,24 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/reveal-and-route-effect.ts
+  s_974bba26ab7d92::t_d952c9b6823209 239-240
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/013/actions/137-prophetic-vision.ts
+  s_974bba26ab7d92::t_bdc9ae8461aa6f 59-65,67-68,70-85
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/013/actions/137-prophetic-vision.test.ts
+  s_974bba26ab7d92::t_8757c50c451519 77
+  s_974bba26ab7d92::t_06a2b7e15629e1 51-76,78-82
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "57771e658d40909386ec9df6b304cfcc53b4251d",
+  "prompts": {},
+  "sessions": {
+    "s_974bba26ab7d92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d62bc4a-e629-4e66-b92e-e28a60805a0d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
