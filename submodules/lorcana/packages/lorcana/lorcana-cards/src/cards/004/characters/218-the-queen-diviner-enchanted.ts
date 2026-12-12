@@ -59,11 +59,11 @@ export const theQueenDivinerEnchanted: CharacterCard = {
             reveal: true,
             cost: "free",
             entersExerted: true,
-            filter: {
-              type: "card-type",
-              cardType: "item",
-            },
-            playFilters: [
+            filters: [
+              {
+                type: "card-type",
+                cardType: "item",
+              },
               {
                 type: "cost",
                 comparison: "lte",

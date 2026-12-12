@@ -73,24 +73,24 @@ export const closetDoorPortal: ItemCard = {
                 max: 1,
                 reveal: true,
                 cost: "free",
-                filter: {
-                  type: "or",
-                  filters: [
-                    {
-                      type: "card-type",
-                      cardType: "character",
-                    },
-                    {
-                      type: "card-type",
-                      cardType: "item",
-                    },
-                    {
-                      type: "card-type",
-                      cardType: "location",
-                    },
-                  ],
-                },
-                playFilters: [
+                filters: [
+                  {
+                    type: "or",
+                    filters: [
+                      {
+                        type: "card-type",
+                        cardType: "character",
+                      },
+                      {
+                        type: "card-type",
+                        cardType: "item",
+                      },
+                      {
+                        type: "card-type",
+                        cardType: "location",
+                      },
+                    ],
+                  },
                   {
                     type: "cost",
                     comparison: "lte",
