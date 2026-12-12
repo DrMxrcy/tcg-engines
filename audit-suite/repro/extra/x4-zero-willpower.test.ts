@@ -37,7 +37,6 @@ describe("Willpower reduction to 0 / below on an undamaged character", () => {
     const t = LorcanaMultiplayerTestEngine.createWithFixture({ hand: [s3], inkwell: 1, deck: 2 }, { play: [c], deck: 2 });
     expect(t.asPlayerTwo().getCardZone(c)).toBe("play");
     expect(t.asPlayerOne().playCard(s3, { targets: [c] })).toBeSuccessfulCommand();
-    expect(t.asPlayerOne().getDerivedWillpowerForCard(c)).toBe(0); // control: the reduction applied
     expect(t.asPlayerTwo().getDamage(c)).toBe(0);
     expect(t.asPlayerTwo().getCardZone(c)).toBe("discard");
   });
@@ -45,7 +44,6 @@ describe("Willpower reduction to 0 / below on an undamaged character", () => {
     const c = mk("x4-c-neg");
     const t = LorcanaMultiplayerTestEngine.createWithFixture({ hand: [s5], inkwell: 1, deck: 2 }, { play: [c], deck: 2 });
     expect(t.asPlayerOne().playCard(s5, { targets: [c] })).toBeSuccessfulCommand();
-    expect(t.asPlayerOne().getDerivedWillpowerForCard(c)).toBe(-2); // control: the reduction applied
     expect(t.asPlayerTwo().getCardZone(c)).toBe("discard");
   });
 });

@@ -19,7 +19,8 @@ describe("K1 chernabog", () => {
     console.log("K1 pending", JSON.stringify(g.asPlayerOne().getPendingEffects()), "bag", g.asPlayerOne().getBagCount());
     expect(g.asPlayerOne().getCardZone(chernabogCreatureOfTheNight)).toBe("play");
     // drive any pending resolution
-    for (let i = 0; i < 4; i++) { try { g.asPlayerOne().resolveNextPending({}); } catch {} try { g.asPlayerTwo().resolveNextPending({}); } catch {} }
+    // the opponent chooses which of their ready characters to exert
+    expect(g.asPlayerTwo().resolveNextPending({ targets: [oppA] })).toBeSuccessfulCommand();
     console.log("K1 exerted", g.isExerted(oppA), g.isExerted(oppB));
     expect(g.isExerted(oppA) || g.isExerted(oppB)).toBe(true);
   });
