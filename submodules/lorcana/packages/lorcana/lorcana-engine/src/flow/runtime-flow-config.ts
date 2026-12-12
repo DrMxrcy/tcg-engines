@@ -275,7 +275,11 @@ export const lorcanaRuntimeFlow: RuntimeFlowDefinition = {
         // win-condition-modification abilities (e.g. Donald Duck – Flustered
         // Sorcerer) can raise it per player. Modified thresholds are stored in
         // G.loreToWin and kept up-to-date whenever cards enter/leave play.
-        const loreWin = checkLoreWinCondition(state.G);
+        // Simultaneous lore wins resolve in turn order from the active player (§1.8.4).
+        const loreWin = checkLoreWinCondition(state.G, {
+          activePlayerId: resolveTurnOwnerId(state.ctx, state.G),
+          playerIds: state.ctx.playerIds,
+        });
         if (loreWin) {
           return {
             winner: loreWin.winner,
