@@ -40,6 +40,7 @@ The report also prints a per-item table of known failures against now-passing te
 - `REGRESSION seed N`: a new hard issue in a game that did not have it at the baseline. Hard kinds are crash, card-count, limbo-stuck, lethal-not-banished, negative-lore, nondeterministic, snapshot-crash and snapshot-divergence. Exit code 1.
 - `changed seed N` (a different end) or `diverged seed N` (same end, different course): expected once a rules fix changes play. Review them; they are not failures.
 - Concessions and action-limit games are known bot bugs (BUG-72, BUG-73, BUG-76, BUG-77). They are listed by seed but do not fail the gate.
+- `snapshot-version-only`: a snapshot divergence whose only differing path is `G.staticEffectsVersion` (a cache counter). Known issue CHORE-75, at the same rate on every pin since `78dab91a0`; it is counted but does not fail the gate. A divergence on any other path stays the hard kind `snapshot-divergence`.
 
 ## Updating
 

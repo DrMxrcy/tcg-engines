@@ -60,12 +60,23 @@ function repro(junit: string, knownPath: string): number {
   return rows.regression.length ? 1 : 0;
 }
 
+/**
+ * A snapshot divergence whose only difference is G.staticEffectsVersion (a cache counter that the
+ * restored game bumps one or two fewer times) is the known CHORE-75 issue, seen at every pin since
+ * 78dab91a0 at the same rate. It is reported as "snapshot-version-only" and does not fail the gate;
+ * a divergence on any other path is still the hard kind "snapshot-divergence".
+ */
+function issueKind(i: any): string {
+  if (i.kind === "snapshot-divergence" && Array.isArray(i.paths) && i.paths.length > 0 && i.paths.every((p: string) => /^\.G\.staticEffectsVersion /.test(p))) return "snapshot-version-only";
+  return i.kind;
+}
+
 /** Hard issue kinds: any new occurrence fails the gate. Concessions and action limits are known bot bugs (BUG-72/73/76/77). */
 const HARD = new Set(["crash", "card-count", "limbo-stuck", "lethal-not-banished", "negative-lore", "nondeterministic", "snapshot-crash", "snapshot-divergence"]);
 
 type Reduced = { seed: number; end: string; winner?: string; turns: number; actions: number; fp: string; issues: string[] };
 function reduce(rec: any): Reduced {
-  return { seed: rec.seed, end: rec.end, winner: rec.winner, turns: rec.turns, actions: rec.actions, fp: rec.fpHash, issues: [...new Set<string>((rec.issues ?? []).map((i: any) => i.kind))].sort() };
+  return { seed: rec.seed, end: rec.end, winner: rec.winner, turns: rec.turns, actions: rec.actions, fp: rec.fpHash, issues: [...new Set<string>((rec.issues ?? []).map(issueKind))].sort() };
 }
 function readJsonl(path: string): any[] {
   return readFileSync(path, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l));
