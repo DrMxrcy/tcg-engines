@@ -3,7 +3,7 @@ id: 83
 title: Lorcana: Wrong Lever! puts every Pull the Lever! card from the discard on the bottom of the deck instead of one (both printings)
 type: bug
 version: 0.1.2
-status: planned
+status: active
 created: 2026-12-11
 ---
 
@@ -12,21 +12,23 @@ created: 2026-12-11
 
 ## 🔍 Symptom & Reproduction
 - **Observed:** Mode 2 uses put-on-bottom count "all": with two Pull the Lever! in the discard both go to the deck. Printed: "Put a Pull the Lever! card from your discard pile on the bottom of your deck to put chosen character on the bottom of their owner's deck." Probe: chore-37-probes/slice-2/c.test.ts (Wrong Lever! > probe: printed 'a Pull the Lever! card'): expected deck 4, received 5.
-- **Expected:**
-- **Repro steps:**
+- **Expected:** Exactly one Pull the Lever! moves to the bottom of the deck; with none in the discard the character does not move.
+- **Repro steps:** CHORE-37 probe slice-2/c.test.ts; 008/actions/116-wrong-lever.test.ts, 216-wrong-lever-enchanted.test.ts.
 
 ## 🩺 Root Cause
-- **Culprit:**
-- **Why:**
+- **Culprit:** Card data 008/actions/116-wrong-lever.ts, 216-wrong-lever-enchanted.ts, and lorcana-engine targeting/runtime/target-resolver.ts selectTargets.
+- **Why:** The card data asked for count "all", and selectTargets ignored any finite count when the selector was "all".
 
 ## ✅ Acceptance
 - **Passes when:** the repro steps above no longer reproduce the symptom
 - **Passes when:** the regression test fails on the old code and passes on the fix
-- **Fails if:** <previously green test or adjacent behavior breaks>
+- **Fails if:** mode 2 stops being playable with an empty discard, the character moves when no Pull the Lever! was put on the bottom, or any other selector-all effect changes
 
 ## 🛠️ Checklist
-- [ ] Step 1: Write a reproduction test
-- [ ] Step 2: Apply the fix
+- [x] Step 1: Write a reproduction test
+  > evidence: executor on hp review4: probe "Expected length: 4 / Received length: 5" and new tests "Expected length: 2 / Received length: 3" on 6de59de1; engine unit test fails on the old resolver (2026-12-12)
+- [x] Step 2: Apply the fix
+  > evidence: fix/lorcana-wrong-lever-one-card ece8ab444: 14 pass / 0 fail; engine targeting + action-effects 278 pass / 0 fail; tsc 0/0; vp fmt clean; verifier (sonnet) PARTIAL: engine change correct, census holds (2026-12-12)
 - [ ] Step 3: Verify suite is green
 
 ## ⚖️ Rulings
