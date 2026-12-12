@@ -1,0 +1,38 @@
+submodules/lorcana/packages/lorcana/lorcana-types/src/abilities/effect-types/movement-effects.ts
+  s_974bba26ab7d92::t_6b3b1eea5d33cc 307-310,313-314
+  s_974bba26ab7d92::t_0762ec8a01cfe8 311-312
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/003/items/201-map-of-treasure-planet.test.ts
+  s_974bba26ab7d92::t_f3469ca17cc8b4 2
+  s_974bba26ab7d92::t_9f04277cce0859 66-85
+  s_974bba26ab7d92::t_88a575f312739c 6
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/010/characters/107-raksha-fearless-mother.ts
+  s_974bba26ab7d92::t_f271cebe33f95f 54
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/moves/core/move-character-to-location.ts
+  s_974bba26ab7d92::t_84e4720895475c 459-464
+  s_974bba26ab7d92::t_a68f7f80edbe3e 184
+  s_974bba26ab7d92::t_48d1cdcc8f1fd6 242-268,270-271,274-294
+  s_974bba26ab7d92::t_b649d1d57c3292 490-491
+  s_974bba26ab7d92::t_43e9bab14d1b06 141-162,167-168,171-172
+  s_974bba26ab7d92::t_346f4befbaf2db 65-79
+  s_974bba26ab7d92::t_2a4156933b5ff3 407-413
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/010/characters/107-raksha-fearless-mother.test.ts
+  s_974bba26ab7d92::t_1bce8bc2c577d6 2-6
+  s_974bba26ab7d92::t_ccbf78b68bbafe 10-28
+  s_974bba26ab7d92::t_5e3215964f0cd6 65-99
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "a55f49160715737ab6c46dcc2592b82de03c36bb",
+  "prompts": {},
+  "sessions": {
+    "s_974bba26ab7d92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d62bc4a-e629-4e66-b92e-e28a60805a0d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
