@@ -19,15 +19,15 @@
 
 ### [x] v0.1.1 — 100% · 26 items · shipped 2026-12-12 ([history](CHANGELOG.internal.md))
 
-### [ ] v0.1.2 — 35%
+### [ ] v0.1.2 — 46%
 - [x] **#56 Lorcana: Chernabog - Creature of the Night makes no one exert and locks himself instead of the opposing character (007-050)** `bug` — 100% ([plan](.roadmap/plans/056-lorcana-chernabog-creature-of-the-night-makes-no-one-exert-and-locks-himself-instead-of-the-opposing-character-007-050.md))
 - [x] **#57 Lorcana: Raya - Guardian of the Dragon Gem readies any character and puts "can't quest" on herself (004-122)** `bug` — 100% ([plan](.roadmap/plans/057-lorcana-raya-guardian-of-the-dragon-gem-readies-any-character-and-puts-can-t-quest-on-herself-004-122.md))
 - [x] **#58 Lorcana: Honey Lemon - Chemical Genius makes the opponent discard without paying the printed 2 ink (006-074, P2-011)** `bug` — 100% ([plan](.roadmap/plans/058-lorcana-honey-lemon-chemical-genius-makes-the-opponent-discard-without-paying-the-printed-2-ink-006-074-p2-011.md))
 - [x] **#59 Lorcana: wrong activated-ability costs on Maui - Whale, Obscurosphere, Cobra Bubbles - Former CIA and Elsa - Fierce Protector** `bug` — 100% ([plan](.roadmap/plans/059-lorcana-wrong-activated-ability-costs-on-maui-whale-obscurosphere-cobra-bubbles-former-cia-and-elsa-fierce-protector.md))
 - [ ] **#60 Lorcana: Alma Madrigal - Family Matriarch, Calhoun - Courageous Rescuer and Rolly - Chubby Puppy accept any card instead of the printed card type** `bug` — 88% ([plan](.roadmap/plans/060-lorcana-alma-madrigal-family-matriarch-calhoun-courageous-rescuer-and-rolly-chubby-puppy-accept-any-card-instead-of-the.md))
 - [ ] **#61 Lorcana: discard effects ignore the plural "filters" field, so The Queen - Conceited Ruler can discard any character (009-001)** `bug` — 88% ([plan](.roadmap/plans/061-lorcana-discard-effects-ignore-the-plural-filters-field-so-the-queen-conceited-ruler-can-discard-any-character-009-001.md))
-- [ ] **#62 Lorcana: Kenai - Protective Brother only readies the chosen character if damage was removed (007-030)** `bug` — 0% ([plan](.roadmap/plans/062-lorcana-kenai-protective-brother-only-readies-the-chosen-character-if-damage-was-removed-007-030.md))
-- [ ] **#63 Lorcana: declining Prophetic Vision's free play still bottoms the card and swaps lore (013-137)** `bug` — 0% ([plan](.roadmap/plans/063-lorcana-declining-prophetic-vision-s-free-play-still-bottoms-the-card-and-swaps-lore-013-137.md))
+- [ ] **#62 Lorcana: Kenai - Protective Brother only readies the chosen character if damage was removed (007-030)** `bug` — 88% ([plan](.roadmap/plans/062-lorcana-kenai-protective-brother-only-readies-the-chosen-character-if-damage-was-removed-007-030.md))
+- [ ] **#63 Lorcana: declining Prophetic Vision's free play still bottoms the card and swaps lore (013-137)** `bug` — 88% ([plan](.roadmap/plans/063-lorcana-declining-prophetic-vision-s-free-play-still-bottoms-the-card-and-swaps-lore-013-137.md))
 - [ ] **#64 Lorcana: King Candy - Royal Racer lets the opponent decline the banish they must make (007-020)** `bug` — 0% ([plan](.roadmap/plans/064-lorcana-king-candy-royal-racer-lets-the-opponent-decline-the-banish-they-must-make-007-020.md))
 - [ ] **#65 Lorcana: Namaari - Heir of Fang can choose herself for "another chosen character" (004-117)** `bug` — 0% ([plan](.roadmap/plans/065-lorcana-namaari-heir-of-fang-can-choose-herself-for-another-chosen-character-004-117.md))
 - [ ] **#66 Lorcana: Isabela Madrigal - In the Moment and Raya - Guidance Seeker lose their "until the start of your next turn" duration (007-025, 007-186)** `bug` — 0% ([plan](.roadmap/plans/066-lorcana-isabela-madrigal-in-the-moment-and-raya-guidance-seeker-lose-their-until-the-start-of-your-next-turn-duration.md))
