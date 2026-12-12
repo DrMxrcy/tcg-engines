@@ -2,6 +2,7 @@ import { describe, expect, it } from "bun:test";
 import { LorcanaMultiplayerTestEngine, createMockCharacter } from "@tcg/lorcana-engine/testing";
 import { bodyguard } from "../../../helpers/abilities/bodyguard";
 import { meridaWispConjurer } from "./050-merida-wisp-conjurer";
+import { meridaWispConjurerEnchanted } from "./231-merida-wisp-conjurer-enchanted";
 
 const focusedEnergyDraw = createMockCharacter({
   id: "merida-wisp-conjurer-focused-energy-draw",
@@ -172,5 +173,90 @@ describe("Merida - Wisp Conjurer", () => {
 
     expect(testEngine.asPlayerOne().isExerted(bodyguardEntrant)).toBe(true);
     expect(testEngine.asPlayerOne().getCardZone(beckonDraw)).toBe("hand");
+  });
+});
+
+const beckonOpponentAttacker = createMockCharacter({
+  id: "merida-wisp-conjurer-opponent-attacker",
+  name: "Opponent Attacker",
+  cost: 3,
+  strength: 3,
+  willpower: 3,
+});
+
+const beckonRevived = createMockCharacter({
+  id: "merida-wisp-conjurer-revived",
+  name: "Revived",
+  cost: 2,
+  strength: 1,
+  willpower: 1,
+});
+
+const beckonReviver = createMockCharacter({
+  id: "merida-wisp-conjurer-reviver",
+  name: "Reviver",
+  cost: 2,
+  strength: 1,
+  willpower: 1,
+  abilities: [
+    {
+      id: "merida-wisp-conjurer-reviver-1",
+      name: "REVIVE",
+      type: "triggered",
+      text: "When this character is banished, play a character from your discard for free. It enters play exerted.",
+      trigger: { event: "banish", on: "SELF", timing: "when" },
+      effect: {
+        type: "play-card",
+        from: "discard",
+        cardType: "character",
+        cost: "free",
+        entersExerted: true,
+      },
+    },
+  ],
+});
+
+describe("Merida - Wisp Conjurer - BECKON during your turn gate", () => {
+  // CR 6.1.13.1: "During your turn" applies only on its controller's turn.
+  it("does not trigger when another character of yours enters play exerted during an opponent's turn", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        play: [meridaWispConjurer, { card: beckonReviver, exerted: true }],
+        discard: [beckonRevived],
+        deck: 4,
+      },
+      { play: [beckonOpponentAttacker], deck: 3 },
+    );
+
+    expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+    expect(
+      testEngine.asPlayerTwo().challenge(beckonOpponentAttacker, beckonReviver),
+    ).toBeSuccessfulCommand();
+    expect(
+      testEngine.asPlayerOne().resolvePendingByCard(beckonReviver, { targets: [beckonRevived] }),
+    ).toBeSuccessfulCommand();
+
+    // Revived entered play exerted on the opponent's turn
+    expect(testEngine.asPlayerOne().getCardZone(beckonRevived)).toBe("play");
+    expect(testEngine.isExerted(beckonRevived)).toBe(true);
+    expect(testEngine.asPlayerOne().getBagCount()).toBe(0);
+  });
+
+  it("still triggers when another character of yours enters play exerted during your turn", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      play: [meridaWispConjurer],
+      hand: [exertedEntrant],
+      deck: [beckonDraw],
+      inkwell: exertedEntrant.cost,
+    });
+
+    expect(
+      testEngine.asPlayerOne().playCard(exertedEntrant, { resolveOptional: true }),
+    ).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().getBagCount()).toBe(1);
+  });
+
+  it("the Enchanted printing carries the same abilities", () => {
+    expect(meridaWispConjurerEnchanted.abilities).toEqual(meridaWispConjurer.abilities);
   });
 });

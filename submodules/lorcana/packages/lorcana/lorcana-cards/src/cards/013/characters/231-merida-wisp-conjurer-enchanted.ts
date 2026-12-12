@@ -90,6 +90,12 @@ export const meridaWispConjurerEnchanted: CharacterCard = {
           excludeSelf: true,
         },
         timing: "whenever",
+        restrictions: [
+          {
+            type: "during-turn",
+            whose: "your",
+          },
+        ],
       },
       condition: {
         type: "target-query",

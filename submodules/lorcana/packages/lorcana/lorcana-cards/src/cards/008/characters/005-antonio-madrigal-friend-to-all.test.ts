@@ -167,3 +167,18 @@ describe("Antonio Madrigal - Friend to All", () => {
     expect(testEngine.asPlayerOne().getCardZone(searchableCharacter)).toBe("deck");
   });
 });
+
+describe("Antonio Madrigal - Friend to All - during your turn gate", () => {
+  // CR 6.1.13.1 / 6.1.13.6: "Once during your turn" applies only on its controller's turn.
+  // Singing is only possible on your own turn today, so the gate is checked on the card data.
+  it("OF COURSE THEY CAN COME is restricted to your turn and once per turn", () => {
+    const ability = antonioMadrigalFriendToAll.abilities?.find((a) =>
+      a.name?.startsWith("OF COURSE THEY CAN COME"),
+    );
+    expect(ability?.type).toBe("triggered");
+    expect(ability && "trigger" in ability ? ability.trigger.restrictions : undefined).toEqual([
+      { type: "during-turn", whose: "your" },
+      { type: "once-per-turn" },
+    ]);
+  });
+});

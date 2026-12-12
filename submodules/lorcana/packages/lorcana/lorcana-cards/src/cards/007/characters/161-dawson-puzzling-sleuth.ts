@@ -71,6 +71,10 @@ export const dawsonPuzzlingSleuth: CharacterCard = {
         timing: "whenever",
         restrictions: [
           {
+            type: "during-turn",
+            whose: "your",
+          },
+          {
             type: "once-per-turn",
           },
         ],

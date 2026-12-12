@@ -63,6 +63,10 @@ export const antonioMadrigalFriendToAll: CharacterCard = {
         timing: "whenever",
         restrictions: [
           {
+            type: "during-turn",
+            whose: "your",
+          },
+          {
             type: "once-per-turn",
           },
         ],
