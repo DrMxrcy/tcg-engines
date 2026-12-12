@@ -46,24 +46,8 @@ export const moanaOfMotunui: CharacterCard = {
       effect: {
         chooser: "CONTROLLER",
         effect: {
+          // Restrict first: "they" are the other exerted Princesses, which the ready step un-exerts.
           steps: [
-            {
-              type: "ready",
-              target: {
-                selector: "all",
-                count: "all",
-                owner: "you",
-                zones: ["play"],
-                cardTypes: ["character"],
-                filter: [
-                  {
-                    type: "has-classification",
-                    classification: "Princess",
-                  },
-                ],
-                excludeSelf: true,
-              },
-            },
             {
               duration: "this-turn",
               restriction: "cant-quest",
@@ -78,10 +62,33 @@ export const moanaOfMotunui: CharacterCard = {
                     type: "has-classification",
                     classification: "Princess",
                   },
+                  {
+                    type: "exerted",
+                  },
                 ],
                 excludeSelf: true,
               },
               type: "restriction",
+            },
+            {
+              type: "ready",
+              target: {
+                selector: "all",
+                count: "all",
+                owner: "you",
+                zones: ["play"],
+                cardTypes: ["character"],
+                filter: [
+                  {
+                    type: "has-classification",
+                    classification: "Princess",
+                  },
+                  {
+                    type: "exerted",
+                  },
+                ],
+                excludeSelf: true,
+              },
             },
           ],
           type: "sequence",

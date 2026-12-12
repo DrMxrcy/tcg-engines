@@ -102,6 +102,28 @@ describe("Moana - Of Motunui", () => {
       expect(questResult.success).toBe(false);
     });
 
+    it("uses the updated text: an already-ready Princess is not restricted", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+        deck: 2,
+        play: [
+          { card: moanaOfMotunui, isDrying: false },
+          { card: princessAlly, isDrying: false, exerted: true },
+          { card: anotherPrincessAlly, isDrying: false },
+        ],
+      });
+
+      expect(testEngine.asPlayerOne().quest(moanaOfMotunui)).toBeSuccessfulCommand();
+      expect(
+        testEngine.asPlayerOne().resolvePendingByCard(moanaOfMotunui, { resolveOptional: true }),
+      ).toBeSuccessfulCommand();
+
+      expect(testEngine.asPlayerOne().isExerted(princessAlly)).toBe(false);
+      expect(testEngine.hasRestriction(princessAlly, "cant-quest")).toBe(true);
+      expect(testEngine.hasRestriction(anotherPrincessAlly, "cant-quest")).toBe(false);
+      expect(testEngine.asPlayerOne().quest(princessAlly).success).toBe(false);
+      expect(testEngine.asPlayerOne().quest(anotherPrincessAlly)).toBeSuccessfulCommand();
+    });
+
     it("optional — no effect when declined", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
         deck: 2,
