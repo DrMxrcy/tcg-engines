@@ -5,6 +5,7 @@ import {
   createMockCharacter,
 } from "@tcg/lorcana-engine/testing";
 import { stitchExperiment626 } from "./166-stitch-experiment-626";
+import { stitchExperiment626Enchanted } from "./220-stitch-experiment-626-enchanted";
 import { arthurDeterminedSquire } from "./168-arthur-determined-squire";
 import { roquefortLockExpert } from "./172-roquefort-lock-expert";
 
@@ -16,6 +17,16 @@ const nonInkableCharacter = createMockCharacter({
   willpower: 2,
   lore: 1,
   inkable: false,
+});
+
+const inkableCharacter = createMockCharacter({
+  id: "stitch-test-inkable-character",
+  name: "Inkable Character",
+  cost: 2,
+  strength: 2,
+  willpower: 2,
+  lore: 1,
+  inkable: true,
 });
 
 describe("Stitch - Experiment 626", () => {
@@ -168,5 +179,32 @@ describe("Stitch - Experiment 626", () => {
       // The engine should either not show the ability or reject the attempt
       expect(testEngine.asPlayerOne().getBagCount()).toBe(0);
     });
+
+    for (const printing of [stitchExperiment626, stitchExperiment626Enchanted]) {
+      it(`${printing.id}: refuses a card without {IW} even when an inkable card is also in hand`, () => {
+        const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+          {
+            hand: [nonInkableCharacter, inkableCharacter],
+            discard: [printing],
+            deck: 5,
+          },
+          {
+            deck: 5,
+          },
+        );
+
+        expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+        expect(testEngine.asPlayerTwo().passTurn()).toBeSuccessfulCommand();
+        expect(testEngine.asPlayerOne().getBagCount()).toBeGreaterThanOrEqual(1);
+
+        testEngine.asPlayerOne().resolvePendingByCard(printing, {
+          resolveOptional: true,
+          targets: [nonInkableCharacter],
+        });
+
+        expect(testEngine.asPlayerOne().getCardZone(nonInkableCharacter)).toBe("hand");
+        expect(testEngine.asPlayerOne().getCardZone(printing)).toBe("discard");
+      });
+    }
   });
 });
