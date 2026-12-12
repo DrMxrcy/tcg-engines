@@ -54,6 +54,11 @@ export const ursulasLairEyeOfTheStormP1Promo: LocationCard = {
       trigger: {
         event: "banish",
         on: "CHARACTERS_HERE",
+        restrictions: [
+          {
+            type: "in-challenge",
+          },
+        ],
         timing: "whenever",
       },
       effect: {
