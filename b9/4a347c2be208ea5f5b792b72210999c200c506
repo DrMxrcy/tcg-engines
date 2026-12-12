@@ -1,0 +1,33 @@
+.roadmap/plans/065-lorcana-namaari-heir-of-fang-can-choose-herself-for-another-chosen-character-004-117.md
+  s_974bba26ab7d92::t_8f5eaf7ef7bfdd 32-33
+  s_974bba26ab7d92::t_55794c80ec30b1 14-16,19-20,25
+  s_974bba26ab7d92::t_ba520a06f02f1d 54-55
+  s_974bba26ab7d92::t_fc51c9d6357ed4 56-57
+  s_974bba26ab7d92::t_f14a305faaa51b 61-64
+  s_974bba26ab7d92::t_76930ad9803b72 6,28-29
+  s_974bba26ab7d92::t_f72e335e77b5cf 58-59
+  s_974bba26ab7d92::t_04ab41356710d2 30-31
+  s_974bba26ab7d92::t_907b93fe414546 52-53
+.roadmap/config.json
+  s_974bba26ab7d92::t_76930ad9803b72 826
+.roadmap/plans/066-lorcana-isabela-madrigal-in-the-moment-and-raya-guidance-seeker-lose-their-until-the-start-of-your-next-turn-duration.md
+  s_974bba26ab7d92::t_8b7b4a6d11515f 14-16,19-20,25
+ROADMAP.md
+  s_974bba26ab7d92::t_f72e335e77b5cf 22,32
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b94a347c2be208ea5f5b792b72210999c200c506",
+  "prompts": {},
+  "sessions": {
+    "s_974bba26ab7d92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d62bc4a-e629-4e66-b92e-e28a60805a0d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
