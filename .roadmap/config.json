@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "0.1.2",
-  "nextId": 90,
+  "nextId": 91,
   "items": [
     {
       "id": 1,
@@ -806,6 +806,16 @@
       "version": "0.1.2",
       "file": "plans/089-follow-up-track-upstream-intake-of-236-237-and-238-so-the-app-can-return-its-pin-to-an-upstream-commit-remaining-steps.md",
       "followUpOf": 15
+    },
+    {
+      "id": 90,
+      "slug": "lorcana-cache-the-static-effect-registry-so-bot-sims-skip-rebuilding-it-each-move-app-1323-1326",
+      "title": "Lorcana: cache the static-effect registry so bot sims skip rebuilding it each move (app #1323, #1326)",
+      "type": "feature",
+      "version": "0.1.2",
+      "file": "plans/090-lorcana-cache-the-static-effect-registry-so-bot-sims-skip-rebuilding-it-each-move-app-1323-1326.md",
+      "note": "Asked by the app (project-ink #1323 nightly sim corpus, #1326 chat gauntlet), 2026-12-12. FEAT-88 profiling on hp: buildStaticEffectRegistry is rebuilt on every rules evaluation, about 15-20% of per-move time in bot-vs-bot games. Cache it per state and invalidate on any change to cards in play or active effects. Shared rules code: needs an exact-equivalence gate (audit repro suite plus the 1,200-game seeded fuzz with identical per-seed outcomes before and after) and a benchmark showing the gain. Lands on ink/app.",
+      "audience": "internal"
     }
   ],
   "settings": {
