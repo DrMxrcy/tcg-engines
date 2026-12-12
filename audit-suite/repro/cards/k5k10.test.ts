@@ -7,6 +7,7 @@ import { kingCandyRoyalRacer } from "../../007/characters/020-king-candy-royal-r
 import { rollyChubbyPuppy } from "../../008/characters/026-rolly-chubby-puppy";
 
 const madrigal = createMockCharacter({ id: "k5-mad", name: "MadrigalMock", cost: 1, classifications: ["Storyborn", "Madrigal"] });
+const madrigal2 = createMockCharacter({ id: "k5-mad2", name: "MadrigalMock2", cost: 1, classifications: ["Storyborn", "Madrigal"] });
 const nonMad1 = createMockCharacter({ id: "k5-non1", name: "NonMad1", cost: 1 });
 const nonMad2 = createMockCharacter({ id: "k5-non2", name: "NonMad2", cost: 1 });
 const racer = createMockCharacter({ id: "k6-racer", name: "RacerMock", cost: 1, classifications: ["Storyborn", "Racer"] });
@@ -19,37 +20,39 @@ const actionCard = createMockAction({ id: "k10-act", name: "ActionMock", cost: 1
 const charCard = createMockCharacter({ id: "k10-char", name: "CharMock", cost: 1 });
 
 describe("K5 alma", () => {
-  it("K5a: search prompt only offers Madrigal; chosen goes on top of deck, not hand", () => {
-    const g = LorcanaMultiplayerTestEngine.createWithFixture({ hand: [almaMadrigalFamilyMatriarch], inkwell: 3, deck: [nonMad1, madrigal, nonMad2] });
+  // Two Madrigals in the deck so the search needs a choice: with exactly one legal card the engine auto-picks it (as every search does).
+  const almaGame = () => {
+    const g = LorcanaMultiplayerTestEngine.createWithFixture({ hand: [almaMadrigalFamilyMatriarch], inkwell: 3, deck: [nonMad1, madrigal, nonMad2, madrigal2] });
     expect(g.asPlayerOne().playCard(almaMadrigalFamilyMatriarch)).toBeSuccessfulCommand();
     expect(g.asPlayerOne().getBagCount()).toBe(1); // control
     expect(g.asPlayerOne().resolvePendingByCard(almaMadrigalFamilyMatriarch, { resolveOptional: true })).toBeSuccessfulCommand();
+    return g;
+  };
+  it("K5a: search prompt only offers Madrigal; chosen goes on top of deck, not hand", () => {
+    const g = almaGame();
     const pend: any[] = g.asPlayerOne().getPendingEffects();
-    console.log("K5a pending", JSON.stringify(pend.map((p) => p.selectionContext ?? p.payload?.selectionContext)).slice(0, 1500));
     const idOfDeck = (c: any) => g.findCardInstanceId(c, "deck", "player_one");
-    console.log("K5a ids nonMad1/mad/nonMad2", idOfDeck(nonMad1), idOfDeck(madrigal), idOfDeck(nonMad2));
     const sc = pend[0]?.selectionContext ?? pend[0]?.payload?.selectionContext;
     const cands: string[] = sc?.cardCandidateIds ?? [];
+    console.log("K5a candidates", JSON.stringify(cands), "mad/mad2", idOfDeck(madrigal), idOfDeck(madrigal2));
     expect(cands.length).toBeGreaterThan(0); // control: a search prompt exists
-    expect([...cands].sort()).toEqual([idOfDeck(madrigal)]);
+    expect([...cands].sort()).toEqual([idOfDeck(madrigal), idOfDeck(madrigal2)].sort());
   });
   it("K5b: choose Madrigal => ends up on top of deck, hand stays empty", () => {
-    const g = LorcanaMultiplayerTestEngine.createWithFixture({ hand: [almaMadrigalFamilyMatriarch], inkwell: 3, deck: [nonMad1, madrigal, nonMad2] });
-    expect(g.asPlayerOne().playCard(almaMadrigalFamilyMatriarch)).toBeSuccessfulCommand();
-    expect(g.asPlayerOne().resolvePendingByCard(almaMadrigalFamilyMatriarch, { resolveOptional: true })).toBeSuccessfulCommand();
-    const r = g.asPlayerOne().respondWith(madrigal);
-    console.log("K5b respond", JSON.stringify(r), "hand", g.asPlayerOne().getZonesCardCount().hand, "mad zone", g.asPlayerOne().getCardZone(madrigal));
-    expect(r.success).toBe(true); // control
+    const g = almaGame();
+    const chosenId = g.findCardInstanceId(madrigal, "deck", "player_one");
+    expect(g.asPlayerOne().respondWith(madrigal)).toBeSuccessfulCommand();
     expect(g.asPlayerOne().getCardZone(madrigal)).toBe("deck");
+    expect(g.getCardInstanceIdsInZone("deck", "player_one").at(-1)).toBe(chosenId); // top of deck after the shuffle
     expect(g.asPlayerOne().getZonesCardCount().hand).toBe(0);
+    expect(g.asPlayerOne().getZonesCardCount().deck).toBe(4);
   });
   it("K5c: a non-Madrigal cannot be chosen", () => {
-    const g = LorcanaMultiplayerTestEngine.createWithFixture({ hand: [almaMadrigalFamilyMatriarch], inkwell: 3, deck: [nonMad1, madrigal, nonMad2] });
-    expect(g.asPlayerOne().playCard(almaMadrigalFamilyMatriarch)).toBeSuccessfulCommand();
-    expect(g.asPlayerOne().resolvePendingByCard(almaMadrigalFamilyMatriarch, { resolveOptional: true })).toBeSuccessfulCommand();
+    const g = almaGame();
     const r = g.asPlayerOne().respondWith(nonMad1);
     console.log("K5c respond nonMad", JSON.stringify(r), "zone", g.asPlayerOne().getCardZone(nonMad1));
     expect(g.asPlayerOne().getCardZone(nonMad1)).not.toBe("hand");
+    expect(g.asPlayerOne().getZonesCardCount().hand).toBe(0);
   });
 });
 
@@ -96,10 +99,17 @@ describe("K9 king candy", () => {
     const pend: any[] = g.asPlayerTwo().getPendingEffects();
     console.log("K9 bag resolve", JSON.stringify(r1), "pendP2", JSON.stringify(pend.map((p) => [p.type, p.selectionContext?.kind, p.selectionContext?.cardCandidateIds])));
     expect(pend.length).toBe(1); // control: opponent is prompted
+    // The banish is mandatory (a target selection, not a "may"): declining is refused and the choice stays pending.
     const r2 = g.asPlayerTwo().resolveNextPending({ resolveOptional: false });
-    const banished = [g.asPlayerTwo().getCardZone(oppA), g.asPlayerTwo().getCardZone(oppB)].filter((z) => z === "discard").length;
-    console.log("K9 decline", JSON.stringify(r2), "oppA/oppB zones", g.asPlayerTwo().getCardZone(oppA), g.asPlayerTwo().getCardZone(oppB), "banished", banished);
-    expect(banished).toBe(1);
+    console.log("K9 decline", JSON.stringify(r2), "oppA/oppB zones", g.asPlayerTwo().getCardZone(oppA), g.asPlayerTwo().getCardZone(oppB));
+    expect(r2.success).toBe(false);
+    expect(g.asPlayerTwo().getPendingEffects().length).toBe(1);
+    expect(g.asPlayerTwo().getCardZone(oppA)).toBe("play");
+    expect(g.asPlayerTwo().getCardZone(oppB)).toBe("play");
+    // Resolving it with a chosen target banishes exactly that character.
+    expect(g.asPlayerTwo().resolveNextPending({ targets: [oppB] })).toBeSuccessfulCommand();
+    expect(g.asPlayerTwo().getCardZone(oppB)).toBe("discard");
+    expect(g.asPlayerTwo().getCardZone(oppA)).toBe("play");
   });
 });
 
