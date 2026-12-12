@@ -20,7 +20,8 @@ type SweepCtx = Pick<PlayCardExecutionContext, "G" | "playerId" | "framework" | 
 
 /**
  * Banish characters/locations in play whose damage is greater than or equal to
- * **effective** (printed + modifiers + static layers) Willpower.
+ * **effective** (printed + modifiers + static layers) Willpower (§1.8.1.4). A card
+ * with no damage is banished too once its Willpower is 0 or less (0 >= 0).
  *
  * Used after board changes that alter static stat layers without dealing new damage
  * (e.g. a +{W} aura source leaves play). Repeats until stable to handle cascades.
@@ -51,7 +52,12 @@ export function sweepLethalDamageInPlay(
         }
         const meta = ctx.cards.require(cardId).meta ?? {};
         const damage = Number(meta.damage ?? 0);
-        if (!Number.isFinite(damage) || damage <= 0) {
+        if (!Number.isFinite(damage) || damage < 0) {
+          continue;
+        }
+        // An undamaged card can only meet §1.8.1.4 at 0 or less Willpower; skip
+        // definitions without a printed Willpower so missing data never banishes.
+        if (damage === 0 && typeof def.willpower !== "number") {
           continue;
         }
         const effective = getEffectiveWillpower(def, derivedState, cardId, getDef, registry);
