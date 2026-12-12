@@ -3,7 +3,7 @@ id: 88
 title: Lorcana: headless sim speedups for the app's CPU sim corpus (#1323) and swap gauntlet (#1326): headless option, reusable match template, per-game telemetry summary
 type: feature
 version: 0.1.1
-status: planned
+status: active
 created: 2026-12-12
 ---
 
@@ -34,7 +34,8 @@ created: 2026-12-12
 - **Fails if:** any rules outcome or default behaviour of an existing API changes, or the fuzz gate shows a game that plays out differently from `a95906d9b`
 
 ## 🚶 Step-by-Step Checklist
-- [ ] Step 1: Measure on hp at a95906d9b where per-game and per-move time goes (game setup: catalog, static resources, engine init, pre-game; per move: execute, derived rebuilds, projections, patches, debug summary) and settle the telemetry semantics -> target: ruling with numbers
+- [x] Step 1: Measure on hp at a95906d9b where per-game and per-move time goes (game setup: catalog, static resources, engine init, pre-game; per move: execute, derived rebuilds, projections, patches, debug summary) and settle the telemetry semantics -> target: ruling with numbers
+  > evidence: hp --cpus 1 real cards: setup ~7ms/game (chooseFirstPlayer 4.7), bot game random 1.76s/strategy 3.3s, goldfish 50x to T10 ~20s; headless prototype A/B n=30 -14% goldfish / -8.6% full game, outcomes identical; profile: processCommand 50-70%, getTurnNumber judge projection 6.8% (2026-12-12) (2026-12-12)
 - [ ] Step 2: Headless option with a seeded equality test against the normal path -> target: lorcana-engine-base.ts, lorcana-server.ts
 - [ ] Step 3: Reusable match template with per-seed equality tests against fresh games -> target: automation/headless-match.ts, engine-initialization.ts
 - [ ] Step 4: Per-game telemetry summary from the headless runner with a reference test -> target: automation/headless-match.ts, fast-rollout.ts
@@ -43,3 +44,4 @@ created: 2026-12-12
 
 ## ⚖️ Rulings
 - **Ruling (2026-12-12, owner):** Owner asked on 2026-12-12 for this app request to ship with v0.1.1. Base on the app stack ink/app-stack-2026-12-11 a95906d9b (fastRollout exists only there), fork-only like FEAT-82; no upstream PR.
+- **Ruling (2026-12-12, owner):** Step 1 design (from hp measurements, --cpus 1, real cards): (1) headless = opt-in `headless: true` on LorcanaEngineInit that skips packet animations, recordMoveTransition (no undo/turn-start checkpoints) and state broadcast; getTurnNumber/getWinner read ctx.status directly instead of building a judge projection (same values, done for all callers). Measured ceiling -8..-14%; rules work (processCommand 50-70%) dominates. (2) Template: createLorcanaMatchTemplate holds the catalog, cardsMaps and immutable static resources and wires staticResources injection through LorcanaEngineInit/ServerEngine/MatchRuntime; per-game engine saving is small (~0.3-1.2 ms of ~7 ms setup), main value is the app skipping its own hydration. (3) Telemetry via an opt-in game-event sink on MatchRuntime.publishGameEvents (cardsDrawn/CARDS_DRAWN, cardPlayed, cardInked, turnPassed, GAME_ENDED) plus state reads at turn change; semantics as in the plan blueprint, inkStallTurns = own turns that ended with no ink while an inkable card was in hand. Out of scope here: memoizing buildStaticEffectRegistry per (stateID, staticEffectsVersion) (largest win, ~15-20%, but shared rules cache: separate item).
