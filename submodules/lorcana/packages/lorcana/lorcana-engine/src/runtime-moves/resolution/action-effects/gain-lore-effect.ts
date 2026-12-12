@@ -5,9 +5,7 @@ import type { CardPlayedPayload } from "../../../types/index";
 import type { PlayCardExecutionContext } from "./types";
 import { resolveCurrentTurnPlayerId } from "../../../targeting/runtime";
 import { emitTriggeredLorcanaEvent } from "../../effects/triggered-abilities";
-import { hasOpponentStaticPlayRestriction } from "../../rules/static-ability-utils";
-import { hasTemporaryPlayerRestriction } from "../../effects/temporary-effects";
-import { getOrBuildMoveRegistry } from "../../rules/move-registry-cache";
+import { isPlayerBlockedFromGainingLore } from "../../rules/lore-gain-restriction";
 
 type ResolvedGainLoreEffectInput = {
   gainAmount?: number;
@@ -65,32 +63,6 @@ function resolveGainLoreTargetPlayerIds(
     default:
       return [];
   }
-}
-
-function isPlayerBlockedFromGainingLore(
-  ctx: PlayCardExecutionContext,
-  playerId: PlayerId,
-): boolean {
-  const currentTurn = ctx.framework.state.status.turn ?? 1;
-  if (
-    hasTemporaryPlayerRestriction(
-      ctx.G.temporaryPlayerRestrictions,
-      playerId,
-      currentTurn,
-      "cant-gain-lore",
-    )
-  ) {
-    return true;
-  }
-
-  const registry = getOrBuildMoveRegistry(ctx);
-
-  return hasOpponentStaticPlayRestriction({
-    state: ctx.framework.state,
-    playerId,
-    restriction: "cant-gain-lore",
-    registry,
-  });
 }
 
 export function resolveGainLoreEffect(

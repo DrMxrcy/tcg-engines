@@ -1097,6 +1097,26 @@ export function buildStaticEffectRegistry(
           } = restrictionEffect;
 
           if (isPlayerTarget(restrictionTarget)) {
+            // Player-targeted restrictions carry their condition on the effect
+            // itself (e.g. Peter Pan - Never Land Prankster: "While this character
+            // is exerted, ... unless one of their characters has challenged this
+            // turn"). It describes the source, so evaluate it against the source.
+            if (
+              effectCondition !== undefined &&
+              !evaluateStaticCondition({
+                condition: effectCondition as Parameters<
+                  typeof evaluateStaticCondition
+                >[0]["condition"],
+                state: flatState,
+                controllerId,
+                sourceId,
+                getDefinitionByInstanceId,
+                getCardStrengthByInstanceId: getRegistryStrength,
+                getCardWillpowerByInstanceId: getRegistryWillpower,
+              })
+            ) {
+              continue;
+            }
             // CONTROLLER — applies to source's controller
             if (restrictionTarget === "CONTROLLER" || restrictionTarget === "YOU") {
               if (controllerId) {
