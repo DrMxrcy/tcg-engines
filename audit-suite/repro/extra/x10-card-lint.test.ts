@@ -158,22 +158,25 @@ describe("X10-5 Bruno Out of the Shadows: granted 'you may return this card to y
   const grant = (g: any) => {
     expect(g.asPlayerOne().playCard(brunoMadrigalOutOfTheShadows)).toBeSuccessfulCommand();
     expect(g.asPlayerOne().resolvePendingByCard(brunoMadrigalOutOfTheShadows, { targets: [ally] })).toBeSuccessfulCommand();
-    expect(g.hasGrantedAbility(ally, "return-to-hand-when-banished")).toBe(true); // control
+    expect(g.hasGrantedAbility(ally, "may-return-to-hand-when-banished")).toBe(true); // control
   };
   it("CONTROL: banished in a challenge -> card is in hand", () => {
     const g = mk(); grant(g);
     expect(g.asPlayerOne().challenge(ally, big)).toBeSuccessfulCommand();
+    expect(g.asPlayerOne().getCardZone(ally)).toBe("discard"); // the "may" waits for the answer
+    expect(g.asPlayerOne().getBagCount()).toBe(1);
+    expect(g.asPlayerOne().resolvePendingByCard(ally, { resolveOptional: true })).toBeSuccessfulCommand();
     expect(g.asPlayerOne().getCardZone(ally)).toBe("hand");
   });
   it("the return is optional: a prompt exists and declining leaves the card in the discard", () => {
     const g = mk(); grant(g);
-    const hadBefore = g.asPlayerOne().getBagCount() + g.asPlayerOne().getPendingEffects().length;
+    expect(g.asPlayerOne().getBagCount()).toBe(0); // control
     expect(g.asPlayerOne().challenge(ally, big)).toBeSuccessfulCommand();
-    const zone = g.asPlayerOne().getCardZone(ally);
-    const queued = g.asPlayerOne().getBagCount() + g.asPlayerOne().getPendingEffects().length;
-    L("BRUNO zone right after challenge", zone, "queued", queued, "queuedBefore", hadBefore);
-    if (queued > 0) g.asPlayerOne().resolveNextBag({ resolveOptional: false });
-    L("BRUNO zone after decline attempt", g.asPlayerOne().getCardZone(ally));
+    L("BRUNO zone right after challenge", g.asPlayerOne().getCardZone(ally), "bag", g.asPlayerOne().getBagCount());
+    expect(g.asPlayerOne().getCardZone(ally)).toBe("discard");
+    expect(g.asPlayerOne().getBagCount()).toBe(1); // the optional prompt exists
+    expect(g.asPlayerOne().resolvePendingByCard(ally, { resolveOptional: false })).toBeSuccessfulCommand();
+    expect(g.asPlayerOne().getBagCount()).toBe(0);
     expect(g.asPlayerOne().getCardZone(ally)).toBe("discard");
   });
 });
