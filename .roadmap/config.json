@@ -823,7 +823,7 @@
     "gitTagOnRelease": false,
     "requireAcceptance": true
   },
-  "last_seen_sha": "a94286725cc91787abce70c36fdf9c07e83b8aa6",
+  "last_seen_sha": "f3ef12378a36261404eca24a1ce350a2899c6d5e",
   "versionDates": {
     "0.1.1": "2026-12-12",
     "0.1.0": "2026-12-12"
