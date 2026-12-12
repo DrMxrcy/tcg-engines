@@ -1,0 +1,22 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/rules/challenge-rules.ts
+  s_974bba26ab7d92::t_9085bb2bb57766 384-386,388-389
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/007/actions/201-restoring-atlantis.test.ts
+  s_974bba26ab7d92::t_29bb6ac45028e3 2-6,10-25,63-85,89-108,112
+  s_974bba26ab7d92::t_c83380d819e00f 86-88,109-111
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "80b4a1eda65a61d67cfcb0f5605238b47e4c77ba",
+  "prompts": {},
+  "sessions": {
+    "s_974bba26ab7d92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d62bc4a-e629-4e66-b92e-e28a60805a0d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
