@@ -1,0 +1,22 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/007/characters/020-king-candy-royal-racer.test.ts
+  s_974bba26ab7d92::t_e16cf47dfac168 108-132,147-148
+  s_974bba26ab7d92::t_4057bd9d3b71c7 133-146
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/007/characters/020-king-candy-royal-racer.ts
+  s_974bba26ab7d92::t_ac72022ea465e8 49-56
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "41f387b468aa147f6e8e9f815d8e2f12a73943f0",
+  "prompts": {},
+  "sessions": {
+    "s_974bba26ab7d92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d62bc4a-e629-4e66-b92e-e28a60805a0d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
