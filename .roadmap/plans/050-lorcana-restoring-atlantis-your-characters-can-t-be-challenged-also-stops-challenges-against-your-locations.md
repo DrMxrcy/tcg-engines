@@ -3,7 +3,7 @@ id: 50
 title: Lorcana: Restoring Atlantis ("your characters can't be challenged") also stops challenges against your locations
 type: bug
 version: 0.1.1
-status: planned
+status: active
 created: 2026-12-09
 ---
 
@@ -11,23 +11,26 @@ created: 2026-12-09
 > Type: bug · Target: v0.1.1
 
 ## 🔍 Symptom & Reproduction
-- **Observed:**
-- **Expected:**
-- **Repro steps:**
+- **Observed:** Restoring Atlantis ("Your characters can't be challenged until the start of your next turn") also stops challenges against your locations.
+- **Expected:** Printed text and CR 6.4.2.1 example: only characters are protected; CR 4.6.8 characters can challenge locations.
+- **Repro steps:** Audit `repro/moves/m2.test.ts`; `007/actions/201-restoring-atlantis.test.ts`.
 
 ## 🩺 Root Cause
-- **Culprit:**
-- **Why:**
+- **Culprit:** `runtime-moves/rules/challenge-rules.ts` cantBeChallenged (~381).
+- **Why:** The player-level restriction was checked for every defender the player owns, locations included.
 
 ## ✅ Acceptance
 - **Passes when:** the repro steps above no longer reproduce the symptom
 - **Passes when:** the regression test fails on the old code and passes on the fix
-- **Fails if:** <previously green test or adjacent behavior breaks>
+- **Fails if:** characters lose the protection, or a previously green test fails
 
 ## 🛠️ Checklist
-- [ ] Step 1: Write a reproduction test
-- [ ] Step 2: Apply the fix
-- [ ] Step 3: Verify suite is green## 🎯 Target Scope & Boundaries
+- [x] Step 1: Write a reproduction test
+  > evidence: Restoring Atlantis tests on 6de59de1: 2 pass 1 fail (canChallenge location Expected true Received false) (2026-12-11)
+- [x] Step 2: Apply the fix
+  > evidence: fix/lorcana-restoring-atlantis-characters-only b928504fd: Restoring Atlantis 3 pass; 26 cant-be-challenged card files 84 pass; engine challenge 10 pass; tsc 0/0; vp fmt --check 0; review: parent self-review of the 5-line diff (spec + quality), no independent verifier (2026-12-11)
+- [x] Step 3: Verify suite is green## 🎯 Target Scope & Boundaries
+  > evidence: hp on 6de59de1+fix: engine 1371 pass / 2 fail, cards 10539 / 36 vs upstream 1371/2, 10537/36: 0 new failures (2026-12-11)
 - **Core objective:** CR 6.4.2.1 names this card: it covers characters, including ones played later; CR 4.6.8 locations can be challenged. The player-wide cant-be-challenged restriction is applied to every defender type.
 - **Out of scope:** other cards or rules than named here unless the same root cause covers them (list those in a ruling); the app; anything sent upstream without the owner's OK.
 - **Found by:** the 2026-12-09 engine audit (CHORE-37), evidence in `.roadmap/notes/audit-2026-12-09/README.md`.
@@ -45,8 +48,16 @@ created: 2026-12-09
 - **Fails if:** any other card changes behaviour without being listed in a ruling, or a public export the app imports changes shape
 
 ## 🚶 Step-by-Step Checklist
-- [ ] Step 1: Re-run the repro on the current stack and confirm it still fails for the stated reason -> target: hp run, ruling
-- [ ] Step 2: Find the root cause and census every card sharing it -> target: ruling on this item
-- [ ] Step 3: Fix on `fix/lorcana-restoring-atlantis-characters-only`; move the repro into the card's or engine's own test file -> target: engine/card files
-- [ ] Step 4: Full card + engine suites and check-types on hp; record before/after counts -> target: suite run
+- [x] Step 1: Re-run the repro on the current stack and confirm it still fails for the stated reason -> target: hp run, ruling
+  > evidence: audit-suite repro on 78dab91a0 and 7c66366eb: m2 KNOWN-FAIL BUG-50 (2026-12-11)
+- [x] Step 2: Find the root cause and census every card sharing it -> target: ruling on this item
+  > evidence: ruling 2026-12-11: player-level cant-be-challenged applied to locations; only Restoring Atlantis (+Enchanted) uses the player restriction (2026-12-11)
+- [x] Step 3: Fix on `fix/lorcana-restoring-atlantis-characters-only`; move the repro into the card's or engine's own test file -> target: engine/card files
+  > evidence: fix/lorcana-restoring-atlantis-characters-only b928504fd: Restoring Atlantis 3 pass; 26 cant-be-challenged card files 84 pass; engine challenge 10 pass; tsc 0/0; vp fmt --check 0; review: parent self-review of the 5-line diff (spec + quality), no independent verifier (2026-12-11)
+- [x] Step 4: Full card + engine suites and check-types on hp; record before/after counts -> target: suite run
+  > evidence: hp on 6de59de1+fix: engine 1371 pass / 2 fail, cards 10539 / 36 vs upstream 1371/2, 10537/36: 0 new failures (2026-12-11)
 - [ ] Step 5: Cherry-pick (-x) onto the app stack and add to the next app handoff note -> target: `.roadmap/notes/`
+
+## ⚖️ Rulings
+
+- **Ruling (2026-12-11, agent):** Root cause: challenge-rules cantBeChallenged applied the player-level "can't be challenged" restriction to every defender, locations included. Fix: the player-level check applies to characters only. Only Restoring Atlantis and its Enchanted print create that restriction; Winterspell and the 29 card-level/static users are unchanged. Open (not this item): automation/planner.ts isDefenderUnchallengeableForAttacker does not read temporaryPlayerRestrictions, so the bot may propose a challenge the engine refuses.
