@@ -97,6 +97,49 @@ describe("Namaari - Heir of Fang", () => {
       expect(testEngine.asPlayerOne().getDamage(otherTarget)).toBe(0);
     });
 
+    it("cannot choose Namaari herself as 'another chosen character' (CR 6.1.6), but can choose the challenged character", () => {
+      const ally = createMockCharacter({
+        id: "namaari-test-ally",
+        name: "Ally",
+        cost: 2,
+        strength: 1,
+        willpower: 10,
+      });
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          play: [{ card: namaariHeirOfFang, isDrying: false }, { card: ally }],
+          deck: 1,
+        },
+        {
+          play: [{ card: defender, exerted: true }, { card: otherTarget }],
+          deck: 1,
+        },
+      );
+
+      expect(
+        testEngine.asPlayerOne().challenge(namaariHeirOfFang, defender),
+      ).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerOne().getBagCount()).toBe(1);
+      expect(
+        testEngine.asPlayerOne().resolveNextBag({ resolveOptional: true }),
+      ).toBeSuccessfulCommand();
+
+      const selectionContext = testEngine.asPlayerOne().getPendingEffects()[0]?.selectionContext;
+      expect(selectionContext?.kind).toBe("target-selection");
+      if (selectionContext?.kind !== "target-selection") {
+        throw new Error("Expected TWO-WEAPON FIGHTING to publish a target-selection prompt");
+      }
+      const candidates = selectionContext.cardCandidateIds;
+      const id = (card: typeof defender, owner: typeof PLAYER_ONE) =>
+        testEngine.findCardInstanceId(card, "play", owner);
+
+      expect(candidates).not.toContain(id(namaariHeirOfFang, PLAYER_ONE));
+      expect(candidates).toContain(id(ally, PLAYER_ONE));
+      expect(candidates).toContain(id(defender, PLAYER_TWO));
+      expect(candidates).toContain(id(otherTarget, PLAYER_TWO));
+      expect(candidates).toHaveLength(3);
+    });
+
     it("does NOT trigger during opponent's turn", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
         {

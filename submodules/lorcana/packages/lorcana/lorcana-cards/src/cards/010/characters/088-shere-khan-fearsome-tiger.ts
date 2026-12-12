@@ -65,6 +65,7 @@ export const shereKhanFearsomeTiger: CharacterCard = {
                 owner: "any",
                 zones: ["play"],
                 cardTypes: ["character"],
+                excludeSelf: true,
               },
               type: "put-damage",
             },
