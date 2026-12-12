@@ -44,10 +44,34 @@ export const chernabogCreatureOfTheNight: CharacterCard = {
   abilities: [
     {
       effect: {
-        duration: "until-start-of-next-turn",
-        restriction: "cant-ready",
-        target: "SELF",
-        type: "restriction",
+        type: "sequence",
+        effects: [
+          {
+            type: "exert",
+            chosenBy: "opponent",
+            target: {
+              selector: "chosen",
+              count: 1,
+              owner: "opponent",
+              cardTypes: ["character"],
+              zones: ["play"],
+              filter: [
+                {
+                  type: "status",
+                  status: "ready",
+                },
+              ],
+            },
+          },
+          {
+            type: "restriction",
+            restriction: "cant-ready",
+            duration: "their-next-turn",
+            target: {
+              ref: "selected-all",
+            },
+          },
+        ],
       },
       id: "1x1-1",
       name: "MIDNIGHT REVEL",

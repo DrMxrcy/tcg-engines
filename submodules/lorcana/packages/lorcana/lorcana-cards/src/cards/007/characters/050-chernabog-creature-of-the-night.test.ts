@@ -1,95 +1,131 @@
-// LEGACY IMPLEMENTATION: FOR REFERENCE ONLY. AFTER MIGRATION REMOVE THIS!
-// /**
-//  * @jest-environment node
-//  */
-//
-// Import { describe, expect, it } from "@jest/globals";
-// Import { chernabogCreatureOfTheNight } from "@lorcanito/lorcana-engine/cards/007/index";
-// Import {
-//   ArchimedesResourcefulOwl,
-//   DeweyLovableShowoff,
-// } from "@lorcanito/lorcana-engine/cards/008";
-// Import { cardEffectTargetPredicate } from "@lorcanito/lorcana-engine/effects/effectTargets";
-// Import { TestEngine } from "@lorcanito/lorcana-engine/rules/testEngine";
-//
-// Describe("Chernabog - Creature of the Night", () => {
-//   It("MIDNIGHT FESTIVITIES When you play this character, each opponent chooses one of their readied characters and exhausts it. Characters exhausted this way do not ready at the start of their next turn.", async () => {
-//     Const testEngine = new TestEngine(
-//       {
-//         Inkwell: chernabogCreatureOfTheNight.cost,
-//         Hand: [chernabogCreatureOfTheNight],
-//       },
-//       {
-//         Play: [deweyLovableShowoff],
-//       },
-//     );
-//
-//     Const target = testEngine.getCardModel(deweyLovableShowoff);
-//     Expect(target.exerted).toBe(false);
-//
-//     Await testEngine.playCard(chernabogCreatureOfTheNight);
-//
-//     TestEngine.changeActivePlayer("player_two");
-//     Await testEngine.resolveTopOfStack({ targets: [target] });
-//
-//     // Character should be exerted
-//     Expect(target.exerted).toBe(true);
-//   });
-//
-//   It("should only allow opponent to choose ready characters, not already exerted ones", async () => {
-//     // Arrange: Set up game where opponent has both ready and exerted characters
-//     Const testEngine = new TestEngine(
-//       {
-//         Inkwell: chernabogCreatureOfTheNight.cost,
-//         Hand: [chernabogCreatureOfTheNight],
-//       },
-//       {
-//         Play: [deweyLovableShowoff, archimedesResourcefulOwl],
-//       },
-//     );
-//
-//     Const readyCharacter = testEngine.getCardModel(deweyLovableShowoff);
-//     Const exertedCharacter = testEngine.getCardModel(archimedesResourcefulOwl);
-//
-//     // Exert one character before playing Chernabog
-//     ExertedCharacter.exert();
-//     Expect(readyCharacter.exerted).toBe(false);
-//     Expect(exertedCharacter.exerted).toBe(true);
-//
-//     // Act: Play Chernabog
-//     Await testEngine.playCard(chernabogCreatureOfTheNight);
-//
-//     // Switch to opponent's perspective
-//     TestEngine.changeActivePlayer("player_two");
-//
-//     // Verify that the stack layer has the ready filter in its target
-//     Const topLayer = testEngine.store.stackLayerStore.topLayer;
-//     Expect(topLayer).toBeTruthy();
-//
-//     // Check that the exert effect has the ready filter
-//     Const effects = topLayer?.ability.effects || [];
-//     Const exertEffect = effects.find((e) => e.type === "exert");
-//     Expect(exertEffect).toBeTruthy();
-//
-//     If (
-//       ExertEffect &&
-//       "target" in exertEffect &&
-//       CardEffectTargetPredicate(exertEffect.target)
-//     ) {
-//       Const targetFilters = exertEffect.target.filters || [];
-//       Const hasReadyFilter = targetFilters.some(
-//         (filter) => filter.filter === "status" && filter.value === "ready",
-//       );
-//       Expect(hasReadyFilter).toBe(true);
-//     }
-//
-//     // Resolve with the ready character (this should work)
-//     Await testEngine.resolveTopOfStack({ targets: [readyCharacter] });
-//
-//     // Assert: Only the ready character should be exerted
-//     Expect(readyCharacter.exerted).toBe(true);
-//     // The already exerted character should remain exerted (not double-exerted)
-//     Expect(exertedCharacter.exerted).toBe(true);
-//   });
-// });
-//
+import { describe, expect, it } from "bun:test";
+import { LorcanaMultiplayerTestEngine, createMockCharacter } from "@tcg/lorcana-engine/testing";
+import { chernabogCreatureOfTheNight } from "./050-chernabog-creature-of-the-night";
+
+const opponentCharacterOne = createMockCharacter({
+  id: "chernabog-cotn-opp-char-1",
+  name: "Opponent Character One",
+  cost: 2,
+  strength: 2,
+  willpower: 3,
+  lore: 1,
+});
+
+const opponentCharacterTwo = createMockCharacter({
+  id: "chernabog-cotn-opp-char-2",
+  name: "Opponent Character Two",
+  cost: 3,
+  strength: 3,
+  willpower: 4,
+  lore: 1,
+});
+
+describe("Chernabog - Creature of the Night", () => {
+  describe("MIDNIGHT REVEL - When you play this character, each opponent chooses and exerts one of their ready characters. They can't ready at the start of their next turn.", () => {
+    it("opponent chooses and exerts one of their ready characters", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          hand: [chernabogCreatureOfTheNight],
+          inkwell: chernabogCreatureOfTheNight.cost,
+          deck: 3,
+        },
+        {
+          play: [opponentCharacterOne, opponentCharacterTwo],
+          deck: 3,
+        },
+      );
+
+      expect(
+        testEngine.asPlayerOne().playCard(chernabogCreatureOfTheNight),
+      ).toBeSuccessfulCommand();
+
+      expect(
+        testEngine.asPlayerTwo().resolveNextPending({ targets: [opponentCharacterTwo] }),
+      ).toBeSuccessfulCommand();
+
+      expect(testEngine.isExerted(opponentCharacterOne)).toBe(false);
+      expect(testEngine.isExerted(opponentCharacterTwo)).toBe(true);
+    });
+
+    it("the exerted character can't ready at the start of its controller's next turn", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          hand: [chernabogCreatureOfTheNight],
+          inkwell: chernabogCreatureOfTheNight.cost,
+          deck: 3,
+        },
+        {
+          play: [opponentCharacterOne, opponentCharacterTwo],
+          deck: 3,
+        },
+      );
+
+      expect(
+        testEngine.asPlayerOne().playCard(chernabogCreatureOfTheNight),
+      ).toBeSuccessfulCommand();
+      expect(
+        testEngine.asPlayerTwo().resolveNextPending({ targets: [opponentCharacterTwo] }),
+      ).toBeSuccessfulCommand();
+
+      // Opponent's next turn: the chosen character stays exerted
+      expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerTwo()).toHaveRestriction({
+        card: opponentCharacterTwo,
+        restriction: "cant-ready",
+      });
+      expect(testEngine.isExerted(opponentCharacterTwo)).toBe(true);
+      expect(testEngine.isExerted(opponentCharacterOne)).toBe(false);
+      expect(testEngine.hasRestriction(opponentCharacterOne, "cant-ready")).toBe(false);
+
+      // The restriction lasts only for that one Ready step
+      expect(testEngine.asPlayerTwo().passTurn()).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+      expect(testEngine.isExerted(opponentCharacterTwo)).toBe(false);
+    });
+
+    it("Chernabog himself gets no restriction", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          hand: [chernabogCreatureOfTheNight],
+          inkwell: chernabogCreatureOfTheNight.cost,
+          deck: 3,
+        },
+        {
+          play: [opponentCharacterOne],
+          deck: 3,
+        },
+      );
+
+      expect(
+        testEngine.asPlayerOne().playCard(chernabogCreatureOfTheNight),
+      ).toBeSuccessfulCommand();
+      expect(
+        testEngine.asPlayerTwo().resolveNextPending({ targets: [opponentCharacterOne] }),
+      ).toBeSuccessfulCommand();
+
+      expect(testEngine.hasRestriction(chernabogCreatureOfTheNight, "cant-ready")).toBe(false);
+      expect(testEngine.isExerted(opponentCharacterOne)).toBe(true);
+    });
+
+    it("does nothing when the opponent has no ready characters", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          hand: [chernabogCreatureOfTheNight],
+          inkwell: chernabogCreatureOfTheNight.cost,
+          deck: 3,
+        },
+        {
+          play: [{ card: opponentCharacterOne, exerted: true }],
+          deck: 3,
+        },
+      );
+
+      expect(
+        testEngine.asPlayerOne().playCard(chernabogCreatureOfTheNight),
+      ).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerTwo().getBagCount()).toBe(0);
+      expect(testEngine.hasRestriction(chernabogCreatureOfTheNight, "cant-ready")).toBe(false);
+      expect(testEngine.hasRestriction(opponentCharacterOne, "cant-ready")).toBe(false);
+    });
+  });
+});
