@@ -1,0 +1,32 @@
+.roadmap/config.json
+  s_974bba26ab7d92::t_15bee9a21c742d 756
+ROADMAP.md
+  s_974bba26ab7d92::t_e85899a857da13 46
+  s_974bba26ab7d92::t_eb92903bf143f3 67
+.roadmap/plans/054-lorcana-a-ready-bodyguard-is-ignored-when-the-attacker-can-challenge-ready-characters-namaari-morning-mist-and-kin.md
+  s_974bba26ab7d92::t_962403fcdff0fd 60-63
+  s_974bba26ab7d92::t_6ae686d40ff391 14-16,19-20,25
+  s_974bba26ab7d92::t_e85899a857da13 55-56
+  s_974bba26ab7d92::t_8ac71eb3771e58 51-52
+  s_974bba26ab7d92::t_15bee9a21c742d 6,28-29
+  s_974bba26ab7d92::t_3eb7f1ece4c0a0 32-33
+  s_974bba26ab7d92::t_86141c132986e9 30-31
+  s_974bba26ab7d92::t_5e4e4feb72ed59 53-54
+  s_974bba26ab7d92::t_eb92903bf143f3 57-58
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e84f5f818b49817a355ff065b26c6d92de32b167",
+  "prompts": {},
+  "sessions": {
+    "s_974bba26ab7d92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d62bc4a-e629-4e66-b92e-e28a60805a0d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
