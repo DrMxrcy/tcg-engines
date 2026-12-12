@@ -1,0 +1,45 @@
+---
+id: 88
+title: Lorcana: headless sim speedups for the app's CPU sim corpus (#1323) and swap gauntlet (#1326): headless option, reusable match template, per-game telemetry summary
+type: feature
+version: 0.1.1
+status: planned
+created: 2026-12-12
+---
+
+# Plan 88: Lorcana: headless sim speedups for the app's CPU sim corpus (#1323) and swap gauntlet (#1326): headless option, reusable match template, per-game telemetry summary
+> Type: feature · Target: v0.1.1
+
+## 🎯 Target Scope & Boundaries
+- **Source:** app request (2026-12-12) for v1.1.5 Deck ML CPU sim corpus (app #1323, `scripts/ml/sim-corpus.ts`) and chat-v2 swap gauntlet (app #1326): nightly batches of 20-40 headless bot-vs-bot games per archetype pair plus 50-rollout goldfish sims on CPU. Owner asked for it to ship with v0.1.1.
+- **Core objective:** three opt-in, behaviour-neutral additions to `@tcg/lorcana-engine`:
+  1. **Headless mode:** an option (engine init and/or rollout) that skips every per-move piece of non-rules work: the post-move board summary (app #1277, already gated behind debug logging since FEAT-82 7c66366eb; verify nothing else projects the board per move), patch capture, UI projection caches and any other per-move derived views. Same game, fewer cycles.
+  2. **Reusable match template:** pre-parse the card catalog and a deck pair once (static resources, definition index, card-derived data) and start many seeded games from it inside one worker thread, resetting match state without re-hydrating card definitions.
+  3. **Per-game telemetry summary:** a compact struct from the headless runner: `winner`, `totalTurns`, `turn4Lore` per player, `inkStallTurns` per player, and per card definition `seen / played / inked / deadInHand` counts, so the app does not walk full move logs.
+- **Out of scope:** any rules change; default behaviour of existing APIs (`takeAutomatedActionForCurrentActor`, `fastRollout` without the new options); the app's worker wiring; bot strategy quality (BUG-72/73/76/77 stay separate).
+- **Base:** the app stack `ink/app-stack-2026-12-11` at `a95906d9b` (it carries FEAT-82 `fastRollout`, which upstream does not have). Branch `feat/lorcana-headless-sim`, then cherry-picked onto the stack. Fork-only, like FEAT-82.
+
+## 🏗️ Architectural Blueprint
+- **Files (expected):** `lorcana-engine/src/lorcana-server.ts`, `lorcana-engine-base.ts` (headless flag; skip per-move derived work), `engine-initialization.ts` (template from pre-built static resources), new `automation/headless-match.ts` (template + game runner + telemetry), `automation/fast-rollout.ts` (telemetry hook), exports in `src/index.ts`, tests beside them.
+- **Telemetry semantics (to settle in step 1 and record as a ruling):** `seen` = copies that entered the player's hand (opening hand and draws) at least once; `played` = copies moved from hand to play/discard by a play move (characters, items, locations, actions, songs); `inked` = copies put into the inkwell from hand; `deadInHand` = copies in hand at game end that were never played or inked. `turn4Lore` = lore at the end of each player's own 4th turn (undefined when not reached). `inkStallTurns` = own turns where the player held at least one inkable card but did not ink. Counts per definition id, per player.
+- **Hidden information:** `fastRollout`'s result keeps its no-card-identities contract; the telemetry is a separate opt-in for self-play sims where the caller owns both decks, documented as such.
+- **Downstream impact:** public exports the app imports (high-risk: public contract). Verifier on every step.
+
+## ✅ Acceptance
+- **Passes when:** a seeded game run headless ends in the same final state (fingerprint), winner and turn count as the same seed run without the headless option, over many seeds with real cards (test)
+- **Passes when:** N games started from one match template equal N games each built from scratch with the same seeds (state fingerprint per game), and the template does not rebuild card definitions per game (test + bench)
+- **Passes when:** the telemetry summary matches a slow reference computed from the move log / zone walk for seeded games (test), and `fastRollout` without telemetry still carries no card identities
+- **Passes when:** a bench on hp (docker `--cpus 1`, real decks) reports per-game time before/after for bot-vs-bot to game end and 50 goldfish rollouts
+- **Passes when:** full engine + card suites and check-types on hp show no new failure against the stack baseline (engine 1448/1, cards 10881/7, tsc 0), and the CHORE-38 repro and fuzz gates pass on the new stack head
+- **Fails if:** any rules outcome or default behaviour of an existing API changes, or the fuzz gate shows a game that plays out differently from `a95906d9b`
+
+## 🚶 Step-by-Step Checklist
+- [ ] Step 1: Measure on hp at a95906d9b where per-game and per-move time goes (game setup: catalog, static resources, engine init, pre-game; per move: execute, derived rebuilds, projections, patches, debug summary) and settle the telemetry semantics -> target: ruling with numbers
+- [ ] Step 2: Headless option with a seeded equality test against the normal path -> target: lorcana-engine-base.ts, lorcana-server.ts
+- [ ] Step 3: Reusable match template with per-seed equality tests against fresh games -> target: automation/headless-match.ts, engine-initialization.ts
+- [ ] Step 4: Per-game telemetry summary from the headless runner with a reference test -> target: automation/headless-match.ts, fast-rollout.ts
+- [ ] Step 5: Full suites, check-types, CHORE-38 repro + fuzz gates and the bench on hp -> target: suite run
+- [ ] Step 6: Push the branch, land it on ink/app-stack-2026-12-11, write the app handoff with the full SHA -> target: .roadmap/notes/
+
+## ⚖️ Rulings
+- **Ruling (2026-12-12, owner):** Owner asked on 2026-12-12 for this app request to ship with v0.1.1. Base on the app stack ink/app-stack-2026-12-11 a95906d9b (fastRollout exists only there), fork-only like FEAT-82; no upstream PR.

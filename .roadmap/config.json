@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "0.1.0",
-  "nextId": 88,
+  "nextId": 89,
   "items": [
     {
       "id": 1,
@@ -786,6 +786,14 @@
       "type": "bug",
       "version": "0.1.2",
       "file": "plans/087-lorcana-a-card-put-into-the-inkwell-from-play-by-an-effect-is-not-counted-as-inked-this-turn-chicha-dedicated-mother.md"
+    },
+    {
+      "id": 88,
+      "slug": "lorcana-headless-sim-speedups-for-the-app-s-cpu-sim-corpus-1323-and-swap-gauntlet-1326-headless-option-reusable-match",
+      "title": "Lorcana: headless sim speedups for the app's CPU sim corpus (#1323) and swap gauntlet (#1326): headless option, reusable match template, per-game telemetry summary",
+      "type": "feature",
+      "version": "0.1.1",
+      "file": "plans/088-lorcana-headless-sim-speedups-for-the-app-s-cpu-sim-corpus-1323-and-swap-gauntlet-1326-headless-option-reusable-match.md"
     }
   ],
   "settings": {
@@ -794,7 +802,5 @@
     "requireAcceptance": true
   },
   "last_seen_sha": "35012ca177b62c27d4233f6ab5cebe357ab890a4",
-  "versionDates": {
-    "0.1.1": "2026-12-11"
-  }
+  "versionDates": {}
 }
