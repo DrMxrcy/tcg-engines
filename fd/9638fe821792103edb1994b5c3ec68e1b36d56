@@ -1,0 +1,35 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/game-telemetry.test.ts
+  s_974bba26ab7d92::t_8d26c621ef8ea6 291,294-295,297-322,325-337,339-361,363-390,408
+  s_974bba26ab7d92::t_00e75af0a5c450 7-12,186-189,268,391-407,409-436,438-447,450-491,493-508
+  s_974bba26ab7d92::t_70f1f0b55aca69 266-267,269-286,288-290,292-293
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/game-telemetry.ts
+  s_974bba26ab7d92::t_61202d4f8741b1 33-35
+  s_974bba26ab7d92::t_ffc8961e06efcc 97-100
+  s_974bba26ab7d92::t_7a913fe714d5c3 224-226
+  s_974bba26ab7d92::t_64fb11b37cbe79 18-23
+  s_974bba26ab7d92::t_906f477399a624 227
+  s_974bba26ab7d92::t_c40aeac6eb76ba 228
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/headless-telemetry.test.ts
+  s_974bba26ab7d92::t_7c3fdf4df380fa 7
+  s_974bba26ab7d92::t_25c9e0940b37c7 203,206-278,283,286,288,290,297-302
+  s_974bba26ab7d92::t_406400e372acf4 303-307
+submodules/lorcana/packages/lorcana/lorcana-engine/src/core/runtime/match-runtime.ts
+  s_974bba26ab7d92::t_8387d24354a539 284-289
+  s_974bba26ab7d92::t_ff522158a1bcac 310-311
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "fd9638fe821792103edb1994b5c3ec68e1b36d56",
+  "prompts": {},
+  "sessions": {
+    "s_974bba26ab7d92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d62bc4a-e629-4e66-b92e-e28a60805a0d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
