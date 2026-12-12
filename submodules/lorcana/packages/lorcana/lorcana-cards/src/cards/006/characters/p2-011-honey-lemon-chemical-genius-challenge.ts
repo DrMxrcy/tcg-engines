@@ -47,10 +47,16 @@ export const honeyLemonChemicalGeniusP2Challenge: CharacterCard = {
       effect: {
         chooser: "CONTROLLER",
         effect: {
-          amount: 1,
-          chosen: true,
-          target: "EACH_OPPONENT",
-          type: "discard",
+          type: "pay-cost",
+          cost: {
+            ink: 2,
+          },
+          effect: {
+            amount: 1,
+            chosen: true,
+            target: "EACH_OPPONENT",
+            type: "discard",
+          },
         },
         type: "optional",
       },
