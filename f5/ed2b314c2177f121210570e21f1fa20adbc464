@@ -1,0 +1,23 @@
+audit-suite/known-failures.json
+  s_974bba26ab7d92::t_a4b8c99ce8ee10 2,23
+audit-suite/repro/cards/k5k10.test.ts
+  s_974bba26ab7d92::t_01d9c9818a3f97 10,23-25,29-32,37,39,42-44,46,48,51,55,102,104-112
+audit-suite/repro/extra/x10-card-lint.test.ts
+  s_974bba26ab7d92::t_f2775bc4a548c2 161,166-168,173,175-179
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f5ed2b314c2177f121210570e21f1fa20adbc464",
+  "prompts": {},
+  "sessions": {
+    "s_974bba26ab7d92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d62bc4a-e629-4e66-b92e-e28a60805a0d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
