@@ -11,18 +11,18 @@ created: 2026-12-09
 > Type: bug · Target: v0.1.2
 
 ## 🔍 Symptom & Reproduction
-- **Observed:**
-- **Expected:**
-- **Repro steps:**
+- **Observed:** Isabela Madrigal - In the Moment and Raya - Guidance Seeker effects end at the end of your turn instead of lasting until the start of your next turn.
+- **Expected:** Printed "until the start of your next turn": the effect holds through the opponent's turn.
+- **Repro steps:** Audit repro K8; 007/characters/025-isabela-madrigal-in-the-moment.test.ts, 007/characters/186-raya-guidance-seeker.test.ts.
 
 ## 🩺 Root Cause
-- **Culprit:**
-- **Why:**
+- **Culprit:** Card data 007/025, 007/186 (and 006/088 Gazelle - Angel with Horns).
+- **Why:** The restriction / gain-keyword effects had no duration, and rules/effect-registry.ts falls back to this turn.
 
 ## ✅ Acceptance
 - **Passes when:** the repro steps above no longer reproduce the symptom
 - **Passes when:** the regression test fails on the old code and passes on the fix
-- **Fails if:** <previously green test or adjacent behavior breaks>
+- **Fails if:** the effect lasts past the start of your next turn, or a card other than those named in the ruling changes
 
 ## 🛠️ Checklist
 - [ ] Step 1: Write a reproduction test
