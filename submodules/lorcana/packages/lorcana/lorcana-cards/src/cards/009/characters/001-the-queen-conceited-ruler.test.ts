@@ -5,6 +5,8 @@ import {
   createMockCharacter,
 } from "@tcg/lorcana-engine/testing";
 import { theQueenConceitedRuler } from "./001-the-queen-conceited-ruler";
+import { theQueenConceitedRulerEpic } from "./205-the-queen-conceited-ruler-epic";
+import { theQueenConceitedRulerP3Challenge } from "./p3-003-the-queen-conceited-ruler-challenge";
 
 const princessCard = createMockCharacter({
   id: "queen-conceited-ruler-princess-mock",
@@ -166,6 +168,36 @@ describe("The Queen - Conceited Ruler", () => {
       expect(testEngine.asPlayerOne().getCardZone(princessCard)).toBe("hand");
       expect(testEngine.asPlayerOne().getCardZone(characterInDiscard)).toBe("discard");
     });
+
+    for (const printing of [
+      theQueenConceitedRuler,
+      theQueenConceitedRulerEpic,
+      theQueenConceitedRulerP3Challenge,
+    ]) {
+      it(`${printing.id}: cannot discard a character that is neither a Princess nor a Queen`, () => {
+        const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+          {
+            play: [printing],
+            hand: [nonPrincessQueenCard, princessCard],
+            discard: [characterInDiscard],
+            deck: 3,
+          },
+          { deck: 3 },
+        );
+
+        expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+        expect(testEngine.asPlayerTwo().passTurn()).toBeSuccessfulCommand();
+        expect(testEngine.asPlayerOne().getBagCount()).toBeGreaterThanOrEqual(1);
+
+        testEngine.asPlayerOne().resolvePendingByCard(printing, {
+          resolveOptional: true,
+          targets: [nonPrincessQueenCard],
+        });
+
+        expect(testEngine.asPlayerOne().getCardZone(nonPrincessQueenCard)).toBe("hand");
+        expect(testEngine.asPlayerOne().getCardZone(characterInDiscard)).toBe("discard");
+      });
+    }
 
     it("does not trigger during the opponent's turn", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
