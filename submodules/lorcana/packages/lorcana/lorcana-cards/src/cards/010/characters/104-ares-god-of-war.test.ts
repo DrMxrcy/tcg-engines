@@ -113,3 +113,52 @@ describe("Ares - God of War", () => {
     });
   });
 });
+
+const callToBattleOpponentAttacker = createMockCharacter({
+  id: "ares-test-opponent-attacker",
+  name: "Opponent Attacker",
+  cost: 3,
+  strength: 3,
+  willpower: 3,
+});
+
+const callToBattleHider = createMockCharacter({
+  id: "ares-test-hider",
+  name: "Hider",
+  cost: 2,
+  strength: 1,
+  willpower: 5,
+  abilities: [
+    {
+      id: "ares-test-hider-1",
+      name: "HIDE",
+      type: "triggered",
+      text: "Whenever this character is challenged, put the top card of your deck under this character.",
+      trigger: { event: "challenged", on: "SELF", timing: "when" },
+      effect: { type: "put-under", source: "top-of-deck", under: "self" },
+    },
+  ],
+});
+
+describe("Ares - God of War - CALL TO BATTLE during your turn gate", () => {
+  // CR 6.1.13.1 / 6.1.13.6: "Once during your turn" applies only on its controller's turn.
+  it("does not trigger when you put a card under one of your characters during an opponent's turn", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      { play: [aresGodOfWar, { card: callToBattleHider, exerted: true }], deck: 4 },
+      { play: [callToBattleOpponentAttacker], deck: 3 },
+    );
+
+    expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+    expect(
+      testEngine.asPlayerTwo().challenge(callToBattleOpponentAttacker, callToBattleHider),
+    ).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().getBagCount()).toBe(1);
+    expect(
+      testEngine.asPlayerOne().resolvePendingByCard(callToBattleHider),
+    ).toBeSuccessfulCommand();
+
+    // A card went under Hider on the opponent's turn
+    expect(testEngine.getCardsUnder(callToBattleHider).length).toBe(1);
+    expect(testEngine.asPlayerOne().getBagCount()).toBe(0);
+  });
+});

@@ -8,6 +8,7 @@ import { powerlineWorldsGreatestRockStar } from "./110-powerline-worlds-greatest
 import { bePrepared } from "../../001/actions/128-be-prepared";
 import { beKingUndisputed } from "../../009/actions/133-be-king-undisputed";
 import { magicBroomLivelySweeper } from "../../004/characters/049-magic-broom-lively-sweeper";
+import { powerlineWorldsGreatestRockStarEnchanted } from "./233-powerline-worlds-greatest-rock-star-enchanted";
 
 const singableSong = createMockSong({
   id: "powerline-sing-song",
@@ -178,5 +179,26 @@ describe("Powerline - World's Greatest Rock Star", () => {
 
     expect(testEngine.asPlayerOne().getBagCount()).toBe(0);
     expect(testEngine.asPlayerOne().getCardZone(powerlineWorldsGreatestRockStar)).toBe("discard");
+  });
+});
+
+describe("Powerline - World's Greatest Rock Star - during your turn gate", () => {
+  // CR 6.1.13.1 / 6.1.13.6: "Once during your turn" applies only on its controller's turn.
+  // Singing is only possible on your own turn today, so the gate is checked on the card data.
+  it("MASH-UP is restricted to your turn and once per turn", () => {
+    const ability = powerlineWorldsGreatestRockStar.abilities?.find((a) =>
+      a.name?.startsWith("MASH-UP"),
+    );
+    expect(ability?.type).toBe("triggered");
+    expect(ability && "trigger" in ability ? ability.trigger.restrictions : undefined).toEqual([
+      { type: "during-turn", whose: "your" },
+      { type: "once-per-turn" },
+    ]);
+  });
+
+  it("the Enchanted printing carries the same abilities", () => {
+    expect(powerlineWorldsGreatestRockStarEnchanted.abilities).toEqual(
+      powerlineWorldsGreatestRockStar.abilities,
+    );
   });
 });

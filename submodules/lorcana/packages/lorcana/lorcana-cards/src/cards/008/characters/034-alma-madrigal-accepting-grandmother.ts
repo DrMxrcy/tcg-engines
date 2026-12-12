@@ -64,6 +64,10 @@ export const almaMadrigalAcceptingGrandmother: CharacterCard = {
         timing: "whenever",
         restrictions: [
           {
+            type: "during-turn",
+            whose: "your",
+          },
+          {
             type: "once-per-turn",
           },
           {
