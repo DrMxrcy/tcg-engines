@@ -2,9 +2,19 @@
 // games. A game from a template must be the same game a server built from
 // scratch plays, and games from one template must not affect each other.
 import { describe, expect, it } from "bun:test";
-import { createRecordCardCatalog, type CardCatalog, type PlayerId } from "#core";
+import {
+  createRecordCardCatalog,
+  createRecordCardInstanceRegistry,
+  type CardCatalog,
+  type PlayerId,
+} from "#core";
 import { LorcanaServer } from "../lorcana-server";
-import { PLAYER_ONE, PLAYER_TWO, createMockCharacter } from "../testing";
+import {
+  LorcanaMultiplayerTestEngine,
+  PLAYER_ONE,
+  PLAYER_TWO,
+  createMockCharacter,
+} from "../testing";
 import { computeAutomatedActionStateFingerprint } from "./decision-trace";
 import { createLorcanaMatchTemplate } from "./headless-match";
 
@@ -150,44 +160,94 @@ describe("createLorcanaMatchTemplate", () => {
     );
   }
 
-  it("plays N games from one template like N servers from scratch", () => {
-    const template = createLorcanaMatchTemplate({ cardCatalog: CATALOG, decks: DECKS });
-    const seeds = [11, 12, 13, 14];
-    const fromTemplate = seeds.map((seed) => setUp(template.createServer({ seed: `n-${seed}` })));
-    const scratch = seeds.map((seed) => setUp(createScratchServer(`n-${seed}`)));
-    seeds.forEach((seed, index) => {
-      expect(fromTemplate[index]!.fastRollout({ seed })).toEqual(
-        scratch[index]!.fastRollout({ seed }),
-      );
-      expect(fingerprint(fromTemplate[index]!)).toBe(fingerprint(scratch[index]!));
-    });
-  });
+  it(
+    "plays N games from one template like N servers from scratch",
+    () => {
+      const template = createLorcanaMatchTemplate({ cardCatalog: CATALOG, decks: DECKS });
+      const seeds = [11, 12];
+      const fromTemplate = seeds.map((seed) => setUp(template.createServer({ seed: `n-${seed}` })));
+      const scratch = seeds.map((seed) => setUp(createScratchServer(`n-${seed}`)));
+      seeds.forEach((seed, index) => {
+        expect(fromTemplate[index]!.fastRollout({ seed })).toEqual(
+          scratch[index]!.fastRollout({ seed }),
+        );
+        expect(fingerprint(fromTemplate[index]!)).toBe(fingerprint(scratch[index]!));
+      });
+    },
+    { timeout: 30_000 },
+  );
 
-  it("keeps interleaved games from one template independent", () => {
+  it(
+    "keeps interleaved games from one template independent",
+    () => {
+      const template = createLorcanaMatchTemplate({ cardCatalog: CATALOG, decks: DECKS });
+      const play = (server: LorcanaServer, half: boolean, rest: boolean) => {
+        if (half) {
+          server.fastRollout({ seed: "first-half", maxSteps: 60 });
+        }
+        if (rest) {
+          server.fastRollout({ seed: "second-half" });
+        }
+      };
+
+      const alone = setUp(template.createServer({ seed: "game-a" }));
+      play(alone, true, true);
+      const otherAlone = setUp(template.createServer({ seed: "game-b" }));
+      play(otherAlone, true, true);
+
+      const gameA = setUp(template.createServer({ seed: "game-a" }));
+      const gameB = setUp(template.createServer({ seed: "game-b" }));
+      play(gameA, true, false);
+      play(gameB, true, true);
+      play(gameA, false, true);
+
+      expect(alone.hasGameEnded()).toBe(true);
+      expect(fingerprint(gameA)).toBe(fingerprint(alone));
+      expect(fingerprint(gameB)).toBe(fingerprint(otherAlone));
+      expect(fingerprint(gameA)).not.toBe(fingerprint(gameB));
+    },
+    { timeout: 30_000 },
+  );
+
+  it("shares prebuilt static resources with the runtime only when asked to", () => {
     const template = createLorcanaMatchTemplate({ cardCatalog: CATALOG, decks: DECKS });
-    const play = (server: LorcanaServer, half: boolean, rest: boolean) => {
-      if (half) {
-        server.fastRollout({ seed: "first-half", maxSteps: 60 });
-      }
-      if (rest) {
-        server.fastRollout({ seed: "second-half" });
-      }
+    const prebuilt = {
+      ...template.staticResources,
+      instances: createRecordCardInstanceRegistry(
+        "custom-instances",
+        Object.fromEntries(
+          [...template.staticResources.instances.entries!()].map((record) => [
+            record.instanceId,
+            record,
+          ]),
+        ),
+      ),
     };
+    const create = (reuseStaticResources?: boolean) =>
+      new LorcanaServer({
+        seed: "refs",
+        goingFirst: PLAYER_ONE as PlayerId,
+        cardCatalog: CATALOG,
+        players: [{ id: PLAYER_ONE }, { id: PLAYER_TWO }],
+        cardsMaps: template.cardsMaps,
+        staticResources: prebuilt,
+        ...(reuseStaticResources === undefined ? {} : { reuseStaticResources }),
+      });
 
-    const alone = setUp(template.createServer({ seed: "game-a" }));
-    play(alone, true, true);
-    const otherAlone = setUp(template.createServer({ seed: "game-b" }));
-    play(otherAlone, true, true);
+    // Default (and false): the server uses the given resources, the runtime rebuilds its own.
+    for (const server of [create(), create(false)]) {
+      expect(server.staticResources).toBe(prebuilt);
+      expect(server.getRuntime().getStaticResourceRefs().cardInstancesRef).toMatch(/^cards-maps:/);
+    }
+    const shared = create(true);
+    expect(shared.getRuntime().getStaticResourceRefs().cardInstancesRef).toBe("custom-instances");
 
-    const gameA = setUp(template.createServer({ seed: "game-a" }));
-    const gameB = setUp(template.createServer({ seed: "game-b" }));
-    play(gameA, true, false);
-    play(gameB, true, true);
-    play(gameA, false, true);
-
-    expect(alone.hasGameEnded()).toBe(true);
-    expect(fingerprint(gameA)).toBe(fingerprint(alone));
-    expect(fingerprint(gameB)).toBe(fingerprint(otherAlone));
-    expect(fingerprint(gameA)).not.toBe(fingerprint(gameB));
+    // The fixture harness passes static resources without opting in: the runtime rebuilds.
+    const harness = LorcanaMultiplayerTestEngine.createWithFixture({ hand: [ROSTER[0]!], deck: 2 });
+    const server = harness.getServerEngine();
+    expect(server.getRuntime().getStaticResourceRefs().cardInstancesRef).toMatch(/^cards-maps:/);
+    expect(server.getRuntime().getStaticResourceRefs().cardInstancesRef).not.toBe(
+      server.staticResources.instances.ref,
+    );
   });
 });

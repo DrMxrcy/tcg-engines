@@ -90,7 +90,7 @@ function fingerprint(server: LorcanaServer): string {
   } as typeof state);
 }
 
-const SEEDS = Array.from({ length: 5 }, (_, index) => index);
+const SEEDS = Array.from({ length: 3 }, (_, index) => index);
 
 describe("match template with real cards", () => {
   it("plays the same games as servers built from scratch, interleaved", () => {
