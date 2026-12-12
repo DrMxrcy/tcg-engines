@@ -1,0 +1,31 @@
+.roadmap/plans/055-lorcana-when-both-players-reach-the-lore-goal-from-one-effect-the-winner-is-picked-by-object-key-order-not-turn-order.md
+  s_974bba26ab7d92::t_dd558133b081ac 55-56
+  s_974bba26ab7d92::t_fd42d1c9f695f9 53-54
+  s_974bba26ab7d92::t_cbfde6a8aa632e 14-16,19-20,25
+  s_974bba26ab7d92::t_d171c7c091b428 32-33,58
+  s_974bba26ab7d92::t_7d0ac809ad93b3 6,28-29
+  s_974bba26ab7d92::t_e507245800e05f 60-63
+  s_974bba26ab7d92::t_53e5a79fbc231a 30-31
+  s_974bba26ab7d92::t_711d1ee0c9f8b1 51-52,57
+.roadmap/config.json
+  s_974bba26ab7d92::t_83e8c80aab4253 756
+ROADMAP.md
+  s_974bba26ab7d92::t_dd558133b081ac 46
+  s_974bba26ab7d92::t_ab09fbb940e643 68
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "645bcda693169fb26a1e4b27cfec7018bc41beaf",
+  "prompts": {},
+  "sessions": {
+    "s_974bba26ab7d92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d62bc4a-e629-4e66-b92e-e28a60805a0d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
