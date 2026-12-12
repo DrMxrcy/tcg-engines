@@ -7,7 +7,12 @@ import type { PlayCardExecutionContext } from "./types";
 import { hasTemporaryPlayerRestriction } from "../../effects/temporary-effects";
 import { emitTriggeredLorcanaEvent } from "../../effects/triggered-abilities";
 import { recordCardPutIntoInkwellThisTurn } from "../../state/turn-metrics";
-import { cardHasName, hasBodyguard, hasMayEnterPlayExertedOption } from "../../../card-utils";
+import {
+  cardHasName,
+  cardMatchesNameFilter,
+  hasBodyguard,
+  hasMayEnterPlayExertedOption,
+} from "../../../card-utils";
 
 export type ScryDestinationSelection = {
   zone: string;
@@ -204,6 +209,8 @@ function evaluateSingleFilter(
         typeof filter.name === "string" &&
         Boolean(cardDefinition && cardHasName(cardDefinition, filter.name))
       );
+    case "name":
+      return Boolean(cardDefinition && cardMatchesNameFilter(cardDefinition, filter));
     case "card-type":
       return typeof filter.cardType === "string" && cardType === (filter.cardType as string);
     case "cost":

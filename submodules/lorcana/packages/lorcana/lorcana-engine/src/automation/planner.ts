@@ -27,7 +27,7 @@ import {
 } from "../runtime-moves/rules/static-ability-utils";
 import { buildRegistryFromMatchState } from "../runtime-moves/rules/move-registry-cache";
 import { getAppliedCostReductions } from "../rules/derived-state";
-import { cardHasName } from "../card-utils";
+import { cardHasName, cardMatchesNameFilter } from "../card-utils";
 import { analyzeEffectTargets } from "../targeting";
 import { classifyEffectPolarity, classifyTargetedStepPolarity } from "./effect-polarity";
 import type {
@@ -618,6 +618,10 @@ function matchesScryFilter(
     }
     case "card-type":
       return typeof filter.cardType === "string" && definition.cardType === filter.cardType;
+    case "has-name":
+      return typeof filter.name === "string" && cardHasName(definition, filter.name);
+    case "name":
+      return cardMatchesNameFilter(definition, filter);
     case "classification":
       return (
         isClassification(filter.classification) &&
