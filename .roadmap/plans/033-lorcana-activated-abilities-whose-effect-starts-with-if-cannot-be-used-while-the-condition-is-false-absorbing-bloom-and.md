@@ -59,7 +59,8 @@ created: 2026-12-09
   > evidence: fix/lorcana-activated-if-condition eb4a92fc2: 12 touched card files 41 pass 0 fail (hp); restriction tests Pride Lands/Maui's Fish Hook/Heihei pass; verifier CONFIRMED (sonnet, independent) (2026-12-11)
 - [x] Step 4: Fix and make the tests pass -> target: card files or activate-ability.ts
   > evidence: hp on 6de59de1+fix: engine 1371 pass / 2 fail, cards 10540 / 36 vs upstream 1371/2, 10537/36: 0 new failures; tsc 0/0 (2026-12-11)
-- [ ] Step 5: Full card + engine suites and check-types on hp; record before/after counts against the baseline -> target: suite run on `fix/lorcana-activated-if-condition`
+- [x] Step 5: Full card + engine suites and check-types on hp; record before/after counts against the baseline -> target: suite run on `fix/lorcana-activated-if-condition`
+  > evidence: hp on 6de59de1+fix (eb4a92fc2+98ace669c): engine 1371 pass / 2 fail, cards 10540 / 36 vs upstream 1371/2, 10537/36: 0 new failures (2026-12-11)
 - [ ] Step 6: Cherry-pick (-x) onto a new app stack and write the app handoff note -> target: `.roadmap/notes/`
 
 ## ⚖️ Rulings
