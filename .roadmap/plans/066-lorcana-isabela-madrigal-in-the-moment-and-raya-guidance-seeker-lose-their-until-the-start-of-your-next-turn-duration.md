@@ -50,7 +50,12 @@ created: 2026-12-09
 - [ ] Step 3: Fix on `fix/lorcana-missing-until-next-turn-durations`; move the repro into the card's or engine's own test file -> target: engine/card files
 - [ ] Step 4: Full card + engine suites and check-types on hp; record before/after counts -> target: suite run
 - [ ] Step 5: Cherry-pick (-x) onto the app stack and add to the next app handoff note -> target: `.roadmap/notes/`
+- [ ] Step 9: Fix: Lorcana: Magical Hunny Staff - GIFT OF THE HIVE classification gain has no duration (013-071) -> target: TBD
 
 ## ⚖️ Rulings
 
 - **Ruling (2026-12-11, agent):** CHORE-37 probe (2026-12-11, stack a95906d9b) confirms both cards on the current stack: Raya - Guidance Seeker A GREATER PURPOSE gain-keyword Resist +1 has no duration (gone on the opponent turn), Isabela Madrigal - In the Moment cant-be-challenged has no duration (lapses at end of turn). Probes: chore-37-probes/slice-6/p6-ink-move-misc.test.ts and p5-combat-sing.test.ts.
+
+## 🐞 Found during build
+
+- Step 9: Lorcana: Magical Hunny Staff - GIFT OF THE HIVE classification gain has no duration (013-071) (2026-12-12) — observed: Found in the BUG-66 census: the property-modification adding a classification "until the start of your next turn" has no duration; engine support for duration on that path is unverified.

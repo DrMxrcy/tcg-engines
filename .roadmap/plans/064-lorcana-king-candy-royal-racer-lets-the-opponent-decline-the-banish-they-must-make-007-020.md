@@ -3,31 +3,40 @@ id: 64
 title: Lorcana: King Candy - Royal Racer lets the opponent decline the banish they must make (007-020)
 type: bug
 version: 0.1.2
-status: planned
+status: active
 created: 2026-12-09
+claim_stage: fixing
+claim_updated: 2026-12-12
+claim_owner: DrMxrcy
+claim_refreshed: 2026-12-12T17:06:40Z
+claim_token: fd3c06f3a2a92580
+claim_rev: 6de59de1c203827edc1bc6faa1bc6184cd126a5f
 ---
 
 # 🐛 Plan 64: Lorcana: King Candy - Royal Racer lets the opponent decline the banish they must make (007-020)
 > Type: bug · Target: v0.1.2
 
 ## 🔍 Symptom & Reproduction
-- **Observed:**
-- **Expected:**
-- **Repro steps:**
+- **Observed:** King Candy - Royal Racer: when another of your Racers is banished, each opponent is offered a decline and can skip the banish.
+- **Expected:** Printed: "each opponent chooses and banishes one of their characters" — mandatory (no "may").
+- **Repro steps:** Audit `repro/cards/k5k10.test.ts` K9; 007/characters/020-king-candy-royal-racer.test.ts.
 
 ## 🩺 Root Cause
-- **Culprit:**
-- **Why:**
+- **Culprit:** Card data 007/characters/020-king-candy-royal-racer.ts.
+- **Why:** The banish was wrapped in an optional with chooser OPPONENT, so the opponent was offered a decline.
 
 ## ✅ Acceptance
 - **Passes when:** the repro steps above no longer reproduce the symptom
 - **Passes when:** the regression test fails on the old code and passes on the fix
-- **Fails if:** <previously green test or adjacent behavior breaks>
+- **Fails if:** the opponent can still decline while they have a character, or Lady Tremaine - Imperious Queen and other "each opponent chooses" cards change
 
 ## 🛠️ Checklist
-- [ ] Step 1: Write a reproduction test
-- [ ] Step 2: Apply the fix
-- [ ] Step 3: Verify suite is green## 🎯 Target Scope & Boundaries
+- [x] Step 1: Write a reproduction test
+  > evidence: executor on hp review4: new test 3 pass / 1 fail on 6de59de1 (optional-selection offered); repro K9 "banished 0" after decline (2026-12-12)
+- [x] Step 2: Apply the fix
+  > evidence: fix/lorcana-king-candy-mandatory-banish 41f387b46: 4 pass / 0 fail; decline refused (RESOLVE_EFFECT_TARGETS_REQUIRED); tsc 0/0; vp fmt clean; review: parent self-review of the data diff (2026-12-12)
+- [x] Step 3: Verify suite is green## 🎯 Target Scope & Boundaries
+  > evidence: hp review 6de59de1+41f387b46: engine 1371 pass / 2 fail, cards 10538 / 36 vs upstream 1371/2, 10537/36: 0 new failures; tsc 0/0 (2026-12-12)
 - **Core objective:** Printed "each opponent chooses and banishes one of their characters" is mandatory; the model wraps it in optional. Pocahontas - Steadfast Traveler has the same harmless pattern; check it.
 - **Out of scope:** other cards or rules than named here unless the same root cause covers them (list those in a ruling); the app; anything sent upstream without the owner's OK.
 - **Found by:** the 2026-12-09 engine audit (CHORE-37), evidence in `.roadmap/notes/audit-2026-12-09/README.md`.
@@ -44,8 +53,21 @@ created: 2026-12-09
 - **Fails if:** any other card changes behaviour without being listed in a ruling, or a public export the app imports changes shape
 
 ## 🚶 Step-by-Step Checklist
-- [ ] Step 1: Re-run the repro on the current stack and confirm it still fails for the stated reason -> target: hp run, ruling
-- [ ] Step 2: Find the root cause and census every card sharing it -> target: ruling on this item
-- [ ] Step 3: Fix on `fix/lorcana-king-candy-mandatory-banish`; move the repro into the card's or engine's own test file -> target: engine/card files
-- [ ] Step 4: Full card + engine suites and check-types on hp; record before/after counts -> target: suite run
+- [x] Step 1: Re-run the repro on the current stack and confirm it still fails for the stated reason -> target: hp run, ruling
+  > evidence: executor on hp review4: new test 3 pass / 1 fail on 6de59de1 (optional-selection offered); repro K9 "banished 0" after decline (2026-12-12)
+- [x] Step 2: Find the root cause and census every card sharing it -> target: ruling on this item
+  > evidence: ruling 2026-12-12: optional wrapper on a mandatory opponent banish; census King Candy only (+ Pocahontas filed) (2026-12-12)
+- [x] Step 3: Fix on `fix/lorcana-king-candy-mandatory-banish`; move the repro into the card's or engine's own test file -> target: engine/card files
+  > evidence: fix/lorcana-king-candy-mandatory-banish 41f387b46: 4 pass / 0 fail; decline refused (RESOLVE_EFFECT_TARGETS_REQUIRED); tsc 0/0; vp fmt clean; review: parent self-review of the data diff (2026-12-12)
+- [x] Step 4: Full card + engine suites and check-types on hp; record before/after counts -> target: suite run
+  > evidence: hp review 6de59de1+41f387b46: engine 1371 pass / 2 fail, cards 10538 / 36 vs upstream 1371/2, 10537/36: 0 new failures; tsc 0/0 (2026-12-12)
 - [ ] Step 5: Cherry-pick (-x) onto the app stack and add to the next app handoff note -> target: `.roadmap/notes/`
+- [ ] Step 9: Fix: Lorcana: Pocahontas - Steadfast Traveler offers a decline on its mandatory "return a location card" (012-171, 220, P3-048) -> target: TBD
+
+## ⚖️ Rulings
+
+- **Ruling (2026-12-12, agent):** Printed 007-020: "Whenever one of your other Racer characters is banished, each opponent chooses and banishes one of their characters." No "may", so mandatory. Cause: card data wrapped the banish in optional with chooser OPPONENT. Fix: card data only, plain banish chosenBy opponent inside for-each-opponent, the shape of Lady Tremaine - Imperious Queen 002-110. Census of "chooses and banishes" / "each opponent chooses" and optional+chooser OPPONENT: only King Candy was wrong (Daisy Duck 007-108 and Lucifer 002-085 use choice). Audit repro K9 asserts a decline then exactly one banish; that assertion is wrong (the opponent must choose), the new card test covers the right behaviour and the audit expectation needs updating on ink/audit-suite. Found while censusing: Pocahontas - Steadfast Traveler (012-171, 220, P3-048) wraps a mandatory "return a location card" in optional; filed separately.
+
+## 🐞 Found during build
+
+- Step 9: Lorcana: Pocahontas - Steadfast Traveler offers a decline on its mandatory "return a location card" (012-171, 220, P3-048) (2026-12-12) — observed: Found in the BUG-64 census: card data wraps the printed mandatory return in an optional with the controller choosing, so the player can skip it.
