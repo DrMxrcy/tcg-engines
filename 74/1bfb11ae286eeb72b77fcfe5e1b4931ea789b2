@@ -1,0 +1,29 @@
+.roadmap/config.json
+  s_974bba26ab7d92::t_7000613cc034bc 4,789-796,805
+CHANGELOG.md
+  s_974bba26ab7d92::t_7000613cc034bc 15
+ROADMAP.md
+  s_974bba26ab7d92::t_7000613cc034bc 46,72
+.roadmap/plans/088-lorcana-headless-sim-speedups-for-the-app-s-cpu-sim-corpus-1323-and-swap-gauntlet-1326-headless-option-reusable-match.md
+  s_974bba26ab7d92::t_27ff6b79813c32 45
+  s_974bba26ab7d92::t_7000613cc034bc 1-13,21-22,27-28,35-36
+  s_974bba26ab7d92::t_baa69dd574ae29 14-20,23-26,29-34,37-44
+CHANGELOG.internal.md
+  s_974bba26ab7d92::t_7000613cc034bc 49,53
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "741bfb11ae286eeb72b77fcfe5e1b4931ea789b2",
+  "prompts": {},
+  "sessions": {
+    "s_974bba26ab7d92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d62bc4a-e629-4e66-b92e-e28a60805a0d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
