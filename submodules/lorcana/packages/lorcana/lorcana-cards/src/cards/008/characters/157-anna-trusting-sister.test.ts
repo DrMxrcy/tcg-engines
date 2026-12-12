@@ -82,4 +82,65 @@ describe("Anna - Trusting Sister", () => {
     // Inkwell should NOT have gained a card - no Elsa in play
     expect(inkwellAfter).toBe(inkwellBefore);
   });
+
+  describe("WE CAN DO THIS TOGETHER is optional ('you may')", () => {
+    const setup = () =>
+      LorcanaMultiplayerTestEngine.createWithFixture({
+        play: [elsaMock],
+        hand: [annaTrustingSister],
+        deck: 5,
+        inkwell: 3,
+      });
+
+    it("asks the player instead of putting the card into the inkwell automatically", () => {
+      const testEngine = setup();
+      const inkwellBefore = testEngine.asPlayerOne().getCardsInZone("inkwell", PLAYER_ONE).count;
+
+      expect(testEngine.asPlayerOne().playCard(annaTrustingSister)).toBeSuccessfulCommand();
+
+      expect(testEngine.asPlayerOne().getBagCount()).toBe(1);
+      expect(testEngine.asPlayerOne().getCardsInZone("inkwell", PLAYER_ONE).count).toBe(
+        inkwellBefore,
+      );
+    });
+
+    it("accepting puts the top card of the deck into the inkwell", () => {
+      const testEngine = setup();
+      const inkwellBefore = testEngine.asPlayerOne().getCardsInZone("inkwell", PLAYER_ONE).count;
+      const deckBefore = testEngine.asPlayerOne().getCardsInZone("deck", PLAYER_ONE).count;
+
+      expect(testEngine.asPlayerOne().playCard(annaTrustingSister)).toBeSuccessfulCommand();
+      expect(
+        testEngine
+          .asPlayerOne()
+          .resolvePendingByCard(annaTrustingSister, { resolveOptional: true }),
+      ).toBeSuccessfulCommand();
+
+      expect(testEngine.asPlayerOne().getCardsInZone("inkwell", PLAYER_ONE).count).toBe(
+        inkwellBefore + 1,
+      );
+      expect(testEngine.asPlayerOne().getCardsInZone("deck", PLAYER_ONE).count).toBe(
+        deckBefore - 1,
+      );
+    });
+
+    it("declining leaves the inkwell and the deck unchanged", () => {
+      const testEngine = setup();
+      const inkwellBefore = testEngine.asPlayerOne().getCardsInZone("inkwell", PLAYER_ONE).count;
+      const deckBefore = testEngine.asPlayerOne().getCardsInZone("deck", PLAYER_ONE).count;
+
+      expect(testEngine.asPlayerOne().playCard(annaTrustingSister)).toBeSuccessfulCommand();
+      expect(
+        testEngine
+          .asPlayerOne()
+          .resolvePendingByCard(annaTrustingSister, { resolveOptional: false }),
+      ).toBeSuccessfulCommand();
+
+      expect(testEngine.asPlayerOne().getBagCount()).toBe(0);
+      expect(testEngine.asPlayerOne().getCardsInZone("inkwell", PLAYER_ONE).count).toBe(
+        inkwellBefore,
+      );
+      expect(testEngine.asPlayerOne().getCardsInZone("deck", PLAYER_ONE).count).toBe(deckBefore);
+    });
+  });
 });
