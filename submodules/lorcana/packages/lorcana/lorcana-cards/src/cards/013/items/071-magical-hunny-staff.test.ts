@@ -32,6 +32,30 @@ describe("Magical Hunny Staff", () => {
     expect(testEngine.getCard(hunnyGiftTarget).classifications?.includes("Hunny")).toBe(true);
   });
 
+  it("keeps the Hunny classification through the opponent's turn and removes it at the start of your next turn", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      { inkwell: 1, play: [magicalHunnyStaff, hunnyGiftTarget], deck: 5 },
+      { deck: 5 },
+    );
+
+    expect(testEngine.getCard(hunnyGiftTarget).classifications?.includes("Hunny")).toBe(false);
+    expect(
+      testEngine.asPlayerOne().activateAbility(magicalHunnyStaff, {
+        ability: "GIFT OF THE HIVE",
+        targets: [hunnyGiftTarget],
+      }),
+    ).toBeSuccessfulCommand();
+    expect(testEngine.getCard(hunnyGiftTarget).classifications?.includes("Hunny")).toBe(true);
+
+    // Opponent's turn: the classification still holds.
+    expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+    expect(testEngine.getCard(hunnyGiftTarget).classifications?.includes("Hunny")).toBe(true);
+
+    // Start of your next turn: the classification is gone.
+    expect(testEngine.asPlayerTwo().passTurn()).toBeSuccessfulCommand();
+    expect(testEngine.getCard(hunnyGiftTarget).classifications?.includes("Hunny")).toBe(false);
+  });
+
   it("gives a chosen Hunny character of yours Evasive until your next turn", () => {
     const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
       inkwell: 2,
