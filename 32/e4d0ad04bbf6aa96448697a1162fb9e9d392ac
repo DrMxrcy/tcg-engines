@@ -1,0 +1,168 @@
+.roadmap/notes/chore-37-probes/slice-3/probe-misc.test.ts
+  s_974bba26ab7d92::t_0f179661947c05 1-128
+.roadmap/notes/chore-37-probes/slice-2/b.test.ts
+  s_974bba26ab7d92::t_417f227715c9b5 57-59,61,168-169,261,270,297,305
+  s_974bba26ab7d92::t_264ae6ede0f069 1-56,60,62-167,170-260,262-269,271-296,298-304,306-381
+.roadmap/notes/chore-37-probes/slice-4/p2.test.ts
+  s_974bba26ab7d92::t_6c47e4f02ac4b4 1-30,32-43,45-53,56-110,112-116,119-250,252-371,375-377
+  s_974bba26ab7d92::t_6aa82b9b203936 31,44,54-55,111,117-118,251,372-374
+.roadmap/notes/chore-37-probes/slice-3/probe-static.test.ts
+  s_974bba26ab7d92::t_c24ba2fd38369e 1-160
+.roadmap/plans/086-lorcana-closet-door-portal-plays-a-revealed-card-of-any-cost-for-free-cost-6-or-less-not-enforced.md
+  s_974bba26ab7d92::t_e09b6555cd3610 1-30
+.roadmap/notes/chore-37-probes/slice-4/p5.test.ts
+  s_974bba26ab7d92::t_76103a67b3a205 39-51,149-150,155-156,295,297
+  s_974bba26ab7d92::t_68410d81121cc1 1-38,52-148,151-154,157-294,296,298-306
+.roadmap/notes/chore-37-probes/slice-3/probe-choose.test.ts
+  s_974bba26ab7d92::t_dbf07da89153d6 1-199,205-228,230-235,237,248-249,255-273,278-324
+  s_974bba26ab7d92::t_07c0dc47e40f3a 229,236,240-247
+  s_974bba26ab7d92::t_b4425984209769 238-239
+  s_974bba26ab7d92::t_4d2c39fd43356d 200-204,250-254,274-277
+CHANGELOG.internal.md
+  s_974bba26ab7d92::t_7c30990f188c3c 47
+  s_974bba26ab7d92::t_e09b6555cd3610 45-46
+  s_974bba26ab7d92::t_2b92d456bb48e4 43
+  s_974bba26ab7d92::t_eec3b6ef9913ce 44
+.roadmap/notes/chore-37-probes/slice-1/triggers-a.test.ts
+  s_974bba26ab7d92::t_60376fcc6e2dfa 117-118,122-123,125-126,129
+  s_974bba26ab7d92::t_fad350f3f9e103 187,189-207
+  s_974bba26ab7d92::t_a830de81686e2e 1-116,119-121,124,127-128,130-186,188,208-222
+.roadmap/notes/chore-37-probes/slice-6/p5-combat-sing.test.ts
+  s_974bba26ab7d92::t_e29e6491943fba 3,37,40,42-44,142,144,147-149
+  s_974bba26ab7d92::t_9580ce6c727806 1-2,4-36,38-39,41,45-141,143,145-146,150-269
+.roadmap/notes/chore-37-probes/slice-2/verdicts.json
+  s_974bba26ab7d92::t_9a20cefeea0dc4 1-59,61-428
+  s_974bba26ab7d92::t_a273abfbec13e1 60
+.roadmap/notes/chore-37-probes/slice-3/probe-cost.test.ts
+  s_974bba26ab7d92::t_ffbee3f9d024fb 1-224
+.roadmap/notes/chore-37-probes/slice-2/c.test.ts
+  s_974bba26ab7d92::t_c2ff0474216984 1-187,189-195,197-250,252-258,260-264,266,268-319,321-349,354-356
+  s_974bba26ab7d92::t_72420ad1ecc366 188,196,251,259,265,267,320
+  s_974bba26ab7d92::t_1e5f2e5cfaa26e 350-353
+.roadmap/notes/chore-37-probes/slice-3/probe-under.test.ts
+  s_974bba26ab7d92::t_88e7d15e38f436 1-99
+.roadmap/plans/084-lorcana-focused-search-lets-any-character-card-be-revealed-not-only-one-named-kevin-scry-name-filter-ignored.md
+  s_974bba26ab7d92::t_eec3b6ef9913ce 1-30
+.roadmap/config.json
+  s_974bba26ab7d92::t_7c30990f188c3c 4,781-788
+  s_974bba26ab7d92::t_2b92d456bb48e4 749-756
+  s_974bba26ab7d92::t_eec3b6ef9913ce 757-764
+  s_974bba26ab7d92::t_e09b6555cd3610 765-780
+  s_974bba26ab7d92::t_55807140445b97 796
+.roadmap/notes/chore-37-probes/slice-6/p2-hand-deck.test.ts
+  s_974bba26ab7d92::t_b2c2c18d6d7fd7 35,52,80-82
+  s_974bba26ab7d92::t_a7b707c82c272b 1-34,36-51,53-79,83-105,107-135
+  s_974bba26ab7d92::t_220aa843e7b5ce 106
+.roadmap/notes/chore-37-probes/slice-1/statics-a.test.ts
+  s_974bba26ab7d92::t_a5f88152582512 29,295-298
+  s_974bba26ab7d92::t_f3b424583e05f4 1-28,30-294,299-323
+.roadmap/plans/037-audit-every-ability-the-app-ran-with-no-verdict-1-574-and-every-refused-move-on-pin-78dab91a0-sort-engine-bugs-from.md
+  s_974bba26ab7d92::t_55807140445b97 32-33
+  s_974bba26ab7d92::t_439476c68d4f06 36-37
+  s_974bba26ab7d92::t_24cea6d4c6d538 34-35
+  s_974bba26ab7d92::t_26ddafb7e9b432 39-40
+.roadmap/notes/chore-37-probes/slice-5/triggers.test.ts
+  s_974bba26ab7d92::t_c7765bfeec3714 1-116,118-133,150-168,171-291,293-414,416-462
+  s_974bba26ab7d92::t_45d534e98861e2 134-149
+  s_974bba26ab7d92::t_7e057cf9307c39 169-170
+  s_974bba26ab7d92::t_b7f632b9a982eb 117,292,415
+.roadmap/notes/2026-12-11-chore-37-app-handoff.md
+  s_974bba26ab7d92::t_13c04fd4a2c1d9 1-178
+.roadmap/notes/chore-37-probes/slice-2/a.test.ts
+  s_974bba26ab7d92::t_8bdf85aa0560df 32,72,75,132-154,157,179-181,183
+  s_974bba26ab7d92::t_6584f2c08aa971 1-31,33-71,73-74,76-131,155-156,182,184,186-232
+  s_974bba26ab7d92::t_89b3db5de98a8b 177,185
+  s_974bba26ab7d92::t_0f1174a5caa7ae 158-176,178
+.roadmap/notes/chore-37-probes/slice-1/_h.ts
+  s_974bba26ab7d92::t_56d2c6ff4eea45 1-35
+.roadmap/plans/081-lorcana-printed-you-may-effects-that-run-without-asking-anna-trusting-sister-mickey-mouse-musketeer-captain-bruno.md
+  s_974bba26ab7d92::t_23ea855d197d8e 51-54
+.roadmap/plans/083-lorcana-wrong-lever-puts-every-pull-the-lever-card-from-the-discard-on-the-bottom-of-the-deck-instead-of-one-both.md
+  s_974bba26ab7d92::t_2b92d456bb48e4 1-30
+.roadmap/plans/087-lorcana-a-card-put-into-the-inkwell-from-play-by-an-effect-is-not-counted-as-inked-this-turn-chicha-dedicated-mother.md
+  s_974bba26ab7d92::t_7c30990f188c3c 1-30
+.roadmap/notes/chore-37-probes/slice-5/statics.test.ts
+  s_974bba26ab7d92::t_38e51938cb6afc 1-350,355-372
+  s_974bba26ab7d92::t_49352eb5d9aafa 351-353
+  s_974bba26ab7d92::t_d9ce62ff22df38 354
+.roadmap/notes/chore-37-probes/verdicts-all.json
+  s_974bba26ab7d92::t_5def3867be5b04 1-14594
+.roadmap/notes/chore-37-probes/slice-1/moves-a.test.ts
+  s_974bba26ab7d92::t_f8c98c6235d095 77-81,237,239-240,251-252,254,256,268-269
+  s_974bba26ab7d92::t_b77a923dfbe178 1-76,82-236,238,241-250,253,255,257-267,270-290
+.roadmap/notes/chore-37-probes/slice-5/verdicts.json
+  s_974bba26ab7d92::t_42d9845056a1ff 1-428
+.roadmap/plans/060-lorcana-alma-madrigal-family-matriarch-calhoun-courageous-rescuer-and-rolly-chubby-puppy-accept-any-card-instead-of-the.md
+  s_974bba26ab7d92::t_1d76df99ed0c40 52-55
+.roadmap/notes/chore-37-probes/slice-4/p4.test.ts
+  s_974bba26ab7d92::t_d6e50fbdefbd92 1-211
+.roadmap/notes/chore-37-probes/slice-6/p4-locations.test.ts
+  s_974bba26ab7d92::t_419bcbdc9b7385 1-174
+.roadmap/notes/chore-37-probes/slice-5/locations.test.ts
+  s_974bba26ab7d92::t_b3328b330d8641 1-98
+.roadmap/notes/chore-37-probes/slice-1/verdicts.json
+  s_974bba26ab7d92::t_834ba795178994 1-428
+.roadmap/plans/066-lorcana-isabela-madrigal-in-the-moment-and-raya-guidance-seeker-lose-their-until-the-start-of-your-next-turn-duration.md
+  s_974bba26ab7d92::t_1344067679fc32 53-56
+.roadmap/notes/chore-37-probes/slice-6/p6-ink-move-misc.test.ts
+  s_974bba26ab7d92::t_52e8bbeec4b8b6 300,302-303
+  s_974bba26ab7d92::t_3b5e378a4364a4 1-3,5-30,33-35,47-60,75-296,299,301,304-436
+  s_974bba26ab7d92::t_1c25217720fe95 4,31-32,36-46,61-74,297-298
+.roadmap/notes/chore-37-probes/slice-4/p1.test.ts
+  s_974bba26ab7d92::t_5786b968503d20 132,145-157
+  s_974bba26ab7d92::t_dbe95b56f21bf3 90-92
+  s_974bba26ab7d92::t_7f3500e6ef8dbf 1-89,93-131,133-144,158-223
+.roadmap/notes/chore-37-probes/slice-4/verdicts.json
+  s_974bba26ab7d92::t_268e30c385bd23 1-428
+.roadmap/notes/chore-37-probes/slice-4/p3.test.ts
+  s_974bba26ab7d92::t_85658cfc87639d 1-77,79-83,85-87,89-98,104-176,180-295
+  s_974bba26ab7d92::t_612b0dc8683a85 78,84,88,99-103,177-179
+ROADMAP.md
+  s_974bba26ab7d92::t_7c30990f188c3c 73,92
+  s_974bba26ab7d92::t_26ddafb7e9b432 46,50
+  s_974bba26ab7d92::t_eec3b6ef9913ce 89
+  s_974bba26ab7d92::t_e09b6555cd3610 90-91
+  s_974bba26ab7d92::t_2b92d456bb48e4 88
+.roadmap/notes/chore-37-probes/slice-6/p3-into-inkwell.test.ts
+  s_974bba26ab7d92::t_616d5a8d714706 2,26-29,171-173,175-176,178-185,188-191
+  s_974bba26ab7d92::t_50649777eea3d5 1,3-8,10,12-25,30-90,92-93,95-131,133-134,136-170,174,177,186-187,192-193
+  s_974bba26ab7d92::t_d4f3bfd51156eb 9,11,91,94,132,135
+.roadmap/notes/chore-37-probes/slice-4/h.ts
+  s_974bba26ab7d92::t_13b441f3f8c0da 1-24,31-34
+  s_974bba26ab7d92::t_6967a1fd9f98be 25-28
+  s_974bba26ab7d92::t_ccc351d2a6d9e6 29-30
+.roadmap/notes/chore-37-probes/slice-3/probe-challenge-sing.test.ts
+  s_974bba26ab7d92::t_8152ba41923cf9 1-153
+.roadmap/notes/chore-37-probes/slice-2/d.test.ts
+  s_974bba26ab7d92::t_7802fa82db5b93 1-162,164-329
+  s_974bba26ab7d92::t_0e7cb5c3ae21d5 163
+.roadmap/notes/chore-37-probes/slice-6/verdicts.json
+  s_974bba26ab7d92::t_073f5d6fb3bfe1 1-428
+.roadmap/notes/chore-37-probes/slice-3/verdicts.json
+  s_974bba26ab7d92::t_594de58c2d675f 1-428
+.roadmap/notes/2026-12-11-full-ability-audit.md
+  s_974bba26ab7d92::t_8fe09f54f435c7 190-236
+.roadmap/notes/chore-37-probes/slice-5/actions.test.ts
+  s_974bba26ab7d92::t_79641738701139 374,385-387,389-403
+  s_974bba26ab7d92::t_aad0f2c0c777ae 1-373,375-384,388,404-456
+.roadmap/notes/chore-37-probes/slice-6/p1-banish-ink.test.ts
+  s_974bba26ab7d92::t_48d2b510c9ef66 1-41
+.roadmap/plans/085-lorcana-ursula-s-lair-eye-of-the-storm-returns-characters-banished-here-by-any-means-not-only-in-a-challenge.md
+  s_974bba26ab7d92::t_06cc99ed78195d 1-30
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "32e4d0ad04bbf6aa96448697a1162fb9e9d392ac",
+  "prompts": {},
+  "sessions": {
+    "s_974bba26ab7d92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d62bc4a-e629-4e66-b92e-e28a60805a0d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
