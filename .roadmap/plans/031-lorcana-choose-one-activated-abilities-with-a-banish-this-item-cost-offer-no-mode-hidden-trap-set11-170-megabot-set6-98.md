@@ -3,7 +3,7 @@ id: 31
 title: Lorcana: "Choose one" activated abilities with a banish-this-item cost offer no mode (Hidden Trap set11-170, MegaBot set6-98)
 type: bug
 version: 0.1.1
-status: active
+status: done
 created: 2026-12-09
 ---
 
@@ -21,7 +21,9 @@ created: 2026-12-09
 
 ## ✅ Acceptance
 - **Passes when:** the repro steps above no longer reproduce the symptom
+  > accepted: 2026-12-11 audit-suite repro on stack a95906d9b: BUG-31 repro(s) reported FIXED, 0 regression; after pruning known failures 196 pass / 41 known-fail (open items only) / 0 regression
 - **Passes when:** the regression test fails on the old code and passes on the fix
+  > accepted: 2026-12-11 BUG-31: regression test failed on upstream 6de59de1 and passes on the fix branch (plan step 1 and fix-step evidence); also passes on the stack (76504801d)
 - **Fails if:** any other "choose one" card changes which modes it offers, or a previously green card or engine test fails
 
 ## 🛠️ Checklist
@@ -60,7 +62,8 @@ created: 2026-12-09
   > evidence: fix/lorcana-modal-after-self-banish 4a922fd77: Hidden Trap + MegaBot 12 pass 0 fail; 12 other or+banish cards 62 pass; engine automation 208 pass; verifier CONFIRMED (sonnet, independent) (2026-12-11)
 - [x] Step 4: Full card + engine suites and check-types on hp; record before/after counts against the baseline -> target: suite run on `fix/lorcana-modal-after-self-banish`
   > evidence: hp on 6de59de1+fix: engine 1371 pass / 2 fail, cards 10541 / 36 vs upstream 1371/2, 10537/36: 0 new failures; tsc engine 0, cards 0 (2026-12-11)
-- [ ] Step 5: Cherry-pick (-x) onto a new app stack and write the app handoff note (SHA, suite counts, which audit rows should flip to verified) -> target: `.roadmap/notes/`
+- [x] Step 5: Cherry-pick (-x) onto a new app stack and write the app handoff note (SHA, suite counts, which audit rows should flip to verified) -> target: `.roadmap/notes/`
+  > evidence: on ink/app-stack-2026-12-11 as 76504801d (pushed, head a95906d9b); stack suites engine 1448/1, cards 10881/7 = baseline; audit repro 196 pass 0 regression; fuzz GATE PASS; handoff .roadmap/notes/2026-12-11-pin-candidate-a95906d9b.md (2026-12-11)
 
 ## ⚖️ Rulings
 

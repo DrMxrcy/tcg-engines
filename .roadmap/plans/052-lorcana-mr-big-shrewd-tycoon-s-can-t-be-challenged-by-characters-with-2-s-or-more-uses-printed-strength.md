@@ -3,7 +3,7 @@ id: 52
 title: Lorcana: Mr. Big - Shrewd Tycoon's "can't be challenged by characters with 2 {S} or more" uses printed strength
 type: bug
 version: 0.1.1
-status: active
+status: done
 created: 2026-12-09
 ---
 
@@ -21,7 +21,9 @@ created: 2026-12-09
 
 ## ✅ Acceptance
 - **Passes when:** the repro steps above no longer reproduce the symptom
+  > accepted: 2026-12-11 audit-suite repro on stack a95906d9b: BUG-52 repro(s) reported FIXED, 0 regression; after pruning known failures 196 pass / 41 known-fail (open items only) / 0 regression
 - **Passes when:** the regression test fails on the old code and passes on the fix
+  > accepted: 2026-12-11 BUG-52: regression test failed on upstream 6de59de1 and passes on the fix branch (plan step 1 and fix-step evidence); also passes on the stack (b313415c2)
 - **Fails if:** an unmodified attacker's result changes, or a previously green test fails
 
 ## 🛠️ Checklist
@@ -55,7 +57,8 @@ created: 2026-12-09
   > evidence: fix/lorcana-mr-big-current-strength 72e3baa5d: Mr. Big + 8 challengerFilter cards 33 pass; engine automation 174 pass; challenge 36 pass; tsc 0/0; vp fmt --check 0; review: parent self-review (found the planner call site, fixed) (2026-12-11)
 - [x] Step 4: Full card + engine suites and check-types on hp; record before/after counts -> target: suite run
   > evidence: hp on 6de59de1+fix: == engine: 1372pass / 2fail (base 1371pass / 2fail); == cards: 10539pass / 36fail (base 10537pass / 36fail): 0 new failures (2026-12-11)
-- [ ] Step 5: Cherry-pick (-x) onto the app stack and add to the next app handoff note -> target: `.roadmap/notes/`
+- [x] Step 5: Cherry-pick (-x) onto the app stack and add to the next app handoff note -> target: `.roadmap/notes/`
+  > evidence: on ink/app-stack-2026-12-11 as b313415c2 (pushed, head a95906d9b); stack suites engine 1448/1, cards 10881/7 = baseline; audit repro 196 pass 0 regression; fuzz GATE PASS; handoff .roadmap/notes/2026-12-11-pin-candidate-a95906d9b.md (2026-12-11)
 
 ## ⚖️ Rulings
 

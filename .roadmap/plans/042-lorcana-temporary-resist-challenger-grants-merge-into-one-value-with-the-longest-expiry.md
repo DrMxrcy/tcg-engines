@@ -3,7 +3,7 @@ id: 42
 title: Lorcana: temporary Resist/Challenger grants merge into one value with the longest expiry
 type: bug
 version: 0.1.1
-status: active
+status: done
 created: 2026-12-09
 ---
 
@@ -21,7 +21,9 @@ created: 2026-12-09
 
 ## ✅ Acceptance
 - **Passes when:** the repro steps above no longer reproduce the symptom
+  > accepted: 2026-12-11 audit-suite repro on stack a95906d9b: BUG-42 repro(s) reported FIXED, 0 regression; after pruning known failures 196 pass / 41 known-fail (open items only) / 0 regression
 - **Passes when:** the regression test fails on the old code and passes on the fix
+  > accepted: 2026-12-11 BUG-42: regression test failed on upstream 6de59de1 and passes on the fix branch (plan step 1 and fix-step evidence); also passes on the stack (9fdc28c21)
 - **Fails if:** a single timed keyword grant changes behaviour, old saved meta stops reading, or a previously green test fails
 
 ## 🛠️ Checklist
@@ -56,7 +58,8 @@ created: 2026-12-09
   > evidence: fix/lorcana-temporary-valued-keyword-stacking 6a3e91d99: focused engine 248 pass 0 fail; Mushu 6 pass; 192 gain-keyword card files 607 pass; tsc 0/0; verifier PARTIAL (no defect; shift + legacy tests missing) -> tests added, pass (2026-12-11)
 - [x] Step 4: Full card + engine suites and check-types on hp; record before/after counts -> target: suite run
   > evidence: hp on 6de59de1+fix: == engine: 1382pass / 2fail (base 1371pass / 2fail); == cards: 10538pass / 36fail (base 10537pass / 36fail): 0 new failures (2026-12-11)
-- [ ] Step 5: Cherry-pick (-x) onto the app stack and add to the next app handoff note -> target: `.roadmap/notes/`
+- [x] Step 5: Cherry-pick (-x) onto the app stack and add to the next app handoff note -> target: `.roadmap/notes/`
+  > evidence: on ink/app-stack-2026-12-11 as 9fdc28c21 (pushed, head a95906d9b); stack suites engine 1448/1, cards 10881/7 = baseline; audit repro 196 pass 0 regression; fuzz GATE PASS; handoff .roadmap/notes/2026-12-11-pin-candidate-a95906d9b.md (2026-12-11)
 
 ## ⚖️ Rulings
 

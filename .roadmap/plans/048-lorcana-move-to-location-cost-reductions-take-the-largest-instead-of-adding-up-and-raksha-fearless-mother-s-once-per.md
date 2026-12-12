@@ -3,7 +3,7 @@ id: 48
 title: Lorcana: move-to-location cost reductions take the largest instead of adding up, and Raksha - Fearless Mother's once-per-turn discount applies to every move
 type: bug
 version: 0.1.1
-status: active
+status: done
 created: 2026-12-09
 ---
 
@@ -21,7 +21,9 @@ created: 2026-12-09
 
 ## ✅ Acceptance
 - **Passes when:** the repro steps above no longer reproduce the symptom
+  > accepted: 2026-12-11 audit-suite repro on stack a95906d9b: BUG-48 repro(s) reported FIXED, 0 regression; after pruning known failures 196 pass / 41 known-fail (open items only) / 0 regression
 - **Passes when:** the regression test fails on the old code and passes on the fix
+  > accepted: 2026-12-11 BUG-48: regression test failed on upstream 6de59de1 and passes on the fix branch (plan step 1 and fix-step evidence); also passes on the stack (a55f49160)
 - **Fails if:** a free move (Jolly Roger, Sorcerer's Tower, Ring of Stones, Pizza Planet, Sherwood Forest) costs ink, or a previously green test fails
 
 ## 🛠️ Checklist
@@ -56,7 +58,8 @@ created: 2026-12-09
   > evidence: fix/lorcana-move-cost-reductions-stack 319774a5c: 25 location/card files 54 pass; engine move 69 pass; 129 move card files 553 pass 1 pre-existing fail; types/engine/cards tsc 0; verifier CONFIRMED (sonnet; two Rakshas, Map+Raksha probes) (2026-12-11)
 - [x] Step 4: Full card + engine suites and check-types on hp; record before/after counts -> target: suite run
   > evidence: hp on 6de59de1+fix: engine 1371 pass / 2 fail, cards 10540 / 36 vs upstream 1371/2, 10537/36: 0 new failures (2026-12-11)
-- [ ] Step 5: Cherry-pick (-x) onto the app stack and add to the next app handoff note -> target: `.roadmap/notes/`
+- [x] Step 5: Cherry-pick (-x) onto the app stack and add to the next app handoff note -> target: `.roadmap/notes/`
+  > evidence: on ink/app-stack-2026-12-11 as a55f49160 (pushed, head a95906d9b); stack suites engine 1448/1, cards 10881/7 = baseline; audit repro 196 pass 0 regression; fuzz GATE PASS; handoff .roadmap/notes/2026-12-11-pin-candidate-a95906d9b.md (2026-12-11)
 
 ## ⚖️ Rulings
 
