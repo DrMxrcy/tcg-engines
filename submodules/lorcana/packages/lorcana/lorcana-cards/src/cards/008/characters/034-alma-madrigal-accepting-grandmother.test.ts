@@ -183,6 +183,7 @@ describe("Alma Madrigal - Accepting Grandmother - during your turn gate", () => 
     expect(ability && "trigger" in ability ? ability.trigger.restrictions : undefined).toEqual([
       { type: "during-turn", whose: "your" },
       { type: "once-per-turn" },
+      { type: "once-per-song" },
     ]);
   });
 });
