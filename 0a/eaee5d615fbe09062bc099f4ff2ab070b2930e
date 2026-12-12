@@ -3,6 +3,7 @@ submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/effects/del
   s_974bba26ab7d92::t_fdcf8fd4493561 258-266,420,426,430
   s_974bba26ab7d92::t_a4f544d4e3361f 204-205
   s_974bba26ab7d92::t_fc8e325ace7147 432-434
+  s_974bba26ab7d92::t_a5a696006d6821 203
 submodules/lorcana/packages/lorcana/lorcana-engine/src/triggered-abilities/index.ts
   s_974bba26ab7d92::t_980a38b62ee8aa 34
   s_974bba26ab7d92::t_857058454c40b0 224,230-234
