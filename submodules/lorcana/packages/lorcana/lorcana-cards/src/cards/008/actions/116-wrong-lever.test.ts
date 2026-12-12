@@ -70,4 +70,27 @@ describe("Wrong Lever!", () => {
     // Goofy should NOT be put on bottom - should remain in play
     expect(testEngine.asPlayerTwo().getCardZone(goofyKnightForADay)).toBe("play");
   });
+  it("regression: second mode puts only ONE Pull the Lever! on the bottom of your deck when two are in the discard", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        hand: [wrongLever],
+        inkwell: wrongLever.cost,
+        discard: [pullTheLever, pullTheLever],
+        deck: [simbaProtectiveCub],
+      },
+      {
+        play: [goofyKnightForADay],
+        deck: [simbaProtectiveCub],
+      },
+    );
+    const playerOne = testEngine.asPlayerOne();
+    const goofyId = testEngine.findCardInstanceId(goofyKnightForADay, "play", "p2");
+
+    expect(playerOne.playCardWithChoice(wrongLever, 1).success).toBe(true);
+    expect(playerOne.resolveNextPending({ targets: [goofyId] }).success).toBe(true);
+
+    expect(testEngine.getCardInstanceIdsInZone("deck", "player_one")).toHaveLength(2);
+    expect(testEngine.getCardInstanceIdsInZone("discard", "player_one")).toHaveLength(2);
+    expect(testEngine.asPlayerTwo().getCardZone(goofyKnightForADay)).toBe("deck");
+  });
 });
