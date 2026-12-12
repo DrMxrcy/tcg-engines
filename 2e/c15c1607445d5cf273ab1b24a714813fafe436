@@ -1,0 +1,24 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/007/characters/050-chernabog-creature-of-the-night.test.ts
+  s_974bba26ab7d92::t_0074f8dfe30cb7 78
+  s_974bba26ab7d92::t_14dee2fc7f451a 1-37,41-62,66-77,79-99,103-122,126-130
+  s_974bba26ab7d92::t_64ec1964e411fa 131
+  s_974bba26ab7d92::t_a62010e2a9d519 38-40,63-65,100-102,123-125
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/007/characters/050-chernabog-creature-of-the-night.ts
+  s_974bba26ab7d92::t_0b7143ff95ca01 47-74
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "2ec15c1607445d5cf273ab1b24a714813fafe436",
+  "prompts": {},
+  "sessions": {
+    "s_974bba26ab7d92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d62bc4a-e629-4e66-b92e-e28a60805a0d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
