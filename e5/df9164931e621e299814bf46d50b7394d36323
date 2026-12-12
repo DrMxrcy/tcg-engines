@@ -1,0 +1,27 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/004/characters/218-the-queen-diviner-enchanted.ts
+  s_974bba26ab7d92::t_7c5413645b426c 62-66
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/013/items/170-closet-door-portal.test.ts
+  s_974bba26ab7d92::t_3341e7846141e0 1-83
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/004/characters/156-the-queen-diviner.test.ts
+  s_974bba26ab7d92::t_f70477e801fff1 102-127
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/013/items/170-closet-door-portal.ts
+  s_974bba26ab7d92::t_f6c5c7d20255fe 76-93
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/004/characters/156-the-queen-diviner.ts
+  s_974bba26ab7d92::t_5fff4745ec4a83 61-65
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e5df9164931e621e299814bf46d50b7394d36323",
+  "prompts": {},
+  "sessions": {
+    "s_974bba26ab7d92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d62bc4a-e629-4e66-b92e-e28a60805a0d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
