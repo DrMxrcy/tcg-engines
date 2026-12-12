@@ -62,7 +62,8 @@ claim_rev: 6de59de1c203827edc1bc6faa1bc6184cd126a5f
 - [x] Step 4: Full card + engine suites and check-types on hp; record before/after counts -> target: suite run
   > evidence: hp review 6de59de1+41f387b46: engine 1371 pass / 2 fail, cards 10538 / 36 vs upstream 1371/2, 10537/36: 0 new failures; tsc 0/0 (2026-12-12)
 - [ ] Step 5: Cherry-pick (-x) onto the app stack and add to the next app handoff note -> target: `.roadmap/notes/`
-- [ ] Step 9: Fix: Lorcana: Pocahontas - Steadfast Traveler offers a decline on its mandatory "return a location card" (012-171, 220, P3-048) -> target: TBD
+- [x] Step 9: Fix: Lorcana: Pocahontas - Steadfast Traveler offers a decline on its mandatory "return a location card" (012-171, 220, P3-048) -> target: TBD
+  > evidence: fix/lorcana-king-candy-mandatory-banish 411a3c209 (Pocahontas 012-171/220/P3-048 mandatory return): 3 pass / 4 fail before, 11 pass / 0 fail after; empty-discard case leaves no pending choice; tsc 0/0; vp fmt clean; suites hp review 6de59de1+41f387b46+411a3c209: engine 1371/2, cards 10544/36 vs 1371/2, 10537/36: 0 new failures (2026-12-12)
 
 ## ⚖️ Rulings
 
