@@ -1,0 +1,51 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/rules/static-effect-registry-cache.test.ts
+  s_974bba26ab7d92::t_c687cd4cfa6d93 267,279-287
+  s_974bba26ab7d92::t_2662f7b5eb13a0 1-266,268-278,288-360
+  s_974bba26ab7d92::t_4c4c25e2ba08ec 361-365
+submodules/lorcana/packages/lorcana/lorcana-engine/src/lorcana-engine-base.ts
+  s_974bba26ab7d92::t_9fb15d899aedf3 96
+  s_974bba26ab7d92::t_27d4d159996b2d 95,2207-2218,3450,3510,5191,5327,5525,5575
+submodules/lorcana/packages/lorcana/lorcana-engine/src/core/runtime/committed-state.ts
+  s_974bba26ab7d92::t_f27bf2fb094c82 1-26
+submodules/lorcana/packages/lorcana/lorcana-engine/src/core/runtime/match-runtime.ts
+  s_974bba26ab7d92::t_48f138bb18c79e 195-204
+  s_974bba26ab7d92::t_8a8d4f23f83621 16
+  s_974bba26ab7d92::t_8dc2dec38be555 239
+  s_974bba26ab7d92::t_0596f69ecac13c 523
+  s_974bba26ab7d92::t_620fd2af38aaca 335
+  s_974bba26ab7d92::t_2e90dc2a3a85f4 255
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/state/runtime-card-derived.ts
+  s_974bba26ab7d92::t_73242d867e833e 14
+  s_974bba26ab7d92::t_eb2f1ad27ecd05 40-43,46-51
+submodules/lorcana/packages/lorcana/lorcana-engine/src/rules/static-effect-registry-cache.ts
+  s_974bba26ab7d92::t_6f7c782ea21ce7 202
+  s_974bba26ab7d92::t_3a3b271f8535f5 118,121-122,126
+  s_974bba26ab7d92::t_0f167eedc3b6e0 167
+  s_974bba26ab7d92::t_880d07714c0b60 1-117,119-120,123-125,127-166,168-201,203-215
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/planner.ts
+  s_974bba26ab7d92::t_0c6bea44adc073 27,266-270,2350-2354
+submodules/lorcana/packages/lorcana/lorcana-engine/src/card-view-utils.ts
+  s_974bba26ab7d92::t_9fe861d1b24dd4 10
+  s_974bba26ab7d92::t_6a15972a984b52 46-50
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-game/project-board.ts
+  s_974bba26ab7d92::t_99e17452f06551 109-115
+  s_974bba26ab7d92::t_b8b9e9967365ec 47
+  s_974bba26ab7d92::t_9eb5a8f25d8885 844-852
+  s_974bba26ab7d92::t_abf39eb8e4af0e 46
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "0cdcdfb1e1b31d0a933bc367b24db2e5f6a6de04",
+  "prompts": {},
+  "sessions": {
+    "s_974bba26ab7d92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d62bc4a-e629-4e66-b92e-e28a60805a0d",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
