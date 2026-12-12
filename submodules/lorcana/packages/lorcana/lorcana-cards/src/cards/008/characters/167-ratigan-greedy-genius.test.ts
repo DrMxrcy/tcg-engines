@@ -4,6 +4,8 @@ import {
   LorcanaTestEngine,
   createMockCharacter,
 } from "@tcg/lorcana-engine/testing";
+import { allFunnedOut } from "../../005/actions/164-all-funned-out";
+import { letItGo } from "../../001/actions/163-let-it-go";
 import { ratiganGreedyGenius } from "./167-ratigan-greedy-genius";
 
 const inkableCard = createMockCharacter({
@@ -11,6 +13,12 @@ const inkableCard = createMockCharacter({
   name: "Inkable Card",
   cost: 1,
   inkable: true,
+});
+
+const otherCharacter = createMockCharacter({
+  id: "ratigan-other-character",
+  name: "Other Character",
+  cost: 2,
 });
 
 describe("Ratigan - Greedy Genius", () => {
@@ -54,6 +62,47 @@ describe("Ratigan - Greedy Genius", () => {
 
       // Ratigan should still be in play
       expect(testEngine.asPlayerOne().getCardZone(ratiganGreedyGenius)).toBe("play");
+    });
+
+    it("does not banish Ratigan when an effect put one of your characters into your inkwell", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+        play: [ratiganGreedyGenius, otherCharacter],
+        hand: [allFunnedOut],
+        inkwell: allFunnedOut.cost,
+        deck: 2,
+      });
+
+      expect(
+        testEngine.asPlayerOne().playCardTo(allFunnedOut, otherCharacter),
+      ).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerOne().getCardZone(otherCharacter)).toBe("inkwell");
+
+      expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerOne().getCardZone(ratiganGreedyGenius)).toBe("play");
+    });
+
+    it("banishes Ratigan when the only card put into an inkwell went to an opponent's inkwell", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          play: [ratiganGreedyGenius],
+          hand: [letItGo],
+          inkwell: letItGo.cost,
+          deck: 2,
+        },
+        {
+          play: [otherCharacter],
+          deck: 2,
+        },
+      );
+      const opposingId = testEngine.findCardInstanceId(otherCharacter, "play", "p2");
+
+      expect(
+        testEngine.asPlayerOne().playCard(letItGo, { targets: [opposingId] }),
+      ).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerTwo().getCardZone(opposingId)).toBe("inkwell");
+
+      expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerOne().getCardZone(ratiganGreedyGenius)).toBe("discard");
     });
   });
 
