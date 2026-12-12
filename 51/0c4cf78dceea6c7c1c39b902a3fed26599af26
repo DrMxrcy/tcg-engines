@@ -1,0 +1,42 @@
+.roadmap/config.json
+  s_974bba26ab7d92::t_9915d73643183f 826
+.roadmap/plans/067-lorcana-during-your-turn-triggers-on-dawson-chief-tui-merida-and-ares-also-fire-on-the-opponent-s-turn.md
+  s_974bba26ab7d92::t_478a675a62a1de 56-57
+  s_974bba26ab7d92::t_7b839952e9ffaf 59-62
+  s_974bba26ab7d92::t_bf43267ad0a022 30-31
+  s_974bba26ab7d92::t_72b7cdac58443f 50-51
+  s_974bba26ab7d92::t_4f1784578bfda4 6,28-29
+  s_974bba26ab7d92::t_e7746138311f23 14-16,19-20,25
+  s_974bba26ab7d92::t_3d54764b523450 52-53
+  s_974bba26ab7d92::t_9b746b0fee569d 32-33
+  s_974bba26ab7d92::t_d201b5862e0f00 54-55
+.roadmap/plans/066-lorcana-isabela-madrigal-in-the-moment-and-raya-guidance-seeker-lose-their-until-the-start-of-your-next-turn-duration.md
+  s_974bba26ab7d92::t_784e4ef02b7300 32-33
+  s_974bba26ab7d92::t_8f40e9bb827ba1 51-52
+  s_974bba26ab7d92::t_1f8b67d458dfb7 30-31
+  s_974bba26ab7d92::t_2e2bf4e464fe9d 57-58
+  s_974bba26ab7d92::t_9915d73643183f 6,28-29
+  s_974bba26ab7d92::t_4d44e66ce03577 55-56
+  s_974bba26ab7d92::t_0751920ea2351a 66
+  s_974bba26ab7d92::t_309bbdfa79beae 60-61
+  s_974bba26ab7d92::t_9b0d775bbe0e55 53-54
+ROADMAP.md
+  s_974bba26ab7d92::t_309bbdfa79beae 33
+  s_974bba26ab7d92::t_478a675a62a1de 22,34
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "510c4cf78dceea6c7c1c39b902a3fed26599af26",
+  "prompts": {},
+  "sessions": {
+    "s_974bba26ab7d92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d62bc4a-e629-4e66-b92e-e28a60805a0d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
