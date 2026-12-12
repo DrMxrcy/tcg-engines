@@ -1,5 +1,9 @@
 import { describe, expect, it } from "bun:test";
-import { LorcanaMultiplayerTestEngine, createMockCharacter } from "@tcg/lorcana-engine/testing";
+import {
+  LorcanaMultiplayerTestEngine,
+  createMockCharacter,
+  createMockItem,
+} from "@tcg/lorcana-engine/testing";
 import { imStuck } from "../../002/actions/063-im-stuck";
 import { marshmallowCrankyClimber } from "./053-marshmallow-cranky-climber";
 
@@ -28,6 +32,12 @@ const readyTargetC = createMockCharacter({
   strength: 2,
   willpower: 3,
   lore: 1,
+});
+
+const readyTargetItem = createMockItem({
+  id: "marshmallow-ready-target-item",
+  name: "Ready Target Item",
+  cost: 1,
 });
 
 const secondMarshmallowCrankyClimber = {
@@ -224,5 +234,63 @@ describe("Marshmallow - Cranky Climber", () => {
 
     expect(testEngine.isExerted(readyTargetA)).toBe(true);
     expect(testEngine.isExerted(readyTargetB)).toBe(false);
+  });
+  it("readies exerted items; the limit counts characters only", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        play: [{ card: marshmallowCrankyClimber, isDrying: false }],
+        deck: 5,
+      },
+      {
+        play: [
+          { card: readyTargetA, exerted: true, isDrying: false },
+          { card: readyTargetB, exerted: true, isDrying: false },
+          { card: readyTargetItem, exerted: true },
+        ],
+        deck: 5,
+      },
+    );
+
+    expect(testEngine.asPlayerOne().quest(marshmallowCrankyClimber)).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+
+    const [pendingReadyChoice] = testEngine.asPlayerTwo().getPendingEffects();
+    expect(
+      pendingReadyChoice?.selectionContext?.kind === "target-selection"
+        ? pendingReadyChoice.selectionContext.cardCandidateIds
+        : [],
+    ).toHaveLength(2);
+    expect(
+      testEngine.asPlayerTwo().resolvePendingByCard(marshmallowCrankyClimber, {
+        targets: [readyTargetA],
+      }),
+    ).toBeSuccessfulCommand();
+
+    expect(testEngine.isExerted(readyTargetA)).toBe(false);
+    expect(testEngine.isExerted(readyTargetB)).toBe(true);
+    expect(testEngine.isExerted(readyTargetItem)).toBe(false);
+  });
+
+  it("does not prompt when only one character is exerted beside an exerted item", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        play: [{ card: marshmallowCrankyClimber, isDrying: false }],
+        deck: 5,
+      },
+      {
+        play: [
+          { card: readyTargetA, exerted: true, isDrying: false },
+          { card: readyTargetItem, exerted: true },
+        ],
+        deck: 5,
+      },
+    );
+
+    expect(testEngine.asPlayerOne().quest(marshmallowCrankyClimber)).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+
+    expect(testEngine.asPlayerTwo().getPendingEffects()).toHaveLength(0);
+    expect(testEngine.isExerted(readyTargetA)).toBe(false);
+    expect(testEngine.isExerted(readyTargetItem)).toBe(false);
   });
 });
