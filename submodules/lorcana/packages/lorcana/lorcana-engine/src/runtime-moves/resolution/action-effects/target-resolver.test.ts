@@ -734,6 +734,20 @@ describe("target-resolver", () => {
     expect(selectTargets([candidate], { selector: "chosen", count: { upTo: 1 } }, [])).toEqual([]);
   });
 
+  it("caps an automatic all-selector at a finite count and leaves count all uncapped", () => {
+    const first = "first" as CardInstanceId;
+    const second = "second" as CardInstanceId;
+    expect(selectTargets([first, second], { selector: "all", count: { upTo: 1 } }, [])).toEqual([
+      first,
+    ]);
+    expect(selectTargets([first, second], { selector: "all", count: 1 }, [])).toEqual([first]);
+    expect(selectTargets([first, second], { selector: "all", count: "all" }, [])).toEqual([
+      first,
+      second,
+    ]);
+    expect(selectTargets([first, second], { selector: "all" }, [])).toEqual([first, second]);
+  });
+
   it("accepts explicit empty target input only when the target analysis allows zero selections", () => {
     const emptyAllowed = validateAndNormalizeTargetSelection([], {
       targetDsl: [],

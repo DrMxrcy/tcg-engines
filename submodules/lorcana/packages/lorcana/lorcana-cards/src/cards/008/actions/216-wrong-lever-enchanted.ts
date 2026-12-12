@@ -48,7 +48,7 @@ export const wrongLeverEnchanted: ActionCard = {
                 type: "put-on-bottom",
                 target: {
                   selector: "all",
-                  count: "all",
+                  count: { upTo: 1 },
                   owner: "you",
                   zones: ["discard"],
                   cardTypes: ["action"],
