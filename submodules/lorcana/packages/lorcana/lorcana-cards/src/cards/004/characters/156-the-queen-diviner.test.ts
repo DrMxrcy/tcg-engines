@@ -99,6 +99,32 @@ describe("The Queen - Diviner", () => {
       expect(testEngine.asPlayerOne().getCardZone(nonItemCard3)).toBe("deck");
     });
 
+    it("refuses to play an item that costs more than 3 for free", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+        play: [{ card: theQueenDiviner, isDrying: false }],
+        deck: [nonItemCard1, expensiveItem, nonItemCard2, nonItemCard3],
+      });
+
+      expect(
+        testEngine.asPlayerOne().activateAbility(theQueenDiviner, {
+          ability: "CONSULT THE SPELLBOOK",
+        }),
+      ).toBeSuccessfulCommand();
+
+      const result = testEngine.asPlayerOne().resolveNextPending({
+        destinations: [
+          { zone: "play", cards: [expensiveItem] },
+          {
+            zone: "deck-bottom",
+            cards: [nonItemCard1, nonItemCard2, nonItemCard3],
+          },
+        ],
+      });
+
+      expect(result.success).toBe(false);
+      expect(testEngine.asPlayerOne().getCardZone(expensiveItem)).not.toBe("play");
+    });
+
     it("should put the rest of the cards to the bottom of the deck when no item is revealed", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
         play: [{ card: theQueenDiviner, isDrying: false }],
