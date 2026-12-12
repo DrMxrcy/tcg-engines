@@ -166,6 +166,60 @@ const delayedBanishChosenSong = createMockSong({
   ],
 });
 
+// "Whenever this character is challenged, at the start of your next turn, gain 1 lore.
+// At the end of your next turn, gain 2 lore."
+const opponentTurnNextTurnLore = createMockCharacter({
+  id: "delayed-opponent-turn-maker",
+  name: "Delayed Opponent Turn Maker",
+  cost: 1,
+  lore: 0,
+  willpower: 9,
+  abilities: [
+    {
+      type: "triggered",
+      trigger: { event: "challenged", on: "SELF", timing: "whenever" },
+      effect: {
+        type: "sequence",
+        steps: [
+          {
+            type: "create-triggered-ability",
+            lifecycle: { kind: "delayed", timing: "start-of-next-turn" },
+            ability: {
+              trigger: { event: "start-turn", on: "CONTROLLER", timing: "at" },
+              effect: { type: "gain-lore", amount: 1, target: "CONTROLLER" },
+            },
+          },
+          {
+            type: "create-triggered-ability",
+            lifecycle: { kind: "delayed", timing: "end-of-next-turn" },
+            ability: {
+              trigger: { event: "end-turn", on: "CONTROLLER", timing: "at" },
+              effect: { type: "gain-lore", amount: 2, target: "CONTROLLER" },
+            },
+          },
+        ],
+      },
+    },
+  ],
+});
+
+const opponentTurnChallenger = createMockCharacter({
+  id: "delayed-opponent-turn-challenger",
+  name: "Delayed Opponent Turn Challenger",
+  cost: 1,
+  strength: 1,
+  willpower: 9,
+});
+
+function resolvePlayerOneBag(
+  testEngine: ReturnType<typeof LorcanaMultiplayerTestEngine.createWithFixture>,
+): void {
+  for (let guard = 0; guard < 10 && testEngine.asPlayerOne().getBagCount() > 0; guard += 1) {
+    const [bagEffect] = testEngine.asPlayerOne().getBagEffects();
+    expect(testEngine.asPlayerOne().resolvePendingByCard(bagEffect!.sourceId).success).toBe(true);
+  }
+}
+
 describe("delayed triggers", () => {
   it("queues end-of-turn delayed triggers instead of resolving them immediately", () => {
     const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
@@ -250,6 +304,39 @@ describe("delayed triggers", () => {
     expect(testEngine.getActivePlayer()).toBe(PLAYER_TWO);
     expect(testEngine.asPlayerOne().getZonesCardCount().hand).toBe(3);
     expect(testEngine.asPlayerOne().getBagCount()).toBe(0);
+    expect(testEngine.asServer().getState().G.triggeredAbilities.registrations).toHaveLength(0);
+  });
+
+  // CR 6.2.7.2 + 3.2.1.3: "your next turn" is the controller's very next turn, even when the
+  // delayed trigger is created during an opponent's turn.
+  it("fires next-turn delayed triggers created on the opponent's turn on the controller's very next turn", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        play: [{ card: opponentTurnNextTurnLore, exerted: true }],
+        deck: [fillerOne, fillerTwo, fillerOne, fillerTwo, fillerOne],
+      },
+      {
+        play: [{ card: opponentTurnChallenger, isDrying: false }],
+        deck: [fillerOne, fillerTwo, fillerOne, fillerTwo, fillerOne],
+      },
+    );
+
+    expect(testEngine.asPlayerOne().passTurn().success).toBe(true);
+    expect(
+      testEngine.asPlayerTwo().challenge(opponentTurnChallenger, opponentTurnNextTurnLore).success,
+    ).toBe(true);
+    resolvePlayerOneBag(testEngine);
+    expect(testEngine.asServer().getState().G.triggeredAbilities.registrations).toHaveLength(2);
+    expect(testEngine.getLore(PLAYER_ONE)).toBe(0);
+
+    expect(testEngine.asPlayerTwo().passTurn().success).toBe(true);
+    expect(testEngine.getActivePlayer()).toBe(PLAYER_ONE);
+    resolvePlayerOneBag(testEngine);
+    expect(testEngine.getLore(PLAYER_ONE)).toBe(1);
+
+    expect(testEngine.asPlayerOne().passTurn().success).toBe(true);
+    resolvePlayerOneBag(testEngine);
+    expect(testEngine.getLore(PLAYER_ONE)).toBe(3);
     expect(testEngine.asServer().getState().G.triggeredAbilities.registrations).toHaveLength(0);
   });
 

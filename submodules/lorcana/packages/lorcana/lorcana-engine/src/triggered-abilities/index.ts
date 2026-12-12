@@ -31,6 +31,7 @@ import type {
   TriggerSubjectQuery,
 } from "@tcg/lorcana-types";
 import { emitLorcanaDomainEvent } from "../types";
+import { resolveTurnOwnerId } from "../core/runtime/turn-owner";
 import { cloneActionResolutionInput } from "../runtime-moves/resolution/action-effects/pending-action-effects";
 import { cardHasName, hasKeyword } from "../card-utils";
 import { compareOperator } from "../rules/operator-utils";
@@ -218,12 +219,17 @@ function getDelayedDueCompletedTurns(
   timing: DelayedTriggerTiming,
   duePlayerId: PlayerId,
   controllerId: PlayerId,
+  turnOwnerId: PlayerId | undefined,
 ): number {
   if (timing === "end-of-turn") {
     return getCompletedTurnsForPlayer(G, duePlayerId);
   }
 
-  return getCompletedTurnsForPlayer(G, controllerId) + 1;
+  // CRD 6.2.7.2 / 3.2.1.3: "your next turn" is the controller's next turn. During their own turn
+  // that turn is not yet counted as completed, so the next one is one further; during an
+  // opponent's turn the controller's very next turn starts at the current completed count.
+  const completedTurns = getCompletedTurnsForPlayer(G, controllerId);
+  return turnOwnerId === controllerId ? completedTurns + 1 : completedTurns;
 }
 
 function getCardOwnerId(
@@ -2138,6 +2144,7 @@ export function registerAbility(
               params.lifecycle.timing,
               duePlayerId,
               params.controllerId,
+              resolveTurnOwnerId(ctx.framework.state, ctx.G),
             ),
           };
         })();
