@@ -1631,7 +1631,9 @@ export function selectTargets(
   }
 
   if (selector === "all" || selector === "each") {
-    return candidates;
+    // A finite count caps an automatic (non-chosen) selection, e.g. "put a
+    // Pull the Lever! card from your discard ..." moves one matching card.
+    return Number.isFinite(max) && candidates.length > max ? candidates.slice(0, max) : candidates;
   }
 
   let resolvedSelection: CardInstanceId[];
