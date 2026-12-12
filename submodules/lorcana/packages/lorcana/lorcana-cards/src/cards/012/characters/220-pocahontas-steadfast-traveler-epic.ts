@@ -63,14 +63,10 @@ export const pocahontasSteadfastTravelerEpic: CharacterCard = {
         },
       },
       effect: {
-        type: "optional",
-        chooser: "CONTROLLER",
-        effect: {
-          type: "return-from-discard",
-          cardType: "location",
-          destination: "hand",
-          target: "CONTROLLER",
-        },
+        type: "return-from-discard",
+        cardType: "location",
+        destination: "hand",
+        target: "CONTROLLER",
       },
     },
   ],
