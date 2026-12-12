@@ -13,6 +13,7 @@ import type { MoveLog } from "../../types/move-log";
 import type { CardInstanceId, PlayerId } from "../types";
 import type { LorcanaLogMessage } from "../../types/log-messages";
 import { settleClocks, grantPriority } from "./time-control";
+import { markCommittedState } from "./committed-state";
 import {
   createMatchStaticResourcesFromCardsMaps,
   getStaticResourceRefs,
@@ -191,6 +192,16 @@ export class MatchRuntime {
     this.board = board as FilteredMatchView;
   }
 
+  /**
+   * Makes `next` the current state. A new state object produced here is marked
+   * committed (see `committed-state.ts`); the same object coming back (a failed
+   * command, a no-op clock settle) keeps whatever mark it had.
+   */
+  private commitState(next: MatchState): void {
+    if (next !== this.state) markCommittedState(next);
+    this.state = next;
+  }
+
   private clearEnumeratedMovesCache(): void {
     this.cachedEnumeratedMovesStateID = -1;
     this.cachedEnumeratedMovesByActor.clear();
@@ -225,7 +236,7 @@ export class MatchRuntime {
     actorRole: RuntimeActorRole = "judge",
   ): CommandResult {
     if (this.state.ctx.time.mode !== "none") {
-      this.state = settleClocks(this.state, timestamp);
+      this.commitState(settleClocks(this.state, timestamp));
       this.clearEnumeratedMovesCache();
     }
 
@@ -241,7 +252,7 @@ export class MatchRuntime {
       currentStateID: this.state.ctx._stateID,
     });
 
-    this.state = execResult.newState;
+    this.commitState(execResult.newState);
     this.clearEnumeratedMovesCache();
 
     if (!execResult.result.success) {
@@ -321,7 +332,7 @@ export class MatchRuntime {
   }
 
   grantPriority(playerId: string, timestamp: number): void {
-    this.state = grantPriority(this.state, playerId, timestamp);
+    this.commitState(grantPriority(this.state, playerId, timestamp));
     this.clearEnumeratedMovesCache();
   }
 
@@ -509,7 +520,7 @@ export class MatchRuntime {
       restoredState.ctx._stateID = options.newStateID;
     }
 
-    this.state = restoredState;
+    this.commitState(restoredState);
     this.clearEnumeratedMovesCache();
     if (!options?.preserveHistory) {
       this.publishedGameEvents.length = snapshot.publishedGameEventsLength;
