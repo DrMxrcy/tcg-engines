@@ -27,6 +27,7 @@ describe("Cobra Bubbles - Former CIA", () => {
     const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
       deck: [drawnCard],
       hand: [discardFodder],
+      inkwell: 2,
       play: [cobraBubblesFormerCia],
     });
 
@@ -45,5 +46,38 @@ describe("Cobra Bubbles - Former CIA", () => {
 
     expect(testEngine.asPlayerOne().getCardZone(drawnCard)).toBe("hand");
     expect(testEngine.asPlayerOne().getCardZone(discardFodder)).toBe("discard");
+  });
+
+  describe("THINK ABOUT WHAT'S BEST 2 {I} — cost", () => {
+    it("costs exactly 2 ink and does not exert Cobra Bubbles", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+        deck: 3,
+        inkwell: 2,
+        play: [cobraBubblesFormerCia],
+      });
+
+      expect(
+        testEngine.asPlayerOne().activateAbility(cobraBubblesFormerCia, {
+          ability: "THINK ABOUT WHAT'S BEST 2",
+        }),
+      ).toBeSuccessfulCommand();
+
+      expect(testEngine.asPlayerOne().getAvailableInk("player_one")).toBe(0);
+      expect(testEngine.asPlayerOne().isExerted(cobraBubblesFormerCia)).toBe(false);
+    });
+
+    it("cannot be activated with only 1 ink", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+        deck: 3,
+        inkwell: 1,
+        play: [cobraBubblesFormerCia],
+      });
+
+      expect(
+        testEngine.asPlayerOne().activateAbility(cobraBubblesFormerCia, {
+          ability: "THINK ABOUT WHAT'S BEST 2",
+        }),
+      ).not.toBeSuccessfulCommand();
+    });
   });
 });
