@@ -1,5 +1,10 @@
 import { describe, expect, it } from "bun:test";
-import { LorcanaMultiplayerTestEngine, PLAYER_ONE, PLAYER_TWO, createMockCharacter } from "../../../testing";
+import {
+  LorcanaMultiplayerTestEngine,
+  PLAYER_ONE,
+  PLAYER_TWO,
+  createMockCharacter,
+} from "../../../testing";
 
 // CR 7.7.4.2 / 7.7.4.5: when the bag is checked, the active player resolves their
 // triggered abilities first; once the bag is empty, the game continues with the
@@ -211,7 +216,10 @@ describe("after-challenge bag order (CR 7.7.4.2)", () => {
     const engine = LorcanaMultiplayerTestEngine.createWithFixture(
       { play: [attacker], deck: 5 },
       {
-        play: [{ card: auraDefender, exerted: true }, { card: proppedAlly, damage: 2 }],
+        play: [
+          { card: auraDefender, exerted: true },
+          { card: proppedAlly, damage: 2 },
+        ],
         deck: 5,
       },
     );
