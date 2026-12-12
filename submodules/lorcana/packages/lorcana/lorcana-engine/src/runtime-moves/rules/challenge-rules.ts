@@ -594,8 +594,14 @@ function getBodyguardCandidatesForOwner(
       return false;
     }
 
+    // CR 8.3.3: the attacker must choose a Bodyguard "if able". A ready
+    // Bodyguard counts only when this attacker can challenge it (e.g. a
+    // "can challenge ready characters" grant).
     const candidateMeta = getCardMeta(ctx, candidateId);
-    if (candidateMeta.state !== "exerted") {
+    if (
+      candidateMeta.state !== "exerted" &&
+      !canChallengeReadyCharacters(ctx, attackerId, candidateId)
+    ) {
       return false;
     }
 
