@@ -105,6 +105,47 @@ describe("King Candy - Royal Racer", () => {
       expect(testEngine.asPlayerTwo().getCardZone(opponentCharacter2)).toBe("play");
     });
 
+    it("opponent cannot decline the banish while they have a character", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          play: [kingCandyRoyalRacer, candleheadDedicatedRacer],
+          hand: [banishAction],
+          inkwell: banishAction.cost,
+          deck: 2,
+        },
+        {
+          play: [opponentCharacter, opponentCharacter2],
+          deck: 2,
+        },
+      );
+
+      expect(
+        testEngine.asPlayerOne().playCard(banishAction, { targets: [candleheadDedicatedRacer] }),
+      ).toBeSuccessfulCommand();
+      expect(
+        testEngine.asPlayerOne().resolvePendingByCard(kingCandyRoyalRacer, {}),
+      ).toBeSuccessfulCommand();
+
+      // The banish is mandatory: no optional prompt is offered to the opponent
+      const pending = testEngine.asPlayerTwo().getPendingEffects();
+      expect(pending.some((effect) => effect.type === "optional-selection")).toBe(false);
+
+      // Declining is rejected: the choice stays pending and nothing is banished yet
+      expect(testEngine.asPlayerTwo().resolveNextPending({ resolveOptional: false }).success).toBe(
+        false,
+      );
+      expect(testEngine.asPlayerTwo().getPendingEffects().length).toBe(1);
+      expect(testEngine.asPlayerTwo().getCardZone(opponentCharacter)).toBe("play");
+      expect(testEngine.asPlayerTwo().getCardZone(opponentCharacter2)).toBe("play");
+
+      // The opponent must choose one of their characters, which is banished
+      expect(
+        testEngine.asPlayerTwo().resolveNextPending({ targets: [opponentCharacter2] }),
+      ).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerTwo().getCardZone(opponentCharacter2)).toBe("discard");
+      expect(testEngine.asPlayerTwo().getCardZone(opponentCharacter)).toBe("play");
+    });
+
     it("does NOT trigger when a non-Racer character is banished", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
         {
