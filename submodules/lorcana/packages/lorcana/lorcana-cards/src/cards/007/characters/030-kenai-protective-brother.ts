@@ -49,17 +49,27 @@ export const kenaiProtectiveBrother: CharacterCard = {
       effect: {
         chooser: "CONTROLLER",
         effect: {
-          amount: "all",
-          target: {
-            selector: "chosen",
-            count: 1,
-            owner: "you",
-            zones: ["play"],
-            cardTypes: ["character"],
-            excludeSelf: true,
-          },
-          thenReady: true,
-          type: "remove-damage",
+          steps: [
+            {
+              target: {
+                selector: "chosen",
+                count: 1,
+                owner: "you",
+                zones: ["play"],
+                cardTypes: ["character"],
+                excludeSelf: true,
+              },
+              type: "ready",
+            },
+            {
+              amount: "all",
+              target: {
+                ref: "previous-target",
+              },
+              type: "remove-damage",
+            },
+          ],
+          type: "sequence",
         },
         type: "optional",
       },
