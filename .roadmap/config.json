@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "0.1.0",
-  "nextId": 83,
+  "nextId": 88,
   "items": [
     {
       "id": 1,
@@ -746,6 +746,46 @@
       "file": "plans/082-lorcana-public-fast-rollout-apis-for-the-app-bot-apply-an-enumerated-automated-action-candidate-directly-fastrollout.md",
       "note": "The app can simulate games forward much faster for its bot.",
       "audience": "internal"
+    },
+    {
+      "id": 83,
+      "slug": "lorcana-wrong-lever-puts-every-pull-the-lever-card-from-the-discard-on-the-bottom-of-the-deck-instead-of-one-both",
+      "title": "Lorcana: Wrong Lever! puts every Pull the Lever! card from the discard on the bottom of the deck instead of one (both printings)",
+      "type": "bug",
+      "version": "0.1.2",
+      "file": "plans/083-lorcana-wrong-lever-puts-every-pull-the-lever-card-from-the-discard-on-the-bottom-of-the-deck-instead-of-one-both.md"
+    },
+    {
+      "id": 84,
+      "slug": "lorcana-focused-search-lets-any-character-card-be-revealed-not-only-one-named-kevin-scry-name-filter-ignored",
+      "title": "Lorcana: Focused Search lets any character card be revealed, not only one named Kevin (scry name filter ignored)",
+      "type": "bug",
+      "version": "0.1.2",
+      "file": "plans/084-lorcana-focused-search-lets-any-character-card-be-revealed-not-only-one-named-kevin-scry-name-filter-ignored.md"
+    },
+    {
+      "id": 85,
+      "slug": "lorcana-ursula-s-lair-eye-of-the-storm-returns-characters-banished-here-by-any-means-not-only-in-a-challenge",
+      "title": "Lorcana: Ursula's Lair - Eye of the Storm returns characters banished here by any means, not only in a challenge",
+      "type": "bug",
+      "version": "0.1.2",
+      "file": "plans/085-lorcana-ursula-s-lair-eye-of-the-storm-returns-characters-banished-here-by-any-means-not-only-in-a-challenge.md"
+    },
+    {
+      "id": 86,
+      "slug": "lorcana-closet-door-portal-plays-a-revealed-card-of-any-cost-for-free-cost-6-or-less-not-enforced",
+      "title": "Lorcana: Closet Door Portal plays a revealed card of any cost for free (cost 6 or less not enforced)",
+      "type": "bug",
+      "version": "0.1.2",
+      "file": "plans/086-lorcana-closet-door-portal-plays-a-revealed-card-of-any-cost-for-free-cost-6-or-less-not-enforced.md"
+    },
+    {
+      "id": 87,
+      "slug": "lorcana-a-card-put-into-the-inkwell-from-play-by-an-effect-is-not-counted-as-inked-this-turn-chicha-dedicated-mother",
+      "title": "Lorcana: a card put into the inkwell from play by an effect is not counted as inked this turn (Chicha - Dedicated Mother and \"second card inked\" checks)",
+      "type": "bug",
+      "version": "0.1.2",
+      "file": "plans/087-lorcana-a-card-put-into-the-inkwell-from-play-by-an-effect-is-not-counted-as-inked-this-turn-chicha-dedicated-mother.md"
     }
   ],
   "settings": {
@@ -753,5 +793,5 @@
     "gitTagOnRelease": false,
     "requireAcceptance": true
   },
-  "last_seen_sha": "1bb788bdeb130dccd86133d149f05623efb68811"
+  "last_seen_sha": "d472f8235d4fc932bb465a7671054b208b43c8be"
 }

@@ -49,3 +49,7 @@ created: 2026-12-09
 - [ ] Step 3: Fix on `fix/lorcana-search-and-return-card-filters`; move the repro into the card's or engine's own test file -> target: engine/card files
 - [ ] Step 4: Full card + engine suites and check-types on hp; record before/after counts -> target: suite run
 - [ ] Step 5: Cherry-pick (-x) onto the app stack and add to the next app handoff note -> target: `.roadmap/notes/`
+
+## ⚖️ Rulings
+
+- **Ruling (2026-12-11, agent):** CHORE-37 probe (2026-12-11, stack a95906d9b) confirms Alma Madrigal - Family Matriarch TO THE TABLE and adds a second defect: the card is search-deck {putInto:"hand", shuffle:true} with no filter, so a non-Madrigal card can be searched AND the found card goes to hand. Printed: "search your deck for a Madrigal character card and reveal that card to all players. Shuffle your deck and put that card on top of it." Fix both. Probe: chore-37-probes/slice-4/p5.test.ts (two tests).

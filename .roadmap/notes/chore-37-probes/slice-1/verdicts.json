@@ -1,0 +1,428 @@
+[
+  {
+    "key": "AGNARRKINGOFARENDELLE|PROTECTIVEINSTINCT",
+    "verdict": "c",
+    "test": "statics-a.test.ts::statics-a > AGNARRKINGOFARENDELLE|PROTECTIVEINSTINCT: +2 S only with a Queen of yours in play",
+    "evidence": "printed \"PROTECTIVE INSTINCT While you have a Queen character in play, this character gets +2 {S}.\" - probe sets the condition both ways: unmet board gives no effect (the app's bare-board outcome is what the printed condition requires), met board applies the effect; engine matches (test passes)"
+  },
+  {
+    "key": "ALICEGROWINGGIRL|WHATDIDIDO",
+    "verdict": "c",
+    "test": "statics-a.test.ts::statics-a > ALICEGROWINGGIRL|WHATDIDIDO: +4 L at 10+ S, none at 9 S",
+    "evidence": "printed \"WHAT DID I DO? While this character has 10 {S} or more, she gets +4 {L}.\" - probe sets the condition both ways: unmet board gives no effect (the app's bare-board outcome is what the printed condition requires), met board applies the effect; engine matches (test passes)"
+  },
+  {
+    "key": "ALICEGROWINGGIRL|WHATDIDIDO@2-213",
+    "verdict": "c",
+    "test": "statics-a.test.ts::statics-a > ALICEGROWINGGIRL|WHATDIDIDO@2-213: +4 L at 10+ S, none at 9 S",
+    "evidence": "printed \"WHAT DID I DO? While this character has 10 {S} or more, she gets +4 {L}.\" - probe sets the condition both ways: unmet board gives no effect (the app's bare-board outcome is what the printed condition requires), met board applies the effect; engine matches (test passes)"
+  },
+  {
+    "key": "ANNASOOTHINGSISTER|keyword:Shift",
+    "verdict": "b",
+    "test": "triggers-a.test.ts::triggers-a > ANNASOOTHINGSISTER|keyword:Shift: Shift 0 only after a card left a discard this turn",
+    "evidence": "printed \"UNUSUAL TRANSFORMATION If a card left a player's discard this turn, this card gains Shift 0 {I}. / WARM HEART Whenever this character quests, you may gain lore equal to the {L} of a character card in your discard. If you do, put that card on the bottom of your deck.\" - engine grants Shift 0 only after a card left a discard this turn (real path: Anna - Little Sister play, then shift-play); the app check could not set that condition up (test passes)"
+  },
+  {
+    "key": "ANNASOOTHINGSISTER|keyword:Shift@11-50",
+    "verdict": "b",
+    "test": "triggers-a.test.ts::triggers-a > ANNASOOTHINGSISTER|keyword:Shift@11-50: Shift 0 only after a card left a discard this turn",
+    "evidence": "printed \"UNUSUAL TRANSFORMATION If a card left a player's discard this turn, this card gains Shift 0 {I}. / WARM HEART Whenever this character quests, you may gain lore equal to the {L} of a character card in your discard. If you do, put that card on the bottom of your deck.\" - engine grants Shift 0 only after a card left a discard this turn (real path: Anna - Little Sister play, then shift-play); the app check could not set that condition up (test passes)"
+  },
+  {
+    "key": "ARIELETHEREALVOICE|COMMANDPERFORMANCEONCE",
+    "verdict": "c",
+    "test": "triggers-a.test.ts::triggers-a > ARIELETHEREALVOICE|COMMANDPERFORMANCEONCE: may draw (accept/decline) on playing a song while a card is under her; nothing without a card under",
+    "evidence": "printed \"COMMAND PERFORMANCE Once during your turn, whenever you play a song, if there's a card under this character, you may draw a card.\" - probe sets the condition both ways: unmet board gives no effect (the app's bare-board outcome is what the printed condition requires), met board applies the effect; engine matches (test passes)"
+  },
+  {
+    "key": "ARIELETHEREALVOICE|COMMANDPERFORMANCEONCE@10-241",
+    "verdict": "c",
+    "test": "triggers-a.test.ts::triggers-a > ARIELETHEREALVOICE|COMMANDPERFORMANCEONCE@10-241: may draw (accept/decline) on playing a song while a card is under her; nothing without a card under",
+    "evidence": "printed \"COMMAND PERFORMANCE Once during your turn, whenever you play a song, if there's a card under this character, you may draw a card.\" - probe sets the condition both ways: unmet board gives no effect (the app's bare-board outcome is what the printed condition requires), met board applies the effect; engine matches (test passes)"
+  },
+  {
+    "key": "ARIELTREASURECOLLECTOR|THEGIRLWHOHASEVERYTHING",
+    "verdict": "c",
+    "test": "statics-a.test.ts::statics-a > ARIELTREASURECOLLECTOR|THEGIRLWHOHASEVERYTHING: +2 L only with strictly more items than each opponent",
+    "evidence": "printed \"THE GIRL WHO HAS EVERYTHING While you have more items in play than each opponent, this character gets +2 {L}.\" - probe sets the condition both ways: unmet board gives no effect (the app's bare-board outcome is what the printed condition requires), met board applies the effect; engine matches (test passes)"
+  },
+  {
+    "key": "ARIELSGROTTOASECRETPLACE|TREASURETROVE",
+    "verdict": "c",
+    "test": "statics-a.test.ts::statics-a > ARIELSGROTTOASECRETPLACE|TREASURETROVE: +2 L with 3+ items, not with 2",
+    "evidence": "printed \"TREASURE TROVE While you have 3 or more items in play, this location gets +2 {L}.\" - probe sets the condition both ways: unmet board gives no effect (the app's bare-board outcome is what the printed condition requires), met board applies the effect; engine matches (test passes)"
+  },
+  {
+    "key": "BOOHUMANCHILD|MAKINGMEMORIES",
+    "verdict": "c",
+    "test": "statics-a.test.ts::statics-a > BOOHUMANCHILD|MAKINGMEMORIES: +2 L with 5+ cards in inkwell, not 4",
+    "evidence": "printed \"MAKING MEMORIES While you have 5 or more cards in your inkwell, this character gets +2 {L}.\" - probe sets the condition both ways: unmet board gives no effect (the app's bare-board outcome is what the printed condition requires), met board applies the effect; engine matches (test passes)"
+  },
+  {
+    "key": "BUCKYNUTTYRASCAL|POP",
+    "verdict": "c",
+    "test": "triggers-a.test.ts::triggers-a > BUCKYNUTTYRASCAL|POP: banished in a challenge -> may draw a card (accept and decline)",
+    "evidence": "printed \"POP! When this character is banished in a challenge, you may draw a card.\" - probe sets the condition both ways: unmet board gives no effect (the app's bare-board outcome is what the printed condition requires), met board applies the effect; engine matches (test passes)"
+  },
+  {
+    "key": "CARDSOLDIERSROYALTROOPS|TAKEPOINT",
+    "verdict": "c",
+    "test": "statics-a.test.ts::statics-a > CARDSOLDIERSROYALTROOPS|TAKEPOINT: +2 S while any damaged character is in play (either side)",
+    "evidence": "printed \"TAKE POINT While a damaged character is in play, this character gets +2 {S}.\" - probe sets the condition both ways: unmet board gives no effect (the app's bare-board outcome is what the printed condition requires), met board applies the effect; engine matches (test passes)"
+  },
+  {
+    "key": "COGSWORTHCLIMBINGCLOCK|STILLUSEFUL",
+    "verdict": "c",
+    "test": "statics-a.test.ts::statics-a > COGSWORTHCLIMBINGCLOCK|STILLUSEFUL: +2 S with an item card in YOUR discard only",
+    "evidence": "printed \"STILL USEFUL While you have an item card in your discard, this character gets +2 {S}.\" - probe sets the condition both ways: unmet board gives no effect (the app's bare-board outcome is what the printed condition requires), met board applies the effect; engine matches (test passes)"
+  },
+  {
+    "key": "DANTESTRANGEANDENDEARING|DIGGINGINTHETRASH",
+    "verdict": "c",
+    "test": "statics-a.test.ts::statics-a > DANTESTRANGEANDENDEARING|DIGGINGINTHETRASH: +1 L with 10+ cards in your discard, not 9",
+    "evidence": "printed \"Digging in the Trash While you have 10 or more cards in your discard, this character gets +1 {L}.\" - probe sets the condition both ways: unmet board gives no effect (the app's bare-board outcome is what the printed condition requires), met board applies the effect; engine matches (test passes)"
+  },
+  {
+    "key": "DONALDDUCKFIRSTMATE|CAPTAINONDECK",
+    "verdict": "c",
+    "test": "statics-a.test.ts::statics-a > DONALDDUCKFIRSTMATE|CAPTAINONDECK: +2 L only with a Captain of yours in play",
+    "evidence": "printed \"CAPTAIN ON DECK While you have a Captain character in play, this character gets +2 {L}.\" - probe sets the condition both ways: unmet board gives no effect (the app's bare-board outcome is what the printed condition requires), met board applies the effect; engine matches (test passes)"
+  },
+  {
+    "key": "DONALDDUCKPIESLINGERMAGICALPLACES2026|RAGINGDUCK",
+    "verdict": "c",
+    "test": "statics-a.test.ts::statics-a > DONALDDUCKPIESLINGERMAGICALPLACES2026|RAGINGDUCK: +6 S while an opponent has 10+ lore (not your own)",
+    "evidence": "printed \"RAGING DUCK While an opponent has 10 or more lore, this character gets +6 {S}.\" - probe sets the condition both ways: unmet board gives no effect (the app's bare-board outcome is what the printed condition requires), met board applies the effect; engine matches (test passes); NOTE: no engine card file exists for the 2026 promo printing, probe ran on the set5-107 Pie Slinger definition (same ability text)"
+  },
+  {
+    "key": "ERNESTODELACRUZIDOLOFMILLIONS|TOPTHECHARTS",
+    "verdict": "c",
+    "test": "statics-a.test.ts::statics-a > ERNESTODELACRUZIDOLOFMILLIONS|TOPTHECHARTS: +1 L only with a SONG in an OPPONENT's discard",
+    "evidence": "printed \"Top the Charts While an opponent has a song card in their discard, this character gets +1 {L}.\" - probe sets the condition both ways: unmet board gives no effect (the app's bare-board outcome is what the printed condition requires), met board applies the effect; engine matches (test passes)"
+  },
+  {
+    "key": "HEIHEICREATEDBYTHEVINE|BOTANICALREMEDY",
+    "verdict": "c",
+    "test": "triggers-a.test.ts::triggers-a > HEIHEICREATEDBYTHEVINE|BOTANICALREMEDY: Floodborn quest -> may move 1 damage from chosen character to chosen opposing character; non-Floodborn quest does nothing",
+    "evidence": "printed \"BOTANICAL REMEDY Whenever one of your Floodborn characters quests, you may move 1 damage from chosen character to chosen opposing character.\" - probe sets the condition both ways: unmet board gives no effect (the app's bare-board outcome is what the printed condition requires), met board applies the effect; engine matches (test passes)"
+  },
+  {
+    "key": "HONEYLEMONCHEMISTRYWHIZ|PRETTYGREATHUH",
+    "verdict": "c",
+    "test": "triggers-a.test.ts::triggers-a > HONEYLEMONCHEMISTRYWHIZ|PRETTYGREATHUH: playing a Floodborn WITH Shift -> may remove up to 2 damage; without Shift nothing",
+    "evidence": "printed \"PRETTY GREAT, HUH? Whenever you play a Floodborn character, if you used Shift to play them, you may remove up to 2 damage from chosen character.\" - probe sets the condition both ways: unmet board gives no effect (the app's bare-board outcome is what the printed condition requires), met board applies the effect; engine matches (test passes)"
+  },
+  {
+    "key": "MICKEYMOUSECOURAGEOUSSAILOR|SOLIDGROUND",
+    "verdict": "c",
+    "test": "statics-a.test.ts::statics-a > MICKEYMOUSECOURAGEOUSSAILOR|SOLIDGROUND: +2 S only while at a location",
+    "evidence": "printed \"SOLID GROUND While this character is at a location, he gets +2 {S}.\" - probe sets the condition both ways: unmet board gives no effect (the app's bare-board outcome is what the printed condition requires), met board applies the effect; engine matches (test passes)"
+  },
+  {
+    "key": "MICKEYMOUSEEXPERIENCEDTRAVELER|LIGHTINGTHEWAY",
+    "verdict": "c",
+    "test": "triggers-a.test.ts::triggers-a > MICKEYMOUSEEXPERIENCEDTRAVELER|LIGHTINGTHEWAY: quest after playing ANOTHER character this turn -> may draw; none without",
+    "evidence": "printed \"LIGHTING THE WAY Whenever this character quests, if you played another character this turn, you may draw a card.\" - probe sets the condition both ways: unmet board gives no effect (the app's bare-board outcome is what the printed condition requires), met board applies the effect; engine matches (test passes)"
+  },
+  {
+    "key": "MIGUELRIVERASTREETMUSICIAN|SHARETHEMUSIC",
+    "verdict": "c",
+    "test": "statics-a.test.ts::statics-a > MIGUELRIVERASTREETMUSICIAN|SHARETHEMUSIC: +1 L and Singer 3 with a song in your discard",
+    "evidence": "printed \"Share the Music While you have a song card in your discard, this character gets +1 {L} and gains Singer 3. (They count as cost 3 to sing songs.)\" - probe sets the condition both ways: unmet board gives no effect (the app's bare-board outcome is what the printed condition requires), met board applies the effect; engine matches (test passes)"
+  },
+  {
+    "key": "MIGUELRIVERASTREETMUSICIAN|SHARETHEMUSIC@14-224",
+    "verdict": "c",
+    "test": "statics-a.test.ts::statics-a > MIGUELRIVERASTREETMUSICIAN|SHARETHEMUSIC@14-224: +1 L and Singer 3 with a song in your discard",
+    "evidence": "printed \"Share the Music While you have a song card in your discard, this character gets +1 {L} and gains Singer 3. (They count as cost 3 to sing songs.)\" - probe sets the condition both ways: unmet board gives no effect (the app's bare-board outcome is what the printed condition requires), met board applies the effect; engine matches (test passes)"
+  },
+  {
+    "key": "MILOTHATCHCOURAGEOUSEXPLORER|FASCINATINGDISCOVERY",
+    "verdict": "c",
+    "test": "triggers-a.test.ts::triggers-a > MILOTHATCHCOURAGEOUSEXPLORER|FASCINATINGDISCOVERY: +1 L during your turn once 2+ cards were put into your discard this turn",
+    "evidence": "printed \"FASCINATING DISCOVERY During your turn, if 2 or more cards were put into your discard this turn, this character gets +1 {L}.\" - probe sets the condition both ways: unmet board gives no effect (the app's bare-board outcome is what the printed condition requires), met board applies the effect; engine matches (test passes)"
+  },
+  {
+    "key": "MILOTHATCHSPIRITEDSCHOLAR|IMYOURMAN",
+    "verdict": "c",
+    "test": "statics-a.test.ts::statics-a > MILOTHATCHSPIRITEDSCHOLAR|IMYOURMAN: +2 S only while at a location",
+    "evidence": "printed \"I'M YOUR MAN! While this character is at a location, he gets +2 {S}.\" - probe sets the condition both ways: unmet board gives no effect (the app's bare-board outcome is what the printed condition requires), met board applies the effect; engine matches (test passes)"
+  },
+  {
+    "key": "MUSHUSTEALTHYDRAGON|TIPTHESCALES",
+    "verdict": "c",
+    "test": "triggers-a.test.ts::triggers-a > MUSHUSTEALTHYDRAGON|TIPTHESCALES: quest while an opponent has MORE cards in hand -> may draw; equal hands -> none",
+    "evidence": "printed \"TIP THE SCALES Whenever this character quests, if an opponent has more cards in their hand than you, you may draw a card.\" - probe sets the condition both ways: unmet board gives no effect (the app's bare-board outcome is what the printed condition requires), met board applies the effect; engine matches (test passes)"
+  },
+  {
+    "key": "PACHATREKMATE|FULLPACK",
+    "verdict": "c",
+    "test": "statics-a.test.ts::statics-a > PACHATREKMATE|FULLPACK: +2 L only with strictly more cards in hand than each opponent",
+    "evidence": "printed \"FULL PACK While you have more cards in your hand than each opponent, this character gets +2 {L}.\" - probe sets the condition both ways: unmet board gives no effect (the app's bare-board outcome is what the printed condition requires), met board applies the effect; engine matches (test passes)"
+  },
+  {
+    "key": "PAINUNDERWORLDIMP|COMINGYOURMOSTLUGUBRIOUSNESS",
+    "verdict": "c",
+    "test": "statics-a.test.ts::statics-a > PAINUNDERWORLDIMP|COMINGYOURMOSTLUGUBRIOUSNESS: +2 L at 5+ S, none at 4",
+    "evidence": "printed \"COMING, YOUR MOST LUGUBRIOUSNESS While this character has 5 {S} or more, he gets +2 {L}.\" - probe sets the condition both ways: unmet board gives no effect (the app's bare-board outcome is what the printed condition requires), met board applies the effect; engine matches (test passes)"
+  },
+  {
+    "key": "PARADISEFALLSEXOTICDESTINATION|QUITEASIGHT",
+    "verdict": "c",
+    "test": "statics-a.test.ts::statics-a > PARADISEFALLSEXOTICDESTINATION|QUITEASIGHT: +3 L only with a character of yours here",
+    "evidence": "printed \"QUITE A SIGHT While you have a character here, this location gets +3 {L}.\" - probe sets the condition both ways: unmet board gives no effect (the app's bare-board outcome is what the printed condition requires), met board applies the effect; engine matches (test passes)"
+  },
+  {
+    "key": "PEPITAIMELDASRIGHTHAND|ANCESTRALWISDOM",
+    "verdict": "c",
+    "test": "statics-a.test.ts::statics-a > PEPITAIMELDASRIGHTHAND|ANCESTRALWISDOM: +2 S at 10+ cards in discard, none at 9",
+    "evidence": "printed \"Ancestral Wisdom While you have 10 or more cards in your discard, this character gets +2 {S} and +2 {L}.\" - probe sets the condition both ways: unmet board gives no effect (the app's bare-board outcome is what the printed condition requires), met board applies the effect; engine matches (test passes)"
+  },
+  {
+    "key": "PEPITAIMELDASRIGHTHAND|ANCESTRALWISDOM#2",
+    "verdict": "c",
+    "test": "statics-a.test.ts::statics-a > PEPITAIMELDASRIGHTHAND|ANCESTRALWISDOM#2: +2 L at 10+ cards in discard, none at 9",
+    "evidence": "printed \"Ancestral Wisdom While you have 10 or more cards in your discard, this character gets +2 {S} and +2 {L}.\" - probe sets the condition both ways: unmet board gives no effect (the app's bare-board outcome is what the printed condition requires), met board applies the effect; engine matches (test passes)"
+  },
+  {
+    "key": "PEPITAIMELDASRIGHTHAND|ANCESTRALWISDOM#2@14-233",
+    "verdict": "c",
+    "test": "statics-a.test.ts::statics-a > PEPITAIMELDASRIGHTHAND|ANCESTRALWISDOM#2@14-233: +2 L at 10+ cards in discard, none at 9",
+    "evidence": "printed \"Ancestral Wisdom While you have 10 or more cards in your discard, this character gets +2 {S} and +2 {L}.\" - probe sets the condition both ways: unmet board gives no effect (the app's bare-board outcome is what the printed condition requires), met board applies the effect; engine matches (test passes)"
+  },
+  {
+    "key": "PEPITAIMELDASRIGHTHAND|ANCESTRALWISDOM@14-233",
+    "verdict": "c",
+    "test": "statics-a.test.ts::statics-a > PEPITAIMELDASRIGHTHAND|ANCESTRALWISDOM@14-233: +2 S at 10+ cards in discard, none at 9",
+    "evidence": "printed \"Ancestral Wisdom While you have 10 or more cards in your discard, this character gets +2 {S} and +2 {L}.\" - probe sets the condition both ways: unmet board gives no effect (the app's bare-board outcome is what the printed condition requires), met board applies the effect; engine matches (test passes)"
+  },
+  {
+    "key": "QUEENOFHEARTSHAUGHTYMONARCH|COUNTOFF",
+    "verdict": "c",
+    "test": "statics-a.test.ts::statics-a > QUEENOFHEARTSHAUGHTYMONARCH|COUNTOFF: +3 L with 5+ damaged characters in play (both sides), not 4",
+    "evidence": "printed \"COUNT OFF! While there are 5 or more characters with damage in play, this character gets +3 {L}.\" - probe sets the condition both ways: unmet board gives no effect (the app's bare-board outcome is what the printed condition requires), met board applies the effect; engine matches (test passes)"
+  },
+  {
+    "key": "QUEENOFHEARTSLOSINGHERTEMPER|ROYALPAIN",
+    "verdict": "c",
+    "test": "statics-a.test.ts::statics-a > QUEENOFHEARTSLOSINGHERTEMPER|ROYALPAIN: +3 S only while she has damage",
+    "evidence": "printed \"ROYAL PAIN While this character has damage, she gets +3 {S}.\" - probe sets the condition both ways: unmet board gives no effect (the app's bare-board outcome is what the printed condition requires), met board applies the effect; engine matches (test passes)"
+  },
+  {
+    "key": "RANDALLBOGGSENVIOUSCOWORKER|AFTERHOURSPROJECT",
+    "verdict": "c",
+    "test": "statics-a.test.ts::statics-a > RANDALLBOGGSENVIOUSCOWORKER|AFTERHOURSPROJECT: +2 L while every card in your inkwell is exerted; a ready card turns it off",
+    "evidence": "printed \"AFTER-HOURS PROJECT While all cards in your inkwell are exerted, this character gets +2 {L}.\" - probe sets the condition both ways: unmet board gives no effect (the app's bare-board outcome is what the printed condition requires), met board applies the effect; engine matches (test passes)"
+  },
+  {
+    "key": "RATIGANSPARTYSEEDYBACKROOM|MISFITSREVELRY",
+    "verdict": "c",
+    "test": "statics-a.test.ts::statics-a > RATIGANSPARTYSEEDYBACKROOM|MISFITSREVELRY: +2 L only with a DAMAGED character of yours here",
+    "evidence": "printed \"MISFITS' REVELRY While you have a damaged character here, this location gets +2 {L}.\" - probe sets the condition both ways: unmet board gives no effect (the app's bare-board outcome is what the printed condition requires), met board applies the effect; engine matches (test passes)"
+  },
+  {
+    "key": "ROXANNEPOWERLINEFAN|CONCERTLOVER",
+    "verdict": "c",
+    "test": "statics-a.test.ts::statics-a > ROXANNEPOWERLINEFAN|CONCERTLOVER: +1 S and +1 L with a Singer character of yours in play",
+    "evidence": "printed \"CONCERT LOVER While you have a character with Singer in play, this character gets +1 {S} and +1 {L}.\" - probe sets the condition both ways: unmet board gives no effect (the app's bare-board outcome is what the printed condition requires), met board applies the effect; engine matches (test passes)"
+  },
+  {
+    "key": "ROXANNEPOWERLINEFAN|CONCERTLOVER#2",
+    "verdict": "c",
+    "test": "statics-a.test.ts::statics-a > ROXANNEPOWERLINEFAN|CONCERTLOVER#2: +1 S and +1 L with a Singer character of yours in play",
+    "evidence": "printed \"CONCERT LOVER While you have a character with Singer in play, this character gets +1 {S} and +1 {L}.\" - probe sets the condition both ways: unmet board gives no effect (the app's bare-board outcome is what the printed condition requires), met board applies the effect; engine matches (test passes)"
+  },
+  {
+    "key": "SCARCREATEDBYTHEVINE|VICTORSREWARD",
+    "verdict": "c",
+    "test": "triggers-a.test.ts::triggers-a > SCARCREATEDBYTHEVINE|VICTORSREWARD: your turn, your Floodborn banishes another character in a challenge -> gain 1 lore; a non-Floodborn does not",
+    "evidence": "printed \"VICTOR'S REWARD During your turn, whenever one of your Floodborn characters banishes another character in a challenge, gain 1 lore.\" - probe sets the condition both ways: unmet board gives no effect (the app's bare-board outcome is what the printed condition requires), met board applies the effect; engine matches (test passes)"
+  },
+  {
+    "key": "STARKEYHOOKSHENCHMAN|AYEAYECAPTAIN",
+    "verdict": "c",
+    "test": "statics-a.test.ts::statics-a > STARKEYHOOKSHENCHMAN|AYEAYECAPTAIN: +1 L only with a Captain of yours in play",
+    "evidence": "printed \"Aye Aye, Captain While you have a Captain character in play, this character gets +1 {L}.\" - probe sets the condition both ways: unmet board gives no effect (the app's bare-board outcome is what the printed condition requires), met board applies the effect; engine matches (test passes)"
+  },
+  {
+    "key": "SULLEYSTRATEGICSCARER|JUMPSCARE",
+    "verdict": "c",
+    "test": "statics-a.test.ts::statics-a > SULLEYSTRATEGICSCARER|JUMPSCARE: +2 S with 5+ cards in inkwell, not 4",
+    "evidence": "printed \"JUMP SCARE While you have 5 or more cards in your inkwell, this character gets +2 {S}.\" - probe sets the condition both ways: unmet board gives no effect (the app's bare-board outcome is what the printed condition requires), met board applies the effect; engine matches (test passes)"
+  },
+  {
+    "key": "THEQUEENEVILRULER|UNEQUALEDCRUELTY",
+    "verdict": "c",
+    "test": "statics-a.test.ts::statics-a > THEQUEENEVILRULER|UNEQUALEDCRUELTY: +2 S only while an OPPOSING character is damaged",
+    "evidence": "printed \"UNEQUALED CRUELTY While an opposing damaged character is in play, this character gets +2 {S}.\" - probe sets the condition both ways: unmet board gives no effect (the app's bare-board outcome is what the printed condition requires), met board applies the effect; engine matches (test passes)"
+  },
+  {
+    "key": "TINKERBELLSNOWFLAKECOLLECTOR|SPECTACULARFIND",
+    "verdict": "c",
+    "test": "statics-a.test.ts::statics-a > TINKERBELLSNOWFLAKECOLLECTOR|SPECTACULARFIND: +3 L with 7+ cards in hand, not 6",
+    "evidence": "printed \"SPECTACULAR FIND While you have 7 or more cards in your hand, this character gets +3 {L}.\" - probe sets the condition both ways: unmet board gives no effect (the app's bare-board outcome is what the printed condition requires), met board applies the effect; engine matches (test passes)"
+  },
+  {
+    "key": "URSULASGARDENFULLOFTHEUNFORTUNATE|ABANDONHOPE",
+    "verdict": "c",
+    "test": "statics-a.test.ts::statics-a > URSULASGARDENFULLOFTHEUNFORTUNATE|ABANDONHOPE: opposing characters -1 L only with an exerted character of yours here",
+    "evidence": "printed \"ABANDON HOPE While you have an exerted character here, opposing characters get -1 {L}.\" - probe sets the condition both ways: unmet board gives no effect (the app's bare-board outcome is what the printed condition requires), met board applies the effect; engine matches (test passes)"
+  },
+  {
+    "key": "WASABICALLEDINTOBATTLE|BRINGTHEHEAT",
+    "verdict": "c",
+    "test": "statics-a.test.ts::statics-a > WASABICALLEDINTOBATTLE|BRINGTHEHEAT: +2 S only while you have an ink drop",
+    "evidence": "printed \"BRING THE HEAT While you have an ink drop, this character gets +2 {S}.\" - probe sets the condition both ways: unmet board gives no effect (the app's bare-board outcome is what the printed condition requires), met board applies the effect; engine matches (test passes)"
+  },
+  {
+    "key": "DIGALITTLEDEEPER|action#1",
+    "verdict": "b",
+    "test": "moves-a.test.ts::moves-a > DIGALITTLEDEEPER|action#1: look at top 7; put 2 into hand and the rest on the bottom in chosen order; the 8th card is untouched",
+    "evidence": "printed \"Sing Together 8 (Any number of your or your teammates' characters with total cost 8 or more may {E} to sing this song for free.) Look at the top 7 cards of your deck. Put 2 into your hand and the rest on the bottom of your deck in any order.\" - engine does the printed thing through the real move path (test passes); the app check has no evaluator for this effect shape (computed other)"
+  },
+  {
+    "key": "DIGALITTLEDEEPER|action#1@9-166",
+    "verdict": "b",
+    "test": "moves-a.test.ts::moves-a > DIGALITTLEDEEPER|action#1@9-166: look at top 7; put 2 into hand and the rest on the bottom in chosen order; the 8th card is untouched",
+    "evidence": "printed \"Sing Together 8 (Any number of your or your teammates' characters with total cost 8 or more may {E} to sing this song for free.) Look at the top 7 cards of your deck. Put 2 into your hand and the rest on the bottom of your deck in any order.\" - engine does the printed thing through the real move path (test passes); the app check has no evaluator for this effect shape (computed other)"
+  },
+  {
+    "key": "MICKEYMOUSEMUSKETEERCAPTAIN|MUSKETEERSUNITED",
+    "verdict": "a",
+    "test": "triggers-a.test.ts::triggers-a > MICKEYMOUSEMUSKETEERCAPTAIN|MUSKETEERSUNITED [may]: printed 'you MAY draw' -> a prompt is offered and declining draws nothing (CR 6.1.4)",
+    "evidence": "printed \"MUSKETEERS UNITED When you play this character, if you used Shift to play him, you may draw a card for each character with Bodyguard you have in play.\" + CR 6.1.4 (\"If an effect contains the word 'may', the player ... can choose whether they want it to happen\"); expected: shift-play leaves an optional pending effect (bag count 1, hand 0) and declining draws 0; received: bag count 0 and 3 cards drawn immediately (card ability has no optional wrapper; the amount 3 = 2 Bodyguards + himself is right)"
+  },
+  {
+    "key": "MICKEYMOUSESTALWARTEXPLORER|LETSTAKEALOOK",
+    "verdict": "b",
+    "test": "moves-a.test.ts::moves-a > MICKEYMOUSESTALWARTEXPLORER|LETSTAKEALOOK: +1 S for each location YOU have in play",
+    "evidence": "printed \"LET'S TAKE A LOOK This character gets +1 {S} for each location you have in play.\" - engine does the printed thing through the real move path (test passes); the app check has no evaluator for this effect shape (computed other)"
+  },
+  {
+    "key": "NEVERTOOFARAPART|action#1",
+    "verdict": "b",
+    "test": "moves-a.test.ts::moves-a > NEVERTOOFARAPART|action#1: look at top 9; reveal up to 3 Singer character cards into hand; the rest on the bottom",
+    "evidence": "printed \"Sing Together 9 (Any number of your or your teammates' characters with total cost 9 or more may {E} to sing this song for free.) / Look at the top 9 cards of your deck. Reveal up to 3 character cards with Singer and put them into your hand. Put the rest on the bottom of your deck in any order.\" - engine does the printed thing through the real move path (test passes); the app check has no evaluator for this effect shape (computed other)"
+  },
+  {
+    "key": "THEQUEENFAIRESTOFALL|REFLECTIONSOFVANITY",
+    "verdict": "b",
+    "test": "moves-a.test.ts::moves-a > THEQUEENFAIRESTOFALL|REFLECTIONSOFVANITY: +1 L for each OTHER character named The Queen you have in play (any version; not opposing)",
+    "evidence": "printed \"REFLECTIONS OF VANITY For each other character named The Queen you have in play, this character gets +1 {L}.\" - engine does the printed thing through the real move path (test passes); the app check has no evaluator for this effect shape (computed other)"
+  },
+  {
+    "key": "JOLLYROGERHOOKSSHIP|ALLHANDSONDECK",
+    "verdict": "b",
+    "test": "moves-a.test.ts::moves-a > JOLLYROGERHOOKSSHIP|ALLHANDSONDECK: your Pirate characters move here free; others pay",
+    "evidence": "printed \"ALL HANDS ON DECK! Your Pirate characters may move here for free.\" - engine does the printed thing through the real move path (test passes); the app check has no evaluator for this effect shape (static move-cost-reduction)"
+  },
+  {
+    "key": "PIZZAPLANETSPACEPORT|YOUARECLEAREDTOENTER",
+    "verdict": "b",
+    "test": "moves-a.test.ts::moves-a > PIZZAPLANETSPACEPORT|YOUARECLEAREDTOENTER: your Toy characters move here free; others pay",
+    "evidence": "printed \"YOU ARE CLEAR TO ENTER Your Toy characters can move here for free. / HEAVILY GUARDED Whenever a character is challenged while here, each opponent loses 1 lore.\" - engine does the printed thing through the real move path (test passes); the app check has no evaluator for this effect shape (static move-cost-reduction)"
+  },
+  {
+    "key": "RLSLEGACYSOLARGALLEON|HEAVETOGETHERNOW",
+    "verdict": "b",
+    "test": "moves-a.test.ts::moves-a > RLSLEGACYSOLARGALLEON|HEAVETOGETHERNOW: with a character of yours here, moving here costs 2 less (not free)",
+    "evidence": "printed \"HEAVE TOGETHER NOW If you have a character here, you pay 2 {I} less to move a character of yours here.\" - engine does the printed thing through the real move path (test passes); the app check has no evaluator for this effect shape (static move-cost-reduction)"
+  },
+  {
+    "key": "SHERWOODFORESTOUTLAWHIDEAWAY|FORESTHOME",
+    "verdict": "b",
+    "test": "moves-a.test.ts::moves-a > SHERWOODFORESTOUTLAWHIDEAWAY|FORESTHOME: your characters named Robin Hood move here free; others pay",
+    "evidence": "printed \"FOREST HOME Your characters named Robin Hood may move here for free.\" - engine does the printed thing through the real move path (test passes); the app check has no evaluator for this effect shape (static move-cost-reduction)"
+  },
+  {
+    "key": "THESORCERERSTOWERWONDROUSWORKSPACE|BROOMCLOSET",
+    "verdict": "b",
+    "test": "moves-a.test.ts::moves-a > THESORCERERSTOWERWONDROUSWORKSPACE|BROOMCLOSET: your characters named Magic Broom move here free; others pay",
+    "evidence": "printed \"BROOM CLOSET Your characters named Magic Broom may move here for free.\" - engine does the printed thing through the real move path (test passes); the app check has no evaluator for this effect shape (static move-cost-reduction)"
+  },
+  {
+    "key": "DONALDDUCKNOTAGAIN|PHOOEY",
+    "verdict": "b",
+    "test": "moves-a.test.ts::moves-a > DONALDDUCKNOTAGAIN|PHOOEY: +1 L per damage on him",
+    "evidence": "printed \"PHOOEY! This character gets +1 {L} for each 1 damage on him.\" - engine does the printed thing through the real move path (test passes); the app check has no evaluator for this effect shape (computed damage-on-self)"
+  },
+  {
+    "key": "MINNIEMOUSEDARINGDEFENDER|TRUEVALOR",
+    "verdict": "b",
+    "test": "moves-a.test.ts::moves-a > MINNIEMOUSEDARINGDEFENDER|TRUEVALOR: +1 S per damage on her",
+    "evidence": "printed \"TRUE VALOR This character gets +1 {S} for each 1 damage on her.\" - engine does the printed thing through the real move path (test passes); the app check has no evaluator for this effect shape (computed damage-on-self)"
+  },
+  {
+    "key": "THEDODOOUTLANDISHSTORYTELLER|EXTRAORDINARYSITUATION",
+    "verdict": "b",
+    "test": "moves-a.test.ts::moves-a > THEDODOOUTLANDISHSTORYTELLER|EXTRAORDINARYSITUATION: +1 S per damage on him",
+    "evidence": "printed \"EXTRAORDINARY SITUATION This character gets +1 {S} for each 1 damage on him.\" - engine does the printed thing through the real move path (test passes); the app check has no evaluator for this effect shape (computed damage-on-self)"
+  },
+  {
+    "key": "BRUNOMADRIGALSINGINGSEER|BRIGHTFUTURE",
+    "verdict": "b",
+    "test": "triggers-a.test.ts::triggers-a > BRUNOMADRIGALSINGINGSEER|BRIGHTFUTURE: sings a song -> may draw a card per character you have in play; decline draws none",
+    "evidence": "printed \"BRIGHT FUTURE Whenever this character sings a song, you may draw a card for each character you have in play.\" - engine does the printed thing through the real move path (test passes); the app check has no evaluator for this effect shape (computed characters-in-play)"
+  },
+  {
+    "key": "TRAMPSTREETSMARTDOG|NOWITSAPARTY",
+    "verdict": "b",
+    "test": "moves-a.test.ts::moves-a > TRAMPSTREETSMARTDOG|NOWITSAPARTY: costs 1 {I} less per character you have in play",
+    "evidence": "printed \"NOW IT'S A PARTY For each character you have in play, you pay 1 {I} less to play this character.\" - engine does the printed thing through the real move path (test passes); the app check has no evaluator for this effect shape (computed characters-in-play)"
+  },
+  {
+    "key": "REMEMBERME|action#1",
+    "verdict": "b",
+    "test": "moves-a.test.ts::moves-a > REMEMBERME|action#1: for the rest of the turn play characters from your discard, entering exerted, no same-name replays",
+    "evidence": "printed \"Sing Together 6 (Any number of your or your teammates' characters with total cost 6 or more may {E} to sing this song for free.) / For the rest of this turn, you may play characters from your discard. If you do, they enter play exerted and you can't play characters with the same name as characters you played this way this turn.\" - engine does the printed thing through the real move path (test passes); the app check has no evaluator for this effect shape (enable-play-from-discard)"
+  },
+  {
+    "key": "REMEMBERME|action#1@14-29",
+    "verdict": "b",
+    "test": "moves-a.test.ts::moves-a > REMEMBERME|action#1@14-29: for the rest of the turn play characters from your discard, entering exerted, no same-name replays",
+    "evidence": "printed \"Sing Together 6 (Any number of your or your teammates' characters with total cost 6 or more may {E} to sing this song for free.) / For the rest of this turn, you may play characters from your discard. If you do, they enter play exerted and you can't play characters with the same name as characters you played this way this turn.\" - engine does the printed thing through the real move path (test passes); the app check has no evaluator for this effect shape (enable-play-from-discard)"
+  },
+  {
+    "key": "CLAWHAUSERSAFETYOFFICER|EVERYONESBUDDY",
+    "verdict": "b",
+    "test": "moves-a.test.ts::moves-a > CLAWHAUSERSAFETYOFFICER|EVERYONESBUDDY: can't be played unless you played another character this turn",
+    "evidence": "printed \"Everyone's Buddy You can't play this character unless you played another character this turn.\" - engine does the printed thing through the real move path (test passes); the app check has no evaluator for this effect shape (static self-play-condition)"
+  },
+  {
+    "key": "ESCAPEPLAN|static#1",
+    "verdict": "b",
+    "test": "moves-a.test.ts::moves-a > ESCAPEPLAN|static#1: can't be played unless 2+ cards were put into your discard this turn",
+    "evidence": "printed \"You can't play this action unless 2 or more cards were put into your discard this turn. / Each player chooses 2 of their characters and puts them into their inkwell facedown and exerted.\" - engine does the printed thing through the real move path (test passes); the app check has no evaluator for this effect shape (static self-play-condition)"
+  },
+  {
+    "key": "RAPUNZELFLYNNRIDERUNLIKELYPAIR|FRESHSTART",
+    "verdict": "b",
+    "test": "moves-a.test.ts::moves-a > RAPUNZELFLYNNRIDERUNLIKELYPAIR|FRESHSTART: your turn, discard a CHARACTER card -> may play it from discard paying its cost; non-character discard does nothing",
+    "evidence": "printed \"FRESH START During your turn, whenever you discard a character card, you may play that character from your discard. (You pay all costs.)\" - engine does the printed thing through the real move path (test passes); the app check has no evaluator for this effect shape (trigger discard)"
+  },
+  {
+    "key": "RAPUNZELFLYNNRIDERUNLIKELYPAIR|FRESHSTART@13-239",
+    "verdict": "b",
+    "test": "moves-a.test.ts::moves-a > RAPUNZELFLYNNRIDERUNLIKELYPAIR|FRESHSTART@13-239: your turn, discard a CHARACTER card -> may play it from discard paying its cost; non-character discard does nothing",
+    "evidence": "printed \"FRESH START During your turn, whenever you discard a character card, you may play that character from your discard. (You pay all costs.)\" - engine does the printed thing through the real move path (test passes); the app check has no evaluator for this effect shape (trigger discard)"
+  },
+  {
+    "key": "IWILLFINDMYWAY|action#1",
+    "verdict": "b",
+    "test": "moves-a.test.ts::moves-a > IWILLFINDMYWAY|action#1: chosen character +2 S this turn; MAY move to a location for free (accept and decline)",
+    "evidence": "printed \"\" - engine does the printed thing through the real move path (test passes); the app check has no evaluator for this effect shape (move-to-location)"
+  },
+  {
+    "key": "MADAMMIMHUMMINGBIRD|JUSTHOWILIKEIT",
+    "verdict": "b",
+    "test": "moves-a.test.ts::moves-a > MADAMMIMHUMMINGBIRD|JUSTHOWILIKEIT: all cards in your hand count as inkable",
+    "evidence": "printed \"JUST HOW I LIKE IT All cards in your hand count as having {IW}.\" - engine does the printed thing through the real move path (test passes); the app check has no evaluator for this effect shape (static grant-hand-inkability)"
+  },
+  {
+    "key": "TUGOFWAR|action#1",
+    "verdict": "b",
+    "test": "moves-a.test.ts::moves-a > TUGOFWAR|action#1: choose one - 1 damage to each opposing character without Evasive / 3 damage to each opposing character with Evasive",
+    "evidence": "printed \"Choose one: / • Deal 1 damage to each opposing character without Evasive. / • Deal 3 damage to each opposing character with Evasive.\" - engine does the printed thing through the real move path (test passes); the app check has no evaluator for this effect shape (filter/target not)"
+  }
+]

@@ -1,0 +1,428 @@
+[
+ {
+  "key": "ALADDINGENIEMISCHIEVOUSPALS|SLEIGHTOFHAND",
+  "verdict": "b",
+  "test": "p2-hand-deck.test.ts::Aladdin & Genie - Mischievous Pals / SLEIGHT OF HAND > put 2 hand cards on the deck bottom -> draw 3 (that number + 1)",
+  "evidence": "engine puts chosen 2 on deck bottom and draws 3; app check did not make the player choice"
+ },
+ {
+  "key": "ALADDINGENIEMISCHIEVOUSPALS|SLEIGHTOFHAND@13-59",
+  "verdict": "b",
+  "test": "p2-hand-deck.test.ts::Aladdin & Genie - Mischievous Pals / SLEIGHT OF HAND > put 2 hand cards on the deck bottom -> draw 3 (that number + 1)",
+  "evidence": "engine puts chosen 2 on deck bottom and draws 3; app check did not make the player choice"
+ },
+ {
+  "key": "ELLIEFREDRICKSENADVENTUREPARTNER|ALWAYSWITHYOU",
+  "verdict": "b",
+  "test": "p1-banish-ink.test.ts::Ellie Fredricksen - Adventure Partner / ALWAYS WITH YOU > banished in a challenge: accept -> card goes to its owner's inkwell, exerted",
+  "evidence": "banished in challenge, accept optional -> card in inkwell exerted; decline -> discard; app control run did not resolve the optional"
+ },
+ {
+  "key": "GENIEWONDERFULTRICKSTER|FORBIDDENTREASURE",
+  "verdict": "b",
+  "test": "p2-hand-deck.test.ts::Genie - Wonderful Trickster / FORBIDDEN TREASURE > at the end of your turn all cards in hand go on the bottom of the deck",
+  "evidence": "pass turn -> hand 0, deck +3; app check did not handle the order prompt"
+ },
+ {
+  "key": "HUEYSAVVYNEPHEW|THREENEPHEWS",
+  "verdict": "b",
+  "test": "p6-ink-move-misc.test.ts::Huey - Savvy Nephew > THREE NEPHEWS: quests with Dewey and Louie in play -> may draw 3",
+  "evidence": "quest with Dewey+Louie -> +3 cards; without Louie -> +0"
+ },
+ {
+  "key": "HUEYSAVVYNEPHEW|keyword:Support",
+  "verdict": "b",
+  "test": "p6-ink-move-misc.test.ts::Huey - Savvy Nephew > keyword Support: when he quests, add his strength to another chosen character this turn",
+  "evidence": "quest -> chosen Dewey gets +Huey strength (resolved by bag id with target)"
+ },
+ {
+  "key": "ICHABODCRANESCAREDOUTOFHISMIND|CHILLINGTALE",
+  "verdict": "b",
+  "test": "p1-banish-ink.test.ts::Ichabod Crane - Scared Out of His Mind / CHILLING TALE > banished in a challenge: accept -> card goes to its owner's inkwell, exerted",
+  "evidence": "accept -> inkwell exerted; decline -> discard"
+ },
+ {
+  "key": "IDUNACARINGMOTHER|ENDURINGLOVE",
+  "verdict": "b",
+  "test": "p1-banish-ink.test.ts::Iduna - Caring Mother / ENDURING LOVE > banished in a challenge: accept -> card goes to its owner's inkwell, exerted",
+  "evidence": "accept -> inkwell exerted; decline -> discard"
+ },
+ {
+  "key": "POWERLINEWORLDSGREATESTROCKSTAR|keyword:Singer",
+  "verdict": "b",
+  "test": "p5-combat-sing.test.ts::Powerline - World's Greatest Rock Star / Singer 9 > can sing a cost-9 song",
+  "evidence": "Singer 9 sings cost-9 song alone, refuses cost-10"
+ },
+ {
+  "key": "RAPUNZELFLYNNRIDERUNLIKELYPAIR|CLEVERSWAP",
+  "verdict": "b",
+  "test": "p6-ink-move-misc.test.ts::Rapunzel & Flynn Rider - Unlikely Pair / CLEVER SWAP: whenever this character quests, you may draw a card, then choose and discard a card > accept: draw 1, then discard the chosen card",
+  "evidence": "quest, accept -> draw 1 then chosen card discarded; decline -> no change"
+ },
+ {
+  "key": "RAPUNZELFLYNNRIDERUNLIKELYPAIR|CLEVERSWAP@13-239",
+  "verdict": "b",
+  "test": "p6-ink-move-misc.test.ts::Rapunzel & Flynn Rider - Unlikely Pair / CLEVER SWAP: whenever this character quests, you may draw a card, then choose and discard a card > accept: draw 1, then discard the chosen card",
+  "evidence": "quest, accept -> draw 1 then chosen card discarded; decline -> no change"
+ },
+ {
+  "key": "THEFAMILYSCATTERED|action#1",
+  "verdict": "b",
+  "test": "p2-hand-deck.test.ts::The Family Scattered / action > opponent returns one chosen character to hand, one to deck bottom, one to deck top",
+  "evidence": "opponent picks 3: one to hand, one deck bottom (index 0), one deck top; 4th stays; app check did not drive the opponent choices"
+ },
+ {
+  "key": "THEFAMILYSCATTERED|action#1@12-97",
+  "verdict": "b",
+  "test": "p2-hand-deck.test.ts::The Family Scattered / action > opponent returns one chosen character to hand, one to deck bottom, one to deck top",
+  "evidence": "opponent picks 3: one to hand, one deck bottom (index 0), one deck top; 4th stays; app check did not drive the opponent choices"
+ },
+ {
+  "key": "UNDERTHESEA|ACTION",
+  "verdict": "b",
+  "test": "p2-hand-deck.test.ts::Under the Sea / ACTION > puts all opposing characters with 2 {S} or less on the bottom of their decks; others stay",
+  "evidence": "opposing chars with str<=2 go to deck bottom, str 3 and own char stay"
+ },
+ {
+  "key": "WINNIETHEPOOHHUNNYPIRATE|WEREPIRATESYOUSEE",
+  "verdict": "b",
+  "test": "p6-ink-move-misc.test.ts::Winnie the Pooh - Hunny Pirate / WE'RE PIRATES, YOU SEE: whenever this character quests, you pay 1 less for the next Pirate character you play this turn > quest -> next Pirate costs 1 less, the one after costs full",
+  "evidence": "quest -> next Pirate costs 1 less once; non-Pirate not discounted"
+ },
+ {
+  "key": "ALLFUNNEDOUT|action#1",
+  "verdict": "b",
+  "test": "p3-into-inkwell.test.ts::All Funned Out - Put chosen character of yours into your inkwell facedown and exerted. > own chosen character goes to own inkwell exerted; the other character stays",
+  "evidence": "chosen own character -> inkwell exerted"
+ },
+ {
+  "key": "ALLISFOUND|action#1",
+  "verdict": "b",
+  "test": "p3-into-inkwell.test.ts::All Is Found - Put up to 2 cards from your discard into your inkwell, facedown and exerted. > 2 chosen discard cards go to the inkwell exerted; a third stays in the discard",
+  "evidence": "2 chosen discard cards -> inkwell exerted, 3rd stays"
+ },
+ {
+  "key": "ALLISFOUND|action#1@7-220",
+  "verdict": "b",
+  "test": "p3-into-inkwell.test.ts::All Is Found - Put up to 2 cards from your discard into your inkwell, facedown and exerted. > 2 chosen discard cards go to the inkwell exerted; a third stays in the discard",
+  "evidence": "2 chosen discard cards -> inkwell exerted, 3rd stays"
+ },
+ {
+  "key": "ESCAPEPLAN|action#1",
+  "verdict": "b",
+  "test": "p3-into-inkwell.test.ts::Escape Plan - can't play unless 2+ cards were put into your discard this turn; each player chooses 2 characters -> inkwell > after 2 cards enter the discard this turn: each player puts 2 of their characters into their inkwell exerted",
+  "evidence": "refused with <2 discards (also tested); after 2 actions played each player puts 2 chars into own inkwell exerted"
+ },
+ {
+  "key": "HIDEAWAY|action#1",
+  "verdict": "b",
+  "test": "p3-into-inkwell.test.ts::Hide Away - Put chosen item or location into its player's inkwell facedown and exerted. > opponent's item goes to the OPPONENT's inkwell exerted",
+  "evidence": "opposing item -> opponent inkwell exerted; character not a legal target"
+ },
+ {
+  "key": "INTOTHEUNKNOWN|action#1",
+  "verdict": "b",
+  "test": "p3-into-inkwell.test.ts::Into the Unknown - Put chosen exerted character into their player's inkwell facedown and exerted. > exerted opposing character goes to its player's inkwell; a ready one is not a legal target",
+  "evidence": "exerted opposing char -> its player inkwell; ready char illegal"
+ },
+ {
+  "key": "INTOTHEUNKNOWN|action#1@8-81",
+  "verdict": "b",
+  "test": "p3-into-inkwell.test.ts::Into the Unknown - Put chosen exerted character into their player's inkwell facedown and exerted. > exerted opposing character goes to its player's inkwell; a ready one is not a legal target",
+  "evidence": "exerted opposing char -> its player inkwell; ready char illegal"
+ },
+ {
+  "key": "LETITGO|action#1",
+  "verdict": "b",
+  "test": "p3-into-inkwell.test.ts::Let it Go - Put chosen character into their player's inkwell facedown and exerted. > opposing character goes to the opponent's inkwell exerted",
+  "evidence": "opposing char -> opponent inkwell exerted"
+ },
+ {
+  "key": "LETITGO|action#1@11-163",
+  "verdict": "b",
+  "test": "p3-into-inkwell.test.ts::Let it Go - Put chosen character into their player's inkwell facedown and exerted. > opposing character goes to the opponent's inkwell exerted",
+  "evidence": "opposing char -> opponent inkwell exerted"
+ },
+ {
+  "key": "RANDALLBOGGSSCARYSMART|GETOUTTAHERE",
+  "verdict": "b",
+  "test": "p3-into-inkwell.test.ts::Randall Boggs - Scary Smart / GET OUTTA HERE! > on play: chosen character of yours goes to your inkwell exerted",
+  "evidence": "on play: chosen own char -> own inkwell exerted"
+ },
+ {
+  "key": "SPOOKYSIGHT|action#1",
+  "verdict": "b",
+  "test": "p3-into-inkwell.test.ts::Spooky Sight - Put all characters with cost 3 or less into their players' inkwells facedown and exerted. > every character with cost <= 3 (both players) goes to its own player's inkwell; cost 4 stays",
+  "evidence": "all chars cost<=3 of both players -> own inkwell exerted; cost 4/5 stay"
+ },
+ {
+  "key": "SPOOKYSIGHT|action#1@10-237",
+  "verdict": "b",
+  "test": "p3-into-inkwell.test.ts::Spooky Sight - Put all characters with cost 3 or less into their players' inkwells facedown and exerted. > every character with cost <= 3 (both players) goes to its own player's inkwell; cost 4 stays",
+  "evidence": "all chars cost<=3 of both players -> own inkwell exerted; cost 4/5 stay"
+ },
+ {
+  "key": "WEVEGOTALOTTODO|action#1",
+  "verdict": "b",
+  "test": "p3-into-inkwell.test.ts::We've Got a Lot to Do! - Put chosen item or location into its player's inkwell facedown and exerted. > own location goes to its owner's inkwell exerted",
+  "evidence": "chosen location -> its owner inkwell exerted"
+ },
+ {
+  "key": "ANDYSROOMHOMEBASE|ANDYSFAVORITE",
+  "verdict": "b",
+  "test": "p4-locations.test.ts::Andy's Room - Home Base / ANDY'S FAVORITE: while you have only 1 character here, they get +2 W and +1 L > exactly 1 character here: +2 willpower, +1 lore",
+  "evidence": "1 char here +2W +1L; 2 chars none; elsewhere none"
+ },
+ {
+  "key": "ANDYSROOMHOMEBASE|ANDYSFAVORITE#2",
+  "verdict": "b",
+  "test": "p4-locations.test.ts::Andy's Room - Home Base / ANDY'S FAVORITE: while you have only 1 character here, they get +2 W and +1 L > exactly 1 character here: +2 willpower, +1 lore",
+  "evidence": "1 char here +2W +1L; 2 chars none; elsewhere none"
+ },
+ {
+  "key": "CARLFREDRICKSENRUSSELLINTREPIDEXPLORERS|OUTDOORSKILLS",
+  "verdict": "b",
+  "test": "p4-locations.test.ts::Carl Fredricksen & Russell / OUTDOOR SKILLS: while at a location, all characters at that location get +1 L and gain Evasive > at a location: Carl and a friend there get +1 lore and Evasive; one elsewhere does not",
+  "evidence": "at location: +1 lore and Evasive for all there; not at location: none"
+ },
+ {
+  "key": "CARLFREDRICKSENRUSSELLINTREPIDEXPLORERS|OUTDOORSKILLS#2",
+  "verdict": "b",
+  "test": "p4-locations.test.ts::Carl Fredricksen & Russell / OUTDOOR SKILLS: while at a location, all characters at that location get +1 L and gain Evasive > at a location: Carl and a friend there get +1 lore and Evasive; one elsewhere does not",
+  "evidence": "at location: +1 lore and Evasive for all there; not at location: none"
+ },
+ {
+  "key": "CARLFREDRICKSENRUSSELLINTREPIDEXPLORERS|OUTDOORSKILLS#2@13-98",
+  "verdict": "b",
+  "test": "p4-locations.test.ts::Carl Fredricksen & Russell / OUTDOOR SKILLS: while at a location, all characters at that location get +1 L and gain Evasive > at a location: Carl and a friend there get +1 lore and Evasive; one elsewhere does not",
+  "evidence": "at location: +1 lore and Evasive for all there; not at location: none"
+ },
+ {
+  "key": "CARLFREDRICKSENRUSSELLINTREPIDEXPLORERS|OUTDOORSKILLS@13-98",
+  "verdict": "b",
+  "test": "p4-locations.test.ts::Carl Fredricksen & Russell / OUTDOOR SKILLS: while at a location, all characters at that location get +1 L and gain Evasive > at a location: Carl and a friend there get +1 lore and Evasive; one elsewhere does not",
+  "evidence": "at location: +1 lore and Evasive for all there; not at location: none"
+ },
+ {
+  "key": "HUNDREDACREWOODHUNNYCAMPSITE|HUNNYQUEST",
+  "verdict": "b",
+  "test": "p4-locations.test.ts::Hundred Acre Wood - Hunny Campsite / HUNNY QUEST: Hunny characters get +1 L while here > Hunny character here +1 lore; non-Hunny here and Hunny elsewhere do not",
+  "evidence": "Hunny here +1 lore only"
+ },
+ {
+  "key": "INSTITUTEOFTECHNOLOGYPRESTIGIOUSUNIVERSITY|WELCOMETOTHELAB",
+  "verdict": "b",
+  "test": "p4-locations.test.ts::Institute of Technology - Prestigious University > WELCOME TO THE LAB: Inventor characters get +1 W while here",
+  "evidence": "Inventor here +1 W only"
+ },
+ {
+  "key": "THEGREATILLUMINARYRADIANTBALLROOM|WARMWELCOME",
+  "verdict": "b",
+  "test": "p4-locations.test.ts::The Great Illuminary - Radiant Ballroom / WARM WELCOME: characters with Support get +1 L and +2 W while here > Support character here gets +1 lore and +2 willpower; non-Support here and Support elsewhere do not",
+  "evidence": "Support char here +1L +2W; others none"
+ },
+ {
+  "key": "THEGREATILLUMINARYRADIANTBALLROOM|WARMWELCOME#2",
+  "verdict": "b",
+  "test": "p4-locations.test.ts::The Great Illuminary - Radiant Ballroom / WARM WELCOME: characters with Support get +1 L and +2 W while here > Support character here gets +1 lore and +2 willpower; non-Support here and Support elsewhere do not",
+  "evidence": "Support char here +1L +2W; others none"
+ },
+ {
+  "key": "URSULASLAIREYEOFTHESTORM|SEATOFPOWER",
+  "verdict": "b",
+  "test": "p4-locations.test.ts::Ursula's Lair - Eye of the Storm / SEAT OF POWER: characters named Ursula get +1 L while here > character named Ursula here +1 lore; other name here and Ursula elsewhere do not",
+  "evidence": "named Ursula here +1 lore only"
+ },
+ {
+  "key": "FLOTSAMURSULASBABY|OMINOUSPAIR",
+  "verdict": "b",
+  "test": "p5-combat-sing.test.ts::Flotsam - Ursula's Baby > OMINOUS PAIR: your character named Jetsam banished in a challenge -> Jetsam returns to hand",
+  "evidence": "Jetsam banished in challenge -> hand; other name -> discard"
+ },
+ {
+  "key": "FLOTSAMURSULASBABY|QUICKESCAPE",
+  "verdict": "b",
+  "test": "p5-combat-sing.test.ts::Flotsam - Ursula's Baby > QUICK ESCAPE: banished in a challenge (defending) -> returns to hand",
+  "evidence": "banished in challenge -> hand; banished by Dragon Fire -> discard"
+ },
+ {
+  "key": "HELGASINCLAIRVENGEFULPARTNER|NOTHINGPERSONAL",
+  "verdict": "b",
+  "test": "p5-combat-sing.test.ts::Helga Sinclair - Vengeful Partner / NOTHING PERSONAL: when challenged and banished, banish the challenging character > challenged and banished -> attacker is banished",
+  "evidence": "challenged+banished -> attacker banished; not banished or Helga attacking -> no banish"
+ },
+ {
+  "key": "JAFARNEWLYCROWNED|THISISNOTDONEYET",
+  "verdict": "b",
+  "test": "p5-combat-sing.test.ts::Jafar - Newly Crowned / THIS IS NOT DONE YET: during an opponent's turn, whenever one of your Illusion characters is banished, you may return that card to your hand > opponent's turn, Illusion banished -> may return to hand",
+  "evidence": "opp turn Illusion banished -> hand; own turn / non-Illusion -> discard"
+ },
+ {
+  "key": "JAFARNEWLYCROWNED|THISISNOTDONEYET@7-51",
+  "verdict": "b",
+  "test": "p5-combat-sing.test.ts::Jafar - Newly Crowned / THIS IS NOT DONE YET: during an opponent's turn, whenever one of your Illusion characters is banished, you may return that card to your hand > opponent's turn, Illusion banished -> may return to hand",
+  "evidence": "opp turn Illusion banished -> hand; own turn / non-Illusion -> discard"
+ },
+ {
+  "key": "KUZCOSPALACEHOMEOFTHEEMPEROR|CITYWALLS",
+  "verdict": "b",
+  "test": "p5-combat-sing.test.ts::Kuzco's Palace - Home of the Emperor / CITY WALLS: whenever a character is challenged and banished while here, banish the challenging character > defender at the location banished -> challenger banished",
+  "evidence": "defender here banished -> attacker banished; defender elsewhere -> attacker survives"
+ },
+ {
+  "key": "KUZCOSPALACEHOMEOFTHEEMPEROR|CITYWALLS@3-213",
+  "verdict": "b",
+  "test": "p5-combat-sing.test.ts::Kuzco's Palace - Home of the Emperor / CITY WALLS: whenever a character is challenged and banished while here, banish the challenging character > defender at the location banished -> challenger banished",
+  "evidence": "defender here banished -> attacker banished; defender elsewhere -> attacker survives"
+ },
+ {
+  "key": "SHENZISCARSACCOMPLICE|EASYPICKINGS",
+  "verdict": "b",
+  "test": "p5-combat-sing.test.ts::Shenzi - Scar's Accomplice / EASY PICKINGS: while challenging a damaged character, +2 S > defender damaged: Shenzi deals 4 (2+2): wp5 defender with 1 damage is banished",
+  "evidence": "damaged defender: +2 S banishes wp5 w/1 dmg; undamaged: only 2 damage"
+ },
+ {
+  "key": "AURORADELIGHTFULMUSICIAN|JOYOUSRECEPTION",
+  "verdict": "c",
+  "test": "p6-ink-move-misc.test.ts::Aurora - Delightful Musician / JOYOUS RECEPTION: at the end of your turn, if you played a song this turn, gain 1 lore > no song played -> no lore",
+  "evidence": "printed condition \"if you played a song this turn\": none played -> +0 lore is correct; with a song -> +1 (same file)"
+ },
+ {
+  "key": "CASAMADRIGALCASITA|OURHOME",
+  "verdict": "c",
+  "test": "p4-locations.test.ts::Casa Madrigal - Casita / OUR HOME: at the start of your turn, if you have a character here, gain 1 lore > no character here -> no lore",
+  "evidence": "printed condition \"if you have a character here\": bare board -> +0 lore is correct; character here -> +1 (same file)"
+ },
+ {
+  "key": "CASAMADRIGALCASITA|OURHOME@9-68",
+  "verdict": "c",
+  "test": "p4-locations.test.ts::Casa Madrigal - Casita / OUR HOME: at the start of your turn, if you have a character here, gain 1 lore > no character here -> no lore",
+  "evidence": "printed condition \"if you have a character here\": bare board -> +0 lore is correct; character here -> +1 (same file)"
+ },
+ {
+  "key": "INSTITUTEOFTECHNOLOGYPRESTIGIOUSUNIVERSITY|PUSHTHEBOUNDARIES",
+  "verdict": "c",
+  "test": "p4-locations.test.ts::Institute of Technology - Prestigious University > PUSH THE BOUNDARIES: no character here -> no lore",
+  "evidence": "printed condition \"if you have a character here\": none -> +0 correct; with one -> +1 (same file)"
+ },
+ {
+  "key": "OWLISLANDSECLUDEDENTRANCE|LOTSTOLEARN",
+  "verdict": "c",
+  "test": "p6-ink-move-misc.test.ts::Owl Island - Secluded Entrance / LOTS TO LEARN: whenever you play a second action in a turn, gain 3 lore > 1st action: no lore; 2nd: +3; 3rd: no more",
+  "evidence": "printed \"second action in a turn\": 1st action gives +0 (correct), 2nd +3, 3rd +0"
+ },
+ {
+  "key": "CHICHADEDICATEDMOTHER|ONEONTHEWAY",
+  "verdict": "a",
+  "test": "p6-ink-move-misc.test.ts::Chicha - Dedicated Mother (P2 challenge) / ONE ON THE WAY: your turn, when you put a card into your inkwell, if it's the second this turn, you may draw > second card put into the inkwell FROM PLAY by an effect (ink move, then All Funned Out): may draw 1",
+  "evidence": "printed: \"if it's the second card you've put into your inkwell this turn, you may draw a card\" (any card put into the inkwell). expected hand +1 draw, received 0: put-into-inkwell-effect.ts isFromPlay branch emits the ink event but skips recordCardPutIntoInkwellThisTurn, so cards-inked stays 1; control (second card from discard via All Is Found) draws"
+ },
+ {
+  "key": "JAFARPOWERHUNGRYVIZIER|YOUWILLBEPAIDWHENTHETIMECOMES",
+  "verdict": "b",
+  "test": "p6-ink-move-misc.test.ts::Jafar - Power-Hungry Vizier / YOU WILL BE PAID WHEN THE TIME COMES: during your turn, whenever a card is put into your inkwell, deal 1 damage to chosen character > inking a card on my turn deals 1 damage to the chosen character",
+  "evidence": "ink move and effect-ink on my turn -> 1 damage to chosen char; during opp turn -> none"
+ },
+ {
+  "key": "RAYAGUIDANCESEEKER|AGREATERPURPOSE",
+  "verdict": "a",
+  "test": "p6-ink-move-misc.test.ts::Raya - Guidance Seeker / A GREATER PURPOSE: during your turn, whenever a card is put into your inkwell, gains Resist +1 until the start of your next turn > inking gives Resist +1; it is still there on the opponent's turn",
+  "evidence": "printed: \"gains Resist +1 until the start of your next turn\" (CR 3.2.1.3: lasts until the start of its player's next turn). expected getKeywordValue(Resist)=1 during the opponent's turn, received null: the gain-keyword effect has no duration (card data) so it ends with my turn; Resist +1 is present right after inking"
+ },
+ {
+  "key": "RAYAKUMANDRANRIDER|COMEONLETSDOTHIS",
+  "verdict": "b",
+  "test": "p6-ink-move-misc.test.ts::Raya - Kumandran Rider (Enchanted) / COME ON, LET'S DO THIS: once during your turn, whenever a card is put into your inkwell, you may ready another chosen character of yours; they can't quest this turn > ink -> ready another exerted character, which can't quest this turn",
+  "evidence": "ink -> ally readied and cant-quest; second inkwell card same turn does not trigger again"
+ },
+ {
+  "key": "RAYAKUMANDRANRIDER|COMEONLETSDOTHIS@6-214",
+  "verdict": "b",
+  "test": "p6-ink-move-misc.test.ts::Raya - Kumandran Rider (Enchanted) / COME ON, LET'S DO THIS: once during your turn, whenever a card is put into your inkwell, you may ready another chosen character of yours; they can't quest this turn > ink -> ready another exerted character, which can't quest this turn",
+  "evidence": "ink -> ally readied and cant-quest; second inkwell card same turn does not trigger again"
+ },
+ {
+  "key": "GOOFYSETFORADVENTURE|FAMILYVACATIONONCE",
+  "verdict": "b",
+  "test": "p6-ink-move-misc.test.ts::Goofy - Set for Adventure (Epic) / FAMILY VACATION: once during your turn, whenever this character moves to a location, you may move one of your other characters there for free; if you do, draw a card > Goofy moves -> friend moves to the same location for free and I draw",
+  "evidence": "move -> friend at same location for 0 ink, +1 card; 2nd move same turn no trigger"
+ },
+ {
+  "key": "GOOFYSETFORADVENTURE|FAMILYVACATIONONCE@9-39-P3",
+  "verdict": "b",
+  "test": "p6-ink-move-misc.test.ts::Goofy - Set for Adventure (Epic) / FAMILY VACATION: once during your turn, whenever this character moves to a location, you may move one of your other characters there for free; if you do, draw a card > Goofy moves -> friend moves to the same location for free and I draw",
+  "evidence": "move -> friend at same location for 0 ink, +1 card; 2nd move same turn no trigger"
+ },
+ {
+  "key": "HEIHEIACCIDENTALEXPLORER|MINDLESSWANDERING",
+  "verdict": "b",
+  "test": "p6-ink-move-misc.test.ts::HeiHei - Accidental Explorer / MINDLESS WANDERING: once per turn, when this character moves to a location, each opponent loses 1 lore > moving to a location -> opponent loses 1 lore; second move the same turn -> no further loss",
+  "evidence": "move -> opp 3->2 lore; second move same turn -> still 2"
+ },
+ {
+  "key": "4TOWNHOTTESTBANDOFTHEYEAR|STARPERFORMANCE",
+  "verdict": "c",
+  "test": "p6-ink-move-misc.test.ts::4*Town - Hottest Band of the Year / STAR PERFORMANCE: whenever this character sings a song with Sing Together, draw a card > sings an ordinary song alone -> no draw",
+  "evidence": "printed condition \"song with Sing Together\": ordinary song -> no draw is correct; Sing Together song -> +1 card (same file)"
+ },
+ {
+  "key": "NICKWILDETOYDRIVEOFFICER|COMMUNITYOUTREACH",
+  "verdict": "c",
+  "test": "p6-ink-move-misc.test.ts::Nick Wilde - Toy Drive Officer / Community Outreach: at the end of your turn, if you played 2 or more characters this turn, draw a card > played only 1 character -> no draw",
+  "evidence": "printed condition \"2 or more characters\": 0/1 played -> no draw correct; 2 played -> +1 card (same file)"
+ },
+ {
+  "key": "MERLINSCOTTAGETHEWIZARDSHOME|KNOWLEDGEISPOWER",
+  "verdict": "b",
+  "test": "p6-ink-move-misc.test.ts::Merlin's Cottage - The Wizard's Home / KNOWLEDGE IS POWER: each player plays with the top card of their deck face up > both players' top deck cards are visible to both players; not so without the location",
+  "evidence": "with location both top cards visible to both views; without it hidden"
+ },
+ {
+  "key": "ROZALWAYSWATCHING|ALWAYS",
+  "verdict": "b",
+  "test": "p6-ink-move-misc.test.ts::Roz - Always Watching / ALWAYS: each opponent plays with the top card of their deck faceup > the opponent's top deck card is visible to me; my own top card is not revealed to them",
+  "evidence": "opponent top card visible to me; mine hidden from them"
+ },
+ {
+  "key": "ITMEANSNOWORRIES|action#1",
+  "verdict": "b",
+  "test": "p2-hand-deck.test.ts::It Means No Worries / action > returns up to 3 character cards from discard to hand; next character costs 2 less",
+  "evidence": "3 chosen chars discard->hand, 4th stays, next character costs 2 less"
+ },
+ {
+  "key": "ITMEANSNOWORRIES|action#1@8-42",
+  "verdict": "b",
+  "test": "p2-hand-deck.test.ts::It Means No Worries / action > returns up to 3 character cards from discard to hand; next character costs 2 less",
+  "evidence": "3 chosen chars discard->hand, 4th stays, next character costs 2 less"
+ },
+ {
+  "key": "DONALDDUCKPIESLINGERMAGICALPLACES2026|HUMBLEPIE",
+  "verdict": "unprobed",
+  "test": "p6-ink-move-misc.test.ts::Donald Duck - Pie Slinger / HUMBLE PIE (base 5-107; the Magical Places 2026 printing MP-2026-2 has no engine card) > shifted in: each opponent loses 2 lore",
+  "evidence": "printing MP-2026-2 is absent from the engine catalog at this pin (no card file, no canonical-cards entry), so it cannot be probed; base 5-107 HUMBLE PIE: shifted -> opp -2 lore, not shifted -> +0 (existing test + this one)"
+ },
+ {
+  "key": "OMNIDROIDULTIMATEITERATION|RETURNONINVESTMENT",
+  "verdict": "b",
+  "test": "p6-ink-move-misc.test.ts::Omnidroid - Ultimate Iteration / RETURN ON INVESTMENT: when you shift this character, you may return all cards under it to your hand > shift onto a stack: all cards under return to hand on accept",
+  "evidence": "shift + accept -> all cards under (base + the one under it) in hand, 0 under; non-shift play: no trigger"
+ },
+ {
+  "key": "MOANACURIOUSEXPLORER|ANCESTRALLEGACY",
+  "verdict": "b",
+  "test": "p6-ink-move-misc.test.ts::Moana - Curious Explorer (Iconic) / ANCESTRAL LEGACY: you can ink cards from your discard > with Moana in play, an inkable card in the discard can be put into the inkwell",
+  "evidence": "with Moana: ink(discard card) succeeds; without: refused"
+ },
+ {
+  "key": "ERNESTODELACRUZRUTHLESSMUSICIAN|WHATEVERITTAKES",
+  "verdict": "b",
+  "test": "p5-combat-sing.test.ts::Ernesto de la Cruz - Ruthless Musician / WHATEVER IT TAKES: when you play this, you may banish chosen character with Singer > banishes a chosen character that has Singer (opposing)",
+  "evidence": "Singer target banished; non-Singer not a legal target"
+ },
+ {
+  "key": "ISABELAMADRIGALINTHEMOMENT|IMTIREDOFPERFECT",
+  "verdict": "a",
+  "test": "p5-combat-sing.test.ts::Isabela Madrigal - In the Moment / I'M TIRED OF PERFECT: whenever one of your characters sings a song, this character can't be challenged until the start of your next turn > after one of my characters sings, Isabela can't be challenged on the opponent's turn",
+  "evidence": "printed: \"can't be challenged until the start of your next turn\" (CR 3.2.1.3). expected canChallenge(attacker, Isabela)=false on the opponent's turn, received true: restriction effect has no duration so cant-be-challenged ends with my turn (true right after singing, gone after passTurn)"
+ }
+]

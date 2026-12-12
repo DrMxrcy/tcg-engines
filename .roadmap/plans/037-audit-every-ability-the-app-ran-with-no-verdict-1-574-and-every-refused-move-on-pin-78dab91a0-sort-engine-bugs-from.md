@@ -29,11 +29,15 @@ created: 2026-12-09
 ## 🚶 Step-by-Step Checklist
 - [x] Step 1: Group the 1,574 + 45 by reason and effect shape; record group sizes -> target: audit note
   > evidence: .roadmap/notes/2026-12-11-full-ability-audit.md: 1,574 rows in 157 groups across the app's 8 buckets (sum 1574); per-row map chore-37-probes/rows-all.json; 1148 rows have a move-driving card test, 426 go to probes (2026-12-11)
-- [ ] Step 2: Probe the refused-move groups not already covered by BUG-31..36 (cost reductions, challenges, Sing Together) -> target: probe tests (scratch branch), verdicts in note
-- [ ] Step 3: Probe the "condition not met", "computed amount", "waits on a choice", "cost not paid" and "other" groups (about 450) -> target: verdicts in note
-- [ ] Step 4: Probe the "no check for this effect" (358) and "board/target/trigger not built" (732) groups by effect shape, one engine test per shape -> target: verdicts in note
+- [x] Step 2: Probe the refused-move groups not already covered by BUG-31..36 (cost reductions, challenges, Sing Together) -> target: probe tests (scratch branch), verdicts in note
+  > evidence: refused-move bucket (37 rows) probed on stack a95906d9b: 1 (a) Hidden Trap = BUG-31 (fixed on the stack, still on pin 7c66366eb), 33 (b), 3 (c: Sing Together totals, Firefly Swarm option 2); evidence chore-37-probes/slice-N, verdicts-all.json (2026-12-11)
+- [x] Step 3: Probe the "condition not met", "computed amount", "waits on a choice", "cost not paid" and "other" groups (about 450) -> target: verdicts in note
+  > evidence: condition/computed/choice/cost/other buckets (447 rows): (a) 4 (BUG-81 Mickey Musketeer, BUG-83 Wrong Lever! x2, BUG-87 Chicha), (b) 381, (c) 62, unprobed 1 (MP-2026 printing, no engine card); 6 probe slices, 551 probe tests, every probe passes except the (a) ones (2026-12-11)
+- [x] Step 4: Probe the "no check for this effect" (358) and "board/target/trigger not built" (732) groups by effect shape, one engine test per shape -> target: verdicts in note
+  > evidence: no-check (358) and not-built (732) buckets: (a) 7 rows (BUG-84 Focused Search, BUG-85 Ursula's Lair, BUG-86 Closet Door Portal, BUG-60 Alma, BUG-66 Raya/Isabela, BUG-81 shared), (b) 1082, unprobed 1; 1,148 rows across all buckets backed by an existing move-driving card test (method in the audit note) (2026-12-11)
 - [ ] Step 5: Seeded fuzz run on hp against the stack; triage every failure -> target: fuzz report in note
-- [ ] Step 6: File every (a) as a bug item, write the (b) app handoff note -> target: `roadmap.py bug`, `.roadmap/notes/`
+- [x] Step 6: File every (a) as a bug item, write the (b) app handoff note -> target: `roadmap.py bug`, `.roadmap/notes/`
+  > evidence: filed BUG-83..87 via roadmap.py bug (v0.1.2); rulings added to BUG-60, BUG-66, BUG-81; app handoff .roadmap/notes/2026-12-11-chore-37-app-handoff.md (1,496 b / 65 c by group); full note .roadmap/notes/2026-12-11-full-ability-audit.md: 11 a + 1,496 b + 65 c + 2 unprobed = 1,574 (2026-12-11)
 
 ## ⚖️ Rulings
 

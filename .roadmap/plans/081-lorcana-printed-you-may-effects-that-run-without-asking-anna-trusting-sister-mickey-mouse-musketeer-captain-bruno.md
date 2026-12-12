@@ -48,3 +48,7 @@ created: 2026-12-10
 - [ ] Step 3: Re-run the "you may" lint over all cards -> target: ruling with the result
 - [ ] Step 4: Full suites and check-types on hp; record before/after counts -> target: suite run
 - [ ] Step 5: Cherry-pick (-x) onto the app stack and add to the next handoff note -> target: `.roadmap/notes/`
+
+## ⚖️ Rulings
+
+- **Ruling (2026-12-11, agent):** CHORE-37 probe (2026-12-11, stack a95906d9b) confirms Mickey Mouse - Musketeer Captain MUSKETEERS UNITED draws without asking (no optional wrapper; printed "you may draw a card for each character with Bodyguard"): bag 0 and 3 cards drawn immediately after a Shift play. Amount is correct. Probe: chore-37-probes/slice-1/triggers-a.test.ts ([may] test).
