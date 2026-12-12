@@ -1,0 +1,42 @@
+.roadmap/plans/060-lorcana-alma-madrigal-family-matriarch-calhoun-courageous-rescuer-and-rolly-chubby-puppy-accept-any-card-instead-of-the.md
+  s_974bba26ab7d92::t_b005047b00468b 63
+  s_974bba26ab7d92::t_1166506d0159d2 52-53
+  s_974bba26ab7d92::t_c76e4c841e2a81 6,28-29
+  s_974bba26ab7d92::t_0bef333776e87b 32-33
+  s_974bba26ab7d92::t_7e3bf0d5ad869d 30-31
+  s_974bba26ab7d92::t_1a8b660d4d4490 50-51
+  s_974bba26ab7d92::t_4a8e03cb2d84cb 54-55
+  s_974bba26ab7d92::t_bac937fda46a41 14-16,19-20,25
+  s_974bba26ab7d92::t_fe865519e09c13 56-57
+ROADMAP.md
+  s_974bba26ab7d92::t_e6c5f41478af83 22,28
+  s_974bba26ab7d92::t_fe865519e09c13 27
+.roadmap/config.json
+  s_974bba26ab7d92::t_c76e4c841e2a81 826
+.roadmap/plans/061-lorcana-discard-effects-ignore-the-plural-filters-field-so-the-queen-conceited-ruler-can-discard-any-character-009-001.md
+  s_974bba26ab7d92::t_434088886c0340 14-16,19-20,25
+  s_974bba26ab7d92::t_e4bef075c93364 6,28-29
+  s_974bba26ab7d92::t_f6f88ca73125ce 53-54
+  s_974bba26ab7d92::t_b6e5b7b64bb6f5 55-56
+  s_974bba26ab7d92::t_692b704d19e77b 60-63
+  s_974bba26ab7d92::t_7060f3758a63d4 30-31
+  s_974bba26ab7d92::t_e6c5f41478af83 57-58
+  s_974bba26ab7d92::t_c8401996f35e91 51-52
+  s_974bba26ab7d92::t_50c9fabfd6d5f4 32-33
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "9dfebdd3f73d3ac0a54658051f834541715d134e",
+  "prompts": {},
+  "sessions": {
+    "s_974bba26ab7d92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d62bc4a-e629-4e66-b92e-e28a60805a0d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
