@@ -1,0 +1,37 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/009/characters/106-maui-whale.test.ts
+  s_974bba26ab7d92::t_7e92be0e2d6517 29,34,57,78,98-117,121
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/005/items/099-obscurosphere.test.ts
+  s_974bba26ab7d92::t_dba58f9e41c594 16,35-69
+  s_974bba26ab7d92::t_10635e53693e8d 70
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/006/characters/188-cobra-bubbles-former-cia.ts
+  s_974bba26ab7d92::t_257fe48eacf8b6 52
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/008/characters/060-elsa-fierce-protector.test.ts
+  s_974bba26ab7d92::t_4e6b99ee4ed5b4 38-89
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/009/characters/106-maui-whale.ts
+  s_974bba26ab7d92::t_7c855880b052af 61
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/005/items/099-obscurosphere.ts
+  s_974bba26ab7d92::t_b7304ce1a2019a 42
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/003/characters/114-maui-whale.test.ts
+  s_974bba26ab7d92::t_08dc44f817c0b3 66,86,104,147,150,155,167,170,187,207,233
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/003/characters/114-maui-whale.ts
+  s_974bba26ab7d92::t_9bc19f7cc7986f 61
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/006/characters/188-cobra-bubbles-former-cia.test.ts
+  s_974bba26ab7d92::t_414f4b0cee6621 30,50-81
+  s_974bba26ab7d92::t_2ecad8eb7f841c 82
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "a95906d9b25c657117bc59f0e1731ed8ceb320b4",
+  "prompts": {},
+  "sessions": {
+    "s_974bba26ab7d92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d62bc4a-e629-4e66-b92e-e28a60805a0d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
