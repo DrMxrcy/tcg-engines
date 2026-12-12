@@ -1,0 +1,30 @@
+.roadmap/plans/079-lorcana-a-delayed-at-the-start-of-your-next-turn-effect-created-on-the-opponent-s-turn-fires-a-full-round-late.md
+  s_974bba26ab7d92::t_5b5f992db7369a 30-31
+  s_974bba26ab7d92::t_b91b3a575a9329 60-63
+  s_974bba26ab7d92::t_e1228c27a52dbb 51-52
+  s_974bba26ab7d92::t_e10c7d33b681f7 14-16,19-20,25
+  s_974bba26ab7d92::t_6ad42ce35658c7 6,28-29
+  s_974bba26ab7d92::t_255eb5304aa87a 32-33
+  s_974bba26ab7d92::t_2ac0b50557a246 53-54
+  s_974bba26ab7d92::t_3afa60d5210073 55-58
+.roadmap/config.json
+  s_974bba26ab7d92::t_6ad42ce35658c7 756
+ROADMAP.md
+  s_974bba26ab7d92::t_3afa60d5210073 46,70
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e63ac2eb79ea5d69719791cadbed89704cddf1fe",
+  "prompts": {},
+  "sessions": {
+    "s_974bba26ab7d92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d62bc4a-e629-4e66-b92e-e28a60805a0d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
