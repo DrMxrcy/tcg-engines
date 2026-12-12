@@ -1,0 +1,42 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/targeting/runtime/target-analysis.ts
+  s_974bba26ab7d92::t_b46472eb8dbfd8 462-464
+  s_974bba26ab7d92::t_32287dcdc812e5 829-831
+  s_974bba26ab7d92::t_12eda6b31873a3 70-71
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/discard-effect.ts
+  s_974bba26ab7d92::t_29a909cae7daa0 51-61
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/009/characters/001-the-queen-conceited-ruler.test.ts
+  s_974bba26ab7d92::t_1335f2abbcd297 8-9
+  s_974bba26ab7d92::t_4c8a7c92a17e9e 172-201
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/composed-effect-resolver.ts
+  s_974bba26ab7d92::t_e113b8ef4271ef 3862-3874
+  s_974bba26ab7d92::t_903d9404f3ddfb 230
+  s_4a4af1c9bfa67b::t_363b374d429fef 3861
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/008/characters/166-stitch-experiment-626.test.ts
+  s_974bba26ab7d92::t_c8ae2c35054e4e 182-208
+  s_974bba26ab7d92::t_98c0f4ec990492 8
+  s_974bba26ab7d92::t_f0f01aa3c699cb 22-31
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "0c6477d0b214af22cc2dde2e24fdeb9ad8208e87",
+  "prompts": {},
+  "sessions": {
+    "s_4a4af1c9bfa67b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "421fafcc-0c7a-4b5a-bc9f-81aff72ecf43",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    },
+    "s_974bba26ab7d92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d62bc4a-e629-4e66-b92e-e28a60805a0d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
