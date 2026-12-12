@@ -1,0 +1,428 @@
+[
+  {
+    "key": "ALADDINCREATEDBYTHEVINE|THEVINEPROVIDES",
+    "verdict": "b",
+    "test": "a.test.ts::Aladdin - Created by the Vine / THE VINE PROVIDES > probe: Floodborn quester triggers optional draw+discard; Storyborn quester does not",
+    "evidence": "Printed: \"Whenever one of your Floodborn characters quests, you may draw a card, then choose and discard a card.\" Floodborn quester -> draw+discard; non-Floodborn quester -> no trigger (app probe used a non-Floodborn quester)."
+  },
+  {
+    "key": "ANCESTRALGUITAR|FROMTHEHEART",
+    "verdict": "b",
+    "test": "a.test.ts::Ancestral Guitar / FROM THE HEART > probe: pays {E}+1 ink, grants Singer and +2 sing cost this turn",
+    "evidence": "Engine: {E}+1 ink paid, Singer granted, cost-3 char sings cost-5 song; singer-threshold modifier is outside the app check."
+  },
+  {
+    "key": "BAYMAXGIANTROBOT|FUNCTIONALITYIMPROVED",
+    "verdict": "b",
+    "test": "a.test.ts::Baymax - Giant Robot / FUNCTIONALITY IMPROVED > probe: shifted onto a damaged character removes all damage; hard-cast does not need to",
+    "evidence": "Shift onto 3-damage character: damage 0 after play; normal play leaves no trigger. App could not model Shift-play condition."
+  },
+  {
+    "key": "BERNARDBRANDNEWAGENT|ILLCHECKITOUT",
+    "verdict": "b",
+    "test": "a.test.ts::Bernard - Brand-New Agent / I'LL CHECK IT OUT > probe: at end of your turn, exerted Bernard may ready another character of yours (and not himself)",
+    "evidence": "Printed end-of-turn ready works (other readied, Bernard stays exerted); turn passes after the effect so app cannot read the state."
+  },
+  {
+    "key": "BLINDINGCHEMBALL|DESTABILIZE",
+    "verdict": "b",
+    "test": "a.test.ts::Blinding Chem Ball / DESTABILIZE + BRILLIANT BURST > probe: Destabilize pays {E} + 2 ink, banishes itself; Burst (your turn) gives ink drop and -2 S",
+    "evidence": "Destabilize banishes itself (cost-only ability, empty effect is correct); Brilliant Burst gives 1 ink drop and -2 S on my turn."
+  },
+  {
+    "key": "CHIEFBOGOCALLINGTHESHOTS|MYJURISDICTION",
+    "verdict": "b",
+    "test": "a.test.ts::Chief Bogo / MY JURISDICTION > probe: during the opponent's turn Bogo takes damage normally",
+    "evidence": "Printed \"During your turn, this character can't be dealt damage\": 0 damage from my own action on my turn; on opponent turn action and challenge both damage him. App \"control takes no damage\" is a harness artifact."
+  },
+  {
+    "key": "CLARABELLENEWSREPORTER|BREAKINGSTORY",
+    "verdict": "b",
+    "test": "a.test.ts::Clarabelle - News Reporter / BREAKING STORY > probe: your OTHER characters with Support get +1 S; ones without Support and herself do not",
+    "evidence": "Support char 2->3 S; non-Support and Clarabelle unchanged."
+  },
+  {
+    "key": "DARKWINGSCHAIRSET|SUDDENSPIN",
+    "verdict": "b",
+    "test": "a.test.ts::Darkwing's Chair Set / SUDDEN SPIN > probe: up to 2 damage normally, up to 4 on a character named Darkwing Duck",
+    "evidence": "6 damage -> 4 on ordinary char (removes 2); 6 -> 2 on char named Darkwing Duck (removes 4)."
+  },
+  {
+    "key": "ELSAICESURFER|THATSNOBLIZZARD",
+    "verdict": "b",
+    "test": "a.test.ts::Elsa - Ice Surfer / THAT'S NO BLIZZARD > probe: playing a character named Anna readies Elsa and she can't quest; other names do nothing",
+    "evidence": "Printed: ready on playing a character named Anna, then cannot quest. Non-Anna card leaves Elsa exerted (what app saw); Anna readies her and quest is refused."
+  },
+  {
+    "key": "FIREFLYSWARM|action#1",
+    "verdict": "c",
+    "test": "b.test.ts::Firefly Swarm (choose one) > probe: option 2 banishes ANY chosen character only when 2+ OTHER cards entered my discard this turn",
+    "evidence": "Printed: \"If 2 or more other cards were put into your discard this turn, banish chosen character.\" Option 2 with 1 other discard refused (ILLEGAL_CHOICE_OPTION); with 2 others banishes; option 1 (<=2 S) works and a 4-S target is refused (sibling test)."
+  },
+  {
+    "key": "GANTUEXPERIENCEDENFORCER|CLOSEALLCHANNELS",
+    "verdict": "b",
+    "test": "b.test.ts::Gantu - Experienced Enforcer > probe: CLOSE ALL CHANNELS - after Gantu is played nobody can exert to sing until the start of my next turn",
+    "evidence": "cant-sing restriction applies after play and expires at my next turn start; +2 for actions/items for both players and songs exempt tested in sibling probes. Hand change in app run was the cost increase."
+  },
+  {
+    "key": "GLEAN|action#1",
+    "verdict": "b",
+    "test": "b.test.ts::Glean (banish chosen item, its OWNER gains 2 lore) > probe: opposing item - opponent gains 2 lore, I gain none",
+    "evidence": "Printed: \"Its owner gains 2 lore.\" Opp item -> P2 +2, P1 +0; own item -> P1 +2. CARD_OWNER target just not counted by app check."
+  },
+  {
+    "key": "HAMISHHUBERTHARRISMAKINGMISCHIEF|CLEVERTRAP",
+    "verdict": "b",
+    "test": "b.test.ts::Hamish, Hubert & Harris - CLEVER TRAP > probe: at end of my turn, if exerted, chosen opposing character can't ready at the start of their next turn",
+    "evidence": "Exerted opposing char stays exerted through their next turn start, readies the turn after; not triggered when Hamish is ready."
+  },
+  {
+    "key": "HEIHEINOTSOTRICKYCHICKEN|EATANYTHING",
+    "verdict": "b",
+    "test": "b.test.ts::HeiHei - Not-So-Tricky Chicken / EAT ANYTHING > probe: exerts chosen opposing item and it can't ready at the start of its next turn",
+    "evidence": "Item exerted on play and still exerted at start of opponent next turn."
+  },
+  {
+    "key": "JUDYHOPPSRESOURCEFULRABBIT|NEEDSOMEHELP",
+    "verdict": "b",
+    "test": "b.test.ts::Judy Hopps - NEED SOME HELP? > probe: at end of my turn I may ready another chosen character of mine (not Judy)",
+    "evidence": "Other character readied, Judy stays exerted."
+  },
+  {
+    "key": "LADYTREMAINESCORNFULSNOB|HARSHCRITIQUE",
+    "verdict": "b",
+    "test": "b.test.ts::Lady Tremaine - Scornful Snob > probe: HARSH CRITIQUE - opposing characters with Singer enter play with 1 damage, others do not",
+    "evidence": "Opposing Singer char enters with 1 damage, non-Singer with 0."
+  },
+  {
+    "key": "LUCIFERCUNNINGCAT|MOUSECATCHER",
+    "verdict": "b",
+    "test": "b.test.ts::Lucifer - Cunning Cat / MOUSE CATCHER > probe: opponent chooses 2 cards",
+    "evidence": "Opponent chooses: discard 2 cards or 1 action card; both modes work and un-chosen cards stay in hand (second test)."
+  },
+  {
+    "key": "MADAMMIMPURPLEDRAGON|IWINIWIN",
+    "verdict": "b",
+    "test": "b.test.ts::Madam Mim - Purple Dragon / I WIN, I WIN! > probe: choose return another 2 chosen characters of mine to hand",
+    "evidence": "Banish-her mode and return-2-others mode both work (Mim stays, 2 others to hand)."
+  },
+  {
+    "key": "MADAMMIMPURPLEDRAGON|IWINIWIN@2-47",
+    "verdict": "b",
+    "test": "b.test.ts::Madam Mim - Purple Dragon / I WIN, I WIN! > probe: choose return another 2 chosen characters of mine to hand",
+    "evidence": "Same card as row 17 (other printing); both modes work."
+  },
+  {
+    "key": "MAXIMUSTEAMCHAMPION|ROYALLYBIGREWARDS",
+    "verdict": "b",
+    "test": "b.test.ts::Maximus - Team Champion / ROYALLY BIG REWARDS > probe: a 10-S character -> 5 lore instead",
+    "evidence": "0 lore with none >=5 S, 2 lore with a 5-S char, 5 lore with a 10-S char. App got 2 because its board had no 10-S character."
+  },
+  {
+    "key": "MEEKOSKITTISHSCROUNGER|BOTTOMLESSPIT",
+    "verdict": "b",
+    "test": "b.test.ts::Meeko - Skittish Scrounger / BOTTOMLESS PIT > probe: exerted at end of turn -> choose and discard a card (Meeko stays)",
+    "evidence": "Exerted at end of turn: discard branch keeps Meeko, banish branch banishes him and keeps hand."
+  },
+  {
+    "key": "MEGARACAPTIVATINGCYNIC|SHADYDEAL",
+    "verdict": "b",
+    "test": "b.test.ts::Megara - Captivating Cynic / SHADY DEAL > probe: discard a card, Megara stays",
+    "evidence": "Both branches work (discard keeps Megara; banish sends her to discard)."
+  },
+  {
+    "key": "MEILINLEELEADVOCALIST|keyword:Singer",
+    "verdict": "c",
+    "test": "b.test.ts::Meilin Lee - Lead Vocalist / can't sing without Sing Together > probe: Singer 3 alone cannot sing a plain song (cost 3), though Singer 3 would otherwise suffice",
+    "evidence": "Printed \"can't sing songs without Sing Together\": plain-song sing refused (app outcome correct); she contributes to a Sing Together song."
+  },
+  {
+    "key": "MICKEYMOUSEMINNIEMOUSEADVENTURINGDUO|keyword:Shift",
+    "verdict": "b",
+    "test": "b.test.ts::Mickey Mouse & Minnie Mouse - Adventuring Duo / Duo Shift 0 > probe: shifts onto one Mickey Mouse AND one Minnie Mouse for 0 ink",
+    "evidence": "Duo Shift onto Mickey + Minnie for 0 ink succeeds (2 cards under); refused with only Mickey. Harness SHIFT names one target."
+  },
+  {
+    "key": "MICKEYMOUSEMINNIEMOUSEADVENTURINGDUO|keyword:Shift@13-99",
+    "verdict": "b",
+    "test": "b.test.ts::Mickey Mouse & Minnie Mouse - Adventuring Duo / Duo Shift 0 > probe: shifts onto one Mickey Mouse AND one Minnie Mouse for 0 ink",
+    "evidence": "Same card as row 23 (other printing)."
+  },
+  {
+    "key": "MRLITWAKARCADEOWNER|THEGANGSALLHERE",
+    "verdict": "b",
+    "test": "b.test.ts::Mr. Litwak - Arcade Owner / THE GANG'S ALL HERE > probe: another character played -> may ready him; he then can't quest or challenge; only once per turn",
+    "evidence": "Readied on another character played, quest refused afterwards, second play same turn does not retrigger."
+  },
+  {
+    "key": "MYSTICALROSE|DISPELTHEENTANGLEMENT",
+    "verdict": "b",
+    "test": "c.test.ts::Mystical Rose / DISPEL THE ENTANGLEMENT > probe: Beast gets +2 lore this turn; with Belle in play, up to 3 damage moves to the opposing character",
+    "evidence": "Beast +2 lore; with Belle 3 damage moved to opposing char; without Belle damage stays."
+  },
+  {
+    "key": "NAMAARISINGLEMINDEDRIVAL|STRATEGICEDGE",
+    "verdict": "b",
+    "test": "c.test.ts::Namaari - Single-Minded Rival / STRATEGIC EDGE > probe: when played, may draw then choose-and-discard",
+    "evidence": "On play: draw 1 then chosen discard works."
+  },
+  {
+    "key": "NAMAARISINGLEMINDEDRIVAL|STRATEGICEDGE#2",
+    "verdict": "b",
+    "test": "c.test.ts::Namaari - Single-Minded Rival / STRATEGIC EDGE > probe: at the start of my turn, may draw then choose-and-discard",
+    "evidence": "Start-of-turn trigger works."
+  },
+  {
+    "key": "NAVEENSUKULELE|MAKEITSING1",
+    "verdict": "b",
+    "test": "c.test.ts::Naveen's Ukulele / MAKE IT SING 1 > probe: pay 1 ink + banish: chosen character counts as +3 cost to sing this turn",
+    "evidence": "Cost-1 char cannot sing cost-4 song, can after Ukulele (1 ink paid, item banished)."
+  },
+  {
+    "key": "OHANAMEANSFAMILY|action#1",
+    "verdict": "b",
+    "test": "c.test.ts::Ohana Means Family > probe: remove all damage from chosen character of mine, draw a card for each damage removed",
+    "evidence": "3 damage removed -> hand +3 (net of the played card); undamaged -> no draw."
+  },
+  {
+    "key": "OHANAMEANSFAMILY|action#1@11-32",
+    "verdict": "b",
+    "test": "c.test.ts::Ohana Means Family > probe: remove all damage from chosen character of mine, draw a card for each damage removed",
+    "evidence": "Same card as row 30 (other printing)."
+  },
+  {
+    "key": "PROTOTYPECHEMBALL|DESTABILIZE",
+    "verdict": "b",
+    "test": "c.test.ts::Prototype Chem Ball / DESTABILIZE + ENIGMA BURST > probe: Destabilize ({E}, 2 ink) banishes it; Enigma Burst on my turn: ink drop + chosen character of mine gains Resist +1",
+    "evidence": "Destabilize banishes itself, Burst gives ink drop and Resist +1; refused without {E}+2 ink."
+  },
+  {
+    "key": "REDALERT|action#1",
+    "verdict": "b",
+    "test": "c.test.ts::Red Alert > probe: with a Monster character in play, chosen opponent loses 1 lore",
+    "evidence": "Banish <=3 S (4 S refused); with Monster in play opponent 5->4 lore; without Monster 5->5."
+  },
+  {
+    "key": "RIVERAFAMILYPHOTO|HONORTHEPAST",
+    "verdict": "b",
+    "test": "c.test.ts::Rivera Family Photo / HONOR THE PAST > probe: mode 2 with 10+ cards in discard gains 1 lore",
+    "evidence": "Mode 1 mills 2 (deck 5->3, discard +2); mode 2 gains 1 lore with 10 in discard, nothing with 9."
+  },
+  {
+    "key": "SECONDSTARTOTHERIGHT|action#1",
+    "verdict": "b",
+    "test": "c.test.ts::Second Star to the Right (Sing Together 10): chosen player draws 5 > probe: choosing the opponent makes them draw 5",
+    "evidence": "Chosen player (self or opponent) draws 5 via playCardForPlayer."
+  },
+  {
+    "key": "SIMBAPRIDEPROTECTOR|UNDERSTANDTHEBALANCE",
+    "verdict": "b",
+    "test": "c.test.ts::Simba - Pride Protector / UNDERSTAND THE BALANCE > probe: at end of my turn, exerted Simba may ready my other characters",
+    "evidence": "Both other characters readied, Simba stays exerted; no trigger when Simba ready."
+  },
+  {
+    "key": "SNOWBALLFIGHT|action#1",
+    "verdict": "b",
+    "test": "c.test.ts::Snowball Fight > probe: each opponent chooses and discards; with an Evasive character I gain 1 lore",
+    "evidence": "Opponent discards chosen card; +1 lore only with an Evasive character."
+  },
+  {
+    "key": "THELAMP|GOODOREVIL",
+    "verdict": "b",
+    "test": "c.test.ts::The Lamp / GOOD OR EVIL > probe: Genie in play -> return chosen character with cost 4 or less; cost 5 is not legal",
+    "evidence": "Jafar -> draw 2; Genie -> return cost<=4 char (cost 5 refused); neither -> only banish self."
+  },
+  {
+    "key": "THEQUEENCOMMANDINGPRESENCE|WHOISTHEFAIREST",
+    "verdict": "b",
+    "test": "c.test.ts::The Queen - Commanding Presence / WHO IS THE FAIREST? > probe: whenever she quests, chosen opposing character gets -4 S and chosen character gets +4 S this turn",
+    "evidence": "Opposing char 5->1 S, chosen own char 1->5 S after quest."
+  },
+  {
+    "key": "WASABIMETHODICALENGINEER|BLADESOFFURY",
+    "verdict": "b",
+    "test": "c.test.ts::Wasabi - Methodical Engineer / BLADES OF FURY > probe: may banish chosen item; its player gains 1 lore",
+    "evidence": "Opposing item banished, its owner +1 lore, caster +0; declining does nothing."
+  },
+  {
+    "key": "WECOULDBEIMMORTALS|YOURINVENTOR",
+    "verdict": "b",
+    "test": "c.test.ts::We Could Be Immortals > probe: Inventors gain Resist +6 this turn (others not); then this card goes into the inkwell facedown and exerted",
+    "evidence": "Inventor Resist +6 this turn only, non-Inventor none; card ends in inkwell exerted and facedown."
+  },
+  {
+    "key": "WECOULDBEIMMORTALS|YOURINVENTOR@6-219",
+    "verdict": "b",
+    "test": "c.test.ts::We Could Be Immortals > probe: Inventors gain Resist +6 this turn (others not); then this card goes into the inkwell facedown and exerted",
+    "evidence": "Same card as row 41 (other printing)."
+  },
+  {
+    "key": "WRONGLEVER|action#1",
+    "verdict": "a",
+    "test": "c.test.ts::Wrong Lever! > probe: printed 'a Pull the Lever! card' - with TWO in my discard only ONE goes to the bottom",
+    "evidence": "Printed: \"Put a Pull the Lever! card from your discard pile on the bottom of your deck to put chosen character on the bottom of their owner's deck.\" Expected deck 3+1=4; received 5 (BOTH Pull the Lever! cards moved; card JSON put-on-bottom target count \"all\"). Mode 1 and the single-card case are correct."
+  },
+  {
+    "key": "WRONGLEVER|action#1@8-216",
+    "verdict": "a",
+    "test": "c.test.ts::Wrong Lever! > probe: printed 'a Pull the Lever! card' - with TWO in my discard only ONE goes to the bottom",
+    "evidence": "Same defect as row 43 (other printing): 2 Pull the Lever! in discard -> both go to deck bottom; expected one."
+  },
+  {
+    "key": "CHERNABOGEVILDOER|SUMMONTHESPIRITS",
+    "verdict": "b",
+    "test": "d.test.ts::Chernabog - Evildoer / SUMMON THE SPIRITS > probe: shuffles ALL character cards (not actions) from my discard into my deck",
+    "evidence": "2 character cards moved discard->deck, action stays in discard."
+  },
+  {
+    "key": "CHERNABOGEVILDOER|SUMMONTHESPIRITS@3-3",
+    "verdict": "b",
+    "test": "d.test.ts::Chernabog - Evildoer / SUMMON THE SPIRITS > probe: shuffles ALL character cards (not actions) from my discard into my deck",
+    "evidence": "Same card as row 45 (other printing)."
+  },
+  {
+    "key": "LETSGETDANGEROUS|action#1",
+    "verdict": "b",
+    "test": "d.test.ts::Let's Get Dangerous > probe: each player who reveals a character may play it free; a non-character is put on the bottom",
+    "evidence": "P1 plays revealed character free, P2 non-character stays on deck bottom; both-character case plays both."
+  },
+  {
+    "key": "LETSGETDANGEROUS|action#1@11-240",
+    "verdict": "b",
+    "test": "d.test.ts::Let's Get Dangerous > probe: both reveal characters and both play them",
+    "evidence": "Same card as row 47 (other printing)."
+  },
+  {
+    "key": "YOUREWELCOME|action#1",
+    "verdict": "b",
+    "test": "d.test.ts::You're Welcome > probe: shuffles chosen opposing character into THEIR deck; that player draws 2",
+    "evidence": "Victim leaves play to its owner's deck, owner draws 2 (deck +1-2, hand +2), caster hand untouched; item also legal."
+  },
+  {
+    "key": "YOUREWELCOME|action#1@5-96",
+    "verdict": "b",
+    "test": "d.test.ts::You're Welcome > probe: shuffles chosen opposing character into THEIR deck; that player draws 2",
+    "evidence": "Same card as row 49 (other printing)."
+  },
+  {
+    "key": "YZMASCARYBEYONDALLREASON|CRUELIRONY",
+    "verdict": "b",
+    "test": "d.test.ts::Yzma - Scary Beyond All Reason / CRUEL IRONY > probe: shuffles another chosen character into its player's deck; that player draws 2",
+    "evidence": "Chosen opposing character shuffled into its owner deck, owner draws 2, Yzma stays."
+  },
+  {
+    "key": "BUNCHOFBALLOONS|FLOATAWAY",
+    "verdict": "b",
+    "test": "d.test.ts::Bunch of Balloons / FLOAT AWAY > probe: chosen location of mine gains Evasive while the item is in play; ordinary characters can't challenge it",
+    "evidence": "Location gains Evasive; non-Evasive attacker challenge refused."
+  },
+  {
+    "key": "FATCATCRIMINALBUSINESSMAN|WORTHYINVESTMENT",
+    "verdict": "b",
+    "test": "d.test.ts::Fat Cat - Criminal Businessman / WORTHY INVESTMENT & Launchpad - Hideout Defender / STAND GUARD > probe: Fat Cat - my locations gain Resist +1 (opposing ones do not); challenge damage is reduced by 1",
+    "evidence": "My location Resist 1, opposing none; 3-S challenge deals 2."
+  },
+  {
+    "key": "FREEZETHEVINE|action#1",
+    "verdict": "b",
+    "test": "d.test.ts::Freeze the Vine > probe: banishes all locations (both players), draws 2, then choose-and-discard 1",
+    "evidence": "Both players' locations banished, draw 2, discard chosen (hand 2)."
+  },
+  {
+    "key": "FREEZETHEVINE|action#1@11-96",
+    "verdict": "b",
+    "test": "d.test.ts::Freeze the Vine > probe: banishes all locations (both players), draws 2, then choose-and-discard 1",
+    "evidence": "Same card as row 54 (other printing)."
+  },
+  {
+    "key": "LAUNCHPADHIDEOUTDEFENDER|STANDGUARD",
+    "verdict": "b",
+    "test": "d.test.ts::Fat Cat - Criminal Businessman / WORTHY INVESTMENT & Launchpad - Hideout Defender / STAND GUARD > probe: Launchpad - my locations gain Resist +1 (opposing ones do not); challenge damage is reduced by 1",
+    "evidence": "My location Resist 1, opposing none; 3-S challenge deals 2."
+  },
+  {
+    "key": "IMNEVERNOTBYYOURSIDE|action#1",
+    "verdict": "b",
+    "test": "d.test.ts::I'm Never Not by Your Side (Sing Together 5) > probe: removes up to 4 damage total across my characters and gains 1 lore per damage removed",
+    "evidence": "3+1 damage removed -> 4 lore; 2 damage -> 2 lore."
+  },
+  {
+    "key": "ROYALTANTRUM|action#1",
+    "verdict": "b",
+    "test": "d.test.ts::Royal Tantrum > probe: banish any number of my items, draw a card for each banished",
+    "evidence": "2 of 3 items banished -> drew 2."
+  },
+  {
+    "key": "ROYALTANTRUM|action#1@5-219",
+    "verdict": "b",
+    "test": "d.test.ts::Royal Tantrum > probe: banish any number of my items, draw a card for each banished",
+    "evidence": "Same card as row 58 (other printing)."
+  },
+  {
+    "key": "MULANRESOURCEFULRECRUIT|RIGOROUSTRAINING",
+    "verdict": "b",
+    "test": "d.test.ts::Mulan - Resourceful Recruit / RIGOROUS TRAINING > probe: gains lore equal to her S (S=1 -> +1; her own quest lore is 0)",
+    "evidence": "S=1 -> +1 lore; S=9 -> +6 (max 6)."
+  },
+  {
+    "key": "MULANRESOURCEFULRECRUIT|RIGOROUSTRAINING@11-69",
+    "verdict": "b",
+    "test": "d.test.ts::Mulan - Resourceful Recruit / RIGOROUS TRAINING > probe: maximum of 6 lore (S=9 -> +6)",
+    "evidence": "S=9 -> exactly 6 lore."
+  },
+  {
+    "key": "FANTASTICALANDMAGICAL|action#1",
+    "verdict": "b",
+    "test": "d.test.ts::Fantastical and Magical (Sing Together 9) > probe: for each character that sang it, draw a card and gain 1 lore",
+    "evidence": "3 singers -> 3 cards, 3 lore."
+  },
+  {
+    "key": "FANTASTICALANDMAGICAL|action#1@8-79",
+    "verdict": "b",
+    "test": "d.test.ts::Fantastical and Magical (Sing Together 9) > probe: for each character that sang it, draw a card and gain 1 lore",
+    "evidence": "Same card as row 62 (other printing)."
+  },
+  {
+    "key": "DONALDDUCKFLUSTEREDSORCERER|OBFUSCATE",
+    "verdict": "b",
+    "test": "d.test.ts::Donald Duck - Flustered Sorcerer / OBFUSCATE! > probe: with Donald in play, the opponent needs 25: 23 lore does not win",
+    "evidence": "Opp at 23 does not win with Donald; wins at 23 without (control); Donald controller still wins at 20."
+  },
+  {
+    "key": "DONALDDUCKFLUSTEREDSORCERER|OBFUSCATE@7-73",
+    "verdict": "b",
+    "test": "d.test.ts::Donald Duck - Flustered Sorcerer / OBFUSCATE! > probe: with Donald in play, the opponent needs 25: 23 lore does not win",
+    "evidence": "Same card as row 64 (other printing)."
+  },
+  {
+    "key": "TRAMPSTREETSMARTDOG|HOWSPICKINGS",
+    "verdict": "b",
+    "test": "d.test.ts::Tramp - Street-Smart Dog / HOW'S PICKINGS? > probe: may draw a card per other character I have in play, then choose and discard that many",
+    "evidence": "2 other characters -> draw 2, choose 2 to discard (hand 4->2, discard 2)."
+  },
+  {
+    "key": "THECLAW|THECLAWCHOOSES",
+    "verdict": "b",
+    "test": "d.test.ts::The Claw / THE CLAW CHOOSES > probe: {E}, 2 ink, banish one of my characters: return chosen opposing character to their hand",
+    "evidence": "Cost paid ({E}, 2 ink, own character banished) and opposing char returned; refused with no character to banish."
+  },
+  {
+    "key": "LAUGHCANISTER|COPYCAT",
+    "verdict": "b",
+    "test": "d.test.ts::Laugh Canister / COPYCAT > probe: {E}: my top card to inkwell facedown+exerted; chosen opponent may do the same (accepting)",
+    "evidence": "My top card to inkwell exerted facedown; opponent may accept (inkwell) or decline (stays in deck)."
+  },
+  {
+    "key": "FLASHEFFICIENTCLERK|TAKEYOURTIME",
+    "verdict": "b",
+    "test": "d.test.ts::Flash - Efficient Clerk / Take... Your... Time > probe: all characters lose Rush while Flash is in play (control: Rush present without Flash)",
+    "evidence": "Rush present without Flash, gone with Flash; granted Rush refused; Flash keeps Resist 1."
+  },
+  {
+    "key": "LADYTREMAINESCORNFULSNOB|DELICATESENSIBILITIES",
+    "verdict": "b",
+    "test": "b.test.ts::Lady Tremaine - Scornful Snob > probe: DELICATE SENSIBILITIES - once per turn, on playing a song, may deal 1 damage to herself; if so draw a card",
+    "evidence": "First song: 1 damage to Tremaine and draw; second song same turn: no trigger."
+  }
+]

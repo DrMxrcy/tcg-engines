@@ -40,6 +40,11 @@ _Full work log — every item, including internal/dev work. The curated public c
 - (pending) "During your turn" abilities only trigger on your turn.
 - (pending) Moana's set 9 printing only affects the Princesses it readied.
 - (pending) Optional card effects ask before they happen.
+- (pending) Lorcana: Wrong Lever! puts every Pull the Lever! card from the discard on the bottom of the deck instead of one (both printings)
+- (pending) Lorcana: Focused Search lets any character card be revealed, not only one named Kevin (scry name filter ignored)
+- (pending) Lorcana: Ursula's Lair - Eye of the Storm returns characters banished here by any means, not only in a challenge
+- (pending) Lorcana: Closet Door Portal plays a revealed card of any cost for free (cost 6 or less not enforced)
+- (pending) Lorcana: a card put into the inkwell from play by an effect is not counted as inked this turn (Chicha - Dedicated Mother and "second card inked" checks)
 
 ## v0.1.1 — (in progress)
 

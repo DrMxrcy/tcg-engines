@@ -1,0 +1,428 @@
+[
+  {
+    "key": "ABUWISESULTAN|RULERFORADAY",
+    "verdict": "b",
+    "test": "p1.test.ts::ABUWISESULTAN|RULERFORADAY: when Abu quests, banish him",
+    "evidence": "Engine does the printed thing: Quest then trigger: Abu goes to discard, quest lore still gained (test passes). App check could not evaluate: an effect on itself is not read by this slice."
+  },
+  {
+    "key": "BELLEBEASTCERTAINASTHESUN|INSPIRINGDANCE",
+    "verdict": "b",
+    "test": "p1.test.ts::BELLEBEASTCERTAINASTHESUN|INSPIRINGDANCE: quest readies all cards in your inkwell",
+    "evidence": "Engine does the printed thing: Quest trigger readies all 3 exerted inkwell cards (available ink 0 -> 3). App check could not evaluate: a target in inkwell is not aimed by this slice."
+  },
+  {
+    "key": "BLUESMOKE|THEATRICALENTRANCE",
+    "verdict": "b",
+    "test": "p1.test.ts::item cost reduction when you have a character named X in play > BLUESMOKE|THEATRICALENTRANCE: pays 1 less with Darkwing Duck in play (+1 more)",
+    "evidence": "Engine does the printed thing: Item cost 1 less with a character named Darkwing Duck in play; full price without. App check could not evaluate: a reduction for a item is not set up by this slice."
+  },
+  {
+    "key": "BROKENPOD|RENEWALPROCESS",
+    "verdict": "b",
+    "test": "p1.test.ts::BROKENPOD|RENEWALPROCESS: puts a card from chosen player's discard on the bottom of their deck",
+    "evidence": "Engine does the printed thing: Opponent discard card goes to the bottom (index 0) of their deck. App check could not evaluate: a target in discard is not aimed by this slice."
+  },
+  {
+    "key": "BRUNOSRETURN|action#1",
+    "verdict": "b",
+    "test": "p1.test.ts::Bruno's Return > BRUNOSRETURN|action#1: return a character card from discard to hand and remove up to 2 damage",
+    "evidence": "Engine does the printed thing: Character returned from discard to hand and 2 damage removed from chosen character (3 -> 1). App check could not evaluate: a target in discard is not aimed by this slice."
+  },
+  {
+    "key": "BRUNOSRETURN|action#1@9-29",
+    "verdict": "b",
+    "test": "p1.test.ts::Bruno's Return > BRUNOSRETURN|action#1@9-29: return a character card from discard to hand and remove up to 2 damage",
+    "evidence": "Engine does the printed thing: Character returned from discard to hand and 2 damage removed from chosen character (3 -> 1). App check could not evaluate: a target in discard is not aimed by this slice."
+  },
+  {
+    "key": "FOCUSEDSEARCH|action#1",
+    "verdict": "a",
+    "test": "p1.test.ts::Focused Search > FOCUSEDSEARCH|action#1: a character NOT named Kevin must be refused (printed: 'a character card named Kevin or an item card') (+1 more)",
+    "evidence": "Printed \"You may reveal a character card named Kevin or an item card\"; scry filter uses {type:\"name\",equals:\"Kevin\"} which scry-effect.ts evaluateSingleFilter does not handle (only \"has-name\"; default returns true), so ANY character card is accepted into hand. Expected resolveNextPending({destinations:[hand:[non-Kevin character]]}) refused; received success:true and the card in hand."
+  },
+  {
+    "key": "GOPHERHUNNYCOOK|DOWNTHEHOLE",
+    "verdict": "b",
+    "test": "p1.test.ts::GOPHERHUNNYCOOK|DOWNTHEHOLE: may enter play exerted",
+    "evidence": "Engine does the printed thing: playCard with enterPlayExerted:true enters exerted; default enters ready. App check could not evaluate: a may-enter-play-exerted restriction is not set up by this slice."
+  },
+  {
+    "key": "GREATSTONEDRAGON|AWAKEN",
+    "verdict": "b",
+    "test": "p1.test.ts::GREATSTONEDRAGON|AWAKEN: puts a character card from your discard into inkwell facedown and exerted",
+    "evidence": "Engine does the printed thing: Activate: character from discard in inkwell, exerted and facedown. App check could not evaluate: a target in discard is not aimed by this slice."
+  },
+  {
+    "key": "HEIHEIEXPANDEDCONSCIOUSNESS|CLEARYOURMIND",
+    "verdict": "b",
+    "test": "p1.test.ts::HEIHEIEXPANDEDCONSCIOUSNESS|CLEARYOURMIND: when played, all cards in hand go into inkwell facedown exerted",
+    "evidence": "Engine does the printed thing: On play all hand cards go to inkwell facedown and exerted; hand empty. App check could not evaluate: a target in hand is not aimed by this slice."
+  },
+  {
+    "key": "ILLUMINARYTUNNELSLINKEDCAVERNS|LOCUS",
+    "verdict": "b",
+    "test": "p1.test.ts::ILLUMINARYTUNNELSLINKEDCAVERNS|LOCUS: with a character here, locations cost 1 less",
+    "evidence": "Engine does the printed thing: With a character here a 2-cost location is playable with 1 ink; refused without a character here. App check could not evaluate: a reduction for a location is not set up by this slice."
+  },
+  {
+    "key": "KINGSSENSORCORE|ROYALSEARCH",
+    "verdict": "b",
+    "test": "p2.test.ts::KINGSSENSORCORE|ROYALSEARCH: a Prince character on top may go to hand (+1 more)",
+    "evidence": "Engine does the printed thing: Prince character on top can go to hand; non-Prince/King refused for hand and stays on top. App check could not evaluate: a remainder to deck-top is not set up by this slice."
+  },
+  {
+    "key": "MAXGOOFROCKINTEEN|IJUSTWANNASTAYHOME",
+    "verdict": "b",
+    "test": "p2.test.ts::MAXGOOFROCKINTEEN|IJUSTWANNASTAYHOME: can't move to locations (control: another character can)",
+    "evidence": "Engine does the printed thing: moveCharacterToLocation refused for Max; another character moves fine. App check could not evaluate: a cant-move restriction is not set up by this slice."
+  },
+  {
+    "key": "MEILINLEELEADVOCALIST|BANDLOYALTY",
+    "verdict": "b",
+    "test": "p2.test.ts::Meilin Lee BAND LOYALTY > MEILINLEELEADVOCALIST|BANDLOYALTY: can't sing a song alone (+1 more)",
+    "evidence": "Engine does the printed thing: Sing alone refused; Sing Together with Meilin accepted. App check could not evaluate: a cant-sing-without-sing-together restriction is not set up by this slice."
+  },
+  {
+    "key": "MERLINENVISIONINGTHEFUTURE|AGEOFINCONVENIENCE",
+    "verdict": "b",
+    "test": "p2.test.ts::MERLINENVISIONINGTHEFUTURE|AGEOFINCONVENIENCE: when banished, goes from discard to bottom of deck",
+    "evidence": "Engine does the printed thing: Banished Merlin ends at the bottom of the deck (index 0). App check could not evaluate: a target that refers to the trigger-subject is not aimed by this slice."
+  },
+  {
+    "key": "MIGUELRIVERAACCOMPLISHEDMUSICIAN|TRANSCENDENTPERFORMANCE",
+    "verdict": "b",
+    "test": "p2.test.ts::MIGUELRIVERAACCOMPLISHEDMUSICIAN|TRANSCENDENTPERFORMANCE: when played, return a character card from discard to hand",
+    "evidence": "Engine does the printed thing: On play the chosen discard character returns to hand. App check could not evaluate: a target in discard is not aimed by this slice."
+  },
+  {
+    "key": "NEVERGONNALETYOUCRY|action#1",
+    "verdict": "b",
+    "test": "p2.test.ts::NEVERGONNALETYOUCRY|action#1: returns up to 2 characters with cost 2 or less; a cost-3 character is refused",
+    "evidence": "Engine does the printed thing: Two cost<=2 characters returned; cost-3 character stays in discard. App check could not evaluate: a target in discard is not aimed by this slice."
+  },
+  {
+    "key": "OWLISLANDSECLUDEDENTRANCE|TEAMWORK",
+    "verdict": "b",
+    "test": "p2.test.ts::Owl Island TEAMWORK > OWLISLANDSECLUDEDENTRANCE|TEAMWORK: first action costs 1 less per character here, second is full price (+1 more)",
+    "evidence": "Engine does the printed thing: First action costs 1 less per character here (3 -> 1), second action full price; no reduction with nobody here. App check could not evaluate: a count ({\"type\":\"filtered-count\",\"owner\":\"you\",\"zones\":[\"play\"],\"cardType\":\"character\",\") not se...."
+  },
+  {
+    "key": "PETERPANNEVERLANDPRANKSTER|CANTTAKEAJOKE",
+    "verdict": "b",
+    "test": "p2.test.ts::Peter Pan CAN'T TAKE A JOKE? > PETERPANNEVERLANDPRANKSTER|CANTTAKEAJOKE: opponent can't gain lore from questing before challenging (+1 more)",
+    "evidence": "Engine does the printed thing: Exerted Peter Pan: opponent quest gives 0 lore; after one of their characters challenged, quest gives 1 lore. App check could not evaluate: a OPPONENTS target is not set up by this slice."
+  },
+  {
+    "key": "POWERLINEMEGASTAR|BACKUPSINGERS",
+    "verdict": "b",
+    "test": "p2.test.ts::Powerline BACKUP SINGERS > POWERLINEMEGASTAR|BACKUPSINGERS: first song each turn returns a Singer character, second does not (+1 more)",
+    "evidence": "Engine does the printed thing: First song returns a Singer character from discard; second song same turn does not; non-Singer not choosable. App check could not evaluate: a target in discard is not aimed by this slice."
+  },
+  {
+    "key": "PRINCEJOHNSMIRROR|YOULOOKREGAL",
+    "verdict": "b",
+    "test": "p1.test.ts::item cost reduction when you have a character named X in play > PRINCEJOHNSMIRROR|YOULOOKREGAL: pays 1 less with Prince John in play (+1 more)",
+    "evidence": "Engine does the printed thing: Item cost 1 less with a character named Prince John in play; full price without. App check could not evaluate: a reduction for a item is not set up by this slice."
+  },
+  {
+    "key": "QUACKERJACKLOONYTOYMAKER|EVILDESIGN",
+    "verdict": "b",
+    "test": "p2.test.ts::Quackerjack EVIL DESIGN > QUACKERJACKLOONYTOYMAKER|EVILDESIGN: when played, mills 4 and deals 1 damage per item milled (+2 more)",
+    "evidence": "Engine does the printed thing: Mills 4, deals 1 damage per item milled (2 items -> 2 damage) on play and on quest; 0 items -> 0 damage. App check could not evaluate: a when-or-whenever:undefined trigger: not set up by this slice."
+  },
+  {
+    "key": "RESTORINGATLANTIS|action#1",
+    "verdict": "b",
+    "test": "p2.test.ts::Restoring Atlantis > RESTORINGATLANTIS|action#1: your characters can't be challenged until your next turn (+1 more)",
+    "evidence": "Engine does the printed thing: Opponent challenge refused after the action; legal without it (control). App check could not evaluate: a restriction on a player (CONTROLLER) is not read by this slice."
+  },
+  {
+    "key": "RESTORINGATLANTIS|action#1@7-222",
+    "verdict": "b",
+    "test": "p2.test.ts::Restoring Atlantis > RESTORINGATLANTIS|action#1@7-222: your characters can't be challenged until your next turn (+1 more)",
+    "evidence": "Engine does the printed thing: Opponent challenge refused after the action; legal without it (control). App check could not evaluate: a restriction on a player (CONTROLLER) is not read by this slice."
+  },
+  {
+    "key": "THECOLDNEVERBOTHEREDME|action#1",
+    "verdict": "b",
+    "test": "p2.test.ts::The Cold Never Bothered Me > THECOLDNEVERBOTHEREDME|action#1: reveal a location to hand, rest to discard, next location costs 3 less",
+    "evidence": "Engine does the printed thing: Location to hand, rest to discard, next location costs 3 less (5 -> 2 ink). App check could not evaluate: a card-type filter on the card it takes is not set up by this slice."
+  },
+  {
+    "key": "THECOLDNEVERBOTHEREDME|action#1@11-234",
+    "verdict": "b",
+    "test": "p2.test.ts::The Cold Never Bothered Me > THECOLDNEVERBOTHEREDME|action#1@11-234: reveal a location to hand, rest to discard, next location costs 3 less",
+    "evidence": "Engine does the printed thing: Location to hand, rest to discard, next location costs 3 less (5 -> 2 ink). App check could not evaluate: a card-type filter on the card it takes is not set up by this slice."
+  },
+  {
+    "key": "THENEPHEWSPIGGYBANK|INSIDEJOB",
+    "verdict": "b",
+    "test": "p1.test.ts::item cost reduction when you have a character named X in play > THENEPHEWSPIGGYBANK|INSIDEJOB: pays 1 less with Donald Duck in play (+1 more)",
+    "evidence": "Engine does the printed thing: Item cost 1 less with a character named Donald Duck in play; full price without. App check could not evaluate: a reduction for a item is not set up by this slice."
+  },
+  {
+    "key": "TIGGERHUNNYBARBARIAN|PROTECTIVECHARGE",
+    "verdict": "b",
+    "test": "p2.test.ts::Tigger PROTECTIVE CHARGE > TIGGERHUNNYBARBARIAN|PROTECTIVECHARGE: readies chosen Hunny character, which can't quest this turn (+1 more)",
+    "evidence": "Engine does the printed thing: Challenge readies chosen Hunny character which then cannot quest; non-Hunny not a legal choice. App check could not evaluate: a target that refers to the selected-first is not aimed by this slice."
+  },
+  {
+    "key": "URSULASLAIREYEOFTHESTORM|SLIPPERYHALLS",
+    "verdict": "a",
+    "test": "p2.test.ts::Ursula's Lair SLIPPERY HALLS > URSULASLAIREYEOFTHESTORM|SLIPPERYHALLS: not triggered when banished by an effect (not in a challenge) (+1 more)",
+    "evidence": "Printed \"Whenever a character is banished IN A CHALLENGE while here, you may return them to your hand\"; ability trigger is {event:\"banish\",on:\"CHARACTERS_HERE\"} with no challenge restriction. Resident banished by an opponent action (not a challenge): expected stays in discard, received returned to hand via the trigger."
+  },
+  {
+    "key": "BRUNOMADRIGALSEEINGTHEFUTURE|CHANGETHEOUTCOME",
+    "verdict": "b",
+    "test": "p3.test.ts::Bruno Madrigal CHANGE THE OUTCOME > BRUNOMADRIGALSEEINGTHEFUTURE|CHANGETHEOUTCOME: look at chosen (opposing) player's top card and put it on the bottom (+1 more)",
+    "evidence": "Engine does the printed thing: Looks at opponent top card; bottom and top placements both honoured. App check could not evaluate: a look at CHOSEN_PLAYER's deck is not set up by this slice."
+  },
+  {
+    "key": "CLOSETDOORPORTAL|WHOSTHERE",
+    "verdict": "a",
+    "test": "p3.test.ts::Closet Door Portal WHO'S THERE? > CLOSETDOORPORTAL|WHOSTHERE: a cost-7 card can't be played this way (+1 more)",
+    "evidence": "Printed \"reveal a character, item, or location card with cost 6 or less and play it for free\"; destination.playFilters (cost lte 6) is only copied into selection-context.ts (UI hint) and never validated in resolve (scry-effect.ts has no playFilters check). Expected cost-7 character refused; received success and the card played to play."
+  },
+  {
+    "key": "HENWENSVISIONS|action#1",
+    "verdict": "b",
+    "test": "p3.test.ts::HENWENSVISIONS|action#1: put 1 of the top 4 on top and the rest on the bottom",
+    "evidence": "Engine does the printed thing: Chosen card on top, other three below the unseen card (rest to bottom). App check could not evaluate: a look with no single zone that takes a card is not read (top or bottom of the deck is not in the...."
+  },
+  {
+    "key": "HIROHAMADATEAMLEADER|activated#1",
+    "verdict": "b",
+    "test": "p3.test.ts::Hiro Hamada SHAPE THE FUTURE > HIROHAMADATEAMLEADER|activated#1: put top card on the bottom (+1 more)",
+    "evidence": "Engine does the printed thing: 2 ink: top card to bottom or kept on top. App check could not evaluate: a look with no single zone that takes a card is not read (top or bottom of the deck is not in the...."
+  },
+  {
+    "key": "LOOKATTHISFAMILY|action#1",
+    "verdict": "b",
+    "test": "p3.test.ts::Look at This Family > LOOKATTHISFAMILY|action#1: up to 2 character cards into hand (+1 more)",
+    "evidence": "Engine does the printed thing: Up to 2 characters to hand; 3rd character or non-character refused. App check could not evaluate: a look that takes 2 cards is not set up by this slice."
+  },
+  {
+    "key": "MIGHTSOLVEAMYSTERY|action#1",
+    "verdict": "b",
+    "test": "p3.test.ts::Might Solve a Mystery > MIGHTSOLVEAMYSTERY|action#1: one character and one item go to hand (+1 more)",
+    "evidence": "Engine does the printed thing: One character + one item to hand; two characters refused. App check could not evaluate: a look with no single zone that takes a card is not read (top or bottom of the deck is not in the...."
+  },
+  {
+    "key": "REFLECTION|action#1",
+    "verdict": "b",
+    "test": "p3.test.ts::Reflection > REFLECTION|action#1: put the top 3 back on top in the chosen order",
+    "evidence": "Engine does the printed thing: Top 3 returned to top in chosen order (reverse input gives reverse deck order). App check could not evaluate: a look with no single zone that takes a card is not read (top or bottom of the deck is not in the...."
+  },
+  {
+    "key": "WHATELSECANIDO|action#1",
+    "verdict": "b",
+    "test": "p3.test.ts::What Else Can I Do? > WHATELSECANIDO|action#1: one of top 2 to hand, the other to inkwell facedown exerted; no Ward when not sung (+1 more)",
+    "evidence": "Engine does the printed thing: One card to hand, other to inkwell facedown exerted; Ward for all your characters only when a character sang. App check could not evaluate: a look with no single zone that takes a card is not read (top or bottom of the deck is not in the...."
+  },
+  {
+    "key": "WHATELSECANIDO|action#1@12-237",
+    "verdict": "b",
+    "test": "p3.test.ts::What Else Can I Do? > WHATELSECANIDO|action#1@12-237: one of top 2 to hand, the other to inkwell facedown exerted; no Ward when not sung (+1 more)",
+    "evidence": "Engine does the printed thing: One card to hand, other to inkwell facedown exerted; Ward for all your characters only when a character sang. App check could not evaluate: a look with no single zone that takes a card is not read (top or bottom of the deck is not in the...."
+  },
+  {
+    "key": "YOUVEGOTAFRIENDINME|action#1",
+    "verdict": "b",
+    "test": "p3.test.ts::You've Got a Friend in Me > YOUVEGOTAFRIENDINME|action#1: up to 2 Toy character cards go to hand (+1 more)",
+    "evidence": "Engine does the printed thing: Up to 2 Toy characters to hand; non-Toy or a third Toy refused. App check could not evaluate: a look that takes 2 cards is not set up by this slice."
+  },
+  {
+    "key": "YOUVEGOTAFRIENDINME|action#1@12-30",
+    "verdict": "b",
+    "test": "p3.test.ts::You've Got a Friend in Me > YOUVEGOTAFRIENDINME|action#1@12-30: up to 2 Toy character cards go to hand (+1 more)",
+    "evidence": "Engine does the printed thing: Up to 2 Toy characters to hand; non-Toy or a third Toy refused. App check could not evaluate: a look that takes 2 cards is not set up by this slice."
+  },
+  {
+    "key": "MICKEYMOUSEBRAVELITTLEPRINCE|CROWNINGACHIEVEMENT",
+    "verdict": "b",
+    "test": "p4.test.ts::Mickey Mouse CROWNING ACHIEVEMENT (+3 S, +3 W, +3 L while a card is under him) > MICKEYMOUSEBRAVELITTLEPRINCE|CROWNINGACHIEVEMENT: +3 str with a card under, base without (+1 more)",
+    "evidence": "Engine does the printed thing: With a card under (fixture and real Shift) stat is base+3; without, base. (No Boost needed: the app condition was a harness limitation.) App check could not evaluate: the condition (a card put under it by its Boost this turn) needs the card to have Boost."
+  },
+  {
+    "key": "MICKEYMOUSEBRAVELITTLEPRINCE|CROWNINGACHIEVEMENT#2",
+    "verdict": "b",
+    "test": "p4.test.ts::Mickey Mouse CROWNING ACHIEVEMENT (+3 S, +3 W, +3 L while a card is under him) > MICKEYMOUSEBRAVELITTLEPRINCE|CROWNINGACHIEVEMENT#2: +3 wil with a card under, base without",
+    "evidence": "Engine does the printed thing: With a card under (fixture and real Shift) stat is base+3; without, base. (No Boost needed: the app condition was a harness limitation.) App check could not evaluate: the condition (a card put under it by its Boost this turn) needs the card to have Boost."
+  },
+  {
+    "key": "MICKEYMOUSEBRAVELITTLEPRINCE|CROWNINGACHIEVEMENT#2@9-242",
+    "verdict": "b",
+    "test": "p4.test.ts::Mickey Mouse CROWNING ACHIEVEMENT (+3 S, +3 W, +3 L while a card is under him) > MICKEYMOUSEBRAVELITTLEPRINCE|CROWNINGACHIEVEMENT#2@9-242: +3 wil with a card under, base without",
+    "evidence": "Engine does the printed thing: With a card under (fixture and real Shift) stat is base+3; without, base. (No Boost needed: the app condition was a harness limitation.) App check could not evaluate: the condition (a card put under it by its Boost this turn) needs the card to have Boost."
+  },
+  {
+    "key": "MICKEYMOUSEBRAVELITTLEPRINCE|CROWNINGACHIEVEMENT#3",
+    "verdict": "b",
+    "test": "p4.test.ts::Mickey Mouse CROWNING ACHIEVEMENT (+3 S, +3 W, +3 L while a card is under him) > MICKEYMOUSEBRAVELITTLEPRINCE|CROWNINGACHIEVEMENT#3: +3 lore with a card under, base without",
+    "evidence": "Engine does the printed thing: With a card under (fixture and real Shift) stat is base+3; without, base. (No Boost needed: the app condition was a harness limitation.) App check could not evaluate: the condition (a card put under it by its Boost this turn) needs the card to have Boost."
+  },
+  {
+    "key": "MICKEYMOUSEBRAVELITTLEPRINCE|CROWNINGACHIEVEMENT#3@9-242",
+    "verdict": "b",
+    "test": "p4.test.ts::Mickey Mouse CROWNING ACHIEVEMENT (+3 S, +3 W, +3 L while a card is under him) > MICKEYMOUSEBRAVELITTLEPRINCE|CROWNINGACHIEVEMENT#3@9-242: +3 lore with a card under, base without",
+    "evidence": "Engine does the printed thing: With a card under (fixture and real Shift) stat is base+3; without, base. (No Boost needed: the app condition was a harness limitation.) App check could not evaluate: the condition (a card put under it by its Boost this turn) needs the card to have Boost."
+  },
+  {
+    "key": "MICKEYMOUSEBRAVELITTLEPRINCE|CROWNINGACHIEVEMENT@9-242",
+    "verdict": "b",
+    "test": "p4.test.ts::Mickey Mouse CROWNING ACHIEVEMENT (+3 S, +3 W, +3 L while a card is under him) > MICKEYMOUSEBRAVELITTLEPRINCE|CROWNINGACHIEVEMENT@9-242: +3 str with a card under, base without",
+    "evidence": "Engine does the printed thing: With a card under (fixture and real Shift) stat is base+3; without, base. (No Boost needed: the app condition was a harness limitation.) App check could not evaluate: the condition (a card put under it by its Boost this turn) needs the card to have Boost."
+  },
+  {
+    "key": "OMNIDROIDV10|ELECTROARMOR",
+    "verdict": "b",
+    "test": "p4.test.ts::OMNIDROIDV10|ELECTROARMOR: Resist +2 only while a card is under it",
+    "evidence": "Engine does the printed thing: Resist +2 only while a card is under it. App check could not evaluate: the condition (a card put under it by its Boost this turn) needs the card to have Boost."
+  },
+  {
+    "key": "ALADDINBRAVERESCUER|keyword:Shift",
+    "verdict": "b",
+    "test": "p4.test.ts::ALADDINBRAVERESCUER|keyword:Shift: shift by discarding a location card (+1 more)",
+    "evidence": "Engine does the printed thing: Shift by discarding a location succeeds; a non-location discard refused. App check could not evaluate: a Shift cost the scenario cannot pay (discardCards, discardCardType)."
+  },
+  {
+    "key": "DEMONAIMPERIOUSSPELLCASTER|IMPETUSIMPROVISUS",
+    "verdict": "b",
+    "test": "p4.test.ts::Demona IMPETUS IMPROVISUS > DEMONAIMPERIOUSSPELLCASTER|IMPETUSIMPROVISUS: discard a card, chosen Gargoyle gains Rush and Evasive (+1 more)",
+    "evidence": "Engine does the printed thing: Discard a card: chosen Gargoyle gains Rush and Evasive; refused with empty hand. App check could not evaluate: an activation cost the check does not pay (discardCards, discardChosen)."
+  },
+  {
+    "key": "DIABLODEVOTEDHERALD|keyword:Shift",
+    "verdict": "b",
+    "test": "p4.test.ts::DIABLODEVOTEDHERALD|keyword:Shift: shift by discarding a action card (+1 more)",
+    "evidence": "Engine does the printed thing: Shift by discarding an action succeeds; a non-action discard refused. App check could not evaluate: a Shift cost the scenario cannot pay (discardCards, discardChosen, discardCardType)."
+  },
+  {
+    "key": "LISHANGVALOROUSGENERAL|keyword:Shift",
+    "verdict": "b",
+    "test": "p4.test.ts::LISHANGVALOROUSGENERAL|keyword:Shift: shift by discarding a character card (+1 more)",
+    "evidence": "Engine does the printed thing: Shift by discarding a character succeeds; a non-character discard refused. App check could not evaluate: a Shift cost the scenario cannot pay (discardCards, discardCardType)."
+  },
+  {
+    "key": "OLAFCARROTENTHUSIAST|keyword:Shift",
+    "verdict": "b",
+    "test": "p4.test.ts::OLAFCARROTENTHUSIAST|keyword:Shift: shift by discarding a item card (+1 more)",
+    "evidence": "Engine does the printed thing: Shift by discarding an item succeeds; a non-item discard refused. App check could not evaluate: a Shift cost the scenario cannot pay (discardCards, discardCardType)."
+  },
+  {
+    "key": "URSULAERICSBRIDE|keyword:Shift",
+    "verdict": "b",
+    "test": "p4.test.ts::URSULAERICSBRIDE|keyword:Shift: shift by discarding a song card (+1 more)",
+    "evidence": "Engine does the printed thing: Shift by discarding a song succeeds; a non-song discard refused. App check could not evaluate: a Shift cost the scenario cannot pay (discardCards, discardCardType)."
+  },
+  {
+    "key": "HADESLOOKINGFORADEAL|WHATDYASAY",
+    "verdict": "b",
+    "test": "p4.test.ts::Hades WHAT D'YA SAY? > HADESLOOKINGFORADEAL|WHATDYASAY: opponent lets you draw 2 (+1 more)",
+    "evidence": "Engine does the printed thing: Opponent chooses: you draw 2 or the chosen character goes to bottom of their deck; both honoured. App check could not evaluate: a select-target step has no check yet."
+  },
+  {
+    "key": "HADESLOOKINGFORADEAL|WHATDYASAY@10-56",
+    "verdict": "b",
+    "test": "p4.test.ts::Hades WHAT D'YA SAY? > HADESLOOKINGFORADEAL|WHATDYASAY@10-56: opponent lets you draw 2 (+1 more)",
+    "evidence": "Engine does the printed thing: Opponent chooses: you draw 2 or the chosen character goes to bottom of their deck; both honoured. App check could not evaluate: a select-target step has no check yet."
+  },
+  {
+    "key": "UNPOCOLOCO|action#1",
+    "verdict": "b",
+    "test": "p4.test.ts::Un Poco Loco > UNPOCOLOCO|action#1: one of the two chosen is cost 3 or less - both return to hand (+1 more)",
+    "evidence": "Engine does the printed thing: Return both when one of the two chosen is cost<=3; nothing when both cost more. App check could not evaluate: a select-target step has no check yet."
+  },
+  {
+    "key": "UNPOCOLOCO|action#1@14-63",
+    "verdict": "b",
+    "test": "p4.test.ts::Un Poco Loco > UNPOCOLOCO|action#1@14-63: one of the two chosen is cost 3 or less - both return to hand (+1 more)",
+    "evidence": "Engine does the printed thing: Return both when one of the two chosen is cost<=3; nothing when both cost more. App check could not evaluate: a select-target step has no check yet."
+  },
+  {
+    "key": "ALMAMADRIGALFAMILYMATRIARCH|TOTHETABLE",
+    "verdict": "a",
+    "test": "p5.test.ts::ALMAMADRIGALFAMILYMATRIARCH|TOTHETABLE: search for a Madrigal character, shuffle, put it on TOP of the deck (not in hand) (+3 more)",
+    "evidence": "Printed \"search your deck for a Madrigal character card and reveal that card... Shuffle your deck and put that card on top of it\"; card def is search-deck{putInto:\"hand\",shuffle:true} with no card filter. Expected chosen Madrigal on top of deck (hand unchanged) and non-Madrigal refused; received the card in HAND (and a non-Madrigal was also accepted)."
+  },
+  {
+    "key": "THEISLANDSIPULLEDFROMTHESEA|action#1",
+    "verdict": "b",
+    "test": "p5.test.ts::THEISLANDSIPULLEDFROMTHESEA|action#1: a non-location card can't be taken",
+    "evidence": "Engine does the printed thing: Location searched into hand; non-location not taken. App check could not evaluate: a search-deck step has no check yet."
+  },
+  {
+    "key": "THEISLANDSIPULLEDFROMTHESEA|action#1@6-216",
+    "verdict": "b",
+    "test": "p5.test.ts::THEISLANDSIPULLEDFROMTHESEA|action#1 (+@6-216): search a location, reveal, put into hand (+1 more)",
+    "evidence": "Engine does the printed thing: Location searched into hand; non-location not taken. App check could not evaluate: a search-deck step has no check yet."
+  },
+  {
+    "key": "WOODYBUZZLIGHTYEARBESTBUDDIES|TOINFINITY",
+    "verdict": "b",
+    "test": "p5.test.ts::Woody & Buzz TO INFINITY... > WOODYBUZZLIGHTYEARBESTBUDDIES|TOINFINITY: opponent has more cards - draw until equal (+1 more)",
+    "evidence": "Engine does the printed thing: Draws until hand equals opponent (1 -> 5); no draw when opponent has fewer. App check could not evaluate: a computed amount ({\"type\":\"difference\",\"left\":{\"type\":\"cards-in-hand\",\"control)."
+  },
+  {
+    "key": "WOODYBUZZLIGHTYEARBESTBUDDIES|TOINFINITY@13-28",
+    "verdict": "b",
+    "test": "p5.test.ts::Woody & Buzz TO INFINITY... > WOODYBUZZLIGHTYEARBESTBUDDIES|TOINFINITY@13-28: opponent has more cards - draw until equal (+1 more)",
+    "evidence": "Engine does the printed thing: Draws until hand equals opponent (1 -> 5); no draw when opponent has fewer. App check could not evaluate: a computed amount ({\"type\":\"difference\",\"left\":{\"type\":\"cards-in-hand\",\"control)."
+  },
+  {
+    "key": "COLORSOFTHEWIND|action#1",
+    "verdict": "b",
+    "test": "p5.test.ts::Colors of the Wind > COLORSOFTHEWIND|action#1: two different ink types revealed - draw 2 (+2 more)",
+    "evidence": "Engine does the printed thing: Draw 2 for two different ink types, 1 for the same ink, dual-ink counts both inks. App check could not evaluate: a reveal-top-card step has no check yet."
+  },
+  {
+    "key": "COLORSOFTHEWIND|action#1@11-64",
+    "verdict": "b",
+    "test": "p5.test.ts::Colors of the Wind > COLORSOFTHEWIND|action#1@11-64: two different ink types revealed - draw 2 (+2 more)",
+    "evidence": "Engine does the printed thing: Draw 2 for two different ink types, 1 for the same ink, dual-ink counts both inks. App check could not evaluate: a reveal-top-card step has no check yet."
+  },
+  {
+    "key": "DONALDDUCKRUBYCHAMPION|HIGHENERGY",
+    "verdict": "b",
+    "test": "p5.test.ts::Donald Duck - Ruby Champion > DONALDDUCKRUBYCHAMPION|HIGHENERGY: other Ruby characters get +1 S (not other inks, not himself)",
+    "evidence": "Engine does the printed thing: HIGH ENERGY: other Ruby (incl. dual-ink) +1 S, others not; POWERFUL REWARD: Ruby at 7+ S (6+1) gets +1 L. App check could not evaluate: a ink-type filter is not built by this slice."
+  },
+  {
+    "key": "DONALDDUCKRUBYCHAMPION|POWERFULREWARD",
+    "verdict": "b",
+    "test": "p5.test.ts::Donald Duck - Ruby Champion > DONALDDUCKRUBYCHAMPION|POWERFULREWARD: other Ruby characters with 7 S or more get +1 L",
+    "evidence": "Engine does the printed thing: HIGH ENERGY: other Ruby (incl. dual-ink) +1 S, others not; POWERFUL REWARD: Ruby at 7+ S (6+1) gets +1 L. App check could not evaluate: a ink-type filter is not built by this slice."
+  },
+  {
+    "key": "CARLFREDRICKSENONTHEMOVE|ADVENTUREAWAITS",
+    "verdict": "b",
+    "test": "p5.test.ts::Carl Fredricksen ADVENTURE AWAITS > CARLFREDRICKSENONTHEMOVE|ADVENTUREAWAITS: not at a location draws nothing",
+    "evidence": "Engine does the printed thing: Quest at a lore-3 location draws 3; not at a location draws 0. App check could not evaluate: a computed amount ({\"type\":\"source-attribute\",\"attribute\":\"location-lore\"})."
+  },
+  {
+    "key": "WITHAFEWGOODFRIENDS|action#1",
+    "verdict": "b",
+    "test": "p5.test.ts::With a Few Good Friends > WITHAFEWGOODFRIENDS|action#1: chosen player (you) draws one per different ink type among your characters (+1 more)",
+    "evidence": "Engine does the printed thing: Chosen player (self or opponent) draws 2 for two ink types among your characters. App check could not evaluate: a count step has no check yet."
+  },
+  {
+    "key": "MINNIEMOUSEURBANVISIONARY|ALLBYDESIGN",
+    "verdict": "b",
+    "test": "p5.test.ts::Minnie Mouse ALL BY DESIGN > MINNIEMOUSEURBANVISIONARY|ALLBYDESIGN: end of your turn with Minnie exerted - return one ink to hand, then exert all ink (+1 more)",
+    "evidence": "Engine does the printed thing: End of turn with Minnie exerted: one ink returned to hand, all ink exerted; no trigger when ready. App check could not evaluate: a reveal-inkwell step has no check yet."
+  },
+  {
+    "key": "ANGELANIGHTWARRIOR|ETERNALNIGHT",
+    "verdict": "b",
+    "test": "p5.test.ts::Angela ETERNAL NIGHT > ANGELANIGHTWARRIOR|ETERNALNIGHT: control - without Angela, Demona with 3+ cards in hand can't ready (+1 more)",
+    "evidence": "Engine does the printed thing: Control: Demona (3 cards in hand) stays exerted; with Angela she readies. App check could not evaluate: a static suppress-ability: no check for that effect yet."
+  },
+  {
+    "key": "SCARCREATEDBYTHEVINE|FILLTHERANKS",
+    "verdict": "b",
+    "test": "p5.test.ts::Scar FILL THE RANKS > SCARCREATEDBYTHEVINE|FILLTHERANKS: opponent's turn - your Floodborn banished, draw a card (+1 more)",
+    "evidence": "Engine does the printed thing: Opponent turn: Floodborn banished -> draw 1; own turn: no draw. App check could not evaluate: a whenever:banish trigger on YOUR_CHARACTERS: not set up by this slice."
+  }
+]

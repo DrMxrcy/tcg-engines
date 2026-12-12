@@ -1,0 +1,428 @@
+[
+  {
+    "key": "ALPHAPACKLEADER|WHOWANTSATREAT",
+    "verdict": "b",
+    "test": "triggers.test.ts::0 Alpha - WHO WANTS A TREAT?",
+    "evidence": "Printed: whenever you play an item, chosen character +1 S and Resist +1 this turn. Item play -> target chosen -> S+1, Resist 1; character play -> no trigger. Engine matches."
+  },
+  {
+    "key": "ARIELCOLLECTOROFODDITIES|ONEOFAKIND",
+    "verdict": "b",
+    "test": "triggers.test.ts::1 Ariel - One of a Kind",
+    "evidence": "Printed: item with different name than each other item -> draw. New name draws, duplicate name does not. Engine matches."
+  },
+  {
+    "key": "CHARLESMUNTZOBSESSIVEEXPLORER|USEFULGEAR",
+    "verdict": "b",
+    "test": "triggers.test.ts::2 Charles Muntz - USEFUL GEAR",
+    "evidence": "Printed: look at top card, put on top or bottom. Item play -> scry prompt, bottom choice applied. Engine matches."
+  },
+  {
+    "key": "DAISYDUCKPARANORMALINVESTIGATOR|STRANGEHAPPENINGS",
+    "verdict": "b",
+    "test": "triggers.test.ts::3 Daisy Duck (Challenge) - STRANGE HAPPENINGS",
+    "evidence": "Printed: while exerted, cards enter opponents inkwells exerted. P2 inks while Daisy exerted -> inked card exerted (after Daisy controller resolves bag); ready Daisy -> ready. Spend-before-resolve refused (3b)."
+  },
+  {
+    "key": "GRANDMAWUWISEGRANDMOTHER|ANCESTRALUNDERSTANDING",
+    "verdict": "b",
+    "test": "triggers.test.ts::4 Grandma Wu - ANCESTRAL UNDERSTANDING",
+    "evidence": "Printed: when you shift a character on top of this character, gain 1 lore. Shift onto Wu -> +1 lore; plain play -> 0. Engine matches."
+  },
+  {
+    "key": "GRAVEYARDOFCHRISTMASFUTURELONELYRESTINGPLACE|NEWARRIVAL",
+    "verdict": "b",
+    "test": "triggers.test.ts::5 Graveyard of Christmas Future - NEW ARRIVAL",
+    "evidence": "Printed: whenever you move a character here, put top card of deck under this location. Move -> 1 card under, deck -1. Engine matches."
+  },
+  {
+    "key": "HERACREATEDBYTHEVINE|MYSTICALBOON#2",
+    "verdict": "b",
+    "test": "triggers.test.ts::6 Hera - MYSTICAL BOON (another Floodborn)",
+    "evidence": "Printed: whenever you play this or another Floodborn, gain 1 lore. Other Floodborn +1 lore, non-Floodborn 0, opposing Floodborn 0. Engine matches."
+  },
+  {
+    "key": "INGENIOUSDEVICE|TIMEGROWSSHORT",
+    "verdict": "b",
+    "test": "triggers.test.ts::7 Ingenious Device - TIME GROWS SHORT",
+    "evidence": "Printed: during your turn, when banished, 3 damage to chosen character or location. Own-turn banish -> 3 damage; opponent-turn banish (opp banisher) -> no trigger. Engine matches."
+  },
+  {
+    "key": "LEVIATHANSLAIRDANGEROUSGROUND|LOSTTOTHEDUNES",
+    "verdict": "b",
+    "test": "triggers.test.ts::8 Leviathan's Lair - LOST TO THE DUNES",
+    "evidence": "Printed: when banished, each opponent chooses and banishes one of their characters. Location banished by challenge -> challenger controller picks and banishes own char. Engine matches (trigger sits in controller bag first)."
+  },
+  {
+    "key": "MULANCREATEDBYTHEVINE|DEMOLISH#2",
+    "verdict": "b",
+    "test": "triggers.test.ts::9 Mulan Created by the Vine - DEMOLISH (another Floodborn)",
+    "evidence": "Printed: whenever you play this or another Floodborn, may banish chosen item. Non-Floodborn play: no pending; Floodborn play: item banished. Engine matches."
+  },
+  {
+    "key": "RUSSELLSENIORWILDERNESSEXPLORER|GOODLEADERSHIP",
+    "verdict": "b",
+    "test": "triggers.test.ts::10 Russell - GOOD LEADERSHIP",
+    "evidence": "Printed: whenever one of your characters with 4 S or more quests, gain 1 lore. 3 S quest = 1 lore; 4 S quest = +2 total. Engine matches."
+  },
+  {
+    "key": "STITCHROCKSTARMAGICALPLACES2026|ADORINGFANS",
+    "verdict": "unprobed",
+    "test": "triggers.test.ts::11 Stitch Rock Star ADORING FANS (MP-2026-3 has no engine card; probing same-text 001/023)",
+    "evidence": "No engine card for printing MP-2026-3 (rg MP-2026 finds nothing in submodules/lorcana); cannot play that printing. Same-text base card 001/023 passes (cost<=2 play -> exert -> draw), so no engine bug in the ability itself."
+  },
+  {
+    "key": "SUGARRUSHSPEEDWAYFINISHLINE|BRINGITHOMELITTLEONE",
+    "verdict": "b",
+    "test": "triggers.test.ts::12/13 Sugar Rush Speedway - BRING IT HOME, LITTLE ONE!",
+    "evidence": "Printed: when you move a character here from another location, may banish this to gain 3 lore and draw 3. From other location -> +3 lore, +3 cards, location banished; from non-location -> no trigger. Engine matches."
+  },
+  {
+    "key": "SUGARRUSHSPEEDWAYFINISHLINE|BRINGITHOMELITTLEONE@6-35",
+    "verdict": "b",
+    "test": "triggers.test.ts::12/13 Sugar Rush Speedway - BRING IT HOME, LITTLE ONE!",
+    "evidence": "Same card/ability as row 12 (other printing 6-35); same test, passes."
+  },
+  {
+    "key": "THEVINETOWERINGSTALK|HOSTILESWARM",
+    "verdict": "b",
+    "test": "triggers.test.ts::14 The Vine - HOSTILE SWARM",
+    "evidence": "Printed: during an opponent turn, whenever your Floodborn is banished, 1 damage to each opposing character. Opp-turn challenge banish -> bystander 1 damage; own-turn banish -> 0. Engine matches."
+  },
+  {
+    "key": "VINEENTRANCEOMINOUSPASSAGEWAY|ROOTOFPOWER",
+    "verdict": "b",
+    "test": "triggers.test.ts::15 Vine Entrance - ROOT OF POWER",
+    "evidence": "Printed: first time a Floodborn moves here each turn, may deal 1 damage to chosen character. 1st Floodborn move -> 1 damage; 2nd same turn -> no trigger; non-Floodborn -> no trigger. Engine matches."
+  },
+  {
+    "key": "CASTLEWYVERNABOVETHECLOUDS|PROTECTTHISCASTLE",
+    "verdict": "b",
+    "test": "locations.test.ts::slice-5 locations: 'while here' effects reach the character moved there (and not bystanders) > Castle Wyvern PROTECT THIS CASTLE (Challenger +1)",
+    "evidence": "Printed: characters gain Challenger +1 (and Resist +1) while here. Mover gets Challenger 1; bystander 0. Engine matches."
+  },
+  {
+    "key": "CASTLEWYVERNABOVETHECLOUDS|PROTECTTHISCASTLE#2",
+    "verdict": "b",
+    "test": "locations.test.ts::slice-5 locations: 'while here' effects reach the character moved there (and not bystanders) > Castle Wyvern PROTECT THIS CASTLE #2 (Resist +1)",
+    "evidence": "Printed: Resist +1 while here. Mover Resist 1; bystander 0. Engine matches."
+  },
+  {
+    "key": "FANGRIVERCITY|static#1",
+    "verdict": "b",
+    "test": "locations.test.ts::slice-5 locations: 'while here' effects reach the character moved there (and not bystanders) > Fang River City static#1 (Ward)",
+    "evidence": "Printed: characters gain Ward and Evasive while here. Mover has Ward, bystander not. Engine matches."
+  },
+  {
+    "key": "FANGRIVERCITY|static#2",
+    "verdict": "b",
+    "test": "locations.test.ts::slice-5 locations: 'while here' effects reach the character moved there (and not bystanders) > Fang River City static#2 (Evasive)",
+    "evidence": "Printed: Evasive while here. Mover has Evasive, bystander not. Engine matches."
+  },
+  {
+    "key": "HIDDENCOVETRANQUILHAVEN|REVITALIZINGWATERS",
+    "verdict": "b",
+    "test": "locations.test.ts::slice-5 locations: 'while here' effects reach the character moved there (and not bystanders) > Hidden Cove REVITALIZING WATERS (+1 S)",
+    "evidence": "Printed: characters get +1 S and +1 W while here. Mover S+1, bystander unchanged. Engine matches."
+  },
+  {
+    "key": "HIDDENCOVETRANQUILHAVEN|REVITALIZINGWATERS#2",
+    "verdict": "b",
+    "test": "locations.test.ts::slice-5 locations: 'while here' effects reach the character moved there (and not bystanders) > Hidden Cove REVITALIZING WATERS #2 (+1 W)",
+    "evidence": "Printed: +1 W while here. Mover W+1, bystander unchanged. Engine matches."
+  },
+  {
+    "key": "HUNDREDACREWOODHUNNYCAMPSITE|HOMEAWAYFROMHOME",
+    "verdict": "b",
+    "test": "locations.test.ts::slice-5 locations: 'while here' effects reach the character moved there (and not bystanders) > Hundred Acre Wood HOME AWAY FROM HOME (+1 W)",
+    "evidence": "Printed: characters get +1 W while here. Mover W+1, bystander unchanged. Engine matches."
+  },
+  {
+    "key": "JOLLYROGERHOOKSSHIP|LOOKALIVEYOUSWABS",
+    "verdict": "b",
+    "test": "locations.test.ts::slice-5 locations: 'while here' effects reach the character moved there (and not bystanders) > Jolly Roger LOOK ALIVE, YOU SWABS! (Rush)",
+    "evidence": "Printed: characters gain Rush while here. Mover has Rush, bystander not. Engine matches."
+  },
+  {
+    "key": "PRIDELANDSPRIDEROCK|WEAREALLCONNECTED",
+    "verdict": "b",
+    "test": "locations.test.ts::slice-5 locations: 'while here' effects reach the character moved there (and not bystanders) > Pride Lands WE ARE ALL CONNECTED (+2 W)",
+    "evidence": "Printed: characters get +2 W while here. Mover W+2, bystander unchanged. Engine matches."
+  },
+  {
+    "key": "RLSLEGACYSOLARGALLEON|THISISOURSHIP",
+    "verdict": "b",
+    "test": "locations.test.ts::slice-5 locations: 'while here' effects reach the character moved there (and not bystanders) > RLS Legacy THIS IS OUR SHIP (Evasive)",
+    "evidence": "Printed: characters gain Evasive while here. Mover has Evasive, bystander not. Engine matches."
+  },
+  {
+    "key": "SKULLROCKISOLATEDFORTRESS|FAMILIARGROUND",
+    "verdict": "b",
+    "test": "locations.test.ts::slice-5 locations: 'while here' effects reach the character moved there (and not bystanders) > Skull Rock FAMILIAR GROUND (+1 S)",
+    "evidence": "Printed: characters get +1 S while here. Mover S+1, bystander unchanged. Engine matches."
+  },
+  {
+    "key": "THESORCERERSTOWERWONDROUSWORKSPACE|MAGICALPOWER",
+    "verdict": "b",
+    "test": "locations.test.ts::slice-5 locations: 'while here' effects reach the character moved there (and not bystanders) > Sorcerer's Tower MAGICAL POWER (+1 L)",
+    "evidence": "Printed: characters get +1 L while here. Mover L+1, bystander unchanged. Engine matches."
+  },
+  {
+    "key": "DESPERATEPLAN|action#1",
+    "verdict": "b",
+    "test": "actions.test.ts::28/29 Desperate Plan",
+    "evidence": "Printed: no cards in hand -> draw until 3; otherwise choose and discard any number, draw that many. Both branches verified (hand 3; discard 2 draw 2). Engine matches."
+  },
+  {
+    "key": "DESPERATEPLAN|action#1@8-222",
+    "verdict": "b",
+    "test": "actions.test.ts::28/29 Desperate Plan",
+    "evidence": "Same card (8-222 printing); same tests, pass."
+  },
+  {
+    "key": "EVILCOMESPREPARED|action#1",
+    "verdict": "b",
+    "test": "actions.test.ts::30 Evil Comes Prepared",
+    "evidence": "Printed: ready chosen character, cannot quest; if Villain chosen gain 1 lore. Villain: ready, no quest, +1 lore; non-Villain: 0 lore. Engine matches."
+  },
+  {
+    "key": "HANASINKCASTER|REJUVENATINGFLOURISH",
+    "verdict": "b",
+    "test": "actions.test.ts::31 Hana's Inkcaster - REJUVENATING FLOURISH",
+    "evidence": "Printed: remove up to 2 damage; if card under, Resist +1. 3 dmg -> 1; card under -> Resist 1, none under -> Resist 0. Engine matches."
+  },
+  {
+    "key": "I2I|action#1",
+    "verdict": "b",
+    "test": "actions.test.ts::32/33 I2I",
+    "evidence": "Printed: each player draws 2 and gains 2 lore; if 2+ sang, ready them, cannot quest. Sung by 2: both draw/gain, singers ready and cannot quest; single singer stays exerted. Engine matches."
+  },
+  {
+    "key": "I2I|action#1@9-234",
+    "verdict": "b",
+    "test": "actions.test.ts::32/33 I2I",
+    "evidence": "Same card (9-234 printing); same tests, pass."
+  },
+  {
+    "key": "ONELASTHOPE|action#1",
+    "verdict": "b",
+    "test": "actions.test.ts::34/35/36 One Last Hope",
+    "evidence": "Printed: Resist +2 until next turn; Hero chosen also can challenge ready characters. Hero: Resist 2 and ready challenge ok (refused before); non-Hero: Resist 2, ready challenge refused. Engine matches."
+  },
+  {
+    "key": "ONELASTHOPE|action#1@9-197",
+    "verdict": "b",
+    "test": "actions.test.ts::34/35/36 One Last Hope",
+    "evidence": "Same card (9-197 printing); same tests, pass."
+  },
+  {
+    "key": "ONELASTHOPE|action#1@9-222",
+    "verdict": "b",
+    "test": "actions.test.ts::34/35/36 One Last Hope",
+    "evidence": "Same card (9-222 printing); same tests, pass."
+  },
+  {
+    "key": "SUPERRELOCATIONPROGRAM|action#1",
+    "verdict": "b",
+    "test": "actions.test.ts::37 Super Relocation Program",
+    "evidence": "Printed: return chosen character; if Hero returned, draw 2. Hero -> hand + 2 draws; non-Hero -> no draw. Engine matches."
+  },
+  {
+    "key": "TIMETOGO|action#1",
+    "verdict": "b",
+    "test": "actions.test.ts::38 Time to Go!",
+    "evidence": "Printed: banish chosen character of yours to draw 2; if card under it, draw 3 instead. Under -> 3 cards; none -> 2 cards. Engine matches."
+  },
+  {
+    "key": "ATTACKOFTHEVINE|action#1",
+    "verdict": "b",
+    "test": "actions.test.ts::39 Attack of the Vine!",
+    "evidence": "Printed: your Floodborn gain Resist +2 and can challenge ready characters this turn. Floodborn: Resist 2 and ready challenge ok; non-Floodborn: neither. Engine matches."
+  },
+  {
+    "key": "CINDERELLASTOUTHEARTED|THESINGINGSWORD",
+    "verdict": "b",
+    "test": "actions.test.ts::40/41 Cinderella - Stouthearted - THE SINGING SWORD",
+    "evidence": "Printed: whenever you play a song, may challenge ready characters this turn. Ready challenge refused before song, allowed after. Engine matches."
+  },
+  {
+    "key": "CINDERELLASTOUTHEARTED|THESINGINGSWORD@2-2-D23",
+    "verdict": "b",
+    "test": "actions.test.ts::40/41 Cinderella - Stouthearted - THE SINGING SWORD",
+    "evidence": "Same card (2-2-D23 printing); same test, passes."
+  },
+  {
+    "key": "MEDALLIONWEIGHTS|DISCIPLINEANDSTRENGTH",
+    "verdict": "b",
+    "test": "actions.test.ts::42/43 Medallion Weights - DISCIPLINE AND STRENGTH",
+    "evidence": "Printed: chosen character +2 S this turn; whenever they challenge another character, may draw. S+2, challenge -> +1 card. Engine matches."
+  },
+  {
+    "key": "MEDALLIONWEIGHTS|DISCIPLINEANDSTRENGTH@9-134",
+    "verdict": "b",
+    "test": "actions.test.ts::42/43 Medallion Weights - DISCIPLINE AND STRENGTH",
+    "evidence": "Same card (9-134 printing); same test, passes."
+  },
+  {
+    "key": "MULANMARTIALARTSMASTER|WAYOFTHEHERO",
+    "verdict": "b",
+    "test": "actions.test.ts::44/45 Mulan - Martial Arts Master - Way of the Hero",
+    "evidence": "Printed (card file): play -> chosen character +2 S and gains draw-on-challenge this turn. Target S+2; challenge -> draw 1. Engine matches the card-file text."
+  },
+  {
+    "key": "MULANMARTIALARTSMASTER|WAYOFTHEHERO@14-234",
+    "verdict": "b",
+    "test": "actions.test.ts::44/45 Mulan - Martial Arts Master - Way of the Hero",
+    "evidence": "Same card (14-234 printing); same test, passes."
+  },
+  {
+    "key": "NOTHINGWEWONTDO|action#1",
+    "verdict": "b",
+    "test": "actions.test.ts::46 Nothing We Won't Do",
+    "evidence": "Printed: ready all your characters; this turn they take no damage from challenges and cannot quest. Readied, quest refused, challenge leaves 0 damage (foe S5 vs W2). Engine matches."
+  },
+  {
+    "key": "CYBUGINVASIVEENEMY|HIVEMIND",
+    "verdict": "b",
+    "test": "statics.test.ts::47 Cy-Bug - HIVE MIND",
+    "evidence": "Printed: +1 S per other character you have in play. +2 with two friends (opposing char ignored); +1 after playing one more. Engine matches."
+  },
+  {
+    "key": "ILLUMINARYTUNNELSLINKEDCAVERNS|SUBTERRANEANNETWORK",
+    "verdict": "b",
+    "test": "statics.test.ts::48 Illuminary Tunnels - SUBTERRANEAN NETWORK",
+    "evidence": "Printed: while you have a character here, +1 L per other location you have. Char here + 2 other locations -> L+2; no char here -> no bonus. Engine matches."
+  },
+  {
+    "key": "JOHNSILVERGREEDYTREASURESEEKER|CHARTYOUROWNCOURSE",
+    "verdict": "b",
+    "test": "statics.test.ts::49 John Silver - CHART YOUR OWN COURSE",
+    "evidence": "Printed: per location you have, Resist +1 and +1 L. 2 locations -> L+2, Resist 2. Engine matches."
+  },
+  {
+    "key": "ROBINHOODSNEAKYSLEUTH|CLEVERPLAN",
+    "verdict": "b",
+    "test": "statics.test.ts::50 Robin Hood - Sneaky Sleuth - CLEVER PLAN",
+    "evidence": "Printed: +1 L per opposing damaged character. 2 damaged opposing (+1 undamaged, +1 own damaged) -> L+2. Engine matches."
+  },
+  {
+    "key": "TRITONCHAMPIONOFATLANTICA|IMPOSINGPRESENCE",
+    "verdict": "b",
+    "test": "statics.test.ts::51 Triton - Champion of Atlantica - IMPOSING PRESENCE",
+    "evidence": "Printed: opposing characters get -1 S per location you have. 2 locations -> opposing S4->2, own S unchanged. Engine matches."
+  },
+  {
+    "key": "THERETURNOFHERCULES|action#1",
+    "verdict": "b",
+    "test": "actions.test.ts::52/53 The Return of Hercules",
+    "evidence": "Printed: each player may reveal a character card from hand and play it for free. Both play, no ink spent. Engine matches."
+  },
+  {
+    "key": "THERETURNOFHERCULES|action#1@7-215",
+    "verdict": "b",
+    "test": "actions.test.ts::52/53 The Return of Hercules",
+    "evidence": "Same card (7-215 printing); same test, passes."
+  },
+  {
+    "key": "VINEPOD|REGENERATE",
+    "verdict": "b",
+    "test": "actions.test.ts::54 Vine Pod - REGENERATE",
+    "evidence": "Printed: {E},1 ink - banish chosen character of yours; may play a same-name character for free. Banished, same-name card played free, other card stays in hand, 1 ink spent. Engine matches."
+  },
+  {
+    "key": "WOODYBUZZLIGHTYEARBESTBUDDIES|ANDBEYOND",
+    "verdict": "b",
+    "test": "actions.test.ts::55/56 Woody & Buzz Lightyear - AND BEYOND!",
+    "evidence": "Printed: whenever this quests, may play a card with cost 2 or less for free. Cost 2 played free (0 ink spent); cost 3 never played. Engine matches."
+  },
+  {
+    "key": "WOODYBUZZLIGHTYEARBESTBUDDIES|ANDBEYOND@13-28",
+    "verdict": "b",
+    "test": "actions.test.ts::55/56 Woody & Buzz Lightyear - AND BEYOND!",
+    "evidence": "Same card (13-28 printing); same tests, pass."
+  },
+  {
+    "key": "SPROUTEXPERIMENT509|BOTANICALEVIL",
+    "verdict": "b",
+    "test": "actions.test.ts::57 Sprout - Experiment 509 - Botanical Evil",
+    "evidence": "Printed: may discard Alien character or location from hand; if you do, 2 damage to chosen character. Alien discarded -> 2 damage; no eligible card -> nothing. Engine matches."
+  },
+  {
+    "key": "WEDONTTALKABOUTBRUNO|action#1",
+    "verdict": "b",
+    "test": "actions.test.ts::58/59 We Don't Talk About Bruno",
+    "evidence": "Printed: return chosen character to its player hand, then that player discards at random. Opp hand 1 + discard 1 afterwards. Engine matches."
+  },
+  {
+    "key": "WEDONTTALKABOUTBRUNO|action#1@4-97",
+    "verdict": "b",
+    "test": "actions.test.ts::58/59 We Don't Talk About Bruno",
+    "evidence": "Same card (4-97 printing); same test, passes."
+  },
+  {
+    "key": "TADASHIHAMADABAYMAXINVENTOR|LETSGETBACKTOWORK",
+    "verdict": "b",
+    "test": "statics.test.ts::60/61 Tadashi Hamada - LET'S GET BACK TO WORK",
+    "evidence": "Printed: +1 S and +1 W per item you have. 2 own items (+1 opposing) -> S+2, W+2. Engine matches."
+  },
+  {
+    "key": "TADASHIHAMADABAYMAXINVENTOR|LETSGETBACKTOWORK#2",
+    "verdict": "b",
+    "test": "statics.test.ts::60/61 Tadashi Hamada - LET'S GET BACK TO WORK",
+    "evidence": "Same ability (#2 row); S and W both asserted, pass."
+  },
+  {
+    "key": "LISHANGNEWLYPROMOTED|IWONTLETYOUDOWN",
+    "verdict": "b",
+    "test": "statics.test.ts::62 Li Shang (Challenge) - I WON'T LET YOU DOWN",
+    "evidence": "Printed: can challenge ready characters. Li Shang challenges ready foe ok; other character refused. Engine matches."
+  },
+  {
+    "key": "MAXIMUSRELENTLESSSTALLION|NOESCAPE#2",
+    "verdict": "b",
+    "test": "statics.test.ts::63 Maximus - NO ESCAPE (#2: can challenge ready characters)",
+    "evidence": "Printed: if you discarded a card this turn, Challenger +2 and can challenge ready characters. Before discard: Challenger 0, ready challenge refused; after Desperate Plan discard: Challenger 2, challenge ok. Engine matches."
+  },
+  {
+    "key": "GRANDDUKEADVISORTOTHEKING|YESYOURMAJESTY",
+    "verdict": "b",
+    "test": "statics.test.ts::64 Grand Duke - YES, YOUR MAJESTY",
+    "evidence": "Printed: your Prince, Princess, King, Queen get +1 S. All four S+1, Knight unchanged. Engine matches."
+  },
+  {
+    "key": "KINGSSENSORCORE|SYMBOLOFROYALTY",
+    "verdict": "b",
+    "test": "statics.test.ts::65 King's Sensor Core - SYMBOL OF ROYALTY",
+    "evidence": "Printed: your Prince and King characters gain Resist +1. Prince/King Resist 1, Princess 0. Engine matches."
+  },
+  {
+    "key": "JUDYHOPPSALWAYSVIGILANT|GOTYOUNOW",
+    "verdict": "b",
+    "test": "statics.test.ts::66 Judy Hopps - Always Vigilant - GOT YOU NOW",
+    "evidence": "Printed: if you played another character this turn, may banish chosen character with 5 S or more. Another char first -> 5S banished; Judy first -> no effect; 4S not legal. Engine matches."
+  },
+  {
+    "key": "ANGELANIGHTWARRIOR|SHADOWPOWER",
+    "verdict": "b",
+    "test": "statics.test.ts::67 Angela - Night Warrior - SHADOW POWER",
+    "evidence": "Printed: may give chosen character Challenger +2 and Resist +2 until start of your next turn. Applied; still active during opponent turn; expired at own next turn. Engine matches."
+  },
+  {
+    "key": "FREDGIANTSIZED|ILIKEWHERETHISISHEADING",
+    "verdict": "b",
+    "test": "statics.test.ts::68 Fred - Giant-Sized - I LIKE WHERE THIS IS HEADING",
+    "evidence": "Printed: quest -> reveal until Floodborn, put in hand, shuffle rest into deck. Floodborn in hand, 3 others back in deck. Engine matches."
+  },
+  {
+    "key": "BOPEEPCARINGSHEPHERD|SOMEBODYDOSOMETHING",
+    "verdict": "b",
+    "test": "statics.test.ts::69 Bo Peep - Caring Shepherd - SOMEBODY DO SOMETHING!",
+    "evidence": "Printed: your characters named Woody gain Bodyguard. Woody has Bodyguard, other no; opposing challenge of other exerted char refused while exerted Woody exists. Engine matches."
+  },
+  {
+    "key": "THEMADRIGALFAMILYEVERYGENERATION|FAMILYBLESSINGS",
+    "verdict": "b",
+    "test": "statics.test.ts::70 The Madrigal Family - Every Generation - FAMILY BLESSINGS",
+    "evidence": "Printed: once during your turn, whenever you remove damage from your character, top card into inkwell facedown exerted. Opposing removal: no; first own removal: +1 ink facedown+exerted; second same turn: no. Engine matches."
+  }
+]

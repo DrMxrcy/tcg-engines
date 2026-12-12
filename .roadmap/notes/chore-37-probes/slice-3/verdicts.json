@@ -1,0 +1,428 @@
+[
+  {
+    "key": "ANGELSIRENSINGER|UNDERDOG",
+    "verdict": "b",
+    "test": "probe-cost.test.ts::probe37 UNDERDOG (first turn, not first player: 1 ink less) > Angel Siren Singer: P2 first turn pays cost-1; P1 first turn with cost-1 ink is refused",
+    "evidence": "Printed: UNDERDOG - first turn and not first player: pay 1 less. Engine: P2 on first turn plays with cost-1 ink, P1 with cost-1 ink refused (Not enough ink). App played it as the first player / outside the printed condition; engine does the printed thing."
+  },
+  {
+    "key": "BUZZSARM|MISSINGPIECE",
+    "verdict": "b",
+    "test": "probe-cost.test.ts::probe37 free/discounted play conditions > Buzz's Arm MISSING PIECE: free after Buzz Lightyear banished, not before",
+    "evidence": "Printed: if a character named Buzz Lightyear was banished this turn, play for free. Engine: refused at 0 ink before, free after a Buzz Lightyear is banished in a challenge. App could not set up the banish."
+  },
+  {
+    "key": "CALHOUNBATTLETESTED|TACTICALADVANTAGE",
+    "verdict": "b",
+    "test": "probe-choose.test.ts::probe37 'may choose and discard a card to X' (optional discard sequence) > Calhoun TACTICAL ADVANTAGE: discard + opposing character -3 S",
+    "evidence": "Printed: may choose and discard a card to give chosen opposing character -3 S. Engine: accept -> discard prompt then target prompt, fodder discarded, target strength -3. App answered the CHOOSE with a card the engine did not offer."
+  },
+  {
+    "key": "CHRISTOPHERROBINJOININGTHEFUN|UNDERDOG",
+    "verdict": "b",
+    "test": "probe-cost.test.ts::probe37 UNDERDOG (first turn, not first player: 1 ink less) > Christopher Robin Joining the Fun: P2 first turn pays cost-1; P1 first turn with cost-1 ink is refused",
+    "evidence": "Printed: UNDERDOG - first turn and not first player: pay 1 less. Engine: P2 on first turn plays with cost-1 ink, P1 with cost-1 ink refused (Not enough ink). App played it as the first player / outside the printed condition; engine does the printed thing."
+  },
+  {
+    "key": "DAVIDXANATOSSTEELCLANLEADER|MINORINCONVENIENCE",
+    "verdict": "b",
+    "test": "probe-choose.test.ts::probe37 'may choose and discard a card to X' (optional discard sequence) > David Xanatos MINOR INCONVENIENCE: discard + 2 damage to chosen character",
+    "evidence": "Printed: may choose and discard a card to deal 2 damage to chosen character. Engine: discard prompt then target prompt; 2 damage dealt. App answer to the CHOOSE did not match engine options."
+  },
+  {
+    "key": "HCTORRIVERAWORLDWIDESENSATION|BIGHIT#2",
+    "verdict": "b",
+    "test": "probe-choose.test.ts::probe37 Hector Rivera Worldwide Sensation BIG HIT > first sing each turn: look at top 3, may reveal a song to hand, rest to discard",
+    "evidence": "Printed: whenever he sings a song for the first time each turn, look at top 3, may reveal a song into hand, rest into discard. Engine: after singSong the pending look accepts a song among the top 3 via destinations (hand: song, discard: rest); quest variant also passes. App answered with the wrong shape (empty answer / cards not in the top 3)."
+  },
+  {
+    "key": "HCTORRIVERAWORLDWIDESENSATION|BIGHIT#2@14-232",
+    "verdict": "b",
+    "test": "probe-choose.test.ts::probe37 Hector Rivera Worldwide Sensation BIG HIT > first sing each turn: look at top 3, may reveal a song to hand, rest to discard",
+    "evidence": "Printed: whenever he sings a song for the first time each turn, look at top 3, may reveal a song into hand, rest into discard. Engine: after singSong the pending look accepts a song among the top 3 via destinations (hand: song, discard: rest); quest variant also passes. App answered with the wrong shape (empty answer / cards not in the top 3)."
+  },
+  {
+    "key": "HELGASINCLAIRNOBACKUPNEEDED|CRISISMANAGEMENT",
+    "verdict": "b",
+    "test": "probe-cost.test.ts::probe37 free/discounted play conditions > Helga CRISIS MANAGEMENT: 2 cards put into discard this turn -> 2 less; 1 card is not enough",
+    "evidence": "Printed: 2+ cards put into your discard this turn -> pay 2 less. Engine: cost-2 ink plays after 2 cards discarded, refused after only 1. App could not put 2 cards into discard (Not enough ink for its helper play)."
+  },
+  {
+    "key": "HIDDENTRAP|SNAP",
+    "verdict": "a",
+    "test": "probe-choose.test.ts::probe37 SNAP! / DESTROY! mode choice > Hidden Trap SNAP! mode 0: with an opposing item in play, 'Banish chosen item' can be chosen and banishes it",
+    "evidence": "ENGINE BUG at pin 7c66366eb (fixed in stack HEAD a95906d9b by 76504801d). Printed: {E}, Banish this item - Choose one: Banish chosen item / chosen opposing character -2 S. Expected: respondWithChoice(0) accepted (prompt lists mode 0 legal:true), item banished. Received at pin: success:false, FORCED_OR_BRANCH \"The selected branch is not legal; the only legal branch was resolved instead.\" (mode 1 resolved instead). Passes at stack HEAD."
+  },
+  {
+    "key": "I2I|keyword:Sing Together",
+    "verdict": "c",
+    "test": "probe-challenge-sing.test.ts::probe37 Sing Together > I2I Sing Together 9: total cost 9 sings it (draw 2, gain 2, readies singers, they can't quest); total 8 is refused",
+    "evidence": "Printed: Sing Together 9 - characters with total cost 9 or more may exert to sing it (CR 8.12). Total 8 refused is rule-correct; total 9 plays, both players draw 2/gain 2, both singers readied and cant-quest."
+  },
+  {
+    "key": "I2I|keyword:Sing Together@9-234",
+    "verdict": "c",
+    "test": "probe-challenge-sing.test.ts::probe37 Sing Together > I2I Sing Together 9: total cost 9 sings it (draw 2, gain 2, readies singers, they can't quest); total 8 is refused",
+    "evidence": "Printed: Sing Together 9 - characters with total cost 9 or more may exert to sing it (CR 8.12). Total 8 refused is rule-correct; total 9 plays, both players draw 2/gain 2, both singers readied and cant-quest."
+  },
+  {
+    "key": "INFRAPINKULTRASCANSPECS|DETECTINGEVIDENCE",
+    "verdict": "b",
+    "test": "probe-choose.test.ts::probe37 'may choose and discard a card to X' (optional discard sequence) > Infra-Pink Ultra Scan Specs DETECTING EVIDENCE: draw a card, then choose and discard a card",
+    "evidence": "Printed: draw a card, then choose and discard a card. Engine: draw then discard prompt, chosen card discarded. App CHOOSE mismatch."
+  },
+  {
+    "key": "JOHNSILVERVENGEFULPIRATE|DRAWNTOAFIGHT",
+    "verdict": "b",
+    "test": "probe-cost.test.ts::probe37 free/discounted play conditions > John Silver DRAWN TO A FIGHT: opposing character damaged this turn -> 2 less",
+    "evidence": "Printed: opposing character damaged this turn -> pay 2 less. Engine: refused before damage, plays at cost-2 after a challenge damages an opposing character. App could not afford the helper play."
+  },
+  {
+    "key": "JUDYHOPPSSNOWBALLPATROL|UNDERDOG",
+    "verdict": "b",
+    "test": "probe-cost.test.ts::probe37 UNDERDOG (first turn, not first player: 1 ink less) > Judy Hopps Snowball Patrol: P2 first turn pays cost-1; P1 first turn with cost-1 ink is refused",
+    "evidence": "Printed: UNDERDOG - first turn and not first player: pay 1 less. Engine: P2 on first turn plays with cost-1 ink, P1 with cost-1 ink refused (Not enough ink). App played it as the first player / outside the printed condition; engine does the printed thing."
+  },
+  {
+    "key": "LEFOUOPPORTUNISTICFLUNKY|ILEARNEDFROMTHEBEST",
+    "verdict": "b",
+    "test": "probe-cost.test.ts::probe37 free/discounted play conditions > LeFou I LEARNED FROM THE BEST: free on your turn after an opposing character banished in a challenge",
+    "evidence": "Printed: during your turn, free if an opposing character was banished in a challenge this turn. Engine: refused at 0 ink, free after banishing an opposing character in a challenge."
+  },
+  {
+    "key": "LILOCAUSINGANUPROAR|STOMPINTIME",
+    "verdict": "b",
+    "test": "probe-cost.test.ts::probe37 free/discounted play conditions > Lilo STOMPIN' TIME: free after 3 actions this turn, refused after 2",
+    "evidence": "Printed: if you've played 3+ actions this turn, play for free. Engine: free after 3 actions, refused (0 ink) after 2. App could not afford the 3 helper actions."
+  },
+  {
+    "key": "LILOCAUSINGANUPROAR|STOMPINTIME@8-217",
+    "verdict": "b",
+    "test": "probe-cost.test.ts::probe37 free/discounted play conditions > Lilo STOMPIN' TIME: free after 3 actions this turn, refused after 2",
+    "evidence": "Printed: if you've played 3+ actions this turn, play for free. Engine: free after 3 actions, refused (0 ink) after 2. App could not afford the 3 helper actions."
+  },
+  {
+    "key": "LIQUIDATORICEDOVER|UNDERDOG",
+    "verdict": "b",
+    "test": "probe-cost.test.ts::probe37 UNDERDOG (first turn, not first player: 1 ink less) > Liquidator Iced Over: P2 first turn pays cost-1; P1 first turn with cost-1 ink is refused",
+    "evidence": "Printed: UNDERDOG - first turn and not first player: pay 1 less. Engine: P2 on first turn plays with cost-1 ink, P1 with cost-1 ink refused (Not enough ink). App played it as the first player / outside the printed condition; engine does the printed thing."
+  },
+  {
+    "key": "LYLETIBERIUSROURKECRYSTALLIZEDCOMMANDER|PLANSCHANGED",
+    "verdict": "b",
+    "test": "probe-choose.test.ts::probe37 'may choose and discard a card to X' (optional discard sequence) > Lyle PLAN'S CHANGED: mill 2, may return an action card cost <= 4 from discard",
+    "evidence": "Printed: put top 2 into discard, then may return an action card with cost 4 or less from discard. Engine: mills 2, returns the cost-4 action, leaves the cost-5 action. App picked discard[0] which is not an eligible action."
+  },
+  {
+    "key": "MEGABOT|DESTROY",
+    "verdict": "b",
+    "test": "probe-choose.test.ts::probe37 SNAP! / DESTROY! mode choice > MegaBot DESTROY! mode 0: with an opposing item AND a damaged character in play, 'Banish chosen item' can be chosen and banishes it",
+    "evidence": "Printed: {E}, Banish this item - Choose one: Banish chosen item / Banish chosen damaged character. Engine (pin and HEAD): with item+damaged char both modes offered and mode 0 works; with only an item, mode 0 is forced (no prompt), so the app CHOOSE mode 0 had nothing to answer. Unlike Hidden Trap (same shape) MegaBot is not affected by the pin bug."
+  },
+  {
+    "key": "MILOTHATCHGETTINGHISHANDSDIRTY|SCHOLARSGAMBIT",
+    "verdict": "b",
+    "test": "probe-choose.test.ts::probe37 'may choose and discard a card to X' (optional discard sequence) > Milo SCHOLAR'S GAMBIT: discard + return chosen character to hand",
+    "evidence": "Printed: may choose and discard a card to return chosen character to their player's hand. Engine: discard then return; target in hand. App CHOOSE mismatch."
+  },
+  {
+    "key": "MILOTHATCHGETTINGHISHANDSDIRTY|SCHOLARSGAMBIT@12-82",
+    "verdict": "b",
+    "test": "probe-choose.test.ts::probe37 'may choose and discard a card to X' (optional discard sequence) > Milo SCHOLAR'S GAMBIT: discard + return chosen character to hand",
+    "evidence": "Printed: may choose and discard a card to return chosen character to their player's hand. Engine: discard then return; target in hand. App CHOOSE mismatch."
+  },
+  {
+    "key": "MINGLEEGIANTREDPANDA|PATHOFDESTRUCTION",
+    "verdict": "b",
+    "test": "probe-challenge-sing.test.ts::probe37 challenge triggers (CR 4.6.2: attacker dry+ready, defender exerted) > Ming Lee Giant Red Panda PATH OF DESTRUCTION: Temporary Shift over a DRY Ming Lee can challenge, then readies and can't quest",
+    "evidence": "Printed: whenever she challenges, ready her; she can't quest. Engine: shift over a dry base can challenge an exerted defender, then readies and has cant-quest; shifted over a drying base or vs a ready defender the challenge is refused (CR 4.6.2, 8.10.2-8.10.4). App board met neither precondition."
+  },
+  {
+    "key": "MINGLEEPROUDPARENT|FOLLOWTHEMUSIC",
+    "verdict": "b",
+    "test": "probe-cost.test.ts::probe37 free/discounted play conditions > Ming Lee Proud Parent FOLLOW THE MUSIC: song played this turn -> 1 less (no Mei Lee in play)",
+    "evidence": "Printed: if you played a song this turn, pay 1 less. Engine: plays at cost-1 after a song, refused at cost-1 without a song."
+  },
+  {
+    "key": "MULANREADYFORBATTLE|FIGHTINGSPIRIT",
+    "verdict": "b",
+    "test": "probe-cost.test.ts::probe37 free/discounted play conditions > Mulan FIGHTING SPIRIT: character with 5+ strength in play -> 1 less",
+    "evidence": "Printed: character in play with 5+ {S} -> pay 1 less. Engine: plays at cost-1 with a 5-strength character, refused with a 3-strength one."
+  },
+  {
+    "key": "NOTHINGWEWONTDO|keyword:Sing Together",
+    "verdict": "c",
+    "test": "probe-challenge-sing.test.ts::probe37 Sing Together > Nothing We Won't Do Sing Together 8: total 8 sings it and readies all your characters; total 7 is refused",
+    "evidence": "Printed: Sing Together 8 (CR 8.12): total 7 correctly refused; total 8 plays and readies, cant-quest + takes-no-damage-from-challenges applied."
+  },
+  {
+    "key": "PRIDELANDSPRIDEROCK|LIONHOME",
+    "verdict": "b",
+    "test": "probe-cost.test.ts::probe37 free/discounted play conditions > Pride Lands Pride Rock LION HOME: Prince here -> characters cost 1 less; non-Prince here -> no discount",
+    "evidence": "Printed: Prince or King character here -> pay 1 less to play characters. Engine: discount with a Prince at the location, none with a non-Prince; app had no Prince at the location and paying the location move cost."
+  },
+  {
+    "key": "PRINCEPHILLIPSWORDSMANOFTHEREALM|PRESSINGTHEADVANTAGE",
+    "verdict": "b",
+    "test": "probe-challenge-sing.test.ts::probe37 challenge triggers (CR 4.6.2: attacker dry+ready, defender exerted) > Prince Phillip PRESSING THE ADVANTAGE: ready after challenging a DAMAGED character, stays exerted vs undamaged; drying attacker / ready defender refused",
+    "evidence": "Printed: whenever he challenges a damaged character, ready after the challenge. Engine: readies after a damaged exerted defender, stays exerted vs undamaged; drying attacker / ready defender refused (CR 4.6.2). App board lacked a dry attacker or exerted defender."
+  },
+  {
+    "key": "RAPUNZELTOWERDEFENDER|THEFATESDESIGN",
+    "verdict": "b",
+    "test": "probe-choose.test.ts::probe37 'may choose and discard a card to X' (optional discard sequence) > Rapunzel THE FATES' DESIGN: discard, then return chosen character",
+    "evidence": "Printed: may discard a card; if you do, return chosen character. Engine: accept -> discarded + returned; decline -> nothing returned (second test). App CHOOSE mismatch."
+  },
+  {
+    "key": "SCARVICIOUSCHEATER|DADDYISNTHERETOSAVEYOU",
+    "verdict": "b",
+    "test": "probe-challenge-sing.test.ts::probe37 challenge triggers (CR 4.6.2: attacker dry+ready, defender exerted) > Scar DADDY ISN'T HERE: banishing a character in a challenge on your turn -> may ready, can't quest; READY defender refused even with Rush",
+    "evidence": "Printed: during your turn, when he banishes another character in a challenge, may ready; can't quest. Engine: banishes exerted defender, readies, cant-quest; READY defender refused even with Rush (CR 4.6.2: challenged character must be exerted). App challenged a ready defender."
+  },
+  {
+    "key": "SCROOGEMCDUCKSHUSHAGENT|BACKUPPLAN",
+    "verdict": "b",
+    "test": "probe-choose.test.ts::probe37 'may choose and discard a card to X' (optional discard sequence) > Scrooge McDuck S.H.U.S.H. Agent BACKUP PLAN: draw a card, then choose and discard a card",
+    "evidence": "Printed: draw a card, then choose and discard a card. Engine: drawn card to hand, chosen card discarded. App CHOOSE mismatch."
+  },
+  {
+    "key": "SPLATTERPHOENIXREJECTEDARTIST|UNDERDOG",
+    "verdict": "b",
+    "test": "probe-cost.test.ts::probe37 UNDERDOG (first turn, not first player: 1 ink less) > Splatter Phoenix Rejected Artist: P2 first turn pays cost-1; P1 first turn with cost-1 ink is refused",
+    "evidence": "Printed: UNDERDOG - first turn and not first player: pay 1 less. Engine: P2 on first turn plays with cost-1 ink, P1 with cost-1 ink refused (Not enough ink). App played it as the first player / outside the printed condition; engine does the printed thing."
+  },
+  {
+    "key": "TODCLEVERFOX|PROBLEMSOLVING",
+    "verdict": "b",
+    "test": "probe-choose.test.ts::probe37 'may choose and discard a card to X' (optional discard sequence) > Tod Clever Fox PROBLEM SOLVING: draw 2 cards, then choose and discard a card",
+    "evidence": "Printed: draw 2 cards, then choose and discard a card. Engine: both drawn, chosen one discarded, hand 2. App CHOOSE mismatch."
+  },
+  {
+    "key": "WHITERABBITLATEAGAIN|UNDERDOG",
+    "verdict": "b",
+    "test": "probe-cost.test.ts::probe37 UNDERDOG (first turn, not first player: 1 ink less) > White Rabbit Late Again: P2 first turn pays cost-1; P1 first turn with cost-1 ink is refused",
+    "evidence": "Printed: UNDERDOG - first turn and not first player: pay 1 less. Engine: P2 on first turn plays with cost-1 ink, P1 with cost-1 ink refused (Not enough ink). App played it as the first player / outside the printed condition; engine does the printed thing."
+  },
+  {
+    "key": "WINDUPFROGSIDSTOY|ADDEDTRACTION",
+    "verdict": "b",
+    "test": "probe-cost.test.ts::probe37 free/discounted play conditions > Wind-Up Frog ADDED TRACTION: own Toy banished this turn -> 2 less",
+    "evidence": "Printed: one of your Toy characters banished this turn -> pay 2 less. Engine: refused before, plays at cost-2 after own Toy banished."
+  },
+  {
+    "key": "WOODYHELPINGAFRIEND|HANGON",
+    "verdict": "b",
+    "test": "probe-choose.test.ts::probe37 'may choose and discard a card to X' (optional discard sequence) > Woody Helping a Friend HANG ON!: with another Toy in play, both modes (return from discard AND play for free)",
+    "evidence": "Printed: choose one (both with another Toy): return char cost<=2 from discard / play char cost<=2 free. Engine: both modes with another Toy; one mode (choiceIndex) without (second test). App CHOOSE yes mismatch."
+  },
+  {
+    "key": "WOODYJUNGLEGUIDE|LETSGETMOVIN",
+    "verdict": "b",
+    "test": "probe-choose.test.ts::probe37 'may choose and discard a card to X' (optional discard sequence) > Woody Jungle Guide LET'S GET MOVIN': quest -> draw, then may play a cost<=2 character for free",
+    "evidence": "Printed: on quest draw a card, then may play a character cost<=2 for free. Engine: draws and plays cheap character free. App CHOOSE mismatch."
+  },
+  {
+    "key": "DASHPARRVIOLETPARRSUPERSIBLINGS|INCREDIBLETACTICS",
+    "verdict": "b",
+    "test": "probe-under.test.ts::probe37 cards-under-self > Dash & Violet INCREDIBLE TACTICS: quest draws 1 card per card under; challenge draws 1 per card under",
+    "evidence": "Printed: whenever this character quests or challenges, draw a card for each card under them. Engine: quest with 3 under draws 3; challenge with 2 under draws 2; 0 under draws 0. App had no way to count cards under."
+  },
+  {
+    "key": "DASHPARRVIOLETPARRSUPERSIBLINGS|INCREDIBLETACTICS#2",
+    "verdict": "b",
+    "test": "probe-under.test.ts::probe37 cards-under-self > Dash & Violet INCREDIBLE TACTICS: quest draws 1 card per card under; challenge draws 1 per card under",
+    "evidence": "Printed: whenever this character quests or challenges, draw a card for each card under them. Engine: quest with 3 under draws 3; challenge with 2 under draws 2; 0 under draws 0. App had no way to count cards under."
+  },
+  {
+    "key": "DASHPARRVIOLETPARRSUPERSIBLINGS|INCREDIBLETACTICS#2@13-241",
+    "verdict": "b",
+    "test": "probe-under.test.ts::probe37 cards-under-self > Dash & Violet INCREDIBLE TACTICS: quest draws 1 card per card under; challenge draws 1 per card under",
+    "evidence": "Printed: whenever this character quests or challenges, draw a card for each card under them. Engine: quest with 3 under draws 3; challenge with 2 under draws 2; 0 under draws 0. App had no way to count cards under."
+  },
+  {
+    "key": "DASHPARRVIOLETPARRSUPERSIBLINGS|INCREDIBLETACTICS@13-241",
+    "verdict": "b",
+    "test": "probe-under.test.ts::probe37 cards-under-self > Dash & Violet INCREDIBLE TACTICS: quest draws 1 card per card under; challenge draws 1 per card under",
+    "evidence": "Printed: whenever this character quests or challenges, draw a card for each card under them. Engine: quest with 3 under draws 3; challenge with 2 under draws 2; 0 under draws 0. App had no way to count cards under."
+  },
+  {
+    "key": "GENIEMAGICALRESEARCHER|INCREASINGWISDOM",
+    "verdict": "b",
+    "test": "probe-under.test.ts::probe37 cards-under-self > Genie INCREASING WISDOM: +1 L per card under him (0 under = base lore)",
+    "evidence": "Printed: +1 L for each card under him. Engine: 3 under -> lore+3 (and quest gains it); 0 under -> base."
+  },
+  {
+    "key": "SCROOGEMCDUCKGHOSTLYEBENEZER|COUNTINGCOINS",
+    "verdict": "b",
+    "test": "probe-under.test.ts::probe37 cards-under-self > Scrooge McDuck Ghostly Ebenezer COUNTING COINS: +1 S and +1 W per card under him",
+    "evidence": "Printed: +1 S and +1 W for each card under him. Engine: 2 under -> +2 S and +2 W."
+  },
+  {
+    "key": "SCROOGEMCDUCKGHOSTLYEBENEZER|COUNTINGCOINS#2",
+    "verdict": "b",
+    "test": "probe-under.test.ts::probe37 cards-under-self > Scrooge McDuck Ghostly Ebenezer COUNTING COINS: +1 S and +1 W per card under him",
+    "evidence": "Printed: +1 S and +1 W for each card under him. Engine: 2 under -> +2 S and +2 W."
+  },
+  {
+    "key": "SCROOGESCOUNTINGHOUSEEBENEZERSOFFICE|static#1",
+    "verdict": "b",
+    "test": "probe-under.test.ts::probe37 cards-under-self > Scrooge's Counting House GOOD BUSINESS: +1 W and +1 L per card under this location",
+    "evidence": "Printed: location gets +1 W and +1 L for each card under it. Engine: 2 under -> W+2 and L+2."
+  },
+  {
+    "key": "SCROOGESCOUNTINGHOUSEEBENEZERSOFFICE|static#2",
+    "verdict": "b",
+    "test": "probe-under.test.ts::probe37 cards-under-self > Scrooge's Counting House GOOD BUSINESS: +1 W and +1 L per card under this location",
+    "evidence": "Printed: location gets +1 W and +1 L for each card under it. Engine: 2 under -> W+2 and L+2."
+  },
+  {
+    "key": "WRECKITRALPHRAGINGWRECKER|POWEREDUP",
+    "verdict": "b",
+    "test": "probe-under.test.ts::probe37 cards-under-self > Wreck-it Ralph POWERED UP: +1 S per card under him",
+    "evidence": "Printed: +1 S for each card under him. Engine: 3 under -> S+3."
+  },
+  {
+    "key": "BILLTHELIZARDCHIMNEYSWEEP|NOTHINGTOIT",
+    "verdict": "c",
+    "test": "probe-static.test.ts::probe37 conditional keyword grants (condition met and not met) > Bill the Lizard NOTHING TO IT: Evasive only while ANOTHER character in play has damage",
+    "evidence": "Printed: while another character in play has damage, gains Evasive. App bare board has no damaged character, so no Evasive is correct; engine grants Evasive when another character is damaged and not for his own damage."
+  },
+  {
+    "key": "GOPHERHUNNYCOOK|FORTIFYINGMEAL",
+    "verdict": "c",
+    "test": "probe-static.test.ts::probe37 conditional keyword grants (condition met and not met) > Gopher FORTIFYING MEAL: other Hunny characters get Resist +1 only during an opponent's turn while Gopher is exerted",
+    "evidence": "Printed: during an opponent's turn, while exerted, your other Hunny characters gain Resist +1. App bare board (ready / own turn) correctly shows no Resist; engine grants Resist only when exerted on opponent's turn."
+  },
+  {
+    "key": "LUMIERENIMBLECANDELABRA|QUICKSTEP",
+    "verdict": "c",
+    "test": "probe-static.test.ts::probe37 conditional keyword grants (condition met and not met) > Lumiere QUICK-STEP: Evasive only while you have an item card in your discard",
+    "evidence": "Printed: while you have an item card in your discard, gains Evasive. App bare board has empty discard so no Evasive is correct; engine grants it with an item in discard."
+  },
+  {
+    "key": "MIGUELRIVERASTREETMUSICIAN|SHARETHEMUSIC#2",
+    "verdict": "c",
+    "test": "probe-static.test.ts::probe37 conditional keyword grants (condition met and not met) > Miguel Rivera SHARE THE MUSIC (#2): +1 L and Singer 3 only while you have a song card in your discard",
+    "evidence": "Printed: while you have a song card in your discard, +1 L and Singer 3. App bare board has no song in discard so no Singer is correct; engine grants both with a song in discard, neither with only an action."
+  },
+  {
+    "key": "MIGUELRIVERASTREETMUSICIAN|SHARETHEMUSIC#2@14-224",
+    "verdict": "c",
+    "test": "probe-static.test.ts::probe37 conditional keyword grants (condition met and not met) > Miguel Rivera SHARE THE MUSIC (#2): +1 L and Singer 3 only while you have a song card in your discard",
+    "evidence": "Printed: while you have a song card in your discard, +1 L and Singer 3. App bare board has no song in discard so no Singer is correct; engine grants both with a song in discard, neither with only an action."
+  },
+  {
+    "key": "SULLEYPROTECTIVEMONSTER|RILEDUP",
+    "verdict": "c",
+    "test": "probe-static.test.ts::probe37 conditional keyword grants (condition met and not met) > Sulley RILED UP: Rush only while ALL cards in your inkwell are exerted",
+    "evidence": "Printed: while all cards in your inkwell are exerted, gains Rush. App bare board has no exerted inkwell so no Rush is correct; engine grants Rush only when every inkwell card is exerted."
+  },
+  {
+    "key": "FLYNNRIDERHISOWNBIGGESTFAN|ONELASTBIGSCORE",
+    "verdict": "b",
+    "test": "probe-static.test.ts::probe37 cards-in-hand modifiers > Flynn Rider ONE LAST, BIG SCORE: -1 L per card in opponents' hands",
+    "evidence": "Printed: -1 L for each card in your opponents' hands. Engine: 2 cards -> lore-2, 0 -> base."
+  },
+  {
+    "key": "JAFARKEEPEROFSECRETS|HIDDENWONDERS",
+    "verdict": "b",
+    "test": "probe-static.test.ts::probe37 cards-in-hand modifiers > Jafar HIDDEN WONDERS: +1 S per card in YOUR hand",
+    "evidence": "Printed: +1 S for each card in your hand. Engine: 3 in own hand (5 in opponent's) -> S+3."
+  },
+  {
+    "key": "MARSHMALLOWTERRIFYINGSNOWMAN|BEHEMOTH",
+    "verdict": "b",
+    "test": "probe-static.test.ts::probe37 cards-in-hand modifiers > Marshmallow BEHEMOTH: +1 S per card in YOUR hand",
+    "evidence": "Printed: +1 S for each card in your hand. Engine: 2 in own hand (4 in opponent's) -> S+2."
+  },
+  {
+    "key": "SISUEMBOLDENEDWARRIOR|SURGEOFPOWER",
+    "verdict": "b",
+    "test": "probe-static.test.ts::probe37 cards-in-hand modifiers > Sisu SURGE OF POWER: +1 S per card in OPPONENTS' hands",
+    "evidence": "Printed: +1 S for each card in opponents' hands. Engine: 3 in opponent's hand (4 in own) -> S+3."
+  },
+  {
+    "key": "MARIECAUGHTINTHEACT|ALITTLETREAT",
+    "verdict": "c",
+    "test": "probe-static.test.ts::probe37 ink drops > Marie A LITTLE TREAT: quest + opposing character damaged this turn -> 1 ink drop; no damage -> none",
+    "evidence": "Printed: whenever quests, if an opposing character took damage this turn, get 1 ink drop. App bare board has no damaged opposing character so inkDrops 0->0 is correct; engine gives 1 drop after a challenge damages an opposing character, 0 otherwise."
+  },
+  {
+    "key": "MARIECAUGHTINTHEACT|ALITTLETREAT@14-238",
+    "verdict": "c",
+    "test": "probe-static.test.ts::probe37 ink drops > Marie A LITTLE TREAT: quest + opposing character damaged this turn -> 1 ink drop; no damage -> none",
+    "evidence": "Printed: whenever quests, if an opposing character took damage this turn, get 1 ink drop. App bare board has no damaged opposing character so inkDrops 0->0 is correct; engine gives 1 drop after a challenge damages an opposing character, 0 otherwise."
+  },
+  {
+    "key": "MERLININKDROPTINKERER|WHATADISCOVERY#2",
+    "verdict": "c",
+    "test": "probe-static.test.ts::probe37 ink drops > Merlin WHAT A DISCOVERY! (#2): plain play -> 1 ink drop; Shift -> 2 ink drops",
+    "evidence": "Printed: get 1 ink drop; if you used Shift, 2 instead. App plain play correctly gives 1 (1->1 not the shift clause); engine gives 1 for plain play, 2 for Shift."
+  },
+  {
+    "key": "ARIELCOLLECTOROFODDITIES|PERSONALCOLLECTION",
+    "verdict": "b",
+    "test": "probe-static.test.ts::probe37 count-based lore > Ariel PERSONAL COLLECTION: +1 L per item with a different name you have in play (same-name copies count once)",
+    "evidence": "Printed: +1 L for each item with a different name you have in play. Engine: 2 same-name + 1 other item -> lore+2; none -> base."
+  },
+  {
+    "key": "WINNIETHEPOOHPIGLETHUNNYMAGES|MAGICALMIX",
+    "verdict": "b",
+    "test": "probe-static.test.ts::probe37 count-based lore > Winnie & Piglet MAGICAL MIX: +1 L per different ink type among characters you have in play",
+    "evidence": "Printed: +1 L for each different ink type of characters you have in play. Engine: alone (amethyst+sapphire) -> +2; adding ruby and steel -> +4; duplicate amethyst adds nothing."
+  },
+  {
+    "key": "ALADDINDOINGHISPART|CLEARITOUT",
+    "verdict": "b",
+    "test": "probe-misc.test.ts::probe37 misc > Aladdin CLEAR IT OUT: may pay 1 ink to banish chosen item (ink is spent); declining keeps the item",
+    "evidence": "Printed: when you play, may pay 1 ink to banish chosen item. Engine: accept -> item banished and the 1 ink spent; decline -> item stays, ink kept."
+  },
+  {
+    "key": "GOGOTOMAGODARTINGDYNAMO|STOPWHININGWOMANUP",
+    "verdict": "b",
+    "test": "probe-misc.test.ts::probe37 misc > Go Go Tomago STOP WHINING, WOMAN UP: pay 2 ink -> lore equal to damage on chosen opposing character; cannot pay -> no trigger",
+    "evidence": "Printed: when you play, may pay 2 ink to gain lore equal to damage on chosen opposing character. Engine: damage 3 -> 3 lore, 2 ink spent; with only the play cost, no trigger and 0 lore."
+  },
+  {
+    "key": "GRUMPYSKEPTICALKNIGHT|BOONOFRESILIENCE",
+    "verdict": "b",
+    "test": "probe-misc.test.ts::probe37 misc > Grumpy BOON OF RESILIENCE: your Knight at a location gains Resist +2; Knight not at a location does not",
+    "evidence": "Printed: while one of your Knight characters is at a location, that character gains Resist +2. Engine: Knight at location has Resist 2; Grumpy not at a location has none."
+  },
+  {
+    "key": "RUSSELLSENIORWILDERNESSEXPLORER|BASECAMP",
+    "verdict": "b",
+    "test": "probe-misc.test.ts::probe37 misc > Russell BASE CAMP: your characters at locations get +1 S (not those elsewhere)",
+    "evidence": "Printed: your characters at locations get +1 S. Engine: at location 3 (base 2), away 2."
+  },
+  {
+    "key": "SEEKINGTHEHALFCROWN|static#1",
+    "verdict": "b",
+    "test": "probe-cost.test.ts::probe37 free/discounted play conditions > Seeking the Half Crown: costs 1 less per Sorcerer you control, then draws 2",
+    "evidence": "Printed: pay 1 less per Sorcerer you have in play; draw 2. Engine: 2 Sorcerers -> plays at cost-2 and draws 2; 1 Sorcerer with cost-2 ink refused."
+  },
+  {
+    "key": "SAPPHIRECHROMICON|SAPPHIRELIGHT",
+    "verdict": "b",
+    "test": "probe-misc.test.ts::probe37 misc > Sapphire Chromicon SAPPHIRE LIGHT: exert, 2 ink, banish one of your items -> gain 2 lore",
+    "evidence": "Printed: {E}, 2 {I}, banish one of your items - gain 2 lore. Engine: exerts, spends 2 ink, banishes the item, +2 lore; with 1 ink refused and item stays."
+  },
+  {
+    "key": "BLESSEDBAGPIPES|MCDUCKHEIRLOOM",
+    "verdict": "b",
+    "test": "probe-under.test.ts::probe37 cards-under-self > Blessed Bagpipes MCDUCK HEIRLOOM: may put the top card of your deck facedown under a chosen Boost character",
+    "evidence": "Printed: when you play this item, may put top card of deck facedown under one of your characters or locations with Boost. Engine: top deck card ends under the chosen Boost character."
+  },
+  {
+    "key": "CHIEFBOGOCALLINGTHESHOTS|DEPUTIZE",
+    "verdict": "b",
+    "test": "probe-misc.test.ts::probe37 misc > Chief Bogo DEPUTIZE: your OTHER characters gain the Detective classification",
+    "evidence": "Printed: your other characters gain the Detective classification. Engine: own other character has Detective; Bogo himself and opposing characters do not."
+  },
+  {
+    "key": "FIXITFELIXJRNICELANDSTEWARD|BUILDINGTOGETHER",
+    "verdict": "b",
+    "test": "probe-misc.test.ts::probe37 misc > Fix-It Felix BUILDING TOGETHER: your locations get +2 W (opponent's do not)",
+    "evidence": "Printed: your locations get +2 W. Engine: own location W 3->5, opponent's stays 3, none without Felix."
+  }
+]

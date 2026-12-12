@@ -187,3 +187,50 @@ Every row is in exactly one group: bucket (app reason) plus effect shape parsed 
 ## Steps 2-4: probes
 
 426 rows in 6 slices (`chore-37-probes/slice-N/rows.json`), one engine test per row through the real move path; verdicts in `slice-N/verdicts.json`. Results below.
+
+## Results (steps 2-4)
+
+All 1,574 rows have exactly one verdict (`chore-37-probes/verdicts-all.json`). Probes ran on the stack HEAD `a95906d9b` (ink/app-stack-2026-12-11), which is the pin candidate; slice 3 also loaded the exact pin `7c66366eb` to compare.
+
+| bucket | (a) engine bug | (b) audit-harness gap | (c) correct behaviour | unprobed |
+| --- | ---: | ---: | ---: | ---: |
+| its condition is not met on the bare board | 0 | 145 | 60 | 1 |
+| no check for this effect yet | 1 | 357 | 0 | 0 |
+| the check does not build the board, target or trigger | 6 | 725 | 0 | 1 |
+| a computed amount or modifier | 1 | 113 | 0 | 0 |
+| a cost the check does not pay | 0 | 39 | 0 | 0 |
+| other | 2 | 41 | 2 | 0 |
+| waits on a choice the check does not make | 0 | 43 | 0 | 0 |
+| a move was refused | 1 | 33 | 3 | 0 |
+| **total** | **11** | **1496** | **65** | **2** |
+
+Of the (b) rows, 1148 rely on the card's existing move-driving engine test (step 1); the other 348 have a new probe test in their slice. The (c) rows are "condition not met on the bare board" or refused moves that the printed condition or CR requires; each (c) probe also shows the effect firing once the condition holds.
+
+### Engine bugs (a)
+
+| card | ability | group | item | failing probe |
+| --- | --- | --- | --- | --- |
+| Alma Madrigal - Family Matriarch | TO THE TABLE | no-check | search-deck | BUG-60 (ruling 2026-12-11 adds top-of-deck) | `chore-37-probes/slice-4/p5.test.ts::ALMAMADRIGALFAMILYMATRIARCH|TOTHETABLE: search for a Madrigal character, shuffle, put it on TOP of the deck (not in hand) (+3 more)` |
+| Chicha - Dedicated Mother | ONE ON THE WAY | not-built | trigger ink | BUG-87 | `chore-37-probes/slice-6/p6-ink-move-misc.test.ts::Chicha - Dedicated Mother (P2 challenge) / ONE ON THE WAY: your turn, when you put a card into your inkwell, if it's the second this turn, you may draw > second card put into the inkwell FROM PLAY by an effect (ink move, then All Funned Out): may draw 1` |
+| Closet Door Portal | WHO'S THERE? | not-built | look setup | BUG-86 | `chore-37-probes/slice-4/p3.test.ts::Closet Door Portal WHO'S THERE? > CLOSETDOORPORTAL|WHOSTHERE: a cost-7 card can't be played this way (+1 more)` |
+| Focused Search | action:scry | not-built | not-built other | BUG-84 | `chore-37-probes/slice-4/p1.test.ts::Focused Search > FOCUSEDSEARCH|action#1: a character NOT named Kevin must be refused (printed: 'a character card named Kevin or an item card') (+1 more)` |
+| Hidden Trap | SNAP! | refused | refused | BUG-31 (fixed on the stack, 76504801d) | `chore-37-probes/slice-3/probe-choose.test.ts::probe37 SNAP! / DESTROY! mode choice > Hidden Trap SNAP! mode 0: with an opposing item in play, 'Banish chosen item' can be chosen and banishes it` |
+| Isabela Madrigal - In the Moment | I'M TIRED OF PERFECT | not-built | trigger sing | BUG-66 | `chore-37-probes/slice-6/p5-combat-sing.test.ts::Isabela Madrigal - In the Moment / I'M TIRED OF PERFECT: whenever one of your characters sings a song, this character can't be challenged until the start of your next turn > after one of my characters sings, Isabela can't be challenged on the opponent's turn` |
+| Mickey Mouse - Musketeer Captain | MUSKETEERS UNITED | computed | computed other | BUG-81 | `chore-37-probes/slice-1/triggers-a.test.ts::triggers-a > MICKEYMOUSEMUSKETEERCAPTAIN|MUSKETEERSUNITED [may]: printed 'you MAY draw' -> a prompt is offered and declining draws nothing (CR 6.1.4)` |
+| Raya - Guidance Seeker | A GREATER PURPOSE | not-built | trigger ink | BUG-66 | `chore-37-probes/slice-6/p6-ink-move-misc.test.ts::Raya - Guidance Seeker / A GREATER PURPOSE: during your turn, whenever a card is put into your inkwell, gains Resist +1 until the start of your next turn > inking gives Resist +1; it is still there on the opponent's turn` |
+| Ursula's Lair - Eye of the Storm | SLIPPERY HALLS | not-built | not-built other | BUG-85 | `chore-37-probes/slice-4/p2.test.ts::Ursula's Lair SLIPPERY HALLS > URSULASLAIREYEOFTHESTORM|SLIPPERYHALLS: not triggered when banished by an effect (not in a challenge) (+1 more)` |
+| Wrong Lever! | action:choice | other | other | BUG-83 | `chore-37-probes/slice-2/c.test.ts::Wrong Lever! > probe: printed 'a Pull the Lever! card' - with TWO in my discard only ONE goes to the bottom` |
+| Wrong Lever! | action:choice | other | other | BUG-83 | `chore-37-probes/slice-2/c.test.ts::Wrong Lever! > probe: printed 'a Pull the Lever! card' - with TWO in my discard only ONE goes to the bottom` |
+
+New items filed: BUG-83 (Wrong Lever!), BUG-84 (Focused Search), BUG-85 (Ursula's Lair - Eye of the Storm), BUG-86 (Closet Door Portal), BUG-87 (inking from play not counted). Existing items confirmed: BUG-31 (fixed on the stack; the app pin still has it), BUG-60, BUG-66, BUG-81.
+
+### Unprobed
+
+- Donald Duck - Pie Slinger (Magical Places 2026), HUMBLE PIE: printing MP-2026-2 is absent from the engine catalog at this pin (no card file, no canonical-cards entry), so it cannot be probed; base 5-107 HUMBLE PIE: shifted -> opp -2 lore, not shifted -> +0 (existing test + this one)
+- Stitch - Rock Star (Magical Places 2026), ADORING FANS: No engine card for printing MP-2026-3 (rg MP-2026 finds nothing in submodules/lorcana); cannot play that printing. Same-text base card 001/023 passes (cost<=2 play -> exert -> draw), so no engine bug in the ability itself.
+
+Both are Magical Places 2026 promo printings with no engine card file. Their base printing (same text) passes its probe. This is a promo-support question for the app's printing map, listed in the app handoff note.
+
+### Notes for the app (audit-harness gaps)
+
+See `.roadmap/notes/2026-12-11-chore-37-app-handoff.md`.
