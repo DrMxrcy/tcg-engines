@@ -281,7 +281,12 @@ export class MatchRuntime {
 
     if (this.gameEventListeners.length > 0) {
       for (const listener of [...this.gameEventListeners]) {
-        listener(publishedGameEvents, this.state);
+        try {
+          listener(publishedGameEvents, this.state);
+        } catch (error) {
+          // An observer must never break the match: the command is already applied.
+          logger.warn("game event listener threw: {error}", { error: String(error) });
+        }
       }
     }
 
@@ -302,7 +307,8 @@ export class MatchRuntime {
    * Observe every successful command: its published game events, in order, and
    * the state after it. Every command processed by this runtime is seen,
    * including the ones a server issues on its own (automatic bag resolution).
-   * Listeners run synchronously and must not change the match. Returns an
+   * Listeners run synchronously and must not change the match; one that throws
+   * is logged and skipped, the command stands. Returns an
    * unsubscribe function.
    */
   onGameEvents(

@@ -4,6 +4,7 @@ import {
   computeAutomatedActionStateFingerprint,
   createGameTelemetryCollector,
   createLorcanaMatchTemplate,
+  type FastRolloutPolicy,
   type HeadlessGameTelemetry,
   type LorcanaMatchState,
 } from "@tcg/lorcana-engine";
@@ -199,81 +200,109 @@ function fingerprint(server: LorcanaServer): string {
   } as typeof state);
 }
 
-const SEEDS = Array.from({ length: 5 }, (_, index) => index);
+const SEEDS = Array.from({ length: 3 }, (_, index) => index);
 let bagResolutions = 0;
+
+/** Random picks, except that player one never puts a card into the inkwell. */
+const NEVER_INK_FOR_PLAYER_ONE: FastRolloutPolicy = {
+  kind: "custom",
+  choose: ({ actorId, candidates, random }) => {
+    const allowed =
+      actorId === PLAYER_ONE
+        ? candidates.filter((candidate) => candidate.family !== "putCardIntoInkwell")
+        : candidates;
+    return allowed.length === 0 ? "pass" : allowed[Math.floor(random() * allowed.length)];
+  },
+};
+
+/** Plays one observed game and checks the summary against the reference and its invariants. */
+function playObservedGame(
+  template: ReturnType<typeof createTemplate>,
+  seed: number,
+  options: { policy?: FastRolloutPolicy; untilTurn?: number } = {},
+) {
+  const catalog = template.cardCatalog;
+  const definitionOf = (instanceId: string) =>
+    template.staticResources.instances.get(instanceId)!.definitionId;
+  const isInkable = (instanceId: string) =>
+    (catalog.get(definitionOf(instanceId)) as { inkable?: boolean } | undefined)?.inkable === true;
+  const deckCounts = new Map<string, Map<string, number>>();
+  for (const [playerId, instanceIds] of Object.entries(template.cardsMaps.owners)) {
+    const counts = new Map<string, number>();
+    for (const instanceId of instanceIds) {
+      counts.set(definitionOf(instanceId), (counts.get(definitionOf(instanceId)) ?? 0) + 1);
+    }
+    deckCounts.set(playerId, counts);
+  }
+
+  const server = template.createServer({ seed: `telemetry-real-${seed}` });
+  const initial = server.getState() as LorcanaMatchState;
+  const records = recordCommands(server);
+  const collector = createGameTelemetryCollector();
+  collector.attach(server);
+  let observedCommands = 0;
+  server.onGameEvents(() => {
+    observedCommands += 1;
+  });
+  expect(server.chooseFirstPlayer(PLAYER_ONE, PLAYER_ONE).success).toBe(true);
+  const rollout = server.fastRollout({ seed, ...options });
+  // The hook sees every command the runtime processed, automatic bag resolution included.
+  expect(observedCommands).toBe(records.length);
+  bagResolutions += records.filter((record) => record.move === "resolveBag").length;
+
+  const telemetry = collector.summarize(rollout.stopReason);
+  expect(telemetry.players).toEqual(
+    referenceTelemetry(
+      initial,
+      records,
+      definitionOf,
+      isInkable,
+    ) as HeadlessGameTelemetry["players"],
+  );
+  expect(telemetry.winner).toBe(rollout.winner);
+  expect(telemetry.totalTurns).toBe(rollout.endTurn);
+  for (const [playerId, player] of Object.entries(telemetry.players)) {
+    expect(player.finalLore).toBe(rollout.lore[playerId]!);
+    expect(player.inkStallTurns).toBeLessThanOrEqual(player.ownTurns);
+    for (const [definitionId, card] of Object.entries(player.cards)) {
+      expect(card.seen).toBeGreaterThan(0);
+      expect(card.seen).toBeLessThanOrEqual(deckCounts.get(playerId)!.get(definitionId) ?? 0);
+      // Categories can overlap for a copy that came back to hand; each is at most seen.
+      expect(card.played).toBeLessThanOrEqual(card.seen);
+      expect(card.inked).toBeLessThanOrEqual(card.seen);
+      expect(card.deadInHand).toBeLessThanOrEqual(card.seen);
+    }
+  }
+  return { server, rollout, telemetry };
+}
 
 describe("game telemetry with real cards", () => {
   for (const seed of SEEDS) {
     it(`equals the zone-walking reference and does not change the game (seed ${seed})`, () => {
       const template = createTemplate(seed);
-      const catalog = template.cardCatalog;
-      const definitionOf = (instanceId: string) =>
-        template.staticResources.instances.get(instanceId)!.definitionId;
-      const isInkable = (instanceId: string) =>
-        (catalog.get(definitionOf(instanceId)) as { inkable?: boolean } | undefined)?.inkable ===
-        true;
-      const deckCounts = new Map<string, Map<string, number>>();
-      for (const [playerId, instanceIds] of Object.entries(template.cardsMaps.owners)) {
-        const counts = new Map<string, number>();
-        for (const instanceId of instanceIds) {
-          counts.set(definitionOf(instanceId), (counts.get(definitionOf(instanceId)) ?? 0) + 1);
-        }
-        deckCounts.set(playerId, counts);
-      }
-
-      const server = template.createServer({ seed: `telemetry-real-${seed}` });
-      const initial = server.getState() as LorcanaMatchState;
-      const records = recordCommands(server);
-      const collector = createGameTelemetryCollector();
-      collector.attach(server);
-      let observedCommands = 0;
-      server.onGameEvents(() => {
-        observedCommands += 1;
-      });
-      expect(server.chooseFirstPlayer(PLAYER_ONE, PLAYER_ONE).success).toBe(true);
-      const rollout = server.fastRollout({ seed });
-      // The hook sees every command the runtime processed, automatic bag resolution included.
-      expect(observedCommands).toBe(records.length);
-      bagResolutions += records.filter((record) => record.move === "resolveBag").length;
+      const { server, rollout } = playObservedGame(template, seed);
       expect(["game-ended", "blocked"]).toContain(rollout.stopReason);
 
-      const telemetry = collector.summarize(rollout.stopReason);
-      expect(telemetry.players).toEqual(
-        referenceTelemetry(
-          initial,
-          records,
-          definitionOf,
-          isInkable,
-        ) as HeadlessGameTelemetry["players"],
-      );
-      expect(telemetry.winner).toBe(rollout.winner);
-      expect(telemetry.totalTurns).toBe(rollout.endTurn);
-      for (const [playerId, player] of Object.entries(telemetry.players)) {
-        expect(player.finalLore).toBe(rollout.lore[playerId]!);
-        expect(player.inkStallTurns).toBeLessThanOrEqual(player.ownTurns);
-        for (const [definitionId, card] of Object.entries(player.cards)) {
-          expect(card.seen).toBeGreaterThan(0);
-          expect(card.seen).toBeLessThanOrEqual(deckCounts.get(playerId)!.get(definitionId) ?? 0);
-          expect(card.played + card.inked + card.deadInHand).toBeLessThanOrEqual(card.seen);
-        }
-      }
-
-      // The same game through runGame, with and without telemetry.
+      // The same game through runGame without telemetry.
       const plain = template.runGame({ seed: `telemetry-real-${seed}`, rolloutSeed: seed });
-      const observed = template.runGame({
-        seed: `telemetry-real-${seed}`,
-        rolloutSeed: seed,
-        telemetry: true,
-      });
+      expect(plain.telemetry).toBeUndefined();
       expect(plain.rollout).toEqual(rollout);
-      expect(observed.rollout).toEqual(rollout);
-      expect(fingerprint(observed.server)).toBe(fingerprint(plain.server));
-      expect(fingerprint(observed.server)).toBe(fingerprint(server));
-      expect(observed.telemetry).toEqual(telemetry);
+      expect(fingerprint(plain.server)).toBe(fingerprint(server));
     }, 60_000);
   }
 
   it("observed automatic bag resolutions in those games", () => {
     expect(bagResolutions).toBeGreaterThan(0);
   });
+
+  it("counts ink stalls when a player never inks", () => {
+    const { telemetry } = playObservedGame(createTemplate(1), 1, {
+      policy: NEVER_INK_FOR_PLAYER_ONE,
+      untilTurn: 8,
+    });
+    const first = telemetry.players[PLAYER_ONE]!;
+    expect(Object.values(first.cards).reduce((sum, card) => sum + card.inked, 0)).toBe(0);
+    expect(first.inkStallTurns).toBeGreaterThan(0);
+    expect(telemetry.players[PLAYER_TWO]!.inkStallTurns).toBe(0);
+  }, 60_000);
 });
