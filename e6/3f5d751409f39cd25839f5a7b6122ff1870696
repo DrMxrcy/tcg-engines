@@ -1,0 +1,30 @@
+ROADMAP.md
+  s_974bba26ab7d92::t_dcbd15530459fd 73,76
+.roadmap/plans/058-lorcana-honey-lemon-chemical-genius-makes-the-opponent-discard-without-paying-the-printed-2-ink-006-074-p2-011.md
+  s_974bba26ab7d92::t_bea2ce05795335 54-55
+  s_974bba26ab7d92::t_ef3424aa58377d 6,28-29
+  s_974bba26ab7d92::t_f4d3b0fe085fb5 59-62
+  s_974bba26ab7d92::t_dcbd15530459fd 56-57
+  s_974bba26ab7d92::t_29ead87f3750bf 50-53
+  s_974bba26ab7d92::t_9cb808f7af90b9 30-31
+  s_974bba26ab7d92::t_402dece71153b6 14-16,19-20,25
+  s_974bba26ab7d92::t_3c9044056a727f 32-33
+.roadmap/config.json
+  s_974bba26ab7d92::t_ef3424aa58377d 756
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e63f5d751409f39cd25839f5a7b6122ff1870696",
+  "prompts": {},
+  "sessions": {
+    "s_974bba26ab7d92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d62bc4a-e629-4e66-b92e-e28a60805a0d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
