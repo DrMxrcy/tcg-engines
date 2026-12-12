@@ -487,12 +487,19 @@ function evaluateTurnMetricCondition(
       );
       break;
 
-    case "cards-inked":
+    case "cards-inked": {
+      // "Cards you've put into your inkwell": a card goes to its owner's inkwell,
+      // so cards put into an opponent's inkwell (e.g. Let It Go) are not counted.
+      const getCardOwner = ctx.framework.zones.getCardOwner;
+      const cardsPutIntoInkwell = ctx.G.turnMetadata?.cardsPutIntoInkwellThisTurn;
       value =
-        ctx.G.turnMetadata?.cardsPutIntoInkwellThisTurn?.length ??
+        (cardsPutIntoInkwell && getCardOwner
+          ? cardsPutIntoInkwell.filter((cardId) => getCardOwner(cardId) === controllerId).length
+          : cardsPutIntoInkwell?.length) ??
         ctx.G.turnMetadata?.inkedThisTurn?.length ??
         0;
       break;
+    }
 
     case "challenges-by-player":
       value = resolveScopedPlayerCount(
