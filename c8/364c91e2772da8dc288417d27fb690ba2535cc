@@ -1,0 +1,32 @@
+.roadmap/config.json
+  s_974bba26ab7d92::t_7515b795e99ab4 756
+ROADMAP.md
+  s_974bba26ab7d92::t_160b9d5cc6c2ad 64
+  s_974bba26ab7d92::t_27ca940d22f443 46
+.roadmap/plans/051-lorcana-marshmallow-cranky-climber-s-ready-only-1-character-limit-counts-and-blocks-items.md
+  s_974bba26ab7d92::t_6134131dcf51be 14-16,19-20,25
+  s_974bba26ab7d92::t_cd26d08e53408e 30-31
+  s_974bba26ab7d92::t_f9fa4e25efb3c8 50-51
+  s_974bba26ab7d92::t_e8cef38449f4bf 59-62
+  s_974bba26ab7d92::t_2f6081ac5f0f7a 52-53
+  s_974bba26ab7d92::t_7515b795e99ab4 6,28-29
+  s_974bba26ab7d92::t_160b9d5cc6c2ad 56-57
+  s_974bba26ab7d92::t_27ca940d22f443 54-55
+  s_974bba26ab7d92::t_ea3540930ab871 32-33
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c8364c91e2772da8dc288417d27fb690ba2535cc",
+  "prompts": {},
+  "sessions": {
+    "s_974bba26ab7d92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d62bc4a-e629-4e66-b92e-e28a60805a0d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
