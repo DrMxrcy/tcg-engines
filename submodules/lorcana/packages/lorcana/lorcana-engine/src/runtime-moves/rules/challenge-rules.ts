@@ -381,7 +381,12 @@ function cantBeChallenged(
     return false;
   }
 
+  // Player-wide "can't be challenged" comes from "Your characters can't be challenged"
+  // (Restoring Atlantis, CR 6.4.2.1); it never covers the player's locations.
+  const defenderDef = getCardDefinition(ctx, cardId);
   if (
+    defenderDef &&
+    isCharacterCard(defenderDef) &&
     hasTemporaryPlayerRestriction(
       ctx.G.temporaryPlayerRestrictions,
       ownerId,
