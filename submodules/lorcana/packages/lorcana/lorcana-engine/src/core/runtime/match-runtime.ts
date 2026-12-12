@@ -156,6 +156,9 @@ export class MatchRuntime {
   private runtimeCardCache = createStateScopedValueCache<unknown>({
     label: "runtime-card-derived",
   });
+  private gameEventListeners: Array<
+    (events: readonly PublishedGameEvent[], state: MatchState) => void
+  > = [];
 
   constructor(config: MatchRuntimeConfig, init: MatchRuntimeInit) {
     this.config = config;
@@ -276,6 +279,12 @@ export class MatchRuntime {
       this.gameEndResult = execResult.gameEndResult;
     }
 
+    if (this.gameEventListeners.length > 0) {
+      for (const listener of [...this.gameEventListeners]) {
+        listener(publishedGameEvents, this.state);
+      }
+    }
+
     return {
       success: true,
       stateID: execResult.result.stateID,
@@ -286,6 +295,22 @@ export class MatchRuntime {
       gameEvents: publishedGameEvents,
       processedCommand: command,
       animations: [],
+    };
+  }
+
+  /**
+   * Observe every successful command: its published game events, in order, and
+   * the state after it. Every command processed by this runtime is seen,
+   * including the ones a server issues on its own (automatic bag resolution).
+   * Listeners run synchronously and must not change the match. Returns an
+   * unsubscribe function.
+   */
+  onGameEvents(
+    listener: (events: readonly PublishedGameEvent[], state: MatchState) => void,
+  ): () => void {
+    this.gameEventListeners.push(listener);
+    return () => {
+      this.gameEventListeners = this.gameEventListeners.filter((entry) => entry !== listener);
     };
   }
 

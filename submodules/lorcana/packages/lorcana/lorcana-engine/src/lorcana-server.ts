@@ -14,6 +14,7 @@ import {
   type MatchStaticResources,
   type Player,
   type PlayerId,
+  type PublishedGameEvent,
   ServerEngine,
   type ServerEngineConfig,
   createCardsMapsFromStaticResources,
@@ -213,6 +214,18 @@ export class LorcanaServer extends LorcanaEngineBase {
 
   onStateUpdate(handler: (stateID: number) => void): () => void {
     return this.engine.onStateUpdate(handler);
+  }
+
+  /**
+   * Observe every successful command's published game events and the state
+   * after it (including automatic bag resolution). Opt-in; returns an
+   * unsubscribe function. See `createGameTelemetryCollector`.
+   */
+  onGameEvents(
+    listener: (events: readonly PublishedGameEvent[], state: LorcanaMatchState) => void,
+  ): () => void {
+    type RuntimeListener = Parameters<ReturnType<ServerEngine["getRuntime"]>["onGameEvents"]>[0];
+    return this.engine.getRuntime().onGameEvents(listener as unknown as RuntimeListener);
   }
 
   getRuntime() {
