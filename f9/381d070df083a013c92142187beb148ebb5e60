@@ -1,0 +1,41 @@
+.roadmap/plans/063-lorcana-declining-prophetic-vision-s-free-play-still-bottoms-the-card-and-swaps-lore-013-137.md
+  s_974bba26ab7d92::t_13ea7049e8b5f9 57-58
+  s_974bba26ab7d92::t_1cd1dd060ca983 14-16,19-20,25
+  s_974bba26ab7d92::t_8111e427eb2bbb 51-52
+  s_974bba26ab7d92::t_00d4da7ebdf4f2 53-54
+  s_974bba26ab7d92::t_89b2fda48389d0 60-63
+  s_974bba26ab7d92::t_d27f9f175907bb 32-33
+  s_974bba26ab7d92::t_fce0787d9d8fdb 55-56
+  s_974bba26ab7d92::t_26a493a8dadf0d 6,28-31
+.roadmap/plans/062-lorcana-kenai-protective-brother-only-readies-the-chosen-character-if-damage-was-removed-007-030.md
+  s_974bba26ab7d92::t_3ad48058a504b0 6,28-29
+  s_974bba26ab7d92::t_8a943ffbb2cf29 55-56
+  s_974bba26ab7d92::t_17433e79e60167 53-54
+  s_974bba26ab7d92::t_2e78728a3a5866 60-63
+  s_974bba26ab7d92::t_38a32753ed5c51 32-33,58
+  s_974bba26ab7d92::t_b50ad829e066a9 14-16,19-20,25
+  s_974bba26ab7d92::t_8049458834d275 30-31
+  s_974bba26ab7d92::t_4d9253ced7e0e9 51-52
+  s_974bba26ab7d92::t_95aa07733502d8 57
+.roadmap/config.json
+  s_974bba26ab7d92::t_3ad48058a504b0 826
+ROADMAP.md
+  s_974bba26ab7d92::t_13ea7049e8b5f9 22,30
+  s_974bba26ab7d92::t_c42c8dca9de3e9 29
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f9381d070df083a013c92142187beb148ebb5e60",
+  "prompts": {},
+  "sessions": {
+    "s_974bba26ab7d92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d62bc4a-e629-4e66-b92e-e28a60805a0d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
