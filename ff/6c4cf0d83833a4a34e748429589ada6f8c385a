@@ -1,0 +1,19 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/013/items/071-magical-hunny-staff.test.ts
+  s_974bba26ab7d92::t_f070141691c28b 35-58
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ff6c4cf0d83833a4a34e748429589ada6f8c385a",
+  "prompts": {},
+  "sessions": {
+    "s_974bba26ab7d92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d62bc4a-e629-4e66-b92e-e28a60805a0d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
