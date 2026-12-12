@@ -11,7 +11,7 @@ import type { CharacterCard, LorcanaCard, LocationCard } from "@tcg/lorcana-type
 import { isCharacterCard, isLocationCard } from "@tcg/lorcana-types";
 import { getTotalKeyword, hasKeyword } from "../../card-utils";
 import { projectLorcanaCardDerived } from "../../projection/card-derived";
-import { createProjectionState } from "../../rules/derived-state";
+import { createProjectionState, getEffectiveStrength } from "../../rules/derived-state";
 import { resolveCandidateTargets } from "../../targeting/runtime";
 import { isCardInPlayZone } from "../../operations/zones";
 import { staticAbilityStateFromCtx } from "../../operations/static-context";
@@ -404,6 +404,14 @@ function cantBeChallenged(
       cardId,
       attackerId,
       getDefinitionByInstanceId: (instanceId) => getCardDefinition(ctx, instanceId),
+      getAttackerStrength: (instanceId) =>
+        getEffectiveStrength(
+          getCardDefinition(ctx, instanceId),
+          createProjectionState(ctx.framework.state, ctx.G),
+          instanceId,
+          (defId) => getCardDefinition(ctx, defId),
+          getOrBuildMoveRegistry(ctx),
+        ),
     })
   ) {
     return true;

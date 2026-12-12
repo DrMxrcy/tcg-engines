@@ -1916,6 +1916,88 @@ describe("automated actions", () => {
     });
   });
 
+  it("filters challenge candidates by the attacker's current strength against strength challenger filters", () => {
+    const strengthFilteredDefender = createMockCharacter({
+      id: "strength-filter-defender",
+      name: "Strength Filter Defender",
+      cost: 4,
+      strength: 1,
+      willpower: 1,
+      lore: 3,
+      abilities: [
+        {
+          effect: {
+            restriction: "cant-be-challenged",
+            target: "SELF",
+            type: "restriction",
+            challengerFilter: { type: "strength-comparison", operator: "gte", value: 2 },
+          },
+          id: "strength-filter-defender-1",
+          name: "REPUTATION",
+          text: "REPUTATION This character can't be challenged by characters with 2 {S} or more.",
+          type: "static",
+        },
+      ],
+    });
+    const buffedAttacker = createMockCharacter({
+      id: "strength-filter-buffed-attacker",
+      name: "Buffed Attacker",
+      cost: 2,
+      strength: 1,
+      willpower: 5,
+      abilities: [
+        {
+          effect: { modifier: 2, stat: "strength", target: "SELF", type: "modify-stat" },
+          id: "strength-filter-buffed-attacker-1",
+          name: "BUFF",
+          text: "BUFF This character gets +2 {S}.",
+          type: "static",
+        },
+      ],
+    });
+    const reducedAttacker = createMockCharacter({
+      id: "strength-filter-reduced-attacker",
+      name: "Reduced Attacker",
+      cost: 2,
+      strength: 4,
+      willpower: 5,
+      abilities: [
+        {
+          effect: { modifier: -3, stat: "strength", target: "SELF", type: "modify-stat" },
+          id: "strength-filter-reduced-attacker-1",
+          name: "DEBUFF",
+          text: "DEBUFF This character gets -3 {S}.",
+          type: "static",
+        },
+      ],
+    });
+    const engine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        play: [
+          { card: buffedAttacker, isDrying: false },
+          { card: reducedAttacker, isDrying: false },
+        ],
+        deck: 1,
+      },
+      {
+        play: [{ card: strengthFilteredDefender, exerted: true, isDrying: false }],
+        deck: 1,
+      },
+    );
+
+    expect(engine.asPlayerOne().getCardStrength(buffedAttacker)).toBe(3);
+    expect(engine.asPlayerOne().getCardStrength(reducedAttacker)).toBe(1);
+
+    const challengeAttackers = engine
+      .asPlayerOne()
+      .enumerateAutomatedActions()
+      .candidates.filter((candidate) => candidate.family === "challenge")
+      .map((candidate) => (candidate as { attackerId?: CardInstanceId }).attackerId);
+
+    expect(challengeAttackers).toContain(engine.asPlayerOne().getCard(reducedAttacker).id);
+    expect(challengeAttackers).not.toContain(engine.asPlayerOne().getCard(buffedAttacker).id);
+  });
+
   it("enumerates move-to-location candidates", () => {
     const character = createMockCharacter({
       id: "location-mover",

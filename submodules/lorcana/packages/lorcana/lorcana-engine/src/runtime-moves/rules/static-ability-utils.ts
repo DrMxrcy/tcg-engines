@@ -1042,8 +1042,14 @@ export function hasStaticChallengerFilteredRestriction(args: {
   cardId: CardInstanceId;
   attackerId?: CardInstanceId;
   getDefinitionByInstanceId: (cardId: CardInstanceId) => LorcanaCardDefinition | undefined;
+  /**
+   * Current (modified) strength of the attacker. Strength filters such as
+   * "characters with 2 {S} or more" read the current value (CR 6.6.1.1), not
+   * the printed one; falls back to printed strength when not provided.
+   */
+  getAttackerStrength?: (attackerId: CardInstanceId) => number;
 }): boolean {
-  const { state, cardId, attackerId, getDefinitionByInstanceId } = args;
+  const { state, cardId, attackerId, getDefinitionByInstanceId, getAttackerStrength } = args;
   if (!isCardInPlay(state, cardId) || !getDefinitionByInstanceId) {
     return false;
   }
@@ -1057,7 +1063,9 @@ export function hasStaticChallengerFilteredRestriction(args: {
     attackerDefinition &&
     attackerDefinition.cardType === "character" &&
     typeof attackerDefinition.strength === "number"
-      ? attackerDefinition.strength
+      ? attackerId && getAttackerStrength
+        ? getAttackerStrength(attackerId)
+        : attackerDefinition.strength
       : undefined;
   const attackerDamage =
     typeof attackerId === "string"
