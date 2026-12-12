@@ -3,14 +3,8 @@ id: 64
 title: Lorcana: King Candy - Royal Racer lets the opponent decline the banish they must make (007-020)
 type: bug
 version: 0.1.2
-status: active
+status: done
 created: 2026-12-09
-claim_stage: fixing
-claim_updated: 2026-12-12
-claim_owner: DrMxrcy
-claim_refreshed: 2026-12-12T17:06:40Z
-claim_token: fd3c06f3a2a92580
-claim_rev: 6de59de1c203827edc1bc6faa1bc6184cd126a5f
 ---
 
 # 🐛 Plan 64: Lorcana: King Candy - Royal Racer lets the opponent decline the banish they must make (007-020)
@@ -27,7 +21,9 @@ claim_rev: 6de59de1c203827edc1bc6faa1bc6184cd126a5f
 
 ## ✅ Acceptance
 - **Passes when:** the repro steps above no longer reproduce the symptom
+  > accepted: 2026-12-12 2026-12-12 audit repro on ink/app 52dec9483: BUG-64 repros pass (or no repro entry), 0 regression
 - **Passes when:** the regression test fails on the old code and passes on the fix
+  > accepted: 2026-12-12 2026-12-12 BUG-64: regression test failed on upstream 6de59de1 and passes on the fix branch and on ink/app (4466989ab+810a63761)
 - **Fails if:** the opponent can still decline while they have a character, or Lady Tremaine - Imperious Queen and other "each opponent chooses" cards change
 
 ## 🛠️ Checklist
@@ -61,7 +57,8 @@ claim_rev: 6de59de1c203827edc1bc6faa1bc6184cd126a5f
   > evidence: fix/lorcana-king-candy-mandatory-banish 41f387b46: 4 pass / 0 fail; decline refused (RESOLVE_EFFECT_TARGETS_REQUIRED); tsc 0/0; vp fmt clean; review: parent self-review of the data diff (2026-12-12)
 - [x] Step 4: Full card + engine suites and check-types on hp; record before/after counts -> target: suite run
   > evidence: hp review 6de59de1+41f387b46: engine 1371 pass / 2 fail, cards 10538 / 36 vs upstream 1371/2, 10537/36: 0 new failures; tsc 0/0 (2026-12-12)
-- [ ] Step 5: Cherry-pick (-x) onto the app stack and add to the next app handoff note -> target: `.roadmap/notes/`
+- [x] Step 5: Cherry-pick (-x) onto the app stack and add to the next app handoff note -> target: `.roadmap/notes/`
+  > evidence: cherry-picked as 4466989ab+810a63761; on ink/app 52dec9483 (pushed): stack suites engine 1504/1, cards 10966/7 vs fd9638fe8 1448/1, 10881/7: 0 new failures, tsc 0/0; audit repro 240 tests 218 pass 19 known-fail 0 regression; fuzz 1200 GATE PASS (concessions 47->46, same 9 action-limit seeds); handoff .roadmap/notes/2026-12-12-v0.1.2-pin-candidate-52dec9483.md (2026-12-12)
 - [x] Step 9: Fix: Lorcana: Pocahontas - Steadfast Traveler offers a decline on its mandatory "return a location card" (012-171, 220, P3-048) -> target: TBD
   > evidence: fix/lorcana-king-candy-mandatory-banish 411a3c209 (Pocahontas 012-171/220/P3-048 mandatory return): 3 pass / 4 fail before, 11 pass / 0 fail after; empty-discard case leaves no pending choice; tsc 0/0; vp fmt clean; suites hp review 6de59de1+41f387b46+411a3c209: engine 1371/2, cards 10544/36 vs 1371/2, 10537/36: 0 new failures (2026-12-12)
 

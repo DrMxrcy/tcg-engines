@@ -3,7 +3,7 @@ id: 61
 title: Lorcana: discard effects ignore the plural "filters" field, so The Queen - Conceited Ruler can discard any character (009-001)
 type: bug
 version: 0.1.2
-status: active
+status: done
 created: 2026-12-09
 ---
 
@@ -21,7 +21,9 @@ created: 2026-12-09
 
 ## ✅ Acceptance
 - **Passes when:** the repro steps above no longer reproduce the symptom
+  > accepted: 2026-12-12 2026-12-12 audit repro on ink/app 52dec9483: BUG-61 repros pass (or no repro entry), 0 regression
 - **Passes when:** the regression test fails on the old code and passes on the fix
+  > accepted: 2026-12-12 2026-12-12 BUG-61: regression test failed on upstream 6de59de1 and passes on the fix branch and on ink/app (6f41ff788)
 - **Fails if:** a discard without `filters` behaves differently, or a card other than The Queen and Stitch changes behaviour without a ruling
 
 ## 🛠️ Checklist
@@ -56,7 +58,8 @@ created: 2026-12-09
   > evidence: fix/lorcana-discard-filters-plural 0c6477d0b: 21 pass / 0 fail; engine focused 288 pass / 0 fail; other discard cards 42/0; tsc 0/0; vp fmt --check clean; verifier (sonnet) PARTIAL: code correct, Stitch change needed a ruling (recorded) (2026-12-12)
 - [x] Step 4: Full card + engine suites and check-types on hp; record before/after counts -> target: suite run
   > evidence: hp review 6de59de1+0c6477d0b: engine 1371 pass / 2 fail, cards 10542 / 36 vs upstream 1371/2, 10537/36: 0 new failures; tsc 0/0 (2026-12-12)
-- [ ] Step 5: Cherry-pick (-x) onto the app stack and add to the next app handoff note -> target: `.roadmap/notes/`
+- [x] Step 5: Cherry-pick (-x) onto the app stack and add to the next app handoff note -> target: `.roadmap/notes/`
+  > evidence: cherry-picked as 6f41ff788; on ink/app 52dec9483 (pushed): stack suites engine 1504/1, cards 10966/7 vs fd9638fe8 1448/1, 10881/7: 0 new failures, tsc 0/0; audit repro 240 tests 218 pass 19 known-fail 0 regression; fuzz 1200 GATE PASS (concessions 47->46, same 9 action-limit seeds); handoff .roadmap/notes/2026-12-12-v0.1.2-pin-candidate-52dec9483.md (2026-12-12)
 
 ## ⚖️ Rulings
 
