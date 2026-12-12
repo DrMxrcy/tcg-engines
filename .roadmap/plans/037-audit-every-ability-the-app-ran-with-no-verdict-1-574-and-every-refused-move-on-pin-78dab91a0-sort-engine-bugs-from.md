@@ -42,3 +42,4 @@ created: 2026-12-09
 ## ⚖️ Rulings
 
 - **Ruling (2026-12-09, audit):** Audit 2026-12-09 results filed as CHORE-38, BUG-39..74, CHORE-75; evidence in .roadmap/notes/audit-2026-12-09/README.md. Remaining: classify the 1,574 + 45 app rows (a/b/c) and test BUG-33, BUG-36.
+- **Ruling (2026-12-11, agent):** Correction to step 3 evidence: the condition/computed/choice/cost/other buckets hold 3 (a) rows, not 4 (computed 1: Chicha BUG-87; other 2: Wrong Lever! BUG-83 both printings). Mickey Musketeer Captain (BUG-81) is in the no-check bucket (step 4). Totals unchanged: 11 a = 1 refused + 3 + 7.
