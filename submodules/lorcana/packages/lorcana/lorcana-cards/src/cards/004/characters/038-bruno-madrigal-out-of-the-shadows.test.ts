@@ -46,12 +46,12 @@ describe("Bruno Madrigal - Out of the Shadows", () => {
         }),
       ).toBeSuccessfulCommand();
 
-      expect(testEngine.hasGrantedAbility(chosenCharacter, "return-to-hand-when-banished")).toBe(
-        true,
-      );
+      expect(
+        testEngine.hasGrantedAbility(chosenCharacter, "may-return-to-hand-when-banished"),
+      ).toBe(true);
     });
 
-    it("chosen character returns to hand when banished in a challenge this turn", () => {
+    it("asks, and accepting returns the chosen character to hand when banished in a challenge this turn", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
         {
           play: [{ card: chosenCharacter, isDrying: false }],
@@ -80,8 +80,50 @@ describe("Bruno Madrigal - Out of the Shadows", () => {
         testEngine.asPlayerOne().challenge(chosenCharacter, opponentAttacker),
       ).toBeSuccessfulCommand();
 
-      // chosenCharacter should return to hand instead of going to discard
+      // "you may": the return waits for the player's answer
+      expect(testEngine.asPlayerOne().getCardZone(chosenCharacter)).toBe("discard");
+      expect(testEngine.asPlayerOne().getBagCount()).toBe(1);
+
+      expect(
+        testEngine.asPlayerOne().resolvePendingByCard(chosenCharacter, { resolveOptional: true }),
+      ).toBeSuccessfulCommand();
+
       expect(testEngine.asPlayerOne().getCardZone(chosenCharacter)).toBe("hand");
+    });
+
+    it("declining leaves the chosen character in the discard", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          play: [{ card: chosenCharacter, isDrying: false }],
+          hand: [brunoMadrigalOutOfTheShadows],
+          inkwell: brunoMadrigalOutOfTheShadows.cost,
+          deck: 2,
+        },
+        {
+          play: [{ card: opponentAttacker, exerted: true }],
+          deck: 2,
+        },
+      );
+
+      expect(
+        testEngine.asPlayerOne().playCard(brunoMadrigalOutOfTheShadows),
+      ).toBeSuccessfulCommand();
+      expect(
+        testEngine.asPlayerOne().resolvePendingByCard(brunoMadrigalOutOfTheShadows, {
+          targets: [chosenCharacter],
+        }),
+      ).toBeSuccessfulCommand();
+      expect(
+        testEngine.asPlayerOne().challenge(chosenCharacter, opponentAttacker),
+      ).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerOne().getBagCount()).toBe(1);
+
+      expect(
+        testEngine.asPlayerOne().resolvePendingByCard(chosenCharacter, { resolveOptional: false }),
+      ).toBeSuccessfulCommand();
+
+      expect(testEngine.asPlayerOne().getBagCount()).toBe(0);
+      expect(testEngine.asPlayerOne().getCardZone(chosenCharacter)).toBe("discard");
     });
 
     it("return-to-hand ability expires after this turn", () => {
@@ -108,16 +150,16 @@ describe("Bruno Madrigal - Out of the Shadows", () => {
         }),
       ).toBeSuccessfulCommand();
 
-      expect(testEngine.hasGrantedAbility(chosenCharacter, "return-to-hand-when-banished")).toBe(
-        true,
-      );
+      expect(
+        testEngine.hasGrantedAbility(chosenCharacter, "may-return-to-hand-when-banished"),
+      ).toBe(true);
 
       testEngine.asPlayerOne().passTurn();
       testEngine.asPlayerTwo().passTurn();
 
-      expect(testEngine.hasGrantedAbility(chosenCharacter, "return-to-hand-when-banished")).toBe(
-        false,
-      );
+      expect(
+        testEngine.hasGrantedAbility(chosenCharacter, "may-return-to-hand-when-banished"),
+      ).toBe(false);
     });
   });
 });
