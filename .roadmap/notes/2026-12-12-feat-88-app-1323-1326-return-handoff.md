@@ -5,7 +5,7 @@ Date: 2026-12-12. From the engine roadmap item FEAT-88 (tcg-engines `ink/roadmap
 ## Pin candidate
 
 - **Full SHA: `fd9638fe821792103edb1994b5c3ec68e1b36d56`**
-- Fork branch `DrMxrcy/tcg-engines` `ink/app-stack-2026-12-11` (fast-forwarded from the v0.1.1 candidate `a95906d9b`; FEAT-88 adds 6 commits on top). The same commits are on `feat/lorcana-headless-sim`.
+- Fork branch `DrMxrcy/tcg-engines` `ink/app` (fast-forwarded from the v0.1.1 candidate `a95906d9b`; FEAT-88 adds 6 commits on top). The same commits are on `feat/lorcana-headless-sim`.
 - It supersedes `a95906d9b` as the pin candidate: everything in `.roadmap/notes/2026-12-11-pin-candidate-a95906d9b.md` still applies.
 - No pull request, nothing sent upstream, the app repo was not touched. Move the pin through RULES.md "Moving the pin".
 
