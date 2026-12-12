@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "0.1.2",
-  "nextId": 91,
+  "nextId": 92,
   "items": [
     {
       "id": 1,
@@ -816,6 +816,16 @@
       "file": "plans/090-lorcana-cache-the-static-effect-registry-so-bot-sims-skip-rebuilding-it-each-move-app-1323-1326.md",
       "note": "Asked by the app (project-ink #1323 nightly sim corpus, #1326 chat gauntlet), 2026-12-12. FEAT-88 profiling on hp: buildStaticEffectRegistry is rebuilt on every rules evaluation, about 15-20% of per-move time in bot-vs-bot games. Cache it per state and invalidate on any change to cards in play or active effects. Shared rules code: needs an exact-equivalence gate (audit repro suite plus the 1,200-game seeded fuzz with identical per-seed outcomes before and after) and a benchmark showing the gain. Lands on ink/app.",
       "audience": "internal"
+    },
+    {
+      "id": 91,
+      "slug": "lorcana-the-scry-planner-accepts-any-card-for-has-classification-has-keyword-and-is-song-destination-filters-so-bots",
+      "title": "Lorcana: the scry planner accepts any card for has-classification, has-keyword and is-song destination filters, so bots pick cards the move then refuses (Woody - Leader of the Toys, Meilin Lee, Never Too Far Apart, Abby Park)",
+      "type": "bug",
+      "version": "0.1.3",
+      "file": "plans/091-lorcana-the-scry-planner-accepts-any-card-for-has-classification-has-keyword-and-is-song-destination-filters-so-bots.md",
+      "note": "Found by the BUG-84 review (2026-12-12): planner.ts matchesScryFilter default branch returns true for filter types the manual validator (scry-effect.ts) does check: has-classification (11 destination filters), has-keyword, is-song. The bot can plan a choice the move refuses; may feed BUG-77 bot concessions. Fix: make the planner use the same filter evaluation as the validator.",
+      "audience": "internal"
     }
   ],
   "settings": {
@@ -823,7 +833,7 @@
     "gitTagOnRelease": false,
     "requireAcceptance": true
   },
-  "last_seen_sha": "c2cadea317d0e95f07472f6d4738c18a60272694",
+  "last_seen_sha": "d827012612c42450e999ff0af7b7a07e0a1f038e",
   "versionDates": {
     "0.1.1": "2026-12-12",
     "0.1.0": "2026-12-12"
