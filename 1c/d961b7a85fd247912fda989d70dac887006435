@@ -7,6 +7,7 @@ submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/moves/turn/
   s_974bba26ab7d92::t_48c73a12d9fe75 798-801,803-812
   s_974bba26ab7d92::t_1218cdf62bef6f 802
   s_974bba26ab7d92::t_037c4573a0a976 18
+  s_974bba26ab7d92::t_419f9f4288c034 12
 submodules/lorcana/packages/lorcana/lorcana-engine/src/projection/card-derived.ts
   s_974bba26ab7d92::t_a6a8ab337e6c06 252-257
   s_974bba26ab7d92::t_e01592d18c8f68 13-16
