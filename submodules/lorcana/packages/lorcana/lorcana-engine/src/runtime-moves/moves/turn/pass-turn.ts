@@ -9,7 +9,7 @@ import type {
   PlayerId,
   RuntimeValidationResult,
 } from "#core";
-import { hasKeyword, isLocation } from "../../../card-utils";
+import { hasKeyword, isCharacter, isLocation } from "../../../card-utils";
 import { deriveLore, createProjectionState } from "../../../rules/derived-state";
 import {
   createLorcanaLogProjection,
@@ -252,7 +252,15 @@ function readyCardsForPlayer(
       })
     );
   };
-  const readyCandidates = readyOnlyOneCharacter ? playCards.filter(canReadyAtStartOfTurn) : [];
+  // "can't ready more than 1 of their characters" limits characters only; items and
+  // locations still ready normally and never use up the single slot.
+  const isCharacterCard = (cardId: CardInstanceId): boolean => {
+    const definition = ctx.cards.require(cardId).definition;
+    return !!definition && isCharacter(definition);
+  };
+  const readyCandidates = readyOnlyOneCharacter
+    ? playCards.filter((cardId) => isCharacterCard(cardId) && canReadyAtStartOfTurn(cardId))
+    : [];
   const requiresReadyChoice = readyCandidates.length > 1 && readyRestrictionSourceId !== undefined;
   let charactersReadied = 0;
 
@@ -272,11 +280,12 @@ function readyCardsForPlayer(
       const exceedsReadyLimit =
         zone.zone === "play" &&
         readyOnlyOneCharacter &&
+        isCharacterCard(cardId) &&
         (requiresReadyChoice || charactersReadied >= 1);
 
       if (currentMeta.state === "exerted" && !cantReady && !exceedsReadyLimit) {
         nextMeta.state = "ready";
-        if (zone.zone === "play") {
+        if (zone.zone === "play" && isCharacterCard(cardId)) {
           charactersReadied += 1;
         }
         emitTriggeredLorcanaEvent(
