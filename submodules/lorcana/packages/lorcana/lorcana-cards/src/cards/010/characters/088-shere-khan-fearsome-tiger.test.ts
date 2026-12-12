@@ -1,5 +1,10 @@
 import { describe, expect, it } from "bun:test";
-import { LorcanaMultiplayerTestEngine, createMockCharacter } from "@tcg/lorcana-engine/testing";
+import {
+  LorcanaMultiplayerTestEngine,
+  PLAYER_ONE,
+  PLAYER_TWO,
+  createMockCharacter,
+} from "@tcg/lorcana-engine/testing";
 import { shereKhanFearsomeTiger } from "./088-shere-khan-fearsome-tiger";
 
 const akelaForestRunner = createMockCharacter({
@@ -78,7 +83,7 @@ describe("Shere Khan - Fearsome Tiger", () => {
           deck: 2,
         },
         {
-          play: [{ card: akelaForestRunner, damage: 1 }],
+          play: [{ card: akelaForestRunner, damage: 1 }, diabloWatchfulRaven],
           deck: 2,
         },
       );
@@ -93,8 +98,8 @@ describe("Shere Khan - Fearsome Tiger", () => {
 
       expect(testEngine.asPlayerTwo().getCardZone(akelaForestRunner)).toBe("discard");
 
-      // The optional "may put 1 damage" should be declinable when opponent has
-      // no characters left — player should not be forced to damage their own.
+      // The optional "may put 1 damage" is declinable even though a legal
+      // target (Diablo) remains. Shere Khan himself is never a legal target.
       expect(
         testEngine.asPlayerOne().resolvePendingByCard(shereKhanFearsomeTiger, {
           resolveOptional: false,
@@ -102,6 +107,7 @@ describe("Shere Khan - Fearsome Tiger", () => {
       ).toBeSuccessfulCommand();
 
       expect(testEngine.asPlayerOne().getDamage(shereKhanFearsomeTiger)).toBe(0);
+      expect(testEngine.asPlayerOne().getDamage(diabloWatchfulRaven)).toBe(0);
       // Declining the optional should drain the bag entry cleanly and leave
       // no stale pending prompts.
       expect(testEngine.asPlayerOne().getPendingEffects()).toHaveLength(0);
@@ -139,6 +145,44 @@ describe("Shere Khan - Fearsome Tiger", () => {
       }
 
       expect(testEngine.asPlayerOne().getDamage(diabloWatchfulRaven)).toBe(1);
+    });
+
+    it("cannot put the damage counter on Shere Khan himself (CR 6.1.6 'another')", () => {
+      const ally = createMockCharacter({ id: "sk-ally", name: "Ally", cost: 2, willpower: 4 });
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          play: [{ card: shereKhanFearsomeTiger, isDrying: false }, ally],
+          deck: 2,
+        },
+        {
+          play: [{ card: akelaForestRunner, damage: 1 }, diabloWatchfulRaven],
+          deck: 2,
+        },
+      );
+
+      expect(testEngine.asPlayerOne().quest(shereKhanFearsomeTiger)).toBeSuccessfulCommand();
+      expect(
+        testEngine.asPlayerOne().resolvePendingByCard(shereKhanFearsomeTiger, {
+          targets: [akelaForestRunner],
+        }),
+      ).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerTwo().getCardZone(akelaForestRunner)).toBe("discard");
+
+      const selectionContext = testEngine.asPlayerOne().getPendingEffects()[0]?.selectionContext;
+      expect(selectionContext?.kind).toBe("target-selection");
+      if (selectionContext?.kind !== "target-selection") {
+        throw new Error("Expected ON THE HUNT to publish a target-selection prompt");
+      }
+      const candidates = selectionContext.cardCandidateIds;
+
+      expect(candidates).not.toContain(
+        testEngine.findCardInstanceId(shereKhanFearsomeTiger, "play", PLAYER_ONE),
+      );
+      expect(candidates).toContain(testEngine.findCardInstanceId(ally, "play", PLAYER_ONE));
+      expect(candidates).toContain(
+        testEngine.findCardInstanceId(diabloWatchfulRaven, "play", PLAYER_TWO),
+      );
+      expect(candidates).toHaveLength(2);
     });
   });
 });
