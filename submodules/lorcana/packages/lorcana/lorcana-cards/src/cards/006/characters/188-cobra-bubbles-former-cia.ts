@@ -49,7 +49,7 @@ export const cobraBubblesFormerCia: CharacterCard = {
     bodyguard,
     {
       cost: {
-        exert: true,
+        ink: 2,
       },
       id: "1r8-2",
       name: "THINK ABOUT WHAT'S BEST 2",

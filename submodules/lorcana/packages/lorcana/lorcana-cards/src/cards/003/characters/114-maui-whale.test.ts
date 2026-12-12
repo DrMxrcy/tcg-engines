@@ -63,7 +63,7 @@ describe("Maui - Whale", () => {
     it("can still be readied by other effects", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
         play: [{ card: mauiWhale, exerted: true }],
-        inkwell: 1,
+        inkwell: 2,
         deck: 2,
       });
 
@@ -83,7 +83,7 @@ describe("Maui - Whale", () => {
     it("can be activated to ready the character when exerted", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
         play: [{ card: mauiWhale, exerted: true }],
-        inkwell: 1,
+        inkwell: 2,
         deck: 2,
       });
 
@@ -101,7 +101,7 @@ describe("Maui - Whale", () => {
     it("applies cant-quest restriction for the rest of the turn after activation", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
         play: [{ card: mauiWhale, exerted: true }],
-        inkwell: 1,
+        inkwell: 2,
         deck: 2,
       });
 
@@ -144,15 +144,15 @@ describe("Maui - Whale", () => {
       expect(testEngine.hasRestriction(mauiWhale, "cant-quest")).toBe(false);
     });
 
-    it("costs 1 ink to activate", () => {
+    it("costs 2 ink to activate", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
         play: [{ card: mauiWhale, exerted: true }],
-        inkwell: 2,
+        inkwell: 3,
         deck: 2,
       });
 
       const inkBefore = testEngine.asPlayerOne().getAvailableInk(CANONICAL_PLAYER_ONE);
-      expect(inkBefore).toBe(2);
+      expect(inkBefore).toBe(3);
 
       expect(
         testEngine.asPlayerOne().activateAbility(mauiWhale, {
@@ -164,10 +164,10 @@ describe("Maui - Whale", () => {
       expect(inkAfter).toBe(1);
     });
 
-    it("cannot be activated without enough ink", () => {
+    it("cannot be activated with only 1 ink", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
         play: [{ card: mauiWhale, exerted: true }],
-        inkwell: 0,
+        inkwell: 1,
         deck: 2,
       });
 
@@ -184,7 +184,7 @@ describe("Maui - Whale", () => {
     it("cannot quest after using the ability in the same turn", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
         play: [{ card: mauiWhale, exerted: true }],
-        inkwell: 1,
+        inkwell: 2,
         deck: 2,
       });
 
@@ -204,7 +204,7 @@ describe("Maui - Whale", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
         {
           play: [{ card: mauiWhale, exerted: true }],
-          inkwell: 1,
+          inkwell: 2,
           deck: 2,
         },
         {
@@ -230,7 +230,7 @@ describe("Maui - Whale", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
         {
           play: [{ card: mauiWhale, exerted: true }],
-          inkwell: 2,
+          inkwell: 4,
           deck: 2,
         },
         {
