@@ -13,7 +13,75 @@ const nonPuppyCharacter = createMockCharacter({
   classifications: ["Storyborn", "Hero"],
 });
 
+// Gives a "next character you play this turn" reduction at the start of your turn, so it is
+// pending when Pongo's start-of-turn free play from the inkwell resolves.
+const startOfTurnDiscounter = createMockCharacter({
+  id: "pongo-start-of-turn-discounter",
+  name: "Start Of Turn Discounter",
+  cost: 2,
+  abilities: [
+    {
+      id: "pongo-start-of-turn-discounter-1",
+      name: "EARLY DISCOUNT",
+      text: "EARLY DISCOUNT At the start of your turn, you pay 2 {I} less for the next character you play this turn.",
+      type: "triggered",
+      trigger: { event: "start-turn", on: "YOU", timing: "at" },
+      effect: {
+        type: "cost-reduction",
+        amount: 2,
+        cardType: "character",
+        duration: "next-play-this-turn",
+      },
+    },
+  ],
+});
+
+const nextCharacter = createMockCharacter({
+  id: "pongo-next-character",
+  name: "Pongo Next Character",
+  cost: 3,
+});
+
 describe("Pongo - Dear Old Dad", () => {
+  // CR 4.3.6: a "next character you play" reduction is used up by a character played for
+  // free, wherever it is played from (here: the inkwell).
+  it("uses up a pending next-character discount on the Puppy it plays from the inkwell", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        hand: [nextCharacter],
+        play: [pongoDearOldDad, startOfTurnDiscounter],
+        inkwell: [frecklesGoodBoy, luckyRuntOfTheLitter, reflection],
+        deck: 5,
+      },
+      {
+        deck: 5,
+      },
+    );
+
+    expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerTwo().passTurn()).toBeSuccessfulCommand();
+
+    const discounterId = testEngine.findCardInstanceId(startOfTurnDiscounter, "play");
+    const discountEffect = testEngine
+      .asPlayerOne()
+      .getBagEffects()
+      .find((effect) => effect.sourceId === discounterId);
+    expect(testEngine.asPlayerOne().resolveBag(discountEffect!.id)).toBeSuccessfulCommand();
+
+    const [pongoEffect] = testEngine.asPlayerOne().getBagEffects();
+    expect(testEngine.asPlayerOne().resolveBag(pongoEffect!.id)).toBeSuccessfulCommand();
+    expect(
+      testEngine.asPlayerOne().resolvePendingByCard(pongoDearOldDad, {
+        resolveOptional: true,
+        targets: [luckyRuntOfTheLitter],
+      }),
+    ).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().getCardZone(luckyRuntOfTheLitter)).toBe("play");
+
+    // 2 ink left once Lucky leaves the inkwell: an unused discount would make it playable.
+    expect(testEngine.asPlayerOne().canPlayCard(nextCharacter)).toBe(false);
+  });
+
   describe("FOUND YOU, YOU LITTLE RASCAL - At the start of your turn, look at the cards in your inkwell. You may play a Puppy character from there for free.", () => {
     it("plays a Puppy character from inkwell for free when the optional is accepted", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(

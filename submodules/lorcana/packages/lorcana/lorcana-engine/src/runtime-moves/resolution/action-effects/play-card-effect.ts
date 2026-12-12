@@ -52,6 +52,7 @@ import type { StaticEffectRegistry } from "../../../rules/static-effect-registry
 import { createProjectionState } from "../../../rules/derived-state";
 import {
   getAppliedCostReductions,
+  getMatchingPendingCostReductions,
   getStaticCostIncreaseAmount,
 } from "../../../rules/derived-state";
 import {
@@ -791,6 +792,30 @@ function consumeAppliedCostReductions(
   });
 }
 
+/**
+ * CR 4.3.6: uses up the pending "next [card] you play" reductions that match a card played
+ * without the ink-cost calculation (Shift through an effect, scry "play for free").
+ */
+export function consumeNextPlayCostReductions(
+  ctx: PlayCardExecutionContext,
+  playerId: PlayerId,
+  definition: LorcanaCardDefinition,
+  playMethod: "shift" | "standard",
+): void {
+  const { consumeIndexes } = getMatchingPendingCostReductions({
+    definition,
+    state: createProjectionState(ctx.framework.state, ctx.G),
+    actorPlayerId: playerId,
+    playMethod,
+  });
+  consumeAppliedCostReductions(
+    ctx.G.turnMetadata,
+    playerId,
+    consumeIndexes,
+    ctx.framework.state.status.turn ?? 1,
+  );
+}
+
 export function resolvePlayCardEffect(
   ctx: PlayCardExecutionContext,
   cardPlayed: CardPlayedPayload,
@@ -920,9 +945,16 @@ export function resolvePlayCardEffect(
     const currentTurn = ctx.framework.state.status.turn ?? 1;
     const sourceZoneId = typeof sourceZoneKey === "string" ? sourceZoneKey : undefined;
 
+    // CR 4.3.6: "next [card] you play" payment modifiers are used up even when the card is
+    // played for an alternate cost such as "for free", from whatever zone it is played.
     const costReduction =
       costType === "free"
-        ? { reductionAmount: 0, consumeIndexes: [] }
+        ? getMatchingPendingCostReductions({
+            definition: definition as LorcanaCardDefinition,
+            state: createProjectionState(ctx.framework.state, ctx.G),
+            actorPlayerId: playerId as PlayerId,
+            playMethod: "standard",
+          })
         : getAppliedCostReductions({
             definition: definition as LorcanaCardDefinition,
             state: createProjectionState(ctx.framework.state, ctx.G),
@@ -981,7 +1013,20 @@ export function resolvePlayCardEffect(
       );
     }
 
+    // A free play uses up its matching reductions once the play route is known: CR 4.3.6.
+    const consumeFreePlayCostReductions = () => {
+      if (costType === "free") {
+        consumeAppliedCostReductions(
+          ctx.G.turnMetadata,
+          playerId as PlayerId,
+          costReduction.consumeIndexes,
+          currentTurn,
+        );
+      }
+    };
+
     if (cardType === "action") {
+      consumeFreePlayCostReductions();
       if (isDiscardZoneKey(sourceZoneKey)) {
         resolutionInput.effectType = "play-card";
         resolutionInput.sourceZone = "discard";
@@ -1123,6 +1168,9 @@ export function resolvePlayCardEffect(
       const shiftTarget = legalShiftBase!;
       const chosenDef = chosenDefForShift!;
 
+      if (costType === "free") {
+        consumeNextPlayCostReductions(ctx, playerId as PlayerId, chosenDef, "shift");
+      }
       ctx.framework.zones.moveCard(chosenCardId, { zone: "play", playerId });
       if (isDiscardZoneKey(sourceZoneKey)) {
         resolutionInput.effectType = "play-card";
@@ -1183,6 +1231,8 @@ export function resolvePlayCardEffect(
       resolutionInput.sourceZone = "discard";
       recordDiscardExitThisTurn(ctx);
     }
+
+    consumeFreePlayCostReductions();
 
     // Record the card so turn-metric conditions count effect-played cards.
     ctx.G.turnMetadata.cardsPlayedThisTurn.push(chosenCardId);

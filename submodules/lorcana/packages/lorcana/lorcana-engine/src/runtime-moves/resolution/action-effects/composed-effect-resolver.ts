@@ -5,7 +5,7 @@ import type {
   PlayCardExecutionContext,
 } from "./types";
 import type { CardInstanceId, PlayerId } from "#core";
-import type { Effect } from "@tcg/lorcana-types";
+import type { Effect, LorcanaCardDefinition } from "@tcg/lorcana-types";
 import { createLorcanaLogProjection } from "../../../types";
 import type { CardRuntimeReadAPI, DeepReadonly, FrameworkReadAPI } from "../../../core/runtime";
 import type {
@@ -139,6 +139,7 @@ import {
 } from "./move-damage-effect";
 import { isMoveToLocationEffect, resolveMoveToLocationEffect } from "./move-to-location-effect";
 import {
+  consumeNextPlayCostReductions,
   executeScryActionCardPlay,
   isPlayCardEffect,
   resolvePlayCardEffect,
@@ -2819,6 +2820,18 @@ const actionEffectResolvers: Record<SupportedActionEffectType, ActionEffectResol
         if (!def || !isCardType(def.cardType)) {
           continue;
         }
+
+        // CR 4.3.6: a scry "play for free" still uses up "next [card] you play" reductions.
+        consumeNextPlayCostReductions(
+          ctx,
+          def.cardType === "action"
+            ? cardPlayed.playerId
+            : ((ctx.framework.zones.getCardOwner(cardId as CardInstanceId) as
+                | PlayerId
+                | undefined) ?? cardPlayed.playerId),
+          def as LorcanaCardDefinition,
+          "standard",
+        );
 
         if (def.cardType === "action") {
           executeScryActionCardPlay(
