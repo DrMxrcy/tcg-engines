@@ -22,7 +22,7 @@ cleanup() { rm -rf "$CARDS_DIR" "$SIM_FILE"; }
 trap cleanup EXIT
 
 in_docker() { # <cpus> <workdir under the package dir> <command>
-  docker run --rm --cpus "$1" -u "$(id -u):$(id -g)" -e HOME=/tmp/h \
+  docker run --rm --cpus "$1" -u "$(id -u):$(id -g)" -e HOME=/tmp/h -e LORCANA_STATIC_REGISTRY_VERIFY \
     -v "$TARGET:/w" -v "$SUITE:/suite:ro" -w "/w/$L/$2" "$IMAGE" \
     bash -c "export PATH=$TOOLS:\$PATH; mkdir -p /tmp/h; $3"
 }
