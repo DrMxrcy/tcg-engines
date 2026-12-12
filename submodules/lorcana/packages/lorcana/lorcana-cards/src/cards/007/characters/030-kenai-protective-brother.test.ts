@@ -11,6 +11,15 @@ const damagedAlly = createMockCharacter({
   lore: 1,
 });
 
+const undamagedAlly = createMockCharacter({
+  id: "kenai-protective-brother-undamaged-ally",
+  name: "Undamaged Ally",
+  cost: 3,
+  strength: 2,
+  willpower: 5,
+  lore: 1,
+});
+
 describe("Kenai - Protective Brother", () => {
   describe("HE NEEDS ME - At the end of your turn, if this character is exerted, you may ready another chosen character of yours and remove all damage from them.", () => {
     it("readies chosen ally and removes all damage when Kenai is exerted at end of turn", () => {
@@ -44,6 +53,34 @@ describe("Kenai - Protective Brother", () => {
       // Ally should now be readied and have no damage
       expect(testEngine.asPlayerOne().isExerted(damagedAlly)).toBe(false);
       expect(testEngine.asPlayerOne().getDamage(damagedAlly)).toBe(0);
+    });
+
+    it("readies an undamaged chosen ally (ready does not depend on damage being removed)", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          play: [
+            { card: kenaiProtectiveBrother, exerted: true, isDrying: false },
+            { card: undamagedAlly, exerted: true, damage: 0 },
+          ],
+          deck: 2,
+        },
+        {
+          deck: 2,
+        },
+      );
+
+      expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerOne().getBagCount()).toBe(1);
+
+      expect(
+        testEngine.asPlayerOne().resolvePendingByCard(kenaiProtectiveBrother, {
+          resolveOptional: true,
+          targets: [undamagedAlly],
+        }),
+      ).toBeSuccessfulCommand();
+
+      expect(testEngine.asPlayerOne().isExerted(undamagedAlly)).toBe(false);
+      expect(testEngine.asPlayerOne().getDamage(undamagedAlly)).toBe(0);
     });
 
     it("does NOT trigger when Kenai is NOT exerted at end of turn", () => {
