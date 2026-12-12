@@ -12,6 +12,13 @@ const healthyOpponent = createMockCharacter({
   name: "Healthy Opponent",
   cost: 2,
 });
+const exertedTarget = createMockCharacter({
+  id: "jaguar-exerted-target",
+  name: "Exerted Target",
+  cost: 1,
+  strength: 1,
+  willpower: 3,
+});
 const damagedFriendly = createMockCharacter({
   id: "jaguar-friendly-damaged",
   name: "Damaged Friendly",
@@ -66,5 +73,27 @@ describe("Tropical Rainforest - Jaguar Lair", () => {
 
     // Damaged opponent cannot quest because it has Reckless from the static effect
     expect(testEngine.asPlayerTwo().quest(damagedOpponent).success).toBe(false);
+  });
+
+  it("opposing damaged character with static-granted Reckless must challenge if able before its controller can pass turn (CR 8.7.3)", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        play: [
+          tropicalRainforestJaguarLair,
+          { card: exertedTarget, exerted: true, isDrying: false },
+        ],
+        deck: 3,
+      },
+      {
+        play: [{ card: damagedOpponent, damage: 1, isDrying: false }],
+        deck: 3,
+      },
+    );
+
+    expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+
+    expect(testEngine.hasKeyword(damagedOpponent, "Reckless")).toBe(true);
+    expect(testEngine.asPlayerTwo().canChallenge(damagedOpponent, exertedTarget)).toBe(true);
+    expect(testEngine.asPlayerTwo().passTurn().success).toBe(false);
   });
 });

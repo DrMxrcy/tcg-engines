@@ -11,6 +11,14 @@ const nonHeiHeiCharacter = createMockCharacter({
   lore: 1,
 });
 
+const exertedOpponent = createMockCharacter({
+  id: "maui-exerted-opponent",
+  name: "Exerted Opponent",
+  cost: 1,
+  strength: 1,
+  willpower: 3,
+});
+
 describe("Maui - Soaring Demigod", () => {
   describe("Reckless", () => {
     it("has Reckless keyword", () => {
@@ -27,6 +35,16 @@ describe("Maui - Soaring Demigod", () => {
       });
 
       expect(testEngine.asPlayerOne().quest(mauiSoaringDemigod)).not.toBeSuccessfulCommand();
+    });
+
+    it("must challenge if able: its controller cannot pass turn while it is ready and can challenge (CR 8.7.3)", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        { play: [{ card: mauiSoaringDemigod, isDrying: false }], deck: 3 },
+        { play: [{ card: exertedOpponent, exerted: true, isDrying: false }], deck: 3 },
+      );
+
+      expect(testEngine.asPlayerOne().canChallenge(mauiSoaringDemigod, exertedOpponent)).toBe(true);
+      expect(testEngine.asPlayerOne().passTurn().success).toBe(false);
     });
   });
 
@@ -57,6 +75,26 @@ describe("Maui - Soaring Demigod", () => {
       expect(testEngine.asPlayerOne().quest(heiheiAccidentalExplorer)).toBeSuccessfulCommand();
 
       expect(testEngine.asPlayerOne().quest(mauiSoaringDemigod)).toBeSuccessfulCommand();
+    });
+
+    it("after HeiHei quests, Maui no longer has Reckless and does not block passing the turn (CR 8.7.3)", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          play: [
+            { card: mauiSoaringDemigod, isDrying: false },
+            { card: heiheiAccidentalExplorer, isDrying: false },
+          ],
+          deck: 3,
+        },
+        { play: [{ card: exertedOpponent, exerted: true, isDrying: false }], deck: 3 },
+      );
+
+      expect(testEngine.asPlayerOne().quest(heiheiAccidentalExplorer)).toBeSuccessfulCommand();
+
+      expect(testEngine.hasKeyword(mauiSoaringDemigod, "Reckless")).toBe(false);
+      expect(testEngine.isExerted(mauiSoaringDemigod)).toBe(false);
+      expect(testEngine.asPlayerOne().canChallenge(mauiSoaringDemigod, exertedOpponent)).toBe(true);
+      expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
     });
   });
 });
