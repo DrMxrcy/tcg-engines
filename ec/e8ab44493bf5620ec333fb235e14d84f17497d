@@ -1,0 +1,29 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/target-resolver.test.ts
+  s_974bba26ab7d92::t_abe0b5a56db613 737-750
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/008/actions/216-wrong-lever-enchanted.test.ts
+  s_974bba26ab7d92::t_70ba9fbe3877db 54-76
+submodules/lorcana/packages/lorcana/lorcana-engine/src/targeting/runtime/target-resolver.ts
+  s_974bba26ab7d92::t_2176485202ce67 1634-1636
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/008/actions/116-wrong-lever.test.ts
+  s_974bba26ab7d92::t_ca40d5991c171e 73-95
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/008/actions/216-wrong-lever-enchanted.ts
+  s_974bba26ab7d92::t_1f18bd89e16fb0 51
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/008/actions/116-wrong-lever.ts
+  s_974bba26ab7d92::t_7e038d6c9509a0 50
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ece8ab44493bf5620ec333fb235e14d84f17497d",
+  "prompts": {},
+  "sessions": {
+    "s_974bba26ab7d92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d62bc4a-e629-4e66-b92e-e28a60805a0d",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
