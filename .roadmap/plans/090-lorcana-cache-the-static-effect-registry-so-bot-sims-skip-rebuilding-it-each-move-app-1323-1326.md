@@ -3,7 +3,7 @@ id: 90
 title: Lorcana: cache the static-effect registry so bot sims skip rebuilding it each move (app #1323, #1326)
 type: feature
 version: 0.1.2
-status: planned
+status: active
 created: 2026-12-12
 ---
 
@@ -27,7 +27,12 @@ created: 2026-12-12
 - **Fails if:** any per-seed fuzz line differs, any public export changes shape, or the cache can serve a registry built for a different state (a test must show a change to each input invalidates it)
 
 ## 🚶 Step-by-Step Checklist
-- [ ] Step 1: Profile on hp: where the registry is rebuilt, what it reads, which version counter (if any) covers every input; record the design as a ruling -> target: ruling on this item
+- [x] Step 1: Profile on hp: where the registry is rebuilt, what it reads, which version counter (if any) covers every input; record the design as a ruling -> target: ruling on this item
+  > evidence: executor profile on hp review3 (--cpus 1/2): registry 72% of bot game, 64% of goldfish; staticEffectsVersion misses inputs; two-layer design and prototype -25% / -49% p50 with identical hashes; ruling 2026-12-12 (2026-12-12)
 - [ ] Step 2: Implement the cache with invalidation tests (one per input) on `feat/lorcana-static-effect-cache` cut from ink/app; focused tests and check-types -> target: engine files
 - [ ] Step 3: Equivalence and speed gate on hp: full suites, audit repro, 1,200-game fuzz identical per seed, benchmark -> target: suite run, ruling
 - [ ] Step 4: Fast-forward ink/app, push, and write the app handoff with the new SHA and the measured gain -> target: `.roadmap/notes/`
+
+## ⚖️ Rulings
+
+- **Ruling (2026-12-12, agent):** Step 1 (hp, 2026-12-12, ink/app 52dec9483): buildStaticEffectRegistry is about 72% of a full bot game and 64% of a goldfish rollout (not 15-20%): ~75 builds per bot move, ~41 per goldfish step. Main source (~44%): runtime-card-derived.ts:46-47, the card deriver (runtime-game/definition.ts:165) builds a whole registry per card projection miss; others: planner.ts:266/2348, project-board.ts:110/841, challenge-rules.ts:1199, six sites in lorcana-engine-base.ts, and misses of the single-slot version cache (state-scoped-value-cache.ts:145). Inputs: the whole G, status, priority, playerIds, cardIndex and cardMeta. staticEffectsVersion does NOT cover every input (G.lore, turnMetadata, turnsCompletedByPlayer, triggeredAbilities, pendingEffects, phase/step, priority holder, meta cardsUnder/stackParentId/playedViaShift/playedCostType/lastKnownStrength/publicFaceState change without a bump) and is not unique across undo/restore/replay. Design: (A) committed states: module WeakMap keyed on the G object, entry also checks zones.private, status, priority and playerIds identity; cache only states registered in a committed-state WeakSet (autoFreeze is off in production, so Object.isFrozen cannot be used). (B) inside a move: one registry per (state object, _stateID, staticEffectsVersion), the same key the card view cache already uses, or pass the move registry into the deriver. Never cache the synthetic challenge registry or gain-keyword buildFresh. Prototype: bot game p50 2,920 -> 2,180 ms (-25%), goldfish 50 rollouts p50 53.2 -> 27.0 s (-49%), identical per-seed result hashes; a cached-vs-fresh check found 0 divergences over 68,717 hits. Step 3 must run that cached-vs-fresh check during the 1,200-game fuzz.
