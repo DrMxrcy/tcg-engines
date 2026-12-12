@@ -92,14 +92,25 @@ export type LorcanaEngineInit = {
    * created with (they are part of its state), so omit them when restoring.
    */
   matchRules?: LorcanaMatchRulesInput;
+  /**
+   * Headless simulation mode for bot-vs-bot games and rollouts with no
+   * connected clients: moves skip packet animations, the state/move history,
+   * the undo stack, turn-start checkpoints and the transport broadcast. Undo is
+   * never available (`canUndo` is false, `undo` returns UNDO_NOT_AVAILABLE)
+   * and `getMoveHistory` stays empty. Rules outcomes are identical to a normal
+   * server. Omitted: the normal server.
+   */
+  headless?: boolean;
 };
 
 export class LorcanaServer extends LorcanaEngineBase {
   engine: ServerEngine;
+  readonly #headless: boolean;
   #automatedActionBlockedStateTracker = createAutomatedActionRepeatedStateTracker();
 
   constructor(init: LorcanaEngineInit) {
     super(init);
+    this.#headless = init.headless ?? false;
     const staticResources = this.getResolvedStaticResources();
 
     const baseRuntimeConfig: MatchRuntimeConfig = {
@@ -128,6 +139,7 @@ export class LorcanaServer extends LorcanaEngineBase {
       debugMode: false,
       choosingFirstPlayer: init.goingFirst,
       _skipInitialization: init._skipInitialization,
+      ...(this.#headless ? { headless: true } : {}),
       shouldPostProcessClientCommand: (_playerId, command) => {
         const moveId = command.move as keyof LorcanaRuntimeMoveInputs & string;
         const input = command.input as LorcanaRuntimeMoveInputs[typeof moveId];
@@ -143,6 +155,43 @@ export class LorcanaServer extends LorcanaEngineBase {
 
   getClientPlayerId(): string | undefined {
     return undefined;
+  }
+
+  /** True when this server was created with `headless: true`. */
+  isHeadless(): boolean {
+    return this.#headless;
+  }
+
+  /** Reads the authoritative status directly (same value as `getBoard().turnNumber`). */
+  override getTurnNumber(): number {
+    return this.engine.getState().ctx.status.turn ?? 0;
+  }
+
+  /** Reads the authoritative status directly (same value as `getBoard().winner`). */
+  override getWinner(): PlayerId | undefined {
+    const winner = this.engine.getState().ctx.status.winner;
+    return typeof winner === "string" ? (winner as PlayerId) : undefined;
+  }
+
+  /**
+   * Published game-event and move-log counts before a command. Headless servers
+   * read the lengths without copying both arrays (same values).
+   */
+  #publishedCounts(runtime: ReturnType<ServerEngine["getRuntime"]>): {
+    gameEvents: number;
+    moveLogs: number;
+  } {
+    if (this.#headless) {
+      const snapshot = runtime.createRuntimeSnapshot();
+      return {
+        gameEvents: snapshot.publishedGameEventsLength,
+        moveLogs: snapshot.moveLogHistoryLength,
+      };
+    }
+    return {
+      gameEvents: runtime.getPublishedGameEvents().length,
+      moveLogs: runtime.getMoveLogHistory().length,
+    };
   }
 
   acceptConnection(playerId: string, transport: import("#core").InMemoryTransport): void {
@@ -228,8 +277,8 @@ export class LorcanaServer extends LorcanaEngineBase {
     move: "undo" | "undoToTurnStart",
   ): CommandResult {
     const runtime = this.engine.getRuntime();
-    const previousGameEventCount = runtime.getPublishedGameEvents().length;
-    const previousLogCount = runtime.getMoveLogHistory().length;
+    const { gameEvents: previousGameEventCount, moveLogs: previousLogCount } =
+      this.#publishedCounts(runtime);
     const wasAccepted =
       move === "undo"
         ? this.engine.undo(playerId, prevStateID)
@@ -269,8 +318,8 @@ export class LorcanaServer extends LorcanaEngineBase {
   forfeitGame(winnerId: PlayerId, reason: string): import("#core").CommandResult {
     const input: LorcanaRuntimeMoveInputs["forfeitGame"] = { args: { winnerId, reason } };
     const runtime = this.engine.getRuntime();
-    const previousGameEventCount = runtime.getPublishedGameEvents().length;
-    const previousLogCount = runtime.getMoveLogHistory().length;
+    const { gameEvents: previousGameEventCount, moveLogs: previousLogCount } =
+      this.#publishedCounts(runtime);
     const result = this.engine.executeMoveForPlayer(
       winnerId as string,
       "forfeitGame",
@@ -309,8 +358,8 @@ export class LorcanaServer extends LorcanaEngineBase {
     ctx: { playerId: string; prevStateID?: number },
   ): CommandResult {
     const runtime = this.engine.getRuntime();
-    const previousGameEventCount = runtime.getPublishedGameEvents().length;
-    const previousLogCount = runtime.getMoveLogHistory().length;
+    const { gameEvents: previousGameEventCount, moveLogs: previousLogCount } =
+      this.#publishedCounts(runtime);
     const result = this.engine.executeMoveForPlayer(ctx.playerId, moveId as string, input as never);
     if (!result.success) {
       return {
