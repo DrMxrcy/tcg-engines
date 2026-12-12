@@ -164,6 +164,7 @@ export function createLorcanaMatchTemplate(
       players: players.map((player) => ({ ...player })),
       cardsMaps,
       staticResources,
+      reuseStaticResources: true,
       ...(matchRules ? { matchRules } : {}),
       headless,
     });

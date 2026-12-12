@@ -105,11 +105,19 @@ export type LorcanaEngineInit = {
   headless?: boolean;
   /**
    * Prebuilt static resources for exactly these `cardsMaps` and
-   * `cardCatalog` (see `createLorcanaMatchTemplate`). They are immutable and
-   * shared as given, never rebuilt, so many servers for the same decks can use
-   * one instance. Omitted: built from `cardsMaps` and `cardCatalog`.
+   * `cardCatalog`, used by this server as given. The match runtime still
+   * rebuilds its own copy unless `reuseStaticResources` is set. Omitted:
+   * built from `cardsMaps` and `cardCatalog`.
    */
   staticResources?: MatchStaticResources;
+  /**
+   * Opt-in: the match runtime uses `staticResources` as given (same refs)
+   * instead of rebuilding them from their cards maps. They are immutable, so
+   * many servers for the same decks can share one instance (see
+   * `createLorcanaMatchTemplate`). Ignored without `staticResources`.
+   * Omitted: rebuilt, as before.
+   */
+  reuseStaticResources?: boolean;
 };
 
 export class LorcanaServer extends LorcanaEngineBase {
@@ -149,7 +157,9 @@ export class LorcanaServer extends LorcanaEngineBase {
       choosingFirstPlayer: init.goingFirst,
       _skipInitialization: init._skipInitialization,
       ...(this.#headless ? { headless: true } : {}),
-      ...(init.staticResources ? { reuseStaticResources: true } : {}),
+      ...(init.staticResources && init.reuseStaticResources === true
+        ? { reuseStaticResources: true }
+        : {}),
       shouldPostProcessClientCommand: (_playerId, command) => {
         const moveId = command.move as keyof LorcanaRuntimeMoveInputs & string;
         const input = command.input as LorcanaRuntimeMoveInputs[typeof moveId];
