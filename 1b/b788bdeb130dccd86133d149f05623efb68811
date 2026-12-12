@@ -1,0 +1,30 @@
+.roadmap/plans/059-lorcana-wrong-activated-ability-costs-on-maui-whale-obscurosphere-cobra-bubbles-former-cia-and-elsa-fierce-protector.md
+  s_974bba26ab7d92::t_1b652eb8087e45 32-33
+  s_974bba26ab7d92::t_5074f0406d542e 51-54
+  s_974bba26ab7d92::t_59dc973c339d63 57-58
+  s_974bba26ab7d92::t_535c5e8674fba4 55-56
+  s_974bba26ab7d92::t_04bff5cc47145b 30-31
+  s_974bba26ab7d92::t_c5c67e3c6a175c 6,28-29
+  s_974bba26ab7d92::t_62467deffdc5eb 60-63
+  s_974bba26ab7d92::t_664de133b3e8c1 14-16,19-20,25
+.roadmap/config.json
+  s_974bba26ab7d92::t_c5c67e3c6a175c 756
+ROADMAP.md
+  s_974bba26ab7d92::t_59dc973c339d63 73,77
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "1bb788bdeb130dccd86133d149f05623efb68811",
+  "prompts": {},
+  "sessions": {
+    "s_974bba26ab7d92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d62bc4a-e629-4e66-b92e-e28a60805a0d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
