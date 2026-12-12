@@ -50,3 +50,7 @@ created: 2026-12-09
 - [ ] Step 3: Fix on `fix/lorcana-desperate-plan-discard-loop` -> target: engine files
 - [ ] Step 4: Full suites and check-types on hp; fuzz re-run on the listed seeds -> target: suite run
 - [ ] Step 5: Cherry-pick (-x) onto the app stack and add to the next handoff note -> target: `.roadmap/notes/`
+
+## ⚖️ Rulings
+
+- **Ruling (2026-12-11, agent):** Fuzz on stack a95906d9b (2026-12-11): 9 action-limit games, seeds 2129 2310 2524 2553 2662 2808 2826 3046 3166 (baseline same seeds: 6). Not yet split between BUG-73 (location loop) and BUG-76 (Desperate Plan); diagnose with harness/diagnostics when this item starts.

@@ -29,3 +29,7 @@ created: 2026-12-09
 - [ ] Step 1: List the 145 + 533 files ranked by ability complexity -> target: see scope
 - [ ] Step 2: Write the snapshot round-trip tests -> target: see scope
 - [ ] Step 3: Generate card tests in batches with the lorcana-test-generation skill -> target: see scope
+
+## ⚖️ Rulings
+
+- **Ruling (2026-12-11, agent):** Fuzz on stack a95906d9b (2026-12-11): 19 of 240 snapshot-checked games diverge after save/load, every one only in G.staticEffectsVersion (off by 1-2): seeds 2125 2250 2265 2280 2300 2395 2410 2510 2515 2745 2755 2770 2800 2805 2900 2915 2930 3000 3050. Same rate as 78dab91a0. The audit-suite report now counts these as snapshot-version-only (c9fbd2368); fixing the counter is this item.
