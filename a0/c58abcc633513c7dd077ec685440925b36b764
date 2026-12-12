@@ -1,0 +1,27 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/triggered-abilities/index.ts
+  s_974bba26ab7d92::t_857058454c40b0 224,230-234
+  s_974bba26ab7d92::t_58a9e1b0cfb270 2198
+  s_974bba26ab7d92::t_980a38b62ee8aa 34
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/effects/delayed-triggers.test.ts
+  s_974bba26ab7d92::t_fc8e325ace7147 435-437
+  s_974bba26ab7d92::t_fdcf8fd4493561 261-269,423,429,433
+  s_974bba26ab7d92::t_a4f544d4e3361f 216-217
+  s_974bba26ab7d92::t_029f1979d7a72d 218-247,253-260,405-422,424-428,430-432,434
+  s_974bba26ab7d92::t_f5a9cbf1b4a8a8 248-252
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "a0c58abcc633513c7dd077ec685440925b36b764",
+  "prompts": {},
+  "sessions": {
+    "s_974bba26ab7d92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d62bc4a-e629-4e66-b92e-e28a60805a0d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": null
+    }
+  }
+}
