@@ -1,0 +1,19 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/moves/core/challenge-after-challenge-bag-order.test.ts
+  s_974bba26ab7d92::t_21e04501bd0119 2-7,219-222
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "6bbaa9a057fcbb881ccf50661997c5137c4d134d",
+  "prompts": {},
+  "sessions": {
+    "s_974bba26ab7d92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d62bc4a-e629-4e66-b92e-e28a60805a0d",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
