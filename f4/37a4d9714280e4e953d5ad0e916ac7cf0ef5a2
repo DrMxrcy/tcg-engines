@@ -1,0 +1,26 @@
+ROADMAP.md
+  s_974bba26ab7d92::t_485e0bc6b028fa 22,41
+.roadmap/plans/087-lorcana-a-card-put-into-the-inkwell-from-play-by-an-effect-is-not-counted-as-inked-this-turn-chicha-dedicated-mother.md
+  s_974bba26ab7d92::t_9545512ac9df6e 33-36
+  s_974bba26ab7d92::t_4704f194ed36e6 15-16,19-20,25
+  s_974bba26ab7d92::t_485e0bc6b028fa 30-31
+  s_974bba26ab7d92::t_f87fdd459319d9 6,28-29
+.roadmap/config.json
+  s_974bba26ab7d92::t_f87fdd459319d9 836
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f437a4d9714280e4e953d5ad0e916ac7cf0ef5a2",
+  "prompts": {},
+  "sessions": {
+    "s_974bba26ab7d92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d62bc4a-e629-4e66-b92e-e28a60805a0d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
