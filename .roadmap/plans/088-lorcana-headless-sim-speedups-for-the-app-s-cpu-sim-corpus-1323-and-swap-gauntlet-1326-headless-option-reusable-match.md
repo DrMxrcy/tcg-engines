@@ -36,7 +36,8 @@ created: 2026-12-12
 ## 🚶 Step-by-Step Checklist
 - [x] Step 1: Measure on hp at a95906d9b where per-game and per-move time goes (game setup: catalog, static resources, engine init, pre-game; per move: execute, derived rebuilds, projections, patches, debug summary) and settle the telemetry semantics -> target: ruling with numbers
   > evidence: hp --cpus 1 real cards: setup ~7ms/game (chooseFirstPlayer 4.7), bot game random 1.76s/strategy 3.3s, goldfish 50x to T10 ~20s; headless prototype A/B n=30 -14% goldfish / -8.6% full game, outcomes identical; profile: processCommand 50-70%, getTurnNumber judge projection 6.8% (2026-12-12) (2026-12-12)
-- [ ] Step 2: Headless option with a seeded equality test against the normal path -> target: lorcana-engine-base.ts, lorcana-server.ts
+- [x] Step 2: Headless option with a seeded equality test against the normal path -> target: lorcana-engine-base.ts, lorcana-server.ts
+  > evidence: feat/lorcana-headless-sim 40927c2ab + 2d1a17b83: hp headless.test.ts+fast-rollout 33 pass 0 fail; cards headless-sim.test.ts 10 pass (real cards, headless==normal fingerprint/winner/turn/stateID); engine full 1473/1 (#241 baseline +25 new); tsc 0; verifier CONFIRMED (default path unchanged, nothing rules-relevant skipped; nits fixed: undoable false, seeds 10->5). Bench p50 -1.3% full game / -2.7% goldfish vs non-headless on same branch (2026-12-12) (2026-12-12)
 - [ ] Step 3: Reusable match template with per-seed equality tests against fresh games -> target: automation/headless-match.ts, engine-initialization.ts
 - [ ] Step 4: Per-game telemetry summary from the headless runner with a reference test -> target: automation/headless-match.ts, fast-rollout.ts
 - [ ] Step 5: Full suites, check-types, CHORE-38 repro + fuzz gates and the bench on hp -> target: suite run
