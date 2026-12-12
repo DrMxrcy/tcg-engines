@@ -1,0 +1,30 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/012/characters/p3-048-pocahontas-steadfast-traveler-promo.ts
+  s_974bba26ab7d92::t_eb6ff7e86b6f2b 66-69
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/012/characters/220-pocahontas-steadfast-traveler-epic.ts
+  s_974bba26ab7d92::t_9b6b354d0c2723 66-69
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/012/characters/171-pocahontas-steadfast-traveler.ts
+  s_974bba26ab7d92::t_4273d7387bdf75 65-68
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/012/characters/171-pocahontas-steadfast-traveler.test.ts
+  s_974bba26ab7d92::t_3e6343cdd92c1a 67-69
+  s_974bba26ab7d92::t_5c378bb5fda3ef 28-35,54,70,75,86-88,90-95,97-100
+  s_974bba26ab7d92::t_7abe6796e4cebe 2,126-127
+  s_974bba26ab7d92::t_74cc74a8f34c25 9-10
+  s_974bba26ab7d92::t_5a70b8f741a710 53,56
+  s_974bba26ab7d92::t_2eb26fd41f72c8 62-66,71-74,76-85,89,96,101-125
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "810a63761946adacfbf46988f24b4af9bc0535c7",
+  "prompts": {},
+  "sessions": {
+    "s_974bba26ab7d92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d62bc4a-e629-4e66-b92e-e28a60805a0d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
