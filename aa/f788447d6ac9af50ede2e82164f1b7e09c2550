@@ -1,0 +1,31 @@
+.roadmap/config.json
+  s_974bba26ab7d92::t_f9d256c2539d17 756
+ROADMAP.md
+  s_974bba26ab7d92::t_4c2d9c1579914f 46,65
+.roadmap/plans/052-lorcana-mr-big-shrewd-tycoon-s-can-t-be-challenged-by-characters-with-2-s-or-more-uses-printed-strength.md
+  s_974bba26ab7d92::t_24d0755b7753a1 14-16,19-20,25
+  s_974bba26ab7d92::t_14f37148eb92f5 52-53
+  s_974bba26ab7d92::t_9715e34e951693 54-55
+  s_974bba26ab7d92::t_6aa801c6f2b234 59-62
+  s_974bba26ab7d92::t_4c2d9c1579914f 33,56-57
+  s_974bba26ab7d92::t_f9d256c2539d17 6,28-29
+  s_974bba26ab7d92::t_6135b798e292e5 30-31
+  s_974bba26ab7d92::t_d67d99686c640c 50-51
+  s_974bba26ab7d92::t_06b29adfa2b6d7 32
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "aaf788447d6ac9af50ede2e82164f1b7e09c2550",
+  "prompts": {},
+  "sessions": {
+    "s_974bba26ab7d92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d62bc4a-e629-4e66-b92e-e28a60805a0d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
