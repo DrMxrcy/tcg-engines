@@ -1,0 +1,32 @@
+.roadmap/config.json
+  s_974bba26ab7d92::t_63337b10f7c230 836
+ROADMAP.md
+  s_974bba26ab7d92::t_24e3c3c7efb316 22,43
+.roadmap/plans/090-lorcana-cache-the-static-effect-registry-so-bot-sims-skip-rebuilding-it-each-move-app-1323-1326.md
+  s_974bba26ab7d92::t_24e3c3c7efb316 6,39-40
+  s_974bba26ab7d92::t_d850809cc3c10c 27
+  s_974bba26ab7d92::t_63337b10f7c230 37-38
+  s_974bba26ab7d92::t_7d4698fb0d6cc2 46
+  s_974bba26ab7d92::t_6f40550285ff1e 29
+  s_974bba26ab7d92::t_a996188d508d8e 25
+.roadmap/notes/2026-12-12-feat-90-pin-candidate.md
+  s_974bba26ab7d92::t_f2890bbf576a81 1-31
+CHANGELOG.internal.md
+  s_974bba26ab7d92::t_24e3c3c7efb316 30
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c220ad777ab13b824dafed9bb662528b4e1e303c",
+  "prompts": {},
+  "sessions": {
+    "s_974bba26ab7d92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d62bc4a-e629-4e66-b92e-e28a60805a0d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
