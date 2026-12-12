@@ -304,6 +304,14 @@ export interface MoveCostReductionEffect {
    * @example Raksha - Fearless Mother: "you may pay 1 less to move this character to a location"
    */
   target?: "SELF";
+  /**
+   * "Once during your turn": the reduction applies to only one move per turn
+   * (CR 6.1.13.2). It is used only when it lowers the amount actually paid.
+   *
+   * @example Raksha - Fearless Mother: "Once during your turn, you may pay 1 less to move
+   * this character to a location."
+   */
+  oncePerTurn?: boolean;
 }
 
 /**
