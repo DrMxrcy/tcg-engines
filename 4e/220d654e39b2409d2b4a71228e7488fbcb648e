@@ -1,0 +1,31 @@
+.roadmap/plans/049-lorcana-the-reckless-must-challenge-pass-turn-check-ignores-reckless-granted-by-statics-and-still-applies-after.md
+  s_974bba26ab7d92::t_a9308b60e5fb2a 6,28-29
+  s_974bba26ab7d92::t_e55bf4dde25d92 32-33
+  s_974bba26ab7d92::t_bb3f14f0dd7533 54-55
+  s_974bba26ab7d92::t_dc79cb80576d8d 56-57
+  s_974bba26ab7d92::t_92b9f7e995838e 58-59
+  s_974bba26ab7d92::t_2d82322a30c971 61-64
+  s_974bba26ab7d92::t_d1f0b26334afb5 52-53
+  s_974bba26ab7d92::t_58b391f92558e7 14-16,19-20,25
+  s_974bba26ab7d92::t_0afa29035bbf2d 30-31
+ROADMAP.md
+  s_974bba26ab7d92::t_92b9f7e995838e 46,62
+.roadmap/config.json
+  s_974bba26ab7d92::t_a9308b60e5fb2a 756
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "4e220d654e39b2409d2b4a71228e7488fbcb648e",
+  "prompts": {},
+  "sessions": {
+    "s_974bba26ab7d92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d62bc4a-e629-4e66-b92e-e28a60805a0d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
