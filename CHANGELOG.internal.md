@@ -12,6 +12,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 - (pending) Lorcana: getAvailableMoves checks only the first four ready items for the exert-items alternative cost, so a legal play can be hidden
 - (pending) Lorcana: targetSelectionResolved is shared across players, so a multi-player zero-minimum discard would skip the second player
 - (pending) Lorcana: draw, mill, gain-lore and lose-lore each-player switches still act in seat order instead of active player first (CR 6.7.5)
+- (pending) Lorcana: Mirabel - Curious Child's reveal opens no reveal window, so the opponent never sees the revealed song
 
 ### ⚡ Improved
 - (pending) More of the engine and card catalog is covered by automated tests.
@@ -59,7 +60,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 - Lorcana: Closet Door Portal plays a revealed card of any cost for free (cost 6 or less not enforced)
 - Lorcana: a card put into the inkwell from play by an effect is not counted as inked this turn (Chicha - Dedicated Mother and "second card inked" checks)
 - Lorcana: each-player choices (discard-choice loop) start with player one instead of the active player
-- (pending) Lorcana: reveal-hand, composed reveal and reveal-inkwell windows never expire, so a revealed card later moved into a deck stays visible
+- Lorcana: reveal-hand, composed reveal and reveal-inkwell windows never expire, so a revealed card later moved into a deck stays visible
 
 ### ⚡ Improved
 - (pending) Follow-up: Track upstream intake of #236, #237 and #238 so the app can return its pin to an upstream commit — remaining steps
