@@ -1,0 +1,37 @@
+.roadmap/notes/2026-12-17-v0.1.3-pin-candidate.md
+  s_af20639fe91756::t_7dbd63e7e6ce23 15-20
+.roadmap/config.json
+  s_af20639fe91756::t_13154d0b28a261 844
+.roadmap/plans/073-lorcana-the-bot-can-move-a-character-between-two-locations-thousands-of-times-in-one-turn-fuzz-seed-897.md
+  s_af20639fe91756::t_5ec4fb36a47b19 14-16,19-20,27,36-37
+  s_af20639fe91756::t_eb886d333b8203 55-56
+  s_af20639fe91756::t_7bdd0693e0c2aa 57-58
+  s_af20639fe91756::t_81f89af9e7f2cf 24
+  s_af20639fe91756::t_9b92c087732cf6 59-60
+  s_af20639fe91756::t_d638685f23b669 26
+  s_af20639fe91756::t_13154d0b28a261 6,30-31,64-67
+  s_af20639fe91756::t_b2d36aee41c6a4 32-33
+  s_af20639fe91756::t_fc3b414b570654 34-35
+  s_af20639fe91756::t_7b6a8b5ccba06c 61-62
+  s_af20639fe91756::t_3dc42d1677a8fb 63,68
+ROADMAP.md
+  s_af20639fe91756::t_7b6a8b5ccba06c 45,50
+CHANGELOG.internal.md
+  s_af20639fe91756::t_f42b33a33aa2a2 20
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2237dde8e3fcb9187d668d932651baaa71644541",
+  "prompts": {},
+  "sessions": {
+    "s_af20639fe91756": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6ccc00ca-dea3-4f96-81eb-732366b77a25",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
