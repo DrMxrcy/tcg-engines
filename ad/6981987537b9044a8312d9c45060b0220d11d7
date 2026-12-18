@@ -1,0 +1,47 @@
+ROADMAP.md
+  s_af20639fe91756::t_2e265929fc9bec 45,49
+  s_af20639fe91756::t_180cd2eb8d2f08 56
+.roadmap/plans/092-lorcana-juju-mama-odie-s-companion-s-mandatory-move-damage-softlocks-when-no-legal-pair-exists-stack-only-from-the-fork.md
+  s_af20639fe91756::t_180cd2eb8d2f08 1-31
+CHANGELOG.internal.md
+  s_af20639fe91756::t_180cd2eb8d2f08 26
+.roadmap/config.json
+  s_af20639fe91756::t_180cd2eb8d2f08 4,829-836
+  s_af20639fe91756::t_14b33f64756b0b 844
+.roadmap/plans/016-lorcana-dodge-asks-ward-and-evasive-as-two-choices-and-damage-moves-offer-the-wrong-side-upstream-issue-238-fork-pr-1.md
+  s_af20639fe91756::t_180cd2eb8d2f08 8
+.roadmap/plans/072-lorcana-the-bot-finds-no-option-not-even-declining-for-some-optional-move-damage-triggers-and-concedes-mama-odie-voice.md
+  s_af20639fe91756::t_38961fd959557a 33
+  s_af20639fe91756::t_a756f15deaae74 63-66
+  s_af20639fe91756::t_91412ee75a3371 20
+  s_af20639fe91756::t_beec09a1b536d0 16
+  s_af20639fe91756::t_5f868f58a4f26c 19
+  s_af20639fe91756::t_dbac3024727d02 30-31
+  s_af20639fe91756::t_f7e4796f2ed842 32,34-35
+  s_af20639fe91756::t_8d2527ece0b30a 6,28-29
+  s_af20639fe91756::t_65c220a99b8b41 54-55
+  s_af20639fe91756::t_3a88e4f0cfbd03 56-57
+  s_af20639fe91756::t_8ac53140087c1a 58-59
+  s_af20639fe91756::t_8dbaa73d4ab7c1 25
+  s_af20639fe91756::t_da6e626480d09a 15
+  s_af20639fe91756::t_2e265929fc9bec 60-61
+  s_af20639fe91756::t_2d638ff9f0969b 14
+.roadmap/notes/2026-12-17-v0.1.3-pin-candidate.md
+  s_af20639fe91756::t_c0c83972561f99 1-14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ad6981987537b9044a8312d9c45060b0220d11d7",
+  "prompts": {},
+  "sessions": {
+    "s_af20639fe91756": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6ccc00ca-dea3-4f96-81eb-732366b77a25",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
