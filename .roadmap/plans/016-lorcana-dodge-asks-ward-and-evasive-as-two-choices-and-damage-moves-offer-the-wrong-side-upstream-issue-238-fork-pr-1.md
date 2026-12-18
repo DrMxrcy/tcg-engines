@@ -5,6 +5,7 @@ type: bug
 version: 0.1.0
 status: done
 created: 2026-12-03
+bugsFound: 92
 ---
 
 # 🐛 Plan 16: Lorcana: Dodge! asks Ward and Evasive as two choices and damage moves offer the wrong side (upstream issue #238, fork PR #1)
