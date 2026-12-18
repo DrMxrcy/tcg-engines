@@ -5,6 +5,7 @@ import type { ActionResolutionInput, PlayCardExecutionContext } from "./types";
 import { resolveTargetPlayerIds } from "./player-target-resolver";
 import { getEffectTargetSelectionInput } from "./selection-state";
 import { markLastEffectPerformed } from "./event-snapshot-utils";
+import { revealWindowExpiry } from "./reveal-window-expiry";
 
 export function isRevealHandEffect(effect: unknown): effect is RevealHandEffect {
   return (
@@ -41,7 +42,16 @@ export function resolveRevealHandEffect(
     }
 
     const isPrivateLook = effect.visibility === "controller";
-    ctx.framework.zones.reveal(handCards, isPrivateLook ? [cardPlayed.playerId] : "all");
+    // The reveal (or private look) lasts while the effect resolves and in the
+    // state right after it. Without an expiry the window outlived the effect:
+    // pass-turn only clears the passing player's own hand, so an opponent's
+    // revealed hand stayed visible through later turns, and a revealed card
+    // later put into a deck stayed visible at deck top or bottom.
+    ctx.framework.zones.reveal(
+      handCards,
+      isPrivateLook ? [cardPlayed.playerId] : "all",
+      revealWindowExpiry(ctx),
+    );
     revealedAnyCards = true;
     if (!isPrivateLook) {
       for (const cardId of handCards) {
