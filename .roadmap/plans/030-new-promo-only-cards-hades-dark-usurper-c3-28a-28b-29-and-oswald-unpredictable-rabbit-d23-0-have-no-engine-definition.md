@@ -3,7 +3,7 @@ id: 30
 title: New promo-only cards: Hades - Dark Usurper (C3 28a/28b/29) and Oswald - Unpredictable Rabbit (D23 0) have no engine definition
 type: feature
 version: 0.2.0
-status: planned
+status: active
 created: 2026-12-03
 ---
 
@@ -28,7 +28,12 @@ created: 2026-12-03
 - **Fails if:** any existing win path (20 lore, deck-out, concede, match-rule lore goal) changes, the new effect leaks into other cards, or the engine/card suites or the fuzz regress against the stack baseline.
 
 ## 🚶 Step-by-Step Checklist
-- [ ] Step 1: Confirm inkable from the card image and record the card data as a ruling -> target: ruling
+- [x] Step 1: Confirm inkable from the card image and record the card data as a ruling -> target: ruling
+  > evidence: inkable read from the cost frame of all three printing images (scratchpad hades/c2.png crop); card data recorded as a ruling (2026-12-18)
 - [ ] Step 2: Add the win-game effect (types + resolver) and the reveal-inkwell Titan count with engine tests -> target: engine files
 - [ ] Step 3: Add the Hades definition, printings and card tests -> target: card files
 - [ ] Step 4: Full suites, check-types, fuzz on the stack; cherry-pick onto ink/app and update the handoff note -> target: suite run
+
+## ⚖️ Rulings
+
+- **Ruling (2026-12-18, engine-coder):** Hades - Dark Usurper card data: Character, Sapphire, cost 8, inkable (ink-swirl cost frame on all three printings: cardsrealm 28b, dlpromos 28a and 29 images), Strength 10, Willpower 10, Lore 2, Dreamborn · Villain · King · Deity; ABOVE THE RULES — Whenever this character quests, you may reveal your inkwell. If you reveal 5 or more Titan character cards with different names, you win the game. Otherwise, exert all cards in your inkwell. Printings C3 28a (Karolewski, /250), 28b (Besi, /36), 29 (Romero, /8).
