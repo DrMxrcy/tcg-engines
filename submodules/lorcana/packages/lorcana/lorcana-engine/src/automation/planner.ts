@@ -9,7 +9,6 @@ import type {
 } from "#core";
 import type { Effect, ScryDestination, ScryEffect } from "@tcg/lorcana-types";
 import { buildValidationContext } from "../core/runtime/match-runtime.utils";
-import { compareOperator } from "../rules/operator-utils";
 import type { ChallengePreviewResult, PlayCardCostInput } from "../lorcana-engine-base";
 import { lorcanaRuntimeConfig } from "../runtime-game";
 import {
@@ -26,6 +25,7 @@ import {
   toStaticAbilityState,
 } from "../runtime-moves/rules/static-ability-utils";
 import { buildRegistryFromMatchState } from "../runtime-moves/rules/move-registry-cache";
+import { cardDefinitionPassesScryDestination } from "../runtime-moves/resolution/action-effects/scry-effect";
 import { getAppliedCostReductions } from "../rules/derived-state";
 import { cardHasName } from "../card-utils";
 import { analyzeEffectTargets } from "../targeting";
@@ -33,7 +33,6 @@ import { classifyEffectPolarity, classifyTargetedStepPolarity } from "./effect-p
 import type {
   ActivatedAbilityDefinition,
   BagEffectEntry,
-  Classification,
   LorcanaCardDefinition,
   LorcanaMatchState,
   LorcanaProjectedBoardView,
@@ -41,7 +40,6 @@ import type {
   PendingActionEffect,
   ResolutionSelectionContext,
 } from "../types";
-import { isClassification } from "../types";
 
 import { createAutomatedActionBoardSnapshot } from "./decision-trace";
 import { buildAutomatedActionDeckPlanningMetadata } from "./deck-profile";
@@ -564,88 +562,14 @@ function buildNamedCardCandidates(args: {
     .map((card) => card.fullName);
 }
 
-function normalizeScryFilters(filters: unknown): Record<string, unknown>[] {
-  if (Array.isArray(filters)) {
-    return filters.filter((entry): entry is Record<string, unknown> =>
-      Boolean(entry && typeof entry === "object"),
-    );
-  }
-
-  if (filters && typeof filters === "object") {
-    return [filters as Record<string, unknown>];
-  }
-
-  return [];
-}
-
-function matchesScryFilter(
-  adapter: AutomatedActionPlannerAdapter,
-  cardId: CardInstanceId,
-  filter: Record<string, unknown>,
-): boolean {
-  const definition = adapter.getDefinitionByInstanceId(cardId);
-  if (!definition) {
-    return false;
-  }
-
-  switch (String(filter.type ?? "")) {
-    case "and": {
-      const subFilters = Array.isArray(filter.filters)
-        ? filter.filters.filter((entry): entry is Record<string, unknown> =>
-            Boolean(entry && typeof entry === "object"),
-          )
-        : [];
-      return subFilters.every((entry) => matchesScryFilter(adapter, cardId, entry));
-    }
-    case "or": {
-      const subFilters = Array.isArray(filter.filters)
-        ? filter.filters.filter((entry): entry is Record<string, unknown> =>
-            Boolean(entry && typeof entry === "object"),
-          )
-        : [];
-      return (
-        subFilters.length === 0 ||
-        subFilters.some((entry) => matchesScryFilter(adapter, cardId, entry))
-      );
-    }
-    case "not": {
-      const inner = filter.filter;
-      return !(
-        inner &&
-        typeof inner === "object" &&
-        matchesScryFilter(adapter, cardId, inner as Record<string, unknown>)
-      );
-    }
-    case "card-type":
-      return typeof filter.cardType === "string" && definition.cardType === filter.cardType;
-    case "classification":
-      return (
-        isClassification(filter.classification) &&
-        "classifications" in definition &&
-        Array.isArray(definition.classifications) &&
-        definition.classifications.includes(filter.classification as Classification)
-      );
-    case "song":
-      return definition.cardType === "action" && definition.actionSubtype === "song";
-    case "cost":
-    case "cost-comparison": {
-      const cardCost = typeof definition.cost === "number" ? definition.cost : 0;
-      const threshold = typeof filter.value === "number" ? filter.value : Number(filter.value ?? 0);
-      return compareOperator(cardCost, String(filter.comparison ?? "eq"), threshold);
-    }
-    default:
-      return true;
-  }
-}
-
 function cardMatchesScryDestination(
   adapter: AutomatedActionPlannerAdapter,
   cardId: CardInstanceId,
   destination: ScryDestination,
 ): boolean {
-  const filters = normalizeScryFilters(destination.filters ?? destination.filter);
-  return (
-    filters.length === 0 || filters.every((filter) => matchesScryFilter(adapter, cardId, filter))
+  return cardDefinitionPassesScryDestination(
+    adapter.getDefinitionByInstanceId(cardId) as LorcanaCardDefinition | undefined,
+    destination,
   );
 }
 

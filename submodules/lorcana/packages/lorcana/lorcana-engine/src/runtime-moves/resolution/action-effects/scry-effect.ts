@@ -166,14 +166,9 @@ function normalizeScryFilters(filters: unknown): Record<string, unknown>[] {
 }
 
 function evaluateSingleFilter(
-  ctx: ScryValidationContext,
-  cardId: CardInstanceId,
   cardDefinition: LorcanaCardDefinition | undefined,
   filter: Record<string, unknown>,
 ): boolean {
-  // Use ctx and cardId to satisfy reactive dependency tracking in callers
-  void ctx;
-  void cardId;
   const filterType = String(filter.type ?? "");
   const cardType = cardDefinition?.cardType;
   switch (filterType) {
@@ -181,7 +176,7 @@ function evaluateSingleFilter(
       const subFilters = Array.isArray(filter.filters)
         ? (filter.filters as Record<string, unknown>[])
         : [];
-      return subFilters.every((sub) => evaluateSingleFilter(ctx, cardId, cardDefinition, sub));
+      return subFilters.every((sub) => evaluateSingleFilter(cardDefinition, sub));
     }
     case "or": {
       const subFilters = Array.isArray(filter.filters)
@@ -189,7 +184,7 @@ function evaluateSingleFilter(
         : [];
       return (
         subFilters.length === 0 ||
-        subFilters.some((sub) => evaluateSingleFilter(ctx, cardId, cardDefinition, sub))
+        subFilters.some((sub) => evaluateSingleFilter(cardDefinition, sub))
       );
     }
     case "not": {
@@ -197,7 +192,7 @@ function evaluateSingleFilter(
       if (!inner || typeof inner !== "object") {
         return true;
       }
-      return !evaluateSingleFilter(ctx, cardId, cardDefinition, inner);
+      return !evaluateSingleFilter(cardDefinition, inner);
     }
     case "has-name":
       return (
@@ -247,19 +242,25 @@ function evaluateSingleFilter(
   }
 }
 
+/**
+ * Whether a card may go to a scry destination under that destination's filters.
+ * Shared with the bot planner so it never plans a destination the move refuses.
+ */
+export function cardDefinitionPassesScryDestination(
+  cardDefinition: LorcanaCardDefinition | undefined,
+  destination: ScryDestination,
+): boolean {
+  const filters = normalizeScryFilters(destination.filters ?? destination.filter);
+  return filters.every((filter) => evaluateSingleFilter(cardDefinition, filter));
+}
+
 function passesScryFilter(
   ctx: ScryValidationContext,
   cardId: CardInstanceId,
   destination: ScryDestination,
 ): boolean {
-  const filters = normalizeScryFilters(destination.filters ?? destination.filter);
-  if (filters.length === 0) {
-    return true;
-  }
-
   const cardDefinition = ctx.cards.getDefinition(cardId) as LorcanaCardDefinition | undefined;
-
-  return filters.every((filter) => evaluateSingleFilter(ctx, cardId, cardDefinition, filter));
+  return cardDefinitionPassesScryDestination(cardDefinition, destination);
 }
 
 function getScryDestinationMin(destination: ScryDestination, lookedAtCount: number): number {
