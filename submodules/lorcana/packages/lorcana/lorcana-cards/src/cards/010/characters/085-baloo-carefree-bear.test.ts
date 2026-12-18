@@ -1,5 +1,10 @@
 import { describe, expect, it } from "bun:test";
-import { createMockCharacter, LorcanaMultiplayerTestEngine } from "@tcg/lorcana-engine/testing";
+import {
+  createMockCharacter,
+  LorcanaMultiplayerTestEngine,
+  PLAYER_ONE,
+  PLAYER_TWO,
+} from "@tcg/lorcana-engine/testing";
 import { balooCarefreeBear } from "./085-baloo-carefree-bear";
 
 const filler = createMockCharacter({
@@ -148,6 +153,39 @@ describe("Baloo - Carefree Bear", () => {
       expect(testEngine.asPlayerOne().getPendingEffects()).toHaveLength(0);
       expect(testEngine.asPlayerTwo().getPendingEffects()).toHaveLength(0);
     });
+  });
+
+  // CR 6.7.5: the active player performs their part first, then the others in turn order.
+  it("mode 1: asks the active player to discard first when player two plays it", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        hand: [filler],
+        deck: 5,
+      },
+      {
+        inkwell: balooCarefreeBear.cost,
+        hand: [balooCarefreeBear, fillerTwo],
+        deck: 5,
+      },
+    );
+
+    const playerOne = testEngine.asPlayerOne();
+    const playerTwo = testEngine.asPlayerTwo();
+
+    expect(playerOne.passTurn()).toBeSuccessfulCommand();
+    expect(playerTwo.playCard(balooCarefreeBear)).toBeSuccessfulCommand();
+    expect(
+      playerTwo.resolvePendingByCard(balooCarefreeBear, { choiceIndex: 1 }),
+    ).toBeSuccessfulCommand();
+
+    expect(testEngine.asServer().getState().G.pendingEffects[0]?.chooserId).toBe(PLAYER_TWO);
+    expect(playerTwo.resolveNextPending({ targets: [fillerTwo] })).toBeSuccessfulCommand();
+    expect(playerTwo.getCardZone(fillerTwo)).toBe("discard");
+
+    expect(testEngine.asServer().getState().G.pendingEffects[0]?.chooserId).toBe(PLAYER_ONE);
+    expect(playerOne.resolveNextPending({ targets: [filler] })).toBeSuccessfulCommand();
+    expect(playerOne.getCardZone(filler)).toBe("discard");
+    expect(playerOne.getPendingEffects()).toHaveLength(0);
   });
 
   it("regression: ROLL WITH IT ability should trigger and create a bag effect when played", () => {

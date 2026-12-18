@@ -1465,6 +1465,17 @@ export function resolveCandidateTargets(
   );
 }
 
+function orderPlayersFromActive(
+  playerIds: readonly PlayerId[],
+  activePlayerId: PlayerId | undefined,
+): PlayerId[] {
+  const activeIndex = activePlayerId ? playerIds.indexOf(activePlayerId) : -1;
+  if (activeIndex <= 0) {
+    return [...playerIds];
+  }
+  return [...playerIds.slice(activeIndex), ...playerIds.slice(0, activeIndex)];
+}
+
 export function resolvePlayerTargets(
   ctx: EffectTargetRuntimeContext,
   cardPlayed: CardPlayedPayload,
@@ -1474,6 +1485,12 @@ export function resolvePlayerTargets(
   const selector = descriptor.selector ?? "you";
   const controllerId = queryContext?.controllerId ?? cardPlayed.playerId;
   const opponents = ctx.framework.state.playerIds.filter((playerId) => playerId !== controllerId);
+  // CR 6.7.5: when several players act on one effect, the active player goes first,
+  // then the others in turn order.
+  const playersFromActive = orderPlayersFromActive(
+    ctx.framework.state.playerIds,
+    resolveCurrentTurnPlayerId(ctx),
+  );
 
   let candidates: PlayerId[];
   switch (selector) {
@@ -1484,10 +1501,10 @@ export function resolvePlayerTargets(
       candidates = opponents.length > 0 ? [opponents[0]!] : [];
       break;
     case "each-opponent":
-      candidates = [...opponents];
+      candidates = playersFromActive.filter((playerId) => playerId !== controllerId);
       break;
     case "each-player":
-      candidates = [...ctx.framework.state.playerIds];
+      candidates = playersFromActive;
       break;
     case "chosen":
       candidates = queryContext?.strictUnknownFilters ? [] : [...ctx.framework.state.playerIds];
