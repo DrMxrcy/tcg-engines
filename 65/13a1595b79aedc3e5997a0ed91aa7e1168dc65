@@ -1,0 +1,36 @@
+.roadmap/config.json
+  s_af20639fe91756::t_a0bcbfaff5c0ad 908
+  s_af20639fe91756::t_5a8a72d9d2fddf 4,893-900
+.roadmap/plans/095-lorcana-each-player-choices-discard-choice-loop-start-with-player-one-instead-of-the-active-player.md
+  s_af20639fe91756::t_6a91166e08cc65 17-18
+  s_af20639fe91756::t_5a8a72d9d2fddf 9
+  s_af20639fe91756::t_a0bcbfaff5c0ad 6,26,28,32-41
+  s_af20639fe91756::t_f8ef534fcaad9b 21-22
+  s_af20639fe91756::t_b58195f4d1e820 29
+ROADMAP.md
+  s_af20639fe91756::t_a0bcbfaff5c0ad 45
+  s_af20639fe91756::t_15605ecb9c2a69 23,69
+CHANGELOG.internal.md
+  s_af20639fe91756::t_a0bcbfaff5c0ad 61
+  s_af20639fe91756::t_b9b9d1f774e6e3 14
+.roadmap/plans/100-lorcana-draw-mill-gain-lore-and-lose-lore-each-player-switches-still-act-in-seat-order-instead-of-active-player-first.md
+  s_af20639fe91756::t_5a8a72d9d2fddf 1-31
+.roadmap/notes/2026-12-17-v0.1.3-pin-candidate.md
+  s_af20639fe91756::t_9428f1e2244794 89-96
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6513a1595b79aedc3e5997a0ed91aa7e1168dc65",
+  "prompts": {},
+  "sessions": {
+    "s_af20639fe91756": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6ccc00ca-dea3-4f96-81eb-732366b77a25",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
