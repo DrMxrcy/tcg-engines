@@ -94,6 +94,39 @@ describe("Taran - Magically Armed", () => {
       expect(engine.asServer().getCardZone(discardCard1)).toBe("discard");
       expect(engine.asServer().getCardZone(discardCard2)).toBe("discard");
     });
+    it("lets the bot resolve it when the orderings of the discard cards pass the planner's search cap", () => {
+      // Up to 2 of 5 own discard cards: 5 single cards and 10 pairs give 25
+      // orderings, past the planner's cap of 16.
+      const [discardCard4, discardCard5] = [4, 5].map((index) =>
+        createMockCharacter({
+          id: `taran-discard-card-${index}`,
+          name: `Discard Card ${index}`,
+          cost: 1,
+          strength: 1,
+          willpower: 1,
+          lore: 1,
+        }),
+      );
+      const engine = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          hand: [taranMagicallyArmed],
+          inkwell: taranMagicallyArmed.cost,
+          discard: [discardCard1, discardCard2, discardCard3, discardCard4!, discardCard5!],
+          deck: 5,
+        },
+        { deck: 5 },
+      );
+      expect(engine.asPlayerOne().playCard(taranMagicallyArmed)).toBeSuccessfulCommand();
+      expect(engine.asPlayerOne().getBagCount()).toBe(1);
+
+      const result = engine.asServer().takeAutomatedActionForCurrentActor();
+
+      expect(result.fallbackTaken).toBeUndefined();
+      expect(result.selectedCandidate?.family).toBe("resolveBag");
+      expect(result.finalResult.success).toBe(true);
+      expect(engine.asPlayerOne().getBagCount()).toBe(0);
+    });
+
     it("should put up to 2 cards from own discard on bottom of own deck", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
         hand: [taranMagicallyArmed],
