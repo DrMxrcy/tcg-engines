@@ -2896,7 +2896,21 @@ function enumerateMoveCharacterToLocationCandidates(args: {
   const locations = getActorLocationsInPlay(adapter, actorId);
 
   for (const characterId of characters) {
+    const currentLocationId = getProjectedCard(adapter.board, characterId)?.atLocationId;
     for (const locationId of locations) {
+      if (
+        currentLocationId &&
+        currentLocationId !== locationId &&
+        isSameLocationCard(
+          adapter.getDefinitionByInstanceId(currentLocationId),
+          adapter.getDefinitionByInstanceId(locationId),
+        )
+      ) {
+        // Moving between two copies of the same location changes nothing. The move is
+        // legal (CR 4.7) and has no per-turn limit, so with a free move cost the bot
+        // would move the character back and forth until the action limit.
+        continue;
+      }
       addValidatedCandidate(adapter, diagnostics, actorId, candidates, {
         family: "moveCharacterToLocation",
         characterId,
@@ -2904,6 +2918,18 @@ function enumerateMoveCharacterToLocationCandidates(args: {
       });
     }
   }
+}
+
+function isSameLocationCard(
+  left: LorcanaCardDefinition | undefined,
+  right: LorcanaCardDefinition | undefined,
+): boolean {
+  return (
+    left !== undefined &&
+    right !== undefined &&
+    left.name === right.name &&
+    left.version === right.version
+  );
 }
 
 function summarizeDiagnostics(result: {
