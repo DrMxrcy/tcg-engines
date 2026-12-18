@@ -16,7 +16,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 - (pending) Cards revealed from a search are shown to every player.
 - (pending) Looking at an opponent's hand shows it only to you.
 - (pending) Your private looks at your deck stay private.
-- (pending) The computer opponent no longer gives up when it cannot use an optional ability.
+- The computer opponent no longer gives up when it cannot use an optional ability.
 - (pending) The computer opponent no longer loops forever moving between locations.
 - (pending) The list of legal plays matches what the rules allow.
 - (pending) Desperate Plan resolves when you discard nothing.
