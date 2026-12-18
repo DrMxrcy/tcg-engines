@@ -1,0 +1,19 @@
+.roadmap/plans/080-lorcana-the-planner-and-the-song-play-options-ignore-sing-cost-boosts-naveen-s-ukulele-atlantica-concert-hall-record.md
+  s_974bba26ab7d92::t_82fbda79e9b93c 52-55
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b81ef96b7a6b3a8ff703e8a6df9838e7780f8c10",
+  "prompts": {},
+  "sessions": {
+    "s_974bba26ab7d92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d62bc4a-e629-4e66-b92e-e28a60805a0d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
