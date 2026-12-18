@@ -103,4 +103,36 @@ describe("Search for Clues", () => {
     expect(playerOne).toHaveZoneCounts({ hand: 0, discard: 3 });
     expect(playerTwo).toHaveZoneCounts({ hand: 0, discard: 2 });
   });
+
+  // CR 6.7.5: the active player performs their part first, then the others in turn order.
+  it("asks the active player to discard first when player two plays it", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        hand: [moanaOfMotunui, basilTenaciousMouse],
+        deck: 5,
+      },
+      {
+        hand: [searchForClues, mickeyMouseTrueFriend],
+        inkwell: searchForClues.cost,
+        deck: [simbaProtectiveCub],
+      },
+    );
+
+    const playerOne = testEngine.asPlayerOne();
+    const playerTwo = testEngine.asPlayerTwo();
+
+    expect(playerOne.passTurn()).toBeSuccessfulCommand();
+    expect(playerTwo.playCard(searchForClues)).toBeSuccessfulCommand();
+
+    expect(testEngine.asServer().getState().G.pendingEffects[0]?.chooserId).toBe(PLAYER_TWO);
+    expect(
+      playerTwo.respondWith(mickeyMouseTrueFriend, simbaProtectiveCub),
+    ).toBeSuccessfulCommand();
+
+    expect(testEngine.asServer().getState().G.pendingEffects[0]?.chooserId).toBe(PLAYER_ONE);
+    expect(playerOne.respondWith(moanaOfMotunui, basilTenaciousMouse)).toBeSuccessfulCommand();
+
+    expect(playerTwo).toHaveZoneCounts({ hand: 0, discard: 3 });
+    expect(playerOne).toHaveZoneCounts({ hand: 0, discard: 2 });
+  });
 });
