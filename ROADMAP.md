@@ -1,6 +1,7 @@
 # 🗺️ Roadmap: tcg-engines (illumineer.ink engine work)
 
 ## 💡 Idea Incubator
+- Promo: Oswald - Unpredictable Rabbit (D23 #0) ([notes](.roadmap/notes/2026-12-18-promo-oswald-unpredictable-rabbit-d23-0.md))
 - Bot: cap free location moves per character per turn ([notes](.roadmap/notes/2026-12-17-bot-cap-free-location-moves-per-character-per-turn.md))
 - (was #35) Lorcana: return or play-for-free choices with cost 2 or less are refused (Woody - Helping a Friend, Woody - Jungle Guide, Lyle Rourke - Crystallized Commander) ([archived plan](.roadmap/archive/035-lorcana-return-or-play-for-free-choices-with-cost-2-or-less-are-refused-woody-helping-a-friend-woody-jungle-guide-lyle.md))
 - (was #34) Lorcana: "choose and discard a card" on play is refused (Calhoun, David Xanatos, Milo Thatch, Rapunzel, Tod, Scrooge, Infra-Pink Specs) ([archived plan](.roadmap/archive/034-lorcana-choose-and-discard-a-card-on-play-is-refused-calhoun-david-xanatos-milo-thatch-rapunzel-tod-scrooge-infra-pink.md))
