@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "0.1.2",
-  "nextId": 95,
+  "nextId": 96,
   "items": [
     {
       "id": 1,
@@ -850,6 +850,14 @@
       "type": "bug",
       "version": "0.1.3",
       "file": "plans/094-lorcana-reveal-to-all-windows-never-expire-so-a-revealed-card-that-is-played-or-put-back-in-the-deck-stays-visible-to.md"
+    },
+    {
+      "id": 95,
+      "slug": "lorcana-each-player-choices-discard-choice-loop-start-with-player-one-instead-of-the-active-player",
+      "title": "Lorcana: each-player choices (discard-choice loop) start with player one instead of the active player",
+      "type": "bug",
+      "version": "0.1.2",
+      "file": "plans/095-lorcana-each-player-choices-discard-choice-loop-start-with-player-one-instead-of-the-active-player.md"
     }
   ],
   "settings": {
@@ -857,7 +865,7 @@
     "gitTagOnRelease": false,
     "requireAcceptance": true
   },
-  "last_seen_sha": "5a8daeefc7b0a15bc56317e04c2242c215dc276b",
+  "last_seen_sha": "431a90452b243e8542dbcc2b8200530897e9da6b",
   "versionDates": {
     "0.1.1": "2026-12-12",
     "0.1.0": "2026-12-12"
