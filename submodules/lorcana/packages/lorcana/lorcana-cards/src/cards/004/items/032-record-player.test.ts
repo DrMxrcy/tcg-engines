@@ -6,6 +6,28 @@ import {
 } from "@tcg/lorcana-engine/testing";
 import { recordPlayer } from "./032-record-player";
 
+type TestEngine = ReturnType<typeof LorcanaMultiplayerTestEngine.createWithFixture>;
+
+// Bot planner playCard candidates for a song, by cost mode.
+const songCandidates = (
+  engine: TestEngine,
+  song: Parameters<TestEngine["findCardInstanceId"]>[0],
+  mode: "sing" | "singTogether",
+) => {
+  const songId = engine.findCardInstanceId(song, "hand");
+  return engine
+    .asPlayerOne()
+    .enumerateAutomatedActions()
+    .candidates.flatMap((candidate) =>
+      candidate.family === "playCard" &&
+      candidate.cardId === songId &&
+      typeof candidate.cost === "object" &&
+      candidate.cost.cost === mode
+        ? [candidate.cost]
+        : [],
+    );
+};
+
 const songCostThree = createMockSong({
   id: "record-player-song-3",
   name: "Record Player Song Three",
@@ -153,5 +175,41 @@ describe("Record Player", () => {
         testEngine.asPlayerOne().singSong(songCostFour, nonStitchSinger),
       ).not.toBeSuccessfulCommand();
     });
+  });
+});
+
+describe("Record Player: HIT PARADE in play options and the bot planner", () => {
+  it("CR 8.11.3: the +1 adds to a Stitch's Singer (cost 2, Singer 4 counts as 5)", () => {
+    const singingStitch = createMockCharacter({
+      id: "record-player-singing-stitch",
+      name: "Stitch",
+      cost: 2,
+      abilities: [{ type: "keyword", keyword: "Singer", value: 4, text: "Singer 4" }],
+    });
+    const songCostFive = createMockSong({
+      id: "record-player-song-5",
+      name: "Record Player Song Five",
+      cost: 5,
+      text: "A test song.",
+    });
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      hand: [songCostFive],
+      play: [recordPlayer, { card: singingStitch, isDrying: false }],
+    });
+
+    expect(testEngine.asPlayerOne().singSong(songCostFive, singingStitch)).toBeSuccessfulCommand();
+  });
+
+  it("the bot offers the solo sing and the play CTA is enabled for a boosted Stitch with no ink", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      hand: [songCostFour],
+      play: [recordPlayer, { card: stitchCharacter, isDrying: false }],
+    });
+    const stitchId = testEngine.findCardInstanceId(stitchCharacter, "play");
+
+    expect(songCandidates(testEngine, songCostFour, "sing")).toEqual([
+      { cost: "sing", singer: stitchId },
+    ]);
+    expect(testEngine.asPlayerOne().getPlayCardDisabledReason(songCostFour)).toBeNull();
   });
 });
