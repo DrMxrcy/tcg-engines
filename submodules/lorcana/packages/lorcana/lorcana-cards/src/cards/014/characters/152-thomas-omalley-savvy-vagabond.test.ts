@@ -175,3 +175,61 @@ describe("Thomas O'Malley - Savvy Vagabond", () => {
     expect(testEngine.asPlayerOne().getZonesCardCount().deck).toBe(1);
   });
 });
+
+const revealWindowFillers = [1, 2, 3].map((n) =>
+  createMockCharacter({
+    id: `thomas-omalley-reveal-filler-${n}`,
+    name: `Reveal Filler ${n}`,
+    cost: 1,
+  }),
+);
+
+function definitionIdsVisible(board: {
+  cards: Record<string, { definitionId?: string } | undefined>;
+}) {
+  return Object.values(board.cards).map((card) => card?.definitionId);
+}
+
+describe("Thomas O'Malley - Savvy Vagabond - reveal window", () => {
+  it("hides the opponent's bottomed card once the reveal window ends", () => {
+    const opponentTop = createMockCharacter({
+      id: "omalley-opponent-top",
+      name: "Opp Top",
+      cost: 1,
+    });
+    const opponentNext = createMockCharacter({
+      id: "omalley-opponent-next",
+      name: "Opp Next",
+      cost: 2,
+    });
+    const g = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        deck: [cheapTop, priceyTop],
+        play: [
+          { card: thomasOmalleySavvyVagabond, isDrying: false },
+          ...revealWindowFillers.map((card) => ({ card, isDrying: false })),
+        ],
+      },
+      { deck: [opponentNext, opponentTop] },
+    );
+
+    expect(g.asPlayerOne().quest(thomasOmalleySavvyVagabond)).toBeSuccessfulCommand();
+    expect(g.getCardDefinitionIdsInZone("deck", PLAYER_TWO)).toEqual([
+      opponentTop.id,
+      opponentNext.id,
+    ]);
+
+    // Right after the effect, player one still sees the revealed card at the bottom of player two's deck.
+    const boardAfterReveal = g.getBoard("playerOne");
+    const revealedBottom = boardAfterReveal.players[PLAYER_TWO].deckBottom as string;
+    expect(boardAfterReveal.cards[revealedBottom]?.definitionId).toBe(opponentTop.id);
+
+    for (const filler of revealWindowFillers) {
+      expect(g.asPlayerOne().quest(filler)).toBeSuccessfulCommand();
+    }
+
+    const boardLater = g.getBoard("playerOne");
+    expect(boardLater.players[PLAYER_TWO].deckBottom).toBeUndefined();
+    expect(definitionIdsVisible(boardLater)).not.toContain(opponentTop.id);
+  });
+});
