@@ -180,7 +180,7 @@ describe("Ancestral Guitar limits", () => {
     ).not.toBeSuccessfulCommand();
   });
 
-  it("raises printed cost, rather than adding two to an existing Singer value", () => {
+  it("CR 8.11.3: adds two to an existing Singer value (cost 3, Singer 5 counts as 7)", () => {
     const existingSinger = createMockCharacter({
       id: "guitar-existing-singer",
       name: "Existing Singer",
@@ -188,14 +188,20 @@ describe("Ancestral Guitar limits", () => {
       abilities: [{ type: "keyword", keyword: "Singer", value: 5 }],
     });
     const tooExpensive = createMockSong({
-      id: "guitar-six",
-      name: "Six",
-      cost: 6,
+      id: "guitar-eight",
+      name: "Eight",
+      cost: 8,
+      text: "A test song.",
+    });
+    const sevenSong = createMockSong({
+      id: "guitar-seven",
+      name: "Seven",
+      cost: 7,
       text: "A test song.",
     });
     const engine = LorcanaMultiplayerTestEngine.createWithFixture({
       play: [ancestralGuitar, { card: existingSinger, isDrying: false }],
-      hand: [tooExpensive, expensiveSong],
+      hand: [tooExpensive, sevenSong],
       inkwell: 1,
     });
     expect(
@@ -205,7 +211,7 @@ describe("Ancestral Guitar limits", () => {
       }),
     ).toBeSuccessfulCommand();
     expect(engine.asPlayerOne().singSong(tooExpensive, existingSinger)).not.toBeSuccessfulCommand();
-    expect(engine.asPlayerOne().singSong(expensiveSong, existingSinger)).toBeSuccessfulCommand();
+    expect(engine.asPlayerOne().singSong(sevenSong, existingSinger)).toBeSuccessfulCommand();
   });
 });
 

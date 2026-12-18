@@ -557,13 +557,22 @@ export function getSingerThreshold(cardDef: LorcanaCardDefinition | undefined): 
   return getKeywordSingerThreshold(cardDef) ?? getCharacterCost(cardDef);
 }
 
+/**
+ * Total cost a character counts as to sing songs (CR 8.11.2, 8.11.3):
+ * (largest Singer value, else printed cost) + every "+N cost to sing songs" boost.
+ *
+ * `G` carries this-turn boosts (Naveen's Ukulele, Ancestral Guitar) and `registry`
+ * carries static boosts (Atlantica - Concert Hall, Record Player). Both are required
+ * keys so every caller (validator, planner, play options) reads the same boosts;
+ * passing `undefined` skips that source.
+ */
 export function getSingerThresholdForInstance(args: {
   framework: Pick<BasicCostValidationContext["framework"], "state">;
   singerId: CardInstanceId;
   singerDef: LorcanaCardDefinition | undefined;
   getDefinitionByInstanceId: (cardId: CardInstanceId) => LorcanaCardDefinition | undefined;
-  G?: { continuousEffects?: unknown };
-  registry?: StaticEffectRegistry;
+  G: { continuousEffects?: unknown } | undefined;
+  registry: StaticEffectRegistry | undefined;
 }): number | null {
   const { framework, singerId, singerDef, getDefinitionByInstanceId, G, registry } = args;
   const baseThreshold = getSingerThreshold(singerDef);
@@ -657,13 +666,13 @@ export function getSingerThresholdForInstance(args: {
       )
     : 0;
 
-  // Per rule 8.11: a "+N cost to sing songs" modifier raises the modified printed
-  // cost, and a Singer character can sing songs up to max(Singer value, modified
-  // printed cost). The `singer-threshold` stat modifier encodes "+N cost to sing".
+  // CR 8.11.3: the Singer value is combined with every "+N cost to sing songs"
+  // boost (the `singer-threshold` modifier). Ursula - Vanessa (cost 2, Singer 4)
+  // at Atlantica - Concert Hall (+2) counts as 6. Several Singer grants do not
+  // stack: the largest Singer value replaces the printed cost.
   const singerValue = Math.max(keywordSingerValue, grantedSingerThreshold);
   const costToSingModifier = staticModifier + continuousModifier;
-  const modifiedPrintedCost = printedCost + costToSingModifier;
-  return Math.max(baseThreshold, singerValue, modifiedPrintedCost);
+  return (singerValue > 0 ? singerValue : printedCost) + costToSingModifier;
 }
 
 /** Sing Together N from keyword data when available, else from card text fallback. */

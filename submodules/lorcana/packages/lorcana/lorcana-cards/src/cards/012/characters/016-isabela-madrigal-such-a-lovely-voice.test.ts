@@ -94,53 +94,55 @@ describe("Isabela Madrigal - Such a Lovely Voice", () => {
   });
 
   describe("Singer interaction with +N cost to sing songs (rule 8.11 — Wilds Unknown)", () => {
-    // Per the Wilds Unknown 8.11 clarification, when a Singer character is
-    // affected by a "counts as having +N cost to sing songs" modifier, the
-    // higher of (Singer value, modified printed cost) governs which songs they
-    // can sing. Isabela has Singer 5 (printed cost 3). With Naveen's Ukulele
-    // adding +3, modified printed cost = 6. max(5, 6) = 6, so she should be
-    // able to sing a cost-6 song but not a cost-7 song.
+    // CR 8.11.3 (2.2.0): when a Singer character is affected by a "counts as
+    // having +N cost to sing songs" modifier, the Singer value is combined with
+    // the +N. Isabela has Singer 5 (printed cost 3). With Naveen's Ukulele
+    // adding +3 she counts as 5 + 3 = 8, so she can sing a cost-8 song but not
+    // a cost-9 song.
 
-    const songCost6 = createMockSong({
-      id: "isabela-singer-rule-song-6",
-      name: "Cost Six Song",
-      cost: 6,
+    const songCost8 = createMockSong({
+      id: "isabela-singer-rule-song-8",
+      name: "Cost Eight Song",
+      cost: 8,
       text: "Test song.",
     });
 
-    const songCost7 = createMockSong({
-      id: "isabela-singer-rule-song-7",
-      name: "Cost Seven Song",
-      cost: 7,
+    const songCost9 = createMockSong({
+      id: "isabela-singer-rule-song-9",
+      name: "Cost Nine Song",
+      cost: 9,
       text: "Test song.",
     });
 
-    it("can sing a cost-6 song after +3 cost-to-sing modifier (max(Singer 5, 3+3) = 6)", () => {
+    it("can sing a cost-8 song after +3 cost-to-sing modifier (Singer 5 + 3 = 8)", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
         play: [{ card: isabelaMadrigalSuchALovelyVoice, isDrying: false }, naveensUkulele],
-        hand: [songCost6],
+        hand: [songCost8],
         inkwell: 1, // pay activation cost of Naveen's Ukulele
         deck: 3,
       });
 
-      // Without ukulele, Singer 5 already enables cost-5 songs but not cost-6.
-      // Apply +3 cost to sing — modified printed cost = 6, Singer = 5, max = 6.
+      // Without ukulele, Singer 5 enables cost-5 songs but not cost-8.
+      expect(
+        testEngine.asPlayerOne().singSong(songCost8, isabelaMadrigalSuchALovelyVoice).success,
+      ).toBe(false);
+      // Apply +3 cost to sing: Singer 5 + 3 = 8.
       expect(
         testEngine.asPlayerOne().activateAbility(naveensUkulele, {
           targets: [isabelaMadrigalSuchALovelyVoice],
         }),
       ).toBeSuccessfulCommand();
 
-      // Now Isabela should be able to sing the cost-6 song.
+      // Now Isabela should be able to sing the cost-8 song.
       expect(
-        testEngine.asPlayerOne().singSong(songCost6, isabelaMadrigalSuchALovelyVoice),
+        testEngine.asPlayerOne().singSong(songCost8, isabelaMadrigalSuchALovelyVoice),
       ).toBeSuccessfulCommand();
     });
 
-    it("cannot sing a cost-7 song after +3 cost-to-sing modifier (max(5, 6) = 6 < 7)", () => {
+    it("cannot sing a cost-9 song after +3 cost-to-sing modifier (5 + 3 = 8 < 9)", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
         play: [{ card: isabelaMadrigalSuchALovelyVoice, isDrying: false }, naveensUkulele],
-        hand: [songCost7],
+        hand: [songCost9],
         inkwell: 1,
         deck: 3,
       });
@@ -151,9 +153,9 @@ describe("Isabela Madrigal - Such a Lovely Voice", () => {
         }),
       ).toBeSuccessfulCommand();
 
-      // Modified printed cost = 6, Singer = 5, max = 6 < 7 — must fail.
+      // Singer 5 + 3 = 8 < 9 — must fail.
       expect(
-        testEngine.asPlayerOne().singSong(songCost7, isabelaMadrigalSuchALovelyVoice),
+        testEngine.asPlayerOne().singSong(songCost9, isabelaMadrigalSuchALovelyVoice),
       ).not.toBeSuccessfulCommand();
     });
   });
