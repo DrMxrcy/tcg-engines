@@ -37,6 +37,20 @@ export type TargetSelectionAvailability = {
   requiresExplicitTargetSelection: boolean;
 };
 
+/**
+ * A chosen-to-chosen damage move needs a source and a different destination
+ * from their own pools. With no such pair (no opposing character to move the
+ * damage to, say) nothing can be chosen and the effect does as much as it can:
+ * nothing (CR 1.2.3, 6.1.2).
+ */
+export function hasNoLegalDamageMovePair(analysis: TargetAnalysis): boolean {
+  const endpoints = analysis.damageMoveEndpoints;
+  if (!endpoints) return false;
+  return !endpoints.from.some((source) =>
+    endpoints.to.some((destination) => destination !== source),
+  );
+}
+
 export function analyzeTargetSelectionAvailabilityFromAnalysis(
   effectOrAbility: unknown,
   analysis: TargetAnalysis,
@@ -48,6 +62,7 @@ export function analyzeTargetSelectionAvailabilityFromAnalysis(
   const minSelections = Math.max(0, options?.minSelections ?? analysis.minSelections);
   const maxSelections = Math.max(0, options?.maxSelections ?? analysis.maxSelections);
   const requiresExplicitTargetSelection = analysis.requiresExplicitSelection;
+  const damageMoveCanPair = !hasNoLegalDamageMovePair(analysis);
   const canSatisfyRequiredSelection =
     !requiresExplicitTargetSelection ||
     minSelections <= 0 ||
@@ -57,7 +72,8 @@ export function analyzeTargetSelectionAvailabilityFromAnalysis(
       // own multi-card selection still needs enough distinct cards of one owner.
       (analysis.sameOwnerTargetGroups ?? []).every(
         (group) => group.maxSameOwnerSelections >= group.minSelections,
-      ));
+      ) &&
+      damageMoveCanPair);
 
   const resolutionReqs = analyzeResolutionRequirements(effectOrAbility);
 
