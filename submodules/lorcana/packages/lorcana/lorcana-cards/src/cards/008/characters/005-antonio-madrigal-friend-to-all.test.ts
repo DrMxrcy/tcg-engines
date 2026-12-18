@@ -167,3 +167,32 @@ describe("Antonio Madrigal - Friend to All", () => {
     expect(testEngine.asPlayerOne().getCardZone(searchableCharacter)).toBe("deck");
   });
 });
+
+describe("Antonio Madrigal - Friend to All - reveal to all players (CR 6.1.14.1)", () => {
+  it("shows the found character to the opponent", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        play: [
+          { card: antonioMadrigalFriendToAll, isDrying: false },
+          { card: singer, isDrying: false },
+        ],
+        hand: [songToSing],
+        deck: [tooExpensiveCharacter, searchableCharacter, fillerCard],
+      },
+      { deck: 2 },
+    );
+    const searchableId = testEngine.findCardInstanceId(searchableCharacter, "deck", "player_one");
+
+    expect(testEngine.asPlayerOne().singSong(songToSing, singer)).toBeSuccessfulCommand();
+    expect(
+      testEngine.asPlayerOne().resolvePendingByCard(antonioMadrigalFriendToAll, {
+        resolveOptional: true,
+      }),
+    ).toBeSuccessfulCommand();
+
+    expect(testEngine.asPlayerOne().getCardZone(searchableCharacter)).toBe("hand");
+    expect(testEngine.getBoard("playerTwo").cards[searchableId]?.definitionId).toBe(
+      searchableCharacter.id,
+    );
+  });
+});
