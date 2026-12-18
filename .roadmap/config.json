@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "0.1.2",
-  "nextId": 93,
+  "nextId": 94,
   "items": [
     {
       "id": 1,
@@ -834,6 +834,14 @@
       "type": "bug",
       "version": "0.1.3",
       "file": "plans/092-lorcana-juju-mama-odie-s-companion-s-mandatory-move-damage-softlocks-when-no-legal-pair-exists-stack-only-from-the-fork.md"
+    },
+    {
+      "id": 93,
+      "slug": "lorcana-the-next-player-s-discard-choice-starts-with-the-previous-player-s-targets-pre-selected-friar-tuck-priest-of",
+      "title": "Lorcana: the next player's discard-choice starts with the previous player's targets pre-selected (Friar Tuck - Priest of Nottingham, Search for Clues)",
+      "type": "bug",
+      "version": "0.1.3",
+      "file": "plans/093-lorcana-the-next-player-s-discard-choice-starts-with-the-previous-player-s-targets-pre-selected-friar-tuck-priest-of.md"
     }
   ],
   "settings": {
@@ -841,7 +849,7 @@
     "gitTagOnRelease": false,
     "requireAcceptance": true
   },
-  "last_seen_sha": "8b55ab10161d6e8414e89dee341a0e93a72fe772",
+  "last_seen_sha": "cfa88edfe51ee3a1dfda1f9c5ed483afc3a15ddb",
   "versionDates": {
     "0.1.1": "2026-12-12",
     "0.1.0": "2026-12-12"
