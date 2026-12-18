@@ -1,0 +1,46 @@
+.roadmap/plans/069-lorcana-search-your-deck-and-reveal-it-to-all-players-only-reveals-to-the-searcher-don-t-be-nervous-the-glass-slipper.md
+  s_af20639fe91756::t_00dd32db5b96d8 8
+  s_af20639fe91756::t_95b4abc8ae4d94 60-63
+  s_af20639fe91756::t_8af788ff927d9e 33-34
+  s_af20639fe91756::t_f53cb33832d3f7 15
+  s_af20639fe91756::t_7907eb2fa6414d 17
+  s_af20639fe91756::t_0fbead968739b7 6,27,64-65
+  s_af20639fe91756::t_bf1162585ab4b5 35-36,56-57
+  s_af20639fe91756::t_839197f49d5c9e 25
+  s_af20639fe91756::t_52de501ccbb94d 28
+  s_af20639fe91756::t_c057587426c618 37-38
+  s_af20639fe91756::t_27a94b02f317eb 21
+  s_af20639fe91756::t_d55ae8f0344c7b 16
+  s_af20639fe91756::t_b2607d21625b71 31-32,66-69
+  s_af20639fe91756::t_92c3c3fc79d502 20
+  s_af20639fe91756::t_6d40ead7095f75 58-59
+.roadmap/notes/2026-12-17-v0.1.3-pin-candidate.md
+  s_af20639fe91756::t_d01ed8cde011a0 32-39
+ROADMAP.md
+  s_af20639fe91756::t_0fbead968739b7 47-48
+  s_af20639fe91756::t_00dd32db5b96d8 23,45
+.roadmap/plans/094-lorcana-reveal-to-all-windows-never-expire-so-a-revealed-card-that-is-played-or-put-back-in-the-deck-stays-visible-to.md
+  s_af20639fe91756::t_00dd32db5b96d8 1-31
+.roadmap/config.json
+  s_af20639fe91756::t_b2607d21625b71 860
+  s_af20639fe91756::t_00dd32db5b96d8 4,845-852
+CHANGELOG.internal.md
+  s_af20639fe91756::t_00dd32db5b96d8 54
+  s_af20639fe91756::t_0fbead968739b7 16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "520911f216878f02a832693dfed96be48f8248cf",
+  "prompts": {},
+  "sessions": {
+    "s_af20639fe91756": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6ccc00ca-dea3-4f96-81eb-732366b77a25",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
