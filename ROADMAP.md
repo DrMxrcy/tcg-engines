@@ -20,7 +20,7 @@
 
 ### [x] v0.1.1 — 100% · 26 items · shipped 2026-12-12 ([history](CHANGELOG.internal.md))
 
-### [ ] v0.1.2 — 99%
+### [ ] v0.1.2 — 96%
 - [x] **#56 Lorcana: Chernabog - Creature of the Night makes no one exert and locks himself instead of the opposing character (007-050)** `bug` — 100% ([plan](.roadmap/plans/056-lorcana-chernabog-creature-of-the-night-makes-no-one-exert-and-locks-himself-instead-of-the-opposing-character-007-050.md))
 - [x] **#57 Lorcana: Raya - Guardian of the Dragon Gem readies any character and puts "can't quest" on herself (004-122)** `bug` — 100% ([plan](.roadmap/plans/057-lorcana-raya-guardian-of-the-dragon-gem-readies-any-character-and-puts-can-t-quest-on-herself-004-122.md))
 - [x] **#58 Lorcana: Honey Lemon - Chemical Genius makes the opponent discard without paying the printed 2 ink (006-074, P2-011)** `bug` — 100% ([plan](.roadmap/plans/058-lorcana-honey-lemon-chemical-genius-makes-the-opponent-discard-without-paying-the-printed-2-ink-006-074-p2-011.md))
@@ -42,9 +42,10 @@
 - [x] **#87 Lorcana: a card put into the inkwell from play by an effect is not counted as inked this turn (Chicha - Dedicated Mother and "second card inked" checks)** `bug` — 100% ([plan](.roadmap/plans/087-lorcana-a-card-put-into-the-inkwell-from-play-by-an-effect-is-not-counted-as-inked-this-turn-chicha-dedicated-mother.md))
 - [ ] **#89 Follow-up: Track upstream intake of #236, #237 and #238 so the app can return its pin to an upstream commit — remaining steps** `chore` — 0% (+1 waiting) ([plan](.roadmap/plans/089-follow-up-track-upstream-intake-of-236-237-and-238-so-the-app-can-return-its-pin-to-an-upstream-commit-remaining-steps.md))
 - [x] **#90 Lorcana: cache the static-effect registry so bot sims skip rebuilding it each move (app #1323, #1326)** `feature` — 100% ([plan](.roadmap/plans/090-lorcana-cache-the-static-effect-registry-so-bot-sims-skip-rebuilding-it-each-move-app-1323-1326.md))
+- [ ] **#94 Lorcana: reveal-to-all windows never expire, so a revealed card that is played or put back in the deck stays visible to the opponent (search-deck, reveal-top-card, reveal-and-route, reveal-until-match)** `bug` — 0% ([plan](.roadmap/plans/094-lorcana-reveal-to-all-windows-never-expire-so-a-revealed-card-that-is-played-or-put-back-in-the-deck-stays-visible-to.md))
 
-### [ ] v0.1.3 — 40%
-- [ ] **#69 Lorcana: "search your deck … and reveal it to all players" only reveals to the searcher (Don't Be Nervous, The Glass Slipper, Minnie Mouse - Drum Major and 6 more)** `bug` — 0% ([plan](.roadmap/plans/069-lorcana-search-your-deck-and-reveal-it-to-all-players-only-reveals-to-the-searcher-don-t-be-nervous-the-glass-slipper.md))
+### [ ] v0.1.3 — 49%
+- [x] **#69 Lorcana: "search your deck … and reveal it to all players" only reveals to the searcher (Don't Be Nervous, The Glass Slipper, Minnie Mouse - Drum Major and 6 more)** `bug` — 100% ([plan](.roadmap/plans/069-lorcana-search-your-deck-and-reveal-it-to-all-players-only-reveals-to-the-searcher-don-t-be-nervous-the-glass-slipper.md))
 - [ ] **#70 Lorcana: "look at an opponent's hand" reveals that hand to all players (Diablo - Maleficent's Spy, Dolores Madrigal - Hears Everything)** `bug` — 0% ([plan](.roadmap/plans/070-lorcana-look-at-an-opponent-s-hand-reveals-that-hand-to-all-players-diablo-maleficent-s-spy-dolores-madrigal-hears.md))
 - [ ] **#71 Lorcana: the opponent's projected board carries the names, costs and ids of cards a player is privately looking at (scry and deck search)** `bug` — 0% ([plan](.roadmap/plans/071-lorcana-the-opponent-s-projected-board-carries-the-names-costs-and-ids-of-cards-a-player-is-privately-looking-at-scry.md))
 - [x] **#72 Lorcana: the bot finds no option (not even declining) for some optional "move damage" triggers and concedes (Mama Odie - Voice of Wisdom, Heihei - Created by the Vine)** `bug` — 100% ([plan](.roadmap/plans/072-lorcana-the-bot-finds-no-option-not-even-declining-for-some-optional-move-damage-triggers-and-concedes-mama-odie-voice.md))
