@@ -27,6 +27,7 @@ import { matchesCardFilterArray } from "./card-filter-match-utils";
 import { analyzeEffectTargets, isChosenPlayerTarget } from "../../../targeting/runtime";
 import {
   analyzeTargetSelectionAvailabilityFromAnalysis,
+  hasNoLegalDamageMovePair,
   normalizeSelectedTargets,
   resolveCandidateTargets,
   normalizeTargetDescriptor,
@@ -938,6 +939,18 @@ function buildGenericTargetSelectionContext(
   const availability = analyzeTargetSelectionAvailabilityFromAnalysis(args.effect, analysis);
   const candidateCount = cardCandidates.length + playerCandidates.length;
   const hasCandidates = candidateCount > 0;
+  // A mandatory chosen-to-chosen damage move whose ends have candidates but no
+  // legal (from, to) pair (no opposing character to move the damage to, say)
+  // has nothing to choose: it resolves as a no-op instead of asking for a pair
+  // no answer can satisfy (CR 1.2.3, 6.1.2). With no candidates at all the
+  // empty resolution below already applies.
+  if (
+    hasCandidates &&
+    availability.shouldAutoRejectForNoValidTargets &&
+    hasNoLegalDamageMovePair(analysis)
+  ) {
+    return undefined;
+  }
   const hasAutoResolvedSelection =
     expectedSlottedKind === "move-to-location" &&
     Array.isArray(autoResolvedSlots) &&
