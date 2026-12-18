@@ -36385,5 +36385,35 @@
     "flavorText": "It's time to see what I can do %To test the limits and break through",
     "setRotationState": "CoreConstructed",
     "sortNumber": -1
+  },
+  "set15-c3-028a-challenge": {
+    "id": "set15-c3-028a-challenge",
+    "gameCardId": "hDu",
+    "set": "set15",
+    "cardNumber": 28,
+    "rarity": "special",
+    "specialRarity": "challenge",
+    "promoSheetCode": "C3",
+    "author": "Marcin Karolewski"
+  },
+  "set15-c3-028b-challenge": {
+    "id": "set15-c3-028b-challenge",
+    "gameCardId": "hDu",
+    "set": "set15",
+    "cardNumber": 28,
+    "rarity": "special",
+    "specialRarity": "challenge",
+    "promoSheetCode": "C3",
+    "author": "Alberto Besi"
+  },
+  "set15-c3-029-challenge": {
+    "id": "set15-c3-029-challenge",
+    "gameCardId": "hDu",
+    "set": "set15",
+    "cardNumber": 29,
+    "rarity": "special",
+    "specialRarity": "challenge",
+    "promoSheetCode": "C3",
+    "author": "Cristian Romero"
   }
 }
