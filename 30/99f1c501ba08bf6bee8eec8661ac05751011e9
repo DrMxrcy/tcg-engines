@@ -1,0 +1,27 @@
+.roadmap/plans/072-lorcana-the-bot-finds-no-option-not-even-declining-for-some-optional-move-damage-triggers-and-concedes-mama-odie-voice.md
+  s_af20639fe91756::t_f874611ebce41f 6,64-65
+  s_af20639fe91756::t_da14eaaaef94a4 24
+  s_af20639fe91756::t_2bed53e1525214 26
+ROADMAP.md
+  s_af20639fe91756::t_f874611ebce41f 45,49
+.roadmap/config.json
+  s_af20639fe91756::t_f874611ebce41f 844
+CHANGELOG.internal.md
+  s_af20639fe91756::t_f874611ebce41f 19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3099f1c501ba08bf6bee8eec8661ac05751011e9",
+  "prompts": {},
+  "sessions": {
+    "s_af20639fe91756": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6ccc00ca-dea3-4f96-81eb-732366b77a25",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
