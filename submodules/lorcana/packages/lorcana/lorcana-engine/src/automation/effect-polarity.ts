@@ -121,6 +121,7 @@ const BENEFICIAL_TYPES: ReadonlySet<string> = new Set([
   "move-cost-reduction",
   "grant-abilities-while-here",
   "support",
+  "win-game",
 ]);
 
 const HARMFUL_TYPES: ReadonlySet<string> = new Set([
@@ -141,6 +142,7 @@ const HARMFUL_TYPES: ReadonlySet<string> = new Set([
   "return-random-from-inkwell",
   "lore-loss",
   "take-damage",
+  "exert-inkwell",
 ]);
 
 const NEUTRAL_TYPES: ReadonlySet<string> = new Set([

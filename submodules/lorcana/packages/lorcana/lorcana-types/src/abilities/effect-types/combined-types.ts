@@ -15,6 +15,7 @@ import type {
   DiscardEffect,
   DrawEffect,
   ExertEffect,
+  ExertInkwellEffect,
   GainInkDropEffect,
   GainLoreEffect,
   RevealTopsHighestCostToHandEffect,
@@ -80,6 +81,7 @@ import type {
   StatFloorEffect,
   SetStatEffect,
   WinConditionEffect,
+  WinGameEffect,
 } from "./modifier-effects";
 import type {
   EnablePlayFromDiscardEffect,
@@ -124,6 +126,7 @@ export type Effect =
   | LoseLoreEffect
   // Card State
   | ExertEffect
+  | ExertInkwellEffect
   | ReadyEffect
   | BanishEffect
   | SelectTargetEffect
@@ -180,6 +183,7 @@ export type Effect =
   // Special State Modifications
   | EntersPlayEffect
   | WinConditionEffect
+  | WinGameEffect
   | PropertyModificationEffect
   // Additional effects for parser support
   | CostEffectEffect
