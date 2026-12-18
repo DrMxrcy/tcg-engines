@@ -848,7 +848,7 @@
       "slug": "lorcana-reveal-to-all-windows-never-expire-so-a-revealed-card-that-is-played-or-put-back-in-the-deck-stays-visible-to",
       "title": "Lorcana: reveal-to-all windows never expire, so a revealed card that is played or put back in the deck stays visible to the opponent (search-deck, reveal-top-card, reveal-and-route, reveal-until-match)",
       "type": "bug",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "file": "plans/094-lorcana-reveal-to-all-windows-never-expire-so-a-revealed-card-that-is-played-or-put-back-in-the-deck-stays-visible-to.md"
     }
   ],
@@ -857,7 +857,7 @@
     "gitTagOnRelease": false,
     "requireAcceptance": true
   },
-  "last_seen_sha": "82a90a9cae00ba606e89d1b636fe046e160c4d2d",
+  "last_seen_sha": "520911f216878f02a832693dfed96be48f8248cf",
   "versionDates": {
     "0.1.1": "2026-12-12",
     "0.1.0": "2026-12-12"
