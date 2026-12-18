@@ -433,6 +433,71 @@ function sanitizeProjectedBagPayload(
   return sanitized;
 }
 
+function isHiddenCardReference(
+  value: unknown,
+  state: LorcanaMatchState,
+  roleCtx: ViewRoleContext,
+): boolean {
+  return (
+    typeof value === "string" &&
+    state.ctx.zones.private.cardIndex[value] !== undefined &&
+    !isCardVisibleToRole(state, value, roleCtx)
+  );
+}
+
+/**
+ * Removes every reference to a card the viewer cannot see: card-id strings,
+ * card-id keys, and array entries describing such a card (`{ cardId, label, cost, ... }`).
+ * Used on pending choices the viewer is not making, so another player's private
+ * look (scry, deck search, look at a hand) does not reach their board.
+ */
+function redactHiddenCardReferences(
+  value: unknown,
+  state: LorcanaMatchState,
+  roleCtx: ViewRoleContext,
+): unknown {
+  if (Array.isArray(value)) {
+    const redacted: unknown[] = [];
+    for (const entry of value) {
+      if (isHiddenCardReference(entry, state, roleCtx)) {
+        continue;
+      }
+      if (
+        entry &&
+        typeof entry === "object" &&
+        !Array.isArray(entry) &&
+        isHiddenCardReference((entry as Record<string, unknown>).cardId, state, roleCtx)
+      ) {
+        continue;
+      }
+      redacted.push(redactHiddenCardReferences(entry, state, roleCtx));
+    }
+    return redacted;
+  }
+
+  if (!value || typeof value !== "object") {
+    return value;
+  }
+
+  const redacted: Record<string, unknown> = {};
+  for (const [key, child] of Object.entries(value)) {
+    if (
+      isHiddenCardReference(key, state, roleCtx) ||
+      isHiddenCardReference(child, state, roleCtx)
+    ) {
+      continue;
+    }
+    redacted[key] = redactHiddenCardReferences(child, state, roleCtx);
+  }
+  return redacted;
+}
+
+function isViewerTheChooser(roleCtx: ViewRoleContext, chooserId: unknown): boolean {
+  return (
+    roleCtx.role === "player" && typeof chooserId === "string" && roleCtx.playerID === chooserId
+  );
+}
+
 function staticRevealAffectsPlayer(args: {
   sourceControllerId?: PlayerId;
   targetPlayerId: PlayerId;
@@ -919,28 +984,42 @@ export function projectLorcanaBoardView(
     activeEffects: projection.activeEffects,
     pendingEffects: projection.pendingEffects
       .filter((pendingEffect) => pendingEffect.source !== "priority")
-      .map((pendingEffect) => ({
-        ...pendingEffect,
-        abilityIndex:
-          pendingEffect.source === "game" &&
-          pendingEffect.payload &&
-          typeof pendingEffect.payload === "object" &&
-          "abilityIndex" in pendingEffect.payload &&
-          typeof pendingEffect.payload.abilityIndex === "number"
-            ? pendingEffect.payload.abilityIndex
-            : undefined,
-        selectionContext:
-          pendingEffect.source === "game" &&
-          pendingEffect.payload &&
-          typeof pendingEffect.payload === "object" &&
-          "selectionContext" in pendingEffect.payload
-            ? ((
-                pendingEffect.payload as {
-                  selectionContext?: LorcanaProjectedBoardView["bagEffects"][number]["selectionContext"];
-                }
-              ).selectionContext ?? undefined)
-            : undefined,
-      })),
+      .map((pendingEffect) => {
+        const payloadRecord =
+          pendingEffect.payload && typeof pendingEffect.payload === "object"
+            ? (pendingEffect.payload as { chooserId?: unknown; controllerId?: unknown })
+            : undefined;
+        const redactForViewer =
+          roleCtx.role !== "judge" &&
+          !isViewerTheChooser(roleCtx, payloadRecord?.chooserId ?? payloadRecord?.controllerId);
+        const redact = <T>(value: T): T =>
+          redactForViewer ? (redactHiddenCardReferences(value, state, roleCtx) as T) : value;
+        return {
+          ...pendingEffect,
+          payload: redact(pendingEffect.payload),
+          abilityIndex:
+            pendingEffect.source === "game" &&
+            pendingEffect.payload &&
+            typeof pendingEffect.payload === "object" &&
+            "abilityIndex" in pendingEffect.payload &&
+            typeof pendingEffect.payload.abilityIndex === "number"
+              ? pendingEffect.payload.abilityIndex
+              : undefined,
+          selectionContext:
+            pendingEffect.source === "game" &&
+            pendingEffect.payload &&
+            typeof pendingEffect.payload === "object" &&
+            "selectionContext" in pendingEffect.payload
+              ? redact(
+                  (
+                    pendingEffect.payload as {
+                      selectionContext?: LorcanaProjectedBoardView["bagEffects"][number]["selectionContext"];
+                    }
+                  ).selectionContext ?? undefined,
+                )
+              : undefined,
+        };
+      }),
     pendingChoice: pendingChoice
       ? {
           type: pendingChoice.type,
@@ -987,15 +1066,25 @@ export function projectLorcanaBoardView(
             legalChoiceIndices,
           })
         : undefined;
+      const chooserId = selectionContext?.chooserId ?? entry.chooserId;
+      const redactForViewer =
+        roleCtx.role !== "judge" && !isViewerTheChooser(roleCtx, chooserId ?? entry.controllerId);
+      const payload = sanitizeProjectedBagPayload(entry, state, roleCtx);
       return {
         id: entry.id,
         type: entry.kind,
         controllerId: entry.controllerId,
-        chooserId: selectionContext?.chooserId ?? entry.chooserId,
+        chooserId,
         sourceId: entry.sourceId,
         abilityIndex: entry.abilityIndex,
-        payload: sanitizeProjectedBagPayload(entry, state, roleCtx),
-        selectionContext,
+        payload: redactForViewer ? redactHiddenCardReferences(payload, state, roleCtx) : payload,
+        selectionContext: redactForViewer
+          ? (redactHiddenCardReferences(
+              selectionContext,
+              state,
+              roleCtx,
+            ) as typeof selectionContext)
+          : selectionContext,
       };
     }),
     playerEffectSourceIds: projectPlayerEffectSourceIds(state),
