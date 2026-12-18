@@ -10,7 +10,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 ### ⚡ Improved
 - (pending) More of the engine and card catalog is covered by automated tests.
 
-## v0.1.3 — (in progress)
+## v0.1.3 — 2026-12-18
 
 ### 🐛 Fixed
 - Cards revealed from a search are shown to every player.
@@ -21,7 +21,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 - The list of legal plays matches what the rules allow.
 - Desperate Plan resolves when you discard nothing.
 - The computer opponent can answer more kinds of choices instead of giving up.
-- (pending) Songs you can sing thanks to a sing-cost boost show up as playable.
+- Songs you can sing thanks to a sing-cost boost show up as playable.
 - Found by the BUG-84 review (2026-12-12): planner.ts matchesScryFilter default branch returns true for filter types the manual validator (scry-effect.ts) does check: has-classification (11 destination filters), has-keyword, is-song. The bot can plan a choice the move refuses; may feed BUG-77 bot concessions. Fix: make the planner use the same filter evaluation as the validator.
 - Lorcana: Juju - Mama Odie's Companion's mandatory move-damage softlocks when no legal pair exists (stack only, from the fork PR #1 damage-move-sides validator)
 - Lorcana: the next player's discard-choice starts with the previous player's targets pre-selected (Friar Tuck - Priest of Nottingham, Search for Clues)
