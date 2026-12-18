@@ -225,6 +225,7 @@ export type {
   EntersPlayEffect,
   // Card state effects
   ExertEffect,
+  ExertInkwellEffect,
   ForEachCounter,
   ForEachEffect,
   ForEachOpponentEffect,
@@ -304,6 +305,7 @@ export type {
   SupportEffect,
   VariableAmount,
   WinConditionEffect,
+  WinGameEffect,
 } from "./effect-types";
 
 export {

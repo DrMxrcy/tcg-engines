@@ -85,4 +85,49 @@ describe("target-query", () => {
     expect(evaluateActionCondition(condition, songCtx, cardPlayed, {})).toBe(true);
     expect(evaluateActionCondition(condition, nonSongCtx, cardPlayed, {})).toBe(false);
   });
+
+  it("counts distinct names when countDistinctNames is set", () => {
+    const condition: Condition = {
+      type: "target-query",
+      query: {
+        selector: "all",
+        owner: "you",
+        zones: ["inkwell"],
+        cardType: "character",
+        filters: [{ type: "has-classification", classification: "Titan" }],
+      },
+      comparison: { operator: "gte", value: 3 },
+      countDistinctNames: true,
+    };
+    const cardPlayed = createCardPlayed({ cardId: "src", playerId: PLAYER_ONE });
+    const titan = (id: string, name: string) => ({
+      id,
+      cardType: "character" as const,
+      name,
+      classifications: ["Storyborn", "Titan"],
+    });
+    const sameName = createTestContext({
+      zoneCards: { "inkwell:player-one": ["p1", "p2", "p3"] },
+      definitions: { p1: titan("p1", "Pyros"), p2: titan("p2", "Pyros"), p3: titan("p3", "Pyros") },
+    });
+    const differentNames = createTestContext({
+      zoneCards: { "inkwell:player-one": ["p1", "h1", "l1"] },
+      definitions: {
+        p1: titan("p1", "Pyros"),
+        h1: titan("h1", "Hydros"),
+        l1: titan("l1", "Lythos"),
+      },
+    });
+
+    expect(evaluateActionCondition(condition, sameName, cardPlayed, {})).toBe(false);
+    expect(evaluateActionCondition(condition, differentNames, cardPlayed, {})).toBe(true);
+    expect(
+      evaluateActionCondition(
+        { ...condition, countDistinctNames: false },
+        sameName,
+        cardPlayed,
+        {},
+      ),
+    ).toBe(true);
+  });
 });

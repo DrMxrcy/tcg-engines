@@ -44,8 +44,9 @@ export function resolveRevealInkwellEffect(
       continue;
     }
 
-    // Private reveal: only the owner sees the card faces.
-    ctx.framework.zones.reveal(inkwellCards, [playerId]);
+    // A look is private to the owner; a printed "reveal" shows every player.
+    const isPublicReveal = effect.visibility === "all";
+    ctx.framework.zones.reveal(inkwellCards, isPublicReveal ? "all" : [playerId]);
     markLastEffectPerformed(resolutionInput.eventSnapshot, true);
 
     // Expose the revealed inkwell cards to downstream steps (e.g. a follow-up
@@ -56,23 +57,26 @@ export function resolveRevealInkwellEffect(
       ...inkwellCards,
     ];
 
-    const visibility = {
-      mode: "PUBLIC_WITH_OVERRIDES" as const,
-      overrides: {
-        [playerId]: createLorcanaLogMessage("lorcana.effect.lookAtInkwell.detail", {
-          playerId,
-          count: inkwellCards.length,
-          cardIds: inkwellCards,
-        }),
-      },
-    };
+    const detailMessage = createLorcanaLogMessage("lorcana.effect.lookAtInkwell.detail", {
+      playerId,
+      count: inkwellCards.length,
+      cardIds: inkwellCards,
+    });
+    const visibility = isPublicReveal
+      ? { mode: "PUBLIC" as const }
+      : {
+          mode: "PUBLIC_WITH_OVERRIDES" as const,
+          overrides: { [playerId]: detailMessage },
+        };
     ctx.framework.log({
       category: "rules",
       visibility,
-      defaultMessage: createLorcanaLogMessage("lorcana.effect.lookAtInkwell", {
-        playerId,
-        count: inkwellCards.length,
-      }),
+      defaultMessage: isPublicReveal
+        ? detailMessage
+        : createLorcanaLogMessage("lorcana.effect.lookAtInkwell", {
+            playerId,
+            count: inkwellCards.length,
+          }),
       typedEntry: createLorcanaGameLogEntry(
         "lorcana.effect.lookAtInkwell",
         { playerId, count: inkwellCards.length },

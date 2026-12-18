@@ -169,6 +169,8 @@ import { isReadyEffect, resolveReadyEffect } from "./ready-effect";
 import { payBasicCost, validateBasicCost } from "../../rules/play-card-rules";
 import { isRevealHandEffect, resolveRevealHandEffect } from "./reveal-hand-effect";
 import { isRevealInkwellEffect, resolveRevealInkwellEffect } from "./reveal-inkwell-effect";
+import { isExertInkwellEffect, resolveExertInkwellEffect } from "./exert-inkwell-effect";
+import { isWinGameEffect, resolveWinGameEffect } from "./win-game-effect";
 import {
   isRevealUntilMatchEffect,
   resolveRevealUntilMatchEffect,
@@ -1439,6 +1441,8 @@ export const ACTION_EFFECT_RESOLVER_TYPES = [
   "property-modification",
   "lose-keyword",
   "reveal-and-route",
+  "exert-inkwell",
+  "win-game",
 ] as const;
 
 type SupportedActionEffectType = (typeof ACTION_EFFECT_RESOLVER_TYPES)[number];
@@ -3394,6 +3398,26 @@ const actionEffectResolvers: Record<SupportedActionEffectType, ActionEffectResol
     }
 
     resolveRevealInkwellEffect(ctx, cardPlayed, effect as RevealInkwellEffect, resolutionInput);
+    return RESOLVED_ACTION_EFFECT;
+  },
+
+  "exert-inkwell": (ctx, cardPlayed, effect, resolutionInput) => {
+    if (!isExertInkwellEffect(effect)) {
+      handleUnsupportedActionEffect("exert-inkwell", "Malformed exert-inkwell effect payload");
+      return RESOLVED_ACTION_EFFECT;
+    }
+
+    resolveExertInkwellEffect(ctx, cardPlayed, effect, resolutionInput);
+    return RESOLVED_ACTION_EFFECT;
+  },
+
+  "win-game": (ctx, cardPlayed, effect, resolutionInput) => {
+    if (!isWinGameEffect(effect)) {
+      handleUnsupportedActionEffect("win-game", "Malformed win-game effect payload");
+      return RESOLVED_ACTION_EFFECT;
+    }
+
+    resolveWinGameEffect(ctx, cardPlayed, effect, resolutionInput);
     return RESOLVED_ACTION_EFFECT;
   },
 

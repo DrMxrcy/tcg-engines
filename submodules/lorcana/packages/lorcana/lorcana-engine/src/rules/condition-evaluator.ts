@@ -271,6 +271,21 @@ function resolveScopedPlayerIds(
   }
 }
 
+/** Number of different card names among the given cards ("with different names"). */
+function countDistinctCardNames(
+  ctx: ConditionEvaluationContext,
+  cardIds: readonly CardInstanceId[],
+): number {
+  const names = new Set<string>();
+  for (const cardId of cardIds) {
+    const name = ctx.cards.getDefinition(cardId)?.name;
+    if (typeof name === "string" && name.trim() !== "") {
+      names.add(name.trim().toLocaleLowerCase());
+    }
+  }
+  return names.size;
+}
+
 function evaluateTargetQueryCondition(
   condition: TargetQueryCondition,
   ctx: ConditionEvaluationContext,
@@ -291,7 +306,12 @@ function evaluateTargetQueryCondition(
     controllerId: ctx.playerId,
   });
 
-  const count = result.kind === "card" ? result.cardIds.length : result.playerIds.length;
+  const count =
+    result.kind === "card"
+      ? condition.countDistinctNames
+        ? countDistinctCardNames(ctx, result.cardIds)
+        : result.cardIds.length
+      : result.playerIds.length;
   const comparison = condition.comparison ?? DEFAULT_EXISTS_COMPARISON;
   return compareOperator(count, comparison.operator, comparison.value);
 }
