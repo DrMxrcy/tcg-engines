@@ -435,7 +435,7 @@ function isHiddenCardReference(
 ): boolean {
   return (
     typeof value === "string" &&
-    state.ctx.zones.private.cardIndex[value] !== undefined &&
+    Object.hasOwn(state.ctx.zones.private.cardIndex, value) &&
     !isCardVisibleToRole(state, value, roleCtx)
   );
 }
