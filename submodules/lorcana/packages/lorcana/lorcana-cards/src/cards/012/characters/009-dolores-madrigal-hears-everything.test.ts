@@ -24,7 +24,7 @@ const opponentHandCardTwo = createMockCharacter({
 
 describe("Dolores Madrigal - Hears Everything", () => {
   describe("NO SECRETS - When you play this character, look at chosen opponent's hand.", () => {
-    it("reveals the opponent's hand when played", () => {
+    it("lets only the controller look at the opponent's hand when played", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
         {
           hand: [doloresMadrigalHearsEverything],
@@ -43,9 +43,15 @@ describe("Dolores Madrigal - Hears Everything", () => {
 
       expect(testEngine.asPlayerOne().getCardZone(doloresMadrigalHearsEverything)).toBe("play");
 
+      // "Look at" is private to the controller; it is not a reveal to all players.
+      const windows = testEngine.getAuthoritativeState().ctx.zones.reveals.active;
+      expect(windows).toHaveLength(1);
+      expect(windows[0]?.visibleTo).toEqual(["player_one"]);
+      expect(windows[0]?.cardIDs).toEqual(opponentHandIds);
       const cardMeta = testEngine.getAuthoritativeState().ctx.zones.private.cardMeta;
       for (const cardId of opponentHandIds) {
-        expect(cardMeta[cardId]?.revealed).toBe(true);
+        expect(cardMeta[cardId]?.revealed).not.toBe(true);
+        expect(testEngine.getBoard("spectator").cards[cardId]).toBeUndefined();
       }
     });
   });

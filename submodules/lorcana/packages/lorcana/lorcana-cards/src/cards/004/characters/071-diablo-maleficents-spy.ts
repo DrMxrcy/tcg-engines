@@ -47,6 +47,7 @@ export const diabloMaleficentsSpy: CharacterCard = {
         effect: {
           target: "EACH_OPPONENT",
           type: "reveal-hand",
+          visibility: "controller",
         },
         type: "optional",
       },

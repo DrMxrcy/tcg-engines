@@ -23,7 +23,7 @@ const opponentCard2 = createMockCharacter({
 });
 
 describe("Diablo - Maleficent's Spy", () => {
-  it("reveals each opponent's hand when played", () => {
+  it("lets only the controller look at each opponent's hand when played", () => {
     const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
       {
         hand: [diabloMaleficentsSpy],
@@ -43,8 +43,15 @@ describe("Diablo - Maleficent's Spy", () => {
     ).toBeSuccessfulCommand();
     expect(testEngine.asPlayerOne().getCardZone(diabloMaleficentsSpy)).toBe("play");
 
+    // "Look at" is private to the controller; it is not a reveal to all players.
+    const windows = testEngine.getAuthoritativeState().ctx.zones.reveals.active;
+    expect(windows).toHaveLength(1);
+    expect(windows[0]?.visibleTo).toEqual(["player_one"]);
+    expect(windows[0]?.cardIDs).toEqual(expect.arrayContaining([opponentCard1Id, opponentCard2Id]));
     const cardMeta = testEngine.getAuthoritativeState().ctx.zones.private.cardMeta;
-    expect(cardMeta[opponentCard1Id]?.revealed).toBe(true);
-    expect(cardMeta[opponentCard2Id]?.revealed).toBe(true);
+    for (const cardId of [opponentCard1Id, opponentCard2Id]) {
+      expect(cardMeta[cardId]?.revealed).not.toBe(true);
+      expect(testEngine.getBoard("spectator").cards[cardId]).toBeUndefined();
+    }
   });
 });

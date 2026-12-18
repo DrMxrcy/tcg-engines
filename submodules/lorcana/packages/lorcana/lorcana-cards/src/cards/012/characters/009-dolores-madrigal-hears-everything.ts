@@ -54,6 +54,7 @@ export const doloresMadrigalHearsEverything: CharacterCard = {
       effect: {
         type: "reveal-hand",
         target: "OPPONENT",
+        visibility: "controller",
       },
     },
   ],
