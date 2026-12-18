@@ -1007,3 +1007,110 @@ describe("projectLorcanaBoardView", () => {
     expect(JSON.stringify(playerOneBoard.bagEffects)).toContain(faceUpDrawnId);
   });
 });
+
+describe("private selection is hidden from players who are not choosing (BUG-71)", () => {
+  const secretTop = createMockCharacter({
+    id: "pb-private-top",
+    name: "PbPrivateTopName",
+    cost: 7,
+  });
+  const secretSecond = createMockCharacter({
+    id: "pb-private-second",
+    name: "PbPrivateSecondName",
+    cost: 6,
+  });
+
+  it("keeps another player's scry choice out of the opponent's and spectator's boards", () => {
+    const looker = createMockCharacter({
+      id: "pb-private-looker",
+      name: "Private Looker",
+      cost: 1,
+      abilities: [
+        {
+          type: "triggered",
+          trigger: { event: "play", on: "SELF", timing: "when" },
+          effect: {
+            type: "scry",
+            amount: 2,
+            destinations: [
+              { zone: "hand", min: 0, max: 1 },
+              { zone: "deck-bottom", remainder: true },
+            ],
+          },
+        },
+      ] as never,
+    });
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      { hand: [looker], inkwell: 1, deck: [secretTop, secretSecond] },
+      { deck: 3 },
+    );
+    const lookedAtIds = [
+      testEngine.findCardInstanceId(secretTop, "deck", CANONICAL_PLAYER_ONE),
+      testEngine.findCardInstanceId(secretSecond, "deck", CANONICAL_PLAYER_ONE),
+    ];
+
+    expect(testEngine.asPlayerOne().playCard(looker)).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().resolvePendingByCard(looker)).toBeSuccessfulCommand();
+
+    // The chooser still gets the full choice.
+    const chooserBoard = testEngine.asPlayerOne().getBoard();
+    expect(chooserBoard.pendingEffects.length).toBeGreaterThan(0);
+    const chooserJson = JSON.stringify(chooserBoard.pendingEffects);
+    for (const needle of ["PbPrivateTopName", "PbPrivateSecondName", ...lookedAtIds]) {
+      expect(chooserJson).toContain(needle);
+    }
+
+    for (const viewer of [
+      JSON.stringify(testEngine.asPlayerTwo().getBoard()),
+      JSON.stringify(testEngine.getBoard("spectator")),
+    ]) {
+      for (const needle of ["PbPrivateTopName", "PbPrivateSecondName", ...lookedAtIds]) {
+        expect(viewer).not.toContain(needle);
+      }
+    }
+    // The opponent still sees that a choice is pending.
+    expect(testEngine.asPlayerTwo().getBoard().pendingEffects.length).toBe(
+      chooserBoard.pendingEffects.length,
+    );
+  });
+
+  it("keeps another player's deck-search candidates out of the opponent's board", () => {
+    const searcher = createMockCharacter({
+      id: "pb-private-searcher",
+      name: "Private Searcher",
+      cost: 1,
+      abilities: [
+        {
+          type: "triggered",
+          trigger: { event: "play", on: "SELF", timing: "when" },
+          effect: {
+            type: "optional",
+            chooser: "CONTROLLER",
+            effect: { type: "search-deck", cardType: "character", putInto: "hand" },
+          },
+        },
+      ] as never,
+    });
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      { hand: [searcher], inkwell: 1, deck: [secretTop, secretSecond] },
+      { deck: 3 },
+    );
+    const deckIds = [
+      testEngine.findCardInstanceId(secretTop, "deck", CANONICAL_PLAYER_ONE),
+      testEngine.findCardInstanceId(secretSecond, "deck", CANONICAL_PLAYER_ONE),
+    ];
+
+    expect(testEngine.asPlayerOne().playCard(searcher)).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().getBagCount()).toBeGreaterThan(0);
+
+    const chooserJson = JSON.stringify(testEngine.asPlayerOne().getBoard().bagEffects);
+    expect(deckIds.some((id) => chooserJson.includes(id))).toBe(true);
+
+    const opponentBoard = testEngine.asPlayerTwo().getBoard();
+    expect(opponentBoard.bagEffects.length).toBeGreaterThan(0);
+    const opponentJson = JSON.stringify(opponentBoard);
+    for (const id of deckIds) {
+      expect(opponentJson).not.toContain(id);
+    }
+  });
+});
