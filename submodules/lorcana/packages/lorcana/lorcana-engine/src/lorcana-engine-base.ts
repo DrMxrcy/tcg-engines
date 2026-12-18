@@ -5591,6 +5591,7 @@ export abstract class LorcanaEngineBase {
         getDefinitionByInstanceId: (cardInstanceId) =>
           this.getCardDefinitionByInstanceId(cardInstanceId) as LorcanaCard | undefined,
         G: this.getState().G,
+        registry: songPlayRegistry,
       });
       if (singerValue == null) {
         continue;

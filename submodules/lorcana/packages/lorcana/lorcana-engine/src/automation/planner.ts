@@ -2157,13 +2157,22 @@ function enumeratePlayCostModes(args: {
   }
 
   if (isSongCard(cardDef)) {
-    for (const singer of readyCharacters) {
-      const threshold = getSingerThresholdForInstance({
+    // CR 8.11.3: read the same sing-cost boosts as the move validator, this-turn
+    // ones from G (Naveen's Ukulele) and static ones from the registry (Atlantica).
+    const singCostRegistry = buildRegistryFromMatchState(adapter.state as LorcanaMatchState, (id) =>
+      adapter.getDefinitionByInstanceId(id),
+    );
+    const getSingerThreshold = (singerId: CardInstanceId) =>
+      getSingerThresholdForInstance({
         framework: readContext.framework,
-        singerId: singer,
-        singerDef: adapter.getDefinitionByInstanceId(singer),
+        singerId,
+        singerDef: adapter.getDefinitionByInstanceId(singerId),
         getDefinitionByInstanceId: (candidateId) => adapter.getDefinitionByInstanceId(candidateId),
+        G: readContext.G,
+        registry: singCostRegistry,
       });
+    for (const singer of readyCharacters) {
+      const threshold = getSingerThreshold(singer);
       if (threshold !== null && threshold >= cardDef.cost) {
         costModes.push({ cost: "sing", singer });
       }
@@ -2174,14 +2183,7 @@ function enumeratePlayCostModes(args: {
       const singerThresholds = readyCharacters
         .map((singerId) => ({
           singerId,
-          threshold:
-            getSingerThresholdForInstance({
-              framework: readContext.framework,
-              singerId,
-              singerDef: adapter.getDefinitionByInstanceId(singerId),
-              getDefinitionByInstanceId: (candidateId) =>
-                adapter.getDefinitionByInstanceId(candidateId),
-            }) ?? 0,
+          threshold: getSingerThreshold(singerId) ?? 0,
         }))
         .filter((entry) => entry.threshold > 0);
       const { combinations, overflow } = enumerateBoundedCombinations(
