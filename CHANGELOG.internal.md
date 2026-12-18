@@ -15,7 +15,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 ### 🐛 Fixed
 - Cards revealed from a search are shown to every player.
 - Looking at an opponent's hand shows it only to you.
-- (pending) Your private looks at your deck stay private.
+- Your private looks at your deck stay private.
 - The computer opponent no longer gives up when it cannot use an optional ability.
 - The computer opponent no longer loops forever moving between locations.
 - (pending) The list of legal plays matches what the rules allow.
