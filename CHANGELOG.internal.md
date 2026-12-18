@@ -14,7 +14,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 
 ### 🐛 Fixed
 - Cards revealed from a search are shown to every player.
-- (pending) Looking at an opponent's hand shows it only to you.
+- Looking at an opponent's hand shows it only to you.
 - (pending) Your private looks at your deck stay private.
 - The computer opponent no longer gives up when it cannot use an optional ability.
 - The computer opponent no longer loops forever moving between locations.
@@ -25,6 +25,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 - (pending) Found by the BUG-84 review (2026-12-12): planner.ts matchesScryFilter default branch returns true for filter types the manual validator (scry-effect.ts) does check: has-classification (11 destination filters), has-keyword, is-song. The bot can plan a choice the move refuses; may feed BUG-77 bot concessions. Fix: make the planner use the same filter evaluation as the validator.
 - (pending) Lorcana: Juju - Mama Odie's Companion's mandatory move-damage softlocks when no legal pair exists (stack only, from the fork PR #1 damage-move-sides validator)
 - (pending) Lorcana: the next player's discard-choice starts with the previous player's targets pre-selected (Friar Tuck - Priest of Nottingham, Search for Clues)
+- (pending) Lorcana: reveal-to-all windows never expire, so a revealed card that is played or put back in the deck stays visible to the opponent (search-deck, reveal-top-card, reveal-and-route, reveal-until-match)
 
 ## v0.1.2 — (in progress)
 
@@ -51,7 +52,6 @@ _Full work log — every item, including internal/dev work. The curated public c
 - Lorcana: Ursula's Lair - Eye of the Storm returns characters banished here by any means, not only in a challenge
 - Lorcana: Closet Door Portal plays a revealed card of any cost for free (cost 6 or less not enforced)
 - Lorcana: a card put into the inkwell from play by an effect is not counted as inked this turn (Chicha - Dedicated Mother and "second card inked" checks)
-- (pending) Lorcana: reveal-to-all windows never expire, so a revealed card that is played or put back in the deck stays visible to the opponent (search-deck, reveal-top-card, reveal-and-route, reveal-until-match)
 
 ### ⚡ Improved
 - (pending) Follow-up: Track upstream intake of #236, #237 and #238 so the app can return its pin to an upstream commit — remaining steps

@@ -2,7 +2,7 @@
 id: 94
 title: Lorcana: reveal-to-all windows never expire, so a revealed card that is played or put back in the deck stays visible to the opponent (search-deck, reveal-top-card, reveal-and-route, reveal-until-match)
 type: bug
-version: 0.1.2
+version: 0.1.3
 status: planned
 created: 2026-12-18
 foundIn: 69
