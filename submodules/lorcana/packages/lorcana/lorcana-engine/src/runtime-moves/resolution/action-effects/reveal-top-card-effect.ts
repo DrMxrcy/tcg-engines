@@ -4,6 +4,7 @@ import type { CardPlayedPayload } from "../../../types";
 import { createLorcanaLogProjection } from "../../../types";
 import { resolveTargetPlayerIds } from "./player-target-resolver";
 import type { ActionResolutionInput, PlayCardExecutionContext } from "./types";
+import { revealWindowExpiry } from "./reveal-window-expiry";
 
 export function isRevealTopCardEffect(effect: unknown): effect is RevealTopCardEffect {
   return (
@@ -39,7 +40,7 @@ export function resolveRevealTopCardEffect(
     }
 
     revealedCardIds.push(topCard);
-    ctx.framework.zones.reveal([topCard], "all");
+    ctx.framework.zones.reveal([topCard], "all", revealWindowExpiry(ctx));
 
     ctx.framework.log(
       createLorcanaLogProjection(

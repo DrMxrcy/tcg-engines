@@ -4,6 +4,7 @@ import type { CardPlayedPayload } from "../../../types";
 import { markLastEffectPerformed } from "./event-snapshot-utils";
 import { resolveTargetPlayerIds } from "./player-target-resolver";
 import type { ActionResolutionInput, PlayCardExecutionContext } from "./types";
+import { revealWindowExpiry } from "./reveal-window-expiry";
 
 type CardDefinitionLike = {
   actionSubtype?: string;
@@ -84,7 +85,7 @@ export function resolveRevealUntilMatchEffect(
     for (let index = deckCards.length - 1; index >= 0; index -= 1) {
       const cardId = deckCards[index]!;
       revealedCardIds.push(cardId);
-      ctx.framework.zones.reveal([cardId], "all");
+      ctx.framework.zones.reveal([cardId], "all", revealWindowExpiry(ctx));
 
       if (matchesRevealFilter(ctx, cardId, effect)) {
         matchingCardId = cardId;

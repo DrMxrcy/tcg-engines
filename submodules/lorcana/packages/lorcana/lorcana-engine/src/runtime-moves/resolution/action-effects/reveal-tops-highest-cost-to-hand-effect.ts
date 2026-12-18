@@ -3,6 +3,7 @@ import type { RevealTopsHighestCostToHandEffect } from "@tcg/lorcana-types";
 import type { CardPlayedPayload } from "../../../types/index";
 import { createLorcanaLogProjection } from "../../../types/index";
 import type { PlayCardExecutionContext } from "./types";
+import { revealWindowExpiry } from "./reveal-window-expiry";
 
 export function isRevealTopsHighestCostToHandEffect(
   effect: unknown,
@@ -30,7 +31,7 @@ export function resolveRevealTopsHighestCostToHandEffect(
     const top = deck[deck.length - 1];
     if (!top) continue;
     if (typeof ctx.framework.zones.reveal === "function") {
-      ctx.framework.zones.reveal([top], [...playerIds]);
+      ctx.framework.zones.reveal([top], [...playerIds], revealWindowExpiry(ctx));
     }
     const def = ctx.cards.getDefinition(top) as { cost?: number } | undefined;
     revealed.push({ playerId, cardId: top, cost: Number(def?.cost ?? 0) });

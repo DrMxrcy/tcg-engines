@@ -1,5 +1,9 @@
 import { describe, expect, it } from "bun:test";
-import { LorcanaMultiplayerTestEngine, createMockCharacter } from "@tcg/lorcana-engine/testing";
+import {
+  LorcanaMultiplayerTestEngine,
+  PLAYER_ONE,
+  createMockCharacter,
+} from "@tcg/lorcana-engine/testing";
 import { fredGiantsized } from "./098-fred-giant-sized";
 
 const nonFloodbornTopCard = createMockCharacter({
@@ -36,5 +40,49 @@ describe("Fred - Giant-Sized", () => {
     expect(testEngine.asPlayerOne().getCardZone(floodbornHit)).toBe("hand");
     expect(testEngine.asPlayerOne().getCardZone(nonFloodbornTopCard)).toBe("deck");
     expect(testEngine.asPlayerOne().getCardZone(deeperDeckCard)).toBe("deck");
+  });
+});
+
+const revealWindowFillers = [1, 2, 3].map((n) =>
+  createMockCharacter({
+    id: `fred-giant-sized-reveal-filler-${n}`,
+    name: `Reveal Filler ${n}`,
+    cost: 1,
+  }),
+);
+
+function definitionIdsVisible(board: {
+  cards: Record<string, { definitionId?: string } | undefined>;
+}) {
+  return Object.values(board.cards).map((card) => card?.definitionId);
+}
+
+describe("Fred - Giant-Sized - reveal window", () => {
+  it("hides revealed cards shuffled back into the deck once the reveal window ends", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      play: [
+        { card: fredGiantsized, isDrying: false },
+        ...revealWindowFillers.map((card) => ({ card, isDrying: false })),
+      ],
+      deck: [floodbornHit, nonFloodbornTopCard],
+    });
+
+    expect(testEngine.asPlayerOne().quest(fredGiantsized)).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().getCardZone(floodbornHit)).toBe("hand");
+    expect(testEngine.asPlayerOne().getCardZone(nonFloodbornTopCard)).toBe("deck");
+
+    // Right after the effect, the opponent still sees the revealed card left in the deck.
+    const boardAfterReveal = testEngine.getBoard("playerTwo");
+    const revealedTop = boardAfterReveal.players[PLAYER_ONE].deckTop as string;
+    expect(boardAfterReveal.cards[revealedTop]?.definitionId).toBe(nonFloodbornTopCard.id);
+
+    for (const filler of revealWindowFillers) {
+      expect(testEngine.asPlayerOne().quest(filler)).toBeSuccessfulCommand();
+    }
+
+    expect(testEngine.asPlayerOne().getCardZone(nonFloodbornTopCard)).toBe("deck");
+    const boardLater = testEngine.getBoard("playerTwo");
+    expect(boardLater.players[PLAYER_ONE].deckTop).toBeUndefined();
+    expect(definitionIdsVisible(boardLater)).not.toContain(nonFloodbornTopCard.id);
   });
 });

@@ -4,6 +4,7 @@ import type { SearchDeckEffect } from "@tcg/lorcana-types";
 import type { CardPlayedPayload } from "../../../types";
 import { compareOperator } from "../../../rules/operator-utils";
 import type { ActionResolutionInput, PlayCardExecutionContext } from "./types";
+import { revealWindowExpiry } from "./reveal-window-expiry";
 
 type CardDefinitionLike = {
   actionSubtype?: string;
@@ -137,7 +138,7 @@ export function resolveSearchDeckEffect(
   const chosenCardId = selectedCard ?? candidates[candidates.length - 1]!;
 
   if (effect.reveal) {
-    ctx.framework.zones.reveal([chosenCardId], "all");
+    ctx.framework.zones.reveal([chosenCardId], "all", revealWindowExpiry(ctx));
     ctx.cards.patchMeta(chosenCardId, { revealed: true });
     if (resolutionInput.eventSnapshot) {
       resolutionInput.eventSnapshot.revealedCardIds = [chosenCardId];
