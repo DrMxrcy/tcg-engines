@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { PLAYER_ONE, LorcanaMultiplayerTestEngine } from "@tcg/lorcana-engine/testing";
+import { PLAYER_ONE, PLAYER_TWO, LorcanaMultiplayerTestEngine } from "@tcg/lorcana-engine/testing";
 import { basilTenaciousMouse } from "../characters";
 import { mickeyMouseTrueFriend, moanaOfMotunui, simbaProtectiveCub } from "../../001/characters";
 import { searchForClues } from "./026-search-for-clues";
@@ -68,5 +68,39 @@ describe("Search for Clues", () => {
     expect(playerOne.playCard(searchForClues)).toBeSuccessfulCommand();
     expect(playerOne.getPendingEffects()).toHaveLength(0);
     expect(playerOne.getLore(PLAYER_ONE)).toBe(0);
+  });
+
+  it("starts the second player's discard choice without the first player's cards", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        hand: [searchForClues, basilTenaciousMouse, simbaProtectiveCub],
+        inkwell: searchForClues.cost,
+      },
+      {
+        hand: [mickeyMouseTrueFriend, moanaOfMotunui],
+      },
+    );
+
+    const playerOne = testEngine.asPlayerOne();
+    const playerTwo = testEngine.asPlayerTwo();
+
+    expect(playerOne.playCard(searchForClues)).toBeSuccessfulCommand();
+    expect(playerOne.respondWith(basilTenaciousMouse, simbaProtectiveCub)).toBeSuccessfulCommand();
+
+    const pending = testEngine.asServer().getState().G.pendingEffects[0];
+    expect(pending).toBeDefined();
+    expect(pending?.chooserId).toBe(PLAYER_TWO);
+    expect(pending?.resolutionInput?.targets ?? []).toEqual([]);
+    expect(pending?.selectionContext?.currentSelection.targets ?? []).toEqual([]);
+    expect(
+      testEngine.asPlayerTwo().getPendingEffects()[0]?.selectionContext?.currentSelection.targets ??
+        [],
+    ).toEqual([]);
+
+    expect(playerTwo.respondWith(mickeyMouseTrueFriend, moanaOfMotunui)).toBeSuccessfulCommand();
+    expect(testEngine.getCard(mickeyMouseTrueFriend)).toBeInZone("discard");
+    expect(testEngine.getCard(moanaOfMotunui)).toBeInZone("discard");
+    expect(playerOne).toHaveZoneCounts({ hand: 0, discard: 3 });
+    expect(playerTwo).toHaveZoneCounts({ hand: 0, discard: 2 });
   });
 });
