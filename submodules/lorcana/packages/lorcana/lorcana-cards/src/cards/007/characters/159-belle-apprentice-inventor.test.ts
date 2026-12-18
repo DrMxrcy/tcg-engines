@@ -1,6 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import {
   LorcanaMultiplayerTestEngine,
+  createMockAction,
   createMockCharacter,
   createMockItem,
 } from "@tcg/lorcana-engine/testing";
@@ -147,5 +148,40 @@ describe("Belle - Apprentice Inventor", () => {
         expect(playCardMove.selectableCardIds).not.toContain(belleId);
       }
     });
+  });
+});
+
+describe('Belle - Apprentice Inventor - not listed while "can\'t play characters" is active', () => {
+  it("is not offered by getAvailableMoves", () => {
+    const noCharacters = createMockAction({
+      id: "cant-play-characters-restrictor",
+      name: "No Characters",
+      cost: 1,
+      abilities: [
+        {
+          type: "action",
+          effect: {
+            type: "restriction",
+            restriction: "cant-play-characters",
+            target: "OPPONENTS",
+            duration: "until-start-of-next-turn",
+          },
+        },
+      ] as never,
+    });
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      { hand: [belleApprenticeInventor], play: [testItem], inkwell: 0, deck: 5 },
+      { hand: [noCharacters], inkwell: 1, deck: 5 },
+    );
+    const cardId = testEngine.findCardInstanceId(belleApprenticeInventor, "hand");
+    expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerTwo().playCard(noCharacters)).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerTwo().passTurn()).toBeSuccessfulCommand();
+
+    const playCardMove = testEngine
+      .asPlayerOne()
+      .getAvailableMoves()
+      .find((m) => m.moveId === "playCard");
+    expect(playCardMove?.selectableCardIds ?? []).not.toContain(cardId);
   });
 });

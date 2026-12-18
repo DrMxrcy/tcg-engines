@@ -4969,11 +4969,23 @@ export abstract class LorcanaEngineBase {
                 a.alternativeCost === "sacrifice-item",
             )
           ) {
-            const hasItem = playerBoard.play.some((pid) => {
+            // List it only if the play validates with a concrete item, so the
+            // list never offers a play the validator rejects (e.g. "can't play
+            // characters").
+            const canSacrificeAnItem = playerBoard.play.some((pid) => {
               const pDef = this.getCardDefinitionByInstanceId(pid as CardInstanceId);
-              return pDef?.cardType === "item";
+              return (
+                pDef?.cardType === "item" &&
+                this.validateMove("playCard", {
+                  args: {
+                    cardId: id,
+                    cost: "sacrifice",
+                    sacrificeTarget: pid as CardInstanceId,
+                  },
+                }).valid
+              );
             });
-            if (hasItem) {
+            if (canSacrificeAnItem) {
               playCardIds.push(id);
             }
           }
@@ -4988,13 +5000,22 @@ export abstract class LorcanaEngineBase {
                 a.alternativeCost === "exert-4-items",
             )
           ) {
-            const readyItemCount = playerBoard.play.filter((pid) => {
+            const readyItemIds = playerBoard.play.filter((pid) => {
               const pDef = this.getCardDefinitionByInstanceId(pid as CardInstanceId);
               if (pDef?.cardType !== "item") return false;
               const cardState = this.getBoard().cards[String(pid)];
               return !cardState?.exerted;
-            }).length;
-            if (readyItemCount >= 4) {
+            }) as CardInstanceId[];
+            if (
+              readyItemIds.length >= 4 &&
+              this.validateMove("playCard", {
+                args: {
+                  cardId: id,
+                  cost: "exert-items",
+                  exertTargets: readyItemIds.slice(0, 4),
+                },
+              }).valid
+            ) {
               playCardIds.push(id);
             }
           }
@@ -5010,12 +5031,21 @@ export abstract class LorcanaEngineBase {
                 a.alternativeCost === "put-toy-character-on-deck-bottom",
             )
           ) {
-            const hasToyCharacterInDiscard = playerBoard.discard.some((pid) => {
+            const canPutAToyOnTheBottom = playerBoard.discard.some((pid) => {
               const pDef = this.getCardDefinitionByInstanceId(pid as CardInstanceId);
               if (pDef?.cardType !== "character") return false;
-              return (pDef.classifications ?? []).includes("Toy");
+              return (
+                (pDef.classifications ?? []).includes("Toy") &&
+                this.validateMove("playCard", {
+                  args: {
+                    cardId: id,
+                    cost: "put-on-deck-bottom",
+                    deckBottomTarget: pid as CardInstanceId,
+                  },
+                }).valid
+              );
             });
-            if (hasToyCharacterInDiscard) {
+            if (canPutAToyOnTheBottom) {
               playCardIds.push(id);
             }
           }
