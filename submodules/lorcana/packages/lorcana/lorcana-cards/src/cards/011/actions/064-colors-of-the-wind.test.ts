@@ -1,5 +1,9 @@
 import { describe, expect, it } from "bun:test";
-import { LorcanaMultiplayerTestEngine, createMockCharacter } from "@tcg/lorcana-engine/testing";
+import {
+  LorcanaMultiplayerTestEngine,
+  PLAYER_TWO,
+  createMockCharacter,
+} from "@tcg/lorcana-engine/testing";
 import { dragonFire, heiheiBoatSnack, mickeyMouseTrueFriend, simbaProtectiveCub } from "../../001";
 import { jasmineSteadyStrategist } from "../../008";
 import { colorsOfTheWind } from "./064-colors-of-the-wind";
@@ -70,5 +74,53 @@ describe("Colors of the Wind", () => {
     // But the top card is heiheiBoatSnack and opponent's top is simbaProtectiveCub
     // Both amber = 1 type = draw 1 card
     expect(testEngine.asPlayerOne().getZonesCardCount().hand).toBeGreaterThanOrEqual(1);
+  });
+});
+
+const revealWindowFillers = [1, 2, 3].map((n) =>
+  createMockCharacter({
+    id: `colors-of-the-wind-reveal-filler-${n}`,
+    name: `Reveal Filler ${n}`,
+    cost: 1,
+  }),
+);
+
+function definitionIdsVisible(board: {
+  cards: Record<string, { definitionId?: string } | undefined>;
+}) {
+  return Object.values(board.cards).map((card) => card?.definitionId);
+}
+
+describe("Colors of the Wind - reveal window", () => {
+  it("shows the opponent's revealed top card right after, then hides it while it stays in their deck", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        hand: [colorsOfTheWind],
+        inkwell: colorsOfTheWind.cost,
+        play: revealWindowFillers.map((card) => ({ card, isDrying: false })),
+        deck: [heiheiBoatSnack, mickeyMouseTrueFriend, dragonFire],
+      },
+      {
+        deck: [simbaProtectiveCub],
+      },
+    );
+
+    expect(testEngine.asPlayerOne().playCard(colorsOfTheWind)).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerTwo().getCardZone(simbaProtectiveCub)).toBe("deck");
+
+    // Right after the effect, the revealed card is still shown on top of the opponent's deck.
+    const boardAfterReveal = testEngine.getBoard("playerOne");
+    const revealedTop = boardAfterReveal.players[PLAYER_TWO].deckTop as string;
+    expect(boardAfterReveal.cards[revealedTop]?.definitionId).toBe(simbaProtectiveCub.id);
+
+    for (const filler of revealWindowFillers) {
+      expect(testEngine.asPlayerOne().quest(filler)).toBeSuccessfulCommand();
+    }
+
+    // The card never left the deck: once the reveal window ends, its identity is hidden again.
+    expect(testEngine.asPlayerTwo().getCardZone(simbaProtectiveCub)).toBe("deck");
+    const boardLater = testEngine.getBoard("playerOne");
+    expect(boardLater.players[PLAYER_TWO].deckTop).toBeUndefined();
+    expect(definitionIdsVisible(boardLater)).not.toContain(simbaProtectiveCub.id);
   });
 });

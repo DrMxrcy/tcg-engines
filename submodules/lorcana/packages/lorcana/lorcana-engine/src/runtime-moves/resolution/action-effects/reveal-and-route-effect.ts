@@ -17,6 +17,7 @@ import type {
   ActionResolutionResult,
   PlayCardExecutionContext,
 } from "./types";
+import { revealWindowExpiry } from "./reveal-window-expiry";
 
 export function isRevealAndRouteEffect(effect: unknown): effect is RevealAndRouteEffect {
   return (
@@ -119,7 +120,7 @@ export function resolveRevealAndRouteEffect(
   resolutionInput.eventSnapshot ??= {};
   resolutionInput.eventSnapshot.revealedCardIds = [topCard];
 
-  ctx.framework.zones.reveal([topCard], "all");
+  ctx.framework.zones.reveal([topCard], "all", revealWindowExpiry(ctx));
 
   ctx.framework.log(
     createLorcanaLogProjection(
