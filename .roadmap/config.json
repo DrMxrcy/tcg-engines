@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "0.1.2",
-  "nextId": 97,
+  "nextId": 100,
   "items": [
     {
       "id": 1,
@@ -866,6 +866,30 @@
       "type": "bug",
       "version": "0.1.2",
       "file": "plans/096-lorcana-reveal-hand-composed-reveal-and-reveal-inkwell-windows-never-expire-so-a-revealed-card-later-moved-into-a-deck.md"
+    },
+    {
+      "id": 97,
+      "slug": "lorcana-the-planner-fills-its-permutation-cap-with-orderings-of-the-first-target-combination-so-later-combinations-are",
+      "title": "Lorcana: the planner fills its permutation cap with orderings of the first target combination, so later combinations are never tried",
+      "type": "bug",
+      "version": "0.2.0",
+      "file": "plans/097-lorcana-the-planner-fills-its-permutation-cap-with-orderings-of-the-first-target-combination-so-later-combinations-are.md"
+    },
+    {
+      "id": 98,
+      "slug": "lorcana-getavailablemoves-checks-only-the-first-four-ready-items-for-the-exert-items-alternative-cost-so-a-legal-play",
+      "title": "Lorcana: getAvailableMoves checks only the first four ready items for the exert-items alternative cost, so a legal play can be hidden",
+      "type": "bug",
+      "version": "0.2.0",
+      "file": "plans/098-lorcana-getavailablemoves-checks-only-the-first-four-ready-items-for-the-exert-items-alternative-cost-so-a-legal-play.md"
+    },
+    {
+      "id": 99,
+      "slug": "lorcana-targetselectionresolved-is-shared-across-players-so-a-multi-player-zero-minimum-discard-would-skip-the-second",
+      "title": "Lorcana: targetSelectionResolved is shared across players, so a multi-player zero-minimum discard would skip the second player",
+      "type": "bug",
+      "version": "0.2.0",
+      "file": "plans/099-lorcana-targetselectionresolved-is-shared-across-players-so-a-multi-player-zero-minimum-discard-would-skip-the-second.md"
     }
   ],
   "settings": {
