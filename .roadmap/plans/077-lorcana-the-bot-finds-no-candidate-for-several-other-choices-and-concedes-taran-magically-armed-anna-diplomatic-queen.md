@@ -5,7 +5,7 @@ type: bug
 version: 0.1.3
 status: done
 created: 2026-12-09
-bugsFound: 93
+bugsFound: 93, 97
 ---
 
 # 🐛 Plan 77: Lorcana: the bot finds no candidate for several other choices and concedes (Taran - Magically Armed, Anna - Diplomatic Queen, Mamá Imelda, Friar Tuck, Touch the Sky, Transport Pod, Roller Bob, Gruesome and Grim)

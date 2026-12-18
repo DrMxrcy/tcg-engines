@@ -5,6 +5,7 @@ type: bug
 version: 0.1.3
 status: done
 created: 2026-12-09
+bugsFound: 99
 ---
 
 # 🐛 Plan 76: Lorcana: resolving Desperate Plan's "discard any number" choice with no cards re-creates the choice forever (fuzz: 4 games at the action limit)

@@ -5,6 +5,7 @@ type: bug
 version: 0.1.3
 status: done
 created: 2026-12-09
+bugsFound: 98
 ---
 
 # 🐛 Plan 74: Lorcana: the legal-move list offers alternate-cost plays (Belle, Scrooge, Hand-in-the-Box) while "can't play characters" is active
