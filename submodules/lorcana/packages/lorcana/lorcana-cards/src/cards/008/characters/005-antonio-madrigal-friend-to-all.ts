@@ -49,6 +49,7 @@ export const antonioMadrigalFriendToAll: CharacterCard = {
           cardType: "character",
           maxCost: 3,
           putInto: "hand",
+          reveal: true,
           shuffle: true,
           type: "search-deck",
         },
