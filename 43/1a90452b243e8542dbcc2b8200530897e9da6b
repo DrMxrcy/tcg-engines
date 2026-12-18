@@ -1,0 +1,30 @@
+ROADMAP.md
+  s_af20639fe91756::t_8fd5b34ddeedfd 46,57
+.roadmap/plans/092-lorcana-juju-mama-odie-s-companion-s-mandatory-move-damage-softlocks-when-no-legal-pair-exists-stack-only-from-the-fork.md
+  s_af20639fe91756::t_00d3fd4983dbf9 28
+  s_af20639fe91756::t_6e038d673b2184 20-21
+  s_af20639fe91756::t_8fd5b34ddeedfd 6,25,27,31-40
+  s_af20639fe91756::t_4b65bcb416bd0d 16-17
+CHANGELOG.internal.md
+  s_af20639fe91756::t_8fd5b34ddeedfd 26
+.roadmap/config.json
+  s_af20639fe91756::t_8fd5b34ddeedfd 860
+.roadmap/notes/2026-12-17-v0.1.3-pin-candidate.md
+  s_af20639fe91756::t_87357df68ce74d 61-68
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "431a90452b243e8542dbcc2b8200530897e9da6b",
+  "prompts": {},
+  "sessions": {
+    "s_af20639fe91756": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6ccc00ca-dea3-4f96-81eb-732366b77a25",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
