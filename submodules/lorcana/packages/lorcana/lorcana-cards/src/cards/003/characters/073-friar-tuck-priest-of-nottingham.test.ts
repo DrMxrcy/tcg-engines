@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { LorcanaMultiplayerTestEngine } from "@tcg/lorcana-engine/testing";
+import { LorcanaMultiplayerTestEngine, PLAYER_TWO } from "@tcg/lorcana-engine/testing";
 import { liloGalacticHero, mickeyMouseDetective, stitchNewDog } from "../../001/characters";
 import { friarTuckPriestOfNottingham } from "./073-friar-tuck-priest-of-nottingham";
 
@@ -47,5 +47,38 @@ describe("Friar Tuck - Priest of Nottingham", () => {
 
     expect(testEngine.asPlayerOne()).toHaveZoneCounts({ hand: 1, discard: 0, play: 1 });
     expect(testEngine.asPlayerTwo()).toHaveZoneCounts({ hand: 1, discard: 1 });
+  });
+
+  it("starts the second player's discard choice without the first player's cards", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        hand: [friarTuckPriestOfNottingham, liloGalacticHero],
+        inkwell: friarTuckPriestOfNottingham.cost,
+      },
+      {
+        hand: [stitchNewDog],
+      },
+    );
+
+    expect(testEngine.asPlayerOne().playCard(friarTuckPriestOfNottingham)).toBeSuccessfulCommand();
+    expect(
+      testEngine.asPlayerOne().resolvePendingByCard(friarTuckPriestOfNottingham),
+    ).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().respondWith(liloGalacticHero)).toBeSuccessfulCommand();
+
+    const pending = testEngine.asServer().getState().G.pendingEffects[0];
+    expect(pending).toBeDefined();
+    expect(pending?.chooserId).toBe(PLAYER_TWO);
+    expect(pending?.resolutionInput?.targets ?? []).toEqual([]);
+    expect(pending?.selectionContext?.currentSelection.targets ?? []).toEqual([]);
+    expect(
+      testEngine.asPlayerTwo().getPendingEffects()[0]?.selectionContext?.currentSelection.targets ??
+        [],
+    ).toEqual([]);
+
+    expect(testEngine.asPlayerTwo().respondWith(stitchNewDog)).toBeSuccessfulCommand();
+    expect(testEngine.getCard(liloGalacticHero)).toBeInZone("discard");
+    expect(testEngine.getCard(stitchNewDog)).toBeInZone("discard");
+    expect(testEngine.asPlayerTwo()).toHaveZoneCounts({ hand: 0, discard: 1 });
   });
 });

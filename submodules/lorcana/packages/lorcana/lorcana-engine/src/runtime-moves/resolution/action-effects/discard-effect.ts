@@ -17,7 +17,12 @@ import type {
   ActionResolutionResult,
   PlayCardExecutionContext,
 } from "./types";
-import { getCombinedSelectionInput, getCurrentSelectionTargets } from "./selection-state";
+import {
+  getCombinedSelectionInput,
+  getCurrentSelectionTargets,
+  normalizeSelectionTargets,
+  toTargetSelectionInput,
+} from "./selection-state";
 
 type ResolvedDiscardEffectInput = {
   discardAmount?: number;
@@ -193,6 +198,15 @@ export function resolveDiscardEffect(
     resolutionInput.eventSnapshot.discardResolvedPlayerIds = [...resolvedPlayerIds];
   };
   let discardedAny = false;
+  // Cards an earlier player discarded in this pass were that player's answer.
+  // They must not carry into the next player's discard choice as a preselection.
+  const consumedSelectionTargets = new Set<string>();
+  const withoutConsumedTargets = (
+    input: ActionResolutionInput["targets"],
+  ): ActionResolutionInput["targets"] =>
+    toTargetSelectionInput(
+      normalizeSelectionTargets(input).filter((target) => !consumedSelectionTargets.has(target)),
+    );
 
   for (const targetPlayerId of targetPlayerIds) {
     if (resolvedPlayerIds.has(targetPlayerId as PlayerId)) {
@@ -262,7 +276,24 @@ export function resolveDiscardEffect(
       const minSelections = resolvedInput.variableSelection === true ? 0 : selectionAmount;
       const maxSelections =
         resolvedInput.variableSelection === true ? candidates.length : selectionAmount;
-      const currentTargets = getCurrentSelectionTargets(resolutionInput);
+      const currentTargets = getCurrentSelectionTargets(resolutionInput).filter(
+        (target) => !consumedSelectionTargets.has(target),
+      );
+      const pendingResolutionInput: ActionResolutionInput = { ...resolutionInput };
+      if (consumedSelectionTargets.size > 0) {
+        const targets = withoutConsumedTargets(resolutionInput.targets);
+        const remainingCurrentTargets = withoutConsumedTargets(resolutionInput.currentTargets);
+        if (targets === undefined) {
+          delete pendingResolutionInput.targets;
+        } else {
+          pendingResolutionInput.targets = targets;
+        }
+        if (remainingCurrentTargets === undefined) {
+          delete pendingResolutionInput.currentTargets;
+        } else {
+          pendingResolutionInput.currentTargets = remainingCurrentTargets;
+        }
+      }
       const discardSelectionContext: TargetResolutionSelectionContext = {
         origin: "pending-effect",
         requestId: `discard:${targetPlayerId}:${cardPlayed.cardId}`,
@@ -297,7 +328,7 @@ export function resolveDiscardEffect(
         cardPlayed,
         effect,
         continuation: options?.continuation,
-        resolutionInput,
+        resolutionInput: pendingResolutionInput,
         selectionContext: discardSelectionContext,
       });
       enqueuePendingActionEffect(ctx, pendingEffect);
@@ -319,6 +350,7 @@ export function resolveDiscardEffect(
       ReturnType<typeof snapshotTriggeredCandidatesForCard>
     >();
     for (const cardId of cardsToDiscard) {
+      consumedSelectionTargets.add(cardId);
       triggerCandidatesByCardId.set(cardId, snapshotTriggeredCandidatesForCard(ctx, cardId));
       ctx.framework.zones.moveCard(cardId, {
         zone: "discard",
