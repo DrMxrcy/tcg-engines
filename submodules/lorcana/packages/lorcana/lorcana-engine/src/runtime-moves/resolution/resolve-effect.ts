@@ -1344,9 +1344,14 @@ export const resolveEffect: LorcanaMoveDefinition<"resolveEffect"> = {
       return;
     }
 
+    // A zero-minimum chooser ("choose any number", "up to") resolved with no
+    // targets is a valid choice of nothing; mark the selection as made so the
+    // effect does not re-open the same chooser. Covers both target and discard
+    // choosers, matching the zero-minimum acceptance in validation.
     const allowsEmptyTargetResolution =
-      pendingEffect.kind === "target-selection" &&
-      (pendingEffect.selectionContext?.kind === "target-selection"
+      (pendingEffect.kind === "target-selection" || pendingEffect.kind === "discard-choice") &&
+      (pendingEffect.selectionContext?.kind === "target-selection" ||
+      pendingEffect.selectionContext?.kind === "discard-choice"
         ? pendingEffect.selectionContext.minSelections
         : 1) === 0;
     const didResolveTargetSelectionWithoutTargets =

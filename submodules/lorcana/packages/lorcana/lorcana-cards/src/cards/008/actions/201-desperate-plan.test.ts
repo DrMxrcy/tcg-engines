@@ -181,4 +181,21 @@ describe("Desperate Plan", () => {
     ).toBeSuccessfulCommand();
     expect(testEngine.asPlayerOne()).toHaveZoneCounts({ hand: 2, deck: 1, discard: 1 });
   });
+
+  it("finishes the effect when zero cards are chosen from the discard chooser", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      hand: [desperatePlan, mickeyMouseTrumpeter, mickeyMouseFriendlyFace],
+      inkwell: desperatePlan.cost,
+      deck: [goofyKnightForADay, goofyKnightForADay],
+    });
+
+    expect(testEngine.asPlayerOne().playCard(desperatePlan)).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().getPendingEffects()[0]?.selectionContext?.kind).toBe(
+      "discard-choice",
+    );
+
+    expect(testEngine.asPlayerOne().resolveNextPending({ targets: [] })).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().getPendingEffects()).toHaveLength(0);
+    expect(testEngine.asPlayerOne()).toHaveZoneCounts({ hand: 2, deck: 2, discard: 1 });
+  });
 });
