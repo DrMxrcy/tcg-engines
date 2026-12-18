@@ -27,6 +27,35 @@ describe("Friar Tuck - Priest of Nottingham", () => {
     expect(testEngine.asPlayerTwo()).toHaveZoneCounts({ hand: 0, discard: 1 });
   });
 
+  it("lets the bot choose its own discard after the other player's choice when hand sizes are tied", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        hand: [friarTuckPriestOfNottingham, liloGalacticHero],
+        inkwell: friarTuckPriestOfNottingham.cost,
+      },
+      {
+        hand: [stitchNewDog],
+      },
+    );
+
+    expect(testEngine.asPlayerOne().playCard(friarTuckPriestOfNottingham)).toBeSuccessfulCommand();
+    expect(
+      testEngine.asPlayerOne().resolvePendingByCard(friarTuckPriestOfNottingham),
+    ).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().respondWith(liloGalacticHero)).toBeSuccessfulCommand();
+    const stitchId = testEngine.findCardInstanceId(stitchNewDog, "hand", "player_two");
+
+    // Player two's prompt still carries player one's discarded card as its targets.
+    const result = testEngine.asServer().takeAutomatedActionForCurrentActor();
+
+    expect(result.selectedCandidate).toMatchObject({
+      family: "resolveEffect",
+      targets: [stitchId],
+    });
+    expect(result.finalResult.success).toBe(true);
+    expect(testEngine.asPlayerTwo()).toHaveZoneCounts({ hand: 0, discard: 1 });
+  });
+
   it("makes only the opponent discard when they alone have the largest hand", () => {
     const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
       {
