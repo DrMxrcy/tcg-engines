@@ -1,0 +1,23 @@
+.roadmap/plans/030-new-promo-only-cards-hades-dark-usurper-c3-28a-28b-29-and-oswald-unpredictable-rabbit-d23-0-have-no-engine-definition.md
+  s_af20639fe91756::t_61dde46c14214e 14-16,19-22,25-28,31-34
+ROADMAP.md
+  s_af20639fe91756::t_eed50d9784bf1e 4
+.roadmap/notes/2026-12-18-promo-oswald-unpredictable-rabbit-d23-0.md
+  s_af20639fe91756::t_eed50d9784bf1e 1-3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "beee4f3e1ff53d08303d2d32027dab8e1b50daed",
+  "prompts": {},
+  "sessions": {
+    "s_af20639fe91756": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6ccc00ca-dea3-4f96-81eb-732366b77a25",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
