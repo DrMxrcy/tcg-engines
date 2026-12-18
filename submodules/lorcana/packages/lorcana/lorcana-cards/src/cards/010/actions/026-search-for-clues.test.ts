@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { PLAYER_ONE, LorcanaMultiplayerTestEngine } from "@tcg/lorcana-engine/testing";
+import { PLAYER_ONE, PLAYER_TWO, LorcanaMultiplayerTestEngine } from "@tcg/lorcana-engine/testing";
 import { basilTenaciousMouse } from "../characters";
 import { mickeyMouseTrueFriend, moanaOfMotunui, simbaProtectiveCub } from "../../001/characters";
 import { searchForClues } from "./026-search-for-clues";
@@ -68,5 +68,37 @@ describe("Search for Clues", () => {
     expect(playerOne.playCard(searchForClues)).toBeSuccessfulCommand();
     expect(playerOne.getPendingEffects()).toHaveLength(0);
     expect(playerOne.getLore(PLAYER_ONE)).toBe(0);
+  });
+
+  // CR 6.7.5: the active player performs their part first, then the others in turn order.
+  it("asks the active player to discard first when player two plays it", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        hand: [moanaOfMotunui, basilTenaciousMouse],
+        deck: 5,
+      },
+      {
+        hand: [searchForClues, mickeyMouseTrueFriend],
+        inkwell: searchForClues.cost,
+        deck: [simbaProtectiveCub],
+      },
+    );
+
+    const playerOne = testEngine.asPlayerOne();
+    const playerTwo = testEngine.asPlayerTwo();
+
+    expect(playerOne.passTurn()).toBeSuccessfulCommand();
+    expect(playerTwo.playCard(searchForClues)).toBeSuccessfulCommand();
+
+    expect(testEngine.asServer().getState().G.pendingEffects[0]?.chooserId).toBe(PLAYER_TWO);
+    expect(
+      playerTwo.respondWith(mickeyMouseTrueFriend, simbaProtectiveCub),
+    ).toBeSuccessfulCommand();
+
+    expect(testEngine.asServer().getState().G.pendingEffects[0]?.chooserId).toBe(PLAYER_ONE);
+    expect(playerOne.respondWith(moanaOfMotunui, basilTenaciousMouse)).toBeSuccessfulCommand();
+
+    expect(playerTwo).toHaveZoneCounts({ hand: 0, discard: 3 });
+    expect(playerOne).toHaveZoneCounts({ hand: 0, discard: 2 });
   });
 });

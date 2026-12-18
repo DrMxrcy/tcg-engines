@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { LorcanaMultiplayerTestEngine } from "@tcg/lorcana-engine/testing";
+import { PLAYER_ONE, PLAYER_TWO, LorcanaMultiplayerTestEngine } from "@tcg/lorcana-engine/testing";
 import { liloGalacticHero, mickeyMouseDetective, stitchNewDog } from "../../001/characters";
 import { friarTuckPriestOfNottingham } from "./073-friar-tuck-priest-of-nottingham";
 
@@ -47,5 +47,37 @@ describe("Friar Tuck - Priest of Nottingham", () => {
 
     expect(testEngine.asPlayerOne()).toHaveZoneCounts({ hand: 1, discard: 0, play: 1 });
     expect(testEngine.asPlayerTwo()).toHaveZoneCounts({ hand: 1, discard: 1 });
+  });
+
+  // CR 6.7.5: the active player performs their part first, then the others in turn order.
+  it("asks the active player to discard first when player two plays it", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        hand: [liloGalacticHero, mickeyMouseDetective],
+        deck: 5,
+      },
+      {
+        hand: [friarTuckPriestOfNottingham, stitchNewDog],
+        inkwell: friarTuckPriestOfNottingham.cost,
+        deck: 5,
+      },
+    );
+
+    const playerOne = testEngine.asPlayerOne();
+    const playerTwo = testEngine.asPlayerTwo();
+
+    expect(playerOne.passTurn()).toBeSuccessfulCommand();
+    expect(playerTwo.playCard(friarTuckPriestOfNottingham)).toBeSuccessfulCommand();
+    expect(playerTwo.resolvePendingByCard(friarTuckPriestOfNottingham)).toBeSuccessfulCommand();
+
+    expect(testEngine.asServer().getState().G.pendingEffects[0]?.chooserId).toBe(PLAYER_TWO);
+    expect(playerTwo.respondWith(stitchNewDog)).toBeSuccessfulCommand();
+
+    expect(testEngine.asServer().getState().G.pendingEffects[0]?.chooserId).toBe(PLAYER_ONE);
+    expect(playerOne.respondWith(liloGalacticHero)).toBeSuccessfulCommand();
+
+    expect(playerOne).toHaveZoneCounts({ hand: 1, discard: 1 });
+    expect(playerTwo).toHaveZoneCounts({ hand: 1, discard: 1, play: 1 });
+    expect(testEngine.getCard(stitchNewDog)).toBeInZone("discard");
   });
 });
