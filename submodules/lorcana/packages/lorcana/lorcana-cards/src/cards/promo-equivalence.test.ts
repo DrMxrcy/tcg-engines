@@ -22,6 +22,11 @@ const KNOWN_ABILITY_DRIFT: Record<string, string> = {
   "4vv": "pd1-003 cost restriction",
 };
 
+// Promo-only cards: no expansion prints them, so they have no base card.
+const PROMO_ONLY: Record<string, string> = {
+  hDu: "Hades - Dark Usurper (C3 #28a, #28b, #29)",
+};
+
 const PLAY_FIELDS = [
   "cardType",
   "cost",
@@ -41,7 +46,7 @@ const nameKey = (card: Card) =>
 const pick = (card: Card, fields: readonly string[]) =>
   JSON.stringify(fields.map((field) => (card as unknown as Record<string, unknown>)[field]));
 
-const promos = allCards.filter((card) => card.rarity === "special");
+const promos = allCards.filter((card) => card.rarity === "special" && !(card.id in PROMO_ONLY));
 const basesByName = new Map<string, Card[]>();
 for (const card of allCards) {
   if (card.rarity === "special") continue;
@@ -52,6 +57,14 @@ for (const card of allCards) {
 describe("promo reprints equal their base card", () => {
   it("finds the promos", () => {
     expect(promos.length).toBeGreaterThanOrEqual(182);
+  });
+
+  it("keeps promo-only cards free of a base card", () => {
+    for (const id of Object.keys(PROMO_ONLY)) {
+      const card = allCards.find((candidate) => candidate.id === id);
+      expect(card?.rarity).toBe("special");
+      expect(basesByName.get(nameKey(card!)) ?? []).toEqual([]);
+    }
   });
 
   for (const promo of promos) {
