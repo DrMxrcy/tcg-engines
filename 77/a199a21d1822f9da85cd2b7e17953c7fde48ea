@@ -1,0 +1,21 @@
+.claude/skills/lorcana-research/references/comprehensive-rules-2.2.0.txt
+  s_974bba26ab7d92::t_8ce121090bffb5 1-2379
+.claude/skills/lorcana-research/SKILL.md
+  s_974bba26ab7d92::t_eb6c5b3e5ef1ef 1-27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "77a199a21d1822f9da85cd2b7e17953c7fde48ea",
+  "prompts": {},
+  "sessions": {
+    "s_974bba26ab7d92": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d62bc4a-e629-4e66-b92e-e28a60805a0d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
