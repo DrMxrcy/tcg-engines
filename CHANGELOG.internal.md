@@ -16,6 +16,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 
 ### ⚡ Improved
 - (pending) More of the engine and card catalog is covered by automated tests.
+- (pending) Follow-up: Track upstream intake of #236, #237 and #238 so the app can return its pin to an upstream commit — remaining steps
 
 ## v0.1.3 — 2026-12-18
 
@@ -34,7 +35,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 - Lorcana: the next player's discard-choice starts with the previous player's targets pre-selected (Friar Tuck - Priest of Nottingham, Search for Clues)
 - Lorcana: reveal-to-all windows never expire, so a revealed card that is played or put back in the deck stays visible to the opponent (search-deck, reveal-top-card, reveal-and-route, reveal-until-match)
 
-## v0.1.2 — (in progress)
+## v0.1.2 — 2026-12-18
 
 ### ✨ New
 - Asked by the app (project-ink #1323 nightly sim corpus, #1326 chat gauntlet), 2026-12-12. FEAT-88 profiling on hp: buildStaticEffectRegistry is rebuilt on every rules evaluation, about 15-20% of per-move time in bot-vs-bot games. Cache it per state and invalidate on any change to cards in play or active effects. Shared rules code: needs an exact-equivalence gate (audit repro suite plus the 1,200-game seeded fuzz with identical per-seed outcomes before and after) and a benchmark showing the gain. Lands on ink/app.
@@ -61,9 +62,6 @@ _Full work log — every item, including internal/dev work. The curated public c
 - Lorcana: a card put into the inkwell from play by an effect is not counted as inked this turn (Chicha - Dedicated Mother and "second card inked" checks)
 - Lorcana: each-player choices (discard-choice loop) start with player one instead of the active player
 - Lorcana: reveal-hand, composed reveal and reveal-inkwell windows never expire, so a revealed card later moved into a deck stays visible
-
-### ⚡ Improved
-- (pending) Follow-up: Track upstream intake of #236, #237 and #238 so the app can return its pin to an upstream commit — remaining steps
 
 ## v0.1.1 — 2026-12-12
 

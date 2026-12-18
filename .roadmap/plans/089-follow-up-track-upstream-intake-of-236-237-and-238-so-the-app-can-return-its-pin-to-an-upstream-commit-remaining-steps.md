@@ -2,7 +2,7 @@
 id: 89
 title: Follow-up: Track upstream intake of #236, #237 and #238 so the app can return its pin to an upstream commit — remaining steps
 type: chore
-version: 0.1.2
+version: 0.2.0
 status: planned
 created: 2026-12-12
 follow_up_of: 15
