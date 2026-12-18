@@ -1,0 +1,38 @@
+CHANGELOG.internal.md
+  s_af20639fe91756::t_a9addbce038dc6 21
+.roadmap/notes/2026-12-17-v0.1.3-pin-candidate.md
+  s_af20639fe91756::t_aeebd1bbc067a2 51-56
+ROADMAP.md
+  s_af20639fe91756::t_a9addbce038dc6 46,52
+.roadmap/plans/074-lorcana-the-legal-move-list-offers-alternate-cost-plays-belle-scrooge-hand-in-the-box-while-can-t-play-characters-is.md
+  s_af20639fe91756::t_7da173386d2efa 14
+  s_af20639fe91756::t_06590538c5aafe 16
+  s_af20639fe91756::t_c3c0b054c6ccdf 57-58
+  s_af20639fe91756::t_d40fd922ddb7c9 24
+  s_af20639fe91756::t_905a5a986192bb 32-33
+  s_af20639fe91756::t_eed117adb49d7f 34-35,55-56
+  s_af20639fe91756::t_6c6bae23244234 20
+  s_af20639fe91756::t_8c7e00893edbe2 19
+  s_af20639fe91756::t_a9addbce038dc6 6,26,63-64
+  s_af20639fe91756::t_6055ec5e230aff 15
+  s_af20639fe91756::t_924d939df8812c 27
+  s_af20639fe91756::t_37136220c103a8 36-37
+  s_af20639fe91756::t_9334161056222e 59-62
+  s_af20639fe91756::t_7ba4d4ec1a5e41 30-31,65-68
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "42fff701d5c0011bb7f94fb3c26983d443d0cba8",
+  "prompts": {},
+  "sessions": {
+    "s_af20639fe91756": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6ccc00ca-dea3-4f96-81eb-732366b77a25",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
