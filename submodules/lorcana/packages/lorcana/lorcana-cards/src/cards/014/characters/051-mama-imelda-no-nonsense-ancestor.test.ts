@@ -46,6 +46,29 @@ describe("Mamá Imelda - No-Nonsense Ancestor", () => {
     expect(zonesAfter.deck).toBe(zonesBefore.deck + 3);
   });
 
+  it("lets the bot resolve it when the orderings of the discard cards pass the planner's search cap", () => {
+    // Exactly 3 of 4 own discard cards: 4 sets give 24 orderings, past the
+    // planner's cap of 16.
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        hand: [mamImeldaNononsenseAncestor],
+        inkwell: mamImeldaNononsenseAncestor.cost,
+        discard: [ancestorSong, ancestorSong, ancestorSong, ancestorSong],
+        deck: 2,
+      },
+      { deck: 2 },
+    );
+    expect(testEngine.asPlayerOne().playCard(mamImeldaNononsenseAncestor)).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().getBagCount()).toBe(1);
+
+    const result = testEngine.asServer().takeAutomatedActionForCurrentActor();
+
+    expect(result.fallbackTaken).toBeUndefined();
+    expect(result.selectedCandidate?.family).toBe("resolveBag");
+    expect(result.finalResult.success).toBe(true);
+    expect(testEngine.asPlayerOne().getBagCount()).toBe(0);
+  });
+
   it("lets the player choose to banish her instead", () => {
     const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
       hand: [mamImeldaNononsenseAncestor],
