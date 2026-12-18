@@ -136,3 +136,39 @@ describe("Minnie Mouse - Drum Major", () => {
     });
   });
 });
+
+describe("Minnie Mouse - Drum Major - reveal to all players (CR 6.1.14.1)", () => {
+  it("shows the found character to the opponent", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        inkwell: 4,
+        hand: [minnieMouseDrumMajor],
+        play: [minnieMouseCompassionateFriend],
+        deck: [arielOnHumanLegs, simbaProtectiveCub],
+      },
+      { deck: 2 },
+    );
+    const simbaId = testEngine.findCardInstanceId(simbaProtectiveCub, "deck", PLAYER_ONE);
+    const shiftTarget = testEngine.findCardInstanceId(
+      minnieMouseCompassionateFriend,
+      "play",
+      PLAYER_ONE,
+    );
+
+    expect(
+      testEngine.asPlayerOne().playCard(minnieMouseDrumMajor, {
+        cost: { cost: "shift", shiftTarget },
+      }),
+    ).toBeSuccessfulCommand();
+    expect(
+      testEngine.asPlayerOne().resolvePendingByCard(minnieMouseDrumMajor, {
+        resolveOptional: true,
+        targets: [simbaProtectiveCub],
+      }),
+    ).toBeSuccessfulCommand();
+
+    expect(testEngine.getBoard("playerTwo").cards[simbaId]?.definitionId).toBe(
+      simbaProtectiveCub.id,
+    );
+  });
+});

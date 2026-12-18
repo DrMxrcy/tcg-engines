@@ -144,3 +144,38 @@ describe("Merlin - Intellectual Visionary", () => {
     });
   });
 });
+
+describe("Merlin - Intellectual Visionary - search without reveal stays private", () => {
+  it("does not show the found card to the opponent", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        inkwell: 5,
+        hand: [merlinIntellectualVisionary],
+        play: [merlinSelfappointedMentor],
+        deck: [simbaProtectiveCub, arielOnHumanLegs],
+      },
+      { deck: 2 },
+    );
+    const arielId = testEngine.findCardInstanceId(arielOnHumanLegs, "deck", PLAYER_ONE);
+    const shiftTarget = testEngine.findCardInstanceId(
+      merlinSelfappointedMentor,
+      "play",
+      PLAYER_ONE,
+    );
+
+    expect(
+      testEngine.asPlayerOne().playCard(merlinIntellectualVisionary, {
+        cost: { cost: "shift", shiftTarget },
+      }),
+    ).toBeSuccessfulCommand();
+    expect(
+      testEngine.asPlayerOne().resolvePendingByCard(merlinIntellectualVisionary, {
+        resolveOptional: true,
+        targets: [arielOnHumanLegs],
+      }),
+    ).toBeSuccessfulCommand();
+
+    expect(testEngine.asPlayerOne().getCardZone(arielOnHumanLegs)).toBe("hand");
+    expect(testEngine.getBoard("playerTwo").cards[arielId]).toBeUndefined();
+  });
+});
