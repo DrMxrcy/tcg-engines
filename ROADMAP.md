@@ -20,7 +20,7 @@
 
 ### [x] v0.1.1 — 100% · 26 items · shipped 2026-12-12 ([history](CHANGELOG.internal.md))
 
-### [ ] v0.1.2 — 96%
+### [ ] v0.1.2 — 99%
 - [x] **#56 Lorcana: Chernabog - Creature of the Night makes no one exert and locks himself instead of the opposing character (007-050)** `bug` — 100% ([plan](.roadmap/plans/056-lorcana-chernabog-creature-of-the-night-makes-no-one-exert-and-locks-himself-instead-of-the-opposing-character-007-050.md))
 - [x] **#57 Lorcana: Raya - Guardian of the Dragon Gem readies any character and puts "can't quest" on herself (004-122)** `bug` — 100% ([plan](.roadmap/plans/057-lorcana-raya-guardian-of-the-dragon-gem-readies-any-character-and-puts-can-t-quest-on-herself-004-122.md))
 - [x] **#58 Lorcana: Honey Lemon - Chemical Genius makes the opponent discard without paying the printed 2 ink (006-074, P2-011)** `bug` — 100% ([plan](.roadmap/plans/058-lorcana-honey-lemon-chemical-genius-makes-the-opponent-discard-without-paying-the-printed-2-ink-006-074-p2-011.md))
@@ -43,7 +43,7 @@
 - [ ] **#89 Follow-up: Track upstream intake of #236, #237 and #238 so the app can return its pin to an upstream commit — remaining steps** `chore` — 0% (+1 waiting) ([plan](.roadmap/plans/089-follow-up-track-upstream-intake-of-236-237-and-238-so-the-app-can-return-its-pin-to-an-upstream-commit-remaining-steps.md))
 - [x] **#90 Lorcana: cache the static-effect registry so bot sims skip rebuilding it each move (app #1323, #1326)** `feature` — 100% ([plan](.roadmap/plans/090-lorcana-cache-the-static-effect-registry-so-bot-sims-skip-rebuilding-it-each-move-app-1323-1326.md))
 - [x] **#95 Lorcana: each-player choices (discard-choice loop) start with player one instead of the active player** `bug` — 100% ([plan](.roadmap/plans/095-lorcana-each-player-choices-discard-choice-loop-start-with-player-one-instead-of-the-active-player.md))
-- [ ] **#96 Lorcana: reveal-hand, composed reveal and reveal-inkwell windows never expire, so a revealed card later moved into a deck stays visible** `bug` — 0% ([plan](.roadmap/plans/096-lorcana-reveal-hand-composed-reveal-and-reveal-inkwell-windows-never-expire-so-a-revealed-card-later-moved-into-a-deck.md))
+- [x] **#96 Lorcana: reveal-hand, composed reveal and reveal-inkwell windows never expire, so a revealed card later moved into a deck stays visible** `bug` — 100% ([plan](.roadmap/plans/096-lorcana-reveal-hand-composed-reveal-and-reveal-inkwell-windows-never-expire-so-a-revealed-card-later-moved-into-a-deck.md))
 
 ### [x] v0.1.3 — 100%
 - [x] **#69 Lorcana: "search your deck … and reveal it to all players" only reveals to the searcher (Don't Be Nervous, The Glass Slipper, Minnie Mouse - Drum Major and 6 more)** `bug` — 100% ([plan](.roadmap/plans/069-lorcana-search-your-deck-and-reveal-it-to-all-players-only-reveals-to-the-searcher-don-t-be-nervous-the-glass-slipper.md))
@@ -67,4 +67,5 @@
 - [ ] **#98 Lorcana: getAvailableMoves checks only the first four ready items for the exert-items alternative cost, so a legal play can be hidden** `bug` — 0% ([plan](.roadmap/plans/098-lorcana-getavailablemoves-checks-only-the-first-four-ready-items-for-the-exert-items-alternative-cost-so-a-legal-play.md))
 - [ ] **#99 Lorcana: targetSelectionResolved is shared across players, so a multi-player zero-minimum discard would skip the second player** `bug` — 0% ([plan](.roadmap/plans/099-lorcana-targetselectionresolved-is-shared-across-players-so-a-multi-player-zero-minimum-discard-would-skip-the-second.md))
 - [ ] **#100 Lorcana: draw, mill, gain-lore and lose-lore each-player switches still act in seat order instead of active player first (CR 6.7.5)** `bug` — 0% ([plan](.roadmap/plans/100-lorcana-draw-mill-gain-lore-and-lose-lore-each-player-switches-still-act-in-seat-order-instead-of-active-player-first.md))
+- [ ] **#101 Lorcana: Mirabel - Curious Child's reveal opens no reveal window, so the opponent never sees the revealed song** `bug` — 0% ([plan](.roadmap/plans/101-lorcana-mirabel-curious-child-s-reveal-opens-no-reveal-window-so-the-opponent-never-sees-the-revealed-song.md))
 <!-- roadmap:auto:end -->

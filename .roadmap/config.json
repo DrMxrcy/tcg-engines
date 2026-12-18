@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "0.1.2",
-  "nextId": 101,
+  "nextId": 102,
   "items": [
     {
       "id": 1,
@@ -898,6 +898,14 @@
       "type": "bug",
       "version": "0.2.0",
       "file": "plans/100-lorcana-draw-mill-gain-lore-and-lose-lore-each-player-switches-still-act-in-seat-order-instead-of-active-player-first.md"
+    },
+    {
+      "id": 101,
+      "slug": "lorcana-mirabel-curious-child-s-reveal-opens-no-reveal-window-so-the-opponent-never-sees-the-revealed-song",
+      "title": "Lorcana: Mirabel - Curious Child's reveal opens no reveal window, so the opponent never sees the revealed song",
+      "type": "bug",
+      "version": "0.2.0",
+      "file": "plans/101-lorcana-mirabel-curious-child-s-reveal-opens-no-reveal-window-so-the-opponent-never-sees-the-revealed-song.md"
     }
   ],
   "settings": {
@@ -905,7 +913,7 @@
     "gitTagOnRelease": false,
     "requireAcceptance": true
   },
-  "last_seen_sha": "55834060600fddf995f538483dbfe89c36e3aaaf",
+  "last_seen_sha": "6513a1595b79aedc3e5997a0ed91aa7e1168dc65",
   "versionDates": {
     "0.1.1": "2026-12-12",
     "0.1.0": "2026-12-12",
