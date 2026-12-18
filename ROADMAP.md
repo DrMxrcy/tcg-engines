@@ -20,7 +20,7 @@
 
 ### [x] v0.1.1 — 100% · 26 items · shipped 2026-12-12 ([history](CHANGELOG.internal.md))
 
-### [ ] v0.1.2 — 96%
+### [ ] v0.1.2 — 94%
 - [x] **#56 Lorcana: Chernabog - Creature of the Night makes no one exert and locks himself instead of the opposing character (007-050)** `bug` — 100% ([plan](.roadmap/plans/056-lorcana-chernabog-creature-of-the-night-makes-no-one-exert-and-locks-himself-instead-of-the-opposing-character-007-050.md))
 - [x] **#57 Lorcana: Raya - Guardian of the Dragon Gem readies any character and puts "can't quest" on herself (004-122)** `bug` — 100% ([plan](.roadmap/plans/057-lorcana-raya-guardian-of-the-dragon-gem-readies-any-character-and-puts-can-t-quest-on-herself-004-122.md))
 - [x] **#58 Lorcana: Honey Lemon - Chemical Genius makes the opponent discard without paying the printed 2 ink (006-074, P2-011)** `bug` — 100% ([plan](.roadmap/plans/058-lorcana-honey-lemon-chemical-genius-makes-the-opponent-discard-without-paying-the-printed-2-ink-006-074-p2-011.md))
@@ -43,8 +43,9 @@
 - [ ] **#89 Follow-up: Track upstream intake of #236, #237 and #238 so the app can return its pin to an upstream commit — remaining steps** `chore` — 0% (+1 waiting) ([plan](.roadmap/plans/089-follow-up-track-upstream-intake-of-236-237-and-238-so-the-app-can-return-its-pin-to-an-upstream-commit-remaining-steps.md))
 - [x] **#90 Lorcana: cache the static-effect registry so bot sims skip rebuilding it each move (app #1323, #1326)** `feature` — 100% ([plan](.roadmap/plans/090-lorcana-cache-the-static-effect-registry-so-bot-sims-skip-rebuilding-it-each-move-app-1323-1326.md))
 - [ ] **#95 Lorcana: each-player choices (discard-choice loop) start with player one instead of the active player** `bug` — 0% ([plan](.roadmap/plans/095-lorcana-each-player-choices-discard-choice-loop-start-with-player-one-instead-of-the-active-player.md))
+- [ ] **#96 Lorcana: reveal-hand, composed reveal and reveal-inkwell windows never expire, so a revealed card later moved into a deck stays visible** `bug` — 0% ([plan](.roadmap/plans/096-lorcana-reveal-hand-composed-reveal-and-reveal-inkwell-windows-never-expire-so-a-revealed-card-later-moved-into-a-deck.md))
 
-### [ ] v0.1.3 — 87%
+### [ ] v0.1.3 — 90%
 - [x] **#69 Lorcana: "search your deck … and reveal it to all players" only reveals to the searcher (Don't Be Nervous, The Glass Slipper, Minnie Mouse - Drum Major and 6 more)** `bug` — 100% ([plan](.roadmap/plans/069-lorcana-search-your-deck-and-reveal-it-to-all-players-only-reveals-to-the-searcher-don-t-be-nervous-the-glass-slipper.md))
 - [x] **#70 Lorcana: "look at an opponent's hand" reveals that hand to all players (Diablo - Maleficent's Spy, Dolores Madrigal - Hears Everything)** `bug` — 100% ([plan](.roadmap/plans/070-lorcana-look-at-an-opponent-s-hand-reveals-that-hand-to-all-players-diablo-maleficent-s-spy-dolores-madrigal-hears.md))
 - [x] **#71 Lorcana: the opponent's projected board carries the names, costs and ids of cards a player is privately looking at (scry and deck search)** `bug` — 100% ([plan](.roadmap/plans/071-lorcana-the-opponent-s-projected-board-carries-the-names-costs-and-ids-of-cards-a-player-is-privately-looking-at-scry.md))
@@ -57,7 +58,7 @@
 - [x] **#91 Lorcana: the scry planner accepts any card for has-classification, has-keyword and is-song destination filters, so bots pick cards the move then refuses (Woody - Leader of the Toys, Meilin Lee, Never Too Far Apart, Abby Park)** `bug` — 100% ([plan](.roadmap/plans/091-lorcana-the-scry-planner-accepts-any-card-for-has-classification-has-keyword-and-is-song-destination-filters-so-bots.md))
 - [x] **#92 Lorcana: Juju - Mama Odie's Companion's mandatory move-damage softlocks when no legal pair exists (stack only, from the fork PR #1 damage-move-sides validator)** `bug` — 100% ([plan](.roadmap/plans/092-lorcana-juju-mama-odie-s-companion-s-mandatory-move-damage-softlocks-when-no-legal-pair-exists-stack-only-from-the-fork.md))
 - [x] **#93 Lorcana: the next player's discard-choice starts with the previous player's targets pre-selected (Friar Tuck - Priest of Nottingham, Search for Clues)** `bug` — 100% ([plan](.roadmap/plans/093-lorcana-the-next-player-s-discard-choice-starts-with-the-previous-player-s-targets-pre-selected-friar-tuck-priest-of.md))
-- [ ] **#94 Lorcana: reveal-to-all windows never expire, so a revealed card that is played or put back in the deck stays visible to the opponent (search-deck, reveal-top-card, reveal-and-route, reveal-until-match)** `bug` — 0% ([plan](.roadmap/plans/094-lorcana-reveal-to-all-windows-never-expire-so-a-revealed-card-that-is-played-or-put-back-in-the-deck-stays-visible-to.md))
+- [x] **#94 Lorcana: reveal-to-all windows never expire, so a revealed card that is played or put back in the deck stays visible to the opponent (search-deck, reveal-top-card, reveal-and-route, reveal-until-match)** `bug` — 100% ([plan](.roadmap/plans/094-lorcana-reveal-to-all-windows-never-expire-so-a-revealed-card-that-is-played-or-put-back-in-the-deck-stays-visible-to.md))
 
 ### [ ] v0.2.0 — 0%
 - [ ] **#30 New promo-only cards: Hades - Dark Usurper (C3 28a/28b/29) and Oswald - Unpredictable Rabbit (D23 0) have no engine definition** `feature` — 0% ([plan](.roadmap/plans/030-new-promo-only-cards-hades-dark-usurper-c3-28a-28b-29-and-oswald-unpredictable-rabbit-d23-0-have-no-engine-definition.md))

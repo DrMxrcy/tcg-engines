@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "0.1.2",
-  "nextId": 96,
+  "nextId": 97,
   "items": [
     {
       "id": 1,
@@ -858,6 +858,14 @@
       "type": "bug",
       "version": "0.1.2",
       "file": "plans/095-lorcana-each-player-choices-discard-choice-loop-start-with-player-one-instead-of-the-active-player.md"
+    },
+    {
+      "id": 96,
+      "slug": "lorcana-reveal-hand-composed-reveal-and-reveal-inkwell-windows-never-expire-so-a-revealed-card-later-moved-into-a-deck",
+      "title": "Lorcana: reveal-hand, composed reveal and reveal-inkwell windows never expire, so a revealed card later moved into a deck stays visible",
+      "type": "bug",
+      "version": "0.1.2",
+      "file": "plans/096-lorcana-reveal-hand-composed-reveal-and-reveal-inkwell-windows-never-expire-so-a-revealed-card-later-moved-into-a-deck.md"
     }
   ],
   "settings": {
@@ -865,7 +873,7 @@
     "gitTagOnRelease": false,
     "requireAcceptance": true
   },
-  "last_seen_sha": "431a90452b243e8542dbcc2b8200530897e9da6b",
+  "last_seen_sha": "fa66f0d8fcddf02b7b5ca258e330d35f68071bb8",
   "versionDates": {
     "0.1.1": "2026-12-12",
     "0.1.0": "2026-12-12"
