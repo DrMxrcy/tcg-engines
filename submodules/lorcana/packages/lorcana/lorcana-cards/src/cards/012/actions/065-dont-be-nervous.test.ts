@@ -114,3 +114,25 @@ describe("Don't Be Nervous", () => {
     expect(testEngine.getLore("player_one")).toBe(loreBefore);
   });
 });
+
+describe("Don't Be Nervous - reveal to all players (CR 6.1.14.1)", () => {
+  it("shows the found Princess to the opponent", () => {
+    const princess = createMockCharacter({
+      id: "dbn-reveal-princess",
+      name: "Reveal Princess",
+      cost: 2,
+      classifications: ["Storyborn", "Princess"],
+    });
+    const filler = createMockCharacter({ id: "dbn-reveal-filler", name: "Reveal Filler", cost: 1 });
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      { hand: [dontBeNervous], inkwell: dontBeNervous.cost, deck: [filler, princess] },
+      { deck: 2 },
+    );
+    const princessId = testEngine.findCardInstanceId(princess, "deck", "player_one");
+
+    expect(testEngine.asPlayerOne().playCard(dontBeNervous)).toBeSuccessfulCommand();
+
+    expect(testEngine.asPlayerOne().getCardZone(princess)).toBe("hand");
+    expect(testEngine.getBoard("playerTwo").cards[princessId]?.definitionId).toBe(princess.id);
+  });
+});

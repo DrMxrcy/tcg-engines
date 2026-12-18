@@ -93,3 +93,40 @@ describe("The Glass Slipper", () => {
     expect(testEngine.asPlayerOne().isExerted(dryingPrinceCharacter)).toBe(false);
   });
 });
+
+describe("The Glass Slipper - reveal to all players (CR 6.1.14.1)", () => {
+  it("shows the found Princess to the opponent", () => {
+    const princess = createMockCharacter({
+      id: "slipper-reveal-princess",
+      name: "Reveal Princess",
+      cost: 2,
+      classifications: ["Storyborn", "Princess"],
+    });
+    const prince = createMockCharacter({
+      id: "slipper-reveal-prince",
+      name: "Reveal Prince",
+      cost: 2,
+      classifications: ["Storyborn", "Prince"],
+    });
+    const filler = createMockCharacter({
+      id: "slipper-reveal-filler",
+      name: "Reveal Filler",
+      cost: 1,
+    });
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      { deck: [filler, princess], play: [theGlassSlipper, { card: prince, isDrying: false }] },
+      { deck: 2 },
+    );
+    const princessId = testEngine.findCardInstanceId(princess, "deck", "player_one");
+
+    expect(
+      testEngine.asPlayerOne().activateAbility(theGlassSlipper, {
+        ability: "SEARCH THE KINGDOM",
+        costs: { exertCharacters: [prince] },
+      }),
+    ).toBeSuccessfulCommand();
+
+    expect(testEngine.asPlayerOne().getCardZone(princess)).toBe("hand");
+    expect(testEngine.getBoard("playerTwo").cards[princessId]?.definitionId).toBe(princess.id);
+  });
+});
