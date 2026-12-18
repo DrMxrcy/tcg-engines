@@ -2030,6 +2030,87 @@ describe("automated actions", () => {
     ]);
   });
 
+  it("does not offer a move between two copies of the same location", () => {
+    const mover = createMockCharacter({ id: "twin-dock-mover", name: "Twin Dock Mover", cost: 2 });
+    const newcomer = createMockCharacter({
+      id: "twin-dock-newcomer",
+      name: "Twin Dock Newcomer",
+      cost: 2,
+    });
+    const twinDock = createMockLocation({
+      id: "twin-dock",
+      name: "Twin Dock",
+      cost: 1,
+      willpower: 5,
+      moveCost: 0,
+    });
+    const otherDock = createMockLocation({
+      id: "other-dock",
+      name: "Other Dock",
+      cost: 1,
+      willpower: 5,
+      moveCost: 0,
+    });
+    const engine = LorcanaMultiplayerTestEngine.createWithFixture({
+      play: [
+        twinDock,
+        twinDock,
+        otherDock,
+        { card: mover, isDrying: false, atLocation: twinDock },
+        { card: newcomer, isDrying: false },
+      ],
+      deck: 1,
+    });
+    const playIds = engine.getCardInstanceIdsInZone("play", PLAYER_ONE);
+    const twinDockIds = playIds.filter(
+      (cardId) => getDefinitionByInstanceId(engine, cardId)?.id === twinDock.id,
+    );
+    const otherDockId = engine.asPlayerOne().getCard(otherDock).id;
+    const moverId = engine.asPlayerOne().getCard(mover).id;
+    const newcomerId = engine.asPlayerOne().getCard(newcomer).id;
+    expect(twinDockIds).toHaveLength(2);
+
+    const moveCandidates = engine
+      .asPlayerOne()
+      .enumerateAutomatedActions()
+      .candidates.filter((candidate) => candidate.family === "moveCharacterToLocation");
+    const destinationsFor = (characterId: string) =>
+      moveCandidates
+        .filter((candidate) => candidate.characterId === characterId)
+        .map((candidate) => candidate.locationId)
+        .sort();
+
+    // The mover may still go to a different location; only the other copy of its
+    // own location is skipped. A character not at a location keeps every move.
+    expect(destinationsFor(moverId)).toEqual([otherDockId]);
+    expect(destinationsFor(newcomerId)).toEqual([...twinDockIds, otherDockId].sort());
+  });
+
+  it("passes the turn instead of moving between two copies of a free location", () => {
+    const mover = createMockCharacter({ id: "twin-ship-mover", name: "Twin Ship Mover", cost: 2 });
+    const twinShip = createMockLocation({
+      id: "twin-ship",
+      name: "Twin Ship",
+      cost: 1,
+      willpower: 5,
+      moveCost: 0,
+    });
+    const engine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        play: [twinShip, twinShip, { card: mover, isDrying: false, atLocation: twinShip }],
+        deck: 2,
+      },
+      { deck: 2 },
+    );
+    const startTurn = engine.getTurnNumber();
+
+    for (let action = 0; action < 10 && engine.getTurnNumber() === startTurn; action++) {
+      engine.asServer().takeAutomatedActionForCurrentActor();
+    }
+
+    expect(engine.getTurnNumber()).toBe(startTurn + 1);
+  });
+
   it("resolves the current server actor from pending effects before priority", () => {
     const source = createMockCharacter({
       id: "server-pending-source",
