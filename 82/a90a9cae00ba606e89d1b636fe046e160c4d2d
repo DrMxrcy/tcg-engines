@@ -1,0 +1,38 @@
+.roadmap/plans/077-lorcana-the-bot-finds-no-candidate-for-several-other-choices-and-concedes-taran-magically-armed-anna-diplomatic-queen.md
+  s_af20639fe91756::t_6bb119f34fa51d 15-17,20-21,25,27-28,31-33
+  s_a6ef54d001e445::t_f28fff2ce36a7d 6,8,34-38,56-69
+.roadmap/notes/2026-12-17-v0.1.3-pin-candidate.md
+  s_af20639fe91756::t_a7195eaec2101f 26-32
+.roadmap/config.json
+  s_a6ef54d001e445::t_78bfe4bf4095e2 4,837-844,852
+.roadmap/plans/093-lorcana-the-next-player-s-discard-choice-starts-with-the-previous-player-s-targets-pre-selected-friar-tuck-priest-of.md
+  s_a6ef54d001e445::t_b4698a2666c0ee 1-31
+CHANGELOG.internal.md
+  s_a6ef54d001e445::t_afd39e2ea9117a 23,27
+ROADMAP.md
+  s_a6ef54d001e445::t_e1a0bb3ee36fb8 46,54,58
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "82a90a9cae00ba606e89d1b636fe046e160c4d2d",
+  "prompts": {},
+  "sessions": {
+    "s_a6ef54d001e445": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "047b0ce6-16a2-4124-8f8b-653439a3ee7d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    },
+    "s_af20639fe91756": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6ccc00ca-dea3-4f96-81eb-732366b77a25",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
