@@ -5662,3 +5662,74 @@ describe("automated action execution", () => {
     });
   });
 });
+
+describe("scry planner honours destination filters (BUG-91)", () => {
+  for (const [label, filter] of [
+    ["is-song", { type: "is-song" }],
+    ["has-keyword", { type: "has-keyword", keyword: "Singer" }],
+    ["has-classification", { type: "has-classification", classification: "Toy" }],
+    ["has-name", { type: "has-name", name: "Andy's Room" }],
+  ] as const) {
+    it(`never plans a card that fails a ${label} filter into the filtered destination`, () => {
+      const source = createMockCharacter({
+        id: `scry-filter-source-${label}`,
+        name: "Scry Source",
+        cost: 2,
+      });
+      const plainTop = createMockCharacter({
+        id: `scry-filter-plain-top-${label}`,
+        name: "Plain Top",
+        cost: 2,
+      });
+      const engine = LorcanaMultiplayerTestEngine.createWithFixture({
+        play: [{ card: source, isDrying: false }],
+        deck: [plainTop],
+      });
+      const sourceId = engine.asPlayerOne().getCard(source).id as CardInstanceId;
+
+      loadMutatedState(engine, (state) => {
+        state.G.triggeredAbilities.bag.items = [
+          {
+            id: "bag:scry-filter:1",
+            type: "bag-effect",
+            kind: "triggered-ability",
+            abilityId: "scry-filter-ability",
+            abilityKey: "scry-filter-ability",
+            sourceId,
+            controllerId: PLAYER_ONE,
+            chooserId: PLAYER_ONE,
+            cardPlayed: getCardPlayedPayload({
+              playerId: PLAYER_ONE,
+              cardId: sourceId,
+              cardType: "character",
+            }),
+            effect: {
+              type: "scry",
+              amount: 1,
+              destinations: [
+                { zone: "hand", min: 0, max: 1, filter },
+                { zone: "deck-bottom", remainder: true },
+              ],
+            } as Effect,
+            resolutionInput: {},
+            occurrenceIndex: 0,
+          } satisfies BagEffectEntry,
+        ];
+      });
+
+      const bagCandidates = engine
+        .asPlayerOne()
+        .enumerateAutomatedActions()
+        .candidates.filter((candidate) => candidate.family === "resolveBag");
+      expect(bagCandidates.length).toBeGreaterThan(0);
+      for (const candidate of bagCandidates) {
+        const destinations =
+          (candidate as { destinations?: { zone: string; cards?: string[] }[] }).destinations ?? [];
+        const handCards = destinations
+          .filter((destination) => destination.zone === "hand")
+          .flatMap((destination) => destination.cards ?? []);
+        expect(handCards).toEqual([]);
+      }
+    });
+  }
+});

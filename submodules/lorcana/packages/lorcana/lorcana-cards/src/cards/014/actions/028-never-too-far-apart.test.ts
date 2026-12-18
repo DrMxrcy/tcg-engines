@@ -456,3 +456,44 @@ describe("Never Too Far Apart", () => {
     expect(game.asPlayerTwo().getPendingEffects()).toHaveLength(0);
   });
 });
+
+function botPlannedHandIds(testEngine: LorcanaMultiplayerTestEngine) {
+  const planned = testEngine
+    .asPlayerOne()
+    .enumerateAutomatedActions()
+    .candidates.map(
+      (candidate) =>
+        (candidate as { destinations?: { zone: string; cards?: string | string[] }[] })
+          .destinations,
+    )
+    .filter((destinations) => Array.isArray(destinations));
+  const handIds = planned.flatMap((destinations) =>
+    (destinations ?? [])
+      .filter((destination) => destination.zone === "hand")
+      .flatMap((destination) => [destination.cards ?? []].flat()),
+  );
+  return { plannedCount: planned.length, handIds };
+}
+
+describe("Never Too Far Apart - bot scry planning (BUG-91)", () => {
+  it("never plans a character without Singer into the hand", () => {
+    const plainCharacters = Array.from({ length: 9 }, (_, index) =>
+      createMockCharacter({
+        id: `ntfa-bot-plain-${index}`,
+        name: `Plain Character ${index}`,
+        cost: 2,
+      }),
+    );
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      hand: [neverTooFarApart],
+      inkwell: neverTooFarApart.cost,
+      deck: plainCharacters,
+    });
+
+    expect(testEngine.asPlayerOne().playCard(neverTooFarApart)).toBeSuccessfulCommand();
+
+    const { plannedCount, handIds } = botPlannedHandIds(testEngine);
+    expect(plannedCount).toBeGreaterThan(0);
+    expect(handIds).toEqual([]);
+  });
+});

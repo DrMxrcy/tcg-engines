@@ -118,3 +118,44 @@ describe("Woody - Leader of the Toys", () => {
     });
   });
 });
+
+function botPlannedHandIds(testEngine: LorcanaMultiplayerTestEngine) {
+  const planned = testEngine
+    .asPlayerOne()
+    .enumerateAutomatedActions()
+    .candidates.map(
+      (candidate) =>
+        (candidate as { destinations?: { zone: string; cards?: string | string[] }[] })
+          .destinations,
+    )
+    .filter((destinations) => Array.isArray(destinations));
+  const handIds = planned.flatMap((destinations) =>
+    (destinations ?? [])
+      .filter((destination) => destination.zone === "hand")
+      .flatMap((destination) => [destination.cards ?? []].flat()),
+  );
+  return { plannedCount: planned.length, handIds };
+}
+
+describe("Woody - Leader of the Toys - bot scry planning (BUG-91)", () => {
+  it("only plans a Toy character (or Andy's Room) into the hand", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      hand: [woodyLeaderOfTheToys],
+      inkwell: woodyLeaderOfTheToys.cost,
+      deck: [nonToyCharacterA, toyCharacter, otherLocation, nonToyCharacterB],
+    });
+    const toyId = testEngine.findCardInstanceId(toyCharacter, "deck");
+
+    expect(testEngine.asPlayerOne().playCard(woodyLeaderOfTheToys)).toBeSuccessfulCommand();
+    expect(
+      testEngine
+        .asPlayerOne()
+        .resolvePendingByCard(woodyLeaderOfTheToys, { resolveOptional: true }),
+    ).toBeSuccessfulCommand();
+
+    const { plannedCount, handIds } = botPlannedHandIds(testEngine);
+    expect(plannedCount).toBeGreaterThan(0);
+    expect(handIds).toContain(toyId);
+    expect(handIds.every((id) => id === toyId)).toBe(true);
+  });
+});
