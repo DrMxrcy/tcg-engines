@@ -828,21 +828,25 @@ function cartesianProduct<T>(
     return { overflow: false, values: [[]] };
   }
 
-  const values: T[][] = [[]];
+  // Past the cap, keep the first combinations instead of none: an empty
+  // product leaves the planner with no answer at all, not even declining a may.
+  let overflow = false;
+  let values: T[][] = [[]];
   for (const group of groups) {
     const next: T[][] = [];
-    for (const prefix of values) {
+    expand: for (const prefix of values) {
       for (const value of group) {
-        next.push([...prefix, value]);
-        if (next.length > cap) {
-          return { overflow: true, values: [] };
+        if (next.length >= cap) {
+          overflow = true;
+          break expand;
         }
+        next.push([...prefix, value]);
       }
     }
-    values.splice(0, values.length, ...next);
+    values = next;
   }
 
-  return { overflow: false, values };
+  return { overflow, values };
 }
 
 function buildReadContext(adapter: AutomatedActionPlannerAdapter, actorId: PlayerId) {
