@@ -137,7 +137,7 @@ export function resolveSearchDeckEffect(
   const chosenCardId = selectedCard ?? candidates[candidates.length - 1]!;
 
   if (effect.reveal) {
-    ctx.framework.zones.reveal([chosenCardId], [cardPlayed.playerId]);
+    ctx.framework.zones.reveal([chosenCardId], "all");
     ctx.cards.patchMeta(chosenCardId, { revealed: true });
     if (resolutionInput.eventSnapshot) {
       resolutionInput.eventSnapshot.revealedCardIds = [chosenCardId];
