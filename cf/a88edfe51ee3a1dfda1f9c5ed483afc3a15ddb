@@ -1,0 +1,38 @@
+ROADMAP.md
+  s_af20639fe91756::t_edf7cef080f3a6 46,53
+.roadmap/plans/076-lorcana-resolving-desperate-plan-s-discard-any-number-choice-with-no-cards-re-creates-the-choice-forever-fuzz-4-games.md
+  s_af20639fe91756::t_4a180c7c9e1a65 24
+  s_af20639fe91756::t_9e0e90be87c1c1 59-60
+  s_af20639fe91756::t_e279a1cc5f5650 55-56
+  s_af20639fe91756::t_58a31e3c7c0a2e 57-58
+  s_af20639fe91756::t_c2b18360f00045 61-62
+  s_af20639fe91756::t_edf7cef080f3a6 6,63-64
+  s_af20639fe91756::t_57f79c6dc318f4 26
+  s_af20639fe91756::t_b633f6bcd213ad 32-33
+  s_af20639fe91756::t_815c1f66081b27 14-16,19-20,27,36-37
+  s_af20639fe91756::t_ed6119a4fd6d58 30-31
+  s_af20639fe91756::t_7ff4f16b3b5d29 69
+  s_af20639fe91756::t_ebd3498303b0f7 34-35
+CHANGELOG.internal.md
+  s_af20639fe91756::t_edf7cef080f3a6 22
+.roadmap/notes/2026-12-17-v0.1.3-pin-candidate.md
+  s_af20639fe91756::t_96ccfeca545268 21-25
+.roadmap/config.json
+  s_af20639fe91756::t_ed6119a4fd6d58 844
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "cfa88edfe51ee3a1dfda1f9c5ed483afc3a15ddb",
+  "prompts": {},
+  "sessions": {
+    "s_af20639fe91756": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6ccc00ca-dea3-4f96-81eb-732366b77a25",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
