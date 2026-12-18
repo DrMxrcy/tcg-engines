@@ -1,0 +1,41 @@
+CHANGELOG.internal.md
+  s_af20639fe91756::t_4f2a0ee0badae6 10-14
+.roadmap/plans/098-lorcana-getavailablemoves-checks-only-the-first-four-ready-items-for-the-exert-items-alternative-cost-so-a-legal-play.md
+  s_af20639fe91756::t_a8f94043689cbf 1-4,6-31
+  s_af20639fe91756::t_4f2a0ee0badae6 5
+.roadmap/config.json
+  s_af20639fe91756::t_4776ee1a4aef5d 869-874,876
+  s_af20639fe91756::t_4f2a0ee0badae6 4,875,883,885-892
+  s_af20639fe91756::t_a8f94043689cbf 877-882,884
+ROADMAP.md
+  s_af20639fe91756::t_4f2a0ee0badae6 66-68
+.roadmap/plans/074-lorcana-the-legal-move-list-offers-alternate-cost-plays-belle-scrooge-hand-in-the-box-while-can-t-play-characters-is.md
+  s_af20639fe91756::t_a8f94043689cbf 8
+.roadmap/plans/097-lorcana-the-planner-fills-its-permutation-cap-with-orderings-of-the-first-target-combination-so-later-combinations-are.md
+  s_af20639fe91756::t_4f2a0ee0badae6 5
+  s_af20639fe91756::t_4776ee1a4aef5d 1-4,6-31
+.roadmap/plans/099-lorcana-targetselectionresolved-is-shared-across-players-so-a-multi-player-zero-minimum-discard-would-skip-the-second.md
+  s_af20639fe91756::t_4f2a0ee0badae6 1-31
+.roadmap/plans/077-lorcana-the-bot-finds-no-candidate-for-several-other-choices-and-concedes-taran-magically-armed-anna-diplomatic-queen.md
+  s_af20639fe91756::t_4776ee1a4aef5d 8
+.roadmap/notes/2026-12-17-v0.1.3-pin-candidate.md
+  s_af20639fe91756::t_2a17b91f93033f 89-91
+.roadmap/plans/076-lorcana-resolving-desperate-plan-s-discard-any-number-choice-with-no-cards-re-creates-the-choice-forever-fuzz-4-games.md
+  s_af20639fe91756::t_f9cbee36904398 8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "55834060600fddf995f538483dbfe89c36e3aaaf",
+  "prompts": {},
+  "sessions": {
+    "s_af20639fe91756": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6ccc00ca-dea3-4f96-81eb-732366b77a25",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
