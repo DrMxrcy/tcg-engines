@@ -1404,7 +1404,7 @@ function expandOrderedTargetVariants(args: {
   searchCaps: AutomatedActionSearchCaps;
   sourceCardId: CardInstanceId;
   targetVariants: AutomatedActionTargetId[][];
-}): AutomatedActionTargetId[][] | null {
+}): AutomatedActionTargetId[][] {
   const {
     adapter,
     analysisPlayerId,
@@ -1427,7 +1427,8 @@ function expandOrderedTargetVariants(args: {
       diagnostics.push({
         kind: "overflow-skip",
         family,
-        reason: "Ordered target permutations exceed the configured automation search cap",
+        reason:
+          "Ordered target permutations exceed the configured automation search cap; keeping the first permutations",
         cap: searchCaps.targetCombinationsPerFamily,
         actual: searchCaps.targetCombinationsPerFamily + 1,
         sourceCardId,
@@ -1473,16 +1474,18 @@ function expandOrderedTargetVariants(args: {
     return true;
   };
 
+  // Past the cap, keep the permutations found so far instead of none: no
+  // variant at all leaves the bot without an answer for "in any order" effects.
   for (const variant of targetVariants) {
     if (variant.length <= 1) {
       if (!pushPermutation([...variant])) {
-        return null;
+        break;
       }
       continue;
     }
 
     if (!enumeratePermutations(variant, [])) {
-      return null;
+      break;
     }
   }
 
@@ -1628,9 +1631,6 @@ function buildResolutionVariants(args: {
         targetVariants,
       })
     : targetVariants;
-  if (!orderedTargetVariants) {
-    return null;
-  }
 
   const forcedChoiceIndex =
     typeof baseResolutionInput?.choiceIndex === "number"
