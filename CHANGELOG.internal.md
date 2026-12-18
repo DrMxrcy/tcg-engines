@@ -13,7 +13,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 ## v0.1.3 — (in progress)
 
 ### 🐛 Fixed
-- (pending) Cards revealed from a search are shown to every player.
+- Cards revealed from a search are shown to every player.
 - (pending) Looking at an opponent's hand shows it only to you.
 - (pending) Your private looks at your deck stay private.
 - The computer opponent no longer gives up when it cannot use an optional ability.
@@ -51,6 +51,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 - Lorcana: Ursula's Lair - Eye of the Storm returns characters banished here by any means, not only in a challenge
 - Lorcana: Closet Door Portal plays a revealed card of any cost for free (cost 6 or less not enforced)
 - Lorcana: a card put into the inkwell from play by an effect is not counted as inked this turn (Chicha - Dedicated Mother and "second card inked" checks)
+- (pending) Lorcana: reveal-to-all windows never expire, so a revealed card that is played or put back in the deck stays visible to the opponent (search-deck, reveal-top-card, reveal-and-route, reveal-until-match)
 
 ### ⚡ Improved
 - (pending) Follow-up: Track upstream intake of #236, #237 and #238 so the app can return its pin to an upstream commit — remaining steps
