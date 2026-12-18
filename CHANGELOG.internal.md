@@ -18,7 +18,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 - Your private looks at your deck stay private.
 - The computer opponent no longer gives up when it cannot use an optional ability.
 - The computer opponent no longer loops forever moving between locations.
-- (pending) The list of legal plays matches what the rules allow.
+- The list of legal plays matches what the rules allow.
 - Desperate Plan resolves when you discard nothing.
 - The computer opponent can answer more kinds of choices instead of giving up.
 - (pending) Songs you can sing thanks to a sing-cost boost show up as playable.
