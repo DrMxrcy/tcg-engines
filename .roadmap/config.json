@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "0.1.2",
-  "nextId": 100,
+  "nextId": 101,
   "items": [
     {
       "id": 1,
@@ -890,6 +890,14 @@
       "type": "bug",
       "version": "0.2.0",
       "file": "plans/099-lorcana-targetselectionresolved-is-shared-across-players-so-a-multi-player-zero-minimum-discard-would-skip-the-second.md"
+    },
+    {
+      "id": 100,
+      "slug": "lorcana-draw-mill-gain-lore-and-lose-lore-each-player-switches-still-act-in-seat-order-instead-of-active-player-first",
+      "title": "Lorcana: draw, mill, gain-lore and lose-lore each-player switches still act in seat order instead of active player first (CR 6.7.5)",
+      "type": "bug",
+      "version": "0.2.0",
+      "file": "plans/100-lorcana-draw-mill-gain-lore-and-lose-lore-each-player-switches-still-act-in-seat-order-instead-of-active-player-first.md"
     }
   ],
   "settings": {
@@ -897,7 +905,7 @@
     "gitTagOnRelease": false,
     "requireAcceptance": true
   },
-  "last_seen_sha": "475cfc22d0f4c496a1faac912c03d3e088cd8357",
+  "last_seen_sha": "55834060600fddf995f538483dbfe89c36e3aaaf",
   "versionDates": {
     "0.1.1": "2026-12-12",
     "0.1.0": "2026-12-12",

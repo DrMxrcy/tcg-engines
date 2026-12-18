@@ -11,6 +11,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 - (pending) Lorcana: the planner fills its permutation cap with orderings of the first target combination, so later combinations are never tried
 - (pending) Lorcana: getAvailableMoves checks only the first four ready items for the exert-items alternative cost, so a legal play can be hidden
 - (pending) Lorcana: targetSelectionResolved is shared across players, so a multi-player zero-minimum discard would skip the second player
+- (pending) Lorcana: draw, mill, gain-lore and lose-lore each-player switches still act in seat order instead of active player first (CR 6.7.5)
 
 ### ⚡ Improved
 - (pending) More of the engine and card catalog is covered by automated tests.
@@ -57,7 +58,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 - Lorcana: Ursula's Lair - Eye of the Storm returns characters banished here by any means, not only in a challenge
 - Lorcana: Closet Door Portal plays a revealed card of any cost for free (cost 6 or less not enforced)
 - Lorcana: a card put into the inkwell from play by an effect is not counted as inked this turn (Chicha - Dedicated Mother and "second card inked" checks)
-- (pending) Lorcana: each-player choices (discard-choice loop) start with player one instead of the active player
+- Lorcana: each-player choices (discard-choice loop) start with player one instead of the active player
 - (pending) Lorcana: reveal-hand, composed reveal and reveal-inkwell windows never expire, so a revealed card later moved into a deck stays visible
 
 ### ⚡ Improved
