@@ -1810,6 +1810,20 @@ function extractPendingEntry(entry: DeepReadonly<PendingActionEffect>): BagOrPen
   };
 }
 
+/**
+ * The engine can leave targets in a bag or pending entry that this chooser can
+ * no longer submit: another player's choice carried into the next player's
+ * discard, a partial selection, or the trigger's event card. Plan with them
+ * first; when no variant built on them is legal, plan the choice afresh so the
+ * bot still has an answer.
+ */
+function getBaseResolutionInputAttempts(
+  entry: BagOrPendingEntry,
+): BagOrPendingEntry["baseResolutionInput"][] {
+  const base = entry.baseResolutionInput;
+  return (base.targets?.length ?? 0) > 0 ? [base, { ...base, targets: undefined }] : [base];
+}
+
 function getActorCharactersInPlay(
   adapter: AutomatedActionPlannerAdapter,
   actorId: PlayerId,
@@ -1970,33 +1984,39 @@ function enumerateResolveBagCandidates(args: {
 
   for (const bagEntry of bagEntries) {
     const extracted = extractBagEntry(bagEntry);
-    const variants = buildResolutionVariants({
-      adapter,
-      analysisPlayerId: bagEntry.controllerId,
-      bagId: bagEntry.id,
-      baseResolutionInput: extracted.baseResolutionInput,
-      diagnostics,
-      effect: extracted.effect,
-      family: "resolveBag",
-      searchCaps,
-      sourceCardId: extracted.sourceCardId,
-    });
-    if (!variants) {
-      continue;
-    }
-
-    for (const variant of variants) {
-      addValidatedCandidate(adapter, diagnostics, actorId, candidates, {
-        family: "resolveBag",
+    const candidateCountBefore = candidates.length;
+    for (const baseResolutionInput of getBaseResolutionInputAttempts(extracted)) {
+      if (candidates.length > candidateCountBefore) {
+        break;
+      }
+      const variants = buildResolutionVariants({
+        adapter,
+        analysisPlayerId: bagEntry.controllerId,
         bagId: bagEntry.id,
-        ...(typeof variant.choiceIndex === "number" ? { choiceIndex: variant.choiceIndex } : {}),
-        ...(variant.destinations ? { destinations: variant.destinations } : {}),
-        ...(typeof variant.namedCard === "string" ? { namedCard: variant.namedCard } : {}),
-        ...(typeof variant.resolveOptional === "boolean"
-          ? { resolveOptional: variant.resolveOptional }
-          : {}),
-        ...(variant.targets && variant.targets.length > 0 ? { targets: variant.targets } : {}),
+        baseResolutionInput,
+        diagnostics,
+        effect: extracted.effect,
+        family: "resolveBag",
+        searchCaps,
+        sourceCardId: extracted.sourceCardId,
       });
+      if (!variants) {
+        continue;
+      }
+
+      for (const variant of variants) {
+        addValidatedCandidate(adapter, diagnostics, actorId, candidates, {
+          family: "resolveBag",
+          bagId: bagEntry.id,
+          ...(typeof variant.choiceIndex === "number" ? { choiceIndex: variant.choiceIndex } : {}),
+          ...(variant.destinations ? { destinations: variant.destinations } : {}),
+          ...(typeof variant.namedCard === "string" ? { namedCard: variant.namedCard } : {}),
+          ...(typeof variant.resolveOptional === "boolean"
+            ? { resolveOptional: variant.resolveOptional }
+            : {}),
+          ...(variant.targets && variant.targets.length > 0 ? { targets: variant.targets } : {}),
+        });
+      }
     }
   }
 }
@@ -2041,35 +2061,41 @@ function enumerateResolveEffectCandidates(args: {
 
   for (const pendingEffect of pendingEffects) {
     const extracted = extractPendingEntry(pendingEffect);
-    const variants = buildResolutionVariants({
-      adapter,
-      analysisPlayerId:
-        pendingEffect.kind === "name-card-selection" ? actorId : pendingEffect.controllerId,
-      baseResolutionInput: extracted.baseResolutionInput,
-      diagnostics,
-      effect: extracted.effect,
-      effectId: pendingEffect.id,
-      family: "resolveEffect",
-      pendingKind: pendingEffect.kind,
-      searchCaps,
-      sourceCardId: extracted.sourceCardId,
-    });
-    if (!variants) {
-      continue;
-    }
-
-    for (const variant of variants) {
-      addValidatedCandidate(adapter, diagnostics, actorId, candidates, {
-        family: "resolveEffect",
+    const candidateCountBefore = candidates.length;
+    for (const baseResolutionInput of getBaseResolutionInputAttempts(extracted)) {
+      if (candidates.length > candidateCountBefore) {
+        break;
+      }
+      const variants = buildResolutionVariants({
+        adapter,
+        analysisPlayerId:
+          pendingEffect.kind === "name-card-selection" ? actorId : pendingEffect.controllerId,
+        baseResolutionInput,
+        diagnostics,
+        effect: extracted.effect,
         effectId: pendingEffect.id,
-        ...(typeof variant.choiceIndex === "number" ? { choiceIndex: variant.choiceIndex } : {}),
-        ...(variant.destinations ? { destinations: variant.destinations } : {}),
-        ...(typeof variant.namedCard === "string" ? { namedCard: variant.namedCard } : {}),
-        ...(typeof variant.resolveOptional === "boolean"
-          ? { resolveOptional: variant.resolveOptional }
-          : {}),
-        ...(variant.targets && variant.targets.length > 0 ? { targets: variant.targets } : {}),
+        family: "resolveEffect",
+        pendingKind: pendingEffect.kind,
+        searchCaps,
+        sourceCardId: extracted.sourceCardId,
       });
+      if (!variants) {
+        continue;
+      }
+
+      for (const variant of variants) {
+        addValidatedCandidate(adapter, diagnostics, actorId, candidates, {
+          family: "resolveEffect",
+          effectId: pendingEffect.id,
+          ...(typeof variant.choiceIndex === "number" ? { choiceIndex: variant.choiceIndex } : {}),
+          ...(variant.destinations ? { destinations: variant.destinations } : {}),
+          ...(typeof variant.namedCard === "string" ? { namedCard: variant.namedCard } : {}),
+          ...(typeof variant.resolveOptional === "boolean"
+            ? { resolveOptional: variant.resolveOptional }
+            : {}),
+          ...(variant.targets && variant.targets.length > 0 ? { targets: variant.targets } : {}),
+        });
+      }
     }
   }
 }
