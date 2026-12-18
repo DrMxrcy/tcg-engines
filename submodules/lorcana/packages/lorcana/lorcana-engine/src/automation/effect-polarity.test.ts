@@ -25,6 +25,7 @@ describe("classifyEffectPolarity", () => {
       "move-cost-reduction",
       "grant-abilities-while-here",
       "support",
+      "win-game",
     ];
 
     for (const type of beneficialTypes) {
@@ -51,6 +52,7 @@ describe("classifyEffectPolarity", () => {
       "redirect-damage",
       "reveal-hand",
       "return-random-from-inkwell",
+      "exert-inkwell",
     ];
 
     for (const type of harmfulTypes) {

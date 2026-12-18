@@ -23,6 +23,7 @@ export type {
   DiscardEffect,
   DrawEffect,
   ExertEffect,
+  ExertInkwellEffect,
   GainInkDropEffect,
   GainLoreEffect,
   LoseLoreEffect,
@@ -115,6 +116,7 @@ export type {
   StatFloorEffect,
   SetStatEffect,
   WinConditionEffect,
+  WinGameEffect,
 } from "./modifier-effects";
 // Movement effects
 export type {

@@ -260,6 +260,16 @@ export interface ExertEffect {
 }
 
 /**
+ * Exert inkwell effect: exerts every card in the target players' inkwells.
+ *
+ * @example "Exert all cards in your inkwell."
+ */
+export interface ExertInkwellEffect {
+  type: "exert-inkwell";
+  target: PlayerTarget;
+}
+
+/**
  * Ready effect
  *
  * @example "Ready chosen character"

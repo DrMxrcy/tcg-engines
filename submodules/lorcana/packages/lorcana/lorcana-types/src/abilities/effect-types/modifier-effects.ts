@@ -365,6 +365,15 @@ export interface WinConditionEffect {
 }
 
 /**
+ * Win game effect: the effect's controller wins the game at once.
+ *
+ * @example "If you reveal 5 or more Titan character cards with different names, you win the game."
+ */
+export interface WinGameEffect {
+  type: "win-game";
+}
+
+/**
  * Property modification effect
  *
  * @example "This character counts as being named 'Dalmatian Puppy'"
@@ -398,6 +407,11 @@ export interface RevealHandEffect {
 export interface RevealInkwellEffect {
   type: "reveal-inkwell";
   target: PlayerTarget;
+  /**
+   * Who sees the cards. Defaults to "controller" (a private look, as above);
+   * "all" is a public reveal ("you may reveal your inkwell").
+   */
+  visibility?: "controller" | "all";
 }
 
 /** Definition-level filters that can be evaluated while a card remains in a deck. */

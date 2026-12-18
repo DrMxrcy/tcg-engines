@@ -947,6 +947,11 @@ export interface TargetQueryCondition {
   type: "target-query";
   query: LorcanaTargetDSL;
   comparison?: ConditionComparison;
+  /**
+   * Count the matched cards by distinct name instead of one per card
+   * ("5 or more Titan character cards with different names").
+   */
+  countDistinctNames?: boolean;
 }
 
 export type TargetAggregateAttribute = "strength" | "willpower" | "cost" | "lore" | "damage";
