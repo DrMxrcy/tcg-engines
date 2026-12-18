@@ -1,0 +1,45 @@
+.roadmap/notes/2026-12-17-v0.1.3-pin-candidate.md
+  s_af20639fe91756::t_eade7c94f3e213 39-45
+.roadmap/plans/070-lorcana-look-at-an-opponent-s-hand-reveals-that-hand-to-all-players-diablo-maleficent-s-spy-dolores-madrigal-hears.md
+  s_af20639fe91756::t_2c65e788213f53 20
+  s_af20639fe91756::t_96da46be9e6e67 56-57
+  s_af20639fe91756::t_52fde8667ad5f1 27
+  s_af20639fe91756::t_cc632d35273e65 19
+  s_af20639fe91756::t_4b679ce1dc124e 32-33
+  s_af20639fe91756::t_bebd36eaeae70d 34-35,54-55
+  s_af20639fe91756::t_f6fc429a1660b5 24
+  s_af20639fe91756::t_ff48697dd10c7b 36-37
+  s_af20639fe91756::t_a28036bb451c7b 58-61
+  s_af20639fe91756::t_9c08e28b664f5b 6,26,62-63
+  s_af20639fe91756::t_2059de414bb796 15
+  s_af20639fe91756::t_51ed3a568ce077 16
+  s_af20639fe91756::t_bc20f4d9d351a5 30-31,64-67
+  s_af20639fe91756::t_830a66d1f1591e 14
+.roadmap/config.json
+  s_af20639fe91756::t_0901a7ad8995d1 851
+  s_af20639fe91756::t_bc20f4d9d351a5 860
+ROADMAP.md
+  s_af20639fe91756::t_9c08e28b664f5b 48
+  s_af20639fe91756::t_0901a7ad8995d1 23,46,59
+CHANGELOG.internal.md
+  s_af20639fe91756::t_0901a7ad8995d1 28
+  s_af20639fe91756::t_9c08e28b664f5b 17
+.roadmap/plans/094-lorcana-reveal-to-all-windows-never-expire-so-a-revealed-card-that-is-played-or-put-back-in-the-deck-stays-visible-to.md
+  s_af20639fe91756::t_0901a7ad8995d1 5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e0b3f548a62980b4446192b5c5c6480025759ea2",
+  "prompts": {},
+  "sessions": {
+    "s_af20639fe91756": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6ccc00ca-dea3-4f96-81eb-732366b77a25",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
