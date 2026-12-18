@@ -1,0 +1,21 @@
+.roadmap/notes/2026-12-17-bot-cap-free-location-moves-per-character-per-turn.md
+  s_af20639fe91756::t_d745797e68adcc 1-3
+ROADMAP.md
+  s_af20639fe91756::t_d745797e68adcc 4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8b55ab10161d6e8414e89dee341a0e93a72fe772",
+  "prompts": {},
+  "sessions": {
+    "s_af20639fe91756": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6ccc00ca-dea3-4f96-81eb-732366b77a25",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
