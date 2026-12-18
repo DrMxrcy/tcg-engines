@@ -3,7 +3,7 @@ id: 72
 title: Lorcana: the bot finds no option (not even declining) for some optional "move damage" triggers and concedes (Mama Odie - Voice of Wisdom, Heihei - Created by the Vine)
 type: bug
 version: 0.1.3
-status: active
+status: done
 created: 2026-12-09
 ---
 
@@ -21,7 +21,9 @@ created: 2026-12-09
 
 ## ✅ Acceptance
 - **Passes when:** the repro steps above no longer reproduce the symptom
+  > accepted: 2026-12-17 fivem diag seed 10 on ink/app+fix: concede (cands 0) -> winner; snapshot replay cands 0 -> 16 incl. decline; fuzz 1200: concessions 46 -> 13, none new
 - **Passes when:** the regression test fails on the old code and passes on the fix
+  > accepted: 2026-12-17 013/characters/054-heihei-created-by-the-vine.test.ts: 2 tests fail on 6de59de1 ('Expected: "resolveBag" Received: undefined'), 3/3 pass on c4b1ee6b7 and on ink/app 6e21c5f41
 - **Fails if:** a previously green card or engine test fails, or the decline candidate can be lost to the cap
 
 ## 🛠️ Checklist
@@ -59,7 +61,8 @@ created: 2026-12-09
   > evidence: fix/lorcana-bot-optional-move-damage-softlock c4b1ee6b7 on 6de59de1: Heihei test file 2 tests fail before ('Expected: "resolveBag" Received: undefined'; 'Expected: true Received: false'), 3/3 pass after; engine src/automation 173/0; tsc engine/cards 0 (2026-12-17)
 - [x] Step 4: Full card + engine suites and check-types on hp; record before/after counts -> target: suite run
   > evidence: fivem suites: upstream 6de59de1 engine 1371/2 cards 10537/36 -> fix 1371/2, 10540/36, 0 new failures; stack 0036b8df8 1517/1, 10966/7 -> +fix 6e21c5f41 1517/1, 10969/7, 0 new; tsc 0 x3; repro 240/218/19 0 regression; fuzz 1200 GATE PASS, concessions 46 -> 13 (0 new), same 9 action-limit seeds (2026-12-17)
-- [ ] Step 5: Cherry-pick (-x) onto the app stack and add to the next app handoff note -> target: `.roadmap/notes/`
+- [x] Step 5: Cherry-pick (-x) onto the app stack and add to the next app handoff note -> target: `.roadmap/notes/`
+  > evidence: ink/app fast-forwarded 0036b8df8 -> 6e21c5f41 (cherry-pick -x of c4b1ee6b7) and pushed with fix/lorcana-bot-optional-move-damage-softlock; handoff .roadmap/notes/2026-12-17-v0.1.3-pin-candidate.md; stack gates in step 7 (2026-12-17)
 
 ## ⚖️ Rulings
 
