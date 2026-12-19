@@ -1,0 +1,29 @@
+.roadmap/config.json
+  s_60bb03ef8df76b::t_9ab77559548872 678,806,921-922
+.roadmap/plans/075-test-the-engine-paths-the-app-depends-on-that-no-suite-runs-save-restore-2-replay-5-view-filter-0-and-the-678-card.md
+  s_60bb03ef8df76b::t_f8ce07e0d1f43e 5
+.roadmap/plans/089-follow-up-track-upstream-intake-of-236-237-and-238-so-the-app-can-return-its-pin-to-an-upstream-commit-remaining-steps.md
+  s_60bb03ef8df76b::t_7fed6be7a5d40a 5
+CHANGELOG.internal.md
+  s_60bb03ef8df76b::t_c0fa54ea6a3fab 5-11
+CHANGELOG.md
+  s_60bb03ef8df76b::t_577428e4bd3de2 3-7
+ROADMAP.md
+  s_60bb03ef8df76b::t_cd9120031a049f 28,35-38
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e64effaa847192c5a5fdd2566aa359f6344b4e30",
+  "prompts": {},
+  "sessions": {
+    "s_60bb03ef8df76b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0e141780-ee52-44cd-acd4-3396d9a72e79",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
