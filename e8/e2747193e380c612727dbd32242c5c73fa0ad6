@@ -1,0 +1,21 @@
+.roadmap/notes/coconut-2026-12-19/five-open-questions.md
+  s_af20639fe91756::t_6449bd76cf6e59 1-9
+.roadmap/notes/coconut-2026-12-19/coconut-repos.md
+  s_af20639fe91756::t_0bac4de1df412b 1-82
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e8e2747193e380c612727dbd32242c5c73fa0ad6",
+  "prompts": {},
+  "sessions": {
+    "s_af20639fe91756": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6ccc00ca-dea3-4f96-81eb-732366b77a25",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
