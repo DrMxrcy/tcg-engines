@@ -1,6 +1,8 @@
 import type { CharacterCard } from "@tcg/lorcana-types";
 import { sinaVigilantParentI18n } from "./142-sina-vigilant-parent.i18n";
 
+import { alert } from "../../../helpers/abilities/alert";
+
 export const sinaVigilantParent: CharacterCard = {
   id: "KYV",
   canonicalId: "ci_KYV",
@@ -29,7 +31,6 @@ export const sinaVigilantParent: CharacterCard = {
   willpower: 1,
   lore: 1,
   inkable: true,
-  missingImplementation: true,
   missingTests: true,
   externalIds: {
     lorcast: "crd_6f3a637fc61e4ad084fc878c55ff543c",
@@ -42,5 +43,6 @@ export const sinaVigilantParent: CharacterCard = {
     },
   ],
   classifications: ["Storyborn", "Ally"],
+  abilities: [alert],
   i18n: sinaVigilantParentI18n,
 };
