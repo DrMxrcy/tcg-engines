@@ -36385,5 +36385,15 @@
     "flavorText": "It's time to see what I can do %To test the limits and break through",
     "setRotationState": "CoreConstructed",
     "sortNumber": -1
+  },
+  "promo-d23-000": {
+    "id": "promo-d23-000",
+    "gameCardId": "oWr",
+    "set": "promo",
+    "cardNumber": 0,
+    "rarity": "special",
+    "promoSheetCode": "D23",
+    "sortNumber": -3594,
+    "setRotationState": "None"
   }
 }

@@ -13,6 +13,7 @@ import { all011Cards, all011CardsById } from "./011";
 import { all012Cards, all012CardsById } from "./012";
 import { all013Cards, all013CardsById } from "./013";
 import { all014Cards, all014CardsById } from "./014";
+import { allPromoCards, allPromoCardsById } from "./promo";
 
 export const allCards: (CharacterCard | ActionCard | ItemCard | LocationCard)[] = [
   ...all001Cards,
@@ -29,6 +30,7 @@ export const allCards: (CharacterCard | ActionCard | ItemCard | LocationCard)[] 
   ...all012Cards,
   ...all013Cards,
   ...all014Cards,
+  ...allPromoCards,
 ];
 
 export const allCardsById: Record<string, CharacterCard | ActionCard | ItemCard | LocationCard> = {
@@ -46,4 +48,5 @@ export const allCardsById: Record<string, CharacterCard | ActionCard | ItemCard 
   ...all012CardsById,
   ...all013CardsById,
   ...all014CardsById,
+  ...allPromoCardsById,
 };

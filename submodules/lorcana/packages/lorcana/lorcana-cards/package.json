@@ -93,6 +93,10 @@
     "./cards/014": {
       "types": "./src/cards/014/index.ts",
       "default": "./src/cards/014/index.ts"
+    },
+    "./cards/promo": {
+      "types": "./src/cards/promo/index.ts",
+      "default": "./src/cards/promo/index.ts"
     }
   },
   "scripts": {

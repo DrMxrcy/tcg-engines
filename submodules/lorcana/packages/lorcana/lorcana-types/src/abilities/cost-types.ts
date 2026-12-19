@@ -161,7 +161,7 @@ export type CostComponent =
  * - `ink` must be a positive number (omit if no ink cost)
  * - Banish costs (`banishSelf`, `banishItem`, `banishCharacter`) are mutually exclusive
  * - `discardChosen` requires `discardCards` to also be set
- * - `discardCardType`/`discardCardName` require `discardCards` to also be set
+ * - `discardCardType`/`discardCardName`/`discardCardMinCost` require `discardCards` to also be set
  * - Use `components` for complex costs not covered by simple fields
  *
  * @todo Consider refactoring to discriminated unions for better type safety in a future major version
@@ -220,6 +220,9 @@ export interface AbilityCost {
 
   /** Specific card name required for discard (requires discardCards) */
   discardCardName?: string;
+
+  /** Minimum cost of each discarded card, e.g. "an action card with cost 5 or more" (requires discardCards) */
+  discardCardMinCost?: number;
 
   /** Damage to deal to this character */
   damageSelf?: number;
