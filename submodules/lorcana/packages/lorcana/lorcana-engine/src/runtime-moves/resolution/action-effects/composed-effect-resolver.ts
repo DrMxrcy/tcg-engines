@@ -3291,8 +3291,17 @@ const actionEffectResolvers: Record<SupportedActionEffectType, ActionEffectResol
     if (!usesPreviousTarget && targets.length === 0) {
       // A preceding select-target step stores its choice as context targets, so a
       // bare reveal (Mirabel - Curious Child) finds no current targets and would
-      // open no window at all.
-      targets = getContextSelectionTargets(resolutionInput) as CardInstanceId[];
+      // open no window at all. Only reveal what is still in its owner's hand: a
+      // stale context target that left the hand must not be exposed.
+      targets = (getContextSelectionTargets(resolutionInput) as CardInstanceId[]).filter(
+        (cardId) => {
+          const ownerId = _ctx.framework.zones.getCardOwner(cardId);
+          return (
+            ownerId !== undefined &&
+            _ctx.framework.zones.getCards({ zone: "hand", playerId: ownerId }).includes(cardId)
+          );
+        },
+      );
     }
     if (
       usesPreviousTarget &&
@@ -3308,6 +3317,7 @@ const actionEffectResolvers: Record<SupportedActionEffectType, ActionEffectResol
       _ctx.framework.zones.reveal(
         targets,
         "all",
+        // +1: previous-target (Rapunzel) ties the reveal to the next step; standalone public reveals use revealWindowExpiry.
         usesPreviousTarget
           ? { stateID: _ctx.framework.state.stateID + 1 }
           : revealWindowExpiry(_ctx),
