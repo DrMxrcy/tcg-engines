@@ -1,0 +1,23 @@
+.roadmap/config.json
+  s_2c45ad1fab792e::t_71721834b5974c 1246
+.roadmap/plans/113-cr-2-3-0-regression-tests-for-the-hyperia-city-rulings-no-test-covers.md
+  s_2c45ad1fab792e::t_77174e1578b6aa 61-62
+ROADMAP.md
+  s_2c45ad1fab792e::t_6ffc9770a2d258 26,40
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e1223df1b74547ff7278370efe8dea8451719d21",
+  "prompts": {},
+  "sessions": {
+    "s_2c45ad1fab792e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a6df6a65125862e8b",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
