@@ -1465,6 +1465,10 @@ export function resolveCandidateTargets(
   );
 }
 
+export function resolvePlayersActiveFirst(ctx: EffectTargetRuntimeContext): PlayerId[] {
+  return orderPlayersFromActive(ctx.framework.state.playerIds, resolveCurrentTurnPlayerId(ctx));
+}
+
 function orderPlayersFromActive(
   playerIds: readonly PlayerId[],
   activePlayerId: PlayerId | undefined,
@@ -1487,10 +1491,7 @@ export function resolvePlayerTargets(
   const opponents = ctx.framework.state.playerIds.filter((playerId) => playerId !== controllerId);
   // CR 6.7.5: when several players act on one effect, the active player goes first,
   // then the others in turn order.
-  const playersFromActive = orderPlayersFromActive(
-    ctx.framework.state.playerIds,
-    resolveCurrentTurnPlayerId(ctx),
-  );
+  const playersFromActive = resolvePlayersActiveFirst(ctx);
 
   let candidates: PlayerId[];
   switch (selector) {
