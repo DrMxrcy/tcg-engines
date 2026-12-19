@@ -1,0 +1,20 @@
+.roadmap/notes/coconut-2026-12-19/handoff-from-engine-research-2026-12-19.md
+  s_c2ac17bff952d5::t_2531f51b8bfe36 22,38
+  s_c2ac17bff952d5::t_6b062cfbb50659 23-37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9a201b62265e6395aee483a92517d743669466a6",
+  "prompts": {},
+  "sessions": {
+    "s_c2ac17bff952d5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6f176453-da32-47a4-a6e5-a5a7454d45e4",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
