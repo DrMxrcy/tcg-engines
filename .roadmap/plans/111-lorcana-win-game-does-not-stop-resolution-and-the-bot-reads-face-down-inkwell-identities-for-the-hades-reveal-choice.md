@@ -3,7 +3,7 @@ id: 111
 title: Lorcana: win-game does not stop resolution, and the bot reads face-down inkwell identities for the Hades reveal choice
 type: bug
 version: 0.3.0
-status: planned
+status: done
 created: 2026-12-19
 foundIn: 30
 ---
@@ -22,10 +22,15 @@ foundIn: 30
 
 ## ✅ Acceptance
 - **Passes when:** the repro steps above no longer reproduce the symptom
+  > accepted: 2026-12-19 repro gone; Sonnet verifier CONFIRMED
 - **Passes when:** the regression test fails on the old code and passes on the fix
+  > accepted: 2026-12-19 new tests fail with the fix reverted, pass with it (shown on fivem)
 - **Fails if:** Hades card tests, concede/lore win paths, or bot behaviour for non-Hades choices change.
 
 ## 🛠️ Checklist
-- [ ] Step 1: Write a reproduction test
-- [ ] Step 2: Apply the fix
-- [ ] Step 3: Verify suite is green
+- [x] Step 1: Write a reproduction test
+  > evidence: fix reverted: 4 fail (later gain-lore after win, Titan name variants x2, fair bot cannot look at face-down inkwell CR 7.5.4) (2026-12-19)
+- [x] Step 2: Apply the fix
+  > evidence: cad847027 (stack 48b65c845): resolveActionEffect returns when gameEnded; fair bot reads only face-up inkwell; countCardsWithDifferentNames (exact, verifier 3000 random cases vs brute force 0 mismatches) used by condition-evaluator + resolve-policy-inventory; 178 pass (2026-12-19)
+- [x] Step 3: Verify suite is green
+  > evidence: stack 55745eac3 (683335320 + e2ec101e7, 48b65c845, 55745eac3): check-types 3 pkgs 0; engine 1577 pass 1 fail, cards 11029 pass 7 fail, 0 new; fuzz 60/60 GATE PASS; Sonnet verifier CONFIRMED all three (suites rerun 1577/1, 10923/0 vs base) (2026-12-19)
