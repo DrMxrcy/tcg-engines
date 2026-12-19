@@ -4291,11 +4291,9 @@ describe("automated actions", () => {
   });
 
   describe("ordered target permutations past the search cap", () => {
-    // "Put 3 of the opposing characters on the bottom in any order" over five
+    // "Put 3 chosen opposing characters on the bottom in any order" over five
     // candidates: ten combinations of six orderings each, past the cap of 16.
-    // The validator accepts only the LAST combination, so a planner that fills
-    // its cap with orderings of the first combinations has no valid answer.
-    function createOrderedBottomFixture() {
+    function createOrderedBottomFixture(options: { optional: boolean }) {
       const source = createMockActionCard({
         id: "ordered-cap-source",
         name: "Ordered Cap Source",
@@ -4320,6 +4318,19 @@ describe("automated actions", () => {
       const targetIds = targets.map(
         (card) => engine.asPlayerTwo().getCard(card).id as CardInstanceId,
       );
+      const actorId = options.optional ? PLAYER_ONE : PLAYER_TWO;
+      const putOnBottom = {
+        type: "put-on-bottom",
+        ordering: "player-choice",
+        orderBy: "owner",
+        target: {
+          selector: "chosen",
+          count: 3,
+          owner: "opponent",
+          zones: ["play"],
+          cardTypes: ["character"],
+        },
+      } satisfies Effect;
 
       loadMutatedState(engine, (state) => {
         state.ctx.priority.holder = PLAYER_ONE;
@@ -4327,56 +4338,56 @@ describe("automated actions", () => {
           {
             id: "pending:ordered-cap:1",
             type: "action-effect",
-            kind: "target-selection",
+            kind: options.optional ? "optional-selection" : "target-selection",
             sourceId,
             sourceCardId: sourceId,
             controllerId: PLAYER_ONE,
-            chooserId: PLAYER_TWO,
+            chooserId: actorId,
             cardPlayed: getCardPlayedPayload({
               playerId: PLAYER_ONE,
               cardId: sourceId,
               cardType: "action",
             }),
-            effect: {
-              type: "put-on-bottom",
-              ordering: "player-choice",
-              orderBy: "owner",
-              target: {
-                selector: "chosen",
-                count: 3,
-                owner: "opponent",
-                zones: ["play"],
-                cardTypes: ["character"],
-              },
-            } satisfies Effect,
+            effect: options.optional
+              ? ({ type: "optional", chooser: "CONTROLLER", effect: putOnBottom } satisfies Effect)
+              : putOnBottom,
             resolutionInput: {},
-            selectionContext: {
-              origin: "pending-effect",
-              requestId: "pending:ordered-cap:1",
-              kind: "target-selection",
-              sourceCardId: sourceId,
-              chooserId: PLAYER_TWO,
-              currentSelection: {},
-              submitField: "targets",
-              targetDsl: [],
-              cardCandidateIds: targetIds,
-              playerCandidateIds: [],
-              allowedZones: ["play"],
-              minSelections: 3,
-              maxSelections: 3,
-              ordered: true,
-              autoRejected: false,
-            },
+            ...(options.optional
+              ? {}
+              : {
+                  selectionContext: {
+                    origin: "pending-effect",
+                    requestId: "pending:ordered-cap:1",
+                    kind: "target-selection",
+                    sourceCardId: sourceId,
+                    chooserId: PLAYER_TWO,
+                    currentSelection: {},
+                    submitField: "targets",
+                    targetDsl: [],
+                    cardCandidateIds: targetIds,
+                    playerCandidateIds: [],
+                    allowedZones: ["play"],
+                    minSelections: 3,
+                    maxSelections: 3,
+                    ordered: true,
+                    autoRejected: false,
+                  },
+                }),
           } satisfies PendingActionEffect,
         ];
-        setPendingActionChoice(state, "pending:ordered-cap:1", PLAYER_TWO);
+        setPendingActionChoice(state, "pending:ordered-cap:1", actorId);
       });
 
-      const enumerate = (validCombination: readonly string[]) =>
+      // Every candidate the planner hands to the validator, in order.
+      const validated: string[][] = [];
+      const enumerate = (validCombination?: readonly string[]) =>
         enumerateAutomatedActionsWithAdapter({
-          actorId: PLAYER_TWO,
+          actorId,
           availableMoveIds: ["resolveEffect"],
-          board: engine.asPlayerTwo().getBoard(),
+          board:
+            actorId === PLAYER_ONE
+              ? engine.asPlayerOne().getBoard()
+              : engine.asPlayerTwo().getBoard(),
           concede: () => createFailureResult("Concede should not be used", "UNEXPECTED_CONCEDE"),
           createErrorResult: createFailureResult,
           createNoopResult: createSuccessResult,
@@ -4387,22 +4398,26 @@ describe("automated actions", () => {
           state: engine.asServer().getState() as LorcanaMatchState,
           staticResources: engine.asServer().staticResources,
           validateCandidate: (_actorId, candidate) => {
-            const targets = [...("targets" in candidate ? (candidate.targets ?? []) : [])]
-              .map(String)
-              .sort();
+            const targets = (("targets" in candidate ? candidate.targets : undefined) ?? []).map(
+              String,
+            );
+            validated.push(targets);
+            if (!validCombination) {
+              return { valid: true };
+            }
             const accepted = [...validCombination].sort();
             return targets.length === accepted.length &&
-              targets.every((target, index) => target === accepted[index])
+              [...targets].sort().every((target, index) => target === accepted[index])
               ? { valid: true }
               : { valid: false, reason: "not the accepted combination", code: "TEST_REJECT" };
           },
         });
 
-      return { enumerate, targetIds };
+      return { enumerate, targetIds, validated };
     }
 
     it("tries later target combinations when every ordering of the first ones is invalid", () => {
-      const { enumerate, targetIds } = createOrderedBottomFixture();
+      const { enumerate, targetIds, validated } = createOrderedBottomFixture({ optional: false });
       const lastCombination = targetIds.slice(2);
 
       const result = enumerate(lastCombination);
@@ -4414,10 +4429,36 @@ describe("automated actions", () => {
       for (const candidate of effectCandidates) {
         expect([...(candidate.targets ?? [])].sort()).toEqual([...lastCombination].sort());
       }
+
+      // The cap holds, and it is spread: one ordering of each of the ten
+      // combinations first, then a second ordering of the first six.
+      expect(validated).toHaveLength(16);
+      const combinationOf = (targets: readonly string[]) => [...targets].sort().join(",");
+      const firstRound = validated.slice(0, 10).map(combinationOf);
+      expect(new Set(firstRound).size).toBe(10);
+      const secondRound = validated.slice(10);
+      expect(secondRound.map(combinationOf)).toEqual(firstRound.slice(0, 6));
+      secondRound.forEach((ordering, index) => {
+        expect(ordering).not.toEqual(validated[index]);
+      });
+    });
+
+    it("keeps candidates, the decline included, when a may-effect's orderings pass the cap", () => {
+      const { enumerate } = createOrderedBottomFixture({ optional: true });
+
+      const result = enumerate();
+      const effectCandidates = result.candidates.filter(
+        (candidate) => candidate.family === "resolveEffect",
+      );
+
+      expect(effectCandidates.length).toBeGreaterThan(0);
+      expect(effectCandidates.length).toBeLessThanOrEqual(32);
+      expect(effectCandidates.some((candidate) => candidate.resolveOptional === false)).toBe(true);
+      expect(effectCandidates.some((candidate) => candidate.resolveOptional === true)).toBe(true);
     });
 
     it("reports the real ordering count in the overflow diagnostic, not cap + 1", () => {
-      const { enumerate, targetIds } = createOrderedBottomFixture();
+      const { enumerate, targetIds } = createOrderedBottomFixture({ optional: false });
 
       const result = enumerate(targetIds.slice(2));
       const overflow = result.diagnostics.filter(
