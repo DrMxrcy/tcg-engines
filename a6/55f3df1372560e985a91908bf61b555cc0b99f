@@ -1,0 +1,35 @@
+.roadmap/plans/097-lorcana-the-planner-fills-its-permutation-cap-with-orderings-of-the-first-target-combination-so-later-combinations-are.md
+  s_af20639fe91756::t_24fe35e6b8f6b1 6,31-32
+  s_af20639fe91756::t_30214a30620216 16-17
+  s_af20639fe91756::t_224c5ee317f4c4 37-41
+  s_af20639fe91756::t_d6acb36c194d58 28
+  s_af20639fe91756::t_bf5517381fe793 20-21
+  s_af20639fe91756::t_09fa9619514154 25,27
+  s_af20639fe91756::t_d05282f3157da5 33-34
+  s_af20639fe91756::t_627f199560b4b5 35-36
+  s_af20639fe91756::t_db9ad723a7f4d8 42
+.roadmap/notes/2026-12-17-v0.1.3-pin-candidate.md
+  s_af20639fe91756::t_9cf145600d3309 126-133
+.roadmap/config.json
+  s_af20639fe91756::t_24fe35e6b8f6b1 916
+ROADMAP.md
+  s_af20639fe91756::t_627f199560b4b5 28,32
+CHANGELOG.internal.md
+  s_af20639fe91756::t_4a7957b7fb66b8 11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a655f3df1372560e985a91908bf61b555cc0b99f",
+  "prompts": {},
+  "sessions": {
+    "s_af20639fe91756": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6ccc00ca-dea3-4f96-81eb-732366b77a25",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
