@@ -58,7 +58,8 @@ claim_rev: 6de59de1c203827edc1bc6faa1bc6184cd126a5f
   > evidence: Black Cauldron + Belle stack to discard then Belle played (007/159) green (2026-12-19)
 - [x] Step 5: Thomas O'Malley active-first reveal order (CR 6.7.6.1) and CR 8.1.2 duration test -> target: submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/014/characters/152-thomas-omalley-savvy-vagabond.test.ts, submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/effects
   > evidence: CR 8.1.2 non-stacking keyword-duration engine test (3 pass); Thomas O'Malley active-first test moved to fix branch f3 (2026-12-19)
-- [ ] Step 6: Full card and engine suites against the baseline -> target: test box
+- [x] Step 6: Full card and engine suites against the baseline -> target: test box
+  > evidence: ink/app 327f52626 (CHORE-113 test + fix stack on ea0f368fc): check-types 3 pkgs 0; engine 1616 pass 1 fail, cards 11097 pass 7 fail, 0 new vs baseline; repro 0 regression; fuzz 1200/1200 winners. Clean branches: each 0 new vs upstream (2 engine / 35 card unique) (2026-12-19)
 - [x] Step 7: Fix: Lorcana: a free play-card effect bypasses Clawhauser - Friendly Face's Everyone's Buddy play condition (hand and discard) -> target: TBD
   > evidence: fix/lorcana-clawhauser-free-play-condition b441a9ea5: shared findUnmetSelfPlayCondition (play-card validation, play-card effect, picker); 14 pass 3 fail -> 17 pass; verifier PARTIAL: scry/reveal play destination still skips the condition (routed as follow-up bug) (2026-12-19)
 - [x] Step 8: Fix: Lorcana: Merlin's Wand reveal cost does not count Hunny Mages as named Winnie the Pooh or Piglet -> target: TBD
