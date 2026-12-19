@@ -130,4 +130,36 @@ describe("target-query", () => {
       ),
     ).toBe(true);
   });
+
+  it("counts different names with every name a card has (CR 5.2.6.1)", () => {
+    const condition: Condition = {
+      type: "target-query",
+      query: { selector: "all", owner: "you", zones: ["inkwell"], cardType: "character" },
+      comparison: { operator: "gte", value: 3 },
+      countDistinctNames: true,
+    };
+    const cardPlayed = createCardPlayed({ cardId: "src", playerId: PLAYER_ONE });
+    const character = (id: string, name: string) => ({ id, cardType: "character" as const, name });
+    // "Flotsam & Jetsam" is named Flotsam and Jetsam too, so it shares a name
+    // with each of the others: at most 2 of these 3 cards have different names.
+    const sharedNames = createTestContext({
+      zoneCards: { "inkwell:player-one": ["fj", "f", "j"] },
+      definitions: {
+        fj: character("fj", "Flotsam & Jetsam"),
+        f: character("f", "Flotsam"),
+        j: character("j", "Jetsam"),
+      },
+    });
+    const differentNames = createTestContext({
+      zoneCards: { "inkwell:player-one": ["fj", "u", "a"] },
+      definitions: {
+        fj: character("fj", "Flotsam & Jetsam"),
+        u: character("u", "Ursula"),
+        a: character("a", "Ariel"),
+      },
+    });
+
+    expect(evaluateActionCondition(condition, sharedNames, cardPlayed, {})).toBe(false);
+    expect(evaluateActionCondition(condition, differentNames, cardPlayed, {})).toBe(true);
+  });
 });

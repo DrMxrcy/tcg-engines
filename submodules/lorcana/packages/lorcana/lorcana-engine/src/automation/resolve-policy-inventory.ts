@@ -1,4 +1,5 @@
 import type { CardInstanceId } from "#core";
+import { countCardsWithDifferentNames } from "../card-utils";
 
 export type OptionalResolutionPolicyMetadata = {
   abilityIndex?: number;
@@ -7,7 +8,11 @@ export type OptionalResolutionPolicyMetadata = {
   actorHandSize: number;
   actorUninkableHandCount: number;
   allActorHandCardsUninkable: boolean;
-  /** Cards in the actor's own inkwell (the actor may look at them). */
+  /**
+   * Cards in the actor's own inkwell that the bot may know: every card for an
+   * oracle bot, only face-up ones for a fair bot (no one may look at an
+   * inkwell, CR 7.5.4).
+   */
   actorInkwellCards?: readonly OptionalResolutionPolicyInkwellCard[];
   sourceCardId?: CardInstanceId;
   sourceDefinitionId?: string;
@@ -17,6 +22,8 @@ export type OptionalResolutionPolicyInkwellCard = {
   cardType?: string;
   classifications: readonly string[];
   name?: string;
+  /** Every name the card has (getCardNameVariants); defaults to `name`. */
+  names?: readonly string[];
 };
 
 export type OptionalResolutionPolicyEvaluation = {
@@ -33,15 +40,15 @@ type OptionalResolutionPolicy = {
   sourceDefinitionId: string;
 };
 
-/** Different names among the Titan character cards in the actor's inkwell. */
+/** Titan character cards with different names in the actor's inkwell. */
 function countInkwellTitanNames(metadata: OptionalResolutionPolicyMetadata): number {
-  const names = new Set<string>();
+  const cardNames: (readonly string[])[] = [];
   for (const card of metadata.actorInkwellCards ?? []) {
-    if (card.cardType === "character" && card.classifications.includes("Titan") && card.name) {
-      names.add(card.name.trim().toLocaleLowerCase());
+    if (card.cardType === "character" && card.classifications.includes("Titan")) {
+      cardNames.push(card.names ?? (card.name ? [card.name] : []));
     }
   }
-  return names.size;
+  return countCardsWithDifferentNames(cardNames);
 }
 
 const OPTIONAL_RESOLUTION_POLICIES: readonly OptionalResolutionPolicy[] = [

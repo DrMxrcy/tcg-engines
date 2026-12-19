@@ -484,6 +484,52 @@ export function getCardNameVariants(card: LorcanaCardDefinition): string[] {
 }
 
 /**
+ * How many of the given cards can be picked so that no two share a name
+ * ("cards with different names"). Each entry lists one card's names (see
+ * {@link getCardNameVariants}); two cards have different names when no name
+ * of one matches a name of the other (CR 5.2.6.1).
+ */
+export function countCardsWithDifferentNames(cardNames: readonly (readonly string[])[]): number {
+  // Cards with the same names are interchangeable: keep one of each.
+  const nameSetsByKey = new Map<string, string[]>();
+  for (const names of cardNames) {
+    const normalized = [
+      ...new Set(names.map(normalizeCardName).filter((name) => name.length > 0)),
+    ].sort();
+    if (normalized.length > 0) {
+      nameSetsByKey.set(normalized.join("\u0000"), normalized);
+    }
+  }
+  const nameSets = [...nameSetsByKey.values()];
+  const sharesName = (a: readonly string[], b: readonly string[]) =>
+    a.some((name) => b.includes(name));
+
+  // Single-name cards with different names never clash; only cards with
+  // several names (Flotsam & Jetsam) can, so search just the clashing ones.
+  const clashing = nameSets.filter((set, index) =>
+    nameSets.some((other, otherIndex) => otherIndex !== index && sharesName(set, other)),
+  );
+  let best = 0;
+  const pick = (index: number, chosen: readonly (readonly string[])[]) => {
+    if (chosen.length + (clashing.length - index) <= best) {
+      return;
+    }
+    if (index === clashing.length) {
+      best = chosen.length;
+      return;
+    }
+    const candidate = clashing[index]!;
+    if (chosen.every((other) => !sharesName(candidate, other))) {
+      pick(index + 1, [...chosen, candidate]);
+    }
+    pick(index + 1, chosen);
+  };
+  pick(0, []);
+
+  return nameSets.length - clashing.length + best;
+}
+
+/**
  * Check whether a card should be treated as having a specific name.
  */
 export function cardHasName(card: LorcanaCardDefinition, name: string): boolean {

@@ -67,4 +67,36 @@ describe("evaluateOptionalResolutionPolicy", () => {
       reason: "five-titan-names-wins",
     });
   });
+
+  it("counts Hades - Dark Usurper's Titan names with every name a card has", () => {
+    const titan = (names: string[]) => ({
+      cardType: "character",
+      classifications: ["Storyborn", "Titan"],
+      name: names[0],
+      names,
+    });
+    const metadata = {
+      abilityName: "ABOVE THE RULES",
+      actorHandCardIds: [],
+      actorHandSize: 0,
+      actorUninkableHandCount: 0,
+      allActorHandCardsUninkable: true,
+      sourceDefinitionId: "hDu",
+    };
+    const four = [["Pyros"], ["Hydros"], ["Lythos"], ["Stratos"]].map(titan);
+
+    // A fifth card that is also named Pyros does not add a different name.
+    expect(
+      evaluateOptionalResolutionPolicy({
+        ...metadata,
+        actorInkwellCards: [...four, titan(["Arges & Pyros", "Arges", "Pyros"])],
+      })?.accept,
+    ).toBe(false);
+    expect(
+      evaluateOptionalResolutionPolicy({
+        ...metadata,
+        actorInkwellCards: [...four, titan(["Arges"])],
+      })?.accept,
+    ).toBe(true);
+  });
 });

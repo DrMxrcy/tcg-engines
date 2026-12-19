@@ -11,6 +11,7 @@ import type {
   AutomatedActionTargetId,
 } from "../../types";
 import type { BagEffectEntry, PendingActionEffect } from "../../../types";
+import { getCardNameVariants } from "../../../card-utils";
 import { compareBooleansDescending, createHeuristic, getProjectedCard } from "../common";
 import type { FamilyEvaluation, FamilyEvaluator } from "../internal-types";
 
@@ -317,8 +318,16 @@ function buildOptionalResolutionPolicyMetadata(
     return count + (canCardBePutInInkwell(context, cardId) ? 0 : 1);
   }, 0);
   const sourceCardId = metadata?.sourceCardId ?? context.resolveCandidateSourceCardId(candidate);
+  // No one may look at an inkwell, not even its owner (CR 7.5.4): a fair bot
+  // only knows the face-up ink cards; an oracle bot reads every definition.
   const actorInkwellCards = (context.board.players[context.actorId]?.inkwell ?? []).flatMap(
     (cardId) => {
+      if (
+        context.informationPolicy !== "oracle" &&
+        getProjectedCard(context, String(cardId))?.publicFaceState !== "faceUp"
+      ) {
+        return [];
+      }
       const definition = context.getCardDefinition(String(cardId) as CardInstanceId);
       return definition
         ? [
@@ -327,6 +336,7 @@ function buildOptionalResolutionPolicyMetadata(
               classifications:
                 "classifications" in definition ? (definition.classifications ?? []) : [],
               name: definition.name,
+              names: getCardNameVariants(definition),
             },
           ]
         : [];
