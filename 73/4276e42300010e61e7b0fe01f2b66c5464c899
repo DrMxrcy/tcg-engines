@@ -1,0 +1,58 @@
+.roadmap/plans/089-follow-up-track-upstream-intake-of-236-237-and-238-so-the-app-can-return-its-pin-to-an-upstream-commit-remaining-steps.md
+  s_af20639fe91756::t_03b266a1698c21 5
+ROADMAP.md
+  s_af20639fe91756::t_03b266a1698c21 37-38
+  s_af20639fe91756::t_9eb9dd1022be5c 16,28,32-36
+.roadmap/config.json
+  s_af20639fe91756::t_03b266a1698c21 806
+  s_af20639fe91756::t_0777471dcdd359 3-4,909-948
+CHANGELOG.md
+  s_af20639fe91756::t_03b266a1698c21 3-6
+CHANGELOG.internal.md
+  s_af20639fe91756::t_03b266a1698c21 5-9
+  s_5fba43d9a842d6::t_9a1c99bd8578ac 12-18
+.roadmap/plans/030-new-promo-only-cards-hades-dark-usurper-c3-28a-28b-29-and-oswald-unpredictable-rabbit-d23-0-have-no-engine-definition.md
+  s_5fba43d9a842d6::t_2820ff3b8b69b7 8
+.roadmap/plans/097-lorcana-the-planner-fills-its-permutation-cap-with-orderings-of-the-first-target-combination-so-later-combinations-are.md
+  s_5fba43d9a842d6::t_b5555ac441b637 9
+.roadmap/plans/099-lorcana-targetselectionresolved-is-shared-across-players-so-a-multi-player-zero-minimum-discard-would-skip-the-second.md
+  s_5fba43d9a842d6::t_290f0b9e1d19fb 9
+.roadmap/plans/100-lorcana-draw-mill-gain-lore-and-lose-lore-each-player-switches-still-act-in-seat-order-instead-of-active-player-first.md
+  s_5fba43d9a842d6::t_48e880c1ab4b15 9
+.roadmap/plans/101-lorcana-mirabel-curious-child-s-reveal-opens-no-reveal-window-so-the-opponent-never-sees-the-revealed-song.md
+  s_5fba43d9a842d6::t_5836e1d70f341b 9
+.roadmap/plans/102-lorcana-no-test-covers-per-player-gain-lore-replacement-or-that-a-blocked-player-does-not-consume-it-base-0-gain-lore.md
+  s_5fba43d9a842d6::t_43973deffffda3 1-31
+.roadmap/plans/103-lorcana-hades-dark-usurper-format-test-uses-a-stub-lookup-and-the-lore-win-guard-test-asserts-nothing-public-inkwell.md
+  s_5fba43d9a842d6::t_70b5a68e11a16a 1-31
+.roadmap/plans/104-lorcana-chosen-by-you-opponent-per-player-discard-tests-do-not-assert-each-target-player-was-asked.md
+  s_5fba43d9a842d6::t_d308afd337ffd2 1-31
+.roadmap/plans/105-lorcana-planner-overflow-diagnostics-report-lower-bounds-as-exact-counts-countproduct-is-unused.md
+  s_5fba43d9a842d6::t_f60efec97f99dd 1-31
+.roadmap/plans/106-lorcana-reveal-window-expiry-ts-is-committed-executable-mode-100755.md
+  s_5fba43d9a842d6::t_67d41cdad5704d 1-31
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "734276e42300010e61e7b0fe01f2b66c5464c899",
+  "prompts": {},
+  "sessions": {
+    "s_5fba43d9a842d6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bc39628c-301d-4e47-b230-90bcfc34f2f7",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    },
+    "s_af20639fe91756": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6ccc00ca-dea3-4f96-81eb-732366b77a25",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
