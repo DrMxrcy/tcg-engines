@@ -1,0 +1,21 @@
+.roadmap/notes/coconut-2026-12-19/coconut-research-community.md
+  s_af20639fe91756::t_52272a88925a4c 1-165
+.roadmap/notes/coconut-2026-12-19/discord-staff-rulings.md
+  s_af20639fe91756::t_a58afb0347dade 1-29
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6b96a581a98cc3995a1a617f226a2c49d452e7cd",
+  "prompts": {},
+  "sessions": {
+    "s_af20639fe91756": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6ccc00ca-dea3-4f96-81eb-732366b77a25",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
