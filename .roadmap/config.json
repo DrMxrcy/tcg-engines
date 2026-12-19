@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "0.3.0",
-  "nextId": 117,
+  "nextId": 122,
   "items": [
     {
       "id": 1,
@@ -1033,6 +1033,56 @@
       "version": "0.3.0",
       "file": "plans/116-lorcana-refresh-cr-rule-citations-in-engine-comments-and-tests-to-2-3-0.md",
       "note": "Engine comments cite CR 2.3.0 numbering (6.7.6 active-first, 6.7.8.1 played-during-resolution).",
+      "audience": "internal"
+    },
+    {
+      "id": 117,
+      "slug": "lorcana-game-telemetry-records-lore-and-ink-after-each-own-turn-and-the-turn-lore-reaches-20",
+      "title": "Lorcana: game telemetry records lore and ink after each own turn and the turn lore reaches 20",
+      "type": "feature",
+      "version": "0.4.0",
+      "file": "plans/117-lorcana-game-telemetry-records-lore-and-ink-after-each-own-turn-and-the-turn-lore-reaches-20.md",
+      "note": "Headless telemetry gives lore and ink per turn for each player, and the turn a player first reaches 20 lore.",
+      "audience": "internal"
+    },
+    {
+      "id": 118,
+      "slug": "lorcana-game-telemetry-records-which-card-removed-which-banish-challenge-forced-discard",
+      "title": "Lorcana: game telemetry records which card removed which (banish, challenge, forced discard)",
+      "type": "feature",
+      "version": "0.4.0",
+      "file": "plans/118-lorcana-game-telemetry-records-which-card-removed-which-banish-challenge-forced-discard.md",
+      "note": "Headless telemetry records, for each banish, challenge or forced discard, the acting card and the target, with owners.",
+      "audience": "internal"
+    },
+    {
+      "id": 119,
+      "slug": "lorcana-optional-mulligan-callback-for-headless-games-and-export-the-opening-plan",
+      "title": "Lorcana: optional mulligan callback for headless games, and export the opening plan",
+      "type": "feature",
+      "version": "0.4.0",
+      "file": "plans/119-lorcana-optional-mulligan-callback-for-headless-games-and-export-the-opening-plan.md",
+      "note": "Headless games accept an optional mulligan callback; the bot's opening plan per ink pair is exported.",
+      "audience": "internal"
+    },
+    {
+      "id": 120,
+      "slug": "lorcana-export-the-bot-s-per-card-role-tags",
+      "title": "Lorcana: export the bot's per-card role tags",
+      "type": "feature",
+      "version": "0.4.0",
+      "file": "plans/120-lorcana-export-the-bot-s-per-card-role-tags.md",
+      "note": "The bot's per-card roles (removal, sweeper, must-answer threat, evasive threat, synergy anchor) are exported.",
+      "audience": "internal"
+    },
+    {
+      "id": 121,
+      "slug": "lorcana-check-engine-behavior-against-lorcanajson-card-clarifications",
+      "title": "Lorcana: check engine behavior against LorcanaJSON card clarifications",
+      "type": "chore",
+      "version": "0.4.0",
+      "file": "plans/121-lorcana-check-engine-behavior-against-lorcanajson-card-clarifications.md",
+      "note": "Each official card clarification in LorcanaJSON is checked against the engine; mismatches become bugs.",
       "audience": "internal"
     }
   ],
