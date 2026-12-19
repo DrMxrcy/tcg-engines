@@ -16,7 +16,9 @@ export function isWinGameEffect(effect: unknown): effect is WinGameEffect {
  * "You win the game." Ends the game with the effect's controller as the
  * winner through the same `endGame` path concede and deck-out use, so the
  * flow reports it as an ordinary game over. A game that already ended keeps
- * its first result.
+ * its first result: `status` is the runtime's live match status (endGame
+ * writes to it at once), while the snapshot's `gameEnded` flag is taken
+ * when the move starts, so only `status` sees an earlier win in this move.
  */
 export function resolveWinGameEffect(
   ctx: PlayCardExecutionContext,
@@ -25,7 +27,7 @@ export function resolveWinGameEffect(
   resolutionInput: ActionResolutionInput,
 ): void {
   resolutionInput.eventSnapshot ??= {};
-  if (ctx.framework.state.gameEnded) {
+  if (ctx.framework.state.gameEnded || ctx.framework.state.status?.gameEnded) {
     markLastEffectPerformed(resolutionInput.eventSnapshot, false);
     return;
   }
