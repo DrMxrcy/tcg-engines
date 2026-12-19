@@ -3237,10 +3237,12 @@ const actionEffectResolvers: Record<SupportedActionEffectType, ActionEffectResol
       ? promoteSelectedPlayersToTargetContext(ctx, resolutionInput)
       : resolutionInput;
     const resolved = resolveEffectExecutionContext(ctx, cardPlayed, effect, discardResolutionInput);
+    // An answer to this discard is the current selection or an explicit empty one.
+    // contextTargets carry earlier choices (such as the player chosen for the
+    // effect), never a discarder's answer.
     const selectionWasSubmitted =
       discardResolutionInput.targetSelectionResolved === true ||
-      discardResolutionInput.currentTargets !== undefined ||
-      discardResolutionInput.contextTargets !== undefined;
+      discardResolutionInput.currentTargets !== undefined;
     const selectedTargets = getCombinedSelectionTargets(discardResolutionInput).filter(
       (targetId): targetId is CardInstanceId => typeof targetId === "string",
     );

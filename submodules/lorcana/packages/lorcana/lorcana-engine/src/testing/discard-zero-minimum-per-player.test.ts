@@ -164,3 +164,99 @@ it("each player: every chooser gets their own zero-to-hand-size range, not the f
   expect(g.getCardInstanceIdsInZone("hand", "player_two")).toHaveLength(5);
   expect(g.asPlayerOne().getPendingEffects()).toHaveLength(0);
 });
+
+// BUG-109: selection state already on the input (a player chosen for the effect and
+// promoted to contextTargets, or `targets: []` submitted with the card) is not a
+// discarder's answer. Only the discarder's chooser answers their own discard.
+function anyNumberDiscard(id: string, target: string, chosenBy?: "you") {
+  return createMockAction({
+    id: `bug109-${id}`,
+    name: "Any Number",
+    cost: 0,
+    abilities: [
+      {
+        type: "action",
+        effect: {
+          type: "discard",
+          target,
+          from: "hand",
+          chosen: true,
+          amount: "DISCARDED_COUNT",
+          ...(chosenBy ? { chosenBy } : {}),
+        },
+      },
+    ],
+  } as Parameters<typeof createMockAction>[0]);
+}
+
+for (const [label, chosenBy, chooser] of [
+  ["the chosen player chooses", undefined, "player_two"],
+  ["chosenBy you: the controller chooses", "you", "player_one"],
+] as const) {
+  it(`chosen player, any number (${label}): choosing the player does not answer the discard`, () => {
+    const action = anyNumberDiscard(`chosen-${chosenBy ?? "self"}`, "CHOSEN_PLAYER", chosenBy);
+    const g = LorcanaMultiplayerTestEngine.createWithFixture(
+      { hand: [action, card, card], deck: 6 },
+      { hand: [card, card, card], deck: 6 },
+    );
+    expect(g.asPlayerOne().playCard(action)).toBeSuccessfulCommand();
+    const playerChoice = g.asPlayerOne().getPendingEffects()[0]?.selectionContext;
+    if (playerChoice?.kind !== "target-selection") throw new Error("Expected a player choice");
+    expect(playerChoice.playerCandidateIds).toContain("player_two");
+    expect(g.asPlayerOne().resolveNextPending({ targets: ["player_two"] })).toBeSuccessfulCommand();
+
+    const actor = chooser === "player_two" ? g.asPlayerTwo() : g.asPlayerOne();
+    const discardChoice = actor.getPendingEffects()[0]?.selectionContext;
+    if (discardChoice?.kind !== "discard-choice")
+      throw new Error("Expected a discard-choice prompt");
+    expect(discardChoice.chooserId).toBe(chooser);
+    expect(discardChoice.minSelections).toBe(0);
+    expect(discardChoice.maxSelections).toBe(3);
+    const theirHand = g.getCardInstanceIdsInZone("hand", "player_two");
+    expect([...(discardChoice.cardCandidateIds ?? [])].sort()).toEqual([...theirHand].sort());
+
+    expect(actor.resolveNextPending({ targets: [theirHand[0]!] })).toBeSuccessfulCommand();
+    expect(g.getCardInstanceIdsInZone("hand", "player_two")).toHaveLength(2);
+    expect(g.getCardInstanceIdsInZone("hand", "player_one")).toHaveLength(2);
+    expect(g.asPlayerOne().getPendingEffects()).toHaveLength(0);
+    expect(g.asPlayerTwo().getPendingEffects()).toHaveLength(0);
+  });
+}
+
+it("chosen player, any number: the player submitted with the card still gets their own prompt", () => {
+  const action = anyNumberDiscard("chosen-at-play", "CHOSEN_PLAYER");
+  const g = LorcanaMultiplayerTestEngine.createWithFixture(
+    { hand: [action, card, card], deck: 6 },
+    { hand: [card, card, card], deck: 6 },
+  );
+  expect(g.asPlayerOne().playCard(action, { targets: ["player_two"] })).toBeSuccessfulCommand();
+  const discardChoice = g.asPlayerTwo().getPendingEffects()[0]?.selectionContext;
+  if (discardChoice?.kind !== "discard-choice") throw new Error("Expected a discard-choice prompt");
+  expect(discardChoice.chooserId).toBe("player_two");
+  expect(discardChoice.minSelections).toBe(0);
+  expect(discardChoice.maxSelections).toBe(3);
+  expect(g.asPlayerTwo().resolveNextPending({ targets: [] })).toBeSuccessfulCommand();
+  expect(g.getCardInstanceIdsInZone("hand", "player_two")).toHaveLength(3);
+  expect(g.asPlayerTwo().getPendingEffects()).toHaveLength(0);
+});
+
+it("each opponent, any number, played with targets: [] still prompts the opponent", () => {
+  const action = anyNumberDiscard("each-opponent-empty", "EACH_OPPONENT");
+  const g = LorcanaMultiplayerTestEngine.createWithFixture(
+    { hand: [action, card], deck: 6 },
+    { hand: [card, card, card], deck: 6 },
+  );
+  expect(g.asPlayerOne().playCard(action, { targets: [] })).toBeSuccessfulCommand();
+
+  const prompt = g.asPlayerTwo().getPendingEffects()[0]?.selectionContext;
+  if (prompt?.kind !== "discard-choice") throw new Error("Expected a discard-choice prompt");
+  expect(prompt.chooserId).toBe("player_two");
+  expect(prompt.minSelections).toBe(0);
+  expect(prompt.maxSelections).toBe(3);
+  const [a, b] = g.getCardInstanceIdsInZone("hand", "player_two");
+  expect(g.asPlayerTwo().resolveNextPending({ targets: [a!, b!] })).toBeSuccessfulCommand();
+  expect(g.getCardInstanceIdsInZone("hand", "player_two")).toHaveLength(1);
+  expect(g.getCardInstanceIdsInZone("hand", "player_one")).toHaveLength(1);
+  expect(g.asPlayerOne().getPendingEffects()).toHaveLength(0);
+  expect(g.asPlayerTwo().getPendingEffects()).toHaveLength(0);
+});
