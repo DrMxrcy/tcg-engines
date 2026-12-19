@@ -1,0 +1,28 @@
+.roadmap/config.json
+  h_d6b80c4f15405d 4,1239-1246
+.roadmap/notes/chore-75-findings-b/015-cinderella-the-right-one.test.ts
+  h_d6b80c4f15405d 1-69
+.roadmap/notes/chore-75-findings-b/121-raya-fierce-protector.test.ts
+  h_d6b80c4f15405d 1-53
+.roadmap/notes/chore-75-findings-b/127-brom-bones-burly-bully.test.ts
+  h_d6b80c4f15405d 1-42
+.roadmap/notes/chore-75-findings-b/177-chi-fu-imperial-advisor.test.ts
+  h_d6b80c4f15405d 1-42
+.roadmap/plans/138-lorcana-four-card-definitions-drop-a-printed-cost-count-or-condition-cinderella-the-right-one-raya-fierce-protector-chi.md
+  h_d6b80c4f15405d 1-30
+CHANGELOG.internal.md
+  h_d6b80c4f15405d 24
+ROADMAP.md
+  h_d6b80c4f15405d 53,65
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "edba43351b64ce2bdde500fc7c68109525d9ddf1",
+  "prompts": {},
+  "humans": {
+    "h_d6b80c4f15405d": {
+      "author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
