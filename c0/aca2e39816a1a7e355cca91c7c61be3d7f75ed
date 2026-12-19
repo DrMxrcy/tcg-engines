@@ -1,0 +1,31 @@
+.roadmap/plans/110-lorcana-reveal-windows-follow-card-ids-after-the-card-leaves-the-revealed-zone-so-a-moved-card-stays-identifiable.md
+  s_af20639fe91756::t_361a574fdaef80 16-17,20-21,26
+.roadmap/plans/103-lorcana-hades-dark-usurper-format-test-uses-a-stub-lookup-and-the-lore-win-guard-test-asserts-nothing-public-inkwell.md
+  s_af20639fe91756::t_1f9f7096dd83de 16-17,20-21,26
+.roadmap/plans/111-lorcana-win-game-does-not-stop-resolution-and-the-bot-reads-face-down-inkwell-identities-for-the-hades-reveal-choice.md
+  s_af20639fe91756::t_2ce1e1905d66f5 16-17,20-21,26
+.roadmap/plans/108-lorcana-with-10-or-more-ready-items-and-the-first-one-unusable-the-exert-items-cost-search-hits-its-64-check-cap-and.md
+  s_af20639fe91756::t_9ba1dfb8aa9ed0 16-17,20-21,26
+.roadmap/plans/112-lorcana-replays-recorded-before-bug-95-bug-100-may-diverge-because-each-player-effects-now-consume-rng-and-bag-order.md
+  s_af20639fe91756::t_6d6a883c561243 16-17,20-21,26
+.roadmap/plans/107-lorcana-the-planner-slices-target-combinations-to-16-before-ordering-so-effects-with-more-than-16-combinations-3-of-6-2.md
+  s_af20639fe91756::t_bf8cd768985632 16-17,20-21,26
+.roadmap/plans/109-lorcana-an-any-number-discard-treats-selection-state-already-on-the-input-as-the-first-discarder-s-answer-chosen-player.md
+  s_af20639fe91756::t_c724a9b199f807 16-17,20-21,26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c0aca2e39816a1a7e355cca91c7c61be3d7f75ed",
+  "prompts": {},
+  "sessions": {
+    "s_af20639fe91756": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6ccc00ca-dea3-4f96-81eb-732366b77a25",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
