@@ -520,3 +520,43 @@ describe("authoritative snapshot round trip with a pending decision", () => {
     });
   }
 });
+
+const relic = createMockItem({ id: "round-trip-relic", name: "Relic", cost: 1 });
+const breaker = createMockAction({
+  id: "round-trip-breaker",
+  name: "Breaker",
+  cost: 1,
+  abilities: [
+    {
+      type: "action",
+      effect: {
+        type: "banish",
+        target: { selector: "chosen", count: 1, zones: ["play"], cardTypes: ["item"] },
+      },
+    },
+  ],
+});
+
+describe("G.staticEffectsVersion after a snapshot round trip", () => {
+  it("stays equal when a played item, whose meta holds undefined static fields, leaves play", () => {
+    const game = LorcanaMultiplayerTestEngine.createWithFixture({
+      hand: [relic, breaker],
+      inkwell: 2,
+      deck: 5,
+    });
+    expect(game.asPlayerOne().playCard(relic)).toBeSuccessfulCommand();
+    const live = game.asServer();
+    const loaded = saveAndLoad(game);
+    expectSameState(live, loaded);
+
+    const [relicId] = game.getCardInstanceIdsInZone("play", PLAYER_ONE);
+    const [breakerId] = game.getCardInstanceIdsInZone("hand", PLAYER_ONE);
+    for (const server of [live, loaded]) {
+      expect(
+        server.playCard(PLAYER_ONE, breakerId!, { targets: [relicId!] }),
+      ).toBeSuccessfulCommand();
+      expect(server.getCardZone(relicId!)).toBe("discard");
+    }
+    expectSameState(live, loaded);
+  });
+});
