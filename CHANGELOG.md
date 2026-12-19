@@ -1,6 +1,10 @@
 # Changelog
 
-## v0.2.0 — (in progress)
+## v0.3.0 — (in progress)
+
+_Plus behind-the-scenes performance and reliability work._
+
+## v0.2.0 — 2026-12-19
 
 _Plus behind-the-scenes performance and reliability work._
 
