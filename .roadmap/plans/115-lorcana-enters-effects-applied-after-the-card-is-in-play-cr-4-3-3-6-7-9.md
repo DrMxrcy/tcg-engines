@@ -24,7 +24,7 @@ bugsFound: 136
 - **Passes when:** a test where a played-character trigger reads the entering card's exerted and damage state sees the enter state; it fails before the fix if the repro reproduces.
   > accepted: 2026-12-19 enters-play-state.test.ts: played-character triggers read exerted and damage state in normal and shift modes (6 pass)
 - **Passes when:** shift and normal play behave the same in that test.
-  > accepted: 2026-12-19 plan symptom did not reproduce (verifier confirmed: no queue-time snapshot); the lethal-shift case fails before and passes after
+  > accepted: 2026-12-19 shift and normal modes give identical results in all three enters-play-state cases (exerted, damage, lethal) on the fix; verifier probe confirmed
 - **Fails if:** an existing enters-exerted, enters-with-damage, Bodyguard or shift test regresses, or the suites show a new failure against the baseline. High-risk file (`play-card.ts`): one fresh-context verifier review.
 
 ## 🛠️ Checklist
