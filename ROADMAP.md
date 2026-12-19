@@ -1,6 +1,7 @@
 # 🗺️ Roadmap: tcg-engines (illumineer.ink engine work)
 
 ## 💡 Idea Incubator
+- Engine-owned session interface for the app: awaiting / view-for-seat / enumerate legal moves / submit / result, so the client stays thin (idea from bjorvack/lorcana-web) ([notes](.roadmap/notes/2026-12-19-engine-owned-session-interface-for-the-app-awaiting-view-for-seat-enumerate-legal-moves-submit-result-so-the-client.md))
 - Promo: Oswald - Unpredictable Rabbit (D23 #0) ([notes](.roadmap/notes/2026-12-18-promo-oswald-unpredictable-rabbit-d23-0.md))
 - Bot: cap free location moves per character per turn ([notes](.roadmap/notes/2026-12-17-bot-cap-free-location-moves-per-character-per-turn.md))
 - (was #35) Lorcana: return or play-for-free choices with cost 2 or less are refused (Woody - Helping a Friend, Woody - Jungle Guide, Lyle Rourke - Crystallized Commander) ([archived plan](.roadmap/archive/035-lorcana-return-or-play-for-free-choices-with-cost-2-or-less-are-refused-woody-helping-a-friend-woody-jungle-guide-lyle.md))
@@ -40,6 +41,10 @@
 - [ ] **#110 Lorcana: reveal windows follow card ids after the card leaves the revealed zone, so a moved card stays identifiable (Mirabel song put on deck, Hades inkwell card returned at random by Ink Geyser)** `bug` — 0% ([plan](.roadmap/plans/110-lorcana-reveal-windows-follow-card-ids-after-the-card-leaves-the-revealed-zone-so-a-moved-card-stays-identifiable.md))
 - [ ] **#111 Lorcana: win-game does not stop resolution, and the bot reads face-down inkwell identities for the Hades reveal choice** `bug` — 0% ([plan](.roadmap/plans/111-lorcana-win-game-does-not-stop-resolution-and-the-bot-reads-face-down-inkwell-identities-for-the-hades-reveal-choice.md))
 - [ ] **#112 Lorcana: replays recorded before BUG-95/BUG-100 may diverge because each-player effects now consume RNG and bag order active player first** `bug` — 0% ([plan](.roadmap/plans/112-lorcana-replays-recorded-before-bug-95-bug-100-may-diverge-because-each-player-effects-now-consume-rng-and-bag-order.md))
+- [ ] **#113 CR 2.3.0: regression tests for the Hyperia City rulings no test covers** `chore` — 0% ([plan](.roadmap/plans/113-cr-2-3-0-regression-tests-for-the-hyperia-city-rulings-no-test-covers.md))
+- [ ] **#114 Lorcana: bot planner ignores must-quest (Adventurous, CR 8.16)** `bug` — 0% ([plan](.roadmap/plans/114-lorcana-bot-planner-ignores-must-quest-adventurous-cr-8-16.md))
+- [ ] **#115 Lorcana: enters effects applied after the card is in play (CR 4.3.3, 6.7.9)** `bug` — 0% ([plan](.roadmap/plans/115-lorcana-enters-effects-applied-after-the-card-is-in-play-cr-4-3-3-6-7-9.md))
+- [ ] **#116 Lorcana: refresh CR rule citations in engine comments and tests to 2.3.0** `chore` — 0% ([plan](.roadmap/plans/116-lorcana-refresh-cr-rule-citations-in-engine-comments-and-tests-to-2-3-0.md))
 
 ### [ ] v1.0.0 — 0%
 - [ ] **#89 Follow-up: Track upstream intake of #236, #237 and #238 so the app can return its pin to an upstream commit — remaining steps** `chore` — 0% (+1 waiting) ([plan](.roadmap/plans/089-follow-up-track-upstream-intake-of-236-237-and-238-so-the-app-can-return-its-pin-to-an-upstream-commit-remaining-steps.md))

@@ -1,0 +1,3 @@
+# Engine-owned session interface for the app: awaiting / view-for-seat / enumerate legal moves / submit / result, so the client stays thin (idea from bjorvack/lorcana-web)
+
+The Rust engine behind bjorvack/lorcana-web exposes a small facade (new_game, awaiting, viewFor, enumerate, submit, result, validate_deck). All rules, legality, hidden-information redaction and AI live in the engine; the client renders view-models and collects input. Fits the decision to move app workarounds into the engine. Stay in TypeScript; no Rust port (rejected 2026-12-19: would drop upstream card coverage and add a wasm boundary to the app). Inspect what the app imports today before planning.

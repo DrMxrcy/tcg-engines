@@ -1,0 +1,52 @@
+---
+id: 113
+title: CR 2.3.0: regression tests for the Hyperia City rulings no test covers
+type: chore
+version: 0.3.0
+status: planned
+created: 2026-12-19
+---
+
+# Plan 113: CR 2.3.0: regression tests for the Hyperia City rulings no test covers
+> Type: chore · Target: v0.3.0
+
+## 🎯 Target Scope & Boundaries
+- **Core objective:** every Hyperia City release-note ruling (and the CR 2.3.0 changes it explains) has a card test on `ink/app` that asserts the ruling. Upstream already implemented set 014 and most of CR 2.3.0; the 2026-12-19 research found these rulings MATCH in the card definition but no test asserts them, or UNCLEAR:
+  - 1 Ancestral Guitar: a chosen character that already has Singer still gets +2 cost to sing (`014/items/031`).
+  - 2 Port Authority - Center Hub + Russell: two characters moving there at once trigger once (`014/locations/034`).
+  - 3 Nick Wilde - Inquisitive Harbormaster: a 0-lore character given Adventurous must still quest (`014/characters/011`).
+  - 4/14 Mr. Manchas - Service with a Smile (quest) and Belle - Exceptional Writer (exert): two triggers in one turn stack the reductions (`014/characters/013` has no test file; `090`).
+  - 5 Nick Wilde - Toy Drive Officer counts himself the turn he is played (`014/characters/014`).
+  - 6 Clawhauser - Safety Officer: a character played for free earlier this turn enables him (`014/characters/015`, `sourceZones: ["hand"]` may wrongly exclude free plays).
+  - 7 Powerline - Megastar + Never Gonna Let You Cry: the song resolves before Powerline's trigger (`014/characters/017`, `014/actions/030` has no test file).
+  - 9 Everyone Knows Juanita does not count itself toward 10 cards in discard (`014/actions/060`).
+  - 10 Merlin's Wand + Winnie the Pooh & Piglet - Hunny Mages: any of the three names pays (`014/items/066`, `013/characters/062`).
+  - 12 Rapunzel - Outgoing Artist cannot choose herself as "another" (`014/characters/055`).
+  - 13 Yama - Notorious Criminal used twice gives 2 ink drops on one challenge (`014/characters/107`).
+  - 22 Minnie Mouse - Urban Visionary: declining both mays resolves nothing and exerts no ink (`014/characters/155`).
+  - Black Cauldron + Belle - Apprentice Inventor: banishing the Cauldron for What a Mess sends the whole stack, Belle included, to discard first, then Belle is played from discard (CR 4.3.2; `010/items/032`, `007/characters/159`).
+  - Thomas O'Malley - Savvy Vagabond reveals active player first, then turn order (CR 6.7.6.1; handler loops seat order: `lorcana-engine/src/runtime-moves/resolution/action-effects/reveal-tops-highest-cost-to-hand-effect.ts`).
+  - CR 8.1.2 Support example: the longer-duration grant of a non-stacking keyword survives the shorter one expiring.
+- **Out of scope:** rulings already asserted by a test (15, 16, 18, 19, 20, 21, 24, 26 and the five Adventurous rewordings); Flippant Taunt multiplayer (25); new mechanics. A test that fails is a defect: route it with `roadmap.py bug --found-in 113`, do not fix it inside a test step.
+
+## 🏗️ Architectural Blueprint
+- **Files to create:** `submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/014/characters/013-mr-manchas-service-with-a-smile.test.ts`, `submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/014/actions/030-never-gonna-let-you-cry.test.ts`, one engine test for CR 8.1.2 if no card test fits.
+- **Files to modify:** the existing `.test.ts` beside each card above.
+- **Schema/interface changes:** none.
+- **Downstream impact:** test-only unless a ruling fails.
+
+## ✅ Acceptance
+- **Passes when:** each ruling listed above has a named test that asserts the ruled outcome, citing the release note or CR rule number in its name or comment.
+- **Passes when:** focused `bun test` on every touched file is green on the test box, `check-types` is clean, and the card and engine suites show no new failure against the baseline.
+- **Fails if:** a test is weakened or skipped to pass, or a failing ruling is fixed inside this item instead of a routed bug.
+
+## 🚶 Step-by-Step Checklist
+- [ ] Step 1: Tests for rulings 1, 2, 3, 5, 12 (Ancestral Guitar, Port Authority, Nick Wilde x2, Rapunzel) -> target: submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/014
+- [ ] Step 2: Tests for rulings 4/14, 6, 7 (Manchas + Belle stacking, Clawhauser free play, Powerline order) -> target: submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/014
+- [ ] Step 3: Tests for rulings 9, 10, 13, 22 (Juanita, Merlin's Wand + Hunny Mages, Yama twice, Minnie decline both) -> target: submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/014
+- [ ] Step 4: Black Cauldron + Belle stack-to-discard test (CR 4.3.2) -> target: submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/007/characters/159-belle-apprentice-inventor.test.ts
+- [ ] Step 5: Thomas O'Malley active-first reveal order (CR 6.7.6.1) and CR 8.1.2 duration test -> target: submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/014/characters/152-thomas-omalley-savvy-vagabond.test.ts, submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/effects
+- [ ] Step 6: Full card and engine suites against the baseline -> target: test box
+
+## 📚 Sources
+- Sources: CR 2.3.0, effective 2026-10-16 (https://files.disneylorcana.com/CRUpdate_EN_Oct-2026.pdf, text in .claude/skills/lorcana-research/references/comprehensive-rules-2.3.0.txt); Hyperia City Set Release Notes, 2026-10-19 (https://disneylorcana.com/en/news/2026/10/disney-lorcana-tcg-set-release-notes-hyperia-city/). Research of 2026-12-19 read ink/app at 5b8b5bed3 (read-only scouts, no suites run).

@@ -21,9 +21,13 @@ _Full work log — every item, including internal/dev work. The curated public c
 - (pending) Lorcana: reveal windows follow card ids after the card leaves the revealed zone, so a moved card stays identifiable (Mirabel song put on deck, Hades inkwell card returned at random by Ink Geyser)
 - (pending) Lorcana: win-game does not stop resolution, and the bot reads face-down inkwell identities for the Hades reveal choice
 - (pending) Lorcana: replays recorded before BUG-95/BUG-100 may diverge because each-player effects now consume RNG and bag order active player first
+- (pending) The bot must quest with a ready Adventurous character instead of stalling at pass-turn.
+- (pending) Enters-exerted and enters-with-damage now apply before the card is in play, per CR 2.3.0.
 
 ### ⚡ Improved
 - (pending) More of the engine and card catalog is covered by automated tests.
+- (pending) Pins the October 2026 Hyperia City release-note rulings the engine has no test for.
+- (pending) Engine comments cite CR 2.3.0 numbering (6.7.6 active-first, 6.7.8.1 played-during-resolution).
 
 ## v0.2.0 — 2026-12-19
 
