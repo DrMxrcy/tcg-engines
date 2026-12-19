@@ -2,7 +2,6 @@
 
 ## 💡 Idea Incubator
 - Engine-owned session interface for the app: awaiting / view-for-seat / enumerate legal moves / submit / result, so the client stays thin (idea from bjorvack/lorcana-web) ([notes](.roadmap/notes/2026-12-19-engine-owned-session-interface-for-the-app-awaiting-view-for-seat-enumerate-legal-moves-submit-result-so-the-client.md))
-- Promo: Oswald - Unpredictable Rabbit (D23 #0) ([notes](.roadmap/notes/2026-12-18-promo-oswald-unpredictable-rabbit-d23-0.md))
 - Bot: cap free location moves per character per turn ([notes](.roadmap/notes/2026-12-17-bot-cap-free-location-moves-per-character-per-turn.md))
 - Lorcana rules: does "Vaiana - Adventurer of Land and Sea" (P2-026 EN, own printing) count as "Moana" for name effects and the 4-copy limit? ([notes](.roadmap/notes/2026-12-03-lorcana-rules-does-vaiana-adventurer-of-land-and-sea-p2-026-en-own-printing-count-as-moana-for-name-effects-and-the-4.md))
 <!-- Free-form; sync never rewrites this region. ONE bullet per idea (`roadmap.py idea`).
@@ -40,6 +39,7 @@
 - [ ] **#115 Lorcana: enters effects applied after the card is in play (CR 4.3.3, 6.7.9)** `bug` — 0% ([plan](.roadmap/plans/115-lorcana-enters-effects-applied-after-the-card-is-in-play-cr-4-3-3-6-7-9.md))
 - [ ] **#116 Lorcana: refresh CR rule citations in engine comments and tests to 2.3.0** `chore` — 0% ([plan](.roadmap/plans/116-lorcana-refresh-cr-rule-citations-in-engine-comments-and-tests-to-2-3-0.md))
 - [ ] **#122 Lorcana: the bot can still loop a character between two different free locations to the action limit (BUG-73 gap)** `bug` — 0% ([plan](.roadmap/plans/122-lorcana-the-bot-can-still-loop-a-character-between-two-different-free-locations-to-the-action-limit-bug-73-gap.md))
+- [ ] **#123 Promo: Oswald - Unpredictable Rabbit** `feature` — 0% ([plan](.roadmap/plans/123-promo-oswald-unpredictable-rabbit.md))
 
 ### [ ] v0.4.0 — 0%
 - [ ] **#117 Lorcana: game telemetry records lore and ink after each own turn and the turn lore reaches 20** `feature` — 0% ([plan](.roadmap/plans/117-lorcana-game-telemetry-records-lore-and-ink-after-each-own-turn-and-the-turn-lore-reaches-20.md))

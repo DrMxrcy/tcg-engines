@@ -22,7 +22,7 @@ created: 2026-12-19
 ## ✅ Acceptance
 - **Passes when:** the repro steps above no longer reproduce the symptom
 - **Passes when:** the regression test fails on the old code and passes on the fix
-- **Fails if:** <previously green test or adjacent behavior breaks>
+- **Fails if:** the BUG-73 copy-to-copy test regresses; a first move to a location that gives lore, a quest bonus or a once-per-turn 'moves to a location' trigger stops being offered; engine move legality changes (the fix stays in the planner).
 
 ## 🛠️ Checklist
 - [ ] Step 1: Write a reproduction test

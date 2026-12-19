@@ -20,6 +20,9 @@ _Full work log — every item, including internal/dev work. The curated public c
 
 ## v0.3.0 — (in progress)
 
+### ✨ New
+- (pending) Oswald - Unpredictable Rabbit (D23 #0, January 2027) gets an engine definition and a test.
+
 ### 🐛 Fixed
 - (pending) Lorcana: no test covers per-player gain-lore replacement or that a blocked player does not consume it; base-0 gain-lore now returns before the replacement runs
 - (pending) Lorcana: Hades - Dark Usurper format test uses a stub lookup and the lore-win guard test asserts nothing; public inkwell reveal still logs as a look

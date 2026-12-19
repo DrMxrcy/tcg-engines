@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "0.3.0",
-  "nextId": 123,
+  "nextId": 124,
   "items": [
     {
       "id": 1,
@@ -1092,6 +1092,16 @@
       "type": "bug",
       "version": "0.3.0",
       "file": "plans/122-lorcana-the-bot-can-still-loop-a-character-between-two-different-free-locations-to-the-action-limit-bug-73-gap.md"
+    },
+    {
+      "id": 123,
+      "slug": "promo-oswald-unpredictable-rabbit",
+      "title": "Promo: Oswald - Unpredictable Rabbit",
+      "type": "feature",
+      "version": "0.3.0",
+      "file": "plans/123-promo-oswald-unpredictable-rabbit.md",
+      "note": "Oswald - Unpredictable Rabbit (D23 #0, January 2027) gets an engine definition and a test.",
+      "audience": "internal"
     }
   ],
   "settings": {
