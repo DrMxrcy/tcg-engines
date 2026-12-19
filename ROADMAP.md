@@ -1,17 +1,10 @@
 # 🗺️ Roadmap: tcg-engines (illumineer.ink engine work)
 
 ## 💡 Idea Incubator
-- Expose start/end-of-turn trigger kinds and locations as move/quest subjects in ability types, for the app's combo graph (app ask 5) ([notes](.roadmap/notes/2026-12-19-expose-start-end-of-turn-trigger-kinds-and-locations-as-move-quest-subjects-in-ability-types-for-the-app-s-combo-graph.md))
 - Engine-owned session interface for the app: awaiting / view-for-seat / enumerate legal moves / submit / result, so the client stays thin (idea from bjorvack/lorcana-web) ([notes](.roadmap/notes/2026-12-19-engine-owned-session-interface-for-the-app-awaiting-view-for-seat-enumerate-legal-moves-submit-result-so-the-client.md))
 - Promo: Oswald - Unpredictable Rabbit (D23 #0) ([notes](.roadmap/notes/2026-12-18-promo-oswald-unpredictable-rabbit-d23-0.md))
 - Bot: cap free location moves per character per turn ([notes](.roadmap/notes/2026-12-17-bot-cap-free-location-moves-per-character-per-turn.md))
-- (was #35) Lorcana: return or play-for-free choices with cost 2 or less are refused (Woody - Helping a Friend, Woody - Jungle Guide, Lyle Rourke - Crystallized Commander) ([archived plan](.roadmap/archive/035-lorcana-return-or-play-for-free-choices-with-cost-2-or-less-are-refused-woody-helping-a-friend-woody-jungle-guide-lyle.md))
-- (was #34) Lorcana: "choose and discard a card" on play is refused (Calhoun, David Xanatos, Milo Thatch, Rapunzel, Tod, Scrooge, Infra-Pink Specs) ([archived plan](.roadmap/archive/034-lorcana-choose-and-discard-a-card-on-play-is-refused-calhoun-david-xanatos-milo-thatch-rapunzel-tod-scrooge-infra-pink.md))
-- (was #32) Lorcana: Héctor Rivera - Worldwide Sensation BIG HIT look offers none of the song cards on top (set14-106) ([archived plan](.roadmap/archive/032-lorcana-h-ctor-rivera-worldwide-sensation-big-hit-look-offers-none-of-the-song-cards-on-top-set14-106.md))
 - Lorcana rules: does "Vaiana - Adventurer of Land and Sea" (P2-026 EN, own printing) count as "Moana" for name effects and the 4-copy limit? ([notes](.roadmap/notes/2026-12-03-lorcana-rules-does-vaiana-adventurer-of-land-and-sea-p2-026-en-own-printing-count-as-moana-for-name-effects-and-the-4.md))
-- (was #23) Promo: two definitions of the P2-026 Moana - Adventurer of Land and Sea promo (Moana and Vaiana) plus a dead legacy file ([archived plan](.roadmap/archive/023-promo-two-definitions-of-the-p2-026-moana-adventurer-of-land-and-sea-promo-moana-and-vaiana-plus-a-dead-legacy-file.md))
-- (was #24) Illumineer's Quest sets Q1, Q2, Q3: 103 cards have no engine definition ([archived plan](.roadmap/archive/024-illumineer-s-quest-sets-q1-q2-q3-103-cards-have-no-engine-definition.md))
-- (was #22) Promo definitions: assert each promo equals its base card and remove 17 cosmetic drifts (163 of 182 promo files have no test) ([archived plan](.roadmap/archive/022-promo-definitions-assert-each-promo-equals-its-base-card-and-remove-17-cosmetic-drifts-163-of-182-promo-files-have-no.md))
 <!-- Free-form; sync never rewrites this region. ONE bullet per idea (`roadmap.py idea`).
      Long write-ups (brainstorms, review findings) go to .roadmap/notes/ files and get linked. -->
 <!-- roadmap:auto:start -->
