@@ -77,9 +77,12 @@ export function createCardRuntimeAPI(
       // Invalidate the static-effect registry if the cleared meta carried any
       // static-ability-relevant fields. Mirrors the key list in setMeta/patchMeta.
       const STATIC_SIMPLE = ["state", "damage", "atLocationId", "isDrying"];
+      // Keys holding `undefined` count as absent: they read the same once
+      // cleared, and a JSON snapshot drops them, so a loaded game would bump the
+      // version less often than the live one.
       const carriedStatic =
-        STATIC_SIMPLE.some((k) => k in old) ||
-        Object.keys(old).some((k) => k.startsWith("temporary"));
+        STATIC_SIMPLE.some((k) => old[k] !== undefined) ||
+        Object.entries(old).some(([k, v]) => k.startsWith("temporary") && v !== undefined);
       if (carriedStatic) {
         invalidateStaticEffects(draft);
       }
