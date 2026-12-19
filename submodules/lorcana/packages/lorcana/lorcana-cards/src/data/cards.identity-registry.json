@@ -35045,5 +35045,38 @@
       "set": "set13",
       "cardNumber": 202
     }
+  },
+  "set15-c3-028a-challenge": {
+    "printingId": "set15-c3-028a-challenge",
+    "canonicalId": "ci_hDu",
+    "shortId": "hDu",
+    "status": "active",
+    "firstSeen": {
+      "source": "cards.aux.printing-metadata.json",
+      "set": "set15",
+      "cardNumber": 28
+    }
+  },
+  "set15-c3-028b-challenge": {
+    "printingId": "set15-c3-028b-challenge",
+    "canonicalId": "ci_hDu",
+    "shortId": "hDu",
+    "status": "active",
+    "firstSeen": {
+      "source": "cards.aux.printing-metadata.json",
+      "set": "set15",
+      "cardNumber": 28
+    }
+  },
+  "set15-c3-029-challenge": {
+    "printingId": "set15-c3-029-challenge",
+    "canonicalId": "ci_hDu",
+    "shortId": "hDu",
+    "status": "active",
+    "firstSeen": {
+      "source": "cards.aux.printing-metadata.json",
+      "set": "set15",
+      "cardNumber": 29
+    }
   }
 }
