@@ -3,7 +3,7 @@ import type { CardInstanceId, PlayerId } from "#core";
 import type { CardPlayedPayload } from "../../../types/index";
 import type { PlayCardExecutionContext } from "./types";
 import type { ActionResolutionInput } from "./types";
-import { resolveCurrentTurnPlayerId } from "../../../targeting/runtime";
+import { resolveCurrentTurnPlayerId, resolvePlayersActiveFirst } from "../../../targeting/runtime";
 import { emitTriggeredLorcanaEvent } from "../../effects/triggered-abilities";
 import { recordCardDrawnThisTurn } from "../../state/turn-metrics";
 import { markLastEffectPerformed } from "./event-snapshot-utils";
@@ -40,12 +40,13 @@ function resolveDrawTargetPlayerIds(
       return [cardPlayed.playerId];
     case "EACH_PLAYER":
     case "ALL_PLAYERS":
-      return [...ctx.framework.state.playerIds];
+      // CR 6.7.5: the active player acts first, then the others in turn order.
+      return resolvePlayersActiveFirst(ctx);
     case "OPPONENT":
       return opponents.length > 0 ? [opponents[0]!] : [];
     case "OPPONENTS":
     case "EACH_OPPONENT":
-      return opponents;
+      return resolvePlayersActiveFirst(ctx).filter((playerId) => playerId !== cardPlayed.playerId);
     case "CHOSEN_PLAYER": {
       const selected = [...new Set(selectedPlayerIds ?? [])];
       const validPlayers = new Set(ctx.framework.state.playerIds);
