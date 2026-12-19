@@ -9,7 +9,7 @@ The upstream `lorcana-rules` skill (`submodules/lorcana/.agents/skills/lorcana-r
 
 ## Rules questions
 
-1. Search `references/comprehensive-rules-2.2.0.txt` (CR 2.2.0, effective 2026-07-09, text extracted from the official PDF): `rg -n -i -C6 "<term>" .claude/skills/lorcana-research/references/comprehensive-rules-2.2.0.txt`.
+1. Search `references/comprehensive-rules-2.3.0.txt` (CR 2.3.0, effective 2026-10-16, text extracted from the official PDF at `files.disneylorcana.com/CRUpdate_EN_Oct-2026.pdf`; note the file name breaks the `Comprehensive-Rules_<v>-EN.pdf` pattern): `rg -n -i -C6 "<term>" .claude/skills/lorcana-research/references/comprehensive-rules-2.3.0.txt`.
 2. Check for a newer CR before relying on it. The official PDFs live on `files.disneylorcana.com` (for example `Comprehensive-Rules_2.2.0-EN.pdf`). A web search for "Disney Lorcana Comprehensive Rules" shows the latest version number. If a newer one exists, download it to the scratchpad, run `pdftotext -layout`, and replace the file here (keep the version in the file name).
 3. Set release notes carry the card-specific Q&A rulings and list CR changes: `files.disneylorcana.com/<Set-Name>_SetReleaseNotes_EN.pdf` (for example `Wilds-Unknown_SetReleaseNotes_EN.pdf`, `Winterspell_SetReleaseNotes_EN.pdf`, `Fabled_SetReleaseNotes_EN.pdf`). Older ones are in the upstream skill's `references/`.
 4. Record the answer on the plan with `roadmap.py ruling <id> --text "..."`, quoting the rule number and text, the CR version and the URL. Never decide a rule by intuition (CLAUDE.md rule 7).
