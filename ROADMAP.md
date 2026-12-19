@@ -47,7 +47,7 @@
 - [ ] **#126 Cross-check engine rulings against a second independent engine's documented assumptions** `chore` — 0% ([plan](.roadmap/plans/126-cross-check-engine-rulings-against-a-second-independent-engine-s-documented-assumptions.md))
 - [ ] **#127 Move Hades - Dark Usurper out of folder 015 / set15 before the real Set 15 (Into the Inkdark, 2027-02-12) lands** `chore` — 0% ([plan](.roadmap/plans/127-move-hades-dark-usurper-out-of-folder-015-set15-before-the-real-set-15-into-the-inkdark-2027-02-12-lands.md))
 
-### [ ] v0.4.0 — 4%
+### [ ] v0.4.0 — 3%
 - [ ] **#117 Lorcana: game telemetry records lore and ink after each own turn and the turn lore reaches 20** `feature` — 0% ([plan](.roadmap/plans/117-lorcana-game-telemetry-records-lore-and-ink-after-each-own-turn-and-the-turn-lore-reaches-20.md))
 - [ ] **#118 Lorcana: game telemetry records which card removed which (banish, challenge, forced discard)** `feature` — 0% ([plan](.roadmap/plans/118-lorcana-game-telemetry-records-which-card-removed-which-banish-challenge-forced-discard.md))
 - [ ] **#119 Lorcana: optional mulligan callback for headless games, and export the opening plan** `feature` — 0% ([plan](.roadmap/plans/119-lorcana-optional-mulligan-callback-for-headless-games-and-export-the-opening-plan.md))
@@ -55,6 +55,7 @@
 - [ ] **#121 Lorcana: check engine behavior against LorcanaJSON card clarifications** `chore` — 0% ([plan](.roadmap/plans/121-lorcana-check-engine-behavior-against-lorcanajson-card-clarifications.md))
 - [ ] **#128 Bot: information-set MCTS with determinization as an optional stronger policy for headless games and hints** `feature` — 0% ([plan](.roadmap/plans/128-bot-information-set-mcts-with-determinization-as-an-optional-stronger-policy-for-headless-games-and-hints.md))
 - [ ] **#130 Lorcana: verify the most-played current-format cards with unverified abilities, top 25 then next 25, in play-rate order** `chore` — 25% (+1 waiting) ([plan](.roadmap/plans/130-lorcana-verify-the-most-played-current-format-cards-with-unverified-abilities-top-25-then-next-25-in-play-rate-order.md))
+- [ ] **#131 Lorcana: an EACH_OPPONENT any-number discard never prompts the second opponent in a 3-player game** `bug` — 0% ([plan](.roadmap/plans/131-lorcana-an-each-opponent-any-number-discard-never-prompts-the-second-opponent-in-a-3-player-game.md))
 
 ### [ ] v1.0.0 — 0%
 - [ ] **#89 Follow-up: Track upstream intake of #236, #237 and #238 so the app can return its pin to an upstream commit — remaining steps** `chore` — 0% (+1 waiting) ([plan](.roadmap/plans/089-follow-up-track-upstream-intake-of-236-237-and-238-so-the-app-can-return-its-pin-to-an-upstream-commit-remaining-steps.md))

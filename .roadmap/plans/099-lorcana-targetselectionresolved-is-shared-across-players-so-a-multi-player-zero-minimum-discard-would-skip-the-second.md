@@ -6,7 +6,7 @@ version: 0.2.0
 status: done
 created: 2026-12-18
 foundIn: 76
-bugsFound: 104, 109
+bugsFound: 104, 109, 131
 ---
 
 # 🐛 Plan 99: Lorcana: targetSelectionResolved is shared across players, so a multi-player zero-minimum discard would skip the second player
