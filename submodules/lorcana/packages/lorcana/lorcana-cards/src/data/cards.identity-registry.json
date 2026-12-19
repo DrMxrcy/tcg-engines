@@ -35078,5 +35078,16 @@
       "set": "promo",
       "cardNumber": 29
     }
+  },
+  "promo-d23-000": {
+    "printingId": "promo-d23-000",
+    "canonicalId": "ci_oWr",
+    "shortId": "oWr",
+    "status": "active",
+    "firstSeen": {
+      "source": "cards.aux.printing-metadata.json",
+      "set": "promo",
+      "cardNumber": 0
+    }
   }
 }

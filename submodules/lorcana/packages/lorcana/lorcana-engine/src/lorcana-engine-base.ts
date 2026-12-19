@@ -520,6 +520,7 @@ export abstract class LorcanaEngineBase {
     cost: {
       discardCardType?: string;
       discardCardName?: string;
+      discardCardMinCost?: number;
     },
   ): boolean {
     if (!definition) {
@@ -537,6 +538,13 @@ export abstract class LorcanaEngineBase {
     if (
       cost.discardCardName &&
       !cardHasName(definition as LorcanaCardDefinition, cost.discardCardName)
+    ) {
+      return false;
+    }
+
+    if (
+      typeof cost.discardCardMinCost === "number" &&
+      (definition.cost ?? 0) < cost.discardCardMinCost
     ) {
       return false;
     }
@@ -592,6 +600,7 @@ export abstract class LorcanaEngineBase {
         this.matchesDiscardSelectableCostRequirements(this.getCardDefinitionByInstanceId(cardId), {
           discardCardType,
           discardCardName,
+          discardCardMinCost: ability.cost?.discardCardMinCost,
         }),
       );
 

@@ -449,6 +449,11 @@ function matchesDiscardCostRequirements(
     return false;
   }
 
+  const requiredMinCost = ability.cost?.discardCardMinCost;
+  if (typeof requiredMinCost === "number" && (definition.cost ?? 0) < requiredMinCost) {
+    return false;
+  }
+
   return true;
 }
 
