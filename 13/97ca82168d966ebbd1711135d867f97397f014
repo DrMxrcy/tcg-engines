@@ -1,0 +1,29 @@
+.roadmap/notes/coconut-2026-12-19/probes.md
+  s_af20639fe91756::t_6f2c9ef180e4c9 1-13
+.roadmap/notes/coconut-2026-12-19/coconut-audit-1.md
+  s_af20639fe91756::t_33ec9576fad9e3 1-43
+.roadmap/notes/coconut-2026-12-19/coconut-card-audit.md
+  s_af20639fe91756::t_8bbbfc864e1e97 1-630
+.roadmap/notes/coconut-2026-12-19/coconut-cards.txt
+  s_af20639fe91756::t_1544e9219d25ce 1-90
+.roadmap/notes/coconut-2026-12-19/coconut-engine-design.md
+  s_af20639fe91756::t_5bad6a7e930836 1-426
+.roadmap/notes/coconut-2026-12-19/coconut-research-official.md
+  s_af20639fe91756::t_d1fa362f09b61a 1-345
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1397ca82168d966ebbd1711135d867f97397f014",
+  "prompts": {},
+  "sessions": {
+    "s_af20639fe91756": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6ccc00ca-dea3-4f96-81eb-732366b77a25",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
