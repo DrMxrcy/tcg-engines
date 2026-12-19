@@ -11,11 +11,8 @@ import { resolveRevealInkwellEffect } from "../reveal-inkwell-effect";
  */
 function withRevealRecorder(ctx: PlayCardExecutionContext): unknown[][] {
   const calls: unknown[][] = [];
-  (ctx.framework.zones as unknown as Record<string, unknown>).reveal = (
-    cards: unknown,
-    visibleTo: unknown,
-  ) => {
-    calls.push([cards, visibleTo]);
+  (ctx.framework.zones as unknown as Record<string, unknown>).reveal = (...args: unknown[]) => {
+    calls.push(args);
   };
   return calls;
 }
@@ -39,7 +36,12 @@ describe("reveal-inkwell", () => {
         resolutionInput,
       );
 
-      expect(reveals).toEqual([[["ink1", "ink2"], visibility === "all" ? "all" : [PLAYER_ONE]]]);
+      // A public reveal expires (stateID + 4); the private look keeps its old call.
+      expect(reveals).toEqual([
+        visibility === "all"
+          ? [["ink1", "ink2"], "all", { stateID: 4 }]
+          : [["ink1", "ink2"], [PLAYER_ONE]],
+      ]);
       expect(resolutionInput.eventSnapshot?.revealedCardIds).toEqual(["ink1", "ink2"]);
       expect(resolutionInput.eventSnapshot?.lastEffectPerformed).toBe(true);
     });
