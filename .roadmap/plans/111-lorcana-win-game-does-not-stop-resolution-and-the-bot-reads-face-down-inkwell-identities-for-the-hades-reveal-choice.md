@@ -13,17 +13,17 @@ foundIn: 30
 
 ## 🔍 Symptom & Reproduction
 - **Observed:** Fable adversarial review of v0.2.0: nothing under runtime-moves checks gameEnded after win-game except pass-turn.ts:564, so later sequence steps or drained bag items still mutate state (Hades unaffected, last step). resolve.ts:320-334 reads definitions of hidden inkwell cards, ignoring informationPolicy. Distinct-name count uses raw definition.name, not getCardNameVariants (CR 5.2.6.1), duplicated in condition-evaluator.ts and resolve-policy-inventory.ts. Public reveal log carries no card ids (move-log-factory.ts:289-391).
-- **Expected:**
-- **Repro steps:**
+- **Expected:** Once win-game ends the game, no further sequence step or bag item mutates state in that move; the Hades bot policy uses only information the bot may see (or is documented as an oracle under informationPolicy); distinct names use the engine name helper.
+- **Repro steps:** Test: a sequence win-game then gain-lore leaves lore unchanged after the win; bot test: a hidden inkwell card is not read when informationPolicy forbids it.
 
 ## 🩺 Root Cause
-- **Culprit:**
-- **Why:**
+- **Culprit:** runtime-moves resolution has no gameEnded check after win-game (only pass-turn.ts:564, win-game-effect.ts:30); resolve.ts:320-334 reads hidden inkwell definitions; condition-evaluator.ts:275-287 and resolve-policy-inventory.ts:37-45 use raw definition.name.
+- **Why:** FEAT-30 put win-game last in Hades so the gap never showed.
 
 ## ✅ Acceptance
 - **Passes when:** the repro steps above no longer reproduce the symptom
 - **Passes when:** the regression test fails on the old code and passes on the fix
-- **Fails if:** <previously green test or adjacent behavior breaks>
+- **Fails if:** Hades card tests, concede/lore win paths, or bot behaviour for non-Hades choices change.
 
 ## 🛠️ Checklist
 - [ ] Step 1: Write a reproduction test
