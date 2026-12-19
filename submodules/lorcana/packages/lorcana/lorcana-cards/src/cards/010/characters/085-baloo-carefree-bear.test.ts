@@ -155,7 +155,7 @@ describe("Baloo - Carefree Bear", () => {
     });
   });
 
-  // CR 6.7.5: the active player performs their part first, then the others in turn order.
+  // CR 6.7.6: the active player performs their part first, then the others in turn order.
   it("mode 1: asks the active player to discard first when player two plays it", () => {
     const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
       {
