@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "0.3.0",
-  "nextId": 107,
+  "nextId": 113,
   "items": [
     {
       "id": 1,
@@ -946,6 +946,54 @@
       "type": "bug",
       "version": "0.3.0",
       "file": "plans/106-lorcana-reveal-window-expiry-ts-is-committed-executable-mode-100755.md"
+    },
+    {
+      "id": 107,
+      "slug": "lorcana-the-planner-slices-target-combinations-to-16-before-ordering-so-effects-with-more-than-16-combinations-3-of-6-2",
+      "title": "Lorcana: the planner slices target combinations to 16 before ordering, so effects with more than 16 combinations (3 of 6+, 2 of 7+) still never try the rest",
+      "type": "bug",
+      "version": "0.3.0",
+      "file": "plans/107-lorcana-the-planner-slices-target-combinations-to-16-before-ordering-so-effects-with-more-than-16-combinations-3-of-6-2.md"
+    },
+    {
+      "id": 108,
+      "slug": "lorcana-with-10-or-more-ready-items-and-the-first-one-unusable-the-exert-items-cost-search-hits-its-64-check-cap-and",
+      "title": "Lorcana: with 10 or more ready items and the first one unusable, the exert-items cost search hits its 64-check cap and still hides a legal play",
+      "type": "bug",
+      "version": "0.3.0",
+      "file": "plans/108-lorcana-with-10-or-more-ready-items-and-the-first-one-unusable-the-exert-items-cost-search-hits-its-64-check-cap-and.md"
+    },
+    {
+      "id": 109,
+      "slug": "lorcana-an-any-number-discard-treats-selection-state-already-on-the-input-as-the-first-discarder-s-answer-chosen-player",
+      "title": "Lorcana: an any-number discard treats selection state already on the input as the first discarder's answer (chosen-player discards, EACH_OPPONENT played with targets: [])",
+      "type": "bug",
+      "version": "0.3.0",
+      "file": "plans/109-lorcana-an-any-number-discard-treats-selection-state-already-on-the-input-as-the-first-discarder-s-answer-chosen-player.md"
+    },
+    {
+      "id": 110,
+      "slug": "lorcana-reveal-windows-follow-card-ids-after-the-card-leaves-the-revealed-zone-so-a-moved-card-stays-identifiable",
+      "title": "Lorcana: reveal windows follow card ids after the card leaves the revealed zone, so a moved card stays identifiable (Mirabel song put on deck, Hades inkwell card returned at random by Ink Geyser)",
+      "type": "bug",
+      "version": "0.3.0",
+      "file": "plans/110-lorcana-reveal-windows-follow-card-ids-after-the-card-leaves-the-revealed-zone-so-a-moved-card-stays-identifiable.md"
+    },
+    {
+      "id": 111,
+      "slug": "lorcana-win-game-does-not-stop-resolution-and-the-bot-reads-face-down-inkwell-identities-for-the-hades-reveal-choice",
+      "title": "Lorcana: win-game does not stop resolution, and the bot reads face-down inkwell identities for the Hades reveal choice",
+      "type": "bug",
+      "version": "0.3.0",
+      "file": "plans/111-lorcana-win-game-does-not-stop-resolution-and-the-bot-reads-face-down-inkwell-identities-for-the-hades-reveal-choice.md"
+    },
+    {
+      "id": 112,
+      "slug": "lorcana-replays-recorded-before-bug-95-bug-100-may-diverge-because-each-player-effects-now-consume-rng-and-bag-order",
+      "title": "Lorcana: replays recorded before BUG-95/BUG-100 may diverge because each-player effects now consume RNG and bag order active player first",
+      "type": "bug",
+      "version": "0.3.0",
+      "file": "plans/112-lorcana-replays-recorded-before-bug-95-bug-100-may-diverge-because-each-player-effects-now-consume-rng-and-bag-order.md"
     }
   ],
   "settings": {

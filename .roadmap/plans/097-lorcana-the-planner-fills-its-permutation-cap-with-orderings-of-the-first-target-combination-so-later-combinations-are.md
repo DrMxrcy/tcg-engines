@@ -6,7 +6,7 @@ version: 0.2.0
 status: done
 created: 2026-12-18
 foundIn: 77
-bugsFound: 105
+bugsFound: 105, 107
 ---
 
 # 🐛 Plan 97: Lorcana: the planner fills its permutation cap with orderings of the first target combination, so later combinations are never tried
