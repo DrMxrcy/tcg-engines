@@ -317,6 +317,21 @@ function buildOptionalResolutionPolicyMetadata(
     return count + (canCardBePutInInkwell(context, cardId) ? 0 : 1);
   }, 0);
   const sourceCardId = metadata?.sourceCardId ?? context.resolveCandidateSourceCardId(candidate);
+  const actorInkwellCards = (context.board.players[context.actorId]?.inkwell ?? []).flatMap(
+    (cardId) => {
+      const definition = context.getCardDefinition(String(cardId) as CardInstanceId);
+      return definition
+        ? [
+            {
+              cardType: definition.cardType,
+              classifications:
+                "classifications" in definition ? (definition.classifications ?? []) : [],
+              name: definition.name,
+            },
+          ]
+        : [];
+    },
+  );
 
   return {
     abilityIndex: metadata?.abilityIndex,
@@ -325,6 +340,7 @@ function buildOptionalResolutionPolicyMetadata(
     actorHandSize: actorHandCardIds.length,
     actorUninkableHandCount,
     allActorHandCardsUninkable: actorHandCardIds.length === actorUninkableHandCount,
+    actorInkwellCards,
     sourceCardId,
     sourceDefinitionId:
       metadata?.sourceDefinitionId ??
