@@ -1,0 +1,25 @@
+.roadmap/config.json
+  s_60bb03ef8df76b::t_ea3bf8c1c4b176 1198
+.roadmap/plans/107-lorcana-the-planner-slices-target-combinations-to-16-before-ordering-so-effects-with-more-than-16-combinations-3-of-6-2.md
+  s_60bb03ef8df76b::t_ff44723783bf09 6,25,27,31-36
+CHANGELOG.internal.md
+  s_60bb03ef8df76b::t_62fb6b59d7ab52 37
+ROADMAP.md
+  s_60bb03ef8df76b::t_7761188307cf6d 26,34
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "128f708e73729f8a00442e28b69c44c46f921eed",
+  "prompts": {},
+  "sessions": {
+    "s_60bb03ef8df76b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0e141780-ee52-44cd-acd4-3396d9a72e79",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
