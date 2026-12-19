@@ -17,7 +17,7 @@ created: 2026-12-19
 
 ## 🩺 Root Cause
 - **Culprit:** `submodules/lorcana/packages/lorcana/lorcana-types/src/decks/validate-deck.ts` LORCANA_FORMATS (hand-maintained set lists and ban ids).
-- **Why:** set lists and bans are updated by hand per set; set 14 and the November 2026 ban were never added. Step 1 must confirm the current Core sets and bans from an official Ravensburger source (ban announcement or Tournament Rules), not fan sites, and record it as a ruling.
+- **Why:** set lists and bans are updated by hand per set; set 14 and the November 2026 ban were never added. Step 1 must confirm the current Core sets and bans from an official Ravensburger source (start with "Update to Core Constructed Format and [Format Coconut]", 2026-11-03: https://disneylorcana.com/en/news/2026/11/update-to-core-constructed-format-and-format-coconut/, which the Coconut research quotes only for its Coconut ban) (ban announcement or Tournament Rules), not fan sites, and record it as a ruling.
 
 ## ✅ Acceptance
 - **Passes when:** the repro steps above no longer reproduce the symptom

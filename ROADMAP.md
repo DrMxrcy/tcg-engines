@@ -1,9 +1,7 @@
 # 🗺️ Roadmap: tcg-engines (illumineer.ink engine work)
 
 ## 💡 Idea Incubator
-- Replay public game logs through the engine as a rules regression corpus ([notes](.roadmap/notes/2026-12-19-replay-public-game-logs-through-the-engine-as-a-rules-regression-corpus.md))
-- Multiplayer: 3-4 player games (CR section 9) and their bot support in headless simulation ([notes](.roadmap/notes/2026-12-19-multiplayer-3-4-player-games-cr-section-9-and-their-bot-support-in-headless-simulation.md))
-- Cross-check engine rulings against a second independent engine's documented assumptions ([notes](.roadmap/notes/2026-12-19-cross-check-engine-rulings-against-a-second-independent-engine-s-documented-assumptions.md))
+- Replay public game logs through the engine to check rules conformance ([notes](.roadmap/notes/2026-12-19-replay-public-game-logs-through-the-engine-as-a-rules-regression-corpus.md))
 - Bot: information-set MCTS with determinization as an optional stronger policy for headless games and hints ([notes](.roadmap/notes/2026-12-19-bot-information-set-mcts-with-determinization-as-an-optional-stronger-policy-for-headless-games-and-hints.md))
 - Engine-owned session interface for the app: awaiting / view-for-seat / enumerate legal moves / submit / result, so the client stays thin (idea from bjorvack/lorcana-web) ([notes](.roadmap/notes/2026-12-19-engine-owned-session-interface-for-the-app-awaiting-view-for-seat-enumerate-legal-moves-submit-result-so-the-client.md))
 - Bot: cap free location moves per character per turn ([notes](.roadmap/notes/2026-12-17-bot-cap-free-location-moves-per-character-per-turn.md))
@@ -46,6 +44,7 @@
 - [ ] **#123 Promo: Oswald - Unpredictable Rabbit** `feature` — 0% ([plan](.roadmap/plans/123-promo-oswald-unpredictable-rabbit.md))
 - [ ] **#124 Lorcana: deck format definitions omit Hyperia City (set 14) and the current Core ban list** `bug` — 0% ([plan](.roadmap/plans/124-lorcana-deck-format-definitions-omit-hyperia-city-set-14-and-the-current-core-ban-list.md))
 - [ ] **#125 Lorcana: diff engine card text and names against Lorcast and LorcanaJSON** `chore` — 0% ([plan](.roadmap/plans/125-lorcana-diff-engine-card-text-and-names-against-lorcast-and-lorcanajson.md))
+- [ ] **#126 Cross-check engine rulings against a second independent engine's documented assumptions** `chore` — 0% ([plan](.roadmap/plans/126-cross-check-engine-rulings-against-a-second-independent-engine-s-documented-assumptions.md))
 
 ### [ ] v0.4.0 — 0%
 - [ ] **#117 Lorcana: game telemetry records lore and ink after each own turn and the turn lore reaches 20** `feature` — 0% ([plan](.roadmap/plans/117-lorcana-game-telemetry-records-lore-and-ink-after-each-own-turn-and-the-turn-lore-reaches-20.md))
