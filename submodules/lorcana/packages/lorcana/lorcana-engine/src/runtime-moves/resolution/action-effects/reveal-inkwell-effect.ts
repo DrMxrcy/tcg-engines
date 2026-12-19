@@ -6,6 +6,7 @@ import { createLorcanaGameLogEntry, createLorcanaLogMessage } from "../../../typ
 import { resolveTargetPlayerIds } from "./player-target-resolver";
 import { getEffectTargetSelectionInput } from "./selection-state";
 import { markLastEffectPerformed } from "./event-snapshot-utils";
+import { revealWindowExpiry } from "./reveal-window-expiry";
 
 export function isRevealInkwellEffect(effect: unknown): effect is RevealInkwellEffect {
   return (
@@ -45,8 +46,15 @@ export function resolveRevealInkwellEffect(
     }
 
     // A look is private to the owner; a printed "reveal" shows every player.
+    // The public reveal lasts while the effect resolves and in the state right
+    // after it (stateID-scoped, like the deck and hand reveals); without an
+    // expiry the face-down ink cards would stay visible to everyone.
     const isPublicReveal = effect.visibility === "all";
-    ctx.framework.zones.reveal(inkwellCards, isPublicReveal ? "all" : [playerId]);
+    if (isPublicReveal) {
+      ctx.framework.zones.reveal(inkwellCards, "all", revealWindowExpiry(ctx));
+    } else {
+      ctx.framework.zones.reveal(inkwellCards, [playerId]);
+    }
     markLastEffectPerformed(resolutionInput.eventSnapshot, true);
 
     // Expose the revealed inkwell cards to downstream steps (e.g. a follow-up
