@@ -19,5 +19,21 @@ Read with this folder's notes (`coconut-research-official.md`, `coconut-engine-d
 - BUG-124: `lorcana-types/src/decks/validate-deck.ts` format list stops at set 13 and has stale Core bans. Coconut legality (singleton, one 4-of via `associatedId`, its own ban list, set legality "all printed cards" per unofficial sources) would be a new `LorcanaFormat` there; the existing `cardCopyLimit` and `deckConstructionRules` hooks are the place.
 - The bot (`automation/planner.ts`) assumes one opponent in several spots (challenge target scoring, lore race). A multiplayer bot is part of scope (a) or (b), not free.
 
-## 5. Asks back to the engine roadmap
+## 5. Repos to look at (all checked 2026-12-19; read-only unless the license allows reuse)
+
+Coconut-specific, most useful first:
+- **XenoX/LorcaHub** (https://github.com/XenoX/LorcaHub, AGPL-3.0: read only, never copy into the MIT engine). Has a working Coconut deck validator with tests: `backend/src/services/deck/CoconutValidator.ts` + `.test.ts`, constants in `backend/src/constants/coconut.ts`, `backend/src/scripts/detectCoconutDecks.ts`, a Coconut deck migration (2026-12-04). Best reference for the deck-legality rules (singleton, the one 4-of, which cards may be the Coconut card).
+- **tkwidmer/lorcana-pro-tools** (https://github.com/tkwidmer/lorcana-pro-tools, no license: read only). `docs/agents/coconut.md`, `.claude/skills/add-coconut-card/SKILL.md` (Drive source, weekly waves, text revisions, duels.ink numbering, hardcoded-count traps), card images under `public/coconut-cards/`. Uses LorcanaJSON.
+- **funkmetalbass/lorcana-deck_design** (https://github.com/funkmetalbass/lorcana-deck_design, no license: read only). Coconut and pod simulation: `lorcana/coconut.py`, `lorcana/coconuts.json` (its Coconut card data), `lorcana/pod.py`, `lorcana/analysis/pod.py`, `lorcana/cli/multiplayer.py`; sample decks `my_decks/coconut_*.txt`, `test/decks/coconut-mine/`, `test/decks/coconut-sparring/`.
+- **LorcanaJSON/LorcanaJSON** (https://github.com/LorcanaJSON/LorcanaJSON, MIT; data at https://lorcanajson.org). Coconut generator and corrections: `OutputGeneration/FormatCoconutCardDataGenerator.py`, `util/FormatCoconutCard.py`, `OutputGeneration/data/outputDataCorrections/formatCoconutCorrections_en.json` (text fixes they apply), `OutputGeneration/data/historicData/formatCoconutHistoricData_en.json` (earlier Coconut wordings: the revision history the official notes' §1c is missing).
+
+General Lorcana, useful context for Coconut work:
+- **bjorvack/lorcana-deck-builder** (https://github.com/bjorvack/lorcana-deck-builder, no license). Deck-legality spec with copy-limit exceptions and text-driven deck rules (`openspec/changes/archive/2026-11-19-build-lorcana-deck-builder/specs/deck-rules/spec.md`). It vendors upstream's lorcana-cards package under `scripts/training/vendor/`, so its card data is our upstream's.
+- **bjorvack/lorcana-web** (https://github.com/bjorvack/lorcana-web, no license). Client for a private Rust engine; two-player only, but its engine facade (awaiting / viewFor / enumerate / submit) and CR 2.3.0 visibility rules are a clean model for seat views with 4 players.
+- **IcaroBichir/lorcana-mcp** (https://github.com/IcaroBichir/lorcana-mcp, MIT). `lorcana_mcp/gamelog.py` parses duels.ink game logs (two-player); a starting point if Coconut games are ever replayed from logs.
+- **AlexandreRivet/lorcana-tools** (https://github.com/AlexandreRivet/lorcana-tools, no license). duels.ink meta collector; only Core BO1/BO3 queues today, no Coconut queue data.
+
+Checked, nothing for Coconut: AlexPluch/lorcana-site, pfral/set-champ-finder, thenotoriousJeremy/bindarr, HuXu77/Lorai (its only "coconut" hit is the Consider the Coconut card), ngroover/lorcana, bertcafecito/disney-lorcana-datahub.
+
+## 6. Asks back to the engine roadmap
 - If the owner approves Coconut: hand back a prioritized list of plan titles (one concern each) with the official source for each rule, so they can be filed with `roadmap.py new` into a new version after v0.4.0.
