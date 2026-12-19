@@ -1,0 +1,3 @@
+# Replay public game logs through the engine as a rules regression corpus
+
+Human game logs copied from an online client (one event per line: plays, quests, challenges, banishes, lore) can be replayed against engine legality: each logged action should be legal and each logged result (lore, banish) should match. Divergences point at rules gaps. Needs: a log parser, a mapping from log names to engine card ids, and handling for hidden information (only public events). Internal only: inspired by third-party repos the owner shared on 2026-12-19 (private use approved; do not cite them in upstream PRs, public changelogs or app copy; no code copied — several have no license).
