@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "0.3.0",
-  "nextId": 127,
+  "nextId": 128,
   "items": [
     {
       "id": 1,
@@ -1130,6 +1130,16 @@
       "file": "plans/126-cross-check-engine-rulings-against-a-second-independent-engine-s-documented-assumptions.md",
       "note": "Rules interpretations from an independent engine are compared with ours; disagreements become settled rulings or bugs.",
       "audience": "internal"
+    },
+    {
+      "id": 127,
+      "slug": "move-hades-dark-usurper-out-of-folder-015-set15-before-the-real-set-15-into-the-inkdark-2027-02-12-lands",
+      "title": "Move Hades - Dark Usurper out of folder 015 / set15 before the real Set 15 (Into the Inkdark, 2027-02-12) lands",
+      "type": "chore",
+      "version": "0.3.0",
+      "file": "plans/127-move-hades-dark-usurper-out-of-folder-015-set15-before-the-real-set-15-into-the-inkdark-2027-02-12-lands.md",
+      "audience": "internal",
+      "note": "Hades sits in placeholder folder 015 with set id set15; the real Set 15 needs both. Move it to a promo folder and set id, keep its three printing ids, aux kv, printing metadata and identity-registry entries, and keep it illegal in every format."
     }
   ],
   "settings": {

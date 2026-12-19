@@ -46,6 +46,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 - (pending) Engine comments cite CR 2.3.0 numbering (6.7.6 active-first, 6.7.8.1 played-during-resolution).
 - (pending) Every engine card is compared with two card-data sources; text, name and stat mismatches are listed and routed.
 - (pending) Rules interpretations from an independent engine are compared with ours; disagreements become settled rulings or bugs.
+- (pending) Hades sits in placeholder folder 015 with set id set15; the real Set 15 needs both. Move it to a promo folder and set id, keep its three printing ids, aux kv, printing metadata and identity-registry entries, and keep it illegal in every format.
 
 ## v0.2.0 — 2026-12-19
 
