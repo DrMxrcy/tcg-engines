@@ -4669,6 +4669,143 @@ describe("automated actions", () => {
     });
   });
 
+  describe("damage-move resolution count past the ordering cap", () => {
+    // Synthetic: "Put 2 chosen opposing characters on the bottom in any order,
+    // then move 1 damage from chosen opposing character to chosen opposing
+    // character" over five candidates. Ten pairs of two orderings each pass the
+    // cap of 16; damage-move pairing then expands only the kept orderings.
+    function damageMoveResolutionOverflow(options: { ordered: boolean }) {
+      const source = createMockActionCard({
+        id: "damage-move-cap-source",
+        name: "Damage Move Cap Source",
+        cost: 5,
+        text: "Synthetic ordered put-on-bottom plus move-damage.",
+        abilities: [],
+      });
+      const targets = ["a", "b", "c", "d", "e"].map((letter) =>
+        createMockCharacter({
+          id: `damage-move-cap-target-${letter}`,
+          name: `Damage Move Cap Target ${letter}`,
+          cost: 2,
+          strength: 2,
+          willpower: 3,
+        }),
+      );
+      const engine = LorcanaMultiplayerTestEngine.createWithFixture(
+        { hand: [source], deck: 1 },
+        { play: targets.map((card) => ({ card, isDrying: false })), deck: 1 },
+      );
+      const sourceId = engine.asPlayerOne().getCard(source).id as CardInstanceId;
+      const targetIds = targets.map(
+        (card) => engine.asPlayerTwo().getCard(card).id as CardInstanceId,
+      );
+      const effect = {
+        // An unknown wrapper keeps both steps in the planning effect: a sequence
+        // would peel to its first step and hide the move-damage.
+        type: "synthetic-wrapper",
+        effects: [
+          {
+            type: "put-on-bottom",
+            ...(options.ordered ? { ordering: "player-choice", orderBy: "owner" } : {}),
+            target: {
+              selector: "chosen",
+              count: 2,
+              owner: "opponent",
+              zones: ["play"],
+              cardTypes: ["character"],
+            },
+          },
+          {
+            type: "move-damage",
+            amount: 1,
+            from: "CHOSEN_OPPOSING_CHARACTER",
+            to: "CHOSEN_OPPOSING_CHARACTER",
+          },
+        ],
+      } as unknown as Effect;
+
+      loadMutatedState(engine, (state) => {
+        state.ctx.priority.holder = PLAYER_ONE;
+        state.G.pendingEffects = [
+          {
+            id: "pending:damage-move-cap:1",
+            type: "action-effect",
+            kind: "target-selection",
+            sourceId,
+            sourceCardId: sourceId,
+            controllerId: PLAYER_ONE,
+            chooserId: PLAYER_TWO,
+            cardPlayed: getCardPlayedPayload({
+              playerId: PLAYER_ONE,
+              cardId: sourceId,
+              cardType: "action",
+            }),
+            effect,
+            resolutionInput: {},
+            selectionContext: {
+              origin: "pending-effect",
+              requestId: "pending:damage-move-cap:1",
+              kind: "target-selection",
+              sourceCardId: sourceId,
+              chooserId: PLAYER_TWO,
+              currentSelection: {},
+              submitField: "targets",
+              targetDsl: [],
+              cardCandidateIds: targetIds,
+              playerCandidateIds: [],
+              allowedZones: ["play"],
+              minSelections: 2,
+              maxSelections: 2,
+              ordered: options.ordered,
+              autoRejected: false,
+            },
+          } satisfies PendingActionEffect,
+        ];
+        setPendingActionChoice(state, "pending:damage-move-cap:1", PLAYER_TWO);
+      });
+
+      const result = enumerateAutomatedActionsWithAdapter({
+        actorId: PLAYER_TWO,
+        availableMoveIds: ["resolveEffect"],
+        board: engine.asPlayerTwo().getBoard(),
+        concede: () => createFailureResult("Concede should not be used", "UNEXPECTED_CONCEDE"),
+        createErrorResult: createFailureResult,
+        createNoopResult: createSuccessResult,
+        executeCandidate: () => createFailureResult("Execution should not be used", "UNEXPECTED"),
+        getDefinitionByInstanceId: (cardId: string) => getDefinitionByInstanceId(engine, cardId),
+        passTurn: () => createFailureResult("Pass should not be used", "UNEXPECTED_PASS"),
+        previewChallenge: () => null,
+        state: engine.asServer().getState() as LorcanaMatchState,
+        staticResources: engine.asServer().staticResources,
+        validateCandidate: () => ({ valid: true }),
+      });
+
+      return result.diagnostics.filter(
+        (diagnostic) =>
+          diagnostic.kind === "overflow-skip" &&
+          diagnostic.reason.includes("Resolution variants exceeded the search cap"),
+      );
+    }
+
+    it("flags the count as a lower bound when pairing expanded only the kept orderings", () => {
+      // 20 orderings are counted, 16 kept; pairing the kept ones yields 20
+      // source-destination pairs, past the cap. The 4 dropped orderings were
+      // never paired, so the count is a lower bound.
+      const overflow = damageMoveResolutionOverflow({ ordered: true });
+      expect(overflow).toHaveLength(1);
+      expect(overflow[0]).toMatchObject({ cap: 16, actual: 20 });
+      expect(overflow[0]!.reason).toContain("(count is a lower bound)");
+    });
+
+    it("keeps the count exact when no ordering was cut", () => {
+      // Unordered: all 10 pairs are kept and paired both ways, so 20 is exact.
+      const overflow = damageMoveResolutionOverflow({ ordered: false });
+      expect(overflow).toHaveLength(1);
+      expect(overflow[0]).toMatchObject({ cap: 16, actual: 20 });
+      expect(overflow[0]!.reason).not.toContain("lower bound");
+    });
+  });
+
   describe("countBoundedCombinations", () => {
     it("counts exactly below the saturation mark", () => {
       expect(countBoundedCombinations(5, 3, 3)).toBe(10);
