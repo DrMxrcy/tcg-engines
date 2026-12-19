@@ -25,11 +25,11 @@
 
 ### [x] v0.1.3 — 100% · 13 items · shipped 2026-12-18 ([history](CHANGELOG.internal.md))
 
-### [ ] v0.2.0 — 44%
+### [ ] v0.2.0 — 58%
 - [x] **#30 New promo-only cards: Hades - Dark Usurper (C3 28a/28b/29) and Oswald - Unpredictable Rabbit (D23 0) have no engine definition** `feature` — 100% ([plan](.roadmap/plans/030-new-promo-only-cards-hades-dark-usurper-c3-28a-28b-29-and-oswald-unpredictable-rabbit-d23-0-have-no-engine-definition.md))
 - [ ] **#75 Test the engine paths the app depends on that no suite runs (save/restore 2%, replay 5%, view filter 0%) and the 678 card files without active tests** `chore` — 0% ([plan](.roadmap/plans/075-test-the-engine-paths-the-app-depends-on-that-no-suite-runs-save-restore-2-replay-5-view-filter-0-and-the-678-card.md))
 - [ ] **#89 Follow-up: Track upstream intake of #236, #237 and #238 so the app can return its pin to an upstream commit — remaining steps** `chore` — 0% (+1 waiting) ([plan](.roadmap/plans/089-follow-up-track-upstream-intake-of-236-237-and-238-so-the-app-can-return-its-pin-to-an-upstream-commit-remaining-steps.md))
-- [ ] **#97 Lorcana: the planner fills its permutation cap with orderings of the first target combination, so later combinations are never tried** `bug` — 0% ([plan](.roadmap/plans/097-lorcana-the-planner-fills-its-permutation-cap-with-orderings-of-the-first-target-combination-so-later-combinations-are.md))
+- [x] **#97 Lorcana: the planner fills its permutation cap with orderings of the first target combination, so later combinations are never tried** `bug` — 100% ([plan](.roadmap/plans/097-lorcana-the-planner-fills-its-permutation-cap-with-orderings-of-the-first-target-combination-so-later-combinations-are.md))
 - [ ] **#98 Lorcana: getAvailableMoves checks only the first four ready items for the exert-items alternative cost, so a legal play can be hidden** `bug` — 0% ([plan](.roadmap/plans/098-lorcana-getavailablemoves-checks-only-the-first-four-ready-items-for-the-exert-items-alternative-cost-so-a-legal-play.md))
 - [ ] **#99 Lorcana: targetSelectionResolved is shared across players, so a multi-player zero-minimum discard would skip the second player** `bug` — 0% ([plan](.roadmap/plans/099-lorcana-targetselectionresolved-is-shared-across-players-so-a-multi-player-zero-minimum-discard-would-skip-the-second.md))
 - [x] **#100 Lorcana: draw, mill, gain-lore and lose-lore each-player switches still act in seat order instead of active player first (CR 6.7.5)** `bug` — 100% ([plan](.roadmap/plans/100-lorcana-draw-mill-gain-lore-and-lose-lore-each-player-switches-still-act-in-seat-order-instead-of-active-player-first.md))

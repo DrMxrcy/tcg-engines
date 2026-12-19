@@ -8,7 +8,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 - From the CHORE-26 / FEAT-25 promo audit (dlpromos.ink 2026-12-04). Not reprints: need rules text from an official source before any card script.
 
 ### 🐛 Fixed
-- (pending) Lorcana: the planner fills its permutation cap with orderings of the first target combination, so later combinations are never tried
+- Lorcana: the planner fills its permutation cap with orderings of the first target combination, so later combinations are never tried
 - (pending) Lorcana: getAvailableMoves checks only the first four ready items for the exert-items alternative cost, so a legal play can be hidden
 - (pending) Lorcana: targetSelectionResolved is shared across players, so a multi-player zero-minimum discard would skip the second player
 - Lorcana: draw, mill, gain-lore and lose-lore each-player switches still act in seat order instead of active player first (CR 6.7.5)
