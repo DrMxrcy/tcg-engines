@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "0.3.0",
-  "nextId": 137,
+  "nextId": 138,
   "items": [
     {
       "id": 1,
@@ -1228,6 +1228,14 @@
       "type": "bug",
       "version": "0.4.0",
       "file": "plans/136-lorcana-a-lethal-shift-through-a-play-card-effect-loses-its-own-play-trigger-and-damaged-exerted-play-observers-miss-a.md"
+    },
+    {
+      "id": 137,
+      "slug": "lorcana-under-the-sea-in-any-order-never-lets-the-card-s-owner-order-the-cards-put-on-the-bottom-cr-7-2-3",
+      "title": "Lorcana: Under the Sea \"in any order\" never lets the card's owner order the cards put on the bottom (CR 7.2.3)",
+      "type": "bug",
+      "version": "0.4.0",
+      "file": "plans/137-lorcana-under-the-sea-in-any-order-never-lets-the-card-s-owner-order-the-cards-put-on-the-bottom-cr-7-2-3.md"
     }
   ],
   "settings": {
@@ -1235,7 +1243,7 @@
     "gitTagOnRelease": false,
     "requireAcceptance": true
   },
-  "last_seen_sha": "e14e63ab934c30fa7dee8b54453869973fea698c",
+  "last_seen_sha": "2de90f3a330ce220d8081c4d2b5327a6b512fd70",
   "versionDates": {
     "0.1.1": "2026-12-12",
     "0.1.0": "2026-12-12",

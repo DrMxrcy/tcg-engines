@@ -23,7 +23,7 @@
 
 ### [x] v0.2.0 — 100% · 6 items · shipped 2026-12-19 ([history](CHANGELOG.internal.md))
 
-### [ ] v0.3.0 — 66%
+### [ ] v0.3.0 — 70%
 - [x] **#124 Lorcana: deck format definitions omit Hyperia City (set 14) and the current Core ban list** `bug` — 100% ([plan](.roadmap/plans/124-lorcana-deck-format-definitions-omit-hyperia-city-set-14-and-the-current-core-ban-list.md))
 - [ ] **#75 Test the engine paths the app depends on that no suite runs (save/restore 2%, replay 5%, view filter 0%) and the 678 card files without active tests** `chore` — 0% ([plan](.roadmap/plans/075-test-the-engine-paths-the-app-depends-on-that-no-suite-runs-save-restore-2-replay-5-view-filter-0-and-the-678-card.md))
 - [x] **#102 Lorcana: no test covers per-player gain-lore replacement or that a blocked player does not consume it; base-0 gain-lore now returns before the replacement runs** `bug` — 100% ([plan](.roadmap/plans/102-lorcana-no-test-covers-per-player-gain-lore-replacement-or-that-a-blocked-player-does-not-consume-it-base-0-gain-lore.md))
@@ -44,7 +44,7 @@
 - [x] **#122 Lorcana: the bot can still loop a character between two different free locations to the action limit (BUG-73 gap)** `bug` — 100% ([plan](.roadmap/plans/122-lorcana-the-bot-can-still-loop-a-character-between-two-different-free-locations-to-the-action-limit-bug-73-gap.md))
 - [ ] **#123 Promo: Oswald - Unpredictable Rabbit** `feature` — 67% ([plan](.roadmap/plans/123-promo-oswald-unpredictable-rabbit.md))
 - [x] **#125 Lorcana: diff engine card text and names against Lorcast and LorcanaJSON** `chore` — 100% ([plan](.roadmap/plans/125-lorcana-diff-engine-card-text-and-names-against-lorcast-and-lorcanajson.md))
-- [ ] **#126 Cross-check engine rulings against a second independent engine's documented assumptions** `chore` — 0% ([plan](.roadmap/plans/126-cross-check-engine-rulings-against-a-second-independent-engine-s-documented-assumptions.md))
+- [x] **#126 Cross-check engine rulings against a second independent engine's documented assumptions** `chore` — 100% ([plan](.roadmap/plans/126-cross-check-engine-rulings-against-a-second-independent-engine-s-documented-assumptions.md))
 - [x] **#127 Move Hades - Dark Usurper out of folder 015 / set15 before the real Set 15 (Into the Inkdark, 2027-02-12) lands** `chore` — 100% ([plan](.roadmap/plans/127-move-hades-dark-usurper-out-of-folder-015-set15-before-the-real-set-15-into-the-inkdark-2027-02-12-lands.md))
 - [ ] **#132 Lorcana: Maximus - Relentless Pursuer (set1-011) has Rush it does not print** `bug` — 0% ([plan](.roadmap/plans/132-lorcana-maximus-relentless-pursuer-set1-011-has-rush-it-does-not-print.md))
 - [ ] **#133 Lorcana: five printed-Alert cards have no Alert keyword ability (set10-142, set11-142, set11-180, set12-143, set12-178)** `bug` — 0% ([plan](.roadmap/plans/133-lorcana-five-printed-alert-cards-have-no-alert-keyword-ability-set10-142-set11-142-set11-180-set12-143-set12-178.md))
@@ -61,6 +61,7 @@
 - [ ] **#131 Lorcana: an EACH_OPPONENT any-number discard never prompts the second opponent in a 3-player game** `bug` — 0% ([plan](.roadmap/plans/131-lorcana-an-each-opponent-any-number-discard-never-prompts-the-second-opponent-in-a-3-player-game.md))
 - [ ] **#135 Lorcana: card text glitches with correct effects (Q3Y, dzp, tI0, c7R, rjK, lTK, QI3, wWW)** `bug` — 0% ([plan](.roadmap/plans/135-lorcana-card-text-glitches-with-correct-effects-q3y-dzp-ti0-c7r-rjk-ltk-qi3-www.md))
 - [ ] **#136 Lorcana: a lethal Shift through a play-card effect loses its own play trigger, and damaged/exerted play observers miss a lethal entrant** `bug` — 0% ([plan](.roadmap/plans/136-lorcana-a-lethal-shift-through-a-play-card-effect-loses-its-own-play-trigger-and-damaged-exerted-play-observers-miss-a.md))
+- [ ] **#137 Lorcana: Under the Sea "in any order" never lets the card's owner order the cards put on the bottom (CR 7.2.3)** `bug` — 0% ([plan](.roadmap/plans/137-lorcana-under-the-sea-in-any-order-never-lets-the-card-s-owner-order-the-cards-put-on-the-bottom-cr-7-2-3.md))
 
 ### [ ] v1.0.0 — 0%
 - [ ] **#89 Follow-up: Track upstream intake of #236, #237 and #238 so the app can return its pin to an upstream commit — remaining steps** `chore` — 0% (+1 waiting) ([plan](.roadmap/plans/089-follow-up-track-upstream-intake-of-236-237-and-238-so-the-app-can-return-its-pin-to-an-upstream-commit-remaining-steps.md))
