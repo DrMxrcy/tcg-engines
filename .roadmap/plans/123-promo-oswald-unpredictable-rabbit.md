@@ -3,7 +3,7 @@ id: 123
 title: Promo: Oswald - Unpredictable Rabbit
 type: feature
 version: 0.3.0
-status: active
+status: done
 created: 2026-12-19
 ---
 
@@ -34,7 +34,8 @@ created: 2026-12-19
   > evidence: promo folder (shared with Hades), printing promo-d23-000, short id oWr (unique, case-insensitive), aux kv + printing metadata + identity registry like Hades; data source ruling recorded (2026-12-19)
 - [x] Step 2: Test first (play, ink, once-per-turn, cost 5+ action filter, draw and lore, opponent's turn) -> target: d23-000-oswald-unpredictable-rabbit.test.ts
   > evidence: d23-000 test (15 tests: play 1 ink, not inkable, once per turn, cost 5+ action filter in moves/automation, draw 1 + 1 lore, rejects cost 4 / non-action, nothing offered without eligible action, not on opponent turn, illegal every format); engine reverted: 3 fail (2026-12-19)
-- [ ] Step 3: Definition and i18n; focused test, check-types, card suite against the baseline -> target: d23-000-oswald-unpredictable-rabbit.ts
+- [x] Step 3: Definition and i18n; focused test, check-types, card suite against the baseline -> target: d23-000-oswald-unpredictable-rabbit.ts
+  > evidence: ink/app stack 663d7c719 (on 773a9fbf8, Hades+Oswald in one promo folder): promo tests 211 pass, check-types 3 pkgs 0; combined gate 875ef2825: engine 1607 pass 1 fail, cards 11053 pass 7 fail, 0 new; repro 0 regression; fuzz 1200/1200 winners (2026-12-19)
 
 ## ⚖️ Rulings
 
