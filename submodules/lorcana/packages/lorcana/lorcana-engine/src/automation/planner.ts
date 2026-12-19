@@ -898,26 +898,50 @@ function countOrderings(length: number): number {
   return count;
 }
 
-function countBoundedCombinations(size: number, minLength: number, maxLength: number): number {
+function greatestCommonDivisor(a: number, b: number): number {
+  let x = a;
+  let y = b;
+  while (y !== 0) {
+    [x, y] = [y, x % y];
+  }
+  return x;
+}
+
+/**
+ * Number of combinations of minLength..maxLength items out of size. Saturates at
+ * COUNT_SATURATED and stays there: a saturated count is a lower bound, never divided
+ * back below the saturation mark. Exported for tests.
+ */
+export function countBoundedCombinations(
+  size: number,
+  minLength: number,
+  maxLength: number,
+): number {
   const boundedMin = Math.max(0, minLength);
   const boundedMax = Math.min(Math.max(boundedMin, maxLength), size);
   let total = 0;
   for (let length = boundedMin; length <= boundedMax; length += 1) {
+    // C(size - length + step, step) for step = 1..length: each value is an integer and
+    // the sequence only grows, so once one saturates, C(size, length) is past it too.
+    // Dividing by the common factor first keeps every step exact below the saturation mark.
     let choose = 1;
     for (let step = 1; step <= length; step += 1) {
-      choose = Math.floor(saturatingMultiply(choose, size - length + step) / step);
+      const divisor = greatestCommonDivisor(choose, step);
+      choose = saturatingMultiply(choose / divisor, (size - length + step) / (step / divisor));
+      if (choose >= COUNT_SATURATED) {
+        return COUNT_SATURATED;
+      }
     }
     total = Math.min(COUNT_SATURATED, total + choose);
+    if (total >= COUNT_SATURATED) {
+      return COUNT_SATURATED;
+    }
   }
   return total;
 }
 
 function noteLowerBound(reason: string, count: number, lowerBound = false): string {
   return lowerBound || count >= COUNT_SATURATED ? `${reason} (count is a lower bound)` : reason;
-}
-
-function countProduct(groups: readonly (readonly unknown[])[]): number {
-  return groups.reduce((total, group) => saturatingMultiply(total, group.length), 1);
 }
 
 function cartesianProduct<T>(
@@ -1278,26 +1302,14 @@ function buildTargetVariants(args: {
     }
 
     const minSelections = selectionContext.minSelections;
-    const { combinations, overflow } = enumerateBoundedCombinations(
+    // Every combination of the capped pool is enumerated, so the search-cap diagnostic
+    // below reports an exact count.
+    const { combinations } = enumerateBoundedCombinations(
       pool,
       minSelections,
       Math.max(minSelections, selectionContext.maxSelections),
-      Number.MAX_SAFE_INTEGER,
+      Number.POSITIVE_INFINITY,
     );
-    if (overflow) {
-      diagnostics.push({
-        kind: "overflow-skip",
-        family,
-        reason: "Target combinations exceeded the enumeration cap; some variants will be dropped",
-        cap: searchCaps.targetCombinationsPerFamily,
-        actual: countBoundedCombinations(
-          pool.length,
-          minSelections,
-          Math.max(minSelections, selectionContext.maxSelections),
-        ),
-        sourceCardId,
-      });
-    }
 
     const prioritizedCombinations = prioritizeTargetVariants({
       effect,
@@ -1380,27 +1392,14 @@ function buildTargetVariants(args: {
     analysis.minSelections,
     analysis.allowsDeferredResolutionWithoutInitialSelection ? 0 : 1,
   );
-  const { combinations, overflow } = enumerateBoundedCombinations(
+  // Every combination of the capped pool is enumerated, so the search-cap diagnostic
+  // below reports an exact count.
+  const { combinations } = enumerateBoundedCombinations(
     pool,
     minSelections,
     Math.max(minSelections, analysis.maxSelections),
-    Number.MAX_SAFE_INTEGER,
+    Number.POSITIVE_INFINITY,
   );
-  if (overflow) {
-    diagnostics.push({
-      kind: "overflow-skip",
-      family,
-      reason:
-        "Target combinations exceeded the enumeration cap; keeping the highest-priority variants",
-      cap: searchCaps.targetCombinationsPerFamily,
-      actual: countBoundedCombinations(
-        pool.length,
-        minSelections,
-        Math.max(minSelections, analysis.maxSelections),
-      ),
-      sourceCardId,
-    });
-  }
   const prioritizedCombinations = prioritizeTargetVariants({
     effect,
     family,
@@ -1522,10 +1521,13 @@ function expandOrderedTargetVariants(args: {
   diagnostics.push({
     kind: "overflow-skip",
     family,
-    reason:
-      orderingCount >= COUNT_SATURATED
-        ? "Ordered target permutations exceed the configured automation search cap (count is a lower bound); keeping the first permutations of each combination in turn"
-        : "Ordered target permutations exceed the configured automation search cap; keeping the first permutations of each combination in turn",
+    // The target variants arrive already bounded by the cap, so a full set of variants
+    // may hide more combinations, and their orderings are not counted.
+    reason: noteLowerBound(
+      "Ordered target permutations exceed the configured automation search cap; keeping the first permutations of each combination in turn",
+      orderingCount,
+      targetVariants.length >= cap,
+    ),
     cap,
     actual: orderingCount,
     sourceCardId,

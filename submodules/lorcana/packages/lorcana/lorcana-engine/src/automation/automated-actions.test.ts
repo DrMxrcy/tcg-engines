@@ -39,7 +39,11 @@ import {
   challengeOnlyTestAutomatedActionStrategy,
   questOnlyTestAutomatedActionStrategy,
 } from "./forced-family-strategy";
-import { enumerateAutomatedActionsWithAdapter, takeAutomatedActionWithAdapter } from "./planner";
+import {
+  countBoundedCombinations,
+  enumerateAutomatedActionsWithAdapter,
+  takeAutomatedActionWithAdapter,
+} from "./planner";
 
 function createMockActionCard(params: {
   id: string;
@@ -4293,7 +4297,7 @@ describe("automated actions", () => {
   describe("ordered target permutations past the search cap", () => {
     // "Put 3 chosen opposing characters on the bottom in any order" over five
     // candidates: ten combinations of six orderings each, past the cap of 16.
-    function createOrderedBottomFixture(options: { optional: boolean }) {
+    function createOrderedBottomFixture(options: { optional: boolean; candidates?: number }) {
       const source = createMockActionCard({
         id: "ordered-cap-source",
         name: "Ordered Cap Source",
@@ -4301,7 +4305,8 @@ describe("automated actions", () => {
         text: "Put 3 chosen opposing characters on the bottom of their players' decks in any order.",
         abilities: [],
       });
-      const targets = ["a", "b", "c", "d", "e"].map((letter) =>
+      const letters = ["a", "b", "c", "d", "e", "f", "g", "h"].slice(0, options.candidates ?? 5);
+      const targets = letters.map((letter) =>
         createMockCharacter({
           id: `ordered-cap-target-${letter}`,
           name: `Ordered Cap Target ${letter}`,
@@ -4474,6 +4479,46 @@ describe("automated actions", () => {
       expect(overflow).toHaveLength(1);
       // 10 combinations x 3! orderings.
       expect(overflow[0]).toMatchObject({ cap: 16, actual: 60 });
+    });
+
+    it("flags the ordering count as a lower bound only when the combinations were capped", () => {
+      const orderedOverflow = (candidates: number) => {
+        const { enumerate } = createOrderedBottomFixture({ optional: false, candidates });
+        return enumerate().diagnostics.filter(
+          (diagnostic) =>
+            diagnostic.kind === "overflow-skip" &&
+            diagnostic.reason.includes("Ordered target permutations"),
+        );
+      };
+
+      // Eight candidates: 56 combinations, capped to 16 before ordering, so the
+      // 16 x 3! orderings counted are a lower bound of the real 56 x 3!.
+      const capped = orderedOverflow(8);
+      expect(capped).toHaveLength(1);
+      expect(capped[0]).toMatchObject({ cap: 16, actual: 96 });
+      expect(capped[0]!.reason).toContain("(count is a lower bound)");
+
+      // Five candidates: all 10 combinations are kept, so 60 is exact.
+      const exact = orderedOverflow(5);
+      expect(exact).toHaveLength(1);
+      expect(exact[0]).toMatchObject({ cap: 16, actual: 60 });
+      expect(exact[0]!.reason).not.toContain("lower bound");
+    });
+  });
+
+  describe("countBoundedCombinations", () => {
+    it("counts exactly below the saturation mark", () => {
+      expect(countBoundedCombinations(5, 3, 3)).toBe(10);
+      expect(countBoundedCombinations(8, 3, 3)).toBe(56);
+      expect(countBoundedCombinations(8, 0, 8)).toBe(256);
+      // Near the mark: the naive running product passes it before dividing back.
+      expect(countBoundedCombinations(56, 28, 28)).toBe(7_648_690_600_760_440);
+    });
+
+    it("stays saturated once a count saturates", () => {
+      expect(countBoundedCombinations(80, 40, 40)).toBe(Number.MAX_SAFE_INTEGER);
+      expect(countBoundedCombinations(60, 1, 60)).toBe(Number.MAX_SAFE_INTEGER);
+      expect(countBoundedCombinations(200, 100, 100)).toBe(Number.MAX_SAFE_INTEGER);
     });
   });
 
