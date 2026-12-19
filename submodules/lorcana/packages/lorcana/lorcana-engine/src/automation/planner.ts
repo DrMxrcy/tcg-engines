@@ -882,6 +882,28 @@ function noteLowerBound(reason: string, count: number, lowerBound = false): stri
   return lowerBound || count >= COUNT_SATURATED ? `${reason} (count is a lower bound)` : reason;
 }
 
+/**
+ * How many target combinations one selection keeps before ordering and validation.
+ * Enough for every combination of any single size out of the capped pool,
+ * C(targetPool, floor(targetPool / 2)) (70 for the default pool of 8), so a fixed-count
+ * choice ("choose 3 of 6", 20 combinations) is never cut and a validator that accepts
+ * only a late combination still gets it. Never below targetCombinationsPerFamily and
+ * never above targetCombinationsPerFamily x targetPool (128 by default), so a large
+ * configured pool stays bounded. A range ("up to N") past the budget keeps its
+ * highest-priority combinations.
+ */
+function getTargetCombinationBudget(searchCaps: AutomatedActionSearchCaps): number {
+  const pool = Math.max(0, searchCaps.targetPool);
+  const half = Math.floor(pool / 2);
+  return Math.max(
+    searchCaps.targetCombinationsPerFamily,
+    Math.min(
+      countBoundedCombinations(pool, half, half),
+      saturatingMultiply(searchCaps.targetCombinationsPerFamily, Math.max(1, pool)),
+    ),
+  );
+}
+
 function cartesianProduct<T>(
   groups: readonly T[][],
   cap: number,
@@ -1191,7 +1213,7 @@ function buildTargetVariants(args: {
   family: AutomatedActionCandidate["family"];
   sourceCardId: CardInstanceId;
   searchCaps: AutomatedActionSearchCaps;
-}): AutomatedActionTargetId[][] | null {
+}): { combinationsCapped: boolean; variants: AutomatedActionTargetId[][] } | null {
   const {
     adapter,
     analysisPlayerId,
@@ -1203,15 +1225,20 @@ function buildTargetVariants(args: {
     sourceCardId,
     searchCaps,
   } = args;
+  const uncapped = (variants: AutomatedActionTargetId[][]) => ({
+    combinationsCapped: false,
+    variants,
+  });
+  const combinationBudget = getTargetCombinationBudget(searchCaps);
   if ((baseTargets?.length ?? 0) > 0) {
-    return [[...(baseTargets ?? [])]];
+    return uncapped([[...(baseTargets ?? [])]]);
   }
   if (!effect) {
-    return [[]];
+    return uncapped([[]]);
   }
 
   if (selectionContext?.kind === "choice-selection") {
-    return [[]];
+    return uncapped([[]]);
   }
 
   if (
@@ -1268,24 +1295,25 @@ function buildTargetVariants(args: {
       sourceCardId,
       targetVariants: combinations,
     });
-    if (prioritizedCombinations.length > searchCaps.targetCombinationsPerFamily) {
+    const combinationsCapped = prioritizedCombinations.length > combinationBudget;
+    if (combinationsCapped) {
       diagnostics.push({
         kind: "overflow-skip",
         family,
         reason:
           "Target combinations exceeded the search cap; keeping the highest-priority variants",
-        cap: searchCaps.targetCombinationsPerFamily,
+        cap: combinationBudget,
         actual: prioritizedCombinations.length,
         sourceCardId,
       });
     }
-    const boundedCombinations = prioritizedCombinations.slice(
-      0,
-      searchCaps.targetCombinationsPerFamily,
-    );
+    const boundedCombinations = prioritizedCombinations.slice(0, combinationBudget);
 
     if (pool.length === 0 || boundedCombinations.length > 0) {
-      return boundedCombinations.length > 0 ? boundedCombinations : [[]];
+      return {
+        combinationsCapped,
+        variants: boundedCombinations.length > 0 ? boundedCombinations : [[]],
+      };
     }
   }
 
@@ -1297,7 +1325,7 @@ function buildTargetVariants(args: {
     sourceCardId,
   );
   if (!analysis.requiresExplicitSelection) {
-    return [[]];
+    return uncapped([[]]);
   }
 
   const rawPool = [
@@ -1311,7 +1339,7 @@ function buildTargetVariants(args: {
     if (family === "playCard" || family === "activateAbility") {
       return null;
     }
-    return [[]];
+    return uncapped([[]]);
   }
   const priorityContext = buildTargetPriorityContext({
     adapter,
@@ -1357,26 +1385,24 @@ function buildTargetVariants(args: {
     sourceCardId,
     targetVariants: combinations,
   });
-  if (prioritizedCombinations.length > searchCaps.targetCombinationsPerFamily) {
+  const combinationsCapped = prioritizedCombinations.length > combinationBudget;
+  if (combinationsCapped) {
     diagnostics.push({
       kind: "overflow-skip",
       family,
       reason: "Target combinations exceeded the search cap; keeping the highest-priority variants",
-      cap: searchCaps.targetCombinationsPerFamily,
+      cap: combinationBudget,
       actual: prioritizedCombinations.length,
       sourceCardId,
     });
   }
-  const boundedCombinations = prioritizedCombinations.slice(
-    0,
-    searchCaps.targetCombinationsPerFamily,
-  );
+  const boundedCombinations = prioritizedCombinations.slice(0, combinationBudget);
 
   // Pool has cards but fewer than minSelections (e.g. move-damage needs 2 targets but only 1 char exists).
   // Return [[]] so the parent optional-wrapping logic can generate a "decline" variant instead of producing
   // zero candidates and causing the AI to freeze.
   if (analysis.requiresExplicitSelection && boundedCombinations.length === 0) {
-    return [[]];
+    return uncapped([[]]);
   }
 
   if (
@@ -1386,7 +1412,7 @@ function buildTargetVariants(args: {
     boundedCombinations.unshift([]);
   }
 
-  return boundedCombinations;
+  return { combinationsCapped, variants: boundedCombinations };
 }
 
 function effectTreeHasMoveDamage(node: unknown, depth = 0): boolean {
@@ -1475,6 +1501,7 @@ function expandOrderedTargetVariants(args: {
   effectId?: string;
   family: AutomatedActionCandidate["family"];
   bagId?: string;
+  combinationsCapped: boolean;
   searchCaps: AutomatedActionSearchCaps;
   sourceCardId: CardInstanceId;
   targetVariants: AutomatedActionTargetId[][];
@@ -1486,6 +1513,7 @@ function expandOrderedTargetVariants(args: {
     effectId,
     family,
     bagId,
+    combinationsCapped,
     searchCaps,
     sourceCardId,
     targetVariants,
@@ -1495,7 +1523,10 @@ function expandOrderedTargetVariants(args: {
     adapter,
     analysisPlayerId,
   });
-  const cap = searchCaps.targetCombinationsPerFamily;
+  // Room for at least one ordering of every combination: more combinations than
+  // the per-family cap come from the larger combination budget, and each still
+  // gets its first ordering. At most getTargetCombinationBudget (+1 deferred empty).
+  const cap = Math.max(searchCaps.targetCombinationsPerFamily, targetVariants.length);
 
   // Every ordering of one combination in priority order, produced on demand.
   function* orderingsOf(
@@ -1550,12 +1581,12 @@ function expandOrderedTargetVariants(args: {
   diagnostics.push({
     kind: "overflow-skip",
     family,
-    // The target variants arrive already bounded by the cap, so a full set of variants
-    // may hide more combinations, and their orderings are not counted.
+    // When buildTargetVariants cut the combinations to its budget, the dropped
+    // combinations' orderings are not counted.
     reason: noteLowerBound(
       "Ordered target permutations exceed the configured automation search cap; keeping the first permutations of each combination in turn",
       orderingCount,
-      targetVariants.length >= cap,
+      combinationsCapped,
     ),
     cap,
     actual: orderingCount,
@@ -1696,7 +1727,7 @@ function buildResolutionVariants(args: {
     return null;
   }
 
-  const targetVariants = buildTargetVariants({
+  const targetPlan = buildTargetVariants({
     adapter,
     analysisPlayerId,
     baseTargets: baseResolutionInput?.targets,
@@ -1707,9 +1738,10 @@ function buildResolutionVariants(args: {
     sourceCardId,
     searchCaps,
   });
-  if (!targetVariants) {
+  if (!targetPlan) {
     return null;
   }
+  const { combinationsCapped, variants: targetVariants } = targetPlan;
   const orderedTargetPlan = shape.requiresOrderedTargets
     ? expandOrderedTargetVariants({
         adapter,
@@ -1718,6 +1750,7 @@ function buildResolutionVariants(args: {
         effectId,
         family,
         bagId,
+        combinationsCapped,
         searchCaps,
         sourceCardId,
         targetVariants,
@@ -1778,11 +1811,13 @@ function buildResolutionVariants(args: {
         ? [false, true]
         : [undefined];
 
-  // The product is bounded by construction: at most the cap of ordered variants
-  // times every other group. Reserving the optional branch's room here keeps a
-  // may-effect's decline (and accept) alive when the ordered variants fill the cap.
+  // The product is bounded by construction: at most the target variants (the
+  // per-family cap, or every kept combination when there are more, up to
+  // getTargetCombinationBudget) times every other group. Reserving the optional
+  // branch's room here keeps a may-effect's decline (and accept) alive when the
+  // target variants fill the cap. This bounds validateCandidate calls per entry.
   const resolutionCap =
-    searchCaps.targetCombinationsPerFamily *
+    Math.max(searchCaps.targetCombinationsPerFamily, orderedTargetVariants.length) *
     Math.max(1, choiceValues.length) *
     Math.max(1, namedCardValues.length) *
     Math.max(1, optionalValues.length);
@@ -1810,12 +1845,12 @@ function buildResolutionVariants(args: {
     diagnostics.push({
       kind: "overflow-skip",
       family,
-      // The target variants arrive already bounded by the cap, so a full group
-      // may hide more.
+      // When buildTargetVariants cut the combinations to its budget, the dropped
+      // ones are not counted.
       reason: noteLowerBound(
         "Resolution variants exceeded the search cap; keeping the first combinations",
         resolutionCount,
-        targetVariants.length >= searchCaps.targetCombinationsPerFamily || damageMovePairsUncounted,
+        combinationsCapped || damageMovePairsUncounted,
       ),
       cap: resolutionCap,
       actual: resolutionCount,
