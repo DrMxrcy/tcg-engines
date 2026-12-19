@@ -1,7 +1,9 @@
 import { describe, expect, it } from "bun:test";
-import type { CharacterCard } from "@tcg/lorcana-types";
+import type { CharacterCard, LorcanaSetCode } from "@tcg/lorcana-types";
+import { LORCANA_FORMATS, validateDeckForFormat } from "@tcg/lorcana-types";
 import { LorcanaMultiplayerTestEngine, PLAYER_ONE } from "@tcg/lorcana-engine/testing";
-import { cardsAuxKv } from "../../../data";
+import { cardsAuxKv, resolveLorcanaStableIdentity } from "../../../data";
+import printingMetadata from "../../../data/cards.aux.printing-metadata.json";
 import { hydrosIceTitan } from "../../003/characters/039-hydros-ice-titan";
 import { stratosTornadoTitan } from "../../003/characters/055-stratos-tornado-titan";
 import { hadesHotheadedRuler } from "../../003/characters/174-hades-hotheaded-ruler";
@@ -66,6 +68,40 @@ describe("Hades - Dark Usurper (C3 #28a, #28b, #29)", () => {
     }
   });
 
+  it("resolves the short id and every printing id to a current stable identity", () => {
+    for (const id of [hades.id, ...hades.printings.map((printing) => printing.id)]) {
+      expect(resolveLorcanaStableIdentity(id)).toMatchObject({
+        kind: "current",
+        shortId: hades.id,
+        canonicalId: hades.canonicalId,
+      });
+    }
+  });
+
+  it("is not legal in any constructed format (promo-only, no base set)", () => {
+    const metadata = printingMetadata as Record<string, { setRotationState?: string }>;
+    const rotationStates = hades.printings.map(
+      (printing) => metadata[printing.id]?.setRotationState ?? "",
+    );
+    expect(rotationStates).toEqual(["None", "None", "None"]);
+
+    const lookup = (id: string) =>
+      id === hades.id
+        ? {
+            canonicalId: hades.canonicalId,
+            fullName: "Hades - Dark Usurper",
+            // "set15" is not a LorcanaSetCode, like the deck-builder lookup maps it.
+            sets: [] as LorcanaSetCode[],
+            inkTypes: ["sapphire"],
+            rotationStates,
+          }
+        : undefined;
+    for (const format of Object.values(LORCANA_FORMATS)) {
+      const result = validateDeckForFormat([{ cardId: hades.id, quantity: 4 }], lookup, format);
+      expect(result.rules.find((rule) => rule.kind === "CARD_SET")?.passed).toBe(false);
+    }
+  });
+
   describe("ABOVE THE RULES", () => {
     it("wins the game when the revealed inkwell holds 5 Titan characters with different names", () => {
       const testEngine = questWithInkwell(fiveTitans, true);
@@ -110,12 +146,43 @@ describe("Hades - Dark Usurper (C3 #28a, #28b, #29)", () => {
       const inkwellIds = testEngine.getCardInstanceIdsInZone("inkwell", PLAYER_ONE);
       const windows = testEngine.getAuthoritativeState().ctx.zones.reveals.active;
 
-      expect(
-        windows.some(
-          (window) =>
-            window.visibleTo === "all" && inkwellIds.every((id) => window.cardIDs.includes(id)),
-        ),
-      ).toBe(true);
+      const reveal = windows.find(
+        (window) =>
+          window.visibleTo === "all" && inkwellIds.every((id) => window.cardIDs.includes(id)),
+      );
+      expect(reveal).toBeDefined();
+      // The public reveal closes once the effect is over.
+      expect(typeof reveal?.expiresAtStateID).toBe("number");
+
+      expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerTwo().passTurn()).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+      const stillRevealed = testEngine
+        .getAuthoritativeState()
+        .ctx.zones.reveals.active.some((window) =>
+          inkwellIds.some((id) => window.cardIDs.includes(id)),
+        );
+      expect(stillRevealed).toBe(false);
+    });
+
+    it("bot reveals only when it wins (5 Titan names), not with 4", () => {
+      for (const [inkwell, wins] of [
+        [fiveTitans, true],
+        [[...fiveTitans.slice(0, 4), hadesHotheadedRuler], false],
+      ] as const) {
+        const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+          { play: [{ card: hades }], inkwell: [...inkwell], deck: 5 },
+          { deck: 5 },
+        );
+        expect(testEngine.asPlayerOne().quest(hades)).toBeSuccessfulCommand();
+
+        const result = testEngine.asServer().takeAutomatedActionForCurrentActor();
+
+        expect(result.selectedCandidate).toMatchObject({ resolveOptional: wins });
+        expect(result.finalResult.success).toBe(true);
+        expect(testEngine.getAuthoritativeState().ctx.status.gameEnded === true).toBe(wins);
+        expect(inkwellExerted(testEngine)).toEqual([false, false, false, false, false]);
+      }
     });
   });
 });
