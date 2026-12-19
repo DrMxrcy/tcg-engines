@@ -34,7 +34,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 - Lorcana: chosen-by-you/opponent per-player discard tests do not assert each target player was asked
 - Lorcana: planner overflow diagnostics report lower bounds as exact counts; countProduct is unused
 - Lorcana: reveal-window-expiry.ts is committed executable (mode 100755)
-- (pending) Lorcana: the planner slices target combinations to 16 before ordering, so effects with more than 16 combinations (3 of 6+, 2 of 7+) still never try the rest
+- Lorcana: the planner slices target combinations to 16 before ordering, so effects with more than 16 combinations (3 of 6+, 2 of 7+) still never try the rest
 - Lorcana: with 10 or more ready items and the first one unusable, the exert-items cost search hits its 64-check cap and still hides a legal play
 - Lorcana: an any-number discard treats selection state already on the input as the first discarder's answer (chosen-player discards, EACH_OPPONENT played with targets: [])
 - (pending) Lorcana: reveal windows follow card ids after the card leaves the revealed zone, so a moved card stays identifiable (Mirabel song put on deck, Hades inkwell card returned at random by Ink Geyser)
