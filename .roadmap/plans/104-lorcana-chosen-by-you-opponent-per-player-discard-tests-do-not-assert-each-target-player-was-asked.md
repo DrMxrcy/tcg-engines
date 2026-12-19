@@ -13,17 +13,17 @@ foundIn: 99
 
 ## 🔍 Symptom & Reproduction
 - **Observed:** v0.2.0 review: the three chosen-by cases in discard-zero-minimum-per-player.test.ts only check the effect ends; a skipped second prompt would still pass.
-- **Expected:**
-- **Repro steps:**
+- **Expected:** The chosen-by-you and chosen-by-opponent per-player discard tests assert that each target player's choice is prompted (once per target player, right chooser, 0..hand range), so a skipped second prompt fails the test.
+- **Repro steps:** In `discard-zero-minimum-per-player.test.ts` (BUG-99), make the chosen-by cases record each pending prompt (chooser, target player, min/max) and assert the full sequence.
 
 ## 🩺 Root Cause
-- **Culprit:**
-- **Why:**
+- **Culprit:** Test-only gap in BUG-99 branch 1fad28e61: the three chosen-by cases only assert the effect ends.
+- **Why:** The tests were written to catch the infinite loop, not a skipped prompt.
 
 ## ✅ Acceptance
 - **Passes when:** the repro steps above no longer reproduce the symptom
 - **Passes when:** the regression test fails on the old code and passes on the fix
-- **Fails if:** <previously green test or adjacent behavior breaks>
+- **Fails if:** the strengthened tests pass on code that skips a target player's prompt (must be shown failing on a mutated discard-effect.ts), or any existing discard test changes.
 
 ## 🛠️ Checklist
 - [ ] Step 1: Write a reproduction test

@@ -13,17 +13,17 @@ foundIn: 101
 
 ## 🔍 Symptom & Reproduction
 - **Observed:** v0.2.0 review: file mode 100755 on a .ts file since c56be0f56; would ship in upstream PRs.
-- **Expected:**
-- **Repro steps:**
+- **Expected:** `reveal-window-expiry.ts` and `discard-zero-minimum-per-player.test.ts` are committed with mode 100644 on their clean branches and on ink/app; no other .ts file under submodules/lorcana/packages/lorcana gains or keeps an executable bit introduced by our branches.
+- **Repro steps:** `git ls-tree -r <branch> | grep "^100755" | grep "\.ts$"` under submodules/lorcana/packages/lorcana lists the two files.
 
 ## 🩺 Root Cause
-- **Culprit:**
-- **Why:**
+- **Culprit:** Commit c56be0f56 (reveal windows expire, BUG-94) and the BUG-99 test commit created the files with the executable bit.
+- **Why:** Files were created on the WSL box with an executable mode.
 
 ## ✅ Acceptance
 - **Passes when:** the repro steps above no longer reproduce the symptom
 - **Passes when:** the regression test fails on the old code and passes on the fix
-- **Fails if:** <previously green test or adjacent behavior breaks>
+- **Fails if:** any file content changes, or a 100755 .ts file that exists on upstream 6de59de1c is changed.
 
 ## 🛠️ Checklist
 - [ ] Step 1: Write a reproduction test
