@@ -1,0 +1,27 @@
+.roadmap/config.json
+  s_60bb03ef8df76b::t_fda2a26be191fd 4,1183-1190
+.roadmap/plans/099-lorcana-targetselectionresolved-is-shared-across-players-so-a-multi-player-zero-minimum-discard-would-skip-the-second.md
+  s_60bb03ef8df76b::t_cf9da2f3809fe4 9
+.roadmap/plans/131-lorcana-an-each-opponent-any-number-discard-never-prompts-the-second-opponent-in-a-3-player-game.md
+  s_60bb03ef8df76b::t_687d06e1868313 1-31
+CHANGELOG.internal.md
+  s_60bb03ef8df76b::t_e93aa6859e8ebd 19-21
+ROADMAP.md
+  s_60bb03ef8df76b::t_fa6aeec3187446 50,58
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "943287706bff996b10c297679b181d15f65003f8",
+  "prompts": {},
+  "sessions": {
+    "s_60bb03ef8df76b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0e141780-ee52-44cd-acd4-3396d9a72e79",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
