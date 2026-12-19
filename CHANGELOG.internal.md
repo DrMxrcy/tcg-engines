@@ -47,9 +47,9 @@ _Full work log — every item, including internal/dev work. The curated public c
 - Enters-exerted and enters-with-damage now apply before the card is in play, per CR 2.3.0.
 - Lorcana: the bot can still loop a character between two different free locations to the action limit (BUG-73 gap)
 - Lorcana: deck format definitions omit Hyperia City (set 14) and the current Core ban list
-- (pending) Lorcana: Maximus - Relentless Pursuer (set1-011) has Rush it does not print
-- (pending) Lorcana: five printed-Alert cards have no Alert keyword ability (set10-142, set11-142, set11-180, set12-143, set12-178)
-- (pending) Lorcana: Scar - Heartless Hunter and Kanga - Nurturing Mother may target themselves where the card says "another chosen character" (rules check)
+- Lorcana: Maximus - Relentless Pursuer (set1-011) has Rush it does not print
+- Lorcana: five printed-Alert cards have no Alert keyword ability (set10-142, set11-142, set11-180, set12-143, set12-178)
+- Lorcana: Scar - Heartless Hunter and Kanga - Nurturing Mother may target themselves where the card says "another chosen character" (rules check)
 
 ### ⚡ Improved
 - (pending) More of the engine and card catalog is covered by automated tests.
