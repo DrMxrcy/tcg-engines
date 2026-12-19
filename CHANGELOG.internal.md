@@ -18,6 +18,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 
 ### 🐛 Fixed
 - (pending) Lorcana: an EACH_OPPONENT any-number discard never prompts the second opponent in a 3-player game
+- (pending) Lorcana: card text glitches with correct effects (Q3Y, dzp, tI0, c7R, rjK, lTK, QI3, wWW)
 
 ### ⚡ Improved
 - (pending) Each official card clarification in LorcanaJSON is checked against the engine; mismatches become bugs.
@@ -44,12 +45,15 @@ _Full work log — every item, including internal/dev work. The curated public c
 - (pending) Enters-exerted and enters-with-damage now apply before the card is in play, per CR 2.3.0.
 - (pending) Lorcana: the bot can still loop a character between two different free locations to the action limit (BUG-73 gap)
 - Lorcana: deck format definitions omit Hyperia City (set 14) and the current Core ban list
+- (pending) Lorcana: Maximus - Relentless Pursuer (set1-011) has Rush it does not print
+- (pending) Lorcana: five printed-Alert cards have no Alert keyword ability (set10-142, set11-142, set11-180, set12-143, set12-178)
+- (pending) Lorcana: Scar - Heartless Hunter and Kanga - Nurturing Mother may target themselves where the card says "another chosen character" (rules check)
 
 ### ⚡ Improved
 - (pending) More of the engine and card catalog is covered by automated tests.
 - (pending) Pins the October 2026 Hyperia City release-note rulings the engine has no test for.
 - (pending) Engine comments cite CR 2.3.0 numbering (6.7.6 active-first, 6.7.8.1 played-during-resolution).
-- (pending) Every engine card is compared with two card-data sources; text, name and stat mismatches are listed and routed.
+- Every engine card is compared with two card-data sources; text, name and stat mismatches are listed and routed.
 - (pending) App handoff 2 ask 6 confirms this target (funkmetalbass/lorcana-deck_design, run.py manifest, Sets 1-14). The repo has no licence: read it for ideas only, copy no code or text.
 - Hades sits in placeholder folder 015 with set id set15; the real Set 15 needs both. Move it to a promo folder and set id, keep its three printing ids, aux kv, printing metadata and identity-registry entries, and keep it illegal in every format.
 
