@@ -1,0 +1,34 @@
+.roadmap/config.json
+  s_af20639fe91756::t_7e34036014f6b7 916
+CHANGELOG.internal.md
+  s_af20639fe91756::t_7e0d93ce5dd074 13
+.roadmap/notes/2026-12-17-v0.1.3-pin-candidate.md
+  s_af20639fe91756::t_31e3acd5eb6424 139-145
+.roadmap/plans/099-lorcana-targetselectionresolved-is-shared-across-players-so-a-multi-player-zero-minimum-discard-would-skip-the-second.md
+  s_af20639fe91756::t_6d4bbea5b77d79 28
+  s_af20639fe91756::t_d7701f2ea195b1 16-17
+  s_af20639fe91756::t_d3937cea903a9a 33-36
+  s_af20639fe91756::t_0e208143dd2380 25,27
+  s_af20639fe91756::t_7e34036014f6b7 31-32
+  s_af20639fe91756::t_bfab8850a33986 39-42
+  s_af20639fe91756::t_7e0d93ce5dd074 6,37-38
+  s_af20639fe91756::t_12253d81017670 20-21
+ROADMAP.md
+  s_af20639fe91756::t_7e0d93ce5dd074 28,34
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "de4ca720628ca95ee571fa1de831d31bca8c4ffc",
+  "prompts": {},
+  "sessions": {
+    "s_af20639fe91756": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6ccc00ca-dea3-4f96-81eb-732366b77a25",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
