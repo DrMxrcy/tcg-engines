@@ -18,6 +18,7 @@ import type {
   ZoneRevealWindow,
 } from "./types";
 import type { ZoneRegistry } from "./zone-registry";
+import { revealWindowCoversCard } from "./reveal-window-coverage";
 
 // =============================================================================
 // Main Filter Entry Point
@@ -107,8 +108,12 @@ function projectFaceDownMeta(meta: Record<string, unknown> | undefined): Record<
   return state === "ready" || state === "exerted" ? { state } : {};
 }
 
-function isRevealedToViewer(cardId: string, reveals: ZoneRevealWindow[]): boolean {
-  return reveals.some((reveal) => reveal.cardIDs.includes(cardId));
+function isRevealedToViewer(
+  cardId: string,
+  reveals: ZoneRevealWindow[],
+  cardIndex: ZoneRuntimeState["private"]["cardIndex"],
+): boolean {
+  return reveals.some((reveal) => revealWindowCoversCard(reveal, cardId, cardIndex));
 }
 
 function filterPublicZoneCards(
@@ -127,7 +132,8 @@ function filterPublicZoneCards(
     }
 
     filteredZoneCards[zoneId] = cardIds.map((cardId, index) => {
-      const identityVisible = zoneDef.faceDown !== true || isRevealedToViewer(cardId, reveals);
+      const identityVisible =
+        zoneDef.faceDown !== true || isRevealedToViewer(cardId, reveals, zones.private.cardIndex);
       const projectedCardId = identityVisible ? cardId : hiddenProjectionCardId(zoneId, index);
       const indexEntry = zones.private.cardIndex[cardId];
 
@@ -241,6 +247,9 @@ function addVisibleReveals(
 ): void {
   for (const reveal of reveals) {
     for (const cardId of reveal.cardIDs) {
+      if (!revealWindowCoversCard(reveal, cardId, zones.private.cardIndex)) {
+        continue;
+      }
       const indexEntry = zones.private.cardIndex[cardId];
       if (indexEntry && !(cardId in target.cardIndex)) {
         target.cardIndex[cardId] = indexEntry;
@@ -377,7 +386,9 @@ function isCardVisibleViaReveal(
     roleCtx.role,
     roleCtx.playerID,
   );
-  return visibleReveals.some((reveal) => reveal.cardIDs.includes(cardId));
+  return visibleReveals.some((reveal) =>
+    revealWindowCoversCard(reveal, cardId, state.ctx.zones.private.cardIndex),
+  );
 }
 
 function getZoneCardIdFromPatch(
@@ -545,7 +556,13 @@ export function verifyNoSecretLeakage(
           roleCtx.role,
           roleCtx.playerID,
         );
-        const revealVisibleCardIds = new Set(visibleReveals.flatMap((reveal) => reveal.cardIDs));
+        const revealVisibleCardIds = new Set(
+          visibleReveals.flatMap((reveal) =>
+            reveal.cardIDs.filter((cardId) =>
+              revealWindowCoversCard(reveal, cardId, originalState.ctx.zones.private.cardIndex),
+            ),
+          ),
+        );
 
         // Check that opponent cards are not in filtered state
         const filteredCards =
@@ -579,7 +596,13 @@ export function verifyNoSecretLeakage(
         roleCtx.role,
         roleCtx.playerID,
       );
-      const revealedCardIds = new Set(visibleReveals.flatMap((reveal) => reveal.cardIDs));
+      const revealedCardIds = new Set(
+        visibleReveals.flatMap((reveal) =>
+          reveal.cardIDs.filter((cardId) =>
+            revealWindowCoversCard(reveal, cardId, originalState.ctx.zones.private.cardIndex),
+          ),
+        ),
+      );
 
       for (const cardId of originalCards) {
         if (revealedCardIds.has(cardId)) {

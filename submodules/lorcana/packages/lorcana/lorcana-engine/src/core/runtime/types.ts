@@ -139,6 +139,15 @@ export type ZoneRevealWindow = {
   cardIDs: CardInstanceId[];
   visibleTo: "all" | string[];
   expiresAtStateID?: number;
+  /**
+   * Zone each card was revealed in, for a reveal to all of cards whose identity
+   * that zone hides (a hand, a face-down inkwell). The window covers such a card
+   * only while it is still in that zone: once it moves to another hidden zone
+   * (deck, a hand from the inkwell) it is not identifiable there, even before
+   * the window expires. Cards revealed from a secret zone (deck) are not bound:
+   * those reveals deliberately follow the card to its destination.
+   */
+  revealedInZone?: Record<CardInstanceId, ZoneId>;
 };
 
 // =============================================================================

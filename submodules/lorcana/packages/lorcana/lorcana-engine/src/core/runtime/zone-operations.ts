@@ -144,6 +144,30 @@ export function createZoneOperations(
     }
   }
 
+  /**
+   * A card leaving the zone a reveal to all bound it to (revealedInZone) is no
+   * longer covered by that window, permanently: returning to the same zone
+   * while the window is open (hand -> deck -> drawn) must not re-identify it.
+   * Arrays and maps are replaced, not mutated, because callers may still hold
+   * the cardIds array they passed to reveal(). Projection-time checks
+   * (revealWindowCoversCard) remain the defence for writes that bypass this
+   * path.
+   */
+  function endZoneBoundReveals(cardId: string, fromZone: string): void {
+    for (const reveal of zones.reveals.active) {
+      if (reveal.revealedInZone?.[cardId] !== fromZone) {
+        continue;
+      }
+      reveal.cardIDs = reveal.cardIDs.filter((id) => id !== cardId);
+      const { [cardId]: _left, ...stillBound } = reveal.revealedInZone;
+      if (Object.keys(stillBound).length > 0) {
+        reveal.revealedInZone = stillBound;
+      } else {
+        delete reveal.revealedInZone;
+      }
+    }
+  }
+
   function allocateRevealId(): string {
     const nextSeq = zones.reveals.nextSeq ?? zones.reveals.active.length;
     zones.reveals.nextSeq = nextSeq + 1;
@@ -232,6 +256,10 @@ export function createZoneOperations(
     };
 
     updateZoneSummary(zoneId);
+
+    if (fromZone !== undefined && fromZone !== zoneId) {
+      endZoneBoundReveals(cardId, fromZone);
+    }
 
     return {
       fromZone,
@@ -511,11 +539,29 @@ export function createZoneOperations(
       }
       const revealId = allocateRevealId();
 
+      // A reveal to all of a card in a zone that hides its identity (hand,
+      // face-down inkwell) is bound to that zone: see revealWindowCoversCard.
+      let revealedInZone: Record<string, string> | undefined;
+      if (visibleTo === "all") {
+        for (const cardId of cardIds) {
+          const zoneKey = zones.private.cardIndex[cardId]?.zoneKey;
+          const zoneDef = zoneKey ? getZoneDef(zoneKey) : undefined;
+          const hidesIdentity =
+            zoneDef?.visibility === "private" ||
+            (zoneDef?.visibility === "public" && zoneDef.faceDown === true);
+          if (zoneKey && hidesIdentity) {
+            revealedInZone ??= {};
+            revealedInZone[cardId] = zoneKey;
+          }
+        }
+      }
+
       const revealWindow: ZoneRevealWindow = {
         revealID: revealId,
         cardIDs: cardIds,
         visibleTo,
         expiresAtStateID: options?.stateID,
+        ...(revealedInZone ? { revealedInZone } : {}),
       };
 
       zones.reveals.active.push(revealWindow);
