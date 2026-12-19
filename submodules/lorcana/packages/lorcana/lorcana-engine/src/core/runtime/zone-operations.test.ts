@@ -14,6 +14,8 @@ import {
   type MulliganResult,
 } from "./zone-operations";
 import { createInitialTCGCtx } from "./types";
+import { revealWindowCoversCard } from "./reveal-window-coverage";
+import { buildZoneRegistry } from "./zone-registry";
 import type { GameEvent, MatchState, ZoneRuntimeDef } from "./types";
 
 const testZoneDefs: Record<string, ZoneRuntimeDef> = {
@@ -522,6 +524,78 @@ describe("Zone Operations", () => {
       });
 
       expect(newState.ctx.zones.reveals.active[0].expiresAtStateID).toBe(10);
+    });
+
+    it("binds a reveal to all of a hand card to its hand, but not deck reveals or private looks", () => {
+      const state = createTestState();
+
+      // Owner-scoped zone keys (hand:p1) as the runtime registry builds them.
+      const registry = buildZoneRegistry(testZoneDefs, ["p1", "p2"]);
+      const newState = create(state, (draft) => {
+        const ops = createRawZoneOperations(draft, registry);
+        ops.moveCard("card-1", { zone: "hand", playerId: "p1" });
+        ops.reveal(["card-1", "card-2"], "all");
+        ops.reveal(["card-1"], ["p2"]);
+      });
+
+      const [publicReveal, privateLook] = newState.ctx.zones.reveals.active;
+      // card-1 is in a hand (identity hidden): bound. card-2 is in the secret deck: not bound,
+      // so a deck reveal still follows the card to its destination (scry).
+      expect(publicReveal?.revealedInZone).toEqual({ "card-1": "hand:p1" });
+      expect(privateLook?.revealedInZone).toBeUndefined();
+
+      const moved = create(newState, (draft) => {
+        createRawZoneOperations(draft, registry).moveCard("card-1", {
+          zone: "deck",
+          playerId: "p1",
+        });
+      });
+      const cardIndex = moved.ctx.zones.private.cardIndex;
+      expect(
+        revealWindowCoversCard(publicReveal!, "card-1", newState.ctx.zones.private.cardIndex),
+      ).toBe(true);
+      expect(revealWindowCoversCard(publicReveal!, "card-1", cardIndex)).toBe(false);
+      expect(revealWindowCoversCard(publicReveal!, "card-2", cardIndex)).toBe(true);
+      expect(revealWindowCoversCard(privateLook!, "card-1", cardIndex)).toBe(true);
+      // Leaving the bound zone ends the card's coverage in the stored window itself.
+      expect(moved.ctx.zones.reveals.active[0]?.cardIDs).toEqual(["card-2"]);
+      expect(moved.ctx.zones.reveals.active[0]?.revealedInZone).toBeUndefined();
+      expect(moved.ctx.zones.reveals.active[1]?.cardIDs).toEqual(["card-1"]);
+
+      // Coming back to the same hand while the window is open does not re-cover it.
+      const returned = create(moved, (draft) => {
+        createRawZoneOperations(draft, registry).moveCard("card-1", {
+          zone: "hand",
+          playerId: "p1",
+        });
+      });
+      expect(returned.ctx.zones.private.cardIndex["card-1"]?.zoneKey).toBe("hand:p1");
+      expect(
+        revealWindowCoversCard(
+          returned.ctx.zones.reveals.active[0]!,
+          "card-1",
+          returned.ctx.zones.private.cardIndex,
+        ),
+      ).toBe(false);
+    });
+
+    it("keeps a revealed card covered when it moves within its zone or the window is unbound", () => {
+      const state = createTestState();
+      const registry = buildZoneRegistry(testZoneDefs, ["p1", "p2"]);
+      const next = create(state, (draft) => {
+        const ops = createRawZoneOperations(draft, registry);
+        // Scry-style deck reveal to all, then the card goes to hand: unbound, still covered.
+        ops.reveal(["card-3"], "all");
+        ops.moveCard("card-3", { zone: "hand", playerId: "p1" });
+      });
+      expect(next.ctx.zones.reveals.active[0]?.cardIDs).toEqual(["card-3"]);
+      expect(
+        revealWindowCoversCard(
+          next.ctx.zones.reveals.active[0]!,
+          "card-3",
+          next.ctx.zones.private.cardIndex,
+        ),
+      ).toBe(true);
     });
   });
 
