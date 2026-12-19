@@ -40,7 +40,7 @@ function resolveLoseLoreTargetPlayerIds(
       return [cardPlayed.playerId];
     case "EACH_PLAYER":
     case "ALL_PLAYERS":
-      // CR 6.7.5: the active player acts first, then the others in turn order.
+      // CR 6.7.6: the active player acts first, then the others in turn order.
       return resolvePlayersActiveFirst(ctx);
     case "OPPONENT":
       return opponents.length > 0 ? [opponents[0]!] : [];

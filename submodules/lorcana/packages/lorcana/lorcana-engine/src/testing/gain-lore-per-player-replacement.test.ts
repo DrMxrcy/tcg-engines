@@ -1,5 +1,5 @@
 // Gain-lore replacement effects run per gaining player: each player gaining lore is its
-// own event (CR 6.7.5 orders the players, active player first). A player blocked from
+// own event (CR 6.7.6 orders the players, active player first). A player blocked from
 // gaining lore is skipped before their replacement runs, and a raising replacement
 // applies even when the printed amount is 0.
 import { describe, expect, it } from "bun:test";
