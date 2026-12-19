@@ -1,177 +1,92 @@
-// LEGACY IMPLEMENTATION: FOR REFERENCE ONLY. AFTER MIGRATION REMOVE THIS!
-// /**
-//  * @jest-environment node
-//  */
-//
-// Import { describe, expect, it } from "@jest/globals";
-// Import {
-//   BasilTenaciousMouse,
-//   HudsonDeterminedReader,
-// } from "@lorcanito/lorcana-engine/cards/010/index";
-// Import { TestEngine } from "@lorcanito/lorcana-engine/rules/testEngine";
-//
-// Describe("Hudson - Determined Reader", () => {
-//   Describe("FINDING ANSWERS - Behavioral Tests", () => {
-//     It("should allow drawing a card then discarding a card when played", async () => {
-//       Const testEngine = new TestEngine({
-//         Inkwell: hudsonDeterminedReader.cost,
-//         Hand: [hudsonDeterminedReader],
-//         Deck: [basilTenaciousMouse, basilTenaciousMouse],
-//       });
-//
-//       Await testEngine.playCard(hudsonDeterminedReader);
-//
-//       // Accept the optional ability
-//       Await testEngine.acceptOptionalLayer();
-//
-//       // After drawing, should have drawn 1 card
-//       Expect(testEngine.getZonesCardCount("player_one").hand).toBe(1);
-//
-//       // Choose a card to discard
-//       Const cardToDiscard = testEngine.getByZoneAndId(
-//         "hand",
-//         BasilTenaciousMouse.id,
-//       );
-//       Await testEngine.resolveTopOfStack({ targets: [cardToDiscard] });
-//
-//       // Final hand should be empty (played 1, drew 1, discarded 1)
-//       Expect(testEngine.getZonesCardCount("player_one").hand).toBe(0);
-//
-//       // Discard should have 1 card
-//       Expect(testEngine.getZonesCardCount("player_one").discard).toBe(1);
-//     });
-//
-//     It("should allow declining the optional ability", async () => {
-//       Const testEngine = new TestEngine({
-//         Inkwell: hudsonDeterminedReader.cost,
-//         Hand: [hudsonDeterminedReader],
-//         Deck: [basilTenaciousMouse],
-//       });
-//
-//       Await testEngine.playCard(hudsonDeterminedReader);
-//
-//       // Skip the optional ability
-//       Await testEngine.skipTopOfStack();
-//
-//       // Hand should be empty (just played Hudson)
-//       Expect(testEngine.getZonesCardCount("player_one").hand).toBe(0);
-//
-//       // Deck should be unchanged (1 card)
-//       Expect(testEngine.getZonesCardCount("player_one").deck).toBe(1);
-//     });
-//
-//     It("should trigger when you play this character", () => {
-//       Const ability = hudsonDeterminedReader.abilities?.find(
-//         (a) => "name" in a && a.name === "FINDING ANSWERS",
-//       );
-//
-//       Expect(ability).toBeDefined();
-//
-//       If (
-//         Ability &&
-//         "trigger" in ability &&
-//         Ability.trigger &&
-//         Typeof ability.trigger === "object"
-//       ) {
-//         Expect((ability.trigger as any).on).toBe("play");
-//       }
-//     });
-//
-//     It("should be optional", () => {
-//       Const ability = hudsonDeterminedReader.abilities?.find(
-//         (a) => "name" in a && a.name === "FINDING ANSWERS",
-//       );
-//
-//       Expect(ability).toBeDefined();
-//       If (ability && "optional" in ability) {
-//         Expect(ability.optional).toBe(true);
-//       }
-//     });
-//   });
-//
-//   Describe("STONE BY DAY - Structure Tests", () => {
-//     It("should have ready restriction effect", () => {
-//       Const ability = hudsonDeterminedReader.abilities?.find(
-//         (a) => "name" in a && a.name === "STONE BY DAY",
-//       );
-//
-//       Expect(ability).toBeDefined();
-//       If (ability && "effects" in ability && Array.isArray(ability.effects)) {
-//         Const restrictionEffect = ability.effects[0] as any;
-//         Expect(restrictionEffect.type).toBe("restriction");
-//         Expect(restrictionEffect.restriction).toBe("ready");
-//         Expect(restrictionEffect.duration).toBe("static");
-//       }
-//     });
-//
-//     It("should have condition for 3 or more cards in hand", () => {
-//       Const ability = hudsonDeterminedReader.abilities?.find(
-//         (a) => "name" in a && a.name === "STONE BY DAY",
-//       );
-//
-//       Expect(ability).toBeDefined();
-//       If (
-//         Ability &&
-//         "conditions" in ability &&
-//         Array.isArray(ability.conditions)
-//       ) {
-//         Const condition = ability.conditions[0] as any;
-//         Expect(condition.type).toBe("filter");
-//         Expect(condition.comparison?.operator).toBe("gte");
-//         Expect(condition.comparison?.value).toBe(3);
-//       }
-//     });
-//
-//     It("should have Stone By Day ability defined", () => {
-//       Const ability = hudsonDeterminedReader.abilities?.find(
-//         (a) => "name" in a && a.name === "STONE BY DAY",
-//       );
-//
-//       Expect(ability).toBeDefined();
-//       If (
-//         Ability &&
-//         "type" in ability &&
-//         Ability.type === "static" &&
-//         "ability" in ability
-//       ) {
-//         Expect((ability as any).ability).toBe("effects");
-//       }
-//     });
-//   });
-//
-//   Describe("Stats and basic properties", () => {
-//     It("should have correct stats", () => {
-//       Const testEngine = new TestEngine({
-//         Play: [hudsonDeterminedReader],
-//       });
-//
-//       Const cardUnderTest = testEngine.getCardModel(hudsonDeterminedReader);
-//
-//       Expect(cardUnderTest.strength).toBe(2);
-//       Expect(cardUnderTest.willpower).toBe(4);
-//       Expect(cardUnderTest.lore).toBe(1);
-//       Expect(cardUnderTest.cost).toBe(2);
-//     });
-//
-//     It("should be inkwell card", () => {
-//       Expect(hudsonDeterminedReader.inkwell).toBe(true);
-//     });
-//
-//     It("should have correct characteristics", () => {
-//       Expect(hudsonDeterminedReader.characteristics).toEqual([
-//         "storyborn",
-//         "mentor",
-//         "gargoyle",
-//       ]);
-//     });
-//
-//     It("should be steel color", () => {
-//       Expect(hudsonDeterminedReader.colors).toEqual(["steel"]);
-//     });
-//
-//     It("should be common rarity", () => {
-//       Expect(hudsonDeterminedReader.rarity).toBe("common");
-//     });
-//   });
-// });
-//
+import { describe, expect, it } from "bun:test";
+import { LorcanaMultiplayerTestEngine, createMockCharacter } from "@tcg/lorcana-engine/testing";
+import { hudsonDeterminedReader } from "./180-hudson-determined-reader";
+
+const handCard = createMockCharacter({ id: "hudson-hand-card", name: "Hand Card", cost: 1 });
+const deckCard = createMockCharacter({ id: "hudson-deck-card", name: "Deck Card", cost: 1 });
+const filler1 = createMockCharacter({ id: "hudson-filler-1", name: "Filler 1", cost: 1 });
+const filler2 = createMockCharacter({ id: "hudson-filler-2", name: "Filler 2", cost: 1 });
+const filler3 = createMockCharacter({ id: "hudson-filler-3", name: "Filler 3", cost: 1 });
+
+describe("Hudson - Determined Reader", () => {
+  describe("FINDING ANSWERS - When you play this character, you may draw a card, then choose and discard a card.", () => {
+    it("draws a card, then discards the chosen card", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+        hand: [hudsonDeterminedReader, handCard],
+        inkwell: hudsonDeterminedReader.cost,
+        deck: [deckCard],
+      });
+
+      expect(testEngine.asPlayerOne().playCard(hudsonDeterminedReader)).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerOne().getBagCount()).toBe(1);
+      expect(
+        testEngine
+          .asPlayerOne()
+          .resolvePendingByCard(hudsonDeterminedReader, { resolveOptional: true }),
+      ).toBeSuccessfulCommand();
+
+      expect(testEngine.asPlayerOne().getCardZone(deckCard)).toBe("hand");
+      expect(
+        testEngine.asPlayerOne().resolvePendingByCard(hudsonDeterminedReader, {
+          targets: [handCard],
+        }),
+      ).toBeSuccessfulCommand();
+
+      expect(testEngine.asPlayerOne().getCardZone(handCard)).toBe("discard");
+      expect(testEngine.asPlayerOne().getCardZone(deckCard)).toBe("hand");
+      expect(testEngine.asPlayerOne()).toHaveZoneCounts({ hand: 1, deck: 0, discard: 1 });
+    });
+
+    it("draws and discards nothing when declined", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+        hand: [hudsonDeterminedReader, handCard],
+        inkwell: hudsonDeterminedReader.cost,
+        deck: [deckCard],
+      });
+
+      expect(testEngine.asPlayerOne().playCard(hudsonDeterminedReader)).toBeSuccessfulCommand();
+      expect(
+        testEngine
+          .asPlayerOne()
+          .resolvePendingByCard(hudsonDeterminedReader, { resolveOptional: false }),
+      ).toBeSuccessfulCommand();
+
+      expect(testEngine.asPlayerOne()).toHaveZoneCounts({ hand: 1, deck: 1, discard: 0 });
+      expect(testEngine.asPlayerOne().getCardZone(handCard)).toBe("hand");
+    });
+  });
+
+  describe("STONE BY DAY - If you have 3 or more cards in your hand, this character can't ready.", () => {
+    it("stays exerted through your ready step while you have 3 cards in hand", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          play: [{ card: hudsonDeterminedReader, exerted: true, isDrying: false }],
+          hand: [filler1, filler2, filler3],
+          deck: 5,
+        },
+        { deck: 5 },
+      );
+
+      expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerTwo().passTurn()).toBeSuccessfulCommand();
+
+      expect(testEngine.asPlayerOne().isExerted(hudsonDeterminedReader)).toBe(true);
+    });
+
+    it("readies normally with 2 cards in hand", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          play: [{ card: hudsonDeterminedReader, exerted: true, isDrying: false }],
+          hand: [filler1, filler2],
+          deck: 5,
+        },
+        { deck: 5 },
+      );
+
+      expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerTwo().passTurn()).toBeSuccessfulCommand();
+
+      expect(testEngine.asPlayerOne().isExerted(hudsonDeterminedReader)).toBe(false);
+    });
+  });
+});

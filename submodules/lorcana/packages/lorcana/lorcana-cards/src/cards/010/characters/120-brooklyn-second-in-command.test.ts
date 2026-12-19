@@ -1,102 +1,90 @@
-// LEGACY IMPLEMENTATION: FOR REFERENCE ONLY. AFTER MIGRATION REMOVE THIS!
-// /**
-//  * @jest-environment node
-//  */
-//
-// Import { describe, expect, it } from "@jest/globals";
-// Import { brooklynSecondInCommand } from "@lorcanito/lorcana-engine/cards/010/index";
-// Import { TestEngine } from "@lorcanito/lorcana-engine/rules/testEngine";
-//
-// Describe("Brooklyn - Second in Command", () => {
-//   Describe("Evasive", () => {
-//     It("should have Evasive ability", () => {
-//       Const testEngine = new TestEngine({
-//         Play: [brooklynSecondInCommand],
-//       });
-//
-//       Const cardUnderTest = testEngine.getCardModel(brooklynSecondInCommand);
-//       Expect(cardUnderTest.hasEvasive).toBe(true);
-//     });
-//   });
-//
-//   Describe("STONE BY DAY - If you have 3 or more cards in your hand, this character can't ready", () => {
-//     It("should have the STONE BY DAY ability defined", () => {
-//       Const stoneByDay = brooklynSecondInCommand.abilities?.find(
-//         (a) => "name" in a && a.name === "STONE BY DAY",
-//       );
-//
-//       Expect(stoneByDay).toBeDefined();
-//
-//       If (
-//         StoneByDay &&
-//         "conditions" in stoneByDay &&
-//         Array.isArray(stoneByDay.conditions)
-//       ) {
-//         // Should have condition checking hand count >= 3
-//         Expect(stoneByDay.conditions).toHaveLength(1);
-//         Const condition = stoneByDay.conditions[0] as any;
-//         Expect(condition.type).toBe("filter");
-//         Expect(condition.comparison.operator).toBe("gte");
-//         Expect(condition.comparison.value).toBe(3);
-//       }
-//
-//       If (
-//         StoneByDay &&
-//         "effects" in stoneByDay &&
-//         Array.isArray(stoneByDay.effects)
-//       ) {
-//         // Should have restriction effect
-//         Expect(stoneByDay.effects).toHaveLength(1);
-//         Const effect = stoneByDay.effects[0] as any;
-//         Expect(effect.type).toBe("restriction");
-//         Expect(effect.restriction).toBe("ready");
-//       }
-//     });
-//   });
-//
-//   Describe("Stats and basic properties", () => {
-//     It("should have correct stats", () => {
-//       Const testEngine = new TestEngine({
-//         Play: [brooklynSecondInCommand],
-//       });
-//
-//       Const cardUnderTest = testEngine.getCardModel(brooklynSecondInCommand);
-//
-//       Expect(cardUnderTest.strength).toBe(3);
-//       Expect(cardUnderTest.willpower).toBe(2);
-//       Expect(cardUnderTest.lore).toBe(1);
-//       Expect(cardUnderTest.cost).toBe(2);
-//     });
-//
-//     It("should be inkwell card", () => {
-//       Expect(brooklynSecondInCommand.inkwell).toBe(true);
-//     });
-//
-//     It("should have correct characteristics", () => {
-//       Expect(brooklynSecondInCommand.characteristics).toEqual([
-//         "storyborn",
-//         "ally",
-//         "gargoyle",
-//       ]);
-//     });
-//
-//     It("should be ruby color", () => {
-//       Expect(brooklynSecondInCommand.colors).toEqual(["ruby"]);
-//     });
-//   });
-//
-//   Describe("Gameplay", () => {
-//     It("should be playable from hand", async () => {
-//       Const testEngine = new TestEngine({
-//         Inkwell: brooklynSecondInCommand.cost,
-//         Hand: [brooklynSecondInCommand],
-//       });
-//
-//       Await testEngine.playCard(brooklynSecondInCommand);
-//
-//       Const cardUnderTest = testEngine.getCardModel(brooklynSecondInCommand);
-//       Expect(cardUnderTest.zone).toBe("play");
-//     });
-//   });
-// });
-//
+import { describe, expect, it } from "bun:test";
+import { LorcanaMultiplayerTestEngine, createMockCharacter } from "@tcg/lorcana-engine/testing";
+import { brooklynSecondInCommand } from "./120-brooklyn-second-in-command";
+
+const filler1 = createMockCharacter({ id: "brooklyn-second-filler-1", name: "Filler 1", cost: 1 });
+const filler2 = createMockCharacter({ id: "brooklyn-second-filler-2", name: "Filler 2", cost: 1 });
+const filler3 = createMockCharacter({ id: "brooklyn-second-filler-3", name: "Filler 3", cost: 1 });
+
+const plainAttacker = createMockCharacter({
+  id: "brooklyn-second-plain-attacker",
+  name: "Plain Attacker",
+  cost: 3,
+  strength: 3,
+  willpower: 5,
+});
+
+const evasiveAttacker = createMockCharacter({
+  id: "brooklyn-second-evasive-attacker",
+  name: "Evasive Attacker",
+  cost: 3,
+  strength: 3,
+  willpower: 5,
+  abilities: [
+    { id: "brooklyn-second-evasive-attacker-evasive", type: "keyword", keyword: "Evasive" },
+  ],
+});
+
+describe("Brooklyn - Second in Command", () => {
+  describe("Evasive - Only characters with Evasive can challenge this character.", () => {
+    it("cannot be challenged by a character without Evasive", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        { play: [{ card: brooklynSecondInCommand, exerted: true }], deck: 2 },
+        { play: [{ card: plainAttacker, isDrying: false }], deck: 2 },
+      );
+
+      expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+      expect(
+        testEngine.asPlayerTwo().challenge(plainAttacker, brooklynSecondInCommand),
+      ).not.toBeSuccessfulCommand();
+      expect(testEngine.asPlayerOne().getCardZone(brooklynSecondInCommand)).toBe("play");
+    });
+
+    it("can be challenged by a character with Evasive", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        { play: [{ card: brooklynSecondInCommand, exerted: true }], deck: 2 },
+        { play: [{ card: evasiveAttacker, isDrying: false }], deck: 2 },
+      );
+
+      expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+      expect(
+        testEngine.asPlayerTwo().challenge(evasiveAttacker, brooklynSecondInCommand),
+      ).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerOne().getCardZone(brooklynSecondInCommand)).toBe("discard");
+    });
+  });
+
+  describe("STONE BY DAY - If you have 3 or more cards in your hand, this character can't ready.", () => {
+    it("stays exerted through your ready step while you have 3 cards in hand", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          play: [{ card: brooklynSecondInCommand, exerted: true, isDrying: false }],
+          hand: [filler1, filler2, filler3],
+          deck: 5,
+        },
+        { deck: 5 },
+      );
+
+      expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerTwo().passTurn()).toBeSuccessfulCommand();
+
+      expect(testEngine.asPlayerOne().isExerted(brooklynSecondInCommand)).toBe(true);
+    });
+
+    it("readies normally with 2 cards in hand", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          play: [{ card: brooklynSecondInCommand, exerted: true, isDrying: false }],
+          hand: [filler1, filler2],
+          deck: 5,
+        },
+        { deck: 5 },
+      );
+
+      expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerTwo().passTurn()).toBeSuccessfulCommand();
+
+      expect(testEngine.asPlayerOne().isExerted(brooklynSecondInCommand)).toBe(false);
+    });
+  });
+});

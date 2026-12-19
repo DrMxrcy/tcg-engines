@@ -1,128 +1,80 @@
-// LEGACY IMPLEMENTATION: FOR REFERENCE ONLY. AFTER MIGRATION REMOVE THIS!
-// /**
-//  * @jest-environment node
-//  */
-//
-// Import { describe, expect, it } from "@jest/globals";
-// Import {
-//   BasilTenaciousMouse,
-//   LexingtonSmallInStature,
-// } from "@lorcanito/lorcana-engine/cards/010/index";
-// Import { TestEngine } from "@lorcanito/lorcana-engine/rules/testEngine";
-//
-// Describe("Lexington - Small in Stature", () => {
-//   Describe("Alert", () => {
-//     It("should have Alert ability", () => {
-//       Const testEngine = new TestEngine({
-//         Play: [lexingtonSmallInStature],
-//       });
-//
-//       Const cardUnderTest = testEngine.getCardModel(lexingtonSmallInStature);
-//       Expect(cardUnderTest.hasAlert).toBe(true);
-//     });
-//
-//     It("should have Alert ability with correct type", () => {
-//       Const ability = lexingtonSmallInStature.abilities?.find(
-//         (a) =>
-//           "type" in a &&
-//           A.type === "static" &&
-//           "ability" in a &&
-//           A.ability === "alert",
-//       );
-//
-//       Expect(ability).toBeDefined();
-//       If (ability && "ability" in ability) {
-//         Expect(ability.ability).toBe("alert");
-//       }
-//     });
-//   });
-//
-//   Describe("STONE BY DAY", () => {
-//     It("should have STONE BY DAY ability that restricts readying when you have 3+ cards in hand", () => {
-//       Const testEngine = new TestEngine({
-//         Play: [lexingtonSmallInStature],
-//       });
-//
-//       Const cardUnderTest = testEngine.getCardModel(lexingtonSmallInStature);
-//
-//       // Should have the STONE BY DAY static ability in card definition
-//       Const stoneByDayAbility = lexingtonSmallInStature.abilities?.find(
-//         (ability) => "name" in ability && ability.name === "STONE BY DAY",
-//       );
-//       Expect(stoneByDayAbility).toBeDefined();
-//       If (stoneByDayAbility && "type" in stoneByDayAbility) {
-//         Expect(stoneByDayAbility.type).toBe("static");
-//       }
-//     });
-//
-//     It("STONE BY DAY ability should be defined with correct text", () => {
-//       Const testEngine = new TestEngine({
-//         Play: [lexingtonSmallInStature],
-//       });
-//
-//       Const cardUnderTest = testEngine.getCardModel(lexingtonSmallInStature);
-//
-//       Const stoneByDayAbility = lexingtonSmallInStature.abilities?.find(
-//         (ability) => "name" in ability && ability.name === "STONE BY DAY",
-//       );
-//
-//       If (stoneByDayAbility && "text" in stoneByDayAbility) {
-//         Expect(stoneByDayAbility.text).toBe(
-//           "If you have 3 or more cards in your hand, this character can't ready.",
-//         );
-//       }
-//     });
-//
-//     It("should have Stone By Day ability defined", () => {
-//       Const ability = lexingtonSmallInStature.abilities?.find(
-//         (a) => "name" in a && a.name === "STONE BY DAY",
-//       );
-//
-//       Expect(ability).toBeDefined();
-//       If (
-//         Ability &&
-//         "type" in ability &&
-//         Ability.type === "static" &&
-//         "ability" in ability
-//       ) {
-//         Expect(ability.ability).toBe("effects");
-//       }
-//     });
-//   });
-//
-//   Describe("Stats and basic properties", () => {
-//     It("should have correct stats", () => {
-//       Const testEngine = new TestEngine({
-//         Play: [lexingtonSmallInStature],
-//       });
-//
-//       Const cardUnderTest = testEngine.getCardModel(lexingtonSmallInStature);
-//
-//       Expect(cardUnderTest.strength).toBe(4);
-//       Expect(cardUnderTest.willpower).toBe(4);
-//       Expect(cardUnderTest.lore).toBe(1);
-//       Expect(cardUnderTest.cost).toBe(3);
-//     });
-//
-//     It("should be inkwell card", () => {
-//       Expect(lexingtonSmallInStature.inkwell).toBe(true);
-//     });
-//
-//     It("should have correct characteristics", () => {
-//       Expect(lexingtonSmallInStature.characteristics).toEqual([
-//         "storyborn",
-//         "ally",
-//         "gargoyle",
-//       ]);
-//     });
-//
-//     It("should be steel color", () => {
-//       Expect(lexingtonSmallInStature.colors).toEqual(["steel"]);
-//     });
-//
-//     It("should be uncommon rarity", () => {
-//       Expect(lexingtonSmallInStature.rarity).toBe("uncommon");
-//     });
-//   });
-// });
-//
+import { describe, expect, it } from "bun:test";
+import { LorcanaMultiplayerTestEngine, createMockCharacter } from "@tcg/lorcana-engine/testing";
+import { lexingtonSmallInStature } from "./183-lexington-small-in-stature";
+
+const filler1 = createMockCharacter({
+  id: "lexington-stature-filler-1",
+  name: "Filler 1",
+  cost: 1,
+});
+const filler2 = createMockCharacter({
+  id: "lexington-stature-filler-2",
+  name: "Filler 2",
+  cost: 1,
+});
+const filler3 = createMockCharacter({
+  id: "lexington-stature-filler-3",
+  name: "Filler 3",
+  cost: 1,
+});
+
+const evasiveDefender = createMockCharacter({
+  id: "lexington-stature-evasive-defender",
+  name: "Evasive Defender",
+  cost: 3,
+  strength: 1,
+  willpower: 4,
+  abilities: [
+    { id: "lexington-stature-evasive-defender-evasive", type: "keyword", keyword: "Evasive" },
+  ],
+});
+
+describe("Lexington - Small in Stature", () => {
+  describe("Alert - This character can challenge as if they had Evasive.", () => {
+    it("can challenge a character with Evasive", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        { play: [{ card: lexingtonSmallInStature, isDrying: false }], deck: 2 },
+        { play: [{ card: evasiveDefender, exerted: true }], deck: 2 },
+      );
+
+      expect(
+        testEngine.asPlayerOne().challenge(lexingtonSmallInStature, evasiveDefender),
+      ).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerTwo().getCardZone(evasiveDefender)).toBe("discard");
+    });
+  });
+
+  describe("STONE BY DAY - If you have 3 or more cards in your hand, this character can't ready.", () => {
+    it("stays exerted through your ready step while you have 3 cards in hand", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          play: [{ card: lexingtonSmallInStature, exerted: true, isDrying: false }],
+          hand: [filler1, filler2, filler3],
+          deck: 5,
+        },
+        { deck: 5 },
+      );
+
+      expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerTwo().passTurn()).toBeSuccessfulCommand();
+
+      expect(testEngine.asPlayerOne().isExerted(lexingtonSmallInStature)).toBe(true);
+    });
+
+    it("readies normally with 2 cards in hand", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          play: [{ card: lexingtonSmallInStature, exerted: true, isDrying: false }],
+          hand: [filler1, filler2],
+          deck: 5,
+        },
+        { deck: 5 },
+      );
+
+      expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerTwo().passTurn()).toBeSuccessfulCommand();
+
+      expect(testEngine.asPlayerOne().isExerted(lexingtonSmallInStature)).toBe(false);
+    });
+  });
+});
