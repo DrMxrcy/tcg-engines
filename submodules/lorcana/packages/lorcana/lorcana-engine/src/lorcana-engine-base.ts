@@ -38,7 +38,7 @@ import type {
 } from "./available-moves";
 import type { CommandFailure } from "#core";
 import type { CardPlayedPayload } from "./types";
-import { cardHasName, hasShift, isSong } from "./card-utils";
+import { cardHasName, getCardNameVariants, hasShift, isSong } from "./card-utils";
 import {
   getShiftRules,
   getSingTogetherThreshold,
@@ -495,7 +495,7 @@ export abstract class LorcanaEngineBase {
         handCards,
         revealCount,
         ability.cost?.revealSameName === true,
-        (id) => this.getCardDefinitionByInstanceId(id).name,
+        (id) => getCardNameVariants(this.getCardDefinitionByInstanceId(id)),
       );
       selectableCosts.push({
         kind: "revealCards",
