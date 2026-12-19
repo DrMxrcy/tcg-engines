@@ -102,15 +102,12 @@ export function resolveGainLoreEffect(
   effect: GainLoreEffect,
   resolvedInput: ResolvedGainLoreEffectInput,
 ): boolean {
+  // The base amount may be 0 or less: a replacement effect can still raise it, so the
+  // zero check runs per player, after that player's replacement.
   const gainAmount =
-    typeof resolvedInput.gainAmount === "number" &&
-    Number.isFinite(resolvedInput.gainAmount) &&
-    resolvedInput.gainAmount > 0
+    typeof resolvedInput.gainAmount === "number" && Number.isFinite(resolvedInput.gainAmount)
       ? resolvedInput.gainAmount
-      : undefined;
-  if (!gainAmount) {
-    return false;
-  }
+      : 0;
 
   const targetPlayerIds = resolveGainLoreTargetPlayerIds(
     ctx,
@@ -126,7 +123,7 @@ export function resolveGainLoreEffect(
       continue;
     }
     const playerGainAmount = resolvedInput.gainAmountForPlayer?.(playerId) ?? gainAmount;
-    if (playerGainAmount <= 0) {
+    if (!Number.isFinite(playerGainAmount) || playerGainAmount <= 0) {
       continue;
     }
     gained = true;
