@@ -9,6 +9,7 @@ import {
 } from "@tcg/lorcana-engine/testing";
 import { singer } from "../../../helpers/abilities/singer";
 import { powerlineMegastar } from "./017-powerline-megastar";
+import { neverGonnaLetYouCry } from "../actions/030-never-gonna-let-you-cry";
 
 const backupSingerCard = createMockCharacter({
   id: "powerline-backup-singer-card",
@@ -362,5 +363,46 @@ describe("Powerline - Megastar", () => {
     expect(game.asPlayerTwo().getCardZone(secondBackupSingerCard)).toBe("hand");
     expect(game.asPlayerTwo().getPendingEffects()).toHaveLength(0);
     expect(game.asPlayerTwo().getBagCount()).toBe(0);
+  });
+});
+
+describe("Powerline - Megastar - Hyperia City Set Release Notes (2026-10-19)", () => {
+  // Release notes, Powerline - Megastar / Never Gonna Let You Cry: when Powerline sings the
+  // song, the song resolves first (up to two cost-2-or-less characters return), then
+  // BACKUP SINGERS returns a character with Singer.
+  it("ruling: singing Never Gonna Let You Cry resolves the song before BACKUP SINGERS", () => {
+    const cheapSinger = createMockCharacter({
+      id: "powerline-ruling-cheap-singer",
+      name: "Cheap Singer",
+      cost: 2,
+      abilities: [singer(2)],
+    });
+    const cheapPlain = createMockCharacter({
+      id: "powerline-ruling-cheap-plain",
+      name: "Cheap Plain",
+      cost: 2,
+    });
+    const engine = LorcanaMultiplayerTestEngine.createWithFixture({
+      hand: [neverGonnaLetYouCry],
+      play: [{ card: powerlineMegastar, isDrying: false }],
+      discard: [cheapSinger, cheapPlain, backupSingerCard],
+      deck: 6,
+    });
+    expect(
+      engine.asPlayerOne().singSong(neverGonnaLetYouCry, powerlineMegastar),
+    ).toBeSuccessfulCommand();
+    // First decision: the song's "up to 2" return (two cards, one without Singer).
+    expect(
+      engine.asPlayerOne().resolveNextPending({ targets: [cheapSinger, cheapPlain] }),
+    ).toBeSuccessfulCommand();
+    expect(engine.asPlayerOne().getCardZone(cheapSinger)).toBe("hand");
+    expect(engine.asPlayerOne().getCardZone(cheapPlain)).toBe("hand");
+    expect(engine.asPlayerOne().getCardZone(backupSingerCard)).toBe("discard");
+    // Then BACKUP SINGERS: the only Singer left in the discard.
+    expect(
+      engine.asPlayerOne().resolvePendingByCard(powerlineMegastar, { targets: [backupSingerCard] }),
+    ).toBeSuccessfulCommand();
+    expect(engine.asPlayerOne().getCardZone(backupSingerCard)).toBe("hand");
+    expect(engine.asPlayerOne().getPendingEffects()).toHaveLength(0);
   });
 });

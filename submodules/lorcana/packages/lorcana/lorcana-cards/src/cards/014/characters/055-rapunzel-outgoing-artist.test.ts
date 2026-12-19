@@ -210,3 +210,56 @@ describe("Rapunzel - Outgoing Artist", () => {
     expect(engine.asPlayerOne().getCardZone(item)).toBe("hand");
   });
 });
+
+describe("Rapunzel - Outgoing Artist - Hyperia City Set Release Notes (2026-10-19)", () => {
+  // Release notes, Rapunzel - Outgoing Artist: Picture Perfect says "another" character, so
+  // Rapunzel can't choose herself when she is the only character in play. If another Rapunzel
+  // is in play, any character card can be revealed, including a Rapunzel.
+  const rapunzelInHand = createMockCharacter({
+    id: "rap-ruling-hand-rapunzel",
+    name: "Rapunzel",
+    version: "Hand Version",
+    cost: 2,
+  });
+  const otherRapunzel = createMockCharacter({
+    id: "rap-ruling-other-rapunzel",
+    name: "Rapunzel",
+    version: "Board Version",
+    cost: 3,
+  });
+
+  it("ruling: alone in play, she cannot choose herself, so revealing a Rapunzel draws nothing", () => {
+    const engine = LorcanaMultiplayerTestEngine.createWithFixture({
+      play: [{ card: rapunzelOutgoingArtist, isDrying: false }],
+      hand: [rapunzelInHand],
+      deck: 3,
+    });
+    expect(engine.asPlayerOne().quest(rapunzelOutgoingArtist)).toBeSuccessfulCommand();
+    if (engine.asPlayerOne().getBagCount() > 0) {
+      engine.asPlayerOne().resolvePendingByCard(rapunzelOutgoingArtist, {
+        resolveOptional: true,
+        targets: [rapunzelOutgoingArtist, rapunzelInHand],
+      });
+    }
+    expect(engine.asPlayerOne().getZonesCardCount().deck).toBe(3);
+    expect(engine.asPlayerOne().getZonesCardCount().hand).toBe(1);
+  });
+
+  it("ruling: with another Rapunzel in play, revealing a Rapunzel from hand draws a card", () => {
+    const engine = LorcanaMultiplayerTestEngine.createWithFixture({
+      play: [{ card: rapunzelOutgoingArtist, isDrying: false }, otherRapunzel],
+      hand: [rapunzelInHand],
+      deck: 3,
+    });
+    expect(engine.asPlayerOne().quest(rapunzelOutgoingArtist)).toBeSuccessfulCommand();
+    expect(
+      engine.asPlayerOne().resolvePendingByCard(rapunzelOutgoingArtist, {
+        resolveOptional: true,
+        targets: [otherRapunzel, rapunzelInHand],
+      }),
+    ).toBeSuccessfulCommand();
+    expect(engine.asPlayerOne().getZonesCardCount().deck).toBe(2);
+    expect(engine.asPlayerOne().getZonesCardCount().hand).toBe(2);
+    expect(engine.asPlayerOne().getCardZone(rapunzelInHand)).toBe("hand");
+  });
+});

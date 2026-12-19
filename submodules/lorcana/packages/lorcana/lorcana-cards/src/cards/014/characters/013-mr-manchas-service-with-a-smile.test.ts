@@ -202,3 +202,30 @@ it("reduces Player Two's alternate Shift payment", () => {
   expect(game.asPlayerTwo().getCardsUnderCount(shifted)).toBe(1);
   expect(game.asPlayerTwo().getBagCount()).toBe(0);
 });
+
+describe("Mr. Manchas - Service with a Smile - Hyperia City Set Release Notes (2026-10-19)", () => {
+  // Release notes, Mr. Manchas - Service with a Smile: questing twice in one turn stacks the
+  // reduction, so the next character costs 2 {I} less.
+  it("ruling: the same Manchas questing twice in one turn makes the next character cost 2 less", () => {
+    const readyAction = createMockAction({
+      id: "manchas-ruling-ready",
+      name: "Ready Again",
+      cost: 0,
+      abilities: [{ type: "action", effect: { type: "ready", target: "CHOSEN_CHARACTER" } }],
+    });
+    const game = LorcanaMultiplayerTestEngine.createWithFixture({
+      play: [{ card: mrManchasServiceWithASmile, isDrying: false }],
+      hand: [readyAction, priceyAlly],
+      inkwell: priceyAlly.cost - 2,
+      deck: 6,
+    });
+    expect(game.asPlayerOne().quest(mrManchasServiceWithASmile)).toBeSuccessfulCommand();
+    expect(
+      game.asPlayerOne().playCard(readyAction, { targets: [mrManchasServiceWithASmile] }),
+    ).toBeSuccessfulCommand();
+    expect(game.asPlayerOne().quest(mrManchasServiceWithASmile)).toBeSuccessfulCommand();
+    expect(game.asPlayerOne().playCard(priceyAlly)).toBeSuccessfulCommand();
+    expect(game.asPlayerOne().getCardZone(priceyAlly)).toBe("play");
+    expect(game.asPlayerOne().getAvailableInk(PLAYER_ONE)).toBe(0);
+  });
+});

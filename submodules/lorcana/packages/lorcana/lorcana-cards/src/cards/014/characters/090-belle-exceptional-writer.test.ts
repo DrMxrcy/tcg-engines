@@ -424,3 +424,43 @@ it("Player Two's exact copies ignore opposing exertions/actions and work on thei
   expect(game.asPlayerTwo().getBagCount()).toBe(0);
   expect(game.asPlayerTwo().getPendingEffects()).toHaveLength(0);
 });
+
+describe("Belle - Exceptional Writer - Hyperia City Set Release Notes (2026-10-19)", () => {
+  // Release notes, Belle - Exceptional Writer: questing twice in one turn stacks Hyperia City
+  // Tips, so the next action costs 4 {I} less. A character readies her so no action is used.
+  it("ruling: the same Belle questing twice in one turn makes the next action cost 4 less", () => {
+    const readier = createMockCharacter({
+      id: "belle-writer-ruling-readier",
+      name: "Readier",
+      cost: 0,
+      abilities: [
+        {
+          id: "belle-writer-ruling-readier-1",
+          name: "Ready Up",
+          type: "triggered",
+          trigger: { event: "play", on: "SELF", timing: "when" },
+          effect: { type: "ready", target: "CHOSEN_CHARACTER" },
+          text: "When you play this character, ready chosen character.",
+        },
+      ],
+    });
+    const game = LorcanaMultiplayerTestEngine.createWithFixture({
+      play: [{ card: belleExceptionalWriter, isDrying: false }],
+      hand: [readier, bigAction],
+      inkwell: 0,
+      deck: 6,
+    });
+    expect(game.asPlayerOne().quest(belleExceptionalWriter)).toBeSuccessfulCommand();
+    expect(game.asPlayerOne().playCard(readier)).toBeSuccessfulCommand();
+    if (game.asPlayerOne().getBagCount() > 0) {
+      expect(
+        game.asPlayerOne().resolvePendingByCard(readier, { targets: [belleExceptionalWriter] }),
+      ).toBeSuccessfulCommand();
+    }
+    expect(game.asPlayerOne().isExerted(belleExceptionalWriter)).toBe(false);
+    expect(game.asPlayerOne().quest(belleExceptionalWriter)).toBeSuccessfulCommand();
+    // bigAction costs 4 and no ink is available: only a 2 + 2 reduction pays for it.
+    expect(game.asPlayerOne().playCard(bigAction)).toBeSuccessfulCommand();
+    expect(game.asPlayerOne().getCardZone(bigAction)).toBe("discard");
+  });
+});
