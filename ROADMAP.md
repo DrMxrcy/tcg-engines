@@ -13,7 +13,7 @@
 <!-- Free-form; sync never rewrites this region. ONE bullet per idea (`roadmap.py idea`).
      Long write-ups (brainstorms, review findings) go to .roadmap/notes/ files and get linked. -->
 <!-- roadmap:auto:start -->
-**Current version: v0.2.0**
+**Current version: v0.3.0**
 
 ## 📊 Versions
 
@@ -25,15 +25,16 @@
 
 ### [x] v0.1.3 — 100% · 13 items · shipped 2026-12-18 ([history](CHANGELOG.internal.md))
 
-### [x] v0.2.0 — 100%
-- [x] **#30 New promo-only cards: Hades - Dark Usurper (C3 28a/28b/29) and Oswald - Unpredictable Rabbit (D23 0) have no engine definition** `feature` — 100% ([plan](.roadmap/plans/030-new-promo-only-cards-hades-dark-usurper-c3-28a-28b-29-and-oswald-unpredictable-rabbit-d23-0-have-no-engine-definition.md))
-- [x] **#97 Lorcana: the planner fills its permutation cap with orderings of the first target combination, so later combinations are never tried** `bug` — 100% ([plan](.roadmap/plans/097-lorcana-the-planner-fills-its-permutation-cap-with-orderings-of-the-first-target-combination-so-later-combinations-are.md))
-- [x] **#98 Lorcana: getAvailableMoves checks only the first four ready items for the exert-items alternative cost, so a legal play can be hidden** `bug` — 100% ([plan](.roadmap/plans/098-lorcana-getavailablemoves-checks-only-the-first-four-ready-items-for-the-exert-items-alternative-cost-so-a-legal-play.md))
-- [x] **#99 Lorcana: targetSelectionResolved is shared across players, so a multi-player zero-minimum discard would skip the second player** `bug` — 100% ([plan](.roadmap/plans/099-lorcana-targetselectionresolved-is-shared-across-players-so-a-multi-player-zero-minimum-discard-would-skip-the-second.md))
-- [x] **#100 Lorcana: draw, mill, gain-lore and lose-lore each-player switches still act in seat order instead of active player first (CR 6.7.5)** `bug` — 100% ([plan](.roadmap/plans/100-lorcana-draw-mill-gain-lore-and-lose-lore-each-player-switches-still-act-in-seat-order-instead-of-active-player-first.md))
-- [x] **#101 Lorcana: Mirabel - Curious Child's reveal opens no reveal window, so the opponent never sees the revealed song** `bug` — 100% ([plan](.roadmap/plans/101-lorcana-mirabel-curious-child-s-reveal-opens-no-reveal-window-so-the-opponent-never-sees-the-revealed-song.md))
+### [x] v0.2.0 — 100% · 6 items · shipped 2026-12-19 ([history](CHANGELOG.internal.md))
 
 ### [ ] v0.3.0 — 0%
 - [ ] **#75 Test the engine paths the app depends on that no suite runs (save/restore 2%, replay 5%, view filter 0%) and the 678 card files without active tests** `chore` — 0% ([plan](.roadmap/plans/075-test-the-engine-paths-the-app-depends-on-that-no-suite-runs-save-restore-2-replay-5-view-filter-0-and-the-678-card.md))
+- [ ] **#102 Lorcana: no test covers per-player gain-lore replacement or that a blocked player does not consume it; base-0 gain-lore now returns before the replacement runs** `bug` — 0% ([plan](.roadmap/plans/102-lorcana-no-test-covers-per-player-gain-lore-replacement-or-that-a-blocked-player-does-not-consume-it-base-0-gain-lore.md))
+- [ ] **#103 Lorcana: Hades - Dark Usurper format test uses a stub lookup and the lore-win guard test asserts nothing; public inkwell reveal still logs as a look** `bug` — 0% ([plan](.roadmap/plans/103-lorcana-hades-dark-usurper-format-test-uses-a-stub-lookup-and-the-lore-win-guard-test-asserts-nothing-public-inkwell.md))
+- [ ] **#104 Lorcana: chosen-by-you/opponent per-player discard tests do not assert each target player was asked** `bug` — 0% ([plan](.roadmap/plans/104-lorcana-chosen-by-you-opponent-per-player-discard-tests-do-not-assert-each-target-player-was-asked.md))
+- [ ] **#105 Lorcana: planner overflow diagnostics report lower bounds as exact counts; countProduct is unused** `bug` — 0% ([plan](.roadmap/plans/105-lorcana-planner-overflow-diagnostics-report-lower-bounds-as-exact-counts-countproduct-is-unused.md))
+- [ ] **#106 Lorcana: reveal-window-expiry.ts is committed executable (mode 100755)** `bug` — 0% ([plan](.roadmap/plans/106-lorcana-reveal-window-expiry-ts-is-committed-executable-mode-100755.md))
+
+### [ ] v1.0.0 — 0%
 - [ ] **#89 Follow-up: Track upstream intake of #236, #237 and #238 so the app can return its pin to an upstream commit — remaining steps** `chore` — 0% (+1 waiting) ([plan](.roadmap/plans/089-follow-up-track-upstream-intake-of-236-237-and-238-so-the-app-can-return-its-pin-to-an-upstream-commit-remaining-steps.md))
 <!-- roadmap:auto:end -->

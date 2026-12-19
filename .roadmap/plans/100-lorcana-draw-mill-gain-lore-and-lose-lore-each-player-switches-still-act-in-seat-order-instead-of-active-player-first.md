@@ -6,6 +6,7 @@ version: 0.2.0
 status: done
 created: 2026-12-18
 foundIn: 95
+bugsFound: 102
 ---
 
 # 🐛 Plan 100: Lorcana: draw, mill, gain-lore and lose-lore each-player switches still act in seat order instead of active player first (CR 6.7.5)

@@ -2,11 +2,22 @@
 
 _Full work log — every item, including internal/dev work. The curated public changelog is CHANGELOG.md._
 
+## v1.0.0 — (in progress)
+
+### ⚡ Improved
+- (pending) Follow-up: Track upstream intake of #236, #237 and #238 so the app can return its pin to an upstream commit — remaining steps
+
 ## v0.3.0 — (in progress)
+
+### 🐛 Fixed
+- (pending) Lorcana: no test covers per-player gain-lore replacement or that a blocked player does not consume it; base-0 gain-lore now returns before the replacement runs
+- (pending) Lorcana: Hades - Dark Usurper format test uses a stub lookup and the lore-win guard test asserts nothing; public inkwell reveal still logs as a look
+- (pending) Lorcana: chosen-by-you/opponent per-player discard tests do not assert each target player was asked
+- (pending) Lorcana: planner overflow diagnostics report lower bounds as exact counts; countProduct is unused
+- (pending) Lorcana: reveal-window-expiry.ts is committed executable (mode 100755)
 
 ### ⚡ Improved
 - (pending) More of the engine and card catalog is covered by automated tests.
-- (pending) Follow-up: Track upstream intake of #236, #237 and #238 so the app can return its pin to an upstream commit — remaining steps
 
 ## v0.2.0 — 2026-12-19
 

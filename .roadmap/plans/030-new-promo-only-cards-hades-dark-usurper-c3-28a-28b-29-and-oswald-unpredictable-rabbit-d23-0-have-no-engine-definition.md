@@ -5,6 +5,7 @@ type: feature
 version: 0.2.0
 status: done
 created: 2026-12-03
+bugsFound: 103
 ---
 
 # Plan 30: New promo-only cards: Hades - Dark Usurper (C3 28a/28b/29) and Oswald - Unpredictable Rabbit (D23 0) have no engine definition
