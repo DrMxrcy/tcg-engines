@@ -47,6 +47,15 @@ created: 2026-12-19
 - [ ] Step 4: Black Cauldron + Belle stack-to-discard test (CR 4.3.2) -> target: submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/007/characters/159-belle-apprentice-inventor.test.ts
 - [ ] Step 5: Thomas O'Malley active-first reveal order (CR 6.7.6.1) and CR 8.1.2 duration test -> target: submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/014/characters/152-thomas-omalley-savvy-vagabond.test.ts, submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/effects
 - [ ] Step 6: Full card and engine suites against the baseline -> target: test box
+- [ ] Step 7: Fix: Lorcana: a free play-card effect bypasses Clawhauser - Friendly Face's Everyone's Buddy play condition (hand and discard) -> target: TBD
+- [ ] Step 8: Fix: Lorcana: Merlin's Wand reveal cost does not count Hunny Mages as named Winnie the Pooh or Piglet -> target: TBD
+- [ ] Step 9: Fix: Lorcana: Thomas O'Malley - Savvy Vagabond Lucky Break resolves players in seat order, not active player first (CR 6.7.6.1) -> target: TBD
 
 ## 📚 Sources
 - Sources: CR 2.3.0, effective 2026-10-16 (https://files.disneylorcana.com/CRUpdate_EN_Oct-2026.pdf, text in .claude/skills/lorcana-research/references/comprehensive-rules-2.3.0.txt); Hyperia City Set Release Notes, 2026-10-19 (https://disneylorcana.com/en/news/2026/10/disney-lorcana-tcg-set-release-notes-hyperia-city/). Research of 2026-12-19 read ink/app at 5b8b5bed3 (read-only scouts, no suites run).
+
+## 🐞 Found during build
+
+- Step 7: Lorcana: a free play-card effect bypasses Clawhauser - Friendly Face's Everyone's Buddy play condition (hand and discard) (2026-12-19) — observed: CHORE-113 ruling test (CR 2.3.0 / Hyperia City release notes): mock play-card free from hand or discard targeting Clawhauser with no other character played this turn puts it in play (Expected hand/discard, Received play). The play-card effect path skips self-play-condition. Failing test: test/lorcana-cr230-hyperia-rulings a82944ae4 (014/characters/015).
+- Step 8: Lorcana: Merlin's Wand reveal cost does not count Hunny Mages as named Winnie the Pooh or Piglet (2026-12-19) — observed: CHORE-113 ruling test: revealing Hunny Mages with Piglet - Hunny Mage Apprentice or Winnie the Pooh - Hunny Archmage fails with "Not enough eligible hand cards to pay the reveal cost" (ABILITY_COST_UNPAYABLE). Failing test: a82944ae4 (014/items/066).
+- Step 9: Lorcana: Thomas O'Malley - Savvy Vagabond Lucky Break resolves players in seat order, not active player first (CR 6.7.6.1) (2026-12-19) — observed: CHORE-113 ruling test: player two quests, tied top cards; revealedCardToHand log order is [player_one, player_two], expected [player_two, player_one]. reveal-tops-highest-cost-to-hand-effect.ts loops state.playerIds. Failing test: a82944ae4 (014/characters/152).
