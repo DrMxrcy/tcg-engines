@@ -1,25 +1,12 @@
 import type { CardInstanceId, PlayerId } from "#core";
 import type { LorcanaCardDefinition } from "@tcg/lorcana-types";
 import type { PlayCardExecutionContext } from "../resolution/action-effects/types";
-import {
-  attachAdditionalShiftTarget,
-  attachShiftStack,
-  moveCardOutOfPlayWithStack,
-} from "../state/shift-stack";
+import { attachAdditionalShiftTarget, attachShiftStack } from "../state/shift-stack";
 import { retargetContinuousEffects } from "../effects/continuous-effects";
 import {
   getEntersWithDamageAmount,
   getObservingEntersWithDamage,
 } from "../resolution/action-effects/play-card-effect";
-import { createProjectionState, getEffectiveWillpower } from "../../rules/derived-state";
-import { getOrBuildMoveRegistry } from "../rules/move-registry-cache";
-import {
-  emitTriggeredLorcanaEvent,
-  flushTriggeredEventsToBag,
-  snapshotTriggeredCandidatesForCard,
-} from "../effects/triggered-abilities";
-import { recordBanishedCharacterThisTurn } from "../state/turn-metrics";
-import { getKeywordsBeforeBanish } from "./banish-snapshot";
 
 export interface ExecuteShiftPlayOptions {
   entersExerted?: boolean;
@@ -29,11 +16,12 @@ export interface ExecuteShiftPlayOptions {
 
 /**
  * Executes the Shift stacking mechanic for a card that has just been moved to
- * the play zone. Handles damage inheritance, enters-play state, and the GSC
- * lethal-damage banish check.
+ * the play zone. Handles damage inheritance and enters-play state.
  *
- * Returns `true` when the card was immediately banished by GSC (lethal
- * inherited damage), in which case no "cardPlayed" event should be emitted.
+ * Lethal inherited or entry damage is not checked here: the card has been
+ * played, so the caller records the play event first and the next game state
+ * check banishes it (CR 1.8.1, 4.3.3, 4.3.4.2, 6.7.9), exactly as for a
+ * character played without Shift.
  */
 export function executeShiftPlay(
   ctx: PlayCardExecutionContext,
@@ -42,7 +30,7 @@ export function executeShiftPlay(
   playerId: PlayerId,
   cardDef: LorcanaCardDefinition,
   options?: ExecuteShiftPlayOptions,
-): boolean {
+): void {
   const targetMeta = ctx.cards.require(shiftTarget).meta;
   attachShiftStack(ctx, cardId, shiftTarget, playerId, targetMeta);
   retargetContinuousEffects(ctx, shiftTarget, cardId);
@@ -67,43 +55,4 @@ export function executeShiftPlay(
     playedCostType: "shift",
     temporaryShiftReturnTurn: options?.temporaryShiftReturnTurn,
   });
-
-  // GSC: if inherited damage is lethal, banish immediately before triggered
-  // abilities resolve (per Lorcana rules §1.8.1.4).
-  const derivedState = createProjectionState(ctx.framework.state, ctx.G);
-  const registry = getOrBuildMoveRegistry(ctx);
-  const getDef = (id: CardInstanceId) =>
-    ctx.cards.getDefinition(id) as LorcanaCardDefinition | undefined;
-  const effectiveWillpower = getEffectiveWillpower(cardDef, derivedState, cardId, getDef, registry);
-
-  if (effectiveWillpower > 0 && inheritedDamage >= effectiveWillpower) {
-    const triggerCandidates = snapshotTriggeredCandidatesForCard(ctx, cardId);
-    const keywordsBeforeBanish = getKeywordsBeforeBanish(ctx, cardId, playerId);
-    moveCardOutOfPlayWithStack(ctx, cardId, { zone: "discard", playerId });
-    emitTriggeredLorcanaEvent(
-      ctx,
-      "cardBanished",
-      {
-        cardId,
-        sourceId: null,
-        snapshot: {
-          damageDealt: 0,
-          keywordsBeforeBanish,
-        },
-        reason: "lethal damage",
-      },
-      {
-        event: "banish",
-        playerId,
-        subjectCardId: cardId,
-        triggerSourceCardId: cardId,
-        triggerCandidates,
-      },
-    );
-    recordBanishedCharacterThisTurn(ctx, cardId);
-    flushTriggeredEventsToBag(ctx);
-    return true;
-  }
-
-  return false;
 }
