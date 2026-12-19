@@ -13,6 +13,7 @@
   "lorcana.scry.detail": "Miró las {count} primeras cartas: {lookedAt}.",
   "lorcana.effect.lookAtInkwell": "Miró su tintero ({count} cartas).",
   "lorcana.effect.lookAtInkwell.detail": "Miró su tintero ({count} cartas): {cardIds}.",
+  "lorcana.effect.revealInkwell": "Reveló su tintero ({count} cartas): {cardIds}.",
   "lorcana.move.playCard": "Jugó {cardId}.",
   "lorcana.move.playCard.fromDiscard": "Jugó {cardId} desde el descarte.",
   "lorcana.move.quest": "Envió a {cardId} a la búsqueda y obtuvo {loreGained} de saber.",

@@ -1,7 +1,10 @@
 import { describe, expect, it } from "bun:test";
-import type { CharacterCard, LorcanaSetCode } from "@tcg/lorcana-types";
+import type { CharacterCard } from "@tcg/lorcana-types";
 import { LORCANA_FORMATS, validateDeckForFormat } from "@tcg/lorcana-types";
 import { LorcanaMultiplayerTestEngine, PLAYER_ONE } from "@tcg/lorcana-engine/testing";
+// The deck validator's real lookup (the server adapter depends on this package,
+// so it is imported by path rather than as a dependency).
+import { getLorcanaCardFormatLookup } from "../../../../../lorcana-server-adapter/src/card-format-lookup";
 import { cardsAuxKv, resolveLorcanaStableIdentity } from "../../../data";
 import printingMetadata from "../../../data/cards.aux.printing-metadata.json";
 import { hydrosIceTitan } from "../../003/characters/039-hydros-ice-titan";
@@ -85,17 +88,15 @@ describe("Hades - Dark Usurper (C3 #28a, #28b, #29)", () => {
     );
     expect(rotationStates).toEqual(["None", "None", "None"]);
 
-    const lookup = (id: string) =>
-      id === hades.id
-        ? {
-            canonicalId: hades.canonicalId,
-            fullName: "Hades - Dark Usurper",
-            // "set15" is not a LorcanaSetCode, like the deck-builder lookup maps it.
-            sets: [] as LorcanaSetCode[],
-            inkTypes: ["sapphire"],
-            rotationStates,
-          }
-        : undefined;
+    const lookup = getLorcanaCardFormatLookup();
+    // The lookup knows the card (an unknown card skips the set check) and finds
+    // no Lorcana set code for its printings.
+    expect(lookup(hades.id)).toMatchObject({
+      canonicalId: hades.canonicalId,
+      fullName: "Hades - Dark Usurper",
+      sets: [],
+      rotationStates: ["None"],
+    });
     for (const format of Object.values(LORCANA_FORMATS)) {
       const result = validateDeckForFormat([{ cardId: hades.id, quantity: 4 }], lookup, format);
       expect(result.rules.find((rule) => rule.kind === "CARD_SET")?.passed).toBe(false);

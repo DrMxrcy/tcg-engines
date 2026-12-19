@@ -13,6 +13,7 @@
   "lorcana.scry.detail": "Looked at the top {count} cards: {lookedAt}.",
   "lorcana.effect.lookAtInkwell": "Looked at their inkwell ({count} cards).",
   "lorcana.effect.lookAtInkwell.detail": "Looked at their inkwell ({count} cards): {cardIds}.",
+  "lorcana.effect.revealInkwell": "Revealed their inkwell ({count} cards): {cardIds}.",
   "lorcana.move.playCard": "Played {cardId}.",
   "lorcana.move.playCard.fromDiscard": "Played {cardId} from discard.",
   "lorcana.move.quest": "Quested with {cardId} for {loreGained} lore.",
