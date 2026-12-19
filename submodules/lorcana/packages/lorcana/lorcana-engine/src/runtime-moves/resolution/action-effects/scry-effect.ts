@@ -8,6 +8,7 @@ import { hasTemporaryPlayerRestriction } from "../../effects/temporary-effects";
 import { emitTriggeredLorcanaEvent } from "../../effects/triggered-abilities";
 import { recordCardPutIntoInkwellThisTurn } from "../../state/turn-metrics";
 import { cardHasName, hasBodyguard, hasMayEnterPlayExertedOption } from "../../../card-utils";
+import { findUnmetSelfPlayCondition } from "../../rules/static-ability-utils";
 
 export type ScryDestinationSelection = {
   zone: string;
@@ -60,10 +61,14 @@ export function revealScryCards(
 
 const VALID_SCRY_SELECTION: RuntimeValidationResult = { valid: true };
 
+type SelfPlayConditionState = Parameters<typeof findUnmetSelfPlayCondition>[0]["state"];
+
 type ScryValidationContext = {
   cards: Pick<PlayCardExecutionContext["cards"], "getDefinition">;
+  G?: SelfPlayConditionState["G"];
   framework: {
     zones: Pick<PlayCardExecutionContext["framework"]["zones"], "getCards">;
+    state?: Pick<SelfPlayConditionState, "priority" | "status" | "_zonesPrivate" | "_zonesPublic">;
   };
 };
 
@@ -247,11 +252,47 @@ function evaluateSingleFilter(
   }
 }
 
+/**
+ * A "play" destination plays the card, so "You can't play this character unless ..."
+ * gates it like any other play (CR 4.3.2; Clawhauser - Safety Officer).
+ */
+function isScryPlayBlockedBySelfPlayCondition(
+  ctx: ScryValidationContext,
+  cardId: CardInstanceId,
+  destination: ScryDestination,
+  playerId: PlayerId | undefined,
+): boolean {
+  const state = ctx.framework.state;
+  if (destination.zone !== "play" || !playerId || !state || !ctx.G) {
+    return false;
+  }
+  const getDefinition = (instanceId: CardInstanceId) =>
+    ctx.cards.getDefinition(instanceId) as LorcanaCardDefinition | undefined;
+  return (
+    findUnmetSelfPlayCondition({
+      definition: getDefinition(cardId),
+      state: {
+        priority: state.priority,
+        status: state.status,
+        _zonesPrivate: state._zonesPrivate,
+        _zonesPublic: state._zonesPublic,
+        G: ctx.G,
+      },
+      controllerId: playerId,
+      getDefinitionByInstanceId: getDefinition,
+    }) !== undefined
+  );
+}
+
 function passesScryFilter(
   ctx: ScryValidationContext,
   cardId: CardInstanceId,
   destination: ScryDestination,
+  playerId?: PlayerId,
 ): boolean {
+  if (isScryPlayBlockedBySelfPlayCondition(ctx, cardId, destination, playerId)) {
+    return false;
+  }
   const filters = normalizeScryFilters(destination.filters ?? destination.filter);
   if (filters.length === 0) {
     return true;
@@ -297,6 +338,7 @@ export function validateScrySelection(
   if (destinations.length === 0) {
     return VALID_SCRY_SELECTION;
   }
+  const scryDeckPlayerId = resolveScryDeckPlayerId(cardPlayed, resolvedInput.selectedPlayerIds);
 
   // Top-of-deck cards that were looked at. Prefer the pre-resolved set (stored
   // in the pending effect) over re-reading from the deck zone.
@@ -361,7 +403,7 @@ export function validateScrySelection(
           "A card already assigned to a scry destination cannot be selected for another destination.",
         );
       }
-      if (!passesScryFilter(ctx, cardId, destination)) {
+      if (!passesScryFilter(ctx, cardId, destination, scryDeckPlayerId)) {
         return createInvalidScrySelection(
           `Selected card cannot be placed into scry destination ${destination.zone}.`,
         );
@@ -383,7 +425,7 @@ export function validateScrySelection(
     if (destination.remainder) {
       const remainderCards = lookedAtCards
         .filter((cardId) => !assignedCards.has(cardId))
-        .filter((cardId) => passesScryFilter(ctx, cardId, destination));
+        .filter((cardId) => passesScryFilter(ctx, cardId, destination, scryDeckPlayerId));
       const remainingSlots = Number.isFinite(maxCards)
         ? Math.max(0, maxCards - cardsForDestination.length)
         : remainderCards.length;
@@ -649,7 +691,7 @@ export function resolveScryEffect(
     const requestedSelection = queuedSelections.length > 0 ? queuedSelections.shift()! : [];
     const requestedCards = requestedSelection
       .filter((cardId) => validLookedCards.has(cardId) && !selectedCards.has(cardId))
-      .filter((cardId) => passesScryFilter(ctx, cardId, destination))
+      .filter((cardId) => passesScryFilter(ctx, cardId, destination, deckPlayerId))
       .slice(0, maxCards);
 
     let cardsForDestination = [...requestedCards];
@@ -660,7 +702,7 @@ export function resolveScryEffect(
     if (destination.remainder) {
       const remainderCards = lookedAtCards
         .filter((cardId) => !selectedCards.has(cardId))
-        .filter((cardId) => passesScryFilter(ctx, cardId, destination));
+        .filter((cardId) => passesScryFilter(ctx, cardId, destination, deckPlayerId));
       const remainingSlots = Number.isFinite(maxCards)
         ? Math.max(0, maxCards - cardsForDestination.length)
         : remainderCards.length;

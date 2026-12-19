@@ -7,6 +7,7 @@ import {
   PLAYER_TWO,
 } from "@tcg/lorcana-engine/testing";
 import { clawhauserSafetyOfficer } from "./015-clawhauser-safety-officer";
+import { mufasaBetrayedLeader } from "../../002/characters/014-mufasa-betrayed-leader";
 
 const otherCharacter = createMockCharacter({
   id: "clawhauser-other",
@@ -302,5 +303,78 @@ describe("Clawhauser - Safety Officer - Everyone's Buddy against free plays", ()
     expect(engine.asPlayerOne().playCard(freePlay)).toBeSuccessfulCommand();
     expect(engine.asPlayerOne().getCardZone(otherCharacter)).toBe("play");
     expect(engine.asPlayerOne().getCardZone(clawhauserSafetyOfficer)).toBe("hand");
+  });
+});
+
+// CR 4.3.2: a scry "play" destination (Mufasa - Betrayed Leader, THE SUN WILL SET) is a way of
+// playing the card, so Everyone's Buddy gates it too.
+describe("Clawhauser - Safety Officer - Everyone's Buddy against a scry play destination", () => {
+  const banishMufasaAndAccept = (engine: LorcanaMultiplayerTestEngine) => {
+    expect(engine.asServer().manualSetDamage(mufasaBetrayedLeader, 10)).toBeSuccessfulCommand();
+    expect(
+      engine.asPlayerOne().resolvePendingByCard(mufasaBetrayedLeader, { resolveOptional: true }),
+    ).toBeSuccessfulCommand();
+  };
+
+  it("rejects playing him from the top of the deck before another character this turn", () => {
+    const engine = LorcanaMultiplayerTestEngine.createWithFixture({
+      play: [mufasaBetrayedLeader],
+      deck: [clawhauserSafetyOfficer],
+    });
+    banishMufasaAndAccept(engine);
+
+    expect(
+      engine.asPlayerOne().resolveNextPending({
+        destinations: [{ zone: "play", cards: [clawhauserSafetyOfficer] }],
+      }),
+    ).not.toBeSuccessfulCommand();
+    expect(engine.asPlayerOne().getCardZone(clawhauserSafetyOfficer)).toBe("deck");
+
+    // The scry is still answerable: he goes back on top of the deck.
+    expect(engine.asPlayerOne().resolveNextPending({ destinations: [] })).toBeSuccessfulCommand();
+    expect(engine.asPlayerOne().getCardZone(clawhauserSafetyOfficer)).toBe("deck");
+    expect(engine.asPlayerOne()).toHaveZoneCounts({ deck: 1, play: 0, discard: 1 });
+  });
+
+  it("the bot does not pick the play destination for him and does not stall", () => {
+    const engine = LorcanaMultiplayerTestEngine.createWithFixture({
+      play: [mufasaBetrayedLeader],
+      deck: [clawhauserSafetyOfficer],
+    });
+    banishMufasaAndAccept(engine);
+
+    const candidates = engine.asPlayerOne().enumerateAutomatedActions().candidates;
+    const scryCandidates = candidates.filter((candidate) => "destinations" in candidate);
+    expect(scryCandidates.length).toBeGreaterThan(0);
+    for (const candidate of scryCandidates) {
+      const destinations =
+        (candidate as { destinations?: { zone: string; cards: string[] }[] }).destinations ?? [];
+      const playCards = destinations
+        .filter((destination) => destination.zone === "play")
+        .flatMap((destination) => destination.cards);
+      expect(playCards).toHaveLength(0);
+    }
+
+    expect(engine.asPlayerOne().takeAutomatedAction().finalResult).toBeSuccessfulCommand();
+    expect(engine.asPlayerOne().getCardZone(clawhauserSafetyOfficer)).toBe("deck");
+  });
+
+  it("plays him for free, exerted, once another character was played this turn", () => {
+    const engine = LorcanaMultiplayerTestEngine.createWithFixture({
+      hand: [otherCharacter],
+      inkwell: otherCharacter.cost,
+      play: [mufasaBetrayedLeader],
+      deck: [clawhauserSafetyOfficer],
+    });
+    expect(engine.asPlayerOne().playCard(otherCharacter)).toBeSuccessfulCommand();
+    banishMufasaAndAccept(engine);
+
+    expect(
+      engine.asPlayerOne().resolveNextPending({
+        destinations: [{ zone: "play", cards: [clawhauserSafetyOfficer] }],
+      }),
+    ).toBeSuccessfulCommand();
+    expect(engine.asPlayerOne().getCardZone(clawhauserSafetyOfficer)).toBe("play");
+    expect(engine.asPlayerOne().isExerted(clawhauserSafetyOfficer)).toBe(true);
   });
 });
