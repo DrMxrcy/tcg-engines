@@ -1,0 +1,9 @@
+# The five Coconut questions with no direct answer (status 2026-12-19)
+
+1. Nick Wilde with fewer than 4 items — SETTLED by official CR 2.3.0 6.1.5.1: in "[A]. If you do, [B]", "If [A] can't be completely performed, the effect can't continue in sequence." Fewer than 4 items: no lore. Engine: offer the ability only when 4 items can be banished (no partial banish for no gain). Card text unchanged since release (LorcanaJSON history).
+2. Whose "opposing" in Sisu — SETTLED by official CR 1.3.5.2 ("opponent ... any player other than the player who generated the effect") + glossary ("opposing character: A character played by an opponent"): measured from the Coconut's owner. Staff (Rav_Kyle, 2026-07-31): Sisu applies to all characters, opposing ones included; Kyle noted the "opposing" basis question without a later answer, so the CR reading stands.
+3. Two players with the same Coconut in one pod — NO RULE restricts it (rules PDF: each player chooses a Coconut). Community plays mirrors ("another Scrooge in a mirror", 2026-12-14); Gen Con staff doubled up Coconut decks across tables. Recommended owner ruling: allowed.
+4. Simultaneous 25 lore — official CR 1.8.4: results occur "in turn order". Same open question as the 20-lore tie (active-player-first vs starting-player-first); one owner ruling covers both.
+5. Once-per-game tracking — not a rules question any more for most cards: only Snow White still says "Once per game" (Mufasa and Robin Hood were revised away; LorcanaJSON history). Engine: a per-player, per-ability use flag that never resets. Robin Hood's "At the start of your first turn" fires once by definition.
+
+Also learned: John Silver (Resist per character) and Pocahontas, Aladdin & Genie, Judy Hopps were rewritten 2026-11-26; LorcanaJSON (MIT) publishes formatCoconutCards.json with a changelog and historic texts, the best machine-readable source for versioned Coconut data (cross-check against the official images).
