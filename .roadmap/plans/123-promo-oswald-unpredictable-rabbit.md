@@ -3,7 +3,7 @@ id: 123
 title: Promo: Oswald - Unpredictable Rabbit
 type: feature
 version: 0.3.0
-status: planned
+status: active
 created: 2026-12-19
 ---
 
@@ -22,11 +22,20 @@ created: 2026-12-19
 
 ## ✅ Acceptance
 - **Passes when:** the card can be played for 1 ink and cannot be inked; SUDDEN DETOUR can be used once during your turn only; discarding an action with cost 5 or more draws 1 and gains 1 lore; it offers no action with cost 4 or less, no non-action, and nothing at all with no eligible action in hand; it cannot be used during the opponent's turn.
+  > accepted: 2026-12-19 15/15 pass incl. all listed behaviours; verifier CONFIRMED
 - **Passes when:** the card's text matches Lorcast or LorcanaJSON once either lists it (neither does on 2026-12-19); until then the source is the owner-supplied listing above, recorded as a ruling.
+  > accepted: 2026-12-19 source = owner listing, recorded as ruling (no external listing yet)
 - **Passes when:** focused test and `check-types` are green on the test box, and the card suite shows no new failure against the baseline.
+  > accepted: 2026-12-19 clean 7c18974ed: focused 15 pass, check-types 3 pkgs 0, cards suite failure set identical to base (verifier rerun)
 - **Fails if:** an existing D23 printing or promo count test changes meaning, or the definition departs from the printed text.
 
 ## 🚶 Step-by-Step Checklist
-- [ ] Step 1: Pick folder, printing id and index wiring by reading how the D23 promos and the generator place cards; record the card data source as a ruling -> target: submodules/lorcana/packages/lorcana/lorcana-cards/src/cards
-- [ ] Step 2: Test first (play, ink, once-per-turn, cost 5+ action filter, draw and lore, opponent's turn) -> target: d23-000-oswald-unpredictable-rabbit.test.ts
+- [x] Step 1: Pick folder, printing id and index wiring by reading how the D23 promos and the generator place cards; record the card data source as a ruling -> target: submodules/lorcana/packages/lorcana/lorcana-cards/src/cards
+  > evidence: promo folder (shared with Hades), printing promo-d23-000, short id oWr (unique, case-insensitive), aux kv + printing metadata + identity registry like Hades; data source ruling recorded (2026-12-19)
+- [x] Step 2: Test first (play, ink, once-per-turn, cost 5+ action filter, draw and lore, opponent's turn) -> target: d23-000-oswald-unpredictable-rabbit.test.ts
+  > evidence: d23-000 test (15 tests: play 1 ink, not inkable, once per turn, cost 5+ action filter in moves/automation, draw 1 + 1 lore, rejects cost 4 / non-action, nothing offered without eligible action, not on opponent turn, illegal every format); engine reverted: 3 fail (2026-12-19)
 - [ ] Step 3: Definition and i18n; focused test, check-types, card suite against the baseline -> target: d23-000-oswald-unpredictable-rabbit.ts
+
+## ⚖️ Rulings
+
+- **Ruling (2026-12-19, owner):** Card data source for Oswald - Unpredictable Rabbit (D23 0): the owner-supplied listing in this plan (neither Lorcast nor LorcanaJSON lists the card on 2026-12-19). Filed in lorcana-cards/src/cards/promo (same folder as Hades after CHORE-127), short id oWr, printing promo-d23-000, set promo, setRotationState None (illegal in every format).
