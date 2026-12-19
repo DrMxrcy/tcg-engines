@@ -47,6 +47,7 @@ import type { SlottedTargetKind } from "../../../targeting/slotted-targets";
 import { hasBodyguard, hasMayEnterPlayExertedOption } from "../../../card-utils";
 import { getShiftRules, resolveShiftTargetCandidates } from "../../rules/play-card-rules";
 import { isLockedInkwellCard } from "../../state/locked-inkwell";
+import { findUnmetSelfPlayCondition } from "../../rules/static-ability-utils";
 
 type MoveDamageEndpoint = NonNullable<MoveDamageEffect["from"] | MoveDamageEffect["to"]>;
 type MoveDamageRefValue = Extract<MoveDamageEndpoint, { ref: string }>["ref"];
@@ -1525,6 +1526,31 @@ function getEligibleZoneCardsForPlayCardEffect(
     // Top-level card type constraint (e.g. effect.cardType = "character")
     if (!matchesPlayCardTypeConstraint(definition, effectRecord.cardType)) {
       return false;
+    }
+
+    // Never offer a card whose "can't play ... unless" condition is unmet; the
+    // execution path rejects it too (Hyperia City release notes, Clawhauser).
+    const G = args.ctx.G;
+    if (G) {
+      const ownerId =
+        (args.ctx.framework.zones.getCardOwner(cardId) as PlayerId | undefined) ??
+        args.cardPlayed.playerId;
+      const unmet = findUnmetSelfPlayCondition({
+        definition: definition as { abilities?: readonly unknown[] },
+        state: {
+          priority: args.ctx.framework.state.priority,
+          status: args.ctx.framework.state.status,
+          _zonesPrivate: args.ctx.framework.state._zonesPrivate,
+          _zonesPublic: args.ctx.framework.state._zonesPublic,
+          G,
+        },
+        controllerId: ownerId,
+        getDefinitionByInstanceId: (instanceId) =>
+          args.ctx.cards.getDefinition(instanceId) as LorcanaCardDefinition | undefined,
+      });
+      if (unmet) {
+        return false;
+      }
     }
 
     // Cost restriction (e.g. costRestriction: { comparison: "less-or-equal", value: 2 })

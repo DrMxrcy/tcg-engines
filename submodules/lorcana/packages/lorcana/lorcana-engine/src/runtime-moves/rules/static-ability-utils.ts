@@ -788,6 +788,48 @@ export function evaluateStaticCondition(args: {
   return evaluateCondition(condition, evaluationContext);
 }
 
+/**
+ * Returns the first self-play-condition static ability ("You can't play this character
+ * unless ...") on `definition` whose condition is not met, or `undefined` when nothing
+ * blocks the play. The restriction gates every way of playing the card, "play ... for free"
+ * effects included (CR 4.3.2; Hyperia City release notes, Clawhauser - Safety Officer).
+ */
+export function findUnmetSelfPlayCondition(args: {
+  definition: { readonly abilities?: readonly unknown[] } | undefined;
+  state: StaticAbilityState;
+  controllerId: PlayerId;
+  getDefinitionByInstanceId: (cardId: CardInstanceId) => LorcanaCardDefinition | undefined;
+}): { text?: string } | undefined {
+  for (const ability of args.definition?.abilities ?? []) {
+    if (typeof ability !== "object" || ability === null) {
+      continue;
+    }
+    const candidate = ability as {
+      type?: unknown;
+      effect?: { type?: unknown } | null;
+      condition?: Condition;
+      text?: string;
+    };
+    if (candidate.type !== "static" || candidate.effect?.type !== "self-play-condition") {
+      continue;
+    }
+    // No condition means the ability places no restriction.
+    if (!candidate.condition) {
+      continue;
+    }
+    const conditionMet = evaluateStaticCondition({
+      condition: candidate.condition,
+      state: args.state,
+      controllerId: args.controllerId,
+      getDefinitionByInstanceId: args.getDefinitionByInstanceId,
+    });
+    if (!conditionMet) {
+      return { text: candidate.text };
+    }
+  }
+  return undefined;
+}
+
 export function hasStaticSelfRestriction(args: {
   state: StaticAbilityState;
   cardId: CardInstanceId;
