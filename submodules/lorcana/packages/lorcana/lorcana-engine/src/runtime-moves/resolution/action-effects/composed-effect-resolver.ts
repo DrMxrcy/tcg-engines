@@ -187,6 +187,7 @@ import {
 import { isReturnToHandEffect, resolveReturnToHandEffect } from "./return-to-hand-effect";
 import { isRevealTopCardEffect, resolveRevealTopCardEffect } from "./reveal-top-card-effect";
 import { isRevealAndRouteEffect, resolveRevealAndRouteEffect } from "./reveal-and-route-effect";
+import { revealWindowExpiry } from "./reveal-window-expiry";
 import {
   getScryLookedAtCards,
   revealScryCards,
@@ -3287,6 +3288,12 @@ const actionEffectResolvers: Record<SupportedActionEffectType, ActionEffectResol
         ? getContextSelectionTargets(resolutionInput)
         : getCurrentSelectionTargets(resolutionInput)
     ) as CardInstanceId[];
+    if (!usesPreviousTarget && targets.length === 0) {
+      // A preceding select-target step stores its choice as context targets, so a
+      // bare reveal (Mirabel - Curious Child) finds no current targets and would
+      // open no window at all.
+      targets = getContextSelectionTargets(resolutionInput) as CardInstanceId[];
+    }
     if (
       usesPreviousTarget &&
       typeof _effect === "object" &&
@@ -3301,7 +3308,9 @@ const actionEffectResolvers: Record<SupportedActionEffectType, ActionEffectResol
       _ctx.framework.zones.reveal(
         targets,
         "all",
-        usesPreviousTarget ? { stateID: _ctx.framework.state.stateID + 1 } : undefined,
+        usesPreviousTarget
+          ? { stateID: _ctx.framework.state.stateID + 1 }
+          : revealWindowExpiry(_ctx),
       );
       if (!resolutionInput.eventSnapshot) {
         resolutionInput.eventSnapshot = {};
