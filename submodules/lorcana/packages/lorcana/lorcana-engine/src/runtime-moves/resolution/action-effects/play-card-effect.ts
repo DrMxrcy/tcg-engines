@@ -1184,7 +1184,7 @@ export function resolvePlayCardEffect(
       ctx.G.turnMetadata.cardsPlayedThisTurn.push(chosenCardId);
       ctx.G.turnMetadata.shiftPlayedThisTurn.push(chosenCardId);
 
-      const banishedByGSC = executeShiftPlay(
+      executeShiftPlay(
         ctx,
         chosenCardId as CardInstanceId,
         shiftTarget as CardInstanceId,
@@ -1193,31 +1193,31 @@ export function resolvePlayCardEffect(
         { entersExerted: effect.entersExerted === true },
       );
 
-      if (!banishedByGSC) {
-        emitTriggeredLorcanaEvent(
-          ctx,
-          "cardPlayed",
-          {
-            playerId,
-            cardId: chosenCardId,
-            cardType,
-            costType,
-            // Mirror the playCard move's payload so play triggers gated on the
-            // `used-shift` condition (e.g. Omnidroid — V.9 ENEMY DETECTED) fire
-            // when the effect's shift route plays the card. Without this flag
-            // the condition evaluator falls back to `usedShift === undefined`
-            // and skips the trigger entirely (P1 — bugrepeGnIWtt1Ah-_BPuVw3SPk).
-            usedShift: true,
-            shiftTargetId: shiftTarget,
-          },
-          {
-            event: "play",
-            playerId,
-            subjectCardId: chosenCardId,
-            triggerSourceCardId: chosenCardId,
-          },
-        );
-      }
+      // Lethal inherited or entry damage is banished by the sweep after the
+      // loop, once the play event is recorded (CR 1.8.1, 4.3.3, 4.3.4.2).
+      emitTriggeredLorcanaEvent(
+        ctx,
+        "cardPlayed",
+        {
+          playerId,
+          cardId: chosenCardId,
+          cardType,
+          costType,
+          // Mirror the playCard move's payload so play triggers gated on the
+          // `used-shift` condition (e.g. Omnidroid — V.9 ENEMY DETECTED) fire
+          // when the effect's shift route plays the card. Without this flag
+          // the condition evaluator falls back to `usedShift === undefined`
+          // and skips the trigger entirely (P1 — bugrepeGnIWtt1Ah-_BPuVw3SPk).
+          usedShift: true,
+          shiftTargetId: shiftTarget,
+        },
+        {
+          event: "play",
+          playerId,
+          subjectCardId: chosenCardId,
+          triggerSourceCardId: chosenCardId,
+        },
+      );
 
       if (resolutionInput.eventSnapshot) {
         resolutionInput.eventSnapshot.chosenCardId = chosenCardId;
