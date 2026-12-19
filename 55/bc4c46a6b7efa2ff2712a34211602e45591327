@@ -1,0 +1,23 @@
+.roadmap/config.json
+  s_60bb03ef8df76b::t_a80916d93e34e1 1230
+.roadmap/plans/123-promo-oswald-unpredictable-rabbit.md
+  s_60bb03ef8df76b::t_a4b7598a9a8eb4 6,25,27,29,33-36,38-41
+ROADMAP.md
+  s_60bb03ef8df76b::t_dea2a70fb8c2c2 26,45
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "55bc4c46a6b7efa2ff2712a34211602e45591327",
+  "prompts": {},
+  "sessions": {
+    "s_60bb03ef8df76b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0e141780-ee52-44cd-acd4-3396d9a72e79",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
