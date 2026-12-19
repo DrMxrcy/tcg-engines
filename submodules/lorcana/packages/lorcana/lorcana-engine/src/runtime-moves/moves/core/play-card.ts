@@ -2982,22 +2982,13 @@ export const playCard: LorcanaMoveDefinition<"playCard"> = {
         entersPlayExerted(ctx, cardId, cardDef) ||
         ((hasBodyguard(cardDef) || hasMayEnterPlayExertedOption(cardDef)) &&
           (params.enterPlayExerted === true || params.resolveOptional === true));
-      const banishedByGSC = executeShiftPlay(ctx, cardId, shiftTarget, currentPlayer, cardDef, {
+      // Lethal inherited or entry damage is banished by the game state check
+      // below, after the play event is recorded (CR 1.8.1, 4.3.3, 4.3.4.2).
+      executeShiftPlay(ctx, cardId, shiftTarget, currentPlayer, cardDef, {
         entersExerted,
         temporaryShiftReturnTurn,
         additionalShiftTargets: additionalShiftTargetIds,
       });
-      if (banishedByGSC) {
-        traceLorcanaRuntimeStep({
-          kind: "move.execution.completed",
-          moveId: "playCard",
-          playerId: currentPlayer,
-          cardId,
-          cardName,
-          message: "Move completes: playCard (banished by GSC due to lethal inherited damage)",
-        });
-        return;
-      }
     } else if (cardDef.cardType === "character") {
       const entersWithDamage =
         getEntersWithDamageAmount(cardDef) +
