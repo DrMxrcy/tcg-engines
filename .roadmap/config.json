@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "0.3.0",
-  "nextId": 131,
+  "nextId": 132,
   "items": [
     {
       "id": 1,
@@ -1180,6 +1180,14 @@
       "file": "plans/130-lorcana-verify-the-most-played-current-format-cards-with-unverified-abilities-top-25-then-next-25-in-play-rate-order.md",
       "note": "App handoff 2 ask 3. Input: the app's ranked list (pending). Per card verdict: verified / inconclusive / no model; every fix ships with a card test.",
       "audience": "internal"
+    },
+    {
+      "id": 131,
+      "slug": "lorcana-an-each-opponent-any-number-discard-never-prompts-the-second-opponent-in-a-3-player-game",
+      "title": "Lorcana: an EACH_OPPONENT any-number discard never prompts the second opponent in a 3-player game",
+      "type": "bug",
+      "version": "0.4.0",
+      "file": "plans/131-lorcana-an-each-opponent-any-number-discard-never-prompts-the-second-opponent-in-a-3-player-game.md"
     }
   ],
   "settings": {

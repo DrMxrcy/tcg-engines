@@ -16,6 +16,9 @@ _Full work log — every item, including internal/dev work. The curated public c
 - (pending) The bot's per-card roles (removal, sweeper, must-answer threat, evasive threat, synergy anchor) are exported.
 - (pending) Bot: information-set MCTS with determinization as an optional stronger policy for headless games and hints
 
+### 🐛 Fixed
+- (pending) Lorcana: an EACH_OPPONENT any-number discard never prompts the second opponent in a 3-player game
+
 ### ⚡ Improved
 - (pending) Each official card clarification in LorcanaJSON is checked against the engine; mismatches become bugs.
 - (pending) App handoff 2 ask 3. Input: the app's ranked list (pending). Per card verdict: verified / inconclusive / no model; every fix ships with a card test.
