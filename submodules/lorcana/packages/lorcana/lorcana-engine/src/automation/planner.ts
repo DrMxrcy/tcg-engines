@@ -21,6 +21,7 @@ import {
 } from "../runtime-moves/rules/play-card-rules";
 import {
   getGrantedActivatedAbilities,
+  findUnmetSelfPlayCondition,
   hasStaticChallengerFilteredRestriction,
   toStaticAbilityState,
 } from "../runtime-moves/rules/static-ability-utils";
@@ -571,7 +572,20 @@ function cardMatchesScryDestination(
   adapter: AutomatedActionPlannerAdapter,
   cardId: CardInstanceId,
   destination: ScryDestination,
+  playerId: PlayerId,
 ): boolean {
+  // The engine rejects a "play" pick whose self-play condition is unmet (CR 4.3.2).
+  if (
+    destination.zone === "play" &&
+    findUnmetSelfPlayCondition({
+      definition: adapter.getDefinitionByInstanceId(cardId),
+      state: toStaticAbilityState(adapter.state as LorcanaMatchState),
+      controllerId: playerId,
+      getDefinitionByInstanceId: (id) => adapter.getDefinitionByInstanceId(id),
+    })
+  ) {
+    return false;
+  }
   // The validator's own filter check: a planned selection must never fail
   // validateScrySelection, or the bag item stays open and the actor stalls.
   return scryDestinationAcceptsDefinition(adapter.getDefinitionByInstanceId(cardId), destination);
@@ -699,7 +713,7 @@ function buildScryDestinations(args: {
       available,
     );
     const matchingCards = remaining.filter((cardId) =>
-      cardMatchesScryDestination(adapter, cardId, destination),
+      cardMatchesScryDestination(adapter, cardId, destination, analysisPlayerId),
     );
     const sortCards =
       destination.zone === "deck-top"
