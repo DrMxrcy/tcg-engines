@@ -197,7 +197,8 @@ export function resolveDiscardEffect(
   let discardedAny = false;
   const variableSelection = resolvedInput.variableSelection === true;
   // Every player of a variable-amount ("any number") discard makes their own
-  // choice; an answer already submitted belongs to the first player not yet resolved.
+  // choice; an answer already submitted belongs to the first player not yet
+  // resolved, and only when that player's chooser is the one who submitted it.
   let submittedAnswerAvailable = variableSelection && resolvedInput.selectionSubmitted === true;
 
   for (const targetPlayerId of targetPlayerIds) {
@@ -255,7 +256,8 @@ export function resolveDiscardEffect(
           : targetPlayerId;
     const requiresExplicitSelectionByRules =
       sourceZone === "hand" && !discardAll && (effect.random !== true || effect.chosen === true);
-    const answeredVariableSelection = variableSelection && submittedAnswerAvailable;
+    const answeredVariableSelection =
+      variableSelection && submittedAnswerAvailable && actorId === chooserId;
     if (variableSelection && requiresExplicitSelectionByRules) {
       submittedAnswerAvailable = false;
     }
