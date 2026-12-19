@@ -1,100 +1,138 @@
-// LEGACY IMPLEMENTATION: FOR REFERENCE ONLY. AFTER MIGRATION REMOVE THIS!
-// /**
-//  * @jest-environment node
-//  */
-//
-// Import { describe, expect, it } from "@jest/globals";
-// Import {
-//   BelleStrangeButBeautiful,
-//   GoonsMaleficent,
-//   MauiDemiGod,
-// } from "@lorcanito/lorcana-engine/cards/001/characters/characters";
-// Import {
-//   MauiHalfshark,
-//   RayaKumandranRider,
-//   YokaiProfessorCallaghan,
-// } from "@lorcanito/lorcana-engine/cards/006/characters/characters";
-// Import { TestEngine } from "@lorcanito/lorcana-engine/rules/testEngine";
-// Import { TestStore } from "@lorcanito/lorcana-engine/rules/testStore";
-//
-// Describe("Raya - Kumandran Rider", () => {
-//   It("can't ready itself", async () => {
-//     Const testEngine = new TestEngine({
-//       Play: [rayaKumandranRider, mauiHalfshark, mauiDemiGod],
-//       Hand: [goonsMaleficent, yokaiProfessorCallaghan],
-//     });
-//
-//     Await testEngine.tapCard(mauiHalfshark); // Card to untap
-//     Await testEngine.tapCard(rayaKumandranRider); // Card that should not be untapped
-//
-//     Await testEngine.putIntoInkwell(goonsMaleficent);
-//
-//     Expect(testEngine.stackLayers).toHaveLength(1);
-//     Await testEngine.resolveOptionalAbility();
-//     Await testEngine.resolveTopOfStack({ targets: [rayaKumandranRider] }, true);
-//     Expect(testEngine.getCardModel(rayaKumandranRider).meta.exerted).toBe(true);
-//     Expect(testEngine.stackLayers).toHaveLength(1);
-//   });
-//
-//   It("Doesn't trigger on opponent's turn", async () => {
-//     Const testEngine = new TestEngine(
-//       {
-//         Play: [mauiDemiGod],
-//         Hand: [goonsMaleficent],
-//       },
-//       {
-//         Play: [rayaKumandranRider, mauiHalfshark],
-//       },
-//     );
-//
-//     Await testEngine.tapCard(mauiHalfshark);
-//     Await testEngine.tapCard(mauiDemiGod);
-//
-//     Await testEngine.putIntoInkwell(goonsMaleficent);
-//
-//     Expect(testEngine.stackLayers).toHaveLength(0);
-//   });
-//
-//   It("COME ON, LET'S DO THIS Once during your turn, whenever a card is put into your inkwell, you may ready another chosen character of yours. They can't quest for the rest of this turn.", async () => {
-//     Const testStore = new TestStore({
-//       Play: [rayaKumandranRider, mauiHalfshark],
-//       Hand: [goonsMaleficent],
-//     });
-//     Const cardToUnexert = testStore.getCard(mauiHalfshark);
-//     CardToUnexert.updateCardMeta({ exerted: true });
-//     Const cardToInk = testStore.getCard(goonsMaleficent);
-//     CardToInk.addToInkwell();
-//     Expect(testStore.stackLayers).toHaveLength(1);
-//     TestStore.resolveOptionalAbility();
-//     TestStore.resolveTopOfStack({ targets: [cardToUnexert] }, true);
-//     Expect(cardToUnexert.meta.exerted).toBe(false);
-//   });
-//
-//   It("can't do it twice", async () => {
-//     Const testEngine = new TestEngine({
-//       Play: [
-//         RayaKumandranRider,
-//         MauiHalfshark,
-//         MauiDemiGod,
-//         BelleStrangeButBeautiful,
-//       ],
-//       Hand: [goonsMaleficent, yokaiProfessorCallaghan],
-//     });
-//
-//     Await testEngine.tapCard(mauiHalfshark); // Card to untap
-//     Await testEngine.tapCard(mauiDemiGod); // Card that should not be untapped
-//
-//     Await testEngine.putIntoInkwell(goonsMaleficent);
-//
-//     Expect(testEngine.stackLayers).toHaveLength(1);
-//     Await testEngine.resolveOptionalAbility();
-//     Await testEngine.resolveTopOfStack({ targets: [mauiHalfshark] });
-//     Expect(testEngine.getCardModel(mauiHalfshark).meta.exerted).toBe(false);
-//     Expect(testEngine.getCardModel(mauiHalfshark).canQuest).toBe(false);
-//
-//     Await testEngine.putIntoInkwell(yokaiProfessorCallaghan);
-//
-//     Expect(testEngine.stackLayers).toHaveLength(0);
-//   });
-// });
-//
+import { describe, expect, it } from "bun:test";
+import { LorcanaMultiplayerTestEngine, createMockCharacter } from "@tcg/lorcana-engine/testing";
+import { rayaKumandranRider } from "./107-raya-kumandran-rider";
+import { laughCanister } from "../../013/items/172-laugh-canister";
+
+const exertedAlly = createMockCharacter({
+  id: "raya-rider-exerted-ally",
+  name: "Exerted Ally",
+  cost: 2,
+});
+
+const inkCard = createMockCharacter({
+  id: "raya-rider-ink-card",
+  name: "Ink Card",
+  cost: 1,
+  inkable: true,
+});
+const opponentInkCard = createMockCharacter({
+  id: "raya-rider-opponent-ink-card",
+  name: "Opponent Ink Card",
+  cost: 1,
+  inkable: true,
+});
+
+describe("Raya - Kumandran Rider", () => {
+  describe("COME ON, LET'S DO THIS - Once during your turn, whenever a card is put into your inkwell, you may ready another chosen character of yours. They can't quest for the rest of this turn.", () => {
+    it("readies another chosen character of yours when you ink a card; it can't quest this turn", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          play: [rayaKumandranRider, { card: exertedAlly, exerted: true, isDrying: false }],
+          hand: [inkCard],
+          deck: 3,
+        },
+        { deck: 3 },
+      );
+
+      expect(testEngine.asPlayerOne().ink(inkCard)).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerOne().getBagCount()).toBe(1);
+      expect(
+        testEngine.asPlayerOne().resolvePendingByCard(rayaKumandranRider, {
+          resolveOptional: true,
+          targets: [exertedAlly],
+        }),
+      ).toBeSuccessfulCommand();
+
+      expect(testEngine.asPlayerOne().isExerted(exertedAlly)).toBe(false);
+      expect(testEngine.asPlayerOne().quest(exertedAlly)).not.toBeSuccessfulCommand();
+    });
+
+    it("the quest restriction ends with the turn", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          play: [rayaKumandranRider, { card: exertedAlly, exerted: true, isDrying: false }],
+          hand: [inkCard],
+          deck: 3,
+        },
+        { deck: 3 },
+      );
+
+      expect(testEngine.asPlayerOne().ink(inkCard)).toBeSuccessfulCommand();
+      expect(
+        testEngine.asPlayerOne().resolvePendingByCard(rayaKumandranRider, {
+          resolveOptional: true,
+          targets: [exertedAlly],
+        }),
+      ).toBeSuccessfulCommand();
+
+      expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerTwo().passTurn()).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerOne().quest(exertedAlly)).toBeSuccessfulCommand();
+    });
+
+    it("only triggers once during your turn", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          play: [
+            rayaKumandranRider,
+            laughCanister,
+            { card: exertedAlly, exerted: true, isDrying: false },
+          ],
+          hand: [inkCard],
+          deck: 3,
+        },
+        { deck: 3 },
+      );
+
+      expect(testEngine.asPlayerOne().ink(inkCard)).toBeSuccessfulCommand();
+      expect(
+        testEngine
+          .asPlayerOne()
+          .resolvePendingByCard(rayaKumandranRider, { resolveOptional: false }),
+      ).toBeSuccessfulCommand();
+
+      // Laugh Canister puts the top card of your deck into your inkwell.
+      expect(testEngine.asPlayerOne().activateAbility(laughCanister)).toBeSuccessfulCommand();
+      testEngine.asPlayerTwo().resolveAllBagEffects({ resolveOptional: false });
+      expect(testEngine.asPlayerOne().getBagCount()).toBe(0);
+      expect(testEngine.asPlayerOne().isExerted(exertedAlly)).toBe(true);
+    });
+
+    it("does not trigger when the opponent inks a card", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          play: [rayaKumandranRider, { card: exertedAlly, exerted: true, isDrying: false }],
+          deck: 3,
+        },
+        { hand: [opponentInkCard], deck: 3 },
+      );
+
+      expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerTwo().ink(opponentInkCard)).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerOne().getBagCount()).toBe(0);
+      expect(testEngine.asPlayerTwo().getBagCount()).toBe(0);
+    });
+
+    it("cannot ready Raya herself", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          play: [{ card: rayaKumandranRider, exerted: true, isDrying: false }],
+          hand: [inkCard],
+          deck: 3,
+        },
+        { deck: 3 },
+      );
+
+      expect(testEngine.asPlayerOne().ink(inkCard)).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerOne().getBagCount()).toBe(1);
+      expect(
+        testEngine.asPlayerOne().resolvePendingByCard(rayaKumandranRider, {
+          resolveOptional: true,
+          targets: [rayaKumandranRider],
+        }),
+      ).not.toBeSuccessfulCommand();
+
+      expect(testEngine.asPlayerOne().isExerted(rayaKumandranRider)).toBe(true);
+    });
+  });
+});
