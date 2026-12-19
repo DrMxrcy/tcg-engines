@@ -2542,6 +2542,11 @@ function matchesDiscardCostRequirements(
     }
   }
 
+  const discardCardMinCost = ability.cost?.discardCardMinCost;
+  if (typeof discardCardMinCost === "number" && (definition.cost ?? 0) < discardCardMinCost) {
+    return false;
+  }
+
   const discardCardName = ability.cost?.discardCardName;
   if (typeof discardCardName === "string" && discardCardName.length > 0) {
     return cardHasName(definition, discardCardName);

@@ -36421,5 +36421,15 @@
     "author": "Cristian Romero",
     "sortNumber": -3591,
     "setRotationState": "None"
+  },
+  "promo-d23-000": {
+    "id": "promo-d23-000",
+    "gameCardId": "oWr",
+    "set": "promo",
+    "cardNumber": 0,
+    "rarity": "special",
+    "promoSheetCode": "D23",
+    "sortNumber": -3594,
+    "setRotationState": "None"
   }
 }

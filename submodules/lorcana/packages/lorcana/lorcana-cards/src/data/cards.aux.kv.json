@@ -4081,6 +4081,7 @@
     "OVa": "ci_OVa",
     "OVf": "ci_OVf",
     "OW7": "ci_EtJ",
+    "oWr": "ci_oWr",
     "OXn": "ci_OXn",
     "OYJ": "ci_OYJ",
     "OZJ": "ci_OZJ",
@@ -9456,6 +9457,7 @@
     "3595": "mvj"
   },
   "printingIdToCanonicalId": {
+    "promo-d23-000": "ci_oWr",
     "set1-001": "ci_WeA",
     "set1-002": "ci_Z4N",
     "set1-003": "ci_Rrb",
@@ -12835,6 +12837,7 @@
     "set9-p3-040-promo": "ci_TjB"
   },
   "printingIdToShortId": {
+    "promo-d23-000": "oWr",
     "set1-001": "WeA",
     "set1-002": "Z4N",
     "set1-003": "jZv",
@@ -17333,6 +17336,7 @@
     "ci_OUg": ["set2-p1-016-promo", "set2-114"],
     "ci_OVa": ["set4-016"],
     "ci_OVf": ["set10-174"],
+    "ci_oWr": ["promo-d23-000"],
     "ci_OXn": ["set6-121"],
     "ci_OYJ": ["set7-124"],
     "ci_OZJ": ["set11-077"],
@@ -20023,6 +20027,7 @@
     "ci_OUg": "8gH",
     "ci_OVa": "OVa",
     "ci_OVf": "OVf",
+    "ci_oWr": "oWr",
     "ci_OXn": "OXn",
     "ci_OYJ": "OYJ",
     "ci_OZJ": "OZJ",
@@ -22993,6 +22998,7 @@
     "OVa": "set4-016",
     "OVf": "set10-174",
     "OW7": "set7-c2-002-challenge",
+    "oWr": "promo-d23-000",
     "OXn": "set6-121",
     "OYJ": "set7-124",
     "OZJ": "set11-077",
