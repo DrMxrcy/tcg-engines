@@ -39,6 +39,7 @@
 - [ ] **#114 Lorcana: bot planner ignores must-quest (Adventurous, CR 8.16)** `bug` — 0% ([plan](.roadmap/plans/114-lorcana-bot-planner-ignores-must-quest-adventurous-cr-8-16.md))
 - [ ] **#115 Lorcana: enters effects applied after the card is in play (CR 4.3.3, 6.7.9)** `bug` — 0% ([plan](.roadmap/plans/115-lorcana-enters-effects-applied-after-the-card-is-in-play-cr-4-3-3-6-7-9.md))
 - [ ] **#116 Lorcana: refresh CR rule citations in engine comments and tests to 2.3.0** `chore` — 0% ([plan](.roadmap/plans/116-lorcana-refresh-cr-rule-citations-in-engine-comments-and-tests-to-2-3-0.md))
+- [ ] **#122 Lorcana: the bot can still loop a character between two different free locations to the action limit (BUG-73 gap)** `bug` — 0% ([plan](.roadmap/plans/122-lorcana-the-bot-can-still-loop-a-character-between-two-different-free-locations-to-the-action-limit-bug-73-gap.md))
 
 ### [ ] v0.4.0 — 0%
 - [ ] **#117 Lorcana: game telemetry records lore and ink after each own turn and the turn lore reaches 20** `feature` — 0% ([plan](.roadmap/plans/117-lorcana-game-telemetry-records-lore-and-ink-after-each-own-turn-and-the-turn-lore-reaches-20.md))

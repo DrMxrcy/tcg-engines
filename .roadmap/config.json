@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "0.3.0",
-  "nextId": 122,
+  "nextId": 123,
   "items": [
     {
       "id": 1,
@@ -1084,6 +1084,14 @@
       "file": "plans/121-lorcana-check-engine-behavior-against-lorcanajson-card-clarifications.md",
       "note": "Each official card clarification in LorcanaJSON is checked against the engine; mismatches become bugs.",
       "audience": "internal"
+    },
+    {
+      "id": 122,
+      "slug": "lorcana-the-bot-can-still-loop-a-character-between-two-different-free-locations-to-the-action-limit-bug-73-gap",
+      "title": "Lorcana: the bot can still loop a character between two different free locations to the action limit (BUG-73 gap)",
+      "type": "bug",
+      "version": "0.3.0",
+      "file": "plans/122-lorcana-the-bot-can-still-loop-a-character-between-two-different-free-locations-to-the-action-limit-bug-73-gap.md"
     }
   ],
   "settings": {

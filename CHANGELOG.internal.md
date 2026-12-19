@@ -34,6 +34,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 - (pending) Lorcana: replays recorded before BUG-95/BUG-100 may diverge because each-player effects now consume RNG and bag order active player first
 - (pending) The bot must quest with a ready Adventurous character instead of stalling at pass-turn.
 - (pending) Enters-exerted and enters-with-damage now apply before the card is in play, per CR 2.3.0.
+- (pending) Lorcana: the bot can still loop a character between two different free locations to the action limit (BUG-73 gap)
 
 ### ⚡ Improved
 - (pending) More of the engine and card catalog is covered by automated tests.
