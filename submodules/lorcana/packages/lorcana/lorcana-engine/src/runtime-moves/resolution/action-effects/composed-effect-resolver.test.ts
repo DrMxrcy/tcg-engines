@@ -2481,4 +2481,45 @@ describe("keyword grant outcome logs", () => {
     );
     expect(state.logEntries).toHaveLength(1);
   });
+  describe("reveal", () => {
+    const song = "song-1" as CardInstanceId;
+    const other = "song-2" as CardInstanceId;
+
+    function runReveal(args: {
+      contextTargets?: CardInstanceId[];
+      currentTargets?: CardInstanceId[];
+      hand: CardInstanceId[];
+    }) {
+      const { ctx } = createResolverTestContext({
+        zoneCards: { ["hand:" + PLAYER_ONE]: args.hand },
+      });
+      const calls: unknown[][] = [];
+      (ctx.framework.zones as unknown as Record<string, unknown>).reveal = (...a: unknown[]) => {
+        calls.push(a);
+      };
+      resolveActionEffect(
+        ctx,
+        createCardPlayedPayload("source" as CardInstanceId, PLAYER_ONE),
+        { type: "reveal" },
+        { contextTargets: args.contextTargets, currentTargets: args.currentTargets },
+      );
+      return calls;
+    }
+
+    it("reveals context targets with the stateID + 4 window when there are no current targets", () => {
+      expect(runReveal({ contextTargets: [song], currentTargets: [], hand: [song] })).toEqual([
+        [[song], "all", { stateID: 4 }],
+      ]);
+    });
+
+    it("prefers current targets over context targets", () => {
+      expect(
+        runReveal({ contextTargets: [song], currentTargets: [other], hand: [song, other] }),
+      ).toEqual([[[other], "all", { stateID: 4 }]]);
+    });
+
+    it("does not reveal a stale context target that left the hand", () => {
+      expect(runReveal({ contextTargets: [song], currentTargets: [], hand: [] })).toEqual([]);
+    });
+  });
 });
