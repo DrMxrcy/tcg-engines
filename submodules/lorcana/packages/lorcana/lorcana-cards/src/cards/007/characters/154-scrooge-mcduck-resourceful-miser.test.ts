@@ -257,3 +257,127 @@ describe('Scrooge McDuck - Resourceful Miser - not listed while "can\'t play cha
     expect(playCardMove?.selectableCardIds ?? []).not.toContain(cardId);
   });
 });
+
+describe("Scrooge McDuck - Resourceful Miser - exert-items candidates in getAvailableMoves", () => {
+  const manyItems = Array.from({ length: 12 }, (_, index) =>
+    createMockItem({ id: `many-item-${index + 1}`, name: `Many Item ${index + 1}`, cost: 1 }),
+  );
+
+  // Makes the validator refuse the exert-items cost whenever `reject` says so,
+  // and counts how often the cost is checked.
+  function watchExertValidation(
+    testEngine: ReturnType<typeof LorcanaMultiplayerTestEngine.createWithFixture>,
+    reject: (exertTargets: string[]) => { code: string } | undefined,
+  ) {
+    const engine = testEngine.getEngineForView("playerOne");
+    const validate = engine.validateMove.bind(engine);
+    const calls = { exertChecks: 0 };
+    (engine as { validateMove: unknown }).validateMove = (moveId: string, input: unknown) => {
+      const args = (input as { args?: { cost?: string; exertTargets?: string[] } }).args;
+      if (moveId === "playCard" && args?.cost === "exert-items") {
+        calls.exertChecks += 1;
+        const rejection = reject((args.exertTargets ?? []).map(String));
+        if (rejection) return { valid: false, reason: "rejected", code: rejection.code };
+      }
+      return (validate as (m: string, i: unknown) => unknown)(moveId, input);
+    };
+    return calls;
+  }
+
+  function listsScrooge(
+    testEngine: { asPlayerOne(): { getAvailableMoves(): unknown } },
+    id: string,
+  ) {
+    const playCardMove = (
+      testEngine.asPlayerOne().getAvailableMoves() as Array<{
+        moveId: string;
+        selectableCardIds?: string[];
+      }>
+    ).find((m) => m.moveId === "playCard");
+    return (playCardMove?.selectableCardIds ?? []).includes(id);
+  }
+
+  it("lists the play when the first four ready items cannot pay but another four can", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      hand: [scroogeMcduckResourcefulMiser],
+      play: [item1, item2, item3, item4, manyItems[0], manyItems[1]],
+      inkwell: 0,
+    });
+    const scroogeId = testEngine.findCardInstanceId(scroogeMcduckResourcefulMiser, "hand");
+    const badItem = String(testEngine.findCardInstanceId(item1, "play"));
+    watchExertValidation(testEngine, (targets) =>
+      targets.includes(badItem) ? { code: "EXERT_TARGET_MUST_BE_READY" } : undefined,
+    );
+
+    expect(listsScrooge(testEngine, scroogeId)).toBe(true);
+  });
+
+  it("checks the cost once when the rejection has nothing to do with the exert targets", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      hand: [scroogeMcduckResourcefulMiser],
+      play: manyItems,
+      inkwell: 0,
+    });
+    const scroogeId = testEngine.findCardInstanceId(scroogeMcduckResourcefulMiser, "hand");
+    const calls = watchExertValidation(testEngine, () => ({ code: "CANNOT_PLAY_CHARACTERS" }));
+
+    expect(listsScrooge(testEngine, scroogeId)).toBe(false);
+    expect(calls.exertChecks).toBe(1);
+  });
+
+  it("stops after a bounded number of checks on a wide board", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      hand: [scroogeMcduckResourcefulMiser],
+      play: manyItems,
+      inkwell: 0,
+    });
+    const scroogeId = testEngine.findCardInstanceId(scroogeMcduckResourcefulMiser, "hand");
+    const calls = watchExertValidation(testEngine, () => ({ code: "EXERT_TARGET_MUST_BE_READY" }));
+
+    expect(listsScrooge(testEngine, scroogeId)).toBe(false);
+    // C(12, 4) = 495 combinations exist; the list checks at most 64.
+    expect(calls.exertChecks).toBe(64);
+  });
+});
+
+describe('Scrooge McDuck - Resourceful Miser - "can\'t play characters" costs one exert-items check', () => {
+  it("does not try other item combinations when the real validator rejects the play", () => {
+    const wideBoard = Array.from({ length: 12 }, (_, index) =>
+      createMockItem({ id: `wide-item-${index + 1}`, name: `Wide Item ${index + 1}`, cost: 1 }),
+    );
+    const noCharacters = createMockAction({
+      id: "cant-play-characters-restrictor-2",
+      name: "No Characters Two",
+      cost: 1,
+      abilities: [
+        {
+          type: "action",
+          effect: {
+            type: "restriction",
+            restriction: "cant-play-characters",
+            target: "OPPONENTS",
+            duration: "until-start-of-next-turn",
+          },
+        },
+      ] as never,
+    });
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      { hand: [scroogeMcduckResourcefulMiser], play: wideBoard, inkwell: 0, deck: 5 },
+      { hand: [noCharacters], inkwell: 1, deck: 5 },
+    );
+    expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerTwo().playCard(noCharacters)).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerTwo().passTurn()).toBeSuccessfulCommand();
+
+    const engine = testEngine.getEngineForView("playerOne");
+    const validate = engine.validateMove.bind(engine);
+    let exertChecks = 0;
+    (engine as { validateMove: unknown }).validateMove = (moveId: string, input: unknown) => {
+      if ((input as { args?: { cost?: string } }).args?.cost === "exert-items") exertChecks += 1;
+      return (validate as (m: string, i: unknown) => unknown)(moveId, input);
+    };
+
+    testEngine.asPlayerOne().getAvailableMoves();
+    expect(exertChecks).toBe(1);
+  });
+});
