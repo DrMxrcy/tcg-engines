@@ -27,7 +27,7 @@ import {
 } from "../runtime-moves/rules/static-ability-utils";
 import { buildRegistryFromMatchState } from "../runtime-moves/rules/move-registry-cache";
 import { getAppliedCostReductions } from "../rules/derived-state";
-import { cardHasName } from "../card-utils";
+import { cardHasName, getMoveCost } from "../card-utils";
 import { analyzeEffectTargets } from "../targeting";
 import { classifyEffectPolarity, classifyTargetedStepPolarity } from "./effect-polarity";
 import type {
@@ -2894,6 +2894,7 @@ function enumerateMoveCharacterToLocationCandidates(args: {
 
   const characters = getActorCharactersInPlay(adapter, actorId);
   const locations = getActorLocationsInPlay(adapter, actorId);
+  const actorHasMoveCostReduction = hasMoveCostReductionInPlay(adapter, actorId);
 
   for (const characterId of characters) {
     const currentLocationId = getProjectedCard(adapter.board, characterId)?.atLocationId;
@@ -2911,6 +2912,19 @@ function enumerateMoveCharacterToLocationCandidates(args: {
         // would move the character back and forth until the action limit.
         continue;
       }
+      if (
+        currentLocationId &&
+        currentLocationId !== locationId &&
+        (actorHasMoveCostReduction || getLocationMoveCost(adapter, locationId) <= 0) &&
+        !isLocationMovePotentialIncrease(adapter, currentLocationId, locationId)
+      ) {
+        // The same loop works between two different locations when the move is free. A
+        // free move by a character already at a location must therefore raise a fixed
+        // potential (abilities, then lore, then instance id); the bot can never move it
+        // back to where it came from, runs out of moves and passes. Paid moves are bounded
+        // by ink and stay as they were; a move that may be free is treated as free.
+        continue;
+      }
       addValidatedCandidate(adapter, diagnostics, actorId, candidates, {
         family: "moveCharacterToLocation",
         characterId,
@@ -2918,6 +2932,69 @@ function enumerateMoveCharacterToLocationCandidates(args: {
       });
     }
   }
+}
+
+/**
+ * Whether the actor controls a card with a static move-cost reduction. The engine lowers
+ * a move's cost only from those abilities, so without one a move costs the location's
+ * move cost.
+ */
+function hasMoveCostReductionInPlay(
+  adapter: AutomatedActionPlannerAdapter,
+  actorId: PlayerId,
+): boolean {
+  return getPlayerZoneCardIds(adapter.board, actorId, "play").some((cardId) =>
+    (adapter.getDefinitionByInstanceId(cardId)?.abilities ?? []).some((ability) => {
+      const candidate = ability as { type?: string; effect?: { type?: string } };
+      return candidate.type === "static" && candidate.effect?.type === "move-cost-reduction";
+    }),
+  );
+}
+
+function getLocationMoveCost(
+  adapter: AutomatedActionPlannerAdapter,
+  locationId: CardInstanceId,
+): number {
+  const definition = adapter.getDefinitionByInstanceId(locationId);
+  const baseMoveCost = definition ? (getMoveCost(definition) ?? 0) : 0;
+  const projectedMoveCost = getProjectedCard(adapter.board, locationId)?.moveCost;
+  return Math.min(baseMoveCost, projectedMoveCost ?? baseMoveCost);
+}
+
+function getLocationMovePotential(
+  adapter: AutomatedActionPlannerAdapter,
+  locationId: CardInstanceId,
+): { lore: number; tier: number } {
+  const definition = adapter.getDefinitionByInstanceId(locationId);
+  return {
+    lore:
+      getProjectedCard(adapter.board, locationId)?.lore ??
+      (definition as { lore?: number } | undefined)?.lore ??
+      0,
+    tier: (definition?.abilities?.length ?? 0) > 0 ? 1 : 0,
+  };
+}
+
+/**
+ * Whether a move raises the planner's location potential: a location with abilities
+ * (move-in triggers included) ranks above one without, then higher lore, then the higher
+ * instance id. The potential is fixed for the turn, so a chain of such moves can never
+ * return to an earlier location.
+ */
+function isLocationMovePotentialIncrease(
+  adapter: AutomatedActionPlannerAdapter,
+  fromLocationId: CardInstanceId,
+  toLocationId: CardInstanceId,
+): boolean {
+  const from = getLocationMovePotential(adapter, fromLocationId);
+  const to = getLocationMovePotential(adapter, toLocationId);
+  if (from.tier !== to.tier) {
+    return to.tier > from.tier;
+  }
+  if (from.lore !== to.lore) {
+    return to.lore > from.lore;
+  }
+  return toLocationId > fromLocationId;
 }
 
 function isSameLocationCard(
