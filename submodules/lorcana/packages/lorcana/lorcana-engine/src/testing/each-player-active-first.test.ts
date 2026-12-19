@@ -102,3 +102,38 @@ describe("each-player effects act active player first (CR 6.7.5)", () => {
     });
   }
 });
+
+describe("plural opponent targets act active player first (CR 6.7.5)", () => {
+  for (const target of ["EACH_OPPONENT", "OPPONENTS"] as const) {
+    it(`${target}: with player three controlling and player two active, player two goes first`, () => {
+      const third = "player_three";
+      const source = createMockItem({
+        id: `active-first-${target}-source`,
+        name: "Opponent Draw Punisher",
+        cost: 0,
+        abilities: [
+          {
+            type: "triggered",
+            trigger: { event: "draw", on: "OPPONENT", timing: "whenever" },
+            effect: { type: "gain-lore", amount: 1, target },
+          },
+        ],
+      });
+      const g = LorcanaMultiplayerTestEngine.createWithFixture(
+        { play: [watcher(`active-first-${target}-w1`, "gain-lore")], deck: 5 },
+        { play: [watcher(`active-first-${target}-w2`, "gain-lore")], deck: 5 },
+        { additionalPlayers: { [third]: { play: [source], deck: 5 } } },
+      );
+      expect(g.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+      // Player two (active) draws; player three's trigger gives each opponent lore.
+      const own = g.asLorcanaPlayer(third).getBagEffects();
+      expect(own).toHaveLength(1);
+      expect(g.asLorcanaPlayer(third).resolveBag(own[0]!.id)).toBeSuccessfulCommand();
+      const order = g
+        .asLorcanaPlayer(third)
+        .getBagEffects()
+        .map((entry) => entry.controllerId);
+      expect(order).toEqual([PLAYER_TWO, PLAYER_ONE]);
+    });
+  }
+});
