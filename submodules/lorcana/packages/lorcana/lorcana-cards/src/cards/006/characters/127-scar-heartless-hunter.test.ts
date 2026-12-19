@@ -20,7 +20,7 @@ const opposingCharacter = createMockCharacter({
 });
 
 describe("Scar - Heartless Hunter", () => {
-  it("BARED TEETH - deals 2 damage to chosen character of yours to deal 2 damage to chosen character", () => {
+  it("TEETH AND AMBITIONS - deals 2 damage to chosen character of yours to deal 2 damage to another chosen character", () => {
     const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
       {
         hand: [scarHeartlessHunter],
@@ -46,7 +46,7 @@ describe("Scar - Heartless Hunter", () => {
     expect(testEngine.asPlayerTwo().getDamage(opposingCharacter)).toBe(2);
   });
 
-  it("BARED TEETH - second damage is not dealt when first damage is fully prevented", () => {
+  it("TEETH AND AMBITIONS - second damage is not dealt when first damage is fully prevented", () => {
     const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
       {
         hand: [scarHeartlessHunter],
@@ -70,5 +70,77 @@ describe("Scar - Heartless Hunter", () => {
 
     expect(testEngine.asPlayerOne().getDamage(tianaCelebratingPrincess)).toBe(0);
     expect(testEngine.asPlayerTwo().getDamage(opposingCharacter)).toBe(0);
+  });
+
+  it("TEETH AND AMBITIONS - Scar himself can't be the second target (another chosen character)", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        hand: [scarHeartlessHunter],
+        inkwell: scarHeartlessHunter.cost,
+        play: [ownCharacter],
+      },
+      {
+        play: [opposingCharacter],
+      },
+    );
+
+    const ownCharId = testEngine.findCardInstanceId(ownCharacter, "play", "p1");
+
+    expect(testEngine.asPlayerOne().playCard(scarHeartlessHunter)).toBeSuccessfulCommand();
+    const scarId = testEngine.findCardInstanceId(scarHeartlessHunter, "play", "p1");
+    testEngine
+      .asPlayerOne()
+      .resolvePendingByCard(scarHeartlessHunter, { targets: [ownCharId, scarId] });
+
+    expect(testEngine.asPlayerOne().getDamage(ownCharacter)).toBe(2);
+    expect(testEngine.getBoard("authoritative").cards[scarId]?.zone).toBe("play");
+    expect(testEngine.asPlayerOne().getDamage(scarHeartlessHunter)).toBe(0);
+  });
+
+  it("TEETH AND AMBITIONS - the second target can't be the first chosen character", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        hand: [scarHeartlessHunter],
+        inkwell: scarHeartlessHunter.cost,
+        play: [ownCharacter],
+      },
+      {
+        play: [opposingCharacter],
+      },
+    );
+
+    const ownCharId = testEngine.findCardInstanceId(ownCharacter, "play", "p1");
+
+    expect(testEngine.asPlayerOne().playCard(scarHeartlessHunter)).toBeSuccessfulCommand();
+    expect(
+      testEngine
+        .asPlayerOne()
+        .resolvePendingByCard(scarHeartlessHunter, { targets: [ownCharId, ownCharId] }).success,
+    ).toBe(false);
+    expect(testEngine.asPlayerOne().getDamage(ownCharacter)).toBe(0);
+  });
+
+  it("TEETH AND AMBITIONS - Scar may be the chosen character of yours", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        hand: [scarHeartlessHunter],
+        inkwell: scarHeartlessHunter.cost,
+      },
+      {
+        play: [opposingCharacter],
+      },
+    );
+
+    const opposingCharId = testEngine.findCardInstanceId(opposingCharacter, "play", "p2");
+
+    expect(testEngine.asPlayerOne().playCard(scarHeartlessHunter)).toBeSuccessfulCommand();
+    const scarId = testEngine.findCardInstanceId(scarHeartlessHunter, "play", "p1");
+    expect(
+      testEngine
+        .asPlayerOne()
+        .resolvePendingByCard(scarHeartlessHunter, { targets: [scarId, opposingCharId] }),
+    ).toBeSuccessfulCommand();
+
+    expect(testEngine.asPlayerTwo().getDamage(opposingCharacter)).toBe(2);
   });
 });
