@@ -1,0 +1,25 @@
+.roadmap/config.json
+  s_60bb03ef8df76b::t_6cbca79ef55b7b 1198
+.roadmap/plans/102-lorcana-no-test-covers-per-player-gain-lore-replacement-or-that-a-blocked-player-does-not-consume-it-base-0-gain-lore.md
+  s_60bb03ef8df76b::t_e80400ad5b6e93 6,25,27,35-36
+.roadmap/plans/104-lorcana-chosen-by-you-opponent-per-player-discard-tests-do-not-assert-each-target-player-was-asked.md
+  s_60bb03ef8df76b::t_bc331165f0894b 6,25,27,35-36
+.roadmap/plans/106-lorcana-reveal-window-expiry-ts-is-committed-executable-mode-100755.md
+  s_60bb03ef8df76b::t_e618c106519ddb 6,25,27,35-36
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "689aba167532bb97541cf90ec6acb4217cbee95f",
+  "prompts": {},
+  "sessions": {
+    "s_60bb03ef8df76b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0e141780-ee52-44cd-acd4-3396d9a72e79",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
