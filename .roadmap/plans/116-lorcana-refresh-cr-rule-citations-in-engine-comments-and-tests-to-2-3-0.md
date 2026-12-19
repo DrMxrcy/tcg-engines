@@ -3,7 +3,7 @@ id: 116
 title: Lorcana: refresh CR rule citations in engine comments and tests to 2.3.0
 type: chore
 version: 0.3.0
-status: planned
+status: active
 created: 2026-12-19
 ---
 
@@ -29,7 +29,8 @@ created: 2026-12-19
 - **Fails if:** any non-comment code changes.
 
 ## 🚶 Step-by-Step Checklist
-- [ ] Step 1: List every CR citation in lorcana-engine/src and lorcana-cards tests touched by the fork, with its 2.3.0 rule -> target: submodules/lorcana/packages/lorcana/lorcana-engine/src
+- [x] Step 1: List every CR citation in lorcana-engine/src and lorcana-cards tests touched by the fork, with its 2.3.0 rule -> target: submodules/lorcana/packages/lorcana/lorcana-engine/src
+  > evidence: table .roadmap/notes/chore-116/citations.md: 282 citation rows in fork-diff lines of lorcana-engine/src + lorcana-cards tests (+ resolve-bag line named by the plan), each against comprehensive-rules-2.3.0.txt; 15 stale (14x CR 6.7.5 for active-player-first, now 6.7.6; Rule 6.7.7 in resolve-bag.ts, now 6.7.8.1); 7.1.6.1 cited nowhere (2026-12-19)
 - [ ] Step 2: Update the stale ones and run check-types and the engine suite -> target: submodules/lorcana/packages/lorcana/lorcana-engine/src
 
 ## 📚 Sources
