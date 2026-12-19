@@ -61,14 +61,33 @@ it("each player in a three-player game: zero cards from each earlier chooser sti
   expect(g.getCardInstanceIdsInZone("hand", "player_two")).toHaveLength(2);
   expect(g.asPlayerOne().getPendingEffects()).toHaveLength(0);
 });
-// "Chosen by you/opponent": the chooser is not the player who discards. A zero
-// answer must still finish the discard of the player it was asked about.
-for (const [target, chosenBy] of [
-  ["EACH_OPPONENT", "you"],
-  ["CONTROLLER", "opponent"],
-  ["EACH_PLAYER", "you"],
+// "Chosen by you/opponent": the chooser is not the player who discards. Each target
+// player's discard is its own prompt, asked of the right chooser with a zero-to-hand-size
+// range, and a zero answer still finishes that player's discard.
+type DiscardPrompt = { chooser: string; target: string; min: number; max: number };
+const PLAYER_ONE_HAND = 2;
+const PLAYER_TWO_HAND = 3;
+for (const [target, chosenBy, expected] of [
+  [
+    "EACH_OPPONENT",
+    "you",
+    [{ chooser: "player_one", target: "player_two", min: 0, max: PLAYER_TWO_HAND }],
+  ],
+  [
+    "CONTROLLER",
+    "opponent",
+    [{ chooser: "player_two", target: "player_one", min: 0, max: PLAYER_ONE_HAND }],
+  ],
+  [
+    "EACH_PLAYER",
+    "you",
+    [
+      { chooser: "player_one", target: "player_one", min: 0, max: PLAYER_ONE_HAND },
+      { chooser: "player_one", target: "player_two", min: 0, max: PLAYER_TWO_HAND },
+    ],
+  ],
 ] as const) {
-  it(`chosenBy ${chosenBy} with target ${target}: a zero answer terminates`, () => {
+  it(`chosenBy ${chosenBy} with target ${target}: each target player is prompted once, then it ends`, () => {
     const action = createMockAction({
       id: `per-player-flag-${target}-${chosenBy}`,
       name: "Any Number",
@@ -88,22 +107,37 @@ for (const [target, chosenBy] of [
       ],
     });
     const g = LorcanaMultiplayerTestEngine.createWithFixture(
-      { hand: [action, card, card], deck: 6 },
-      { hand: [card, card], deck: 6 },
+      { hand: [action, ...Array.from({ length: PLAYER_ONE_HAND }, () => card)], deck: 6 },
+      { hand: Array.from({ length: PLAYER_TWO_HAND }, () => card), deck: 6 },
     );
     expect(g.asPlayerOne().playCard(action)).toBeSuccessfulCommand();
-    for (let i = 0; i < 4; i++) {
+    const prompts: DiscardPrompt[] = [];
+    for (let i = 0; i < 6; i++) {
       const pending = [
         g.asPlayerOne().getPendingEffects()[0],
         g.asPlayerTwo().getPendingEffects()[0],
       ].find(Boolean);
       if (!pending) break;
-      const chooser =
-        pending.selectionContext?.chooserId === "player_two" ? g.asPlayerTwo() : g.asPlayerOne();
+      const context = pending.selectionContext;
+      if (context?.kind !== "discard-choice") throw new Error("Expected a discard-choice prompt");
+      const candidates = context.cardCandidateIds ?? [];
+      const owner = (["player_one", "player_two"] as const).find((playerId) =>
+        candidates.every((cardId) => g.getCardInstanceIdsInZone("hand", playerId).includes(cardId)),
+      );
+      prompts.push({
+        chooser: String(context.chooserId),
+        target: String(owner),
+        min: Number(context.minSelections),
+        max: Number(context.maxSelections),
+      });
+      const chooser = context.chooserId === "player_two" ? g.asPlayerTwo() : g.asPlayerOne();
       expect(chooser.resolveNextPending({ targets: [] })).toBeSuccessfulCommand();
     }
+    expect(prompts).toEqual(expected.map((prompt) => ({ ...prompt })));
     expect(g.asPlayerOne().getPendingEffects()).toHaveLength(0);
     expect(g.asPlayerTwo().getPendingEffects()).toHaveLength(0);
+    expect(g.getCardInstanceIdsInZone("hand", "player_one")).toHaveLength(PLAYER_ONE_HAND);
+    expect(g.getCardInstanceIdsInZone("hand", "player_two")).toHaveLength(PLAYER_TWO_HAND);
   });
 }
 
