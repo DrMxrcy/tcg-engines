@@ -295,3 +295,40 @@ describe("Ancestral Guitar empty entry", () => {
     expect(game.asPlayerTwo().getPendingEffects()).toHaveLength(0);
   });
 });
+
+describe("Ancestral Guitar - Hyperia City Set Release Notes (2026-10-19)", () => {
+  // Release notes, Ancestral Guitar: a chosen character that already has Singer gains
+  // nothing from "gains Singer", but the effect applies as much as it can (CR 1.2.3), so
+  // the +2 cost to sing songs still applies this turn; CR 8.11.3 adds it to the Singer number.
+  it("ruling: a character that already has Singer still counts as +2 cost to sing songs", () => {
+    const printedSinger = createMockCharacter({
+      id: "guitar-ruling-printed-singer",
+      name: "Printed Singer",
+      cost: 2,
+      abilities: [{ type: "keyword", keyword: "Singer", value: 4 }],
+    });
+    const sixSong = createMockSong({
+      id: "guitar-ruling-six-song",
+      name: "Six Song",
+      cost: 6,
+      text: "A test song.",
+    });
+    const engine = LorcanaMultiplayerTestEngine.createWithFixture({
+      play: [ancestralGuitar, { card: printedSinger, isDrying: false }],
+      hand: [sixSong],
+      inkwell: 1,
+      deck: 6,
+    });
+    expect(engine.asPlayerOne().singSong(sixSong, printedSinger)).not.toBeSuccessfulCommand();
+    expect(
+      engine.asPlayerOne().activateAbility(ancestralGuitar, {
+        ability: "From the Heart",
+        targets: [printedSinger],
+      }),
+    ).toBeSuccessfulCommand();
+    expect(engine.hasKeyword(printedSinger, "Singer")).toBe(true);
+    // Singer 4 + 2 = 6: the cost-6 song is now legal.
+    expect(engine.asPlayerOne().singSong(sixSong, printedSinger)).toBeSuccessfulCommand();
+    expect(engine.asPlayerOne().getCardZone(sixSong)).toBe("discard");
+  });
+});
