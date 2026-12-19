@@ -5,6 +5,12 @@ type: chore
 version: 0.3.0
 status: active
 created: 2026-12-19
+claim_stage: fixing
+claim_updated: 2026-12-19
+claim_owner: DrMxrcy
+claim_refreshed: 2026-12-19T23:11:08Z
+claim_token: d5a474d31a3ba4b2
+claim_rev: 6de59de1c203827edc1bc6faa1bc6184cd126a5f
 ---
 
 # Plan 113: CR 2.3.0: regression tests for the Hyperia City rulings no test covers
@@ -59,6 +65,7 @@ created: 2026-12-19
   > evidence: fix/lorcana-merlins-wand-named-hunny-mages a56ccd284: reveal-cost name groups via getCardNameVariants, that-name from the revealed card with fewest names; 15 pass 4 fail -> 19 pass; verifier CONFIRMED (2026-12-19)
 - [x] Step 9: Fix: Lorcana: Thomas O'Malley - Savvy Vagabond Lucky Break resolves players in seat order, not active player first (CR 6.7.6.1) -> target: TBD
   > evidence: fix/lorcana-thomas-omalley-active-first 0bcc9dcaf: resolvePlayersActiveFirst (byte-identical to stack BUG-95 helper); 9 pass 1 fail -> 10 pass; verifier CONFIRMED (2026-12-19)
+- [ ] Step 10: Fix: Lorcana: scry and reveal-top "play" destinations skip self-play conditions (Clawhauser - Friendly Face from Mufasa - Betrayed Leader) -> target: TBD
 
 ## 📚 Sources
 - Sources: CR 2.3.0, effective 2026-10-16 (https://files.disneylorcana.com/CRUpdate_EN_Oct-2026.pdf, text in .claude/skills/lorcana-research/references/comprehensive-rules-2.3.0.txt); Hyperia City Set Release Notes, 2026-10-19 (https://disneylorcana.com/en/news/2026/10/disney-lorcana-tcg-set-release-notes-hyperia-city/). Research of 2026-12-19 read ink/app at 5b8b5bed3 (read-only scouts, no suites run).
@@ -68,3 +75,4 @@ created: 2026-12-19
 - Step 7: Lorcana: a free play-card effect bypasses Clawhauser - Friendly Face's Everyone's Buddy play condition (hand and discard) (2026-12-19) — observed: CHORE-113 ruling test (CR 2.3.0 / Hyperia City release notes): mock play-card free from hand or discard targeting Clawhauser with no other character played this turn puts it in play (Expected hand/discard, Received play). The play-card effect path skips self-play-condition. Failing test: test/lorcana-cr230-hyperia-rulings a82944ae4 (014/characters/015).
 - Step 8: Lorcana: Merlin's Wand reveal cost does not count Hunny Mages as named Winnie the Pooh or Piglet (2026-12-19) — observed: CHORE-113 ruling test: revealing Hunny Mages with Piglet - Hunny Mage Apprentice or Winnie the Pooh - Hunny Archmage fails with "Not enough eligible hand cards to pay the reveal cost" (ABILITY_COST_UNPAYABLE). Failing test: a82944ae4 (014/items/066).
 - Step 9: Lorcana: Thomas O'Malley - Savvy Vagabond Lucky Break resolves players in seat order, not active player first (CR 6.7.6.1) (2026-12-19) — observed: CHORE-113 ruling test: player two quests, tied top cards; revealedCardToHand log order is [player_one, player_two], expected [player_two, player_one]. reveal-tops-highest-cost-to-hand-effect.ts loops state.playerIds. Failing test: a82944ae4 (014/characters/152).
+- Step 10: Lorcana: scry and reveal-top "play" destinations skip self-play conditions (Clawhauser - Friendly Face from Mufasa - Betrayed Leader) (2026-12-19) — observed: CHORE-113 verifier probe on stack cfc837b8d: Clawhauser on top of the deck, Mufasa - Betrayed Leader banished with no other character played this turn; resolveNextPending({destinations:[{zone:"play", cards:[clawhauser]}]}) succeeds and Clawhauser enters play. scry-effect.ts ~566-570 checks only cant-play restrictions before moveCard to play; executeScryActionCardPlay (play-card-effect.ts:1376, composed-effect-resolver.ts:2945) has no check. Same paths: Robin Hood - Sharpshooter, Chief Bogo, Mulan - Reflecting, The Queen - Diviner, Oswald. Fix should reuse findUnmetSelfPlayCondition from fix/lorcana-clawhauser-free-play-condition.
