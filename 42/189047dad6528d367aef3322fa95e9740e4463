@@ -1,0 +1,31 @@
+.roadmap/notes/2026-12-17-v0.1.3-pin-candidate.md
+  s_af20639fe91756::t_5fd3dee7974724 103-112
+.roadmap/config.json
+  s_af20639fe91756::t_efc8780f69ce1d 916
+.roadmap/plans/030-new-promo-only-cards-hades-dark-usurper-c3-28a-28b-29-and-oswald-unpredictable-rabbit-d23-0-have-no-engine-definition.md
+  s_af20639fe91756::t_eb8f360ea49bf8 26
+  s_af20639fe91756::t_210acaf55b9073 6,38-41
+  s_af20639fe91756::t_4bd17ba65e3eb4 46
+  s_af20639fe91756::t_9a16104fd8ae6f 28,30
+  s_af20639fe91756::t_efc8780f69ce1d 36-37
+ROADMAP.md
+  s_af20639fe91756::t_210acaf55b9073 28-29
+CHANGELOG.internal.md
+  s_af20639fe91756::t_210acaf55b9073 8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "42189047dad6528d367aef3322fa95e9740e4463",
+  "prompts": {},
+  "sessions": {
+    "s_af20639fe91756": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6ccc00ca-dea3-4f96-81eb-732366b77a25",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
