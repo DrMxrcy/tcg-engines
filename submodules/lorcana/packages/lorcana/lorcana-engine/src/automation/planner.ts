@@ -850,6 +850,10 @@ function countBoundedCombinations(size: number, minLength: number, maxLength: nu
   return total;
 }
 
+function noteLowerBound(reason: string, count: number, lowerBound = false): string {
+  return lowerBound || count >= COUNT_SATURATED ? `${reason} (count is a lower bound)` : reason;
+}
+
 function countProduct(groups: readonly (readonly unknown[])[]): number {
   return groups.reduce((total, group) => saturatingMultiply(total, group.length), 1);
 }
@@ -1475,7 +1479,7 @@ function expandOrderedTargetVariants(args: {
   searchCaps: AutomatedActionSearchCaps;
   sourceCardId: CardInstanceId;
   targetVariants: AutomatedActionTargetId[][];
-}): AutomatedActionTargetId[][] {
+}): { count: number; variants: AutomatedActionTargetId[][] } {
   const {
     adapter,
     analysisPlayerId,
@@ -1537,7 +1541,7 @@ function expandOrderedTargetVariants(args: {
         orderedVariants.push(ordering);
       }
     }
-    return orderedVariants;
+    return { count: orderingCount, variants: orderedVariants };
   }
 
   // Past the cap, keep a bounded share of the orderings instead of none, and
@@ -1575,7 +1579,7 @@ function expandOrderedTargetVariants(args: {
     active = stillActive;
   }
 
-  return orderedVariants;
+  return { count: orderingCount, variants: orderedVariants };
 }
 
 function buildResolutionVariants(args: {
@@ -1704,7 +1708,7 @@ function buildResolutionVariants(args: {
   if (!targetVariants) {
     return null;
   }
-  const orderedTargetVariants = shape.requiresOrderedTargets
+  const orderedTargetPlan = shape.requiresOrderedTargets
     ? expandOrderedTargetVariants({
         adapter,
         analysisPlayerId,
@@ -1716,7 +1720,8 @@ function buildResolutionVariants(args: {
         sourceCardId,
         targetVariants,
       })
-    : targetVariants;
+    : { count: targetVariants.length, variants: targetVariants };
+  const orderedTargetVariants = orderedTargetPlan.variants;
   const damageMoveTargetVariants = orderDamageMoveTargetVariants({
     adapter,
     analysisPlayerId,
@@ -1771,6 +1776,14 @@ function buildResolutionVariants(args: {
         ? [false, true]
         : [undefined];
 
+  // The product is bounded by construction: at most the cap of ordered variants
+  // times every other group. Reserving the optional branch's room here keeps a
+  // may-effect's decline (and accept) alive when the ordered variants fill the cap.
+  const resolutionCap =
+    searchCaps.targetCombinationsPerFamily *
+    Math.max(1, choiceValues.length) *
+    Math.max(1, namedCardValues.length) *
+    Math.max(1, optionalValues.length);
   const groups = cartesianProduct<ResolutionVariantPart>(
     [
       damageMoveTargetVariants.map((targets) => ({ targets })),
@@ -1778,20 +1791,26 @@ function buildResolutionVariants(args: {
       namedCardValues.map((namedCard) => ({ namedCard })),
       optionalValues.map((resolveOptional) => ({ resolveOptional })),
     ],
-    searchCaps.targetCombinationsPerFamily *
-      Math.max(1, choiceValues.length) *
-      Math.max(1, namedCardValues.length),
+    resolutionCap,
   );
-  if (groups.overflow) {
+  const resolutionCount = [choiceValues, namedCardValues, optionalValues].reduce(
+    (total, group) => saturatingMultiply(total, group.length),
+    // Damage-move pairing can add the reverse direction of a pair.
+    Math.max(orderedTargetPlan.count, damageMoveTargetVariants.length),
+  );
+  if (groups.overflow && resolutionCount > 0) {
     diagnostics.push({
       kind: "overflow-skip",
       family,
-      reason: "Resolution variants exceeded the search cap; keeping the first combinations",
-      cap:
-        searchCaps.targetCombinationsPerFamily *
-        Math.max(1, choiceValues.length) *
-        Math.max(1, namedCardValues.length),
-      actual: countProduct([orderedTargetVariants, choiceValues, namedCardValues, optionalValues]),
+      // The target variants arrive already bounded by the cap, so a full group
+      // may hide more.
+      reason: noteLowerBound(
+        "Resolution variants exceeded the search cap; keeping the first combinations",
+        resolutionCount,
+        targetVariants.length >= searchCaps.targetCombinationsPerFamily,
+      ),
+      cap: resolutionCap,
+      actual: resolutionCount,
       sourceCardId,
       bagId,
       effectId,
@@ -2313,8 +2332,10 @@ function enumeratePlayCostModes(args: {
         diagnostics.push({
           kind: "overflow-skip",
           family: "playCard",
-          reason:
+          reason: noteLowerBound(
             "Singer combinations exceeded the automation search cap; keeping the first combinations",
+            countBoundedCombinations(singerThresholds.length, 1, singerThresholds.length),
+          ),
           cap: searchCaps.singerCombinations,
           actual: countBoundedCombinations(singerThresholds.length, 1, singerThresholds.length),
           sourceCardId: cardId,
@@ -2548,6 +2569,8 @@ function buildAbilityCostSelectionGroups(args: {
   );
 
   const selectionGroups: AutomatedActionCostSelections[][] = [];
+  // Real size of each group before its cap, for the overflow diagnostic.
+  const selectionGroupTotals: number[] = [];
 
   const pushSelectionGroup = (
     family: "activateAbility",
@@ -2557,6 +2580,7 @@ function buildAbilityCostSelectionGroups(args: {
   ): boolean => {
     if (count === 0) {
       selectionGroups.push([{}]);
+      selectionGroupTotals.push(1);
       return true;
     }
     if (pool.length > searchCaps.targetPool) {
@@ -2581,13 +2605,16 @@ function buildAbilityCostSelectionGroups(args: {
       diagnostics.push({
         kind: "overflow-skip",
         family,
-        reason:
+        reason: noteLowerBound(
           "Ability cost combinations exceeded the configured automation search cap; keeping the first combinations",
+          countBoundedCombinations(pool.length, count, count),
+        ),
         cap: searchCaps.targetCombinationsPerFamily,
         actual: countBoundedCombinations(pool.length, count, count),
         sourceCardId: cardId,
       });
     }
+    selectionGroupTotals.push(countBoundedCombinations(pool.length, count, count));
     selectionGroups.push(
       combinations.map((combination) => apply(stableSortIds(adapter.board, combination))),
     );
@@ -2617,13 +2644,17 @@ function buildAbilityCostSelectionGroups(args: {
   }
 
   const product = cartesianProduct(selectionGroups, searchCaps.targetCombinationsPerFamily);
-  if (product.overflow) {
+  const selectionCount = selectionGroupTotals.reduce(saturatingMultiply, 1);
+  if (product.overflow && selectionCount > 0) {
     diagnostics.push({
       kind: "overflow-skip",
       family: "activateAbility",
-      reason: "Ability cost selections exceeded the search cap; keeping the first combinations",
+      reason: noteLowerBound(
+        "Ability cost selections exceeded the search cap; keeping the first combinations",
+        selectionCount,
+      ),
       cap: searchCaps.targetCombinationsPerFamily,
-      actual: countProduct(selectionGroups),
+      actual: selectionCount,
       sourceCardId: cardId,
     });
   }
