@@ -1,4 +1,8 @@
-import { getRevealCardCostCandidateGroups } from "./reveal-card-cost-candidates";
+import {
+  getRevealCardCostCandidateGroups,
+  getRevealedSameNameCard,
+} from "./reveal-card-cost-candidates";
+import { getCardNameVariants } from "../../../card-utils";
 import type { CardInstanceId, PlayerId, RuntimeValidationResult } from "#core";
 import type {
   ActivatedAbilityDefinition,
@@ -811,6 +815,11 @@ function buildExertItemCostCards(
   return resolveExertItemCostCards(ctx, currentPlayer, ability);
 }
 
+function getRevealCostCardNames(ctx: ActivatedAbilityReadableContext, cardId: string): string[] {
+  const definition = getCardDefinition(ctx, cardId);
+  return definition ? getCardNameVariants(definition) : [];
+}
+
 function validateRevealCardCostSelections(
   ctx: ActivatedAbilityValidationContext,
   currentPlayer: PlayerId,
@@ -827,7 +836,7 @@ function validateRevealCardCostSelections(
     handCards,
     count,
     ability.cost?.revealSameName === true,
-    (id) => getCardDefinition(ctx, id)?.name,
+    (id) => getRevealCostCardNames(ctx, id),
   );
   if (groups.length === 0)
     return createFailure(
@@ -1387,7 +1396,10 @@ export const activateAbility: LorcanaMoveDefinition<"activateAbility"> = {
     }
     if (revealedCostCards.length > 0) {
       resolutionInput.eventSnapshot = {
-        chosenCardId: revealedCostCards[0],
+        // "That name" is the name the revealed cards share (Hunny Mages + Piglet: Piglet).
+        chosenCardId: cost.revealSameName
+          ? getRevealedSameNameCard(revealedCostCards, (id) => getRevealCostCardNames(ctx, id))
+          : revealedCostCards[0],
         revealedCardIds: [...revealedCostCards],
       };
     }
