@@ -3,12 +3,14 @@ import type { GainLoreEffect } from "@tcg/lorcana-types";
 import type { PlayerId } from "#core";
 import type { CardPlayedPayload } from "../../../types/index";
 import type { PlayCardExecutionContext } from "./types";
-import { resolveCurrentTurnPlayerId } from "../../../targeting/runtime";
+import { resolveCurrentTurnPlayerId, resolvePlayersActiveFirst } from "../../../targeting/runtime";
 import { emitTriggeredLorcanaEvent } from "../../effects/triggered-abilities";
 import { isPlayerBlockedFromGainingLore } from "../../rules/lore-gain-restriction";
 
 type ResolvedGainLoreEffectInput = {
   gainAmount?: number;
+  /** Per-player amount, after replacement effects for that player (each player gaining is its own event). */
+  gainAmountForPlayer?: (playerId: PlayerId) => number;
   selectedPlayerIds?: PlayerId[];
   selectedTargets?: CardInstanceId[];
 };
@@ -40,12 +42,13 @@ function resolveGainLoreTargetPlayerIds(
       return [cardPlayed.playerId];
     case "EACH_PLAYER":
     case "ALL_PLAYERS":
-      return [...ctx.framework.state.playerIds];
+      // CR 6.7.5: the active player acts first, then the others in turn order.
+      return resolvePlayersActiveFirst(ctx);
     case "OPPONENT":
       return opponents.length > 0 ? [opponents[0]!] : [];
     case "OPPONENTS":
     case "EACH_OPPONENT":
-      return opponents;
+      return resolvePlayersActiveFirst(ctx).filter((playerId) => playerId !== cardPlayed.playerId);
     case "CURRENT_TURN": {
       const currentTurnPlayerId = resolveCurrentTurnPlayerId(ctx);
       return currentTurnPlayerId ? [currentTurnPlayerId] : [];
@@ -90,12 +93,13 @@ export function resolveGainLoreEffect(
   );
   let gained = false;
   for (const playerId of targetPlayerIds) {
-    if (isPlayerBlockedFromGainingLore(ctx, playerId)) {
+    const playerGainAmount = resolvedInput.gainAmountForPlayer?.(playerId) ?? gainAmount;
+    if (playerGainAmount <= 0 || isPlayerBlockedFromGainingLore(ctx, playerId)) {
       continue;
     }
     gained = true;
     const currentLore = Number(ctx.G.lore[playerId] ?? 0);
-    ctx.G.lore[playerId] = currentLore + gainAmount;
+    ctx.G.lore[playerId] = currentLore + playerGainAmount;
     emitTriggeredLorcanaEvent(
       ctx,
       "loreChanged",
@@ -104,15 +108,15 @@ export function resolveGainLoreEffect(
         operation: "add",
         previousLore: currentLore,
         source: "effect",
-        amount: gainAmount,
-        newLore: currentLore + gainAmount,
+        amount: playerGainAmount,
+        newLore: currentLore + playerGainAmount,
       },
       {
         event: "gain-lore",
         playerId,
         triggerSourceCardId: cardPlayed.cardId,
         eventSnapshot: {
-          triggerAmount: gainAmount,
+          triggerAmount: playerGainAmount,
         },
       },
     );

@@ -2574,25 +2574,28 @@ const actionEffectResolvers: Record<SupportedActionEffectType, ActionEffectResol
       effect,
       resolutionInput,
     );
-    const targetPlayerId = selectedPlayerIds?.[0] ?? cardPlayed.playerId;
-    const replacedEvent = applyReplacementEffects(
-      ctx,
-      {
-        kind: "gain-lore",
-        eventId: `gain-lore:${cardPlayed.cardId}:${targetPlayerId}`,
-        sourceId: cardPlayed.cardId,
-        controllerId: cardPlayed.playerId,
-        playerId: targetPlayerId,
-        amount: typeof baseAmount === "number" ? baseAmount : 0,
-      },
-      {
-        selfReplacement: (effect as GainLoreEffect).selfReplacement,
-        cardPlayed,
-        resolutionInput,
-      },
-    );
+    const gainBaseAmount = typeof baseAmount === "number" ? baseAmount : 0;
+    // Each player who gains lore is a separate event: replacement effects see that player.
+    const gainAmountForPlayer = (playerId: PlayerId): number =>
+      applyReplacementEffects(
+        ctx,
+        {
+          kind: "gain-lore",
+          eventId: `gain-lore:${cardPlayed.cardId}:${playerId}`,
+          sourceId: cardPlayed.cardId,
+          controllerId: cardPlayed.playerId,
+          playerId,
+          amount: gainBaseAmount,
+        },
+        {
+          selfReplacement: (effect as GainLoreEffect).selfReplacement,
+          cardPlayed,
+          resolutionInput,
+        },
+      ).amount;
     const loreGained = resolveGainLoreEffect(ctx, cardPlayed, effect as GainLoreEffect, {
-      gainAmount: replacedEvent.amount,
+      gainAmount: gainBaseAmount,
+      gainAmountForPlayer,
       selectedPlayerIds,
       selectedTargets: resolveSelectedCardTargetsForEffect(effect, resolutionInput),
     });
