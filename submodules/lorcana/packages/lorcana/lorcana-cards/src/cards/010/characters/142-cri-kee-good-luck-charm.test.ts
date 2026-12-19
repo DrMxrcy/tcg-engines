@@ -6,6 +6,22 @@ import {
 } from "@tcg/lorcana-engine/testing";
 import { crikeeGoodLuckCharm } from "./142-cri-kee-good-luck-charm";
 
+const alertEvasiveTarget = createMockCharacter({
+  id: "cri-kee-alert-evasive-target",
+  name: "Alert Evasive Target",
+  cost: 2,
+  strength: 1,
+  willpower: 9,
+  abilities: [
+    {
+      id: "cri-kee-alert-evasive-target-evasive",
+      type: "keyword",
+      keyword: "Evasive",
+      text: "Evasive",
+    },
+  ],
+});
+
 const evasiveDefender = createMockCharacter({
   id: "cri-kee-evasive-defender",
   name: "Evasive Defender",
@@ -61,6 +77,35 @@ describe("Cri-Kee - Good Luck Charm", () => {
       expect(crikeeGoodLuckCharm.classifications).toEqual(["Storyborn", "Ally"]);
       expect(crikeeGoodLuckCharm.inkType).toEqual(["sapphire"]);
       expect(crikeeGoodLuckCharm.rarity).toBe("common");
+    });
+  });
+
+  describe("Alert - printed keyword is defined as a keyword ability", () => {
+    it("defines the Alert keyword ability and is no longer flagged missingImplementation", () => {
+      expect(crikeeGoodLuckCharm.abilities).toContainEqual(
+        expect.objectContaining({ type: "keyword", keyword: "Alert" }),
+      );
+      expect(crikeeGoodLuckCharm.missingImplementation).toBeUndefined();
+    });
+
+    it("challenges an exerted Evasive character", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          play: [{ card: crikeeGoodLuckCharm, isDrying: false }],
+          deck: 2,
+        },
+        {
+          play: [{ card: alertEvasiveTarget, exerted: true, isDrying: false }],
+          deck: 2,
+        },
+      );
+
+      expect(
+        testEngine.asPlayerOne().challenge(crikeeGoodLuckCharm, alertEvasiveTarget),
+      ).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerTwo().getDamage(alertEvasiveTarget)).toBe(
+        crikeeGoodLuckCharm.strength,
+      );
     });
   });
 });
