@@ -21,14 +21,17 @@ created: 2026-12-09
 
 ## ✅ Acceptance
 - **Passes when:** a snapshot saved and loaded mid-game equals the live state including `G.staticEffectsVersion` (fuzz: 14 of 1,200 games, seeds 160, 215, 305, 370, 555, 615, 700, 775, 785, 865, 950, 1080, 1125, 1165, showed the loaded game one version ahead or behind after the next move; no gameplay difference seen, but the bot's state fingerprint hashes it)
+  > accepted: 2026-12-19 loaded snapshot equals live incl staticEffectsVersion: clearMeta fix 09e65abda; dedicated test fails 10 vs 9 before; snapshot fuzz 0 divergences (was 22 in 19 of 240 games)
 - **Passes when:** snapshot save/load round-trip tests for every pending-decision type
+  > accepted: 2026-12-19 snapshot-round-trip.test.ts covers choose-first, mulligan, bag target, choose-one (bag + pending), optional, discard own/opponent, player target, scry, name-card, bag ordering, reveal window, trigger in challenge
 - **Passes when:** card files with no active test reduced to a stated number, highest-risk (non-keyword abilities) first
 - **Fails if:** anything in the app repo or its worktrees is edited
 
 ## 🚶 Step-by-Step Checklist
 - [x] Step 1: List the 145 + 533 files ranked by ability complexity -> target: see scope
   > evidence: note .roadmap/notes/2026-12-19-chore-75-untested-cards.md on 773a9fbf8: 70 test files without an active test (62 commented-out legacy, 8 empty stubs) + 527 card files with no test = 597 (was 145 + 533 = 678); 433 with non-keyword abilities, 369 reprints tested in another printing; 97 with non-keyword abilities and no tested printing = step 3 batch; ranked top 150 + per-set summary; counting method stated (2026-12-19)
-- [ ] Step 2: Write the snapshot round-trip tests -> target: see scope
+- [x] Step 2: Write the snapshot round-trip tests -> target: see scope
+  > evidence: test/lorcana-snapshot-roundtrip (on FEAT-90 tip 0036b8df8): 20db3b878 round-trip tests for 14 pending-decision states + pregame/bag/reveal/challenge (full state, staticEffectsVersion, bot fingerprint, next moves); 09e65abda clearMeta ignores undefined static fields (version test 10 vs 9 before, 29/29 after); snapshot fuzz 240 games: 22 snapshot-divergence issues before, 0 after, 0 gameplay differences; stack 5bbecb879 engine 1630/1 cards 11038/7 0 new, check-types 0, fuzz 60/60; Sonnet verifier CONFIRMED (no skipped needed bump; patch-id equal) (2026-12-19)
 - [ ] Step 3: Generate card tests in batches with the lorcana-test-generation skill -> target: see scope
 
 ## ⚖️ Rulings
