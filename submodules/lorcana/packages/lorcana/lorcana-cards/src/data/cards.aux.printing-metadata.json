@@ -36394,7 +36394,9 @@
     "rarity": "special",
     "specialRarity": "challenge",
     "promoSheetCode": "C3",
-    "author": "Marcin Karolewski"
+    "author": "Marcin Karolewski",
+    "sortNumber": -3593,
+    "setRotationState": "None"
   },
   "set15-c3-028b-challenge": {
     "id": "set15-c3-028b-challenge",
@@ -36404,7 +36406,9 @@
     "rarity": "special",
     "specialRarity": "challenge",
     "promoSheetCode": "C3",
-    "author": "Alberto Besi"
+    "author": "Alberto Besi",
+    "sortNumber": -3592,
+    "setRotationState": "None"
   },
   "set15-c3-029-challenge": {
     "id": "set15-c3-029-challenge",
@@ -36414,6 +36418,8 @@
     "rarity": "special",
     "specialRarity": "challenge",
     "promoSheetCode": "C3",
-    "author": "Cristian Romero"
+    "author": "Cristian Romero",
+    "sortNumber": -3591,
+    "setRotationState": "None"
   }
 }
