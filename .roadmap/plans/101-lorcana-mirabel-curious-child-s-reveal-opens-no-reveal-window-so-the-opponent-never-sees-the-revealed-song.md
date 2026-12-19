@@ -6,6 +6,7 @@ version: 0.2.0
 status: done
 created: 2026-12-18
 foundIn: 96
+bugsFound: 106
 ---
 
 # 🐛 Plan 101: Lorcana: Mirabel - Curious Child's reveal opens no reveal window, so the opponent never sees the revealed song
