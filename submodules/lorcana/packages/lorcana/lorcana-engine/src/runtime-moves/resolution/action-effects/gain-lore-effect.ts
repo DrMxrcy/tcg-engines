@@ -121,8 +121,12 @@ export function resolveGainLoreEffect(
   );
   let gained = false;
   for (const playerId of targetPlayerIds) {
+    // A blocked player gains nothing, so their replacement effects must not be consumed.
+    if (isPlayerBlockedFromGainingLore(ctx, playerId)) {
+      continue;
+    }
     const playerGainAmount = resolvedInput.gainAmountForPlayer?.(playerId) ?? gainAmount;
-    if (playerGainAmount <= 0 || isPlayerBlockedFromGainingLore(ctx, playerId)) {
+    if (playerGainAmount <= 0) {
       continue;
     }
     gained = true;
