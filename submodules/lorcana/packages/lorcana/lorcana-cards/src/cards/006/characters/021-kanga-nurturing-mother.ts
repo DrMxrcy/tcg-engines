@@ -37,7 +37,7 @@ export const kangaNurturingMother: CharacterCard = {
     {
       title: "SAFE AND SOUND",
       description:
-        "Whenever this character quests, choose a character of yours and that character can't be challenged until the start of your next turn.",
+        "Whenever this character quests, another chosen character of yours can't be challenged until the start of your next turn.",
     },
   ],
   classifications: ["Storyborn", "Ally"],
@@ -45,13 +45,13 @@ export const kangaNurturingMother: CharacterCard = {
     {
       effect: {
         restriction: "cant-be-challenged",
-        target: "CHOSEN_CHARACTER_OF_YOURS",
+        target: "ANOTHER_CHOSEN_CHARACTER_OF_YOURS",
         duration: "until-start-of-next-turn",
         type: "restriction",
       },
       id: "qu5-1",
       name: "SAFE AND SOUND",
-      text: "SAFE AND SOUND Whenever this character quests, choose a character of yours and that character can't be challenged until the start of your next turn.",
+      text: "SAFE AND SOUND Whenever this character quests, another chosen character of yours can't be challenged until the start of your next turn.",
       trigger: {
         event: "quest",
         on: "SELF",

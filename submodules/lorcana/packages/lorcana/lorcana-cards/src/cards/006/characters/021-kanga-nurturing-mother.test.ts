@@ -25,7 +25,7 @@ const opponent = createMockCharacter({
 });
 
 describe("Kanga - Nurturing Mother", () => {
-  describe("SAFE AND SOUND - Whenever this character quests, choose a character of yours and that character can't be challenged until the start of your next turn.", () => {
+  describe("SAFE AND SOUND - Whenever this character quests, another chosen character of yours can't be challenged until the start of your next turn.", () => {
     it("chosen character can't be challenged after Kanga quests", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
         {
@@ -40,11 +40,8 @@ describe("Kanga - Nurturing Mother", () => {
 
       expect(testEngine.asPlayerOne().quest(kangaNurturingMother)).toBeSuccessfulCommand();
 
-      // Trigger should add a bag effect
-      expect(testEngine.asPlayerOne().getBagCount()).toBe(1);
-
-      const [bagEffect] = testEngine.asPlayerOne().getBagEffects();
-      expect(bagEffect).toBeDefined();
+      // The only legal choice is another character of yours, so the trigger waits on that choice
+      expect(testEngine.asPlayerOne().getPendingEffects()).toHaveLength(1);
 
       // Accept and target the ally
       expect(
@@ -91,7 +88,37 @@ describe("Kanga - Nurturing Mother", () => {
       expect(testEngine.asPlayerTwo().canChallenge(opponent, ally)).toBe(true);
     });
 
-    it("Kanga herself can be chosen as the protected character", () => {
+    it("Kanga herself can't be chosen (another chosen character of yours)", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          play: [kangaNurturingMother, ally],
+          deck: 2,
+        },
+        {
+          play: [{ card: opponent, exerted: true }],
+          deck: 2,
+        },
+      );
+
+      expect(testEngine.asPlayerOne().quest(kangaNurturingMother)).toBeSuccessfulCommand();
+
+      expect(
+        testEngine
+          .asPlayerOne()
+          .resolvePendingByCard(kangaNurturingMother, { targets: [kangaNurturingMother] }).success,
+      ).toBe(false);
+
+      // Another character of yours is still a legal choice.
+      expect(
+        testEngine.asPlayerOne().resolvePendingByCard(kangaNurturingMother, { targets: [ally] }),
+      ).toBeSuccessfulCommand();
+
+      expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerTwo().canChallenge(opponent, ally)).toBe(false);
+      expect(testEngine.asPlayerTwo().canChallenge(opponent, kangaNurturingMother)).toBe(true);
+    });
+
+    it("does nothing when Kanga is your only character", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
         {
           play: [kangaNurturingMother],
@@ -104,22 +131,11 @@ describe("Kanga - Nurturing Mother", () => {
       );
 
       expect(testEngine.asPlayerOne().quest(kangaNurturingMother)).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerOne().getBagCount()).toBe(0);
+      expect(testEngine.asPlayerOne().getPendingEffects()).toHaveLength(0);
 
-      const [bagEffect] = testEngine.asPlayerOne().getBagEffects();
-      expect(bagEffect).toBeDefined();
-
-      // Target Kanga herself
-      expect(
-        testEngine
-          .asPlayerOne()
-          .resolvePendingByCard(kangaNurturingMother, { targets: [kangaNurturingMother] }),
-      ).toBeSuccessfulCommand();
-
-      // Pass to opponent's turn
       expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
-
-      // Kanga should be exerted after questing and not challengeable
-      expect(testEngine.asPlayerTwo().canChallenge(opponent, kangaNurturingMother)).toBe(false);
+      expect(testEngine.asPlayerTwo().canChallenge(opponent, kangaNurturingMother)).toBe(true);
     });
 
     it("no bag effect is generated if Kanga does not quest", () => {
@@ -140,7 +156,7 @@ describe("Kanga - Nurturing Mother", () => {
     it("opponent's character is not protected (only your characters)", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
         {
-          play: [kangaNurturingMother],
+          play: [kangaNurturingMother, ally],
           deck: 2,
         },
         {
@@ -151,8 +167,7 @@ describe("Kanga - Nurturing Mother", () => {
 
       expect(testEngine.asPlayerOne().quest(kangaNurturingMother)).toBeSuccessfulCommand();
 
-      const [bagEffect] = testEngine.asPlayerOne().getBagEffects();
-      expect(bagEffect).toBeDefined();
+      expect(testEngine.asPlayerOne().getPendingEffects()).toHaveLength(1);
 
       // Try to target the opponent's character - should fail
       const result = testEngine
