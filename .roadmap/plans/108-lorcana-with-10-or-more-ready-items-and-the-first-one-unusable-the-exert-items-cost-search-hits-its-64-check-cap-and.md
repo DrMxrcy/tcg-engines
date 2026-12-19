@@ -3,7 +3,7 @@ id: 108
 title: Lorcana: with 10 or more ready items and the first one unusable, the exert-items cost search hits its 64-check cap and still hides a legal play
 type: bug
 version: 0.3.0
-status: planned
+status: done
 created: 2026-12-19
 foundIn: 98
 ---
@@ -22,10 +22,15 @@ foundIn: 98
 
 ## ✅ Acceptance
 - **Passes when:** the repro steps above no longer reproduce the symptom
+  > accepted: 2026-12-19 10 ready items with item[0] unusable: play listed in 1 full check; exhaustive n=8..10 all listed in 1 check
 - **Passes when:** the regression test fails on the old code and passes on the fix
+  > accepted: 2026-12-19 old code 5 fail / fix 19 pass (verifier rerun on fivem)
 - **Fails if:** the common case needs more than 1 validation, target-independent rejections keep searching, or the doc comment order is wrong (zone order, not id order).
 
 ## 🛠️ Checklist
-- [ ] Step 1: Write a reproduction test
-- [ ] Step 2: Apply the fix
-- [ ] Step 3: Verify suite is green
+- [x] Step 1: Write a reproduction test
+  > evidence: scrooge 007/154 on bd46c73f3 engine: wide-board + spread + exhaustive n=8/9/10 fail (checks=36..64, misses at cap); verifier: 14 pass 5 fail on old code (2026-12-19)
+- [x] Step 2: Apply the fix
+  > evidence: fix e3d38aaaa: per-target rule extracted verbatim to exert-items-cost-target.ts (validator + candidate pre-filter share it); failure-ordered fallback capped 64; 19 pass 0 fail; common path 1 check, target-independent rejection 1 check (2026-12-19)
+- [x] Step 3: Verify suite is green
+  > evidence: stack 7cd8b033e (683335320 + e3d38aaaa): check-types 3 pkgs 0; play-card.test 53 pass; engine 1623 tests 1 fail, cards 11081 tests 7 fail, 0 new vs baseline; fuzz 60/60 winner GATE PASS; Sonnet verifier x2 (v1 PARTIAL heuristic incomplete -> reworked to shared per-target helper; v2 CONFIRMED) (2026-12-19)
