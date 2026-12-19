@@ -45,6 +45,7 @@
 - [ ] **#124 Lorcana: deck format definitions omit Hyperia City (set 14) and the current Core ban list** `bug` — 0% ([plan](.roadmap/plans/124-lorcana-deck-format-definitions-omit-hyperia-city-set-14-and-the-current-core-ban-list.md))
 - [ ] **#125 Lorcana: diff engine card text and names against Lorcast and LorcanaJSON** `chore` — 0% ([plan](.roadmap/plans/125-lorcana-diff-engine-card-text-and-names-against-lorcast-and-lorcanajson.md))
 - [ ] **#126 Cross-check engine rulings against a second independent engine's documented assumptions** `chore` — 0% ([plan](.roadmap/plans/126-cross-check-engine-rulings-against-a-second-independent-engine-s-documented-assumptions.md))
+- [ ] **#127 Move Hades - Dark Usurper out of folder 015 / set15 before the real Set 15 (Into the Inkdark, 2027-02-12) lands** `chore` — 0% ([plan](.roadmap/plans/127-move-hades-dark-usurper-out-of-folder-015-set15-before-the-real-set-15-into-the-inkdark-2027-02-12-lands.md))
 
 ### [ ] v0.4.0 — 0%
 - [ ] **#117 Lorcana: game telemetry records lore and ink after each own turn and the turn lore reaches 20** `feature` — 0% ([plan](.roadmap/plans/117-lorcana-game-telemetry-records-lore-and-ink-after-each-own-turn-and-the-turn-lore-reaches-20.md))
