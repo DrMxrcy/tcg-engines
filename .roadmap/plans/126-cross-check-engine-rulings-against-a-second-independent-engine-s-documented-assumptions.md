@@ -3,8 +3,9 @@ id: 126
 title: Cross-check engine rulings against a second independent engine's documented assumptions
 type: chore
 version: 0.3.0
-status: planned
+status: done
 created: 2026-12-19
+bugsFound: 137
 ---
 
 # Plan 126: Cross-check engine rulings against a second independent engine's documented assumptions
@@ -22,10 +23,19 @@ created: 2026-12-19
 
 ## ✅ Acceptance
 - **Passes when:** every rules assumption in its manifest is listed with our behavior (path:line or test) and a verdict: same, they are wrong (cite rule), we are wrong (bug filed), or unsettled (question recorded).
+  > accepted: 2026-12-19 all 36 assumptions listed with our path:line/test and a verdict in the note
 - **Passes when:** each "we are wrong" verdict has a reproduction test reference or a filed bug with repro steps.
+  > accepted: 2026-12-19 we-are-wrong rows: C126-A/B reproduced by c126-repro.test.ts (2 fail); Under the Sea filed as a bug; multiplayer rows reference coconut-card-audit G1/G3 repros + BUG-131 (ruling)
 - **Fails if:** a verdict rests on either engine's behavior alone without a CR, release-note or official-clarification citation.
 
 ## 🚶 Step-by-Step Checklist
-- [ ] Step 1: Extract its assumptions list (read-only, one file at a time via gh api; do not clone) -> target: .roadmap/notes
-- [ ] Step 2: Compare each with our engine and settle from official sources; write verdicts -> target: .roadmap/notes
-- [ ] Step 3: File bugs for "we are wrong" rows and rulings for settled questions -> target: roadmap
+- [x] Step 1: Extract its assumptions list (read-only, one file at a time via gh api; do not clone) -> target: .roadmap/notes
+  > evidence: 36 documented assumptions from funkmetalbass/lorcana-deck_design @6522c236 (no licence: read-only via gh api one file at a time, nothing copied; paraphrased with links) — ASSUMPTIONS list in lorcana/abilities.py + README 3+ player rules (2026-12-19)
+- [x] Step 2: Compare each with our engine and settle from official sources; write verdicts -> target: .roadmap/notes
+  > evidence: note .roadmap/notes/2026-12-19-chore-126-engine-cross-check.md: 14 same, 6 they are wrong, 6 we are wrong, 1 open, 10 AI policy; every verdict cites CR 2.3.0 or printed text; probes on fivem at 773a9fbf8 (c126-repro.test.ts kept in notes/chore-126): 0 pass 2 fail confirming C126-A (3p deck-out ends match) and C126-B (Under the Sea order) (2026-12-19)
+- [x] Step 3: File bugs for "we are wrong" rows and rulings for settled questions -> target: roadmap
+  > evidence: Under the Sea ordering filed as linked bug (--found-in 126); multiplayer rows routed to the pods plan and owner question recorded as a ruling (2026-12-19)
+
+## ⚖️ Rulings
+
+- **Ruling (2026-12-19, engine-coder):** CHORE-126 multiplayer verdicts (3+ player deck-out ends the match CR 9.2.3/2.3.3.3/1.8.1.3, repro c126-repro.test.ts C126-A; chosen opponent picks first seat CR 6.1.3, 34 cards G1; opponent comparisons/each-opponent look at first seat CR 1.3.5.2, 19 cards G3 + BUG-131) belong to the multiplayer/pods plan (plan-for-review, not yet filed); they are tracked there with the coconut-card-audit repros, not filed as separate bugs now. Open owner question: does a free play or sung song (0 ink paid) count for "whenever you pay 2 {I} or less to play a card" (Jessie - Lively Cowgirl, Buzz Lightyear, Babyhead)? CR 1.5.5.1/1.5.5.3 ambiguous; no official ruling found.
