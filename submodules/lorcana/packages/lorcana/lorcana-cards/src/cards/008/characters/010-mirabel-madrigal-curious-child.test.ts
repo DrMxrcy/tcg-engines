@@ -2,9 +2,11 @@ import { describe, expect, it } from "bun:test";
 import {
   LorcanaMultiplayerTestEngine,
   PLAYER_ONE,
+  createMockAction,
   createMockCharacter,
   createMockSong,
 } from "@tcg/lorcana-engine/testing";
+import { hypnoticDeduction } from "../../005/actions/094-hypnotic-deduction";
 import { mirabelMadrigalCuriousChild } from "./010-mirabel-madrigal-curious-child";
 
 const testSong = createMockSong({
@@ -179,5 +181,119 @@ describe("Mirabel Madrigal - Curious Child - reveal window", () => {
     expect(testEngine.asPlayerOne().getCardZone(testSong)).toBe("hand");
     expect(testEngine.getBoard("playerTwo").cards[songId]?.definitionId).toBeUndefined();
     expect(testEngine.getBoard("playerOne").cards[songId]?.definitionId).toBe(testSong.id);
+  });
+
+  it("hides the revealed song once it is put on top of the deck, even inside the window", () => {
+    const drawnCards = [1, 2, 3].map((n) =>
+      createMockCharacter({ id: `mirabel-reveal-drawn-${n}`, name: `Drawn ${n}`, cost: 1 }),
+    );
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      hand: [testSong, mirabelMadrigalCuriousChild, hypnoticDeduction],
+      inkwell: mirabelMadrigalCuriousChild.cost + hypnoticDeduction.cost,
+      deck: drawnCards,
+    });
+
+    expect(testEngine.asPlayerOne().playCard(mirabelMadrigalCuriousChild)).toBeSuccessfulCommand();
+    expect(
+      testEngine.asPlayerOne().resolvePendingByCard(mirabelMadrigalCuriousChild, {
+        resolveOptional: true,
+        targets: [testSong],
+      }),
+    ).toBeSuccessfulCommand();
+    const songId = testEngine.findCardInstanceId(testSong, "hand", PLAYER_ONE);
+    const revealWindow = testEngine
+      .getAuthoritativeState()
+      .ctx.zones.reveals.active.find((window) => window.cardIDs.includes(songId));
+    expect(revealWindow).toBeDefined();
+    expect(testEngine.getBoard("playerTwo").cards[songId]?.definitionId).toBe(testSong.id);
+
+    // Hypnotic Deduction: draw 3, then put the revealed song and a drawn card on top of the deck.
+    expect(testEngine.asPlayerOne().playCard(hypnoticDeduction)).toBeSuccessfulCommand();
+    expect(
+      testEngine.asPlayerOne().resolvePendingEffect(hypnoticDeduction, {
+        targets: [testSong, drawnCards[0]!],
+      }),
+    ).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().getCardZone(testSong)).toBe("deck");
+
+    // Still inside Mirabel's reveal window...
+    const windows = testEngine.getAuthoritativeState().ctx.zones.reveals.active;
+    expect(windows.some((window) => window.revealID === revealWindow!.revealID)).toBe(true);
+
+    // ...but the song left the hand it was revealed in, so the opponent cannot
+    // identify it on the deck.
+    const opponentBoard = testEngine.getBoard("playerTwo");
+    expect(opponentBoard.cards[songId]?.definitionId).toBeUndefined();
+    expect(
+      Object.values(opponentBoard.cards).some((card) => card?.definitionId === testSong.id),
+    ).toBe(false);
+  });
+
+  it("keeps the song hidden when it is drawn back from the deck inside the window", () => {
+    // Puts a chosen hand card on top of the deck, then draws it straight back.
+    const tuckAndDraw = createMockAction({
+      id: "mirabel-tuck-and-draw",
+      name: "Tuck and Draw",
+      cost: 0,
+      text: "Put a card from your hand on the top of your deck, then draw a card.",
+      abilities: [
+        {
+          type: "action",
+          text: "Put a card from your hand on the top of your deck, then draw a card.",
+          effect: {
+            type: "sequence",
+            steps: [
+              {
+                type: "put-on-top",
+                source: {
+                  selector: "chosen",
+                  count: { exactly: 1 },
+                  owner: "you",
+                  zones: ["hand"],
+                },
+              },
+              { type: "draw", amount: 1, target: "CONTROLLER" },
+            ],
+          },
+        },
+      ],
+    });
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      hand: [testSong, mirabelMadrigalCuriousChild, tuckAndDraw],
+      inkwell: mirabelMadrigalCuriousChild.cost,
+      deck: 1,
+    });
+
+    expect(testEngine.asPlayerOne().playCard(mirabelMadrigalCuriousChild)).toBeSuccessfulCommand();
+    expect(
+      testEngine.asPlayerOne().resolvePendingByCard(mirabelMadrigalCuriousChild, {
+        resolveOptional: true,
+        targets: [testSong],
+      }),
+    ).toBeSuccessfulCommand();
+    const songId = testEngine.findCardInstanceId(testSong, "hand", PLAYER_ONE);
+    const revealWindow = testEngine
+      .getAuthoritativeState()
+      .ctx.zones.reveals.active.find((window) => window.cardIDs.includes(songId));
+    expect(revealWindow).toBeDefined();
+    expect(testEngine.getBoard("playerTwo").cards[songId]?.definitionId).toBe(testSong.id);
+
+    expect(testEngine.asPlayerOne().playCard(tuckAndDraw)).toBeSuccessfulCommand();
+    expect(
+      testEngine.asPlayerOne().resolvePendingEffect(tuckAndDraw, { targets: [testSong] }),
+    ).toBeSuccessfulCommand();
+    // Back in the hand it was revealed in, after a trip through the deck.
+    expect(testEngine.asPlayerOne().getCardZone(testSong)).toBe("hand");
+
+    // Still inside Mirabel's reveal window...
+    const windows = testEngine.getAuthoritativeState().ctx.zones.reveals.active;
+    expect(windows.some((window) => window.revealID === revealWindow!.revealID)).toBe(true);
+
+    // ...but the song left the hand once, so being back in hand does not re-identify it.
+    const opponentBoard = testEngine.getBoard("playerTwo");
+    expect(opponentBoard.cards[songId]?.definitionId).toBeUndefined();
+    expect(
+      Object.values(opponentBoard.cards).some((card) => card?.definitionId === testSong.id),
+    ).toBe(false);
   });
 });

@@ -45,6 +45,7 @@ import { getOrBuildDerivedLorcanaCardProjection } from "../runtime-moves/state/d
 import type { StateScopedValueCache } from "../core/runtime/state-scoped-value-cache";
 import { buildStaticEffectRegistry } from "../rules/static-effect-registry";
 import { buildZoneRegistry } from "../core/runtime/zone-registry";
+import { revealWindowCoversCard } from "../core/runtime/reveal-window-coverage";
 import { lorcanaRuntimeZones } from "../zones";
 
 export type LorcanaBoardProjection = EngineBoardProjection;
@@ -343,7 +344,10 @@ function isCardVisibleViaReveal(
   }
 
   return state.ctx.zones.reveals.active.some((reveal) => {
-    if (!reveal.cardIDs.includes(cardId)) {
+    // A card revealed in a hand or face-down inkwell stops being covered once it
+    // leaves that zone (revealWindowCoversCard), so it is not identifiable in a
+    // new hidden zone even while the window is open.
+    if (!revealWindowCoversCard(reveal, cardId, state.ctx.zones.private.cardIndex)) {
       return false;
     }
 
