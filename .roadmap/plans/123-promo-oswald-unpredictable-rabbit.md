@@ -39,3 +39,4 @@ created: 2026-12-19
 ## ⚖️ Rulings
 
 - **Ruling (2026-12-19, owner):** Card data source for Oswald - Unpredictable Rabbit (D23 0): the owner-supplied listing in this plan (neither Lorcast nor LorcanaJSON lists the card on 2026-12-19). Filed in lorcana-cards/src/cards/promo (same folder as Hades after CHORE-127), short id oWr, printing promo-d23-000, set promo, setRotationState None (illegal in every format).
+- **Ruling (2026-12-19, engine-coder):** Correction to the previous entry: only the card text and data come from the owner-supplied listing; the folder (promo), short id oWr, printing id promo-d23-000 and the illegal-in-every-format choice were made by the engine coder (following the Hades promo convention), not ruled by the owner.

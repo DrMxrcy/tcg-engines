@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "0.3.0",
-  "nextId": 136,
+  "nextId": 137,
   "items": [
     {
       "id": 1,
@@ -1220,6 +1220,14 @@
       "type": "bug",
       "version": "0.4.0",
       "file": "plans/135-lorcana-card-text-glitches-with-correct-effects-q3y-dzp-ti0-c7r-rjk-ltk-qi3-www.md"
+    },
+    {
+      "id": 136,
+      "slug": "lorcana-a-lethal-shift-through-a-play-card-effect-loses-its-own-play-trigger-and-damaged-exerted-play-observers-miss-a",
+      "title": "Lorcana: a lethal Shift through a play-card effect loses its own play trigger, and damaged/exerted play observers miss a lethal entrant",
+      "type": "bug",
+      "version": "0.4.0",
+      "file": "plans/136-lorcana-a-lethal-shift-through-a-play-card-effect-loses-its-own-play-trigger-and-damaged-exerted-play-observers-miss-a.md"
     }
   ],
   "settings": {
@@ -1227,7 +1235,7 @@
     "gitTagOnRelease": false,
     "requireAcceptance": true
   },
-  "last_seen_sha": "f0d5bf2f6c2bbdbd0d66c631702f7b4a7c7934fc",
+  "last_seen_sha": "55bc4c46a6b7efa2ff2712a34211602e45591327",
   "versionDates": {
     "0.1.1": "2026-12-12",
     "0.1.0": "2026-12-12",
