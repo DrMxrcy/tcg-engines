@@ -1,0 +1,32 @@
+.roadmap/notes/2026-12-19-chore-126-engine-cross-check.md
+  s_af20639fe91756::t_0a660157cd1b62 1-88
+.roadmap/plans/126-cross-check-engine-rulings-against-a-second-independent-engine-s-documented-assumptions.md
+  s_af20639fe91756::t_3b03880bf3dd27 26
+  s_af20639fe91756::t_142bfc0c060cee 6,8,28,32-41
+.roadmap/config.json
+  s_af20639fe91756::t_4c6d2e528cad06 4,1231-1238,1246
+.roadmap/notes/chore-126/c126-repro.test.ts
+  s_af20639fe91756::t_c7248f89002192 1-43
+.roadmap/plans/137-lorcana-under-the-sea-in-any-order-never-lets-the-card-s-owner-order-the-cards-put-on-the-bottom-cr-7-2-3.md
+  s_af20639fe91756::t_69caa08acd5ae0 1-31
+CHANGELOG.internal.md
+  s_af20639fe91756::t_f206e0c2da9bd8 23,59
+ROADMAP.md
+  s_af20639fe91756::t_0acdf60b672dfd 26,47,64
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e817cf45a3a7f769010d50b04858d286365f9722",
+  "prompts": {},
+  "sessions": {
+    "s_af20639fe91756": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6ccc00ca-dea3-4f96-81eb-732366b77a25",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
