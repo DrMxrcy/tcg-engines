@@ -189,7 +189,7 @@ function unsupportedCondition(type: unknown): false {
 // that every entry has a dedicated test file.
 import type { LorcanaG, CardPlayedPayload, LorcanaMatchState } from "../types";
 import type { ActionResolutionInput } from "../runtime-moves/resolution/action-effects/types";
-import { cardHasName } from "../card-utils";
+import { cardHasName, countCardsWithDifferentNames, getCardNameVariants } from "../card-utils";
 import {
   getEffectiveLore,
   getEffectiveStrength,
@@ -356,19 +356,19 @@ function resolveScopedPlayerIds(
   }
 }
 
-/** Number of different card names among the given cards ("with different names"). */
+/** How many of the given cards have different names ("with different names"). */
 function countDistinctCardNames(
   ctx: ConditionEvaluationContext,
   cardIds: readonly CardInstanceId[],
 ): number {
-  const names = new Set<string>();
+  const cardNames: string[][] = [];
   for (const cardId of cardIds) {
-    const name = ctx.cards.getDefinition(cardId)?.name;
-    if (typeof name === "string" && name.trim() !== "") {
-      names.add(name.trim().toLocaleLowerCase());
+    const definition = ctx.cards.getDefinition(cardId);
+    if (definition && typeof definition.name === "string") {
+      cardNames.push(getCardNameVariants(definition));
     }
   }
-  return names.size;
+  return countCardsWithDifferentNames(cardNames);
 }
 
 function evaluateTargetQueryCondition(

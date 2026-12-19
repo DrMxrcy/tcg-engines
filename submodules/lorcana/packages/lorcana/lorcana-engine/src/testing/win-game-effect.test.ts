@@ -141,6 +141,41 @@ describe("win-game through the runtime", () => {
     });
   });
 
+  it("resolves nothing after the win: a later gain-lore step leaves lore unchanged", () => {
+    const winThenGain = createMockCharacter({
+      id: "win-game-then-gain-lore",
+      name: "Win Then Gain",
+      cost: 1,
+      abilities: [
+        {
+          type: "triggered",
+          trigger: { event: "quest", on: "SELF", timing: "whenever" },
+          effect: {
+            type: "sequence",
+            steps: [{ type: "win-game" }, { type: "gain-lore", amount: 3 }],
+          },
+        },
+      ],
+    });
+    const g = LorcanaMultiplayerTestEngine.createWithFixture(
+      { play: [{ card: winThenGain }], deck: 3 },
+      { deck: 3 },
+    );
+    expect(g.asPlayerOne().quest(winThenGain)).toBeSuccessfulCommand();
+    const pending = g.asPlayerOne().getBagEffects();
+    if (pending.length > 0) {
+      expect(g.asPlayerOne().resolvePendingByCard(winThenGain)).toBeSuccessfulCommand();
+    }
+
+    expect(g.getAuthoritativeState().ctx.status).toMatchObject({
+      gameEnded: true,
+      winner: PLAYER_ONE,
+      reason: "Won by card effect (Win Then Gain)",
+    });
+    // 1 lore from questing; the gain-lore step after the win does nothing.
+    expect(g.getLore(PLAYER_ONE)).toBe(1);
+  });
+
   it("counts five copies of one Titan name once and exerts the inkwell instead", () => {
     const g = questAndChoose([titans[0]!, titans[0]!, titans[0]!, titans[0]!, titans[0]!], true);
 
