@@ -235,12 +235,12 @@ describe("Rapunzel - Outgoing Artist - Hyperia City Set Release Notes (2026-10-1
       deck: 3,
     });
     expect(engine.asPlayerOne().quest(rapunzelOutgoingArtist)).toBeSuccessfulCommand();
-    if (engine.asPlayerOne().getBagCount() > 0) {
-      engine.asPlayerOne().resolvePendingByCard(rapunzelOutgoingArtist, {
-        resolveOptional: true,
-        targets: [rapunzelOutgoingArtist, rapunzelInHand],
-      });
-    }
+    // Picture Perfect still triggers (it is a "may"); only the self-choice is illegal.
+    expect(engine.asPlayerOne().getBagCount()).toBeGreaterThan(0);
+    engine.asPlayerOne().resolvePendingByCard(rapunzelOutgoingArtist, {
+      resolveOptional: true,
+      targets: [rapunzelOutgoingArtist, rapunzelInHand],
+    });
     expect(engine.asPlayerOne().getZonesCardCount().deck).toBe(3);
     expect(engine.asPlayerOne().getZonesCardCount().hand).toBe(1);
   });
