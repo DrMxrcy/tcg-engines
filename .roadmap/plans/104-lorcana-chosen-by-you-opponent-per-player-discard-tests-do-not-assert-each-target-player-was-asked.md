@@ -3,7 +3,7 @@ id: 104
 title: Lorcana: chosen-by-you/opponent per-player discard tests do not assert each target player was asked
 type: bug
 version: 0.3.0
-status: planned
+status: active
 created: 2026-12-19
 foundIn: 99
 ---
@@ -26,6 +26,8 @@ foundIn: 99
 - **Fails if:** the strengthened tests pass on code that skips a target player's prompt (must be shown failing on a mutated discard-effect.ts), or any existing discard test changes.
 
 ## 🛠️ Checklist
-- [ ] Step 1: Write a reproduction test
-- [ ] Step 2: Apply the fix
+- [x] Step 1: Write a reproduction test
+  > evidence: mutated discard-effect.ts (skip 2nd target): old test passes, new chosen-by test fails (Expected 6 prompts, Received 0); verifier mutations A-D all caught (2026-12-19)
+- [x] Step 2: Apply the fix
+  > evidence: test-only c4f4bb9c7 (stack aa0d4e5c8): three chosen-by cases assert full prompt sequence; 6 pass 0 fail, with discard-effect.test.ts 12 pass (2026-12-19)
 - [ ] Step 3: Verify suite is green

@@ -3,7 +3,7 @@ id: 102
 title: Lorcana: no test covers per-player gain-lore replacement or that a blocked player does not consume it; base-0 gain-lore now returns before the replacement runs
 type: bug
 version: 0.3.0
-status: planned
+status: active
 created: 2026-12-19
 foundIn: 100
 ---
@@ -26,6 +26,8 @@ foundIn: 100
 - **Fails if:** any EACH_PLAYER order test, the Snuggly Duckling / Seven Dwarfs' Mine tests or BUG-100 tests change; engine or card suite gains a failure.
 
 ## 🛠️ Checklist
-- [ ] Step 1: Write a reproduction test
-- [ ] Step 2: Apply the fix
+- [x] Step 1: Write a reproduction test
+  > evidence: bun test gain-lore-per-player-replacement.test.ts on a867ac730: 2 pass 1 fail (Expected 2 Received 0); on upstream gain-lore: per-player order case fails (Expected 1 Received 3) (2026-12-19)
+- [x] Step 2: Apply the fix
+  > evidence: fix 0d2f55042 (stack 1edd10459): zero guard after per-player replacement + isFinite; 3 pass 0 fail; Snuggly Duckling, Seven Dwarfs Mine, each-player-active-first 6 pass. Verifier: blocked-player one-shot consumption is not observable (selfReplacement consume() no-op, no registered gain-lore replacement) — test pins skip + next player result only (2026-12-19)
 - [ ] Step 3: Verify suite is green
