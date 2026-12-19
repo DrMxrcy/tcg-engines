@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "0.3.0",
-  "nextId": 138,
+  "nextId": 139,
   "items": [
     {
       "id": 1,
@@ -1236,6 +1236,14 @@
       "type": "bug",
       "version": "0.4.0",
       "file": "plans/137-lorcana-under-the-sea-in-any-order-never-lets-the-card-s-owner-order-the-cards-put-on-the-bottom-cr-7-2-3.md"
+    },
+    {
+      "id": 138,
+      "slug": "lorcana-four-card-definitions-drop-a-printed-cost-count-or-condition-cinderella-the-right-one-raya-fierce-protector-chi",
+      "title": "Lorcana: four card definitions drop a printed cost, count or condition (Cinderella - The Right One, Raya - Fierce Protector, Chi-Fu - Imperial Advisor, Brom Bones - Burly Bully)",
+      "type": "bug",
+      "version": "0.4.0",
+      "file": "plans/138-lorcana-four-card-definitions-drop-a-printed-cost-count-or-condition-cinderella-the-right-one-raya-fierce-protector-chi.md"
     }
   ],
   "settings": {
