@@ -1,0 +1,20 @@
+.roadmap/config.json
+  h_d6b80c4f15405d 1198
+.roadmap/plans/112-lorcana-replays-recorded-before-bug-95-bug-100-may-diverge-because-each-player-effects-now-consume-rng-and-bag-order.md
+  h_d6b80c4f15405d 6,25,27,31-36
+CHANGELOG.internal.md
+  h_d6b80c4f15405d 42
+ROADMAP.md
+  h_d6b80c4f15405d 26,39
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5fd16a3f45d3514005537a0efd6c0b0f073599b7",
+  "prompts": {},
+  "humans": {
+    "h_d6b80c4f15405d": {
+      "author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
