@@ -19,6 +19,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 ### 🐛 Fixed
 - (pending) Lorcana: an EACH_OPPONENT any-number discard never prompts the second opponent in a 3-player game
 - (pending) Lorcana: card text glitches with correct effects (Q3Y, dzp, tI0, c7R, rjK, lTK, QI3, wWW)
+- (pending) Lorcana: a lethal Shift through a play-card effect loses its own play trigger, and damaged/exerted play observers miss a lethal entrant
 
 ### ⚡ Improved
 - (pending) Each official card clarification in LorcanaJSON is checked against the engine; mismatches become bugs.
@@ -42,7 +43,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 - Lorcana: win-game does not stop resolution, and the bot reads face-down inkwell identities for the Hades reveal choice
 - Lorcana: replays recorded before BUG-95/BUG-100 may diverge because each-player effects now consume RNG and bag order active player first
 - The bot must quest with a ready Adventurous character instead of stalling at pass-turn.
-- (pending) Enters-exerted and enters-with-damage now apply before the card is in play, per CR 2.3.0.
+- Enters-exerted and enters-with-damage now apply before the card is in play, per CR 2.3.0.
 - (pending) Lorcana: the bot can still loop a character between two different free locations to the action limit (BUG-73 gap)
 - Lorcana: deck format definitions omit Hyperia City (set 14) and the current Core ban list
 - (pending) Lorcana: Maximus - Relentless Pursuer (set1-011) has Rush it does not print
