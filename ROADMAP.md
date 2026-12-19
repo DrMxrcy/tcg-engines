@@ -23,7 +23,7 @@
 
 ### [x] v0.2.0 — 100% · 6 items · shipped 2026-12-19 ([history](CHANGELOG.internal.md))
 
-### [ ] v0.3.0 — 62%
+### [ ] v0.3.0 — 66%
 - [x] **#124 Lorcana: deck format definitions omit Hyperia City (set 14) and the current Core ban list** `bug` — 100% ([plan](.roadmap/plans/124-lorcana-deck-format-definitions-omit-hyperia-city-set-14-and-the-current-core-ban-list.md))
 - [ ] **#75 Test the engine paths the app depends on that no suite runs (save/restore 2%, replay 5%, view filter 0%) and the 678 card files without active tests** `chore` — 0% ([plan](.roadmap/plans/075-test-the-engine-paths-the-app-depends-on-that-no-suite-runs-save-restore-2-replay-5-view-filter-0-and-the-678-card.md))
 - [x] **#102 Lorcana: no test covers per-player gain-lore replacement or that a blocked player does not consume it; base-0 gain-lore now returns before the replacement runs** `bug` — 100% ([plan](.roadmap/plans/102-lorcana-no-test-covers-per-player-gain-lore-replacement-or-that-a-blocked-player-does-not-consume-it-base-0-gain-lore.md))
@@ -41,7 +41,7 @@
 - [x] **#114 Lorcana: bot planner ignores must-quest (Adventurous, CR 8.16)** `bug` — 100% ([plan](.roadmap/plans/114-lorcana-bot-planner-ignores-must-quest-adventurous-cr-8-16.md))
 - [x] **#115 Lorcana: enters effects applied after the card is in play (CR 4.3.3, 6.7.9)** `bug` — 100% ([plan](.roadmap/plans/115-lorcana-enters-effects-applied-after-the-card-is-in-play-cr-4-3-3-6-7-9.md))
 - [ ] **#116 Lorcana: refresh CR rule citations in engine comments and tests to 2.3.0** `chore` — 0% ([plan](.roadmap/plans/116-lorcana-refresh-cr-rule-citations-in-engine-comments-and-tests-to-2-3-0.md))
-- [ ] **#122 Lorcana: the bot can still loop a character between two different free locations to the action limit (BUG-73 gap)** `bug` — 0% ([plan](.roadmap/plans/122-lorcana-the-bot-can-still-loop-a-character-between-two-different-free-locations-to-the-action-limit-bug-73-gap.md))
+- [x] **#122 Lorcana: the bot can still loop a character between two different free locations to the action limit (BUG-73 gap)** `bug` — 100% ([plan](.roadmap/plans/122-lorcana-the-bot-can-still-loop-a-character-between-two-different-free-locations-to-the-action-limit-bug-73-gap.md))
 - [ ] **#123 Promo: Oswald - Unpredictable Rabbit** `feature` — 67% ([plan](.roadmap/plans/123-promo-oswald-unpredictable-rabbit.md))
 - [x] **#125 Lorcana: diff engine card text and names against Lorcast and LorcanaJSON** `chore` — 100% ([plan](.roadmap/plans/125-lorcana-diff-engine-card-text-and-names-against-lorcast-and-lorcanajson.md))
 - [ ] **#126 Cross-check engine rulings against a second independent engine's documented assumptions** `chore` — 0% ([plan](.roadmap/plans/126-cross-check-engine-rulings-against-a-second-independent-engine-s-documented-assumptions.md))
