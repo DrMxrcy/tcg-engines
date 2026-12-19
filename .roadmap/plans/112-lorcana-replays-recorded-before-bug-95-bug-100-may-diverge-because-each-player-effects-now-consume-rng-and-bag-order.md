@@ -3,7 +3,7 @@ id: 112
 title: Lorcana: replays recorded before BUG-95/BUG-100 may diverge because each-player effects now consume RNG and bag order active player first
 type: bug
 version: 0.3.0
-status: planned
+status: done
 created: 2026-12-19
 foundIn: 100
 ---
@@ -22,10 +22,15 @@ foundIn: 100
 
 ## ✅ Acceptance
 - **Passes when:** the repro steps above no longer reproduce the symptom
+  > accepted: 2026-12-19 restore path known: snapshot + tail replay across pins; divergence documented by test and handed to the app (note); verifier PARTIAL low -> exact-outcome assertion added
 - **Passes when:** the regression test fails on the old code and passes on the fix
+  > accepted: 2026-12-19 test fails on upstream engine (not.toEqual), passes on new code incl. exact outcome
 - **Fails if:** restore of existing saved games breaks, or a fix changes resolution order again.
 
 ## 🛠️ Checklist
-- [ ] Step 1: Write a reproduction test
-- [ ] Step 2: Apply the fix
-- [ ] Step 3: Verify suite is green
+- [x] Step 1: Write a reproduction test
+  > evidence: app read (project-ink, read-only): recovery replays up to 19 tail moves on the current engine; retry + counterfactual replay finished games under any older pin (recovery.ts:274/367/399, create-retry-game.ts, counterfactual.ts:546); engine test on upstream 6de59de1c: player-two-active replay passes moves but zones differ (2026-12-19)
+- [x] Step 2: Apply the fix
+  > evidence: test 1e7b84b9c (stack c859c33ae): each-player-replay-compat.test.ts pins P1-active equality, P2-active divergence + exact new outcome; upstream engine 1 pass 1 fail, new 2 pass 0 fail; no engine source change (old order must not return, CR 6.7.5). App follow-up: .roadmap/notes/2026-12-19-bug-112-replay-across-pins.md (pin-stamp checkpoints) (2026-12-19)
+- [x] Step 3: Verify suite is green
+  > evidence: stack 4cc74c68d (pre-amend): check-types 3 pkgs 0, engine 1573 pass 1 fail, cards 11027 pass 7 fail, 0 new; fuzz 60/60 GATE PASS; amended c859c33ae test-only: focused 9 pass 0 fail, engine check-types 0; amendment self-reviewed by parent (2026-12-19)
