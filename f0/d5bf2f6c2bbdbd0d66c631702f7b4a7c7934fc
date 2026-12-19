@@ -1,0 +1,43 @@
+.roadmap/notes/2026-12-19-chore-125-card-text-diff.md
+  s_af20639fe91756::t_2a1998b03d1752 1-205
+.roadmap/plans/125-lorcana-diff-engine-card-text-and-names-against-lorcast-and-lorcanajson.md
+  s_af20639fe91756::t_574c8882733540 34-35
+  s_af20639fe91756::t_2f7861aaa0af64 32-33
+  s_af20639fe91756::t_90f66fe1067bf5 36-37
+.roadmap/notes/chore-125/c125-corrections.json
+  s_af20639fe91756::t_702a1d3d72145a 1-2917
+.roadmap/notes/chore-125/c125-diff.py
+  s_af20639fe91756::t_82818c447f91a0 1-220
+.roadmap/notes/chore-125/c125-dump.ts
+  s_af20639fe91756::t_0c10617c5a978c 1-12
+.roadmap/notes/chore-125/c125-fetch.ts
+  s_af20639fe91756::t_3eaf53052debdb 1-17
+.roadmap/plans/132-lorcana-maximus-relentless-pursuer-set1-011-has-rush-it-does-not-print.md
+  s_60bb03ef8df76b::t_5dc2dd0cce6dec 1-31
+.roadmap/plans/133-lorcana-five-printed-alert-cards-have-no-alert-keyword-ability-set10-142-set11-142-set11-180-set12-143-set12-178.md
+  s_af20639fe91756::t_0f23d6564c37e5 1-31
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f0d5bf2f6c2bbdbd0d66c631702f7b4a7c7934fc",
+  "prompts": {},
+  "sessions": {
+    "s_60bb03ef8df76b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0e141780-ee52-44cd-acd4-3396d9a72e79",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    },
+    "s_af20639fe91756": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6ccc00ca-dea3-4f96-81eb-732366b77a25",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
