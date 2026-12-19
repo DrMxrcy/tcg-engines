@@ -1,0 +1,45 @@
+.roadmap/plans/115-lorcana-enters-effects-applied-after-the-card-is-in-play-cr-4-3-3-6-7-9.md
+  s_c2ac17bff952d5::t_7ad8aff9d0510c 14-33
+  s_60bb03ef8df76b::t_6bbbaf0f2dc472 1-13
+.roadmap/plans/116-lorcana-refresh-cr-rule-citations-in-engine-comments-and-tests-to-2-3-0.md
+  s_c2ac17bff952d5::t_d40aafd47b9b7a 14-36
+  s_60bb03ef8df76b::t_b468e62527bbcc 1-13
+.roadmap/plans/114-lorcana-bot-planner-ignores-must-quest-adventurous-cr-8-16.md
+  s_c2ac17bff952d5::t_756ea9e74a3b84 14-35
+  s_60bb03ef8df76b::t_1ff97324985b7e 1-13
+.roadmap/plans/113-cr-2-3-0-regression-tests-for-the-hyperia-city-rulings-no-test-covers.md
+  s_c2ac17bff952d5::t_6d485819c3e523 14-52
+  s_60bb03ef8df76b::t_38c854e1454f3d 1-13
+.roadmap/config.json
+  s_60bb03ef8df76b::t_e5614b2995fd5e 4,997-1036
+.roadmap/notes/2026-12-19-engine-owned-session-interface-for-the-app-awaiting-view-for-seat-enumerate-legal-moves-submit-result-so-the-client.md
+  s_c2ac17bff952d5::t_9a0aa6db5a933b 1-3
+CHANGELOG.internal.md
+  s_60bb03ef8df76b::t_fb245c1236a16d 24-25,29-30
+ROADMAP.md
+  s_60bb03ef8df76b::t_de626c9abbfa84 4,44-47
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4800df9affd2e1a68110af318930913b5ff558ec",
+  "prompts": {},
+  "sessions": {
+    "s_60bb03ef8df76b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0e141780-ee52-44cd-acd4-3396d9a72e79",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    },
+    "s_c2ac17bff952d5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6f176453-da32-47a4-a6e5-a5a7454d45e4",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
