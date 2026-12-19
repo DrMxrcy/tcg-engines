@@ -1,0 +1,36 @@
+ROADMAP.md
+  s_af20639fe91756::t_3a30ef6585aa77 28,35
+.roadmap/plans/100-lorcana-draw-mill-gain-lore-and-lose-lore-each-player-switches-still-act-in-seat-order-instead-of-active-player-first.md
+  s_af20639fe91756::t_88471b01056014 47
+  s_af20639fe91756::t_312bd40e5214fb 31-32
+  s_af20639fe91756::t_9aa71a50391591 33-36
+  s_af20639fe91756::t_3a30ef6585aa77 6,37-38
+  s_af20639fe91756::t_7df6ea685c0cce 20-21
+  s_af20639fe91756::t_75192ce279c915 25,27
+  s_af20639fe91756::t_e29aaa7a285f50 16-17
+  s_af20639fe91756::t_67161543e14fed 28
+  s_af20639fe91756::t_44c0e60810d2a8 39-42
+  s_af20639fe91756::t_d1cf5285b0df2a 43-46
+.roadmap/config.json
+  s_af20639fe91756::t_312bd40e5214fb 916
+CHANGELOG.internal.md
+  s_af20639fe91756::t_3a30ef6585aa77 14
+.roadmap/notes/2026-12-17-v0.1.3-pin-candidate.md
+  s_af20639fe91756::t_b5645bf52d87bf 112-120
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ce001ffc892edf3df1efba86ef8be4881c84de55",
+  "prompts": {},
+  "sessions": {
+    "s_af20639fe91756": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6ccc00ca-dea3-4f96-81eb-732366b77a25",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
