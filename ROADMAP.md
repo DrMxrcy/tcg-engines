@@ -23,7 +23,7 @@
 
 ### [x] v0.2.0 — 100% · 6 items · shipped 2026-12-19 ([history](CHANGELOG.internal.md))
 
-### [ ] v0.3.0 — 70%
+### [ ] v0.3.0 — 81%
 - [x] **#124 Lorcana: deck format definitions omit Hyperia City (set 14) and the current Core ban list** `bug` — 100% ([plan](.roadmap/plans/124-lorcana-deck-format-definitions-omit-hyperia-city-set-14-and-the-current-core-ban-list.md))
 - [ ] **#75 Test the engine paths the app depends on that no suite runs (save/restore 2%, replay 5%, view filter 0%) and the 678 card files without active tests** `chore` — 0% ([plan](.roadmap/plans/075-test-the-engine-paths-the-app-depends-on-that-no-suite-runs-save-restore-2-replay-5-view-filter-0-and-the-678-card.md))
 - [x] **#102 Lorcana: no test covers per-player gain-lore replacement or that a blocked player does not consume it; base-0 gain-lore now returns before the replacement runs** `bug` — 100% ([plan](.roadmap/plans/102-lorcana-no-test-covers-per-player-gain-lore-replacement-or-that-a-blocked-player-does-not-consume-it-base-0-gain-lore.md))
@@ -46,9 +46,9 @@
 - [x] **#125 Lorcana: diff engine card text and names against Lorcast and LorcanaJSON** `chore` — 100% ([plan](.roadmap/plans/125-lorcana-diff-engine-card-text-and-names-against-lorcast-and-lorcanajson.md))
 - [x] **#126 Cross-check engine rulings against a second independent engine's documented assumptions** `chore` — 100% ([plan](.roadmap/plans/126-cross-check-engine-rulings-against-a-second-independent-engine-s-documented-assumptions.md))
 - [x] **#127 Move Hades - Dark Usurper out of folder 015 / set15 before the real Set 15 (Into the Inkdark, 2027-02-12) lands** `chore` — 100% ([plan](.roadmap/plans/127-move-hades-dark-usurper-out-of-folder-015-set15-before-the-real-set-15-into-the-inkdark-2027-02-12-lands.md))
-- [ ] **#132 Lorcana: Maximus - Relentless Pursuer (set1-011) has Rush it does not print** `bug` — 0% ([plan](.roadmap/plans/132-lorcana-maximus-relentless-pursuer-set1-011-has-rush-it-does-not-print.md))
-- [ ] **#133 Lorcana: five printed-Alert cards have no Alert keyword ability (set10-142, set11-142, set11-180, set12-143, set12-178)** `bug` — 0% ([plan](.roadmap/plans/133-lorcana-five-printed-alert-cards-have-no-alert-keyword-ability-set10-142-set11-142-set11-180-set12-143-set12-178.md))
-- [ ] **#134 Lorcana: Scar - Heartless Hunter and Kanga - Nurturing Mother may target themselves where the card says "another chosen character" (rules check)** `bug` — 0% ([plan](.roadmap/plans/134-lorcana-scar-heartless-hunter-and-kanga-nurturing-mother-may-target-themselves-where-the-card-says-another-chosen.md))
+- [x] **#132 Lorcana: Maximus - Relentless Pursuer (set1-011) has Rush it does not print** `bug` — 100% ([plan](.roadmap/plans/132-lorcana-maximus-relentless-pursuer-set1-011-has-rush-it-does-not-print.md))
+- [x] **#133 Lorcana: five printed-Alert cards have no Alert keyword ability (set10-142, set11-142, set11-180, set12-143, set12-178)** `bug` — 100% ([plan](.roadmap/plans/133-lorcana-five-printed-alert-cards-have-no-alert-keyword-ability-set10-142-set11-142-set11-180-set12-143-set12-178.md))
+- [x] **#134 Lorcana: Scar - Heartless Hunter and Kanga - Nurturing Mother may target themselves where the card says "another chosen character" (rules check)** `bug` — 100% ([plan](.roadmap/plans/134-lorcana-scar-heartless-hunter-and-kanga-nurturing-mother-may-target-themselves-where-the-card-says-another-chosen.md))
 
 ### [ ] v0.4.0 — 3%
 - [ ] **#117 Lorcana: game telemetry records lore and ink after each own turn and the turn lore reaches 20** `feature` — 0% ([plan](.roadmap/plans/117-lorcana-game-telemetry-records-lore-and-ink-after-each-own-turn-and-the-turn-lore-reaches-20.md))
