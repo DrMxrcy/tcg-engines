@@ -401,6 +401,14 @@ const MOVE_ALIASES: Record<string, string> = {
   mulligan: "alterHand",
 };
 
+/**
+ * Most validateMove calls getAvailableMoves spends on one exert-items play.
+ * A rejection that names a bad target lets a different four items pass, so the
+ * list tries other combinations; the cap keeps a wide board from costing
+ * C(n, 4) validations. Past the cap the play stays unlisted.
+ */
+const MAX_EXERT_ITEMS_COST_CHECKS = 64;
+
 export abstract class LorcanaEngineBase {
   abstract engine: GameEngine;
   protected players: Player[];
@@ -420,6 +428,38 @@ export abstract class LorcanaEngineBase {
   private _cachedChallengeAttackers: CardInstanceId[] = [];
   private _cachedChallengeMoveOptionsStateID: number = -1;
   private _cachedChallengeMoveOptions = new Map<CardInstanceId, MoveOption[]>();
+
+  /**
+   * True when some four of the ready items pay the exert-items alternative
+   * cost, checked with the validator. Items are tried in id order, combination
+   * by combination, at most MAX_EXERT_ITEMS_COST_CHECKS times. A rejection that
+   * is not about an exert target (for example "can't play characters") holds
+   * for every combination, so it ends the search at once.
+   */
+  private canPayExertItemsCost(cardId: CardInstanceId, readyItemIds: CardInstanceId[]): boolean {
+    const count = readyItemIds.length;
+    let checks = 0;
+    for (let a = 0; a < count - 3; a++) {
+      for (let b = a + 1; b < count - 2; b++) {
+        for (let c = b + 1; c < count - 1; c++) {
+          for (let d = c + 1; d < count; d++) {
+            if (checks >= MAX_EXERT_ITEMS_COST_CHECKS) return false;
+            checks += 1;
+            const result = this.validateMove("playCard", {
+              args: {
+                cardId,
+                cost: "exert-items",
+                exertTargets: [readyItemIds[a], readyItemIds[b], readyItemIds[c], readyItemIds[d]],
+              },
+            });
+            if (result.valid) return true;
+            if (result.code && !result.code.startsWith("EXERT_TARGET_")) return false;
+          }
+        }
+      }
+    }
+    return false;
+  }
 
   private invalidateMoveCaches(): void {
     this._cachedAvailableMoves = null;
@@ -5006,16 +5046,7 @@ export abstract class LorcanaEngineBase {
               const cardState = this.getBoard().cards[String(pid)];
               return !cardState?.exerted;
             }) as CardInstanceId[];
-            if (
-              readyItemIds.length >= 4 &&
-              this.validateMove("playCard", {
-                args: {
-                  cardId: id,
-                  cost: "exert-items",
-                  exertTargets: readyItemIds.slice(0, 4),
-                },
-              }).valid
-            ) {
+            if (this.canPayExertItemsCost(id, readyItemIds)) {
               playCardIds.push(id);
             }
           }
