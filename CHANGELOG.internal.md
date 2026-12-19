@@ -32,7 +32,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 - Lorcana: no test covers per-player gain-lore replacement or that a blocked player does not consume it; base-0 gain-lore now returns before the replacement runs
 - (pending) Lorcana: Hades - Dark Usurper format test uses a stub lookup and the lore-win guard test asserts nothing; public inkwell reveal still logs as a look
 - Lorcana: chosen-by-you/opponent per-player discard tests do not assert each target player was asked
-- (pending) Lorcana: planner overflow diagnostics report lower bounds as exact counts; countProduct is unused
+- Lorcana: planner overflow diagnostics report lower bounds as exact counts; countProduct is unused
 - Lorcana: reveal-window-expiry.ts is committed executable (mode 100755)
 - (pending) Lorcana: the planner slices target combinations to 16 before ordering, so effects with more than 16 combinations (3 of 6+, 2 of 7+) still never try the rest
 - (pending) Lorcana: with 10 or more ready items and the first one unusable, the exert-items cost search hits its 64-check cap and still hides a legal play
