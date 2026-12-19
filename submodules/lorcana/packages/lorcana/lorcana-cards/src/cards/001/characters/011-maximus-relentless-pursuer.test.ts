@@ -19,17 +19,20 @@ const ownCharacter = createMockCharacter({
 });
 
 describe("Maximus - Relentless Pursuer", () => {
-  describe("Rush", () => {
-    it("has the Rush keyword", () => {
+  describe("No keyword abilities (printed card has only HORSE KICK)", () => {
+    it("does not have the Rush keyword", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
         play: [maximusRelentlessPursuer],
         deck: 2,
       });
 
-      expect(testEngine.asPlayerOne().hasKeyword(maximusRelentlessPursuer, "Rush")).toBe(true);
+      expect(testEngine.asPlayerOne().hasKeyword(maximusRelentlessPursuer, "Rush")).toBe(false);
+      expect(
+        maximusRelentlessPursuer.abilities?.some((ability) => ability.type === "keyword"),
+      ).toBe(false);
     });
 
-    it("can challenge the turn it is played because of Rush", () => {
+    it("cannot challenge the turn it is played", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
         {
           hand: [maximusRelentlessPursuer],
@@ -43,8 +46,6 @@ describe("Maximus - Relentless Pursuer", () => {
       );
 
       expect(testEngine.asPlayerOne().playCard(maximusRelentlessPursuer)).toBeSuccessfulCommand();
-
-      const bagId = testEngine.asPlayerOne().getBagEffects()[0]!.id;
       expect(
         testEngine
           .asPlayerOne()
@@ -52,8 +53,11 @@ describe("Maximus - Relentless Pursuer", () => {
       ).toBeSuccessfulCommand();
 
       expect(
-        testEngine.asPlayerOne().challenge(maximusRelentlessPursuer, opposingCharacter),
-      ).toBeSuccessfulCommand();
+        testEngine.asPlayerOne().canChallenge(maximusRelentlessPursuer, opposingCharacter),
+      ).toBe(false);
+      expect(
+        testEngine.asPlayerOne().challenge(maximusRelentlessPursuer, opposingCharacter).success,
+      ).toBe(false);
     });
   });
 

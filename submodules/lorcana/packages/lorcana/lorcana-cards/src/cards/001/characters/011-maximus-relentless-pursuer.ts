@@ -1,8 +1,6 @@
 import type { CharacterCard } from "@tcg/lorcana-types";
 import { maximusRelentlessPursuerI18n } from "./011-maximus-relentless-pursuer.i18n";
 
-import { rush } from "../../../helpers/abilities/rush";
-
 export const maximusRelentlessPursuer: CharacterCard = {
   id: "bqd",
   canonicalId: "ci_bqd",
@@ -43,7 +41,6 @@ export const maximusRelentlessPursuer: CharacterCard = {
   ],
   classifications: ["Dreamborn", "Ally"],
   abilities: [
-    rush,
     {
       effect: {
         duration: "this-turn",
