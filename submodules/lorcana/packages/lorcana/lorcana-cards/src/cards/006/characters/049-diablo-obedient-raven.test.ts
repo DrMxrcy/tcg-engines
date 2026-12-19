@@ -1,69 +1,52 @@
-// LEGACY IMPLEMENTATION: FOR REFERENCE ONLY. AFTER MIGRATION REMOVE THIS!
-// /**
-//  * @jest-environment node
-//  */
-//
-// Import { describe, expect, it } from "@jest/globals";
-// Import { fireTheCannons } from "@lorcanito/lorcana-engine/cards/001/actions/actions";
-// Import { brawl } from "@lorcanito/lorcana-engine/cards/004/actions/actions";
-// Import { diabloDevotedHerald } from "@lorcanito/lorcana-engine/cards/004/characters/characters";
-// Import { diabloObedientRaven } from "@lorcanito/lorcana-engine/cards/006/characters/characters";
-// Import { TestEngine } from "@lorcanito/lorcana-engine/rules/testEngine";
-//
-// Describe("Diablo - Obedient Raven", () => {
-//   Describe("FLY, MY PET! When this character is banished, you may draw a card.", () => {
-//     It("should draw a card when banished", async () => {
-//       Const testEngine = new TestEngine({
-//         Inkwell: fireTheCannons.cost,
-//         Play: [diabloObedientRaven],
-//         Hand: [fireTheCannons],
-//         Deck: 2,
-//       });
-//
-//       Await testEngine.playCard(
-//         FireTheCannons,
-//         {
-//           Targets: [diabloObedientRaven],
-//         },
-//         True,
-//       );
-//
-//       Await testEngine.resolveOptionalAbility();
-//
-//       Expect(testEngine.getZonesCardCount()).toEqual(
-//         Expect.objectContaining({
-//           Hand: 1,
-//           Deck: 1,
-//         }),
-//       );
-//     });
-//
-//     It("should not draw a card when banished after shifting", async () => {
-//       Const testEngine = new TestEngine({
-//         Inkwell: fireTheCannons.cost,
-//         Play: [diabloObedientRaven],
-//         Hand: [diabloDevotedHerald, brawl, fireTheCannons],
-//         Deck: 2,
-//       });
-//
-//       Await testEngine.shiftCard({
-//         Shifted: diabloObedientRaven,
-//         Shifter: diabloDevotedHerald,
-//         Costs: [brawl],
-//       });
-//
-//       Await testEngine.playCard(fireTheCannons, {
-//         Targets: [diabloDevotedHerald],
-//       });
-//
-//       Expect(testEngine.stackLayers).toHaveLength(0);
-//       Expect(testEngine.getZonesCardCount()).toEqual(
-//         Expect.objectContaining({
-//           Hand: 0,
-//           Deck: 2,
-//         }),
-//       );
-//     });
-//   });
-// });
-//
+import { describe, expect, it } from "bun:test";
+import { LorcanaMultiplayerTestEngine, createMockCharacter } from "@tcg/lorcana-engine/testing";
+import { diabloObedientRaven } from "./049-diablo-obedient-raven";
+
+const attacker = createMockCharacter({
+  id: "diablo-obedient-raven-attacker",
+  name: "Attacker",
+  cost: 2,
+  strength: 2,
+  willpower: 5,
+});
+
+function banishDiablo() {
+  const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+    { play: [{ card: diabloObedientRaven, exerted: true }], deck: 3 },
+    { play: [attacker], deck: 2 },
+  );
+
+  expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+  expect(testEngine.asPlayerTwo().challenge(attacker, diabloObedientRaven)).toBeSuccessfulCommand();
+  expect(testEngine.asPlayerOne().getCardZone(diabloObedientRaven)).toBe("discard");
+  expect(testEngine.asPlayerOne().getBagCount()).toBe(1);
+  return testEngine;
+}
+
+describe("Diablo - Obedient Raven", () => {
+  describe("FLY, MY PET! - When this character is banished, you may draw a card.", () => {
+    it("draws a card when banished and you accept", () => {
+      const testEngine = banishDiablo();
+
+      expect(
+        testEngine
+          .asPlayerOne()
+          .resolvePendingByCard(diabloObedientRaven, { resolveOptional: true }),
+      ).toBeSuccessfulCommand();
+
+      expect(testEngine.asPlayerOne()).toHaveZoneCounts({ hand: 1, deck: 2 });
+    });
+
+    it("draws nothing when you decline", () => {
+      const testEngine = banishDiablo();
+
+      expect(
+        testEngine
+          .asPlayerOne()
+          .resolvePendingByCard(diabloObedientRaven, { resolveOptional: false }),
+      ).toBeSuccessfulCommand();
+
+      expect(testEngine.asPlayerOne()).toHaveZoneCounts({ hand: 0, deck: 3 });
+    });
+  });
+});
