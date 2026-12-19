@@ -2,6 +2,7 @@ import { describe, expect, it } from "bun:test";
 import {
   LorcanaMultiplayerTestEngine,
   PLAYER_ONE,
+  createMockCharacter,
   createMockSong,
 } from "@tcg/lorcana-engine/testing";
 import { mirabelMadrigalCuriousChild } from "./010-mirabel-madrigal-curious-child";
@@ -136,5 +137,47 @@ describe("Mirabel Madrigal - Curious Child", () => {
 
       expect(testEngine.getLore(PLAYER_ONE)).toBe(loreBefore);
     });
+  });
+});
+
+const revealWindowFillers = [1, 2, 3, 4].map((n) =>
+  createMockCharacter({
+    id: `mirabel-reveal-filler-${n}`,
+    name: `Reveal Filler ${n}`,
+    cost: 1,
+  }),
+);
+
+describe("Mirabel Madrigal - Curious Child - reveal window", () => {
+  it("shows the revealed song to the opponent right after, then hides it again", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      hand: [testSong, mirabelMadrigalCuriousChild],
+      inkwell: mirabelMadrigalCuriousChild.cost,
+      play: revealWindowFillers.map((card) => ({ card, isDrying: false })),
+      deck: 1,
+    });
+
+    expect(testEngine.asPlayerOne().playCard(mirabelMadrigalCuriousChild)).toBeSuccessfulCommand();
+    expect(
+      testEngine.asPlayerOne().resolvePendingByCard(mirabelMadrigalCuriousChild, {
+        resolveOptional: true,
+        targets: [testSong],
+      }),
+    ).toBeSuccessfulCommand();
+    expect(testEngine.getLore(PLAYER_ONE)).toBe(1);
+
+    const songId = testEngine.findCardInstanceId(testSong, "hand", PLAYER_ONE);
+
+    // Right after the reveal both players see the song's identity in the hand.
+    expect(testEngine.getBoard("playerTwo").cards[songId]?.definitionId).toBe(testSong.id);
+    expect(testEngine.getBoard("playerOne").cards[songId]?.definitionId).toBe(testSong.id);
+
+    // The window is stateID-scoped: once it ends the card is still in hand but hidden again.
+    for (const filler of revealWindowFillers) {
+      expect(testEngine.asPlayerOne().quest(filler)).toBeSuccessfulCommand();
+    }
+    expect(testEngine.asPlayerOne().getCardZone(testSong)).toBe("hand");
+    expect(testEngine.getBoard("playerTwo").cards[songId]?.definitionId).toBeUndefined();
+    expect(testEngine.getBoard("playerOne").cards[songId]?.definitionId).toBe(testSong.id);
   });
 });
