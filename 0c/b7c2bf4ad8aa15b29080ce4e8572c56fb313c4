@@ -1,0 +1,32 @@
+.roadmap/notes/2026-12-17-v0.1.3-pin-candidate.md
+  s_af20639fe91756::t_ad3d452530f453 133-139
+.roadmap/plans/098-lorcana-getavailablemoves-checks-only-the-first-four-ready-items-for-the-exert-items-alternative-cost-so-a-legal-play.md
+  s_af20639fe91756::t_858b3d627389f6 28
+  s_af20639fe91756::t_89db9edb97e9e4 16-17
+  s_af20639fe91756::t_888957afc512e8 20-21
+  s_af20639fe91756::t_c879255efb4e83 31-32
+  s_af20639fe91756::t_c7882fdb93f652 6,33-36
+  s_af20639fe91756::t_9d207e34a8b7ae 25,27
+ROADMAP.md
+  s_af20639fe91756::t_c7882fdb93f652 28,33
+CHANGELOG.internal.md
+  s_af20639fe91756::t_c7882fdb93f652 12
+.roadmap/config.json
+  s_af20639fe91756::t_c879255efb4e83 916
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0cb7c2bf4ad8aa15b29080ce4e8572c56fb313c4",
+  "prompts": {},
+  "sessions": {
+    "s_af20639fe91756": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6ccc00ca-dea3-4f96-81eb-732366b77a25",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
