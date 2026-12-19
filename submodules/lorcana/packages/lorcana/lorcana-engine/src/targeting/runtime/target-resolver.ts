@@ -1457,6 +1457,21 @@ export function resolveCandidateTargets(
   );
 }
 
+export function resolvePlayersActiveFirst(ctx: EffectTargetRuntimeContext): PlayerId[] {
+  return orderPlayersFromActive(ctx.framework.state.playerIds, resolveCurrentTurnPlayerId(ctx));
+}
+
+function orderPlayersFromActive(
+  playerIds: readonly PlayerId[],
+  activePlayerId: PlayerId | undefined,
+): PlayerId[] {
+  const activeIndex = activePlayerId ? playerIds.indexOf(activePlayerId) : -1;
+  if (activeIndex <= 0) {
+    return [...playerIds];
+  }
+  return [...playerIds.slice(activeIndex), ...playerIds.slice(0, activeIndex)];
+}
+
 export function resolvePlayerTargets(
   ctx: EffectTargetRuntimeContext,
   cardPlayed: CardPlayedPayload,

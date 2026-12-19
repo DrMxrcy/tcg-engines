@@ -175,3 +175,32 @@ describe("Thomas O'Malley - Savvy Vagabond", () => {
     expect(testEngine.asPlayerOne().getZonesCardCount().deck).toBe(1);
   });
 });
+
+describe("Thomas O'Malley - Savvy Vagabond - CR 6.7.6.1", () => {
+  // CR 6.7.6.1 (its example is Lucky Break): the active player performs their part of each
+  // effect first, then the other players in turn order.
+  for (const active of [PLAYER_ONE, PLAYER_TWO]) {
+    it(`${active} active: the active player's revealed card is resolved first`, () => {
+      const tiedA = createMockItem({ id: "omalley-order-a", name: "Tied A", cost: 3 });
+      const tiedB = createMockItem({ id: "omalley-order-b", name: "Tied B", cost: 3 });
+      const questing = { card: thomasOmalleySavvyVagabond, isDrying: false };
+      const g = LorcanaMultiplayerTestEngine.createWithFixture(
+        { deck: [tiedA, tiedA], play: active === PLAYER_ONE ? [questing] : [] },
+        { deck: [tiedB, tiedB], play: active === PLAYER_TWO ? [questing] : [] },
+      );
+      if (active === PLAYER_TWO) expect(g.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+      const player = active === PLAYER_ONE ? g.asPlayerOne() : g.asPlayerTwo();
+      const logsBefore = g.asServer().getMoveLogHistory().length;
+      expect(player.quest(thomasOmalleySavvyVagabond)).toBeSuccessfulCommand();
+      const order = g
+        .asServer()
+        .getMoveLogHistory()
+        .slice(logsBefore)
+        .flatMap((log) => log.public)
+        .filter((entry) => entry.key === "lorcana.outcome.revealedCardToHand")
+        .map((entry) => (entry.values as { targetPlayerId?: string }).targetPlayerId);
+      const other = active === PLAYER_ONE ? PLAYER_TWO : PLAYER_ONE;
+      expect(order).toEqual([active, other]);
+    });
+  }
+});

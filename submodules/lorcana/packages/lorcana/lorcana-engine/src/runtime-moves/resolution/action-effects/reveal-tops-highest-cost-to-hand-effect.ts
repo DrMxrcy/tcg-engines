@@ -3,6 +3,7 @@ import type { RevealTopsHighestCostToHandEffect } from "@tcg/lorcana-types";
 import type { CardPlayedPayload } from "../../../types/index";
 import { createLorcanaLogProjection } from "../../../types/index";
 import type { PlayCardExecutionContext } from "./types";
+import { resolvePlayersActiveFirst } from "../../../targeting/runtime";
 
 export function isRevealTopsHighestCostToHandEffect(
   effect: unknown,
@@ -21,7 +22,9 @@ export function resolveRevealTopsHighestCostToHandEffect(
   _effect: RevealTopsHighestCostToHandEffect,
   _resolutionInput: unknown,
 ): void {
-  const playerIds = [...ctx.framework.state.playerIds];
+  // CR 6.7.6.1 (its example is Lucky Break): the active player performs their part
+  // first, then the other players in turn order.
+  const playerIds = resolvePlayersActiveFirst(ctx);
 
   // 1. Take and reveal each player's top card.
   const revealed: { playerId: PlayerId; cardId: CardInstanceId; cost: number }[] = [];
