@@ -1,0 +1,19 @@
+.roadmap/notes/2026-12-19-chore-75-untested-cards.md
+  s_af20639fe91756::t_376cc23f19ec4f 1-308
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2497c5b0de4dab1bea35ee45eec24f7dab978138",
+  "prompts": {},
+  "sessions": {
+    "s_af20639fe91756": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6ccc00ca-dea3-4f96-81eb-732366b77a25",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
