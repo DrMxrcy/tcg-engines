@@ -241,3 +241,32 @@ describe("Clawhauser - Safety Officer", () => {
     expect(game.asPlayerTwo().getAvailableInk(PLAYER_TWO)).toBe(7);
   });
 });
+
+// Release notes (Hyperia City, 2026-10-19), Clawhauser - Safety Officer: you must have played
+// another character that turn to play Clawhauser by any means, including a "for free" effect.
+const freePlayFrom = (from: "hand" | "discard") =>
+  createMockAction({
+    id: `clawhauser-ruling-free-play-${from}`,
+    name: `Free Play From ${from}`,
+    cost: 0,
+    abilities: [
+      { type: "action", effect: { type: "play-card", from, cardType: "character", cost: "free" } },
+    ],
+  });
+
+describe("Clawhauser - Safety Officer - Hyperia City Set Release Notes (2026-10-19)", () => {
+  it("ruling: another character played for free earlier this turn lets him be played", () => {
+    const freePlay = freePlayFrom("hand");
+    const engine = LorcanaMultiplayerTestEngine.createWithFixture({
+      hand: [freePlay, otherCharacter, clawhauserSafetyOfficer],
+      inkwell: clawhauserSafetyOfficer.cost,
+      deck: 6,
+    });
+    expect(
+      engine.asPlayerOne().playCard(freePlay, { targets: [otherCharacter] }),
+    ).toBeSuccessfulCommand();
+    expect(engine.asPlayerOne().getCardZone(otherCharacter)).toBe("play");
+    expect(engine.asPlayerOne().playCard(clawhauserSafetyOfficer)).toBeSuccessfulCommand();
+    expect(engine.asPlayerOne().getCardZone(clawhauserSafetyOfficer)).toBe("play");
+  });
+});

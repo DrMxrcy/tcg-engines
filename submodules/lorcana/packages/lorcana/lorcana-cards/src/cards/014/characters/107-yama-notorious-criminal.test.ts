@@ -388,3 +388,27 @@ it("Player Two copies reject unbacked payment, retain both floating rewards afte
   expect(game.getInkDrops(PLAYER_TWO)).toBe(2);
   expect(game.getInkDrops(PLAYER_ONE)).toBe(4);
 });
+
+describe("Yama - Notorious Criminal - Hyperia City Set Release Notes (2026-10-19)", () => {
+  // Release notes, Yama - Notorious Criminal: each use of Keep 'Em Coming creates a separate
+  // floating triggered ability, so using it twice gives 2 ink drops for one challenge.
+  it("ruling: two uses in one turn give 2 ink drops when one character challenges once", () => {
+    const game = LorcanaMultiplayerTestEngine.createWithFixture(
+      { play: [yamaNotoriousCriminal, { card: firstAttacker, isDrying: false }], inkwell: 12 },
+      { play: [{ card: victim, exerted: true }] },
+    );
+    for (let use = 0; use < 2; use++) {
+      expect(
+        game.asPlayerOne().activateAbility(yamaNotoriousCriminal, { ability: "Keep 'Em Coming" }),
+      ).toBeSuccessfulCommand();
+    }
+    expect(game.asPlayerOne().challenge(firstAttacker, victim)).toBeSuccessfulCommand();
+    for (let i = 0; i < 4 && game.asPlayerOne().getBagCount() > 0; i++) {
+      expect(
+        game.asPlayerOne().resolveBag(game.asPlayerOne().getBagEffects()[0]!.id, {}),
+      ).toBeSuccessfulCommand();
+    }
+    expect(game.getInkDrops(PLAYER_ONE)).toBe(2);
+    expect(game.asPlayerOne().getBagCount()).toBe(0);
+  });
+});

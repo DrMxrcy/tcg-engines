@@ -334,3 +334,34 @@ it("does not require a fresh chosen character to quest before passing", () => {
   expect(game.hasRestriction(challenger, "must-quest")).toBe(false);
   expect(game.asPlayerOne().getBagCount()).toBe(0);
 });
+
+describe("Nick Wilde - Inquisitive Harbormaster - Hyperia City Set Release Notes (2026-10-19)", () => {
+  // Release notes, Nick Wilde - Inquisitive Harbormaster: a character with 0 {L} given
+  // Adventurous by Restricted Route must still quest, but gains no lore from it.
+  it("ruling: a 0-lore character given Adventurous must still quest and gains no lore", () => {
+    const zeroLore = createMockCharacter({
+      id: "nick-ihm-zero-lore",
+      name: "Zero Lore",
+      cost: 2,
+      strength: 2,
+      willpower: 3,
+      lore: 0,
+    });
+    const engine = LorcanaMultiplayerTestEngine.createWithFixture(
+      { play: [{ card: nickWildeInquisitiveHarbormaster, isDrying: false }], deck: 3 },
+      { play: [zeroLore], deck: 3 },
+    );
+    expect(engine.asPlayerOne().quest(nickWildeInquisitiveHarbormaster)).toBeSuccessfulCommand();
+    expect(
+      engine.asPlayerOne().resolveOnlyBag({ resolveOptional: true, targets: [zeroLore] }),
+    ).toBeSuccessfulCommand();
+    expect(engine.hasRestriction(zeroLore, "must-quest")).toBe(true);
+
+    expect(engine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+    // Must quest if able, even with 0 {L}.
+    expect(engine.asPlayerTwo().passTurn()).not.toBeSuccessfulCommand();
+    expect(engine.asPlayerTwo().quest(zeroLore)).toBeSuccessfulCommand();
+    expect(engine.getLore(PLAYER_TWO)).toBe(0);
+    expect(engine.asPlayerTwo().passTurn()).toBeSuccessfulCommand();
+  });
+});

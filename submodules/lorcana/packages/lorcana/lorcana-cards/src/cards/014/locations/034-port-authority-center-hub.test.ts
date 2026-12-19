@@ -8,6 +8,7 @@ import {
   createMockLocation,
 } from "@tcg/lorcana-engine/testing";
 import { portAuthorityCenterHub } from "./034-port-authority-center-hub";
+import { russellJuniorWildernessExplorer } from "../../013/characters/082-russell-junior-wilderness-explorer";
 
 const traveler = createMockCharacter({
   id: "port-authority-traveler",
@@ -230,4 +231,48 @@ it("Port Authority does not trigger when an effect moves a character here on the
   expect(engine.getLore(PLAYER_TWO)).toBe(0);
   expect(engine.getInkDrops(PLAYER_ONE)).toBe(0);
   expect(engine.getInkDrops(PLAYER_TWO)).toBe(0);
+});
+
+describe("Port Authority - Center Hub - Hyperia City Set Release Notes (2026-10-19)", () => {
+  // Release notes, Port Authority - Center Hub / Russell - Junior Wilderness Explorer: two
+  // characters moving here at once give each player only 1 ink drop and 1 lore, because the
+  // first resolution uses up "once during your turn".
+  it("ruling: Russell and another character moving here at once trigger WELCOME TO TOWN once", () => {
+    const engine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        play: [
+          portAuthorityCenterHub,
+          { card: russellJuniorWildernessExplorer, isDrying: false },
+          traveler,
+        ],
+        deck: 5,
+      },
+      { deck: 5 },
+    );
+    expect(engine.asPlayerOne().quest(russellJuniorWildernessExplorer)).toBeSuccessfulCommand();
+    const loreAfterQuest = engine.getLore(PLAYER_ONE);
+    expect(
+      engine.asPlayerOne().resolvePendingByCard(russellJuniorWildernessExplorer, {
+        resolveOptional: true,
+        targets: [traveler, portAuthorityCenterHub],
+      }),
+    ).toBeSuccessfulCommand();
+    if (engine.asPlayerOne().getBagCount() > 0) {
+      engine.asPlayerOne().resolveAllBagEffects({ maxIterations: 10 });
+    }
+
+    expect(engine.asPlayerOne()).toBeAtLocation({
+      card: traveler,
+      location: portAuthorityCenterHub,
+    });
+    expect(engine.asPlayerOne()).toBeAtLocation({
+      card: russellJuniorWildernessExplorer,
+      location: portAuthorityCenterHub,
+    });
+    expect(engine.getLore(PLAYER_ONE)).toBe(loreAfterQuest + 1);
+    expect(engine.getLore(PLAYER_TWO)).toBe(1);
+    expect(engine.getInkDrops(PLAYER_ONE)).toBe(1);
+    expect(engine.getInkDrops(PLAYER_TWO)).toBe(1);
+    expect(engine.asPlayerOne().getBagCount()).toBe(0);
+  });
 });
