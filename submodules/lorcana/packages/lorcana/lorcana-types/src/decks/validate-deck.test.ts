@@ -645,13 +645,14 @@ describe("validateDeckForFormat", () => {
       expect(LORCANA_FORMATS.infinity.allowedSets).toContain("013");
     });
 
-    it("core-constructed uses the Set 13 rotation window", () => {
+    it("core-constructed uses the Fabled-onward rotation window", () => {
       expect(LORCANA_FORMATS["core-constructed"].allowedSets).toEqual([
         "FAB",
         "WIW",
         "WSP",
         "WUN",
         "013",
+        "014",
       ]);
       expect(LORCANA_FORMATS["core-constructed"].allowedSets).not.toContain("ROJ");
       expect(LORCANA_FORMATS["core-constructed"].allowedSets).toContain("WUN");
@@ -815,6 +816,74 @@ describe("validateDeckForFormat", () => {
       );
       expect(oldWindowDeck.valid).toBe(false);
       expect(oldWindowDeck.rules.find((r) => r.kind === "CARD_SET")?.passed).toBe(false);
+    });
+  });
+
+  describe("current format definitions (Hyperia City, 2026-11-03 ban list)", () => {
+    /** 15 distinct cards x 4 copies, all from one set, one ink. */
+    function monoSetDeck(setCode: LorcanaSetCode, rotationStates?: string[]) {
+      const deckCards: DeckCard[] = Array.from({ length: 15 }, (_, index) => ({
+        cardId: `${setCode}-${index}`,
+        quantity: 4,
+      }));
+      const lookup = buildLookup(
+        Object.fromEntries(
+          deckCards.map((entry) => [
+            entry.cardId,
+            card(entry.cardId, { sets: [setCode], rotationStates }),
+          ]),
+        ),
+      );
+      return { deckCards, lookup };
+    }
+
+    it("a Hyperia City (set 14) deck is legal in Infinity and Core Constructed", () => {
+      // No rotation state: legality must come from the set lists themselves.
+      const { deckCards, lookup } = monoSetDeck("014");
+
+      expect(
+        getDeckFormats(deckCards, lookup, [
+          LORCANA_FORMATS["core-constructed"],
+          LORCANA_FORMATS.infinity,
+        ]),
+      ).toEqual(["core-constructed", "infinity"]);
+    });
+
+    it("My Adventure Book is banned in Core Constructed but legal in Infinity", () => {
+      const { deckCards, lookup: base } = monoSetDeck("013", ["CoreConstructed"]);
+      const myAdventureBook = card("ph9", {
+        fullName: "My Adventure Book",
+        sets: ["013"],
+        inkTypes: ["emerald"],
+        rotationStates: ["CoreConstructed"],
+      });
+      const lookup = (id: string) => (id === "ph9" ? myAdventureBook : base(id));
+      const withBook: DeckCard[] = [{ cardId: "ph9", quantity: 4 }, ...deckCards.slice(1)];
+
+      const core = validateDeckForFormat(withBook, lookup, LORCANA_FORMATS["core-constructed"]);
+      expect(core.valid).toBe(false);
+      expect(core.rules.find((r) => r.kind === "BANNED_CARD")?.passed).toBe(false);
+      expect(getDeckFormats(withBook, lookup, [LORCANA_FORMATS.infinity])).toEqual(["infinity"]);
+    });
+
+    it("ban lists match the official list in force since 2026-11-03", () => {
+      expect(LORCANA_FORMATS["core-constructed"].bannedCardIds).toEqual(["ph9"]);
+      expect(LORCANA_FORMATS.infinity.bannedCardIds).toEqual(["LsX"]);
+    });
+
+    it("historical snapshot formats are unchanged", () => {
+      expect(LORCANA_FORMATS["attack-of-the-vine"].allowedSets).toEqual([
+        "FAB",
+        "WIW",
+        "WSP",
+        "WUN",
+        "013",
+      ]);
+      expect(LORCANA_FORMATS["attack-of-the-vine"].bannedCardIds).toEqual(["LsX", "PSk"]);
+      for (const id of ["shimmering-skies", "azurite-sea", "archazias-island"] as const) {
+        expect(LORCANA_FORMATS[id].allowedSets).not.toContain("014");
+        expect(LORCANA_FORMATS[id].bannedCardIds).toEqual(["LsX"]);
+      }
     });
   });
 });

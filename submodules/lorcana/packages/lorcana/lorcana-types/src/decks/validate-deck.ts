@@ -163,6 +163,9 @@ const HIRAM_FLAVERSHAM_TOYMAKER = "LsX";
 /** Fortisphere (set4-200) */
 const FORTISPHERE = "PSk";
 
+/** My Adventure Book (set13-106) */
+const MY_ADVENTURE_BOOK = "ph9";
+
 // ---------------------------------------------------------------------------
 // Format definitions
 // ---------------------------------------------------------------------------
@@ -189,20 +192,22 @@ export const LORCANA_FORMATS: Record<LorcanaFormatId, LorcanaFormat> = {
       "WSP",
       "WUN",
       "013",
+      "014",
     ],
     bannedCardIds: [HIRAM_FLAVERSHAM_TOYMAKER],
   },
 
   /**
-   * Rotating constructed format.
-   * Both Hiram Flaversham - Toymaker and Fortisphere are banned.
+   * Rotating constructed format: Fabled (set 9) onward, per Ravensburger's
+   * rotation article (2026-08-04). My Adventure Book is the only Core ban,
+   * per the official ban list in force since 2026-11-03.
    */
   "core-constructed": {
     id: "core-constructed",
     label: "Core Constructed",
-    description: "Current rotating format. Sets FAB through 013 are legal.",
-    allowedSets: ["FAB", "WIW", "WSP", "WUN", "013"],
-    bannedCardIds: [HIRAM_FLAVERSHAM_TOYMAKER, FORTISPHERE],
+    description: "Current rotating format. Sets FAB through 014 are legal.",
+    allowedSets: ["FAB", "WIW", "WSP", "WUN", "013", "014"],
+    bannedCardIds: [MY_ADVENTURE_BOOK],
     requiredRotationState: "CoreConstructed",
     excludedSets: ["SSK", "AZS", "ARC", "ROJ"],
   },
