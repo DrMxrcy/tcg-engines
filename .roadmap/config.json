@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "0.3.0",
-  "nextId": 124,
+  "nextId": 126,
   "items": [
     {
       "id": 1,
@@ -1101,6 +1101,24 @@
       "version": "0.3.0",
       "file": "plans/123-promo-oswald-unpredictable-rabbit.md",
       "note": "Oswald - Unpredictable Rabbit (D23 #0, January 2027) gets an engine definition and a test.",
+      "audience": "internal"
+    },
+    {
+      "id": 124,
+      "slug": "lorcana-deck-format-definitions-omit-hyperia-city-set-14-and-the-current-core-ban-list",
+      "title": "Lorcana: deck format definitions omit Hyperia City (set 14) and the current Core ban list",
+      "type": "bug",
+      "version": "0.3.0",
+      "file": "plans/124-lorcana-deck-format-definitions-omit-hyperia-city-set-14-and-the-current-core-ban-list.md"
+    },
+    {
+      "id": 125,
+      "slug": "lorcana-diff-engine-card-text-and-names-against-lorcast-and-lorcanajson",
+      "title": "Lorcana: diff engine card text and names against Lorcast and LorcanaJSON",
+      "type": "chore",
+      "version": "0.3.0",
+      "file": "plans/125-lorcana-diff-engine-card-text-and-names-against-lorcast-and-lorcanajson.md",
+      "note": "Every engine card is compared with two card-data sources; text, name and stat mismatches are listed and routed.",
       "audience": "internal"
     }
   ],

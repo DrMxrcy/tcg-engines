@@ -38,11 +38,13 @@ _Full work log — every item, including internal/dev work. The curated public c
 - (pending) The bot must quest with a ready Adventurous character instead of stalling at pass-turn.
 - (pending) Enters-exerted and enters-with-damage now apply before the card is in play, per CR 2.3.0.
 - (pending) Lorcana: the bot can still loop a character between two different free locations to the action limit (BUG-73 gap)
+- (pending) Lorcana: deck format definitions omit Hyperia City (set 14) and the current Core ban list
 
 ### ⚡ Improved
 - (pending) More of the engine and card catalog is covered by automated tests.
 - (pending) Pins the October 2026 Hyperia City release-note rulings the engine has no test for.
 - (pending) Engine comments cite CR 2.3.0 numbering (6.7.6 active-first, 6.7.8.1 played-during-resolution).
+- (pending) Every engine card is compared with two card-data sources; text, name and stat mismatches are listed and routed.
 
 ## v0.2.0 — 2026-12-19
 

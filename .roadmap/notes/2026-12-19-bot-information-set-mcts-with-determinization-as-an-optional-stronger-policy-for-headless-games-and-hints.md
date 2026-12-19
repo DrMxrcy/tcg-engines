@@ -1,0 +1,3 @@
+# Bot: information-set MCTS with determinization as an optional stronger policy for headless games and hints
+
+A strategy that samples hidden information (opponent hand, deck order) and searches with rollouts, behind the existing policy option (fast-rollout `policy`), deterministic under a seed. Would give the app a stronger sparring partner and move-ranking hints. Needs: rollout speed budget (FEAT-90 caching helps), seat-view redaction so it never reads hidden cards. Internal only: inspired by third-party repos the owner shared on 2026-12-19 (private use approved; do not cite them in upstream PRs, public changelogs or app copy; no code copied — several have no license).
