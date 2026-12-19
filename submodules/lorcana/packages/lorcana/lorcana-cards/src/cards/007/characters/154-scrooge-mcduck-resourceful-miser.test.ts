@@ -263,10 +263,12 @@ describe("Scrooge McDuck - Resourceful Miser - exert-items candidates in getAvai
     createMockItem({ id: `many-item-${index + 1}`, name: `Many Item ${index + 1}`, cost: 1 }),
   );
 
+  type FixtureEngine = ReturnType<typeof LorcanaMultiplayerTestEngine.createWithFixture>;
+
   // Makes the validator refuse the exert-items cost whenever `reject` says so,
   // and counts how often the cost is checked.
   function watchExertValidation(
-    testEngine: ReturnType<typeof LorcanaMultiplayerTestEngine.createWithFixture>,
+    testEngine: FixtureEngine,
     reject: (exertTargets: string[]) => { code: string } | undefined,
   ) {
     const engine = testEngine.getEngineForView("playerOne");
@@ -284,6 +286,32 @@ describe("Scrooge McDuck - Resourceful Miser - exert-items candidates in getAvai
     return calls;
   }
 
+  // The board view shows every card ready while the game state keeps some
+  // items exerted, so only the validator's per-target check can tell them apart.
+  function showEveryCardReady(testEngine: FixtureEngine) {
+    const engine = testEngine.getEngineForView("playerOne");
+    const getBoard = engine.getBoard.bind(engine);
+    (engine as { getBoard: unknown }).getBoard = () => {
+      const board = getBoard() as unknown as { cards: Record<string, object> };
+      const cards = Object.fromEntries(
+        Object.entries(board.cards).map(([id, card]) => [id, { ...card, exerted: false }]),
+      );
+      return { ...board, cards };
+    };
+  }
+
+  // A board of `items` where the items at `exertedIndexes` are exerted in the
+  // game state; the validator rejects them as exert targets.
+  function boardWithExertedItems(items: typeof manyItems, exertedIndexes: number[]) {
+    return LorcanaMultiplayerTestEngine.createWithFixture({
+      hand: [scroogeMcduckResourcefulMiser],
+      play: items.map((card, index) =>
+        exertedIndexes.includes(index) ? { card, exerted: true } : card,
+      ),
+      inkwell: 0,
+    });
+  }
+
   function listsScrooge(
     testEngine: { asPlayerOne(): { getAvailableMoves(): unknown } },
     id: string,
@@ -297,7 +325,7 @@ describe("Scrooge McDuck - Resourceful Miser - exert-items candidates in getAvai
     return (playCardMove?.selectableCardIds ?? []).includes(id);
   }
 
-  it("lists the play when the first four ready items cannot pay but another four can", () => {
+  it("falls back to other sets when the validator rejects items the per-target check accepts", () => {
     const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
       hand: [scroogeMcduckResourcefulMiser],
       play: [item1, item2, item3, item4, manyItems[0], manyItems[1]],
@@ -338,6 +366,61 @@ describe("Scrooge McDuck - Resourceful Miser - exert-items candidates in getAvai
     // C(12, 4) = 495 combinations exist; the list checks at most 64.
     expect(calls.exertChecks).toBe(64);
   });
+
+  it("checks the cost once when the first four ready items pay", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      hand: [scroogeMcduckResourcefulMiser],
+      play: manyItems.slice(0, 10),
+      inkwell: 0,
+    });
+    const scroogeId = testEngine.findCardInstanceId(scroogeMcduckResourcefulMiser, "hand");
+    const calls = watchExertValidation(testEngine, () => undefined);
+
+    expect(listsScrooge(testEngine, scroogeId)).toBe(true);
+    expect(calls.exertChecks).toBe(1);
+  });
+
+  it("lists the play on a wide board when the first item cannot be exerted", () => {
+    const testEngine = boardWithExertedItems(manyItems.slice(0, 10), [0]);
+    const scroogeId = testEngine.findCardInstanceId(scroogeMcduckResourcefulMiser, "hand");
+    showEveryCardReady(testEngine);
+    const calls = watchExertValidation(testEngine, () => undefined);
+
+    expect(listsScrooge(testEngine, scroogeId)).toBe(true);
+    expect(calls.exertChecks).toBe(1);
+  });
+
+  it("lists the play when items that cannot be exerted are spread across the board", () => {
+    const testEngine = boardWithExertedItems(manyItems, [0, 4, 8]);
+    const scroogeId = testEngine.findCardInstanceId(scroogeMcduckResourcefulMiser, "hand");
+    showEveryCardReady(testEngine);
+    const calls = watchExertValidation(testEngine, () => undefined);
+
+    expect(listsScrooge(testEngine, scroogeId)).toBe(true);
+    expect(calls.exertChecks).toBe(1);
+  });
+
+  for (const boardSize of [8, 9, 10]) {
+    it(`lists the play for every set of unexertable items that leaves four on a board of ${boardSize}`, () => {
+      const items = manyItems.slice(0, boardSize);
+      const misses: string[] = [];
+      let boards = 0;
+      for (let mask = 0; mask < 1 << boardSize; mask++) {
+        const exertedIndexes = items.map((_, index) => index).filter((i) => mask & (1 << i));
+        if (boardSize - exertedIndexes.length < 4) continue;
+        boards += 1;
+        const testEngine = boardWithExertedItems(items, exertedIndexes);
+        const scroogeId = testEngine.findCardInstanceId(scroogeMcduckResourcefulMiser, "hand");
+        showEveryCardReady(testEngine);
+        const calls = watchExertValidation(testEngine, () => undefined);
+        if (!listsScrooge(testEngine, scroogeId) || calls.exertChecks !== 1) {
+          misses.push(`[${exertedIndexes.join(",")}] checks=${calls.exertChecks}`);
+        }
+      }
+      expect(boards).toBeGreaterThan(0);
+      expect(misses).toEqual([]);
+    }, 120_000);
+  }
 });
 
 describe('Scrooge McDuck - Resourceful Miser - "can\'t play characters" costs one exert-items check', () => {

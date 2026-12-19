@@ -96,6 +96,7 @@ import { getOrBuildCommittedStateRegistry } from "./rules/static-effect-registry
 import type { StaticEffectRegistry } from "./rules/static-effect-registry";
 import { buildValidationContext } from "./core/runtime/match-runtime.utils";
 import { getBanishCharacterCostCandidateIds } from "./runtime-moves/moves/abilities/banish-character-cost-candidates";
+import { getExertItemsCostTargetRejection } from "./runtime-moves/moves/core/exert-items-cost-target";
 import { lorcanaRuntimeConfig } from "./runtime-game";
 import {
   computeChallengeDamageResult,
@@ -431,32 +432,55 @@ export abstract class LorcanaEngineBase {
 
   /**
    * True when some four of the ready items pay the exert-items alternative
-   * cost, checked with the validator. Items are tried in id order, combination
-   * by combination, at most MAX_EXERT_ITEMS_COST_CHECKS times. A rejection that
-   * is not about an exert target (for example "can't play characters") holds
-   * for every combination, so it ends the search at once.
+   * cost. `readyItemIds` holds only items that pass the validator's own
+   * per-target check (getExertItemsCostTargetRejection), so when that rule is
+   * what rejects an item the search is complete: the first four candidates in
+   * play zone order pay, and it costs one validation. A rejection that is not
+   * about an exert target (for example "can't play characters") holds for every
+   * set, so it ends the search at once. Anything else that still rejects a set
+   * with an EXERT_TARGET_ code falls back to a best-effort search capped at
+   * MAX_EXERT_ITEMS_COST_CHECKS validations: each item in a rejected set counts
+   * one failure, and the next try is the first untried set in (failures, zone
+   * order). That fallback can miss a payable set once C(n, 4) passes the cap.
    */
   private canPayExertItemsCost(cardId: CardInstanceId, readyItemIds: CardInstanceId[]): boolean {
     const count = readyItemIds.length;
-    let checks = 0;
-    for (let a = 0; a < count - 3; a++) {
-      for (let b = a + 1; b < count - 2; b++) {
-        for (let c = b + 1; c < count - 1; c++) {
-          for (let d = c + 1; d < count; d++) {
-            if (checks >= MAX_EXERT_ITEMS_COST_CHECKS) return false;
-            checks += 1;
-            const result = this.validateMove("playCard", {
-              args: {
-                cardId,
-                cost: "exert-items",
-                exertTargets: [readyItemIds[a], readyItemIds[b], readyItemIds[c], readyItemIds[d]],
-              },
-            });
-            if (result.valid) return true;
-            if (result.code && !result.code.startsWith("EXERT_TARGET_")) return false;
+    if (count < 4) return false;
+    const failures = Array.from({ length: count }, () => 0);
+    const tried = new Set<string>();
+    const nextSet = (): number[] | undefined => {
+      const order = readyItemIds
+        .map((_, index) => index)
+        .sort((x, y) => failures[x] - failures[y] || x - y);
+      for (let a = 0; a < count - 3; a++) {
+        for (let b = a + 1; b < count - 2; b++) {
+          for (let c = b + 1; c < count - 1; c++) {
+            for (let d = c + 1; d < count; d++) {
+              const set = [order[a], order[b], order[c], order[d]];
+              const key = [...set].sort((x, y) => x - y).join(",");
+              if (!tried.has(key)) {
+                tried.add(key);
+                return set;
+              }
+            }
           }
         }
       }
+      return undefined;
+    };
+    for (let checks = 0; checks < MAX_EXERT_ITEMS_COST_CHECKS; checks++) {
+      const set = nextSet();
+      if (!set) return false;
+      const result = this.validateMove("playCard", {
+        args: {
+          cardId,
+          cost: "exert-items",
+          exertTargets: set.map((index) => readyItemIds[index]),
+        },
+      });
+      if (result.valid) return true;
+      if (result.code && !result.code.startsWith("EXERT_TARGET_")) return false;
+      for (const index of set) failures[index] += 1;
     }
     return false;
   }
@@ -5040,12 +5064,20 @@ export abstract class LorcanaEngineBase {
                 a.alternativeCost === "exert-4-items",
             )
           ) {
-            const readyItemIds = playerBoard.play.filter((pid) => {
-              const pDef = this.getCardDefinitionByInstanceId(pid as CardInstanceId);
-              if (pDef?.cardType !== "item") return false;
-              const cardState = this.getBoard().cards[String(pid)];
-              return !cardState?.exerted;
-            }) as CardInstanceId[];
+            // Same per-target check the validator runs, on the same state.
+            const exertCostContext = buildValidationContext({
+              state: this.getState() as LorcanaMatchState,
+              playerId: clientPlayerId,
+              input: { args: {} } as LorcanaRuntimeMoveInputs["passTurn"],
+              config: lorcanaRuntimeConfig as unknown as MatchRuntimeConfig,
+              staticResources: this.getResolvedStaticResources(),
+              gameEnded: !!this.getState().ctx.status.gameEnded,
+              validationMode: "preflight",
+            });
+            const exertCostPlayer = String(exertCostContext.framework.state.currentPlayer ?? "");
+            const readyItemIds = (playerBoard.play as CardInstanceId[]).filter(
+              (pid) => !getExertItemsCostTargetRejection(exertCostContext, exertCostPlayer, pid),
+            );
             if (this.canPayExertItemsCost(id, readyItemIds)) {
               playCardIds.push(id);
             }
