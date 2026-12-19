@@ -1,4 +1,5 @@
 import { sweepLethalDamageInPlay } from "../../state/lethal-damage-sweep";
+import { getExertItemsCostTargetRejection } from "./exert-items-cost-target";
 // .agents/skills/lorcana-rules/SKILL.md
 // .agents/skills/lorcana-rules/indexes/by-topic/turn-actions.md
 
@@ -1890,29 +1891,9 @@ export const playCard: LorcanaMoveDefinition<"playCard"> = {
         }
 
         for (const exertTargetId of exertTargets) {
-          const exertCard = ctx.cards.get(exertTargetId);
-          if (!exertCard) {
-            return fail("Exert target card not found", "EXERT_TARGET_NOT_FOUND", cardDef);
-          }
-
-          const exertCardDef = exertCard.definition as LorcanaCard | undefined;
-          if (!exertCardDef || exertCardDef.cardType !== "item") {
-            return fail("Exert target must be an item", "EXERT_TARGET_NOT_ITEM", cardDef);
-          }
-
-          const exertZoneKey = ctx.framework.zones.getCardZone(exertTargetId);
-          const exertZone = getZoneFromZoneKey(exertZoneKey);
-          const exertOwner = ctx.framework.zones.getCardOwner(exertTargetId);
-          if (exertZone !== "play" || exertOwner !== currentPlayer) {
-            return fail(
-              "Exert target must be an item you control in play",
-              "EXERT_TARGET_NOT_IN_PLAY",
-              cardDef,
-            );
-          }
-
-          if (exertCard.meta?.state === "exerted") {
-            return fail("Exert target must be a ready item", "EXERT_TARGET_MUST_BE_READY", cardDef);
+          const rejection = getExertItemsCostTargetRejection(ctx, currentPlayer, exertTargetId);
+          if (rejection) {
+            return fail(rejection.error, rejection.errorCode, cardDef);
           }
         }
         break;
