@@ -94,9 +94,9 @@
       "types": "./src/cards/014/index.ts",
       "default": "./src/cards/014/index.ts"
     },
-    "./cards/015": {
-      "types": "./src/cards/015/index.ts",
-      "default": "./src/cards/015/index.ts"
+    "./cards/promo": {
+      "types": "./src/cards/promo/index.ts",
+      "default": "./src/cards/promo/index.ts"
     }
   },
   "scripts": {

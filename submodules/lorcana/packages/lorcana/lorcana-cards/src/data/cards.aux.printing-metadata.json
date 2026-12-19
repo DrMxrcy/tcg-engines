@@ -36386,10 +36386,10 @@
     "setRotationState": "CoreConstructed",
     "sortNumber": -1
   },
-  "set15-c3-028a-challenge": {
-    "id": "set15-c3-028a-challenge",
+  "promo-c3-028a-challenge": {
+    "id": "promo-c3-028a-challenge",
     "gameCardId": "hDu",
-    "set": "set15",
+    "set": "promo",
     "cardNumber": 28,
     "rarity": "special",
     "specialRarity": "challenge",
@@ -36398,10 +36398,10 @@
     "sortNumber": -3593,
     "setRotationState": "None"
   },
-  "set15-c3-028b-challenge": {
-    "id": "set15-c3-028b-challenge",
+  "promo-c3-028b-challenge": {
+    "id": "promo-c3-028b-challenge",
     "gameCardId": "hDu",
-    "set": "set15",
+    "set": "promo",
     "cardNumber": 28,
     "rarity": "special",
     "specialRarity": "challenge",
@@ -36410,10 +36410,10 @@
     "sortNumber": -3592,
     "setRotationState": "None"
   },
-  "set15-c3-029-challenge": {
-    "id": "set15-c3-029-challenge",
+  "promo-c3-029-challenge": {
+    "id": "promo-c3-029-challenge",
     "gameCardId": "hDu",
-    "set": "set15",
+    "set": "promo",
     "cardNumber": 29,
     "rarity": "special",
     "specialRarity": "challenge",
