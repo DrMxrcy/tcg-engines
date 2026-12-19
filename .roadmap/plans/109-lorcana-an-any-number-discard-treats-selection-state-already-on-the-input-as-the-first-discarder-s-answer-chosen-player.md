@@ -3,7 +3,7 @@ id: 109
 title: Lorcana: an any-number discard treats selection state already on the input as the first discarder's answer (chosen-player discards, EACH_OPPONENT played with targets: [])
 type: bug
 version: 0.3.0
-status: planned
+status: done
 created: 2026-12-19
 foundIn: 99
 ---
@@ -22,10 +22,15 @@ foundIn: 99
 
 ## ✅ Acceptance
 - **Passes when:** the repro steps above no longer reproduce the symptom
+  > accepted: 2026-12-19 repros (a) chosen player via contextTargets and (b) EACH_OPPONENT targets: [] now prompt 0..hand; verifier CONFIRMED
 - **Passes when:** the regression test fails on the old code and passes on the fix
+  > accepted: 2026-12-19 a56966ed5 + new tests: exactly the 4 new tests fail, 6 old pass; fix 10/10
 - **Fails if:** any BUG-76/93/99 discard test changes, Desperate Plan / Geppetto behaviour changes, or a chooser loops.
 
 ## 🛠️ Checklist
-- [ ] Step 1: Write a reproduction test
-- [ ] Step 2: Apply the fix
-- [ ] Step 3: Verify suite is green
+- [x] Step 1: Write a reproduction test
+  > evidence: bun test discard-zero-minimum-per-player.test.ts with fix stashed: 6 pass 4 fail (Expected a discard-choice prompt) on the 4 new tests (2026-12-19)
+- [x] Step 2: Apply the fix
+  > evidence: fix c0b76ba83: selectionWasSubmitted ignores contextTargets; any-number branch requires actorId === chooserId; 10 pass 0 fail; Desperate Plan, Geppetto 10 pass (2026-12-19)
+- [x] Step 3: Verify suite is green
+  > evidence: stack cbc384775 (683335320 + c0b76ba83): check-types 3 pkgs 0; engine 1627 tests 1 fail, cards 11075 tests 7 fail, 0 new vs baseline; fuzz 60/60 winner GATE PASS; Sonnet verifier CONFIRMED (2026-12-19)

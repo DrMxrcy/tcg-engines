@@ -29,14 +29,14 @@ _Full work log — every item, including internal/dev work. The curated public c
 - (pending) Oswald - Unpredictable Rabbit (D23 #0, January 2027) gets an engine definition and a test.
 
 ### 🐛 Fixed
-- (pending) Lorcana: no test covers per-player gain-lore replacement or that a blocked player does not consume it; base-0 gain-lore now returns before the replacement runs
+- Lorcana: no test covers per-player gain-lore replacement or that a blocked player does not consume it; base-0 gain-lore now returns before the replacement runs
 - (pending) Lorcana: Hades - Dark Usurper format test uses a stub lookup and the lore-win guard test asserts nothing; public inkwell reveal still logs as a look
-- (pending) Lorcana: chosen-by-you/opponent per-player discard tests do not assert each target player was asked
+- Lorcana: chosen-by-you/opponent per-player discard tests do not assert each target player was asked
 - (pending) Lorcana: planner overflow diagnostics report lower bounds as exact counts; countProduct is unused
-- (pending) Lorcana: reveal-window-expiry.ts is committed executable (mode 100755)
+- Lorcana: reveal-window-expiry.ts is committed executable (mode 100755)
 - (pending) Lorcana: the planner slices target combinations to 16 before ordering, so effects with more than 16 combinations (3 of 6+, 2 of 7+) still never try the rest
 - (pending) Lorcana: with 10 or more ready items and the first one unusable, the exert-items cost search hits its 64-check cap and still hides a legal play
-- (pending) Lorcana: an any-number discard treats selection state already on the input as the first discarder's answer (chosen-player discards, EACH_OPPONENT played with targets: [])
+- Lorcana: an any-number discard treats selection state already on the input as the first discarder's answer (chosen-player discards, EACH_OPPONENT played with targets: [])
 - (pending) Lorcana: reveal windows follow card ids after the card leaves the revealed zone, so a moved card stays identifiable (Mirabel song put on deck, Hades inkwell card returned at random by Ink Geyser)
 - (pending) Lorcana: win-game does not stop resolution, and the bot reads face-down inkwell identities for the Hades reveal choice
 - (pending) Lorcana: replays recorded before BUG-95/BUG-100 may diverge because each-player effects now consume RNG and bag order active player first
