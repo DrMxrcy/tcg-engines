@@ -1,0 +1,36 @@
+.roadmap/plans/122-lorcana-the-bot-can-still-loop-a-character-between-two-different-free-locations-to-the-action-limit-bug-73-gap.md
+  s_c2ac17bff952d5::t_7a13fe000aa8ca 25
+.roadmap/plans/123-promo-oswald-unpredictable-rabbit.md
+  s_c2ac17bff952d5::t_606f3c26eb6b31 14-32
+  s_60bb03ef8df76b::t_61246b801968f3 1-13
+.roadmap/config.json
+  s_60bb03ef8df76b::t_60dbb6e65fc848 4,1095-1104
+CHANGELOG.internal.md
+  s_60bb03ef8df76b::t_f7ebb5cc333dfe 23-25
+ROADMAP.md
+  s_60bb03ef8df76b::t_10ba2c797c7b56 42
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9c509bfcdd500384629d33b575ca1f12a47d38ec",
+  "prompts": {},
+  "sessions": {
+    "s_60bb03ef8df76b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0e141780-ee52-44cd-acd4-3396d9a72e79",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    },
+    "s_c2ac17bff952d5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6f176453-da32-47a4-a6e5-a5a7454d45e4",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
