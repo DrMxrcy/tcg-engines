@@ -1,0 +1,44 @@
+.roadmap/plans/136-lorcana-a-lethal-shift-through-a-play-card-effect-loses-its-own-play-trigger-and-damaged-exerted-play-observers-miss-a.md
+  s_af20639fe91756::t_5ca7ea97393ccd 1-31
+.roadmap/plans/115-lorcana-enters-effects-applied-after-the-card-is-in-play-cr-4-3-3-6-7-9.md
+  s_af20639fe91756::t_733bddbb939f66 27
+  s_af20639fe91756::t_5b05a28d4add95 25
+  s_af20639fe91756::t_5e78ba61428402 6,35-36
+  s_af20639fe91756::t_5ca7ea97393ccd 8
+  s_af20639fe91756::t_f1418e1021729e 31-34
+CHANGELOG.internal.md
+  s_af20639fe91756::t_5ca7ea97393ccd 22
+  s_af20639fe91756::t_5e78ba61428402 46
+.roadmap/config.json
+  s_af20639fe91756::t_5ca7ea97393ccd 4,1223-1230
+  s_af20639fe91756::t_833349bd564a96 1238
+ROADMAP.md
+  s_af20639fe91756::t_5ca7ea97393ccd 63
+  s_af20639fe91756::t_5e78ba61428402 26,42
+.roadmap/plans/123-promo-oswald-unpredictable-rabbit.md
+  s_60bb03ef8df76b::t_e69deeb719076e 42
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "958542fec17f285142c3660f2eabcec1f66e4c06",
+  "prompts": {},
+  "sessions": {
+    "s_60bb03ef8df76b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0e141780-ee52-44cd-acd4-3396d9a72e79",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    },
+    "s_af20639fe91756": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6ccc00ca-dea3-4f96-81eb-732366b77a25",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
