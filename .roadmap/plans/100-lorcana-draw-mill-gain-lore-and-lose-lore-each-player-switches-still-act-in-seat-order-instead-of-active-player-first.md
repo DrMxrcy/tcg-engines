@@ -6,7 +6,7 @@ version: 0.2.0
 status: done
 created: 2026-12-18
 foundIn: 95
-bugsFound: 102
+bugsFound: 102, 112
 ---
 
 # 🐛 Plan 100: Lorcana: draw, mill, gain-lore and lose-lore each-player switches still act in seat order instead of active player first (CR 6.7.5)
@@ -46,3 +46,4 @@ bugsFound: 102
 
 - **Ruling (2026-12-19, engine-coder):** Simultaneous lore wins: CR 1.8.4 — 'If multiple conditions are met by multiple players during a game state check, a single game state check occurs and each player's results occur in turn order.' CR 2.1.3 — turn order begins with the starting player. So when several players reach the lore goal in one check, the first in turn order from the STARTING player wins (not the active player; CR 6.7.5 is about effect resolution only). The lorcana-rules skill index line claiming 'active player wins' (02-gameplay.md, citing 2.4.1) is wrong. checkLoreWinCondition iterates G.lore in seat order, which is correct only when seat 1 started.
 - **Ruling (2026-12-19, engine-coder):** CORRECTION to the previous ruling: an official ruling (Archazia's Island release notes, Donald Duck - Flustered Sorcerer) says simultaneous lore wins go to 'whichever is first in turn order starting from the active player'. That ruling governs; the starting-player reading of CR 1.8.4/2.1.3 is withdrawn. ink/app already implements it (198897590, uses G.matchRules, stack-only). Step 4 needs no change on the BUG-100 branch; the experimental starting-player commit 37388a3dd was discarded.
+- **Ruling (2026-12-19, engine-coder):** CORRECTION to the 2026-12-19 correction: the Donald Duck - Flustered Sorcerer answer comes from LorcanaJudges.com 'Unofficial' Archazia's Island set notes (UNOFFICIAL_Archazia_s_Island_Set_Notes_251019_161243.md:159), not an official ruling. Official CR 2.2.0 1.8.4 says only 'in turn order' and 2.1.3 starts turn order at the starting player. The active-player reading on ink/app (198897590) stays as an UNCONFIRMED community reading; owner must confirm (or an official ruling must be found) before any upstream PR cites it. Also: the multi-player rule is CR 6.7.6 in CR 2.2.0 (6.7.5 in 2.0.1); behaviour unchanged.

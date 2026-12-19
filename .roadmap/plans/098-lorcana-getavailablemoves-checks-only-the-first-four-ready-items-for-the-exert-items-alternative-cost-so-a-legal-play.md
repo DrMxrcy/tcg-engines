@@ -6,6 +6,7 @@ version: 0.2.0
 status: done
 created: 2026-12-18
 foundIn: 74
+bugsFound: 108
 ---
 
 # 🐛 Plan 98: Lorcana: getAvailableMoves checks only the first four ready items for the exert-items alternative cost, so a legal play can be hidden
