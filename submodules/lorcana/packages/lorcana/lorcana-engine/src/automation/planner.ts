@@ -882,6 +882,40 @@ function enumerateBoundedCombinations<T>(
   };
 }
 
+const COUNT_SATURATED = Number.MAX_SAFE_INTEGER;
+
+// Exact counts for the overflow diagnostics, saturating instead of overflowing
+// a double: the enumerators stop at their cap, so the real size is computed.
+function saturatingMultiply(a: number, b: number): number {
+  return a === 0 || b === 0 ? 0 : a > COUNT_SATURATED / b ? COUNT_SATURATED : a * b;
+}
+
+function countOrderings(length: number): number {
+  let count = 1;
+  for (let factor = 2; factor <= length; factor += 1) {
+    count = saturatingMultiply(count, factor);
+  }
+  return count;
+}
+
+function countBoundedCombinations(size: number, minLength: number, maxLength: number): number {
+  const boundedMin = Math.max(0, minLength);
+  const boundedMax = Math.min(Math.max(boundedMin, maxLength), size);
+  let total = 0;
+  for (let length = boundedMin; length <= boundedMax; length += 1) {
+    let choose = 1;
+    for (let step = 1; step <= length; step += 1) {
+      choose = Math.floor(saturatingMultiply(choose, size - length + step) / step);
+    }
+    total = Math.min(COUNT_SATURATED, total + choose);
+  }
+  return total;
+}
+
+function countProduct(groups: readonly (readonly unknown[])[]): number {
+  return groups.reduce((total, group) => saturatingMultiply(total, group.length), 1);
+}
+
 function cartesianProduct<T>(
   groups: readonly T[][],
   cap: number,
@@ -1252,7 +1286,11 @@ function buildTargetVariants(args: {
         family,
         reason: "Target combinations exceeded the enumeration cap; some variants will be dropped",
         cap: searchCaps.targetCombinationsPerFamily,
-        actual: combinations.length + 1,
+        actual: countBoundedCombinations(
+          pool.length,
+          minSelections,
+          Math.max(minSelections, selectionContext.maxSelections),
+        ),
         sourceCardId,
       });
     }
@@ -1351,7 +1389,11 @@ function buildTargetVariants(args: {
       reason:
         "Target combinations exceeded the enumeration cap; keeping the highest-priority variants",
       cap: searchCaps.targetCombinationsPerFamily,
-      actual: searchCaps.targetCombinationsPerFamily + 1,
+      actual: countBoundedCombinations(
+        pool.length,
+        minSelections,
+        Math.max(minSelections, analysis.maxSelections),
+      ),
       sourceCardId,
     });
   }
@@ -1421,33 +1463,16 @@ function expandOrderedTargetVariants(args: {
     adapter,
     analysisPlayerId,
   });
+  const cap = searchCaps.targetCombinationsPerFamily;
 
-  const pushPermutation = (targets: AutomatedActionTargetId[]): boolean => {
-    if (orderedVariants.length >= searchCaps.targetCombinationsPerFamily) {
-      diagnostics.push({
-        kind: "overflow-skip",
-        family,
-        reason:
-          "Ordered target permutations exceed the configured automation search cap; keeping the first permutations",
-        cap: searchCaps.targetCombinationsPerFamily,
-        actual: searchCaps.targetCombinationsPerFamily + 1,
-        sourceCardId,
-        bagId,
-        effectId,
-      });
-      return false;
-    }
-
-    orderedVariants.push(targets);
-    return true;
-  };
-
-  const enumeratePermutations = (
+  // Every ordering of one combination in priority order, produced on demand.
+  function* orderingsOf(
     remaining: readonly AutomatedActionTargetId[],
     current: AutomatedActionTargetId[],
-  ): boolean => {
+  ): Generator<AutomatedActionTargetId[]> {
     if (remaining.length === 0) {
-      return pushPermutation(current);
+      yield current;
+      return;
     }
 
     const prioritizedRemaining = prioritizeTargetIds({
@@ -1457,8 +1482,7 @@ function expandOrderedTargetVariants(args: {
       targets: remaining,
     });
 
-    for (let index = 0; index < prioritizedRemaining.length; index += 1) {
-      const next = prioritizedRemaining[index];
+    for (const next of prioritizedRemaining) {
       if (!next) {
         continue;
       }
@@ -1466,27 +1490,60 @@ function expandOrderedTargetVariants(args: {
       const nextRemaining = remaining.filter(
         (targetId) => targetId !== next,
       ) as AutomatedActionTargetId[];
-      if (!enumeratePermutations(nextRemaining, [...current, next])) {
-        return false;
+      yield* orderingsOf(nextRemaining, [...current, next]);
+    }
+  }
+
+  const orderingCount = targetVariants.reduce(
+    (total, variant) => Math.min(COUNT_SATURATED, total + countOrderings(variant.length)),
+    0,
+  );
+  const orderingStreams = targetVariants.map((variant) =>
+    variant.length <= 1 ? [[...variant]].values() : orderingsOf(variant, []),
+  );
+
+  if (orderingCount <= cap) {
+    for (const stream of orderingStreams) {
+      for (const ordering of stream) {
+        orderedVariants.push(ordering);
       }
     }
+    return orderedVariants;
+  }
 
-    return true;
-  };
+  // Past the cap, keep a bounded share of the orderings instead of none, and
+  // spread it over the combinations: one ordering of each combination before a
+  // second ordering of any. Filling the cap with the first combination's
+  // orderings leaves the bot with no answer when that combination is invalid.
+  diagnostics.push({
+    kind: "overflow-skip",
+    family,
+    reason:
+      orderingCount >= COUNT_SATURATED
+        ? "Ordered target permutations exceed the configured automation search cap (count is a lower bound); keeping the first permutations of each combination in turn"
+        : "Ordered target permutations exceed the configured automation search cap; keeping the first permutations of each combination in turn",
+    cap,
+    actual: orderingCount,
+    sourceCardId,
+    bagId,
+    effectId,
+  });
 
-  // Past the cap, keep the permutations found so far instead of none: no
-  // variant at all leaves the bot without an answer for "in any order" effects.
-  for (const variant of targetVariants) {
-    if (variant.length <= 1) {
-      if (!pushPermutation([...variant])) {
+  let active = orderingStreams;
+  while (active.length > 0 && orderedVariants.length < cap) {
+    const stillActive: typeof orderingStreams = [];
+    for (const stream of active) {
+      if (orderedVariants.length >= cap) {
         break;
       }
-      continue;
+      const step = stream.next();
+      if (step.done) {
+        continue;
+      }
+      orderedVariants.push(step.value);
+      stillActive.push(stream);
     }
-
-    if (!enumeratePermutations(variant, [])) {
-      break;
-    }
+    active = stillActive;
   }
 
   return orderedVariants;
@@ -1698,11 +1755,7 @@ function buildResolutionVariants(args: {
         searchCaps.targetCombinationsPerFamily *
         Math.max(1, choiceValues.length) *
         Math.max(1, namedCardValues.length),
-      actual:
-        searchCaps.targetCombinationsPerFamily *
-          Math.max(1, choiceValues.length) *
-          Math.max(1, namedCardValues.length) +
-        1,
+      actual: countProduct([orderedTargetVariants, choiceValues, namedCardValues, optionalValues]),
       sourceCardId,
       bagId,
       effectId,
@@ -2197,7 +2250,7 @@ function enumeratePlayCostModes(args: {
           reason:
             "Singer combinations exceeded the automation search cap; keeping the first combinations",
           cap: searchCaps.singerCombinations,
-          actual: searchCaps.singerCombinations + 1,
+          actual: countBoundedCombinations(singerThresholds.length, 1, singerThresholds.length),
           sourceCardId: cardId,
         });
       }
@@ -2463,7 +2516,7 @@ function buildAbilityCostSelectionGroups(args: {
         reason:
           "Ability cost combinations exceeded the configured automation search cap; keeping the first combinations",
         cap: searchCaps.targetCombinationsPerFamily,
-        actual: searchCaps.targetCombinationsPerFamily + 1,
+        actual: countBoundedCombinations(pool.length, count, count),
         sourceCardId: cardId,
       });
     }
@@ -2502,7 +2555,7 @@ function buildAbilityCostSelectionGroups(args: {
       family: "activateAbility",
       reason: "Ability cost selections exceeded the search cap; keeping the first combinations",
       cap: searchCaps.targetCombinationsPerFamily,
-      actual: searchCaps.targetCombinationsPerFamily + 1,
+      actual: countProduct(selectionGroups),
       sourceCardId: cardId,
     });
   }
