@@ -3,7 +3,7 @@ id: 75
 title: Test the engine paths the app depends on that no suite runs (save/restore 2%, replay 5%, view filter 0%) and the 678 card files without active tests
 type: chore
 version: 0.3.0
-status: planned
+status: active
 created: 2026-12-09
 ---
 
@@ -26,7 +26,8 @@ created: 2026-12-09
 - **Fails if:** anything in the app repo or its worktrees is edited
 
 ## 🚶 Step-by-Step Checklist
-- [ ] Step 1: List the 145 + 533 files ranked by ability complexity -> target: see scope
+- [x] Step 1: List the 145 + 533 files ranked by ability complexity -> target: see scope
+  > evidence: note .roadmap/notes/2026-12-19-chore-75-untested-cards.md on 773a9fbf8: 70 test files without an active test (62 commented-out legacy, 8 empty stubs) + 527 card files with no test = 597 (was 145 + 533 = 678); 433 with non-keyword abilities, 369 reprints tested in another printing; 97 with non-keyword abilities and no tested printing = step 3 batch; ranked top 150 + per-set summary; counting method stated (2026-12-19)
 - [ ] Step 2: Write the snapshot round-trip tests -> target: see scope
 - [ ] Step 3: Generate card tests in batches with the lorcana-test-generation skill -> target: see scope
 
