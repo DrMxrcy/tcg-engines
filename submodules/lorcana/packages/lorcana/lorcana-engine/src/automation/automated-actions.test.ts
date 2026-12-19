@@ -4606,18 +4606,22 @@ describe("automated actions", () => {
       });
     });
 
-    it("keeps candidates, the decline included, when a may-effect's orderings pass the cap", () => {
-      const { enumerate } = createOrderedBottomFixture({ optional: true });
+    it("finds a later combination when a may-effect's orderings pass the cap", () => {
+      // The validator accepts only the last combination, so the answer exists
+      // only if the optional branch still has room after the ordered variants.
+      const { enumerate, targetIds } = createOrderedBottomFixture({ optional: true });
+      const lastCombination = targetIds.slice(2);
 
-      const result = enumerate();
+      const result = enumerate(lastCombination);
       const effectCandidates = result.candidates.filter(
         (candidate) => candidate.family === "resolveEffect",
       );
 
       expect(effectCandidates.length).toBeGreaterThan(0);
-      expect(effectCandidates.length).toBeLessThanOrEqual(32);
-      expect(effectCandidates.some((candidate) => candidate.resolveOptional === false)).toBe(true);
       expect(effectCandidates.some((candidate) => candidate.resolveOptional === true)).toBe(true);
+      for (const candidate of effectCandidates) {
+        expect([...(candidate.targets ?? [])].sort()).toEqual([...lastCombination].sort());
+      }
     });
 
     it("reports the real ordering count in the overflow diagnostic, not cap + 1", () => {
