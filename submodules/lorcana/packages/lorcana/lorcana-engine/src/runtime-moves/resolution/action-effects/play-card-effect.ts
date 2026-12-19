@@ -45,6 +45,7 @@ import {
 import { executeShiftPlay } from "../../shared/execute-shift-play";
 import {
   evaluateStaticCondition,
+  findUnmetSelfPlayCondition,
   hasStaticCardRestriction,
 } from "../../rules/static-ability-utils";
 import { getOrBuildMoveRegistry } from "../../rules/move-registry-cache";
@@ -455,9 +456,30 @@ function matchesPlayableCardCriteria(
   cardId: CardInstanceId,
   effect: PlayCardEffect,
   resolutionInput: ActionResolutionInput,
+  playerId: PlayerId,
 ): boolean {
   const definition = ctx.cards.getDefinition(cardId) as CardDefinitionLike | undefined;
   if (!definition) {
+    return false;
+  }
+
+  // "You can't play this character unless ..." also stops a free play (CR 4.3.2;
+  // Hyperia City release notes, Clawhauser - Safety Officer).
+  if (
+    findUnmetSelfPlayCondition({
+      definition,
+      state: {
+        priority: ctx.framework.state.priority,
+        status: ctx.framework.state.status,
+        _zonesPrivate: ctx.framework.state._zonesPrivate,
+        _zonesPublic: ctx.framework.state._zonesPublic,
+        G: ctx.G,
+      },
+      controllerId: playerId,
+      getDefinitionByInstanceId: (instanceId) =>
+        ctx.cards.getDefinition(instanceId) as LorcanaCardDefinition | undefined,
+    })
+  ) {
     return false;
   }
 
@@ -849,7 +871,14 @@ export function resolvePlayCardEffect(
     );
 
     const playableCards = sourceCards.filter((cardId) =>
-      matchesPlayableCardCriteria(ctx, cardPlayed, cardId, effect, resolutionInput),
+      matchesPlayableCardCriteria(
+        ctx,
+        cardPlayed,
+        cardId,
+        effect,
+        resolutionInput,
+        playerId as PlayerId,
+      ),
     );
 
     if (playableCards.length === 0) {

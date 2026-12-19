@@ -118,6 +118,7 @@ import {
 } from "../../../card-utils";
 import {
   evaluateStaticCondition,
+  findUnmetSelfPlayCondition,
   hasOpponentStaticPlayRestriction,
   hasStaticCardRestriction,
 } from "../../rules/static-ability-utils";
@@ -1325,56 +1326,28 @@ function getSelfPlayConditionError(
   playerId: PlayerId,
   cardDef: LorcanaCard,
 ): Extract<RuntimeValidationResult, { valid: false }> | undefined {
-  const abilities = cardDef.abilities;
-  if (!abilities || abilities.length === 0) {
-    return undefined;
-  }
-
-  for (const ability of abilities) {
-    if (ability.type !== "static") {
-      continue;
-    }
-
-    const effect = ability.effect as { type?: string } | undefined;
-    if (!effect || effect.type !== "self-play-condition") {
-      continue;
-    }
-
-    // This ability requires a condition to be met before the card can be played.
-    // If no condition is specified, the ability has no restriction effect.
-    const condition = ability.condition;
-    if (!condition) {
-      continue;
-    }
-
-    const staticAbilityState = {
+  const unmet = findUnmetSelfPlayCondition({
+    definition: cardDef,
+    state: {
       priority: ctx.framework.state.priority,
       status: ctx.framework.state.status,
       _zonesPrivate: ctx.framework.state._zonesPrivate,
       _zonesPublic: ctx.framework.state._zonesPublic,
       G: ctx.G,
-    };
-
-    const getDefinitionByInstanceId = (instanceId: string) =>
-      ctx.cards.getDefinition(instanceId) as LorcanaCard | undefined;
-
-    const conditionMet = evaluateStaticCondition({
-      condition,
-      state: staticAbilityState,
-      controllerId: playerId,
-      getDefinitionByInstanceId,
-    });
-
-    if (!conditionMet) {
-      return {
-        valid: false,
-        error: `Card cannot be played: play condition not met (${ability.text ?? "self-play-condition"})`,
-        errorCode: "SELF_PLAY_CONDITION_NOT_MET",
-      };
-    }
+    },
+    controllerId: playerId,
+    getDefinitionByInstanceId: (instanceId: string) =>
+      ctx.cards.getDefinition(instanceId) as LorcanaCard | undefined,
+  });
+  if (!unmet) {
+    return undefined;
   }
 
-  return undefined;
+  return {
+    valid: false,
+    error: `Card cannot be played: play condition not met (${unmet.text ?? "self-play-condition"})`,
+    errorCode: "SELF_PLAY_CONDITION_NOT_MET",
+  };
 }
 
 export const playCard: LorcanaMoveDefinition<"playCard"> = {

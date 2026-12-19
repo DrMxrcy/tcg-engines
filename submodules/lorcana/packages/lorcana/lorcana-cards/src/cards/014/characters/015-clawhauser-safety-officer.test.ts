@@ -241,3 +241,66 @@ describe("Clawhauser - Safety Officer", () => {
     expect(game.asPlayerTwo().getAvailableInk(PLAYER_TWO)).toBe(7);
   });
 });
+
+// Release notes (Hyperia City, 2026-10-19), Clawhauser - Safety Officer: Everyone's Buddy stops
+// every way of playing him, a "for free" play-card effect included (CR 4.3.2), until another
+// character was played this turn.
+const freePlayClawhauserFrom = (from: "hand" | "discard") =>
+  createMockAction({
+    id: `clawhauser-free-play-condition-${from}`,
+    name: `Free Play Clawhauser From ${from}`,
+    cost: 0,
+    abilities: [
+      { type: "action", effect: { type: "play-card", from, cardType: "character", cost: "free" } },
+    ],
+  });
+
+describe("Clawhauser - Safety Officer - Everyone's Buddy against free plays", () => {
+  for (const from of ["hand", "discard"] as const) {
+    it(`a free play from ${from} cannot play him before another character this turn`, () => {
+      const freePlay = freePlayClawhauserFrom(from);
+      const engine = LorcanaMultiplayerTestEngine.createWithFixture({
+        hand: from === "hand" ? [freePlay, clawhauserSafetyOfficer] : [freePlay],
+        discard: from === "discard" ? [clawhauserSafetyOfficer] : [],
+        deck: 6,
+      });
+      expect(
+        engine.asPlayerOne().playCard(freePlay, { targets: [clawhauserSafetyOfficer] }),
+      ).toBeSuccessfulCommand();
+      // The action resolved (it is in the discard, nothing pending) and played nothing.
+      expect(engine.asPlayerOne().getCardZone(freePlay)).toBe("discard");
+      expect(engine.asPlayerOne().getBagCount()).toBe(0);
+      expect(engine.asPlayerOne().getCardZone(clawhauserSafetyOfficer)).toBe(from);
+    });
+
+    it(`a free play from ${from} plays him once another character was played this turn`, () => {
+      const freePlay = freePlayClawhauserFrom(from);
+      const engine = LorcanaMultiplayerTestEngine.createWithFixture({
+        hand:
+          from === "hand"
+            ? [otherCharacter, freePlay, clawhauserSafetyOfficer]
+            : [otherCharacter, freePlay],
+        discard: from === "discard" ? [clawhauserSafetyOfficer] : [],
+        inkwell: otherCharacter.cost,
+        deck: 6,
+      });
+      expect(engine.asPlayerOne().playCard(otherCharacter)).toBeSuccessfulCommand();
+      expect(
+        engine.asPlayerOne().playCard(freePlay, { targets: [clawhauserSafetyOfficer] }),
+      ).toBeSuccessfulCommand();
+      expect(engine.asPlayerOne().getCardZone(freePlay)).toBe("discard");
+      expect(engine.asPlayerOne().getCardZone(clawhauserSafetyOfficer)).toBe("play");
+    });
+  }
+
+  it("a free play with no choice made skips him and plays the other character", () => {
+    const freePlay = freePlayClawhauserFrom("hand");
+    const engine = LorcanaMultiplayerTestEngine.createWithFixture({
+      hand: [freePlay, clawhauserSafetyOfficer, otherCharacter],
+      deck: 6,
+    });
+    expect(engine.asPlayerOne().playCard(freePlay)).toBeSuccessfulCommand();
+    expect(engine.asPlayerOne().getCardZone(otherCharacter)).toBe("play");
+    expect(engine.asPlayerOne().getCardZone(clawhauserSafetyOfficer)).toBe("hand");
+  });
+});
