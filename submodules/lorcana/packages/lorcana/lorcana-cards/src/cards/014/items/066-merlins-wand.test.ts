@@ -6,6 +6,9 @@ import {
   PLAYER_TWO,
 } from "@tcg/lorcana-engine/testing";
 import { merlinsWand } from "./066-merlins-wand";
+import { winnieThePoohPigletHunnyMages } from "../../013/characters/062-winnie-the-pooh-piglet-hunny-mages";
+import { pigletHunnyMageApprentice } from "../../013/characters/154-piglet-hunny-mage-apprentice";
+import { winnieThePoohHunnyArchmage } from "../../013/characters/040-winnie-the-pooh-hunny-archmage";
 
 const twinA = createMockCharacter({ id: "wand-twin-a", name: "Twin Scholar", cost: 3 });
 const twinB = createMockCharacter({ id: "wand-twin-b", name: "Twin Scholar", cost: 3 });
@@ -254,4 +257,62 @@ it("Player Two may spend the named reduction on an unrevealed same-name card of 
   expect(game.asPlayerTwo().getAvailableInk(PLAYER_TWO)).toBe(0);
   expect(game.asPlayerTwo().getCardZone(twinA)).toBe("hand");
   expect(game.asPlayerTwo().getCardZone(twinB)).toBe("hand");
+});
+
+describe("Merlin's Wand - Hyperia City Set Release Notes (2026-10-19)", () => {
+  // Release notes, Merlin's Wand / Winnie the Pooh & Piglet - Hunny Mages: the character has
+  // three names, so either "Winnie the Pooh" or "Piglet" matches the second revealed card.
+  for (const partner of [pigletHunnyMageApprentice, winnieThePoohHunnyArchmage]) {
+    it(`ruling: Hunny Mages and ${partner.name} are two cards with the same name`, () => {
+      const engine = LorcanaMultiplayerTestEngine.createWithFixture({
+        hand: [winnieThePoohPigletHunnyMages, partner],
+        play: [merlinsWand],
+        inkwell: winnieThePoohPigletHunnyMages.cost - 1,
+        deck: 3,
+      });
+      expect(
+        engine.asPlayerOne().activateAbility(merlinsWand, {
+          costs: { revealCards: [winnieThePoohPigletHunnyMages, partner] },
+        }),
+      ).toBeSuccessfulCommand();
+      expect(engine.asPlayerOne().isExerted(merlinsWand)).toBe(true);
+      // The next card played with that name (Hunny Mages carries it) costs 1 {I} less:
+      // only cost - 1 ink is available.
+      expect(engine.asPlayerOne().playCard(winnieThePoohPigletHunnyMages)).toBeSuccessfulCommand();
+      expect(engine.asPlayerOne().getCardZone(winnieThePoohPigletHunnyMages)).toBe("play");
+    });
+
+    it(`ruling: revealing Hunny Mages with ${partner.name} discounts the next ${partner.name}`, () => {
+      // The shared name is the partner's, so the partner itself gets the discount
+      // even though Hunny Mages is revealed first.
+      const engine = LorcanaMultiplayerTestEngine.createWithFixture({
+        hand: [winnieThePoohPigletHunnyMages, partner],
+        play: [merlinsWand],
+        inkwell: partner.cost - 1,
+        deck: 3,
+      });
+      expect(
+        engine.asPlayerOne().activateAbility(merlinsWand, {
+          costs: { revealCards: [winnieThePoohPigletHunnyMages, partner] },
+        }),
+      ).toBeSuccessfulCommand();
+      expect(engine.asPlayerOne().playCard(partner)).toBeSuccessfulCommand();
+      expect(engine.asPlayerOne().getCardZone(partner)).toBe("play");
+    });
+  }
+
+  it("Hunny Mages does not share a name with an unrelated card", () => {
+    const stranger = createMockCharacter({ id: "wand-stranger", name: "Owl", cost: 2 });
+    const engine = LorcanaMultiplayerTestEngine.createWithFixture({
+      hand: [winnieThePoohPigletHunnyMages, stranger],
+      play: [merlinsWand],
+      deck: 3,
+    });
+    expect(
+      engine.asPlayerOne().activateAbility(merlinsWand, {
+        costs: { revealCards: [winnieThePoohPigletHunnyMages, stranger] },
+      }),
+    ).not.toBeSuccessfulCommand();
+    expect(engine.asPlayerOne().isExerted(merlinsWand)).toBe(false);
+  });
 });
