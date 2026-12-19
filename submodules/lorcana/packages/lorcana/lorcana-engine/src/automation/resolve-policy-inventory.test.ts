@@ -31,4 +31,40 @@ describe("evaluateOptionalResolutionPolicy", () => {
       reason: "keep-larger-inkable-hand",
     });
   });
+
+  it("accepts Hades - Dark Usurper's reveal only with 5 differently named Titans", () => {
+    const titan = (name: string) => ({
+      cardType: "character",
+      classifications: ["Storyborn", "Titan"],
+      name,
+    });
+    const base = {
+      abilityName: "ABOVE THE RULES",
+      actorHandCardIds: [],
+      actorHandSize: 0,
+      actorUninkableHandCount: 0,
+      allActorHandCardsUninkable: true,
+      sourceDefinitionId: "hDu",
+    };
+    const four = ["Pyros", "Hydros", "Lythos", "Stratos"].map(titan);
+
+    expect(evaluateOptionalResolutionPolicy({ ...base, actorInkwellCards: four })).toEqual({
+      accept: false,
+      id: "hades-dark-usurper:above-the-rules",
+      reason: "fewer-than-five-titan-names",
+    });
+    expect(
+      evaluateOptionalResolutionPolicy({
+        ...base,
+        actorInkwellCards: [...four, titan("Pyros")],
+      })?.accept,
+    ).toBe(false);
+    expect(
+      evaluateOptionalResolutionPolicy({ ...base, actorInkwellCards: [...four, titan("Arges")] }),
+    ).toEqual({
+      accept: true,
+      id: "hades-dark-usurper:above-the-rules",
+      reason: "five-titan-names-wins",
+    });
+  });
 });

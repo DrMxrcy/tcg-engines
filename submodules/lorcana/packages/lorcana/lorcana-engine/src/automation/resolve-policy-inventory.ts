@@ -7,8 +7,16 @@ export type OptionalResolutionPolicyMetadata = {
   actorHandSize: number;
   actorUninkableHandCount: number;
   allActorHandCardsUninkable: boolean;
+  /** Cards in the actor's own inkwell (the actor may look at them). */
+  actorInkwellCards?: readonly OptionalResolutionPolicyInkwellCard[];
   sourceCardId?: CardInstanceId;
   sourceDefinitionId?: string;
+};
+
+export type OptionalResolutionPolicyInkwellCard = {
+  cardType?: string;
+  classifications: readonly string[];
+  name?: string;
 };
 
 export type OptionalResolutionPolicyEvaluation = {
@@ -24,6 +32,17 @@ type OptionalResolutionPolicy = {
   id: string;
   sourceDefinitionId: string;
 };
+
+/** Different names among the Titan character cards in the actor's inkwell. */
+function countInkwellTitanNames(metadata: OptionalResolutionPolicyMetadata): number {
+  const names = new Set<string>();
+  for (const card of metadata.actorInkwellCards ?? []) {
+    if (card.cardType === "character" && card.classifications.includes("Titan") && card.name) {
+      names.add(card.name.trim().toLocaleLowerCase());
+    }
+  }
+  return names.size;
+}
 
 const OPTIONAL_RESOLUTION_POLICIES: readonly OptionalResolutionPolicy[] = [
   {
@@ -52,6 +71,18 @@ const OPTIONAL_RESOLUTION_POLICIES: readonly OptionalResolutionPolicy[] = [
         id: this.id,
         reason: "keep-larger-inkable-hand",
       };
+    },
+  },
+  {
+    // Revealing wins with 5+ differently named Titans; otherwise it only
+    // exerts the bot's own inkwell, so the reveal is declined.
+    id: "hades-dark-usurper:above-the-rules",
+    sourceDefinitionId: "hDu",
+    abilityName: "ABOVE THE RULES",
+    evaluate(metadata) {
+      return countInkwellTitanNames(metadata) >= 5
+        ? { accept: true, id: this.id, reason: "five-titan-names-wins" }
+        : { accept: false, id: this.id, reason: "fewer-than-five-titan-names" };
     },
   },
 ];
