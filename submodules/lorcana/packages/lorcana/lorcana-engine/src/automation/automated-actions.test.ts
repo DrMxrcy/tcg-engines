@@ -126,6 +126,7 @@ function createMockLocation(params: {
   willpower: number;
   moveCost?: number;
   lore?: number;
+  abilities?: LocationCard["abilities"];
 }): LocationCard {
   return {
     id: params.id,
@@ -151,7 +152,7 @@ function createMockLocation(params: {
     inkable: true,
     set: "TST",
     rarity: "common",
-    abilities: [],
+    abilities: params.abilities ?? [],
     i18n: createCardI18n(params.name),
     cardNumber: 703,
   };
@@ -2113,6 +2114,275 @@ describe("automated actions", () => {
     }
 
     expect(engine.getTurnNumber()).toBe(startTurn + 1);
+  });
+
+  it("passes the turn instead of moving between two different free locations", () => {
+    const mover = createMockCharacter({ id: "pair-mover", name: "Pair Mover", cost: 2 });
+    const firstHouse = createMockLocation({
+      id: "first-free-house",
+      name: "First Free House",
+      cost: 1,
+      willpower: 5,
+      lore: 0,
+      moveCost: 0,
+    });
+    const secondHouse = createMockLocation({
+      id: "second-free-house",
+      name: "Second Free House",
+      cost: 1,
+      willpower: 5,
+      lore: 0,
+      moveCost: 0,
+    });
+    const engine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        play: [firstHouse, secondHouse, { card: mover, isDrying: false, atLocation: firstHouse }],
+        deck: 2,
+      },
+      { deck: 2 },
+    );
+    const startTurn = engine.getTurnNumber();
+
+    for (let action = 0; action < 10 && engine.getTurnNumber() === startTurn; action++) {
+      engine.asServer().takeAutomatedActionForCurrentActor();
+    }
+
+    expect(engine.getTurnNumber()).toBe(startTurn + 1);
+  });
+
+  it("passes the turn when a move-cost reduction makes moves between two locations free", () => {
+    const mover = createMockCharacter({ id: "dock-mover", name: "Dock Mover", cost: 2 });
+    const freeDock = (id: string, name: string) =>
+      createMockLocation({
+        id,
+        name,
+        cost: 1,
+        willpower: 5,
+        moveCost: 2,
+        abilities: [
+          {
+            id: id + "-1",
+            name: "OPEN DOCK",
+            text: "OPEN DOCK Your characters can move here for free.",
+            type: "static",
+            effect: { type: "move-cost-reduction", reduction: "free", location: "here" },
+          },
+        ],
+      });
+    const eastDock = freeDock("east-dock", "East Dock");
+    const westDock = freeDock("west-dock", "West Dock");
+    const engine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        play: [eastDock, westDock, { card: mover, isDrying: false, atLocation: eastDock }],
+        inkwell: 3,
+        deck: 2,
+      },
+      { deck: 2 },
+    );
+    const startTurn = engine.getTurnNumber();
+
+    for (let action = 0; action < 10 && engine.getTurnNumber() === startTurn; action++) {
+      engine.asServer().takeAutomatedActionForCurrentActor();
+    }
+
+    expect(engine.getTurnNumber()).toBe(startTurn + 1);
+  });
+
+  it("offers a free move to a location with abilities but not back", () => {
+    const plainMover = createMockCharacter({ id: "plain-mover", name: "Plain Mover", cost: 2 });
+    const legendMover = createMockCharacter({ id: "legend-mover", name: "Legend Mover", cost: 2 });
+    const newcomer = createMockCharacter({ id: "order-newcomer", name: "Order Newcomer", cost: 2 });
+    const legendRing = createMockLocation({
+      id: "legend-ring",
+      name: "Legend Ring",
+      cost: 1,
+      willpower: 5,
+      moveCost: 0,
+      abilities: [
+        {
+          id: "legend-ring-1",
+          name: "PART THE VEIL",
+          text: "PART THE VEIL Once during your turn, whenever a character moves here, gain 1 lore.",
+          type: "triggered",
+          trigger: {
+            event: "move",
+            on: "CHARACTERS_HERE",
+            restrictions: [{ type: "during-turn", whose: "your" }, { type: "once-per-turn" }],
+            timing: "whenever",
+          },
+          effect: { type: "gain-lore", amount: 1, target: "CONTROLLER" },
+        },
+      ],
+    });
+    const plainField = createMockLocation({
+      id: "plain-field",
+      name: "Plain Field",
+      cost: 1,
+      willpower: 5,
+      moveCost: 0,
+    });
+    const engine = LorcanaMultiplayerTestEngine.createWithFixture({
+      play: [
+        legendRing,
+        plainField,
+        { card: plainMover, isDrying: false, atLocation: plainField },
+        { card: legendMover, isDrying: false, atLocation: legendRing },
+        { card: newcomer, isDrying: false },
+      ],
+      deck: 1,
+    });
+    const legendRingId = engine.asPlayerOne().getCard(legendRing).id;
+    const plainFieldId = engine.asPlayerOne().getCard(plainField).id;
+    // The location with abilities comes first, so it has the lower instance id: the
+    // ability rank, not the id, decides which way a character may move.
+    expect(legendRingId < plainFieldId).toBe(true);
+
+    const moveCandidates = engine
+      .asPlayerOne()
+      .enumerateAutomatedActions()
+      .candidates.filter((candidate) => candidate.family === "moveCharacterToLocation");
+    const destinationsFor = (characterId: string) =>
+      moveCandidates
+        .filter((candidate) => candidate.characterId === characterId)
+        .map((candidate) => candidate.locationId)
+        .sort();
+
+    expect(destinationsFor(engine.asPlayerOne().getCard(plainMover).id)).toEqual([legendRingId]);
+    expect(destinationsFor(engine.asPlayerOne().getCard(legendMover).id)).toEqual([]);
+    expect(destinationsFor(engine.asPlayerOne().getCard(newcomer).id)).toEqual(
+      [legendRingId, plainFieldId].sort(),
+    );
+  });
+
+  const moveDestinations = (engine: LorcanaMultiplayerTestEngine) => {
+    const moveCandidates = engine
+      .asPlayerOne()
+      .enumerateAutomatedActions()
+      .candidates.filter((candidate) => candidate.family === "moveCharacterToLocation");
+    return (characterId: string) =>
+      moveCandidates
+        .filter((candidate) => candidate.characterId === characterId)
+        .map((candidate) => candidate.locationId)
+        .sort();
+  };
+
+  it("offers a free move to a higher-lore location whatever its instance id, but not back", () => {
+    const climber = createMockCharacter({ id: "lore-climber", name: "Lore Climber", cost: 2 });
+    const settler = createMockCharacter({ id: "lore-settler", name: "Lore Settler", cost: 2 });
+    const richGrove = createMockLocation({
+      id: "rich-grove",
+      name: "Rich Grove",
+      cost: 1,
+      willpower: 5,
+      lore: 2,
+      moveCost: 0,
+    });
+    const bareGrove = createMockLocation({
+      id: "bare-grove",
+      name: "Bare Grove",
+      cost: 1,
+      willpower: 5,
+      lore: 0,
+      moveCost: 0,
+    });
+    const engine = LorcanaMultiplayerTestEngine.createWithFixture({
+      play: [
+        richGrove,
+        bareGrove,
+        { card: climber, isDrying: false, atLocation: bareGrove },
+        { card: settler, isDrying: false, atLocation: richGrove },
+      ],
+      deck: 1,
+    });
+    const richGroveId = engine.asPlayerOne().getCard(richGrove).id;
+    const bareGroveId = engine.asPlayerOne().getCard(bareGrove).id;
+    expect(richGroveId < bareGroveId).toBe(true);
+    const destinationsFor = moveDestinations(engine);
+
+    expect(destinationsFor(engine.asPlayerOne().getCard(climber).id)).toEqual([richGroveId]);
+    expect(destinationsFor(engine.asPlayerOne().getCard(settler).id)).toEqual([]);
+  });
+
+  it("breaks a free-move tie between equal locations towards the higher instance id", () => {
+    const lowMover = createMockCharacter({ id: "tie-low-mover", name: "Tie Low Mover", cost: 2 });
+    const highMover = createMockCharacter({
+      id: "tie-high-mover",
+      name: "Tie High Mover",
+      cost: 2,
+    });
+    const firstYard = createMockLocation({
+      id: "first-yard",
+      name: "First Yard",
+      cost: 1,
+      willpower: 5,
+      moveCost: 0,
+    });
+    const secondYard = createMockLocation({
+      id: "second-yard",
+      name: "Second Yard",
+      cost: 1,
+      willpower: 5,
+      moveCost: 0,
+    });
+    const engine = LorcanaMultiplayerTestEngine.createWithFixture({
+      play: [
+        firstYard,
+        secondYard,
+        { card: lowMover, isDrying: false, atLocation: firstYard },
+        { card: highMover, isDrying: false, atLocation: secondYard },
+      ],
+      deck: 1,
+    });
+    const firstYardId = engine.asPlayerOne().getCard(firstYard).id;
+    const secondYardId = engine.asPlayerOne().getCard(secondYard).id;
+    expect(firstYardId < secondYardId).toBe(true);
+    const destinationsFor = moveDestinations(engine);
+
+    expect(destinationsFor(engine.asPlayerOne().getCard(lowMover).id)).toEqual([secondYardId]);
+    expect(destinationsFor(engine.asPlayerOne().getCard(highMover).id)).toEqual([]);
+  });
+
+  it("keeps paid moves between different locations in both directions", () => {
+    const climber = createMockCharacter({ id: "paid-climber", name: "Paid Climber", cost: 2 });
+    const descender = createMockCharacter({
+      id: "paid-descender",
+      name: "Paid Descender",
+      cost: 2,
+    });
+    const richPort = createMockLocation({
+      id: "rich-port",
+      name: "Rich Port",
+      cost: 1,
+      willpower: 5,
+      lore: 2,
+      moveCost: 1,
+    });
+    const barePort = createMockLocation({
+      id: "bare-port",
+      name: "Bare Port",
+      cost: 1,
+      willpower: 5,
+      lore: 0,
+      moveCost: 1,
+    });
+    const engine = LorcanaMultiplayerTestEngine.createWithFixture({
+      play: [
+        richPort,
+        barePort,
+        { card: climber, isDrying: false, atLocation: barePort },
+        { card: descender, isDrying: false, atLocation: richPort },
+      ],
+      inkwell: 3,
+      deck: 1,
+    });
+    const richPortId = engine.asPlayerOne().getCard(richPort).id;
+    const barePortId = engine.asPlayerOne().getCard(barePort).id;
+    expect(richPortId < barePortId).toBe(true);
+    const destinationsFor = moveDestinations(engine);
+
+    // Paid moves are bounded by ink, so the free-move order does not apply to them.
+    expect(destinationsFor(engine.asPlayerOne().getCard(climber).id)).toEqual([richPortId]);
+    expect(destinationsFor(engine.asPlayerOne().getCard(descender).id)).toEqual([barePortId]);
   });
 
   it("resolves the current server actor from pending effects before priority", () => {
