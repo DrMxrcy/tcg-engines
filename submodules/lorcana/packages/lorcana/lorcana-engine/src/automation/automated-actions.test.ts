@@ -4453,6 +4453,148 @@ describe("automated actions", () => {
     expect(engine.asPlayerTwo().getCardZone(ineligible)).toBe("play");
   });
 
+  describe("ordered target permutations past the search cap", () => {
+    // "Put 3 of the opposing characters on the bottom in any order" over five
+    // candidates: ten combinations of six orderings each, past the cap of 16.
+    // The validator accepts only the LAST combination, so a planner that fills
+    // its cap with orderings of the first combinations has no valid answer.
+    function createOrderedBottomFixture() {
+      const source = createMockActionCard({
+        id: "ordered-cap-source",
+        name: "Ordered Cap Source",
+        cost: 5,
+        text: "Put 3 chosen opposing characters on the bottom of their players' decks in any order.",
+        abilities: [],
+      });
+      const targets = ["a", "b", "c", "d", "e"].map((letter) =>
+        createMockCharacter({
+          id: `ordered-cap-target-${letter}`,
+          name: `Ordered Cap Target ${letter}`,
+          cost: 2,
+          strength: 2,
+          willpower: 3,
+        }),
+      );
+      const engine = LorcanaMultiplayerTestEngine.createWithFixture(
+        { hand: [source], deck: 1 },
+        { play: targets.map((card) => ({ card, isDrying: false })), deck: 1 },
+      );
+      const sourceId = engine.asPlayerOne().getCard(source).id as CardInstanceId;
+      const targetIds = targets.map(
+        (card) => engine.asPlayerTwo().getCard(card).id as CardInstanceId,
+      );
+
+      loadMutatedState(engine, (state) => {
+        state.ctx.priority.holder = PLAYER_ONE;
+        state.G.pendingEffects = [
+          {
+            id: "pending:ordered-cap:1",
+            type: "action-effect",
+            kind: "target-selection",
+            sourceId,
+            sourceCardId: sourceId,
+            controllerId: PLAYER_ONE,
+            chooserId: PLAYER_TWO,
+            cardPlayed: getCardPlayedPayload({
+              playerId: PLAYER_ONE,
+              cardId: sourceId,
+              cardType: "action",
+            }),
+            effect: {
+              type: "put-on-bottom",
+              ordering: "player-choice",
+              orderBy: "owner",
+              target: {
+                selector: "chosen",
+                count: 3,
+                owner: "opponent",
+                zones: ["play"],
+                cardTypes: ["character"],
+              },
+            } satisfies Effect,
+            resolutionInput: {},
+            selectionContext: {
+              origin: "pending-effect",
+              requestId: "pending:ordered-cap:1",
+              kind: "target-selection",
+              sourceCardId: sourceId,
+              chooserId: PLAYER_TWO,
+              currentSelection: {},
+              submitField: "targets",
+              targetDsl: [],
+              cardCandidateIds: targetIds,
+              playerCandidateIds: [],
+              allowedZones: ["play"],
+              minSelections: 3,
+              maxSelections: 3,
+              ordered: true,
+              autoRejected: false,
+            },
+          } satisfies PendingActionEffect,
+        ];
+        setPendingActionChoice(state, "pending:ordered-cap:1", PLAYER_TWO);
+      });
+
+      const enumerate = (validCombination: readonly string[]) =>
+        enumerateAutomatedActionsWithAdapter({
+          actorId: PLAYER_TWO,
+          availableMoveIds: ["resolveEffect"],
+          board: engine.asPlayerTwo().getBoard(),
+          concede: () => createFailureResult("Concede should not be used", "UNEXPECTED_CONCEDE"),
+          createErrorResult: createFailureResult,
+          createNoopResult: createSuccessResult,
+          executeCandidate: () => createFailureResult("Execution should not be used", "UNEXPECTED"),
+          getDefinitionByInstanceId: (cardId: string) => getDefinitionByInstanceId(engine, cardId),
+          passTurn: () => createFailureResult("Pass should not be used", "UNEXPECTED_PASS"),
+          previewChallenge: () => null,
+          state: engine.asServer().getState() as LorcanaMatchState,
+          staticResources: engine.asServer().staticResources,
+          validateCandidate: (_actorId, candidate) => {
+            const targets = [...("targets" in candidate ? (candidate.targets ?? []) : [])]
+              .map(String)
+              .sort();
+            const accepted = [...validCombination].sort();
+            return targets.length === accepted.length &&
+              targets.every((target, index) => target === accepted[index])
+              ? { valid: true }
+              : { valid: false, reason: "not the accepted combination", code: "TEST_REJECT" };
+          },
+        });
+
+      return { enumerate, targetIds };
+    }
+
+    it("tries later target combinations when every ordering of the first ones is invalid", () => {
+      const { enumerate, targetIds } = createOrderedBottomFixture();
+      const lastCombination = targetIds.slice(2);
+
+      const result = enumerate(lastCombination);
+      const effectCandidates = result.candidates.filter(
+        (candidate) => candidate.family === "resolveEffect",
+      );
+
+      expect(effectCandidates.length).toBeGreaterThan(0);
+      for (const candidate of effectCandidates) {
+        expect([...(candidate.targets ?? [])].sort()).toEqual([...lastCombination].sort());
+      }
+    });
+
+    it("reports the real ordering count in the overflow diagnostic, not cap + 1", () => {
+      const { enumerate, targetIds } = createOrderedBottomFixture();
+
+      const result = enumerate(targetIds.slice(2));
+      const overflow = result.diagnostics.filter(
+        (diagnostic) =>
+          diagnostic.kind === "overflow-skip" &&
+          diagnostic.reason.includes("Ordered target permutations"),
+      );
+
+      expect(overflow).toHaveLength(1);
+      // 10 combinations x 3! orderings.
+      expect(overflow[0]).toMatchObject({ cap: 16, actual: 60 });
+    });
+  });
+
   it("resolves name-card prompts without conceding", () => {
     const source = createMockCharacter({
       id: "stuck-name-source",
