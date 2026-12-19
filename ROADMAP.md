@@ -1,8 +1,8 @@
 # 🗺️ Roadmap: tcg-engines (illumineer.ink engine work)
 
 ## 💡 Idea Incubator
+- (was #129) Lorcana: expose start/end-of-turn trigger kinds and locations as move/quest subjects in the public ability types ([archived plan](.roadmap/archive/129-lorcana-expose-start-end-of-turn-trigger-kinds-and-locations-as-move-quest-subjects-in-the-public-ability-types.md))
 - Replay public game logs through the engine to check rules conformance ([notes](.roadmap/notes/2026-12-19-replay-public-game-logs-through-the-engine-as-a-rules-regression-corpus.md))
-- Bot: information-set MCTS with determinization as an optional stronger policy for headless games and hints ([notes](.roadmap/notes/2026-12-19-bot-information-set-mcts-with-determinization-as-an-optional-stronger-policy-for-headless-games-and-hints.md))
 - Engine-owned session interface for the app: awaiting / view-for-seat / enumerate legal moves / submit / result, so the client stays thin (idea from bjorvack/lorcana-web) ([notes](.roadmap/notes/2026-12-19-engine-owned-session-interface-for-the-app-awaiting-view-for-seat-enumerate-legal-moves-submit-result-so-the-client.md))
 - Bot: cap free location moves per character per turn ([notes](.roadmap/notes/2026-12-17-bot-cap-free-location-moves-per-character-per-turn.md))
 - Lorcana rules: does "Vaiana - Adventurer of Land and Sea" (P2-026 EN, own printing) count as "Moana" for name effects and the 4-copy limit? ([notes](.roadmap/notes/2026-12-03-lorcana-rules-does-vaiana-adventurer-of-land-and-sea-p2-026-en-own-printing-count-as-moana-for-name-effects-and-the-4.md))
@@ -24,6 +24,7 @@
 ### [x] v0.2.0 — 100% · 6 items · shipped 2026-12-19 ([history](CHANGELOG.internal.md))
 
 ### [ ] v0.3.0 — 0%
+- [ ] **#124 Lorcana: deck format definitions omit Hyperia City (set 14) and the current Core ban list** `bug` — 0% ([plan](.roadmap/plans/124-lorcana-deck-format-definitions-omit-hyperia-city-set-14-and-the-current-core-ban-list.md))
 - [ ] **#75 Test the engine paths the app depends on that no suite runs (save/restore 2%, replay 5%, view filter 0%) and the 678 card files without active tests** `chore` — 0% ([plan](.roadmap/plans/075-test-the-engine-paths-the-app-depends-on-that-no-suite-runs-save-restore-2-replay-5-view-filter-0-and-the-678-card.md))
 - [ ] **#102 Lorcana: no test covers per-player gain-lore replacement or that a blocked player does not consume it; base-0 gain-lore now returns before the replacement runs** `bug` — 0% ([plan](.roadmap/plans/102-lorcana-no-test-covers-per-player-gain-lore-replacement-or-that-a-blocked-player-does-not-consume-it-base-0-gain-lore.md))
 - [ ] **#103 Lorcana: Hades - Dark Usurper format test uses a stub lookup and the lore-win guard test asserts nothing; public inkwell reveal still logs as a look** `bug` — 0% ([plan](.roadmap/plans/103-lorcana-hades-dark-usurper-format-test-uses-a-stub-lookup-and-the-lore-win-guard-test-asserts-nothing-public-inkwell.md))
@@ -42,17 +43,18 @@
 - [ ] **#116 Lorcana: refresh CR rule citations in engine comments and tests to 2.3.0** `chore` — 0% ([plan](.roadmap/plans/116-lorcana-refresh-cr-rule-citations-in-engine-comments-and-tests-to-2-3-0.md))
 - [ ] **#122 Lorcana: the bot can still loop a character between two different free locations to the action limit (BUG-73 gap)** `bug` — 0% ([plan](.roadmap/plans/122-lorcana-the-bot-can-still-loop-a-character-between-two-different-free-locations-to-the-action-limit-bug-73-gap.md))
 - [ ] **#123 Promo: Oswald - Unpredictable Rabbit** `feature` — 0% ([plan](.roadmap/plans/123-promo-oswald-unpredictable-rabbit.md))
-- [ ] **#124 Lorcana: deck format definitions omit Hyperia City (set 14) and the current Core ban list** `bug` — 0% ([plan](.roadmap/plans/124-lorcana-deck-format-definitions-omit-hyperia-city-set-14-and-the-current-core-ban-list.md))
 - [ ] **#125 Lorcana: diff engine card text and names against Lorcast and LorcanaJSON** `chore` — 0% ([plan](.roadmap/plans/125-lorcana-diff-engine-card-text-and-names-against-lorcast-and-lorcanajson.md))
 - [ ] **#126 Cross-check engine rulings against a second independent engine's documented assumptions** `chore` — 0% ([plan](.roadmap/plans/126-cross-check-engine-rulings-against-a-second-independent-engine-s-documented-assumptions.md))
 - [ ] **#127 Move Hades - Dark Usurper out of folder 015 / set15 before the real Set 15 (Into the Inkdark, 2027-02-12) lands** `chore` — 0% ([plan](.roadmap/plans/127-move-hades-dark-usurper-out-of-folder-015-set15-before-the-real-set-15-into-the-inkdark-2027-02-12-lands.md))
 
-### [ ] v0.4.0 — 0%
+### [ ] v0.4.0 — 4%
 - [ ] **#117 Lorcana: game telemetry records lore and ink after each own turn and the turn lore reaches 20** `feature` — 0% ([plan](.roadmap/plans/117-lorcana-game-telemetry-records-lore-and-ink-after-each-own-turn-and-the-turn-lore-reaches-20.md))
 - [ ] **#118 Lorcana: game telemetry records which card removed which (banish, challenge, forced discard)** `feature` — 0% ([plan](.roadmap/plans/118-lorcana-game-telemetry-records-which-card-removed-which-banish-challenge-forced-discard.md))
 - [ ] **#119 Lorcana: optional mulligan callback for headless games, and export the opening plan** `feature` — 0% ([plan](.roadmap/plans/119-lorcana-optional-mulligan-callback-for-headless-games-and-export-the-opening-plan.md))
 - [ ] **#120 Lorcana: export the bot's per-card role tags** `feature` — 0% ([plan](.roadmap/plans/120-lorcana-export-the-bot-s-per-card-role-tags.md))
 - [ ] **#121 Lorcana: check engine behavior against LorcanaJSON card clarifications** `chore` — 0% ([plan](.roadmap/plans/121-lorcana-check-engine-behavior-against-lorcanajson-card-clarifications.md))
+- [ ] **#128 Bot: information-set MCTS with determinization as an optional stronger policy for headless games and hints** `feature` — 0% ([plan](.roadmap/plans/128-bot-information-set-mcts-with-determinization-as-an-optional-stronger-policy-for-headless-games-and-hints.md))
+- [ ] **#130 Lorcana: verify the most-played current-format cards with unverified abilities, top 25 then next 25, in play-rate order** `chore` — 25% (+1 waiting) ([plan](.roadmap/plans/130-lorcana-verify-the-most-played-current-format-cards-with-unverified-abilities-top-25-then-next-25-in-play-rate-order.md))
 
 ### [ ] v1.0.0 — 0%
 - [ ] **#89 Follow-up: Track upstream intake of #236, #237 and #238 so the app can return its pin to an upstream commit — remaining steps** `chore` — 0% (+1 waiting) ([plan](.roadmap/plans/089-follow-up-track-upstream-intake-of-236-237-and-238-so-the-app-can-return-its-pin-to-an-upstream-commit-remaining-steps.md))

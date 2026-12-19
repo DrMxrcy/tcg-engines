@@ -14,9 +14,11 @@ _Full work log — every item, including internal/dev work. The curated public c
 - (pending) Headless telemetry records, for each banish, challenge or forced discard, the acting card and the target, with owners.
 - (pending) Headless games accept an optional mulligan callback; the bot's opening plan per ink pair is exported.
 - (pending) The bot's per-card roles (removal, sweeper, must-answer threat, evasive threat, synergy anchor) are exported.
+- (pending) Bot: information-set MCTS with determinization as an optional stronger policy for headless games and hints
 
 ### ⚡ Improved
 - (pending) Each official card clarification in LorcanaJSON is checked against the engine; mismatches become bugs.
+- (pending) App handoff 2 ask 3. Input: the app's ranked list (pending). Per card verdict: verified / inconclusive / no model; every fix ships with a card test.
 
 ## v0.3.0 — (in progress)
 
@@ -45,7 +47,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 - (pending) Pins the October 2026 Hyperia City release-note rulings the engine has no test for.
 - (pending) Engine comments cite CR 2.3.0 numbering (6.7.6 active-first, 6.7.8.1 played-during-resolution).
 - (pending) Every engine card is compared with two card-data sources; text, name and stat mismatches are listed and routed.
-- (pending) Rules interpretations from an independent engine are compared with ours; disagreements become settled rulings or bugs.
+- (pending) App handoff 2 ask 6 confirms this target (funkmetalbass/lorcana-deck_design, run.py manifest, Sets 1-14). The repo has no licence: read it for ideas only, copy no code or text.
 - (pending) Hades sits in placeholder folder 015 with set id set15; the real Set 15 needs both. Move it to a promo folder and set id, keep its three printing ids, aux kv, printing metadata and identity-registry entries, and keep it illegal in every format.
 
 ## v0.2.0 — 2026-12-19
