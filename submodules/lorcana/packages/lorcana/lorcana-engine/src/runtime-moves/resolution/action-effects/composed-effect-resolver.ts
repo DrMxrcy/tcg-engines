@@ -4030,6 +4030,13 @@ export function resolveActionEffect(
   resolutionInput: ActionResolutionInput,
   options?: ActionEffectResolutionOptions,
 ): ActionResolutionResult {
+  // Once the game has ended in this move (a "you win the game" step), nothing
+  // else resolves: later sequence steps, branches and bag items must not
+  // change the final state. `status` is the live match status; the snapshot's
+  // `gameEnded` flag only shows a game that ended before the move started.
+  if (ctx.framework.state.gameEnded || ctx.framework.state.status?.gameEnded) {
+    return RESOLVED_ACTION_EFFECT;
+  }
   ctx = scopeResolutionToOpponent(ctx, cardPlayed, resolutionInput);
   resolutionInput.eventSnapshot ??= {};
   const effectiveResolutionInput = resolutionInput;

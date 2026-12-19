@@ -1,6 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import type { CharacterCard } from "@tcg/lorcana-types";
 import { LORCANA_FORMATS, validateDeckForFormat } from "@tcg/lorcana-types";
+import { bestDeckAwareLoreRaceAutomatedActionStrategy } from "@tcg/lorcana-engine";
 import { LorcanaMultiplayerTestEngine, PLAYER_ONE } from "@tcg/lorcana-engine/testing";
 // The deck validator's real lookup (the server adapter depends on this package,
 // so it is imported by path rather than as a dependency).
@@ -184,6 +185,23 @@ describe("Hades - Dark Usurper (C3 #28a, #28b, #29)", () => {
         expect(testEngine.getAuthoritativeState().ctx.status.gameEnded === true).toBe(wins);
         expect(inkwellExerted(testEngine)).toEqual([false, false, false, false, false]);
       }
+    });
+
+    it("a fair bot cannot look at its face-down inkwell (CR 7.5.4), so it declines", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        { play: [{ card: hades }], inkwell: [...fiveTitans], deck: 5 },
+        { deck: 5 },
+      );
+      expect(testEngine.asPlayerOne().quest(hades)).toBeSuccessfulCommand();
+
+      const result = testEngine
+        .asServer()
+        .takeAutomatedActionForCurrentActor({
+          strategy: bestDeckAwareLoreRaceAutomatedActionStrategy,
+        });
+
+      expect(result.selectedCandidate).toMatchObject({ resolveOptional: false });
+      expect(testEngine.getAuthoritativeState().ctx.status.gameEnded).not.toBe(true);
     });
   });
 });
