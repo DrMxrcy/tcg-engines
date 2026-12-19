@@ -4297,7 +4297,14 @@ describe("automated actions", () => {
   describe("ordered target permutations past the search cap", () => {
     // "Put 3 chosen opposing characters on the bottom in any order" over five
     // candidates: ten combinations of six orderings each, past the cap of 16.
-    function createOrderedBottomFixture(options: { optional: boolean; candidates?: number }) {
+    function createOrderedBottomFixture(options: {
+      optional: boolean;
+      candidates?: number;
+      ordered?: boolean;
+      minSelections?: number;
+      maxSelections?: number;
+    }) {
+      const ordered = options.ordered ?? true;
       const source = createMockActionCard({
         id: "ordered-cap-source",
         name: "Ordered Cap Source",
@@ -4326,7 +4333,7 @@ describe("automated actions", () => {
       const actorId = options.optional ? PLAYER_ONE : PLAYER_TWO;
       const putOnBottom = {
         type: "put-on-bottom",
-        ordering: "player-choice",
+        ...(ordered ? { ordering: "player-choice" as const } : {}),
         orderBy: "owner",
         target: {
           selector: "chosen",
@@ -4372,9 +4379,9 @@ describe("automated actions", () => {
                     cardCandidateIds: targetIds,
                     playerCandidateIds: [],
                     allowedZones: ["play"],
-                    minSelections: 3,
-                    maxSelections: 3,
-                    ordered: true,
+                    minSelections: options.minSelections ?? 3,
+                    maxSelections: options.maxSelections ?? 3,
+                    ordered,
                     autoRejected: false,
                   },
                 }),
@@ -4491,18 +4498,70 @@ describe("automated actions", () => {
         );
       };
 
-      // Eight candidates: 56 combinations, capped to 16 before ordering, so the
-      // 16 x 3! orderings counted are a lower bound of the real 56 x 3!.
-      const capped = orderedOverflow(8);
+      // Eight candidates, choose 1 to 8: 255 combinations, cut to the budget of
+      // C(8, 4) = 70 before ordering, so the orderings counted are a lower bound.
+      const { enumerate: enumerateRange } = createOrderedBottomFixture({
+        optional: false,
+        candidates: 8,
+        minSelections: 1,
+        maxSelections: 8,
+      });
+      const capped = enumerateRange().diagnostics.filter(
+        (diagnostic) =>
+          diagnostic.kind === "overflow-skip" &&
+          diagnostic.reason.includes("Ordered target permutations"),
+      );
       expect(capped).toHaveLength(1);
-      expect(capped[0]).toMatchObject({ cap: 16, actual: 96 });
+      expect(capped[0]).toMatchObject({ cap: 70 });
       expect(capped[0]!.reason).toContain("(count is a lower bound)");
+
+      // Eight candidates, choose 3: all 56 combinations are kept, so 56 x 3! is exact.
+      const allKept = orderedOverflow(8);
+      expect(allKept).toHaveLength(1);
+      expect(allKept[0]).toMatchObject({ cap: 56, actual: 336 });
+      expect(allKept[0]!.reason).not.toContain("lower bound");
 
       // Five candidates: all 10 combinations are kept, so 60 is exact.
       const exact = orderedOverflow(5);
       expect(exact).toHaveLength(1);
       expect(exact[0]).toMatchObject({ cap: 16, actual: 60 });
       expect(exact[0]!.reason).not.toContain("lower bound");
+    });
+
+    describe("target combinations past the per-family cap", () => {
+      // Six candidates, choose 3: 20 combinations, past the per-family cap of 16.
+      // The validator accepts only the last combination, so a planner that cuts the
+      // combinations to the cap before validating has no valid answer.
+      const combinationOf = (targets: readonly string[]) => [...targets].sort().join(",");
+
+      for (const ordered of [false, true]) {
+        it(`reaches a combination past the cap (${ordered ? "ordered" : "unordered"})`, () => {
+          const { enumerate, targetIds, validated } = createOrderedBottomFixture({
+            optional: false,
+            candidates: 6,
+            ordered,
+          });
+          const lastCombination = targetIds.slice(3);
+
+          const result = enumerate(lastCombination);
+          const effectCandidates = result.candidates.filter(
+            (candidate) => candidate.family === "resolveEffect",
+          );
+
+          expect(effectCandidates.length).toBeGreaterThan(0);
+          for (const candidate of effectCandidates) {
+            expect([...(candidate.targets ?? [])].sort()).toEqual([...lastCombination].sort());
+          }
+
+          // Each of the 20 combinations is validated once (one ordering each when
+          // ordered), and the accepted one comes after the first 16.
+          expect(validated).toHaveLength(20);
+          expect(new Set(validated.map(combinationOf)).size).toBe(20);
+          expect(
+            validated.map(combinationOf).indexOf(combinationOf(lastCombination)),
+          ).toBeGreaterThanOrEqual(16);
+        });
+      }
     });
   });
 
