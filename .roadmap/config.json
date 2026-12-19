@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "0.3.0",
-  "nextId": 139,
+  "nextId": 141,
   "items": [
     {
       "id": 1,
@@ -1244,6 +1244,22 @@
       "type": "bug",
       "version": "0.4.0",
       "file": "plans/138-lorcana-four-card-definitions-drop-a-printed-cost-count-or-condition-cinderella-the-right-one-raya-fierce-protector-chi.md"
+    },
+    {
+      "id": 139,
+      "slug": "lorcana-a-classification-gained-from-a-static-ability-is-ignored-by-other-static-abilities-chief-bogo-calling-the-shots",
+      "title": "Lorcana: a classification gained from a static ability is ignored by other static abilities (Chief Bogo - Calling the Shots DEPUTIZE + Judy Hopps - Lead Detective)",
+      "type": "bug",
+      "version": "0.4.0",
+      "file": "plans/139-lorcana-a-classification-gained-from-a-static-ability-is-ignored-by-other-static-abilities-chief-bogo-calling-the-shots.md"
+    },
+    {
+      "id": 140,
+      "slug": "lorcana-hana-s-inkcaster-uses-a-flat-amount-2-where-the-card-prints-up-to-2",
+      "title": "Lorcana: Hana's Inkcaster uses a flat amount 2 where the card prints \"up to 2\"",
+      "type": "bug",
+      "version": "0.4.0",
+      "file": "plans/140-lorcana-hana-s-inkcaster-uses-a-flat-amount-2-where-the-card-prints-up-to-2.md"
     }
   ],
   "settings": {

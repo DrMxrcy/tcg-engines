@@ -22,6 +22,8 @@ _Full work log — every item, including internal/dev work. The curated public c
 - (pending) Lorcana: a lethal Shift through a play-card effect loses its own play trigger, and damaged/exerted play observers miss a lethal entrant
 - (pending) Lorcana: Under the Sea "in any order" never lets the card's owner order the cards put on the bottom (CR 7.2.3)
 - (pending) Lorcana: four card definitions drop a printed cost, count or condition (Cinderella - The Right One, Raya - Fierce Protector, Chi-Fu - Imperial Advisor, Brom Bones - Burly Bully)
+- (pending) Lorcana: a classification gained from a static ability is ignored by other static abilities (Chief Bogo - Calling the Shots DEPUTIZE + Judy Hopps - Lead Detective)
+- (pending) Lorcana: Hana's Inkcaster uses a flat amount 2 where the card prints "up to 2"
 
 ### ⚡ Improved
 - (pending) Each official card clarification in LorcanaJSON is checked against the engine; mismatches become bugs.
