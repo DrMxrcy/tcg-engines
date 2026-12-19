@@ -5,7 +5,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 ## v0.2.0 — (in progress)
 
 ### ✨ New
-- (pending) From the CHORE-26 / FEAT-25 promo audit (dlpromos.ink 2026-12-04). Not reprints: need rules text from an official source before any card script.
+- From the CHORE-26 / FEAT-25 promo audit (dlpromos.ink 2026-12-04). Not reprints: need rules text from an official source before any card script.
 
 ### 🐛 Fixed
 - (pending) Lorcana: the planner fills its permutation cap with orderings of the first target combination, so later combinations are never tried
