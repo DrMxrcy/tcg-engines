@@ -57,9 +57,9 @@ describe("Hades - Dark Usurper (C3 #28a, #28b, #29)", () => {
 
   it("resolves all three printings to this one definition", () => {
     const printingIds = [
-      "set15-c3-028a-challenge",
-      "set15-c3-028b-challenge",
-      "set15-c3-029-challenge",
+      "promo-c3-028a-challenge",
+      "promo-c3-028b-challenge",
+      "promo-c3-029-challenge",
     ];
     expect(hades.printings.map((printing) => printing.id)).toEqual(printingIds);
     expect(hades.printings.map((printing) => printing.collectorNumber)).toEqual([
@@ -79,6 +79,16 @@ describe("Hades - Dark Usurper (C3 #28a, #28b, #29)", () => {
         shortId: hades.id,
         canonicalId: hades.canonicalId,
       });
+    }
+  });
+
+  it("is filed as a promo, outside every set folder and set id", () => {
+    const metadata = printingMetadata as Record<string, { set?: string }>;
+    expect(hades.set).toBe("promo");
+    for (const printing of hades.printings) {
+      expect(printing.setCode).toBe("promo");
+      expect(printing.id.startsWith("promo-c3-")).toBe(true);
+      expect(metadata[printing.id]?.set).toBe("promo");
     }
   });
 
@@ -194,11 +204,9 @@ describe("Hades - Dark Usurper (C3 #28a, #28b, #29)", () => {
       );
       expect(testEngine.asPlayerOne().quest(hades)).toBeSuccessfulCommand();
 
-      const result = testEngine
-        .asServer()
-        .takeAutomatedActionForCurrentActor({
-          strategy: bestDeckAwareLoreRaceAutomatedActionStrategy,
-        });
+      const result = testEngine.asServer().takeAutomatedActionForCurrentActor({
+        strategy: bestDeckAwareLoreRaceAutomatedActionStrategy,
+      });
 
       expect(result.selectedCandidate).toMatchObject({ resolveOptional: false });
       expect(testEngine.getAuthoritativeState().ctx.status.gameEnded).not.toBe(true);

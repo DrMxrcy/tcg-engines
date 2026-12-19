@@ -35046,36 +35046,36 @@
       "cardNumber": 202
     }
   },
-  "set15-c3-028a-challenge": {
-    "printingId": "set15-c3-028a-challenge",
+  "promo-c3-028a-challenge": {
+    "printingId": "promo-c3-028a-challenge",
     "canonicalId": "ci_hDu",
     "shortId": "hDu",
     "status": "active",
     "firstSeen": {
       "source": "cards.aux.printing-metadata.json",
-      "set": "set15",
+      "set": "promo",
       "cardNumber": 28
     }
   },
-  "set15-c3-028b-challenge": {
-    "printingId": "set15-c3-028b-challenge",
+  "promo-c3-028b-challenge": {
+    "printingId": "promo-c3-028b-challenge",
     "canonicalId": "ci_hDu",
     "shortId": "hDu",
     "status": "active",
     "firstSeen": {
       "source": "cards.aux.printing-metadata.json",
-      "set": "set15",
+      "set": "promo",
       "cardNumber": 28
     }
   },
-  "set15-c3-029-challenge": {
-    "printingId": "set15-c3-029-challenge",
+  "promo-c3-029-challenge": {
+    "printingId": "promo-c3-029-challenge",
     "canonicalId": "ci_hDu",
     "shortId": "hDu",
     "status": "active",
     "firstSeen": {
       "source": "cards.aux.printing-metadata.json",
-      "set": "set15",
+      "set": "promo",
       "cardNumber": 29
     }
   }
