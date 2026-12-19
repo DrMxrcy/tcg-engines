@@ -3,7 +3,7 @@ id: 124
 title: Lorcana: deck format definitions omit Hyperia City (set 14) and the current Core ban list
 type: bug
 version: 0.3.0
-status: planned
+status: done
 created: 2026-12-19
 ---
 
@@ -21,10 +21,15 @@ created: 2026-12-19
 
 ## ✅ Acceptance
 - **Passes when:** the repro steps above no longer reproduce the symptom
+  > accepted: 2026-12-19 set 14 deck validates Core + Infinity; 4x My Adventure Book rejected in Core (BANNED_CARD), legal in Infinity; verifier CONFIRMED vs official pages
 - **Passes when:** the regression test fails on the old code and passes on the fix
+  > accepted: 2026-12-19 old code 4 fail / fix 47 pass
 - **Fails if:** historical snapshot formats change; a card from an unreleased or Illumineer's Quest set becomes legal; the app's deck tagging for old queue data shifts (hand the app the change list).
 
 ## 🛠️ Checklist
-- [ ] Step 1: Write a reproduction test
-- [ ] Step 2: Apply the fix
-- [ ] Step 3: Verify suite is green
+- [x] Step 1: Write a reproduction test
+  > evidence: validate-deck.test.ts new tests on old validate-deck.ts: 43 pass 4 fail (set-14 deck not Infinity/Core legal; My Adventure Book not banned in Core; ban lists differ) (2026-12-19)
+- [x] Step 2: Apply the fix
+  > evidence: fix edd322b2e (stack 089b81203): Core allowedSets FAB/WIW/WSP/WUN/013/014, Core bans [ph9]; Infinity + 014, bans [LsX]; 47 pass 0 fail; snapshot formats pinned unchanged (2026-12-19)
+- [x] Step 3: Verify suite is green
+  > evidence: stack 089b81203: check-types 3 pkgs 0; engine 1571 pass 1 fail, cards 11027 pass 7 fail, 0 new; fuzz 60/60 GATE PASS; Sonnet verifier CONFIRMED. App change list: set-14 cards Core+Infinity legal by set code; My Adventure Book makes a deck Core-illegal; Core no longer lists Hiram/Fortisphere bans (their sets are outside Core anyway) (2026-12-19)
