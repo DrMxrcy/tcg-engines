@@ -91,9 +91,42 @@ describe("win-game through the runtime", () => {
     const ids = g.getCardInstanceIdsInZone("inkwell", PLAYER_ONE);
     const windows = g.getAuthoritativeState().ctx.zones.reveals.active;
 
-    expect(
-      windows.some((w) => w.visibleTo === "all" && ids.every((id) => w.cardIDs.includes(id))),
-    ).toBe(true);
+    const window = windows.find(
+      (w) => w.visibleTo === "all" && ids.every((id) => w.cardIDs.includes(id)),
+    );
+    expect(window).toBeDefined();
+    // The public reveal is stateID-scoped, so it closes after the effect.
+    expect(typeof window?.expiresAtStateID).toBe("number");
+  });
+
+  it("keeps the first win when two win effects resolve in one move", () => {
+    const doubleWinner = createMockCharacter({
+      id: "win-game-double",
+      name: "Double Winner",
+      cost: 1,
+      abilities: [
+        {
+          type: "triggered",
+          trigger: { event: "quest", on: "SELF", timing: "whenever" },
+          effect: { type: "sequence", steps: [{ type: "win-game" }, { type: "win-game" }] },
+        },
+      ],
+    });
+    const g = LorcanaMultiplayerTestEngine.createWithFixture(
+      { play: [{ card: doubleWinner }], deck: 3 },
+      { deck: 3 },
+    );
+    g.asPlayerOne().quest(doubleWinner);
+    const pending = g.asPlayerOne().getBagEffects();
+    if (pending.length > 0) {
+      expect(g.asPlayerOne().resolvePendingByCard(doubleWinner)).toBeSuccessfulCommand();
+    }
+
+    expect(g.getAuthoritativeState().ctx.status).toMatchObject({
+      gameEnded: true,
+      winner: PLAYER_ONE,
+      reason: "Won by card effect (Double Winner)",
+    });
   });
 
   it("counts five copies of one Titan name once and exerts the inkwell instead", () => {
