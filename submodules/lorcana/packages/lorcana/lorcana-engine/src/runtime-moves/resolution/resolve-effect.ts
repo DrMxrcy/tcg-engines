@@ -1351,18 +1351,22 @@ export const resolveEffect: LorcanaMoveDefinition<"resolveEffect"> = {
           )
         : mergeActionResolutionInput(pendingEffect.resolutionInput, normalizedParams);
     if (didResolveTargetSelectionWithoutTargets) {
-      if (pendingEffect.kind === "discard-choice") {
-        // The flag lives on an input shared by every chooser of the same
-        // effect, so setting it would make later players of an each-player
-        // discard look as if they had already answered. Record only this
-        // chooser as done; the discard step skips them and still opens the
-        // chooser of everyone who has not answered.
+      const requestId = pendingEffect.selectionContext?.requestId ?? "";
+      if (pendingEffect.kind === "discard-choice" && requestId.startsWith("discard:")) {
+        // The discard step's own per-player chooser. The flag lives on an input
+        // shared by every chooser of the effect, so setting it would make later
+        // players of an each-player discard look as if they had answered.
+        // Record only the player whose discard this answered (request id
+        // `discard:<target player>:<card>`; the chooser is not the target for
+        // "chosen by you/opponent"); the discard step skips them and still
+        // opens the chooser of everyone who has not answered.
+        const answeredTargetPlayerId = requestId.split(":")[1] as PlayerId;
         resolutionInput.eventSnapshot = {
           ...resolutionInput.eventSnapshot,
           discardResolvedPlayerIds: [
             ...new Set([
               ...(resolutionInput.eventSnapshot?.discardResolvedPlayerIds ?? []),
-              pendingEffect.chooserId,
+              answeredTargetPlayerId,
             ]),
           ],
         };

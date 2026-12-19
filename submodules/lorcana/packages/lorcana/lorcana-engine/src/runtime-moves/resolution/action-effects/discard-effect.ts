@@ -24,6 +24,8 @@ type ResolvedDiscardEffectInput = {
   discardAll?: boolean;
   selectedTargets?: CardInstanceId[];
   variableSelection?: boolean;
+  /** A chooser's answer is already in the input (consumed by the first unresolved player). */
+  selectionSubmitted?: boolean;
 };
 
 type CardDefinitionLike = {
@@ -193,6 +195,10 @@ export function resolveDiscardEffect(
     resolutionInput.eventSnapshot.discardResolvedPlayerIds = [...resolvedPlayerIds];
   };
   let discardedAny = false;
+  const variableSelection = resolvedInput.variableSelection === true;
+  // Every player of a variable-amount ("any number") discard makes their own
+  // choice; an answer already submitted belongs to the first player not yet resolved.
+  let submittedAnswerAvailable = variableSelection && resolvedInput.selectionSubmitted === true;
 
   for (const targetPlayerId of targetPlayerIds) {
     if (resolvedPlayerIds.has(targetPlayerId as PlayerId)) {
@@ -249,11 +255,15 @@ export function resolveDiscardEffect(
           : targetPlayerId;
     const requiresExplicitSelectionByRules =
       sourceZone === "hand" && !discardAll && (effect.random !== true || effect.chosen === true);
+    const answeredVariableSelection = variableSelection && submittedAnswerAvailable;
+    if (variableSelection && requiresExplicitSelectionByRules) {
+      submittedAnswerAvailable = false;
+    }
     const requiresExplicitSelection =
       requiresExplicitSelectionByRules &&
-      (resolvedInput.variableSelection === true ||
-        actorId !== chooserId ||
-        selectedFromCandidates.length < effectiveAmount);
+      (variableSelection
+        ? !answeredVariableSelection
+        : actorId !== chooserId || selectedFromCandidates.length < effectiveAmount);
     if (requiresExplicitSelection) {
       const selectionAmount = Math.min(effectiveAmount, candidates.length);
       if (selectionAmount === 0) {
@@ -269,7 +279,8 @@ export function resolveDiscardEffect(
         kind: "discard-choice",
         sourceCardId: cardPlayed.cardId,
         chooserId: chooserId as PlayerId,
-        currentSelection: currentTargets.length > 0 ? { targets: [...currentTargets] } : {},
+        currentSelection:
+          currentTargets.length > 0 && !variableSelection ? { targets: [...currentTargets] } : {},
         submitField: "targets",
         targetDsl: [
           {
@@ -310,9 +321,11 @@ export function resolveDiscardEffect(
     const cardsToDiscard =
       effect.random === true && effect.chosen !== true
         ? pickRandomCards(ctx, candidates, effectiveAmount)
-        : selectedFromCandidates.length > 0
-          ? selectedFromCandidates.slice(0, effectiveAmount)
-          : candidates.slice(0, effectiveAmount);
+        : variableSelection && answeredVariableSelection
+          ? selectedFromCandidates
+          : selectedFromCandidates.length > 0
+            ? selectedFromCandidates.slice(0, effectiveAmount)
+            : candidates.slice(0, effectiveAmount);
 
     const triggerCandidatesByCardId = new Map<
       CardInstanceId,

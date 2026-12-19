@@ -3140,7 +3140,8 @@ const actionEffectResolvers: Record<SupportedActionEffectType, ActionEffectResol
         discardAmount,
         discardAll,
         selectedTargets,
-        variableSelection: countSelectedTargets && !selectionWasSubmitted,
+        variableSelection: countSelectedTargets,
+        selectionSubmitted: selectionWasSubmitted,
       },
       options,
     );
