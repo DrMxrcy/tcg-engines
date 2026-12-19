@@ -3,7 +3,7 @@ id: 113
 title: CR 2.3.0: regression tests for the Hyperia City rulings no test covers
 type: chore
 version: 0.3.0
-status: planned
+status: active
 created: 2026-12-19
 ---
 
@@ -37,19 +37,28 @@ created: 2026-12-19
 
 ## ✅ Acceptance
 - **Passes when:** each ruling listed above has a named test that asserts the ruled outcome, citing the release note or CR rule number in its name or comment.
+  > accepted: 2026-12-19 each listed ruling maps to a named test citing the release note / CR (verifier mapping table); 3 failing rulings fixed on routed branches f1-f3
 - **Passes when:** focused `bun test` on every touched file is green on the test box, `check-types` is clean, and the card and engine suites show no new failure against the baseline.
 - **Fails if:** a test is weakened or skipped to pass, or a failing ruling is fixed inside this item instead of a routed bug.
 
 ## 🚶 Step-by-Step Checklist
-- [ ] Step 1: Tests for rulings 1, 2, 3, 5, 12 (Ancestral Guitar, Port Authority, Nick Wilde x2, Rapunzel) -> target: submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/014
-- [ ] Step 2: Tests for rulings 4/14, 6, 7 (Manchas + Belle stacking, Clawhauser free play, Powerline order) -> target: submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/014
-- [ ] Step 3: Tests for rulings 9, 10, 13, 22 (Juanita, Merlin's Wand + Hunny Mages, Yama twice, Minnie decline both) -> target: submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/014
-- [ ] Step 4: Black Cauldron + Belle stack-to-discard test (CR 4.3.2) -> target: submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/007/characters/159-belle-apprentice-inventor.test.ts
-- [ ] Step 5: Thomas O'Malley active-first reveal order (CR 6.7.6.1) and CR 8.1.2 duration test -> target: submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/014/characters/152-thomas-omalley-savvy-vagabond.test.ts, submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/effects
+- [x] Step 1: Tests for rulings 1, 2, 3, 5, 12 (Ancestral Guitar, Port Authority, Nick Wilde x2, Rapunzel) -> target: submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/014
+  > evidence: test branch 25e1e32da (6de59de1c + C1 e33f3b06e + strengthening): Port Authority (034), Nick Wilde x2 (011, 014), Rapunzel (055, now asserts the trigger queued), all green upstream; Ancestral Guitar ruling 1 test stack-only (13ce1141a, needs the stack sing-cost fix) (2026-12-19)
+- [x] Step 2: Tests for rulings 4/14, 6, 7 (Manchas + Belle stacking, Clawhauser free play, Powerline order) -> target: submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/014
+  > evidence: Manchas (013) + Belle Exceptional Writer (090) stacking, Clawhauser positive case (015), Powerline + Never Gonna Let You Cry order (017); green (2026-12-19)
+- [x] Step 3: Tests for rulings 9, 10, 13, 22 (Juanita, Merlin's Wand + Hunny Mages, Yama twice, Minnie decline both) -> target: submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/014
+  > evidence: Juanita (060), Yama twice (107), Minnie decline both (155) green; Merlin's Wand + Hunny Mages test moved to fix branch f2 (2026-12-19)
+- [x] Step 4: Black Cauldron + Belle stack-to-discard test (CR 4.3.2) -> target: submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/007/characters/159-belle-apprentice-inventor.test.ts
+  > evidence: Black Cauldron + Belle stack to discard then Belle played (007/159) green (2026-12-19)
+- [x] Step 5: Thomas O'Malley active-first reveal order (CR 6.7.6.1) and CR 8.1.2 duration test -> target: submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/014/characters/152-thomas-omalley-savvy-vagabond.test.ts, submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/effects
+  > evidence: CR 8.1.2 non-stacking keyword-duration engine test (3 pass); Thomas O'Malley active-first test moved to fix branch f3 (2026-12-19)
 - [ ] Step 6: Full card and engine suites against the baseline -> target: test box
-- [ ] Step 7: Fix: Lorcana: a free play-card effect bypasses Clawhauser - Friendly Face's Everyone's Buddy play condition (hand and discard) -> target: TBD
-- [ ] Step 8: Fix: Lorcana: Merlin's Wand reveal cost does not count Hunny Mages as named Winnie the Pooh or Piglet -> target: TBD
-- [ ] Step 9: Fix: Lorcana: Thomas O'Malley - Savvy Vagabond Lucky Break resolves players in seat order, not active player first (CR 6.7.6.1) -> target: TBD
+- [x] Step 7: Fix: Lorcana: a free play-card effect bypasses Clawhauser - Friendly Face's Everyone's Buddy play condition (hand and discard) -> target: TBD
+  > evidence: fix/lorcana-clawhauser-free-play-condition b441a9ea5: shared findUnmetSelfPlayCondition (play-card validation, play-card effect, picker); 14 pass 3 fail -> 17 pass; verifier PARTIAL: scry/reveal play destination still skips the condition (routed as follow-up bug) (2026-12-19)
+- [x] Step 8: Fix: Lorcana: Merlin's Wand reveal cost does not count Hunny Mages as named Winnie the Pooh or Piglet -> target: TBD
+  > evidence: fix/lorcana-merlins-wand-named-hunny-mages a56ccd284: reveal-cost name groups via getCardNameVariants, that-name from the revealed card with fewest names; 15 pass 4 fail -> 19 pass; verifier CONFIRMED (2026-12-19)
+- [x] Step 9: Fix: Lorcana: Thomas O'Malley - Savvy Vagabond Lucky Break resolves players in seat order, not active player first (CR 6.7.6.1) -> target: TBD
+  > evidence: fix/lorcana-thomas-omalley-active-first 0bcc9dcaf: resolvePlayersActiveFirst (byte-identical to stack BUG-95 helper); 9 pass 1 fail -> 10 pass; verifier CONFIRMED (2026-12-19)
 
 ## 📚 Sources
 - Sources: CR 2.3.0, effective 2026-10-16 (https://files.disneylorcana.com/CRUpdate_EN_Oct-2026.pdf, text in .claude/skills/lorcana-research/references/comprehensive-rules-2.3.0.txt); Hyperia City Set Release Notes, 2026-10-19 (https://disneylorcana.com/en/news/2026/10/disney-lorcana-tcg-set-release-notes-hyperia-city/). Research of 2026-12-19 read ink/app at 5b8b5bed3 (read-only scouts, no suites run).
