@@ -2,7 +2,7 @@
 // The app rebuilds a game in flight after a restart (and for a practice "retry" or a review
 // counterfactual) by restoring its newest checkpoint and re-dispatching the stored moves after
 // it on the engine the new build carries. Since BUG-95/BUG-100, each-player effects act active
-// player first (CR 6.7.5), so effects that draw randomness per player draw it in a different
+// player first (CR 6.7.6), so effects that draw randomness per player draw it in a different
 // order when the active player is not first in seat order. The moves and resulting zones below
 // were recorded on upstream 6de59de1c (before the change); the tests replay them here.
 import { describe, expect, it } from "bun:test";

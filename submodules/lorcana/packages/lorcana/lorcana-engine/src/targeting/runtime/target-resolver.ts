@@ -1489,7 +1489,7 @@ export function resolvePlayerTargets(
   const selector = descriptor.selector ?? "you";
   const controllerId = queryContext?.controllerId ?? cardPlayed.playerId;
   const opponents = ctx.framework.state.playerIds.filter((playerId) => playerId !== controllerId);
-  // CR 6.7.5: when several players act on one effect, the active player goes first,
+  // CR 6.7.6: when several players act on one effect, the active player goes first,
   // then the others in turn order.
   const playersFromActive = resolvePlayersActiveFirst(ctx);
 

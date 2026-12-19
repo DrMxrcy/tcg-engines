@@ -111,7 +111,7 @@ describe("Friar Tuck - Priest of Nottingham", () => {
     expect(testEngine.asPlayerTwo()).toHaveZoneCounts({ hand: 0, discard: 1 });
   });
 
-  // CR 6.7.5: the active player performs their part first, then the others in turn order.
+  // CR 6.7.6: the active player performs their part first, then the others in turn order.
   it("asks the active player to discard first when player two plays it", () => {
     const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
       {

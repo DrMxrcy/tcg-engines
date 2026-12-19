@@ -1505,7 +1505,7 @@ export const resolveBag: LorcanaMoveDefinition<"resolveBag"> = {
 
   available: (ctx) => {
     // Block bag resolution while a pending effect (e.g., target selection from a played action card)
-    // is awaiting resolution. Rule 6.7.7: effects of a card played during resolution must fully
+    // is awaiting resolution. CR 6.7.8.1: effects of a card played during resolution must fully
     // resolve before other bag triggers can be resolved.
     if (ctx.framework.state.priority.pendingChoice || (ctx.G.pendingEffects?.length ?? 0) > 0) {
       return false;

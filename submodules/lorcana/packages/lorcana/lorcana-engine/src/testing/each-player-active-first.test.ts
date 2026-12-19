@@ -1,4 +1,4 @@
-// CR 6.7.5: when a resolving effect has several players act at once, the active player
+// CR 6.7.6: when a resolving effect has several players act at once, the active player
 // performs their part first, then the others in turn order. Triggers queued by each
 // player's part therefore reach the bag active player first.
 import { describe, expect, it } from "bun:test";
@@ -78,7 +78,7 @@ function bagControllersWhenPlayerTwoActs(
     .map((entry) => entry.controllerId);
 }
 
-describe("each-player effects act active player first (CR 6.7.5)", () => {
+describe("each-player effects act active player first (CR 6.7.6)", () => {
   for (const [label, effect, event, extras] of [
     ["draw", { type: "draw", amount: 1, target: "EACH_PLAYER" }, "draw", {}],
     ["gain-lore", { type: "gain-lore", amount: 1, target: "EACH_PLAYER" }, "gain-lore", {}],
@@ -103,7 +103,7 @@ describe("each-player effects act active player first (CR 6.7.5)", () => {
   }
 });
 
-describe("plural opponent targets act active player first (CR 6.7.5)", () => {
+describe("plural opponent targets act active player first (CR 6.7.6)", () => {
   for (const target of ["EACH_OPPONENT", "OPPONENTS"] as const) {
     it(`${target}: with player three controlling and player two active, player two goes first`, () => {
       const third = "player_three";
