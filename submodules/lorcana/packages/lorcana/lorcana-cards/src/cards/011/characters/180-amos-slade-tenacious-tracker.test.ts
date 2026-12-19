@@ -1,6 +1,26 @@
 import { describe, expect, it } from "bun:test";
-import { LorcanaMultiplayerTestEngine, LorcanaTestEngine } from "@tcg/lorcana-engine/testing";
+import {
+  LorcanaMultiplayerTestEngine,
+  LorcanaTestEngine,
+  createMockCharacter,
+} from "@tcg/lorcana-engine/testing";
 import { amosSladeTenaciousTracker } from "./180-amos-slade-tenacious-tracker";
+
+const alertEvasiveTarget = createMockCharacter({
+  id: "amos-slade-alert-evasive-target",
+  name: "Alert Evasive Target",
+  cost: 2,
+  strength: 1,
+  willpower: 9,
+  abilities: [
+    {
+      id: "amos-slade-alert-evasive-target-evasive",
+      type: "keyword",
+      keyword: "Evasive",
+      text: "Evasive",
+    },
+  ],
+});
 
 describe("Amos Slade - Tenacious Tracker", () => {
   describe("Alert", () => {
@@ -77,6 +97,35 @@ describe("Amos Slade - Tenacious Tracker", () => {
 
       expect(testEngine.getLore("player_one")).toBe(initialLore + 1);
       expect(testEngine.isExerted(amosSladeTenaciousTracker)).toBe(true);
+    });
+  });
+
+  describe("Alert - printed keyword is defined as a keyword ability", () => {
+    it("defines the Alert keyword ability and is no longer flagged missingImplementation", () => {
+      expect(amosSladeTenaciousTracker.abilities).toContainEqual(
+        expect.objectContaining({ type: "keyword", keyword: "Alert" }),
+      );
+      expect(amosSladeTenaciousTracker.missingImplementation).toBeUndefined();
+    });
+
+    it("challenges an exerted Evasive character", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          play: [{ card: amosSladeTenaciousTracker, isDrying: false }],
+          deck: 2,
+        },
+        {
+          play: [{ card: alertEvasiveTarget, exerted: true, isDrying: false }],
+          deck: 2,
+        },
+      );
+
+      expect(
+        testEngine.asPlayerOne().challenge(amosSladeTenaciousTracker, alertEvasiveTarget),
+      ).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerTwo().getDamage(alertEvasiveTarget)).toBe(
+        amosSladeTenaciousTracker.strength,
+      );
     });
   });
 });

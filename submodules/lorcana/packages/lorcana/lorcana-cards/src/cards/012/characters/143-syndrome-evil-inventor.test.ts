@@ -6,6 +6,22 @@ import {
 } from "@tcg/lorcana-engine/testing";
 import { syndromeEvilInventor } from "./143-syndrome-evil-inventor";
 
+const alertEvasiveTarget = createMockCharacter({
+  id: "syndrome-alert-evasive-target",
+  name: "Alert Evasive Target",
+  cost: 2,
+  strength: 1,
+  willpower: 9,
+  abilities: [
+    {
+      id: "syndrome-alert-evasive-target-evasive",
+      type: "keyword",
+      keyword: "Evasive",
+      text: "Evasive",
+    },
+  ],
+});
+
 const evasiveDefender = createMockCharacter({
   id: "syndrome-evasive-defender",
   name: "Evasive Defender",
@@ -46,6 +62,35 @@ describe("Syndrome - Evil Inventor", () => {
       expect(
         testEngine.asPlayerOne().challenge(syndromeEvilInventor, evasiveDefender),
       ).toBeSuccessfulCommand();
+    });
+  });
+
+  describe("Alert - printed keyword is defined as a keyword ability", () => {
+    it("defines the Alert keyword ability and is no longer flagged missingImplementation", () => {
+      expect(syndromeEvilInventor.abilities).toContainEqual(
+        expect.objectContaining({ type: "keyword", keyword: "Alert" }),
+      );
+      expect(syndromeEvilInventor.missingImplementation).toBeUndefined();
+    });
+
+    it("challenges an exerted Evasive character", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          play: [{ card: syndromeEvilInventor, isDrying: false }],
+          deck: 2,
+        },
+        {
+          play: [{ card: alertEvasiveTarget, exerted: true, isDrying: false }],
+          deck: 2,
+        },
+      );
+
+      expect(
+        testEngine.asPlayerOne().challenge(syndromeEvilInventor, alertEvasiveTarget),
+      ).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerTwo().getDamage(alertEvasiveTarget)).toBe(
+        syndromeEvilInventor.strength,
+      );
     });
   });
 });

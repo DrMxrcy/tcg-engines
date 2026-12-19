@@ -1,6 +1,8 @@
 import type { CharacterCard } from "@tcg/lorcana-types";
 import { syndromeEvilInventorI18n } from "./143-syndrome-evil-inventor.i18n";
 
+import { alert } from "../../../helpers/abilities/alert";
+
 export const syndromeEvilInventor: CharacterCard = {
   id: "ib4",
   canonicalId: "ci_ib4",
@@ -29,7 +31,6 @@ export const syndromeEvilInventor: CharacterCard = {
   willpower: 3,
   lore: 1,
   inkable: true,
-  missingImplementation: true,
   missingTests: true,
   externalIds: {
     lorcast: "crd_6a4abcb645cf41f282d3e6466283ea8d",
@@ -42,5 +43,6 @@ export const syndromeEvilInventor: CharacterCard = {
     },
   ],
   classifications: ["Storyborn", "Super", "Villain", "Inventor"],
+  abilities: [alert],
   i18n: syndromeEvilInventorI18n,
 };

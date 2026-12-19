@@ -1,6 +1,8 @@
 import type { CharacterCard } from "@tcg/lorcana-types";
 import { crikeeGoodLuckCharmI18n } from "./142-cri-kee-good-luck-charm.i18n";
 
+import { alert } from "../../../helpers/abilities/alert";
+
 export const crikeeGoodLuckCharm: CharacterCard = {
   id: "GwP",
   canonicalId: "ci_GwP",
@@ -29,7 +31,6 @@ export const crikeeGoodLuckCharm: CharacterCard = {
   willpower: 2,
   lore: 1,
   inkable: true,
-  missingImplementation: true,
   missingTests: true,
   externalIds: {
     lorcast: "crd_7b35f4aed143419a821f8426d17be7bf",
@@ -42,5 +43,6 @@ export const crikeeGoodLuckCharm: CharacterCard = {
     },
   ],
   classifications: ["Storyborn", "Ally"],
+  abilities: [alert],
   i18n: crikeeGoodLuckCharmI18n,
 };

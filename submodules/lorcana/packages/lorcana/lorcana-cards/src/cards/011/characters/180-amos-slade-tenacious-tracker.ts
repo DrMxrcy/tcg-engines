@@ -1,6 +1,8 @@
 import type { CharacterCard } from "@tcg/lorcana-types";
 import { amosSladeTenaciousTrackerI18n } from "./180-amos-slade-tenacious-tracker.i18n";
 
+import { alert } from "../../../helpers/abilities/alert";
+
 export const amosSladeTenaciousTracker: CharacterCard = {
   id: "1j8",
   canonicalId: "ci_1j8",
@@ -29,7 +31,6 @@ export const amosSladeTenaciousTracker: CharacterCard = {
   willpower: 4,
   lore: 1,
   inkable: false,
-  missingImplementation: true,
   missingTests: true,
   externalIds: {
     lorcast: "crd_da80d9da41e84566969a1c1585dfc75c",
@@ -42,5 +43,6 @@ export const amosSladeTenaciousTracker: CharacterCard = {
     },
   ],
   classifications: ["Storyborn"],
+  abilities: [alert],
   i18n: amosSladeTenaciousTrackerI18n,
 };
