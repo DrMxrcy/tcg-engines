@@ -1800,6 +1800,12 @@ function buildResolutionVariants(args: {
     // Damage-move pairing can add the reverse direction of a pair.
     Math.max(orderedTargetPlan.count, damageMoveTargetVariants.length),
   );
+  // Damage-move pairing only expanded the variants that were kept; the counted
+  // variants past them may have a legal reverse direction too, so the count above
+  // is then a lower bound.
+  const damageMovePairsUncounted =
+    damageMoveTargetVariants !== orderedTargetVariants &&
+    orderedTargetPlan.count > orderedTargetVariants.length;
   if (groups.overflow && resolutionCount > 0) {
     diagnostics.push({
       kind: "overflow-skip",
@@ -1809,7 +1815,7 @@ function buildResolutionVariants(args: {
       reason: noteLowerBound(
         "Resolution variants exceeded the search cap; keeping the first combinations",
         resolutionCount,
-        targetVariants.length >= searchCaps.targetCombinationsPerFamily,
+        targetVariants.length >= searchCaps.targetCombinationsPerFamily || damageMovePairsUncounted,
       ),
       cap: resolutionCap,
       actual: resolutionCount,
