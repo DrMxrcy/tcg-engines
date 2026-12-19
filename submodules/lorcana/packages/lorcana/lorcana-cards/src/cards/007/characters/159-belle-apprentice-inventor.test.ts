@@ -6,6 +6,7 @@ import {
 } from "@tcg/lorcana-engine/testing";
 import { ingeniousDevice } from "../../010/items/201-ingenious-device";
 import { belleApprenticeInventor } from "./159-belle-apprentice-inventor";
+import { theBlackCauldron } from "../../010/items/032-the-black-cauldron";
 
 const testItem = createMockItem({
   id: "test-item",
@@ -147,5 +148,40 @@ describe("Belle - Apprentice Inventor", () => {
         expect(playCardMove.selectableCardIds).not.toContain(belleId);
       }
     });
+  });
+});
+
+describe("Belle - Apprentice Inventor - CR 4.3.2 with The Black Cauldron", () => {
+  // CR 4.3.2 (2.3.0) and the Hyperia City release notes: banishing The Black Cauldron to pay
+  // What a Mess for a Belle under it sends the whole stack, Belle included, to the discard;
+  // Belle is then played from the discard (the zone she changed to during the process).
+  it("banishing the Cauldron she is under sends the stack to discard, then plays Belle from there", () => {
+    const stackedSoldier = createMockCharacter({
+      id: "belle-cauldron-stacked-soldier",
+      name: "Stacked Soldier",
+      cost: 2,
+    });
+    const engine = LorcanaMultiplayerTestEngine.createWithFixture({
+      play: [theBlackCauldron, belleApprenticeInventor, stackedSoldier],
+      inkwell: 1,
+      deck: 5,
+    });
+    engine.putCardUnder(theBlackCauldron, belleApprenticeInventor);
+    engine.putCardUnder(theBlackCauldron, stackedSoldier);
+    expect(engine.getCardsUnder(theBlackCauldron)).toHaveLength(2);
+    expect(
+      engine.asPlayerOne().activateAbility(theBlackCauldron, { ability: "RISE AND JOIN ME!" }),
+    ).toBeSuccessfulCommand();
+
+    const sacrificeTarget = engine.findCardInstanceId(theBlackCauldron, "play");
+    expect(
+      engine.asPlayerOne().playCard(belleApprenticeInventor, {
+        cost: { cost: "sacrifice", sacrificeTarget },
+      }),
+    ).toBeSuccessfulCommand();
+
+    expect(engine.asPlayerOne().getCardZone(belleApprenticeInventor)).toBe("play");
+    expect(engine.asPlayerOne().getCardZone(theBlackCauldron)).toBe("discard");
+    expect(engine.asPlayerOne().getCardZone(stackedSoldier)).toBe("discard");
   });
 });

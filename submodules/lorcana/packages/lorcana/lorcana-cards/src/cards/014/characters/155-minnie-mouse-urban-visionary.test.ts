@@ -340,3 +340,28 @@ describe("Minnie Mouse - Urban Visionary", () => {
     expect(testEngine.asPlayerOne().getCardZone(inkCard)).toBe("hand");
   });
 });
+
+describe("Minnie Mouse - Urban Visionary - Hyperia City Set Release Notes (2026-10-19)", () => {
+  // Release notes, Minnie Mouse - Urban Visionary: declining one "may" skips only that part;
+  // declining both means the ability does nothing, so the inkwell is not exerted.
+  it("ruling: declining both mays returns nothing and exerts no ink", () => {
+    const secondInk = createMockCharacter({ id: "minnie-ruling-ink", name: "Ruling Ink", cost: 1 });
+    const g = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        play: [{ card: minnieMouseUrbanVisionary, isDrying: false, exerted: true }],
+        inkwell: [inkCard, secondInk],
+        deck: 3,
+      },
+      { deck: 3 },
+    );
+    expect(g.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+    expect(g.asPlayerOne().resolvePendingByCard(minnieMouseUrbanVisionary)).toBeSuccessfulCommand();
+    expect(g.asPlayerOne().resolveNextPending({ resolveOptional: false })).toBeSuccessfulCommand();
+    expect(g.asPlayerOne().resolveNextPending({ resolveOptional: false })).toBeSuccessfulCommand();
+    expect(g.getCardInstanceIdsInZone("hand", PLAYER_ONE)).toHaveLength(0);
+    expect(g.getCardInstanceIdsInZone("inkwell", PLAYER_ONE)).toHaveLength(2);
+    expect(g.asPlayerOne().isExerted(inkCard)).toBe(false);
+    expect(g.asPlayerOne().isExerted(secondInk)).toBe(false);
+    expect(g.asPlayerOne().getPendingEffects()).toHaveLength(0);
+  });
+});

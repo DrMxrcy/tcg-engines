@@ -187,3 +187,20 @@ for (const initialDeck of [1, 2]) {
     expect(game.asServer().getWinner()).toBe(PLAYER_ONE);
   });
 }
+
+describe("Everyone Knows Juanita - Hyperia City Set Release Notes (2026-10-19)", () => {
+  // Release notes, Everyone Knows Juanita: the action is still in play while it resolves, so
+  // it does not count toward the 10 cards in your discard.
+  it("ruling: with 9 cards in discard it draws 2, not 3, and only then becomes the 10th card", () => {
+    const engine = LorcanaMultiplayerTestEngine.createWithFixture({
+      hand: [everyoneKnowsJuanita],
+      inkwell: everyoneKnowsJuanita.cost,
+      discard: discardFillers.slice(0, 9),
+      deck: [deckA, deckB, deckC, deckD],
+    });
+    expect(engine.asPlayerOne().playCard(everyoneKnowsJuanita)).toBeSuccessfulCommand();
+    expect(engine.asPlayerOne().getZonesCardCount().hand).toBe(2);
+    expect(engine.asPlayerOne().getZonesCardCount().deck).toBe(2);
+    expect(engine.asPlayerOne().getZonesCardCount().discard).toBe(10);
+  });
+});

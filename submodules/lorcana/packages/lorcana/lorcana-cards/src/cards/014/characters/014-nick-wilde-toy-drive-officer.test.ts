@@ -190,3 +190,23 @@ describe("Nick Wilde - Toy Drive Officer", () => {
     expect(game.asPlayerTwo().getCardStrength(cheapCharacterA)).toBe(1);
   });
 });
+
+describe("Nick Wilde - Toy Drive Officer - Hyperia City Set Release Notes (2026-10-19)", () => {
+  // Release notes, Nick Wilde - Toy Drive Officer: on the turn he is played, he counts toward
+  // his own "2 or more characters" condition for Community Outreach.
+  it("ruling: counts himself when played after one other character this turn", () => {
+    const engine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        hand: [cheapCharacterA, nickWildeToyDriveOfficer],
+        inkwell: cheapCharacterA.cost + nickWildeToyDriveOfficer.cost,
+        deck: [drawnCard, drawnCard],
+      },
+      { deck: 3 },
+    );
+    expect(engine.asPlayerOne().playCard(cheapCharacterA)).toBeSuccessfulCommand();
+    expect(engine.asPlayerOne().playCard(nickWildeToyDriveOfficer)).toBeSuccessfulCommand();
+    expect(engine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+    expect(engine.asPlayerOne().getZonesCardCount().hand).toBe(1);
+    expect(engine.asPlayerOne().getZonesCardCount().deck).toBe(1);
+  });
+});
