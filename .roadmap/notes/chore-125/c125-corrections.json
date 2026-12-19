@@ -1,0 +1,2917 @@
+[
+ {
+  "printing": "set1-142",
+  "card": "Belle - Strange but Special",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "superseded",
+  "note": "engine keeps pre-update wording; LorcanaJSON historicData shows it as the old official text (same effect)",
+  "sourceValue": "READ A BOOK During your turn, you may ink an additional\ncard.\nMY FAVORITE PART! While you have 10 or more cards in\nyour inkwell, this character gets +4 ◊.",
+  "engineValue": "READ A BOOK During your turn, you may put an additional card from your hand into your inkwell facedown. MY FAVORITE PART! While you have 10 or more cards in your inkwell, this character gets +4 {L}."
+ },
+ {
+  "printing": "set1-214-enchanted",
+  "card": "Belle - Strange but Special",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "superseded",
+  "note": "engine keeps pre-update wording; LorcanaJSON historicData shows it as the old official text (same effect)",
+  "sourceValue": "READ A BOOK During your turn, you may ink an additional\ncard.\nMY FAVORITE PART! While you have 10 or more cards in\nyour inkwell, this character gets +4 ◊.",
+  "engineValue": "READ A BOOK During your turn, you may put an additional card from your hand into your inkwell facedown. MY FAVORITE PART! While you have 10 or more cards in your inkwell, this character gets +4 {L}."
+ },
+ {
+  "printing": "set1-011",
+  "card": "Maximus - Relentless Pursuer",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "engine-wrong",
+  "note": "engine has Rush; official card has no keyword (HORSE KICK only)",
+  "sourceValue": [],
+  "engineValue": [
+   "Rush"
+  ]
+ },
+ {
+  "printing": "set1-011",
+  "card": "Maximus - Relentless Pursuer",
+  "field": "keywords",
+  "source": "lorcanajson",
+  "triage": "engine-wrong",
+  "note": "engine has Rush; official card has no keyword (HORSE KICK only)",
+  "sourceValue": [],
+  "engineValue": [
+   "Rush"
+  ]
+ },
+ {
+  "printing": "set1-p3-010-promo",
+  "card": "Mickey Mouse - True Friend",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "source-wrong",
+  "note": "LorcanaJSON P3 entry has flavor text in fullText (vanilla card)",
+  "sourceValue": "As long as he's around, newcomers to the Great\nIlluminary will always get a warm welcome.",
+  "engineValue": ""
+ },
+ {
+  "printing": "set1-062",
+  "card": "Befuddle",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "superseded",
+  "note": "official errata (2023-09-29): \"Return chosen character or item\"; engine effect already uses selector chosen",
+  "sourceValue": "Return chosen character or item with cost 2 or less to\ntheir player's hand.",
+  "engineValue": "Return a character or item with cost 2 or less to their player's hand."
+ },
+ {
+  "printing": "set2-070",
+  "card": "Beast - Relentless",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "superseded",
+  "note": "engine keeps pre-update wording; LorcanaJSON historicData shows it as the old official text (same effect)",
+  "sourceValue": "SECOND WIND Whenever an opposing character\ntakes damage, you may ready this character.",
+  "engineValue": "SECOND WIND Whenever an opposing character is damaged, you may ready this character."
+ },
+ {
+  "printing": "set2-210-enchanted",
+  "card": "Beast - Relentless",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "superseded",
+  "note": "engine keeps pre-update wording; LorcanaJSON historicData shows it as the old official text (same effect)",
+  "sourceValue": "SECOND WIND Whenever an opposing character\ntakes damage, you may ready this character.",
+  "engineValue": "SECOND WIND Whenever an opposing character is damaged, you may ready this character."
+ },
+ {
+  "printing": "set2-d23-002",
+  "card": "Cinderella - Stouthearted",
+  "field": "text",
+  "source": "lorcast",
+  "triage": "cosmetic",
+  "note": "D23 printing: \"may challenge\" vs \"can challenge\"",
+  "sourceValue": "Shift 5 (You may pay 5 {I} to play this on top of one of your characters named Cinderella.)\nResist +2 (Damage dealt to this character is reduced by 2.)\nTHE SINGING SWORD Whenever you play a song, this character can challenge ready characters this turn.",
+  "engineValue": "Shift 5 Resist +2 THE SINGING SWORD Whenever you play a song, this character may challenge ready characters this turn."
+ },
+ {
+  "printing": "set2-d23-002",
+  "card": "Cinderella - Stouthearted",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "cosmetic",
+  "note": "D23 printing: \"may challenge\" vs \"can challenge\"",
+  "sourceValue": "Shift 5 (You may pay 5 ⬡ to play this on top of one of your\ncharacters named Cinderella.)\nResist +2 (Damage dealt to this character is reduced by 2.)\nTHE SINGING SWORD Whenever you play a song, this\ncharacter can challenge ready characters this turn.",
+  "engineValue": "Shift 5 Resist +2 THE SINGING SWORD Whenever you play a song, this character may challenge ready characters this turn."
+ },
+ {
+  "printing": "set2-096",
+  "card": "Bibbidi Bobbidi Boo",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "superseded",
+  "note": "official update (2024-08-23): \"play a character\" (not \"another\"); engine effect already allows any character",
+  "sourceValue": "(A character with cost 3 or more can ⟳ to sing this song for\nfree.)\nReturn chosen character of yours to your hand to play a\ncharacter with the same cost or less for free.",
+  "engineValue": "Return chosen character of yours to your hand to play another character with the same cost or less for free."
+ },
+ {
+  "printing": "set3-145",
+  "card": "Huey - Savvy Nephew",
+  "field": "classifications",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast data differs; engine matches LorcanaJSON",
+  "sourceValue": [
+   "Ally",
+   "Storyborn"
+  ],
+  "engineValue": [
+   "Ally",
+   "Dreamborn"
+  ]
+ },
+ {
+  "printing": "set3-108",
+  "card": "Hydra - Deadly Serpent",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "superseded",
+  "note": "engine keeps pre-update wording; LorcanaJSON historicData shows it as the old official text (same effect)",
+  "sourceValue": "WATCH THE TEETH Whenever this character\ntakes damage, deal that much damage to chosen\nopposing character.",
+  "engineValue": "WATCH THE TEETH Whenever this character is dealt damage, deal that much damage to chosen opposing character."
+ },
+ {
+  "printing": "set3-d23-003",
+  "card": "Ursula - Deceiver",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "cosmetic",
+  "note": "\"this character\" vs \"this card\"",
+  "sourceValue": "YOU'LL NEVER EVEN MISS IT When you play this\ncard, chosen opponent reveals their hand and\ndiscards a song card of your choice.",
+  "engineValue": "YOU'LL NEVER EVEN MISS IT When you play this character, chosen opponent reveals their hand and discards a song card of your choice."
+ },
+ {
+  "printing": "set3-091",
+  "card": "Ursula - Deceiver of All",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "superseded",
+  "note": "engine keeps pre-update wording; LorcanaJSON historicData shows it as the old official text (same effect)",
+  "sourceValue": "WHAT A DEAL Whenever this character sings a song,\nyou may play that song again from your discard for\nfree. If you do, put that card on the bottom of your\ndeck instead of into your discard.",
+  "engineValue": "WHAT A DEAL Whenever this character sings a song, you may play that song again from your discard for free, then put it on the bottom of your deck."
+ },
+ {
+  "printing": "set3-212-enchanted",
+  "card": "Ursula - Deceiver of All",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "superseded",
+  "note": "engine keeps pre-update wording; LorcanaJSON historicData shows it as the old official text (same effect)",
+  "sourceValue": "WHAT A DEAL Whenever this character sings a song,\nyou may play that song again from your discard for\nfree. If you do, put that card on the bottom of your\ndeck instead of into your discard.",
+  "engineValue": "WHAT A DEAL Whenever this character sings a song, you may play that song again from your discard for free, then put it on the bottom of your deck."
+ },
+ {
+  "printing": "set4-137",
+  "card": "Anna - Braving the Storm",
+  "field": "classifications",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast data differs; engine matches LorcanaJSON",
+  "sourceValue": [
+   "Dreamborn",
+   "Hero",
+   "Queen"
+  ],
+  "engineValue": [
+   "Hero",
+   "Queen",
+   "Storyborn"
+  ]
+ },
+ {
+  "printing": "set4-d23-004",
+  "card": "Bruno Madrigal - Undetected Uncle",
+  "field": "text",
+  "source": "lorcast",
+  "triage": "cosmetic",
+  "note": "D23 printing: \"put it\" vs \"put that card\"",
+  "sourceValue": "Evasive (Only characters with Evasive can challenge this character.)\nYOU JUST HAVE TO SEE IT {E} – Name a card, then reveal the top card of your deck. If it’s the named card, put that card into your hand and gain 3 lore. Otherwise, put it on the top of your deck.",
+  "engineValue": "Evasive YOU JUST HAVE TO SEE IT {E} — Name a card, then reveal the top card of your deck. If it's the named card, put it into your hand and gain 3 lore. Otherwise, put it on the top of your deck."
+ },
+ {
+  "printing": "set4-d23-004",
+  "card": "Bruno Madrigal - Undetected Uncle",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "cosmetic",
+  "note": "D23 printing: \"put it\" vs \"put that card\"",
+  "sourceValue": "Evasive (Only characters with Evasive can challenge this\ncharacter.)\nYOU JUST HAVE TO SEE IT ⟳ — Name a card, then reveal\nthe top card of your deck. If it's the named card, put that\ncard into your hand and gain 3 lore. Otherwise, put it on\nthe top of your deck.",
+  "engineValue": "Evasive YOU JUST HAVE TO SEE IT {E} — Name a card, then reveal the top card of your deck. If it's the named card, put it into your hand and gain 3 lore. Otherwise, put it on the top of your deck."
+ },
+ {
+  "printing": "set4-p3-015-promo",
+  "card": "Donald Duck - Buccaneer",
+  "field": "text",
+  "source": "lorcast",
+  "triage": "cosmetic",
+  "note": "P3 promo text says \"a character\"; sources and base say \"another character\" (same effect: a challenger always banishes another character)",
+  "sourceValue": "BOARDING PARTY During your turn, whenever this character banishes another character in a challenge, your other characters get +1 {L} this turn.",
+  "engineValue": "BOARDING PARTY During your turn, whenever this character banishes a character in a challenge, your other characters get +1 {L} this turn."
+ },
+ {
+  "printing": "set4-p3-015-promo",
+  "card": "Donald Duck - Buccaneer",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "cosmetic",
+  "note": "P3 promo text says \"a character\"; sources and base say \"another character\" (same effect: a challenger always banishes another character)",
+  "sourceValue": "BOARDING PARTY During your turn, whenever\nthis character banishes another character in\na challenge, your other characters get +1 ◊\nthis turn.",
+  "engineValue": "BOARDING PARTY During your turn, whenever this character banishes a character in a challenge, your other characters get +1 {L} this turn."
+ },
+ {
+  "printing": "set4-109",
+  "card": "Hercules - Daring Demigod",
+  "field": "classifications",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast data differs; engine matches LorcanaJSON",
+  "sourceValue": [
+   "Dreamborn",
+   "Hero",
+   "Prince"
+  ],
+  "engineValue": [
+   "Hero",
+   "Prince",
+   "Storyborn"
+  ]
+ },
+ {
+  "printing": "set4-079",
+  "card": "Megara - Captivating Cynic",
+  "field": "classifications",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast data differs; engine matches LorcanaJSON",
+  "sourceValue": [
+   "Ally",
+   "Dreamborn"
+  ],
+  "engineValue": [
+   "Ally",
+   "Storyborn"
+  ]
+ },
+ {
+  "printing": "set4-016",
+  "card": "Mickey Mouse - Musketeer Captain",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [
+   "Bodyguard",
+   "Shift"
+  ],
+  "engineValue": [
+   "Bodyguard",
+   "Shift",
+   "Support"
+  ]
+ },
+ {
+  "printing": "set4-128",
+  "card": "A Pirate’s Life",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "representation",
+  "note": "Sing Together only in card text title; engine falls back to parseTextSingTogetherThreshold (play-card-rules.ts:687)",
+  "sourceValue": [
+   "Sing Together"
+  ],
+  "engineValue": []
+ },
+ {
+  "printing": "set4-128",
+  "card": "A Pirate’s Life",
+  "field": "keywords",
+  "source": "lorcanajson",
+  "triage": "representation",
+  "note": "Sing Together only in card text title; engine falls back to parseTextSingTogetherThreshold (play-card-rules.ts:687)",
+  "sourceValue": [
+   "Sing Together 6"
+  ],
+  "engineValue": []
+ },
+ {
+  "printing": "set4-162",
+  "card": "Dig a Little Deeper",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "representation",
+  "note": "Sing Together only in card text title; engine falls back to parseTextSingTogetherThreshold (play-card-rules.ts:687)",
+  "sourceValue": [
+   "Sing Together"
+  ],
+  "engineValue": []
+ },
+ {
+  "printing": "set4-162",
+  "card": "Dig a Little Deeper",
+  "field": "keywords",
+  "source": "lorcanajson",
+  "triage": "representation",
+  "note": "Sing Together only in card text title; engine falls back to parseTextSingTogetherThreshold (play-card-rules.ts:687)",
+  "sourceValue": [
+   "Sing Together 8"
+  ],
+  "engineValue": []
+ },
+ {
+  "printing": "set4-028",
+  "card": "Look at This Family",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "representation",
+  "note": "Sing Together only in card text title; engine falls back to parseTextSingTogetherThreshold (play-card-rules.ts:687)",
+  "sourceValue": [
+   "Sing Together"
+  ],
+  "engineValue": []
+ },
+ {
+  "printing": "set4-028",
+  "card": "Look at This Family",
+  "field": "keywords",
+  "source": "lorcanajson",
+  "triage": "representation",
+  "note": "Sing Together only in card text title; engine falls back to parseTextSingTogetherThreshold (play-card-rules.ts:687)",
+  "sourceValue": [
+   "Sing Together 7"
+  ],
+  "engineValue": []
+ },
+ {
+  "printing": "set4-207-enchanted",
+  "card": "Look at This Family",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "representation",
+  "note": "Sing Together only in card text title; engine falls back to parseTextSingTogetherThreshold (play-card-rules.ts:687)",
+  "sourceValue": [
+   "Sing Together"
+  ],
+  "engineValue": []
+ },
+ {
+  "printing": "set4-207-enchanted",
+  "card": "Look at This Family",
+  "field": "keywords",
+  "source": "lorcanajson",
+  "triage": "representation",
+  "note": "Sing Together only in card text title; engine falls back to parseTextSingTogetherThreshold (play-card-rules.ts:687)",
+  "sourceValue": [
+   "Sing Together 7"
+  ],
+  "engineValue": []
+ },
+ {
+  "printing": "set4-061",
+  "card": "Second Star to the Right",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "representation",
+  "note": "Sing Together only in card text title; engine falls back to parseTextSingTogetherThreshold (play-card-rules.ts:687)",
+  "sourceValue": [
+   "Sing Together"
+  ],
+  "engineValue": []
+ },
+ {
+  "printing": "set4-061",
+  "card": "Second Star to the Right",
+  "field": "keywords",
+  "source": "lorcanajson",
+  "triage": "representation",
+  "note": "Sing Together only in card text title; engine falls back to parseTextSingTogetherThreshold (play-card-rules.ts:687)",
+  "sourceValue": [
+   "Sing Together 10"
+  ],
+  "engineValue": []
+ },
+ {
+  "printing": "set4-210-enchanted",
+  "card": "Second Star to the Right",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "representation",
+  "note": "Sing Together only in card text title; engine falls back to parseTextSingTogetherThreshold (play-card-rules.ts:687)",
+  "sourceValue": [
+   "Sing Together"
+  ],
+  "engineValue": []
+ },
+ {
+  "printing": "set4-210-enchanted",
+  "card": "Second Star to the Right",
+  "field": "keywords",
+  "source": "lorcanajson",
+  "triage": "representation",
+  "note": "Sing Together only in card text title; engine falls back to parseTextSingTogetherThreshold (play-card-rules.ts:687)",
+  "sourceValue": [
+   "Sing Together 10"
+  ],
+  "engineValue": []
+ },
+ {
+  "printing": "set4-198",
+  "card": "The Mob Song",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "representation",
+  "note": "Sing Together only in card text title; engine falls back to parseTextSingTogetherThreshold (play-card-rules.ts:687)",
+  "sourceValue": [
+   "Sing Together"
+  ],
+  "engineValue": []
+ },
+ {
+  "printing": "set4-198",
+  "card": "The Mob Song",
+  "field": "keywords",
+  "source": "lorcanajson",
+  "triage": "representation",
+  "note": "Sing Together only in card text title; engine falls back to parseTextSingTogetherThreshold (play-card-rules.ts:687)",
+  "sourceValue": [
+   "Sing Together 10"
+  ],
+  "engineValue": []
+ },
+ {
+  "printing": "set4-p1-035-promo",
+  "card": "Ursula’s Lair - Eye of the Storm",
+  "field": "cardType",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast data differs; engine matches LorcanaJSON",
+  "sourceValue": "character",
+  "engineValue": "location"
+ },
+ {
+  "printing": "set4-p1-035-promo",
+  "card": "Ursula’s Lair - Eye of the Storm",
+  "field": "cost",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast data differs; engine matches LorcanaJSON",
+  "sourceValue": 5,
+  "engineValue": 3
+ },
+ {
+  "printing": "set4-p1-035-promo",
+  "card": "Ursula’s Lair - Eye of the Storm",
+  "field": "strength",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast data differs; engine matches LorcanaJSON",
+  "sourceValue": 0,
+  "engineValue": null
+ },
+ {
+  "printing": "set5-013",
+  "card": "Kristoff - Reindeer Keeper",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [],
+  "engineValue": [
+   "Bodyguard"
+  ]
+ },
+ {
+  "printing": "set5-184",
+  "card": "Yzma - Unjustly Treated",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "superseded",
+  "note": "engine keeps pre-update wording; LorcanaJSON historicData shows it as the old official text (same effect)",
+  "sourceValue": "I'M WARNING YOU! During your turn, whenever\none of your characters banishes another character\nin a challenge, you may deal 1 damage to chosen\ncharacter.",
+  "engineValue": "I'M WARNING YOU! During your turn, whenever one of your characters banishes a character in a challenge, you may deal 1 damage to chosen character."
+ },
+ {
+  "printing": "set5-027",
+  "card": "Revive",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "superseded",
+  "note": "engine keeps pre-update wording; LorcanaJSON historicData shows it as the old official text (same effect)",
+  "sourceValue": "Play a character with cost 5 or less from your discard\nfor free.",
+  "engineValue": "Play a character card with cost 5 or less from your discard for free."
+ },
+ {
+  "printing": "set5-207-enchanted",
+  "card": "Revive",
+  "field": "text",
+  "source": "lorcast",
+  "triage": "superseded",
+  "note": "engine keeps \"character card\" wording; current official wording \"a character\" (same effect)",
+  "sourceValue": "Play a character with cost 5 or less from your discard for free.",
+  "engineValue": "Play a character card with cost 5 or less from your discard for free."
+ },
+ {
+  "printing": "set5-207-enchanted",
+  "card": "Revive",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "superseded",
+  "note": "engine keeps \"character card\" wording; current official wording \"a character\" (same effect)",
+  "sourceValue": "Play a character with cost 5 or less from your\ndiscard for free.",
+  "engineValue": "Play a character card with cost 5 or less from your discard for free."
+ },
+ {
+  "printing": "set6-088",
+  "card": "Gazelle - Angel with Horns",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "cosmetic",
+  "note": "ability name differs (LorcanaJSON)",
+  "sourceValue": "YOU CAN REALLY MOVE When you play this\ncharacter, chosen character gains Evasive until\nthe start of your next turn. (Only characters with\nEvasive can challenge them.)",
+  "engineValue": "YOU ARE A REALLY HOT DANCER When you play this character, chosen character gains Evasive until the start of your next turn."
+ },
+ {
+  "printing": "set6-053",
+  "card": "Genie - Wish Fulfilled",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "cosmetic",
+  "note": "ability name differs (LorcanaJSON)",
+  "sourceValue": "Evasive (Only characters with Evasive can\nchallenge this character.)\nWHAT COMES NEXT? When you play this\ncharacter, draw a card.",
+  "engineValue": "Evasive WHAT HAPPENS NOW? When you play this character, draw a card."
+ },
+ {
+  "printing": "set6-036",
+  "card": "Hades - Lord of the Dead",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "cosmetic",
+  "note": "clause order only",
+  "sourceValue": "SOUL COLLECTOR During an opponent's turn,\nwhenever one of your other characters is\nbanished, gain 2 lore.",
+  "engineValue": "SOUL COLLECTOR Whenever one of your other characters is banished during the opponent's turn, gain 2 lore."
+ },
+ {
+  "printing": "set6-145",
+  "card": "Hiro Hamada - Robotics Prodigy",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "cosmetic",
+  "note": "cost formatting \"{2} {E}\" vs \"{E}, 2 {I}\"",
+  "sourceValue": "SWEET TECH ⟳, 2 ⬡ — Search your deck for an item\ncard or a Robot character card and reveal it to all\nplayers. Shuffle your deck and put that card on top of it.",
+  "engineValue": "SWEET TECH {2} {E} — Search your deck for an item card or a Robot character card and reveal it to all players. Shuffle your deck and put that card on top of it."
+ },
+ {
+  "printing": "set6-045",
+  "card": "Iago - Reappearing Parrot",
+  "field": "classifications",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast data differs; engine matches LorcanaJSON",
+  "sourceValue": [
+   "Ally",
+   "Dreamborn"
+  ],
+  "engineValue": [
+   "Ally",
+   "Storyborn"
+  ]
+ },
+ {
+  "printing": "set6-193",
+  "card": "Jafar - Power-Hungry Vizier",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "cosmetic",
+  "note": "ability name differs (LorcanaJSON)",
+  "sourceValue": "YOU'LL GET WHAT'S COMING TO YOU During your turn,\nwhenever a card is put into your inkwell, deal 1 damage\nto chosen character.",
+  "engineValue": "YOU WILL BE PAID WHEN THE TIME COMES During your turn, whenever a card is put into your inkwell, deal 1 damage to chosen character."
+ },
+ {
+  "printing": "set6-183",
+  "card": "Jim Hawkins - Rigging Specialist",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "cosmetic",
+  "note": "ability name BATTLE STATION vs BATTLE STATIONS",
+  "sourceValue": "Shift 3 (You may pay 3 ⬡ to play this on top of\none of your characters named Jim Hawkins.)\nBATTLE STATIONS When you play this character,\nyou may deal 1 damage to chosen character or\nlocation.",
+  "engineValue": "Shift 3 BATTLE STATION When you play this character, you may deal 1 damage to chosen character or location."
+ },
+ {
+  "printing": "set6-173",
+  "card": "Jim Hawkins - Stubborn Cabin Boy",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "cosmetic",
+  "note": "ability name + \"gets/gains Challenger\"",
+  "sourceValue": "COME ON, COME ON, COME ON! During your turn,\nwhenever a card is put into your inkwell, this\ncharacter gains Challenger +2 this turn. (They get\n+2 ¤ while challenging.)",
+  "engineValue": "COME HERE, COME HERE, COME HERE! During your turn, whenever a card is put into your inkwell, this character gets Challenger +2 this turn."
+ },
+ {
+  "printing": "set6-109",
+  "card": "John Silver - Ferocious Friend",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "cosmetic",
+  "note": "ability name; \"one of your other characters\" vs \"another chosen character of yours\"; \"cannot quest this turn\" vs \"for the rest of this turn\"",
+  "sourceValue": "CHART YOUR OWN COURSE Whenever this\ncharacter quests, you may deal 1 damage to\nanother chosen character of yours. If you do,\nready that character. They can't quest for the rest\nof this turn.",
+  "engineValue": "YOU HAVE TO CHART YOUR OWN COURSE Whenever this character quests, you may deal 1 damage to one of your other characters. If you do, ready that character. They cannot quest this turn."
+ },
+ {
+  "printing": "set6-172",
+  "card": "Kakamora - Pirate Chief",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "cosmetic",
+  "note": "ability name + phrasing; same effect",
+  "sourceValue": "HEAD COCONUT Whenever this character quests,\nyou may draw a card, then choose and discard\na card to deal 1 damage to chosen character or\nlocation. If you discarded a Pirate character card,\ndeal 3 damage instead.",
+  "engineValue": "COCONUT LEADER Whenever this character quests, you may draw a card. Then, choose and discard a card to deal 1 damage to chosen character or location. If a Pirate character card was discarded, deal 3 damage to that character or location instead."
+ },
+ {
+  "printing": "set6-021",
+  "card": "Kanga - Nurturing Mother",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "engine-wrong?",
+  "note": "current official text: \"another chosen character of yours\"; engine CHOSEN_CHARACTER_OF_YOURS allows Kanga herself",
+  "sourceValue": "SAFE AND SOUND Whenever this character\nquests, another chosen character of yours can't\nbe challenged until the start of your next turn.",
+  "engineValue": "SAFE AND SOUND Whenever this character quests, choose a character of yours and that character can't be challenged until the start of your next turn."
+ },
+ {
+  "printing": "set6-037",
+  "card": "Madam Mim - Tiny Adversary",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "cosmetic",
+  "note": "ability name ZIM vs BIM",
+  "sourceValue": "Challenger +1 (While challenging, this character\ngets +1 ¤.)\nZIM ZABBERIM BIM Your other characters gain\nChallenger +1.",
+  "engineValue": "Challenger +1 ZIM ZABBERIM ZIM Your other characters gain Challenger +1."
+ },
+ {
+  "printing": "set6-057",
+  "card": "Mama Odie - Solitary Sage",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "cosmetic",
+  "note": "ability name differs (LorcanaJSON)",
+  "sourceValue": "I'VE GOT TO DO EVERYTHING AROUND HERE\nWhenever you play a song, you may move up to\n2 damage counters from chosen character to\nchosen opposing character.",
+  "engineValue": "I HAVE TO DO EVERYTHING AROUND HERE Whenever you play a song, you may move up to 2 damage counters from chosen character to chosen opposing character."
+ },
+ {
+  "printing": "set6-124",
+  "card": "Maui - Half-Shark",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "cosmetic",
+  "note": "ability name spelling",
+  "sourceValue": "Evasive (Only characters with Evasive can challenge this\ncharacter.)\nCHEEEEHOOOO! Whenever this character challenges\nanother character, you may return an action card from\nyour discard to your hand.\nWAYFINDING Whenever you play an action, gain 1 lore.",
+  "engineValue": "Evasive CHEEEEOHOOOO! Whenever this character challenges another character, you may return an action card from your discard to your hand. WAYFINDING Whenever you play an action, gain 1 lore."
+ },
+ {
+  "printing": "set6-187",
+  "card": "Mickey Mouse - Night Watch",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "cosmetic",
+  "note": "ability name SUPPORT vs BACKUP; \"Pluto characters\" vs \"characters named Pluto\"",
+  "sourceValue": "BACKUP Your characters named Pluto gain\nResist +1. (Damage dealt to them is reduced by 1.)",
+  "engineValue": "SUPPORT Your Pluto characters get Resist +1."
+ },
+ {
+  "printing": "set6-187",
+  "card": "Mickey Mouse - Night Watch",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [
+   "Support"
+  ],
+  "engineValue": []
+ },
+ {
+  "printing": "set6-174",
+  "card": "Mr. Big - Shrewd Tycoon",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "cosmetic",
+  "note": "\"or more\" vs \"or greater\"",
+  "sourceValue": "REPUTATION This character can't be challenged\nby characters with 2 ¤ or greater.",
+  "engineValue": "REPUTATION This character can't be challenged by characters with 2 {S} or more."
+ },
+ {
+  "printing": "set6-150",
+  "card": "Nick Wilde - Sly Fox",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "cosmetic",
+  "note": "ability name",
+  "sourceValue": "Shift 1 (You may pay 1 ⬡ to play this on top of one\nof your characters named Nick Wilde.)\nYOU CAN'T TOUCH ME While you have an item in\nplay, this character can't be challenged.",
+  "engineValue": "Shift 1 CAN'T TOUCH ME While you have an item in play, this character can't be challenged."
+ },
+ {
+  "printing": "set6-d23-006",
+  "card": "Oswald - The Lucky Rabbit",
+  "field": "text",
+  "source": "lorcast",
+  "triage": "cosmetic",
+  "note": "\"it enters\" vs \"they enter\"",
+  "sourceValue": "FAVORABLE CHANCE During your turn, whenever a card is put into your inkwell, you may reveal the top card of your deck. If it's an item card, you may play that item for free and they enter play exerted. Otherwise, put it on the bottom of your deck.",
+  "engineValue": "FAVORABLE CHANCE During your turn, whenever a card is put into your inkwell, you may reveal the top card of your deck. If it's an item card, you may play that item for free and it enters play exerted. Otherwise, put it on the bottom of your deck."
+ },
+ {
+  "printing": "set6-d23-006",
+  "card": "Oswald - The Lucky Rabbit",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "cosmetic",
+  "note": "\"it enters\" vs \"they enter\"",
+  "sourceValue": "FAVORABLE CHANCE During your turn, whenever\na card is put into your inkwell, you may reveal\nthe top card of your deck. If it's an item card, you\nmay play that item for free and they enter play\nexerted. Otherwise, put it on the bottom of your\ndeck.",
+  "engineValue": "FAVORABLE CHANCE During your turn, whenever a card is put into your inkwell, you may reveal the top card of your deck. If it's an item card, you may play that item for free and it enters play exerted. Otherwise, put it on the bottom of your deck."
+ },
+ {
+  "printing": "set6-186",
+  "card": "Pluto - Guard Dog",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "cosmetic",
+  "note": "ability name",
+  "sourceValue": "Bodyguard (This character may enter play exerted.\nAn opposing character who challenges one of\nyour characters must choose one with Bodyguard\nif able.)\nGOOD BOY While this character has no damage,\nhe gets +4 ¤.",
+  "engineValue": "Bodyguard BRAVO While this character has no damage, he gets +4 {S}."
+ },
+ {
+  "printing": "set6-127",
+  "card": "Scar - Heartless Hunter",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "engine-wrong?",
+  "note": "current official text: \"TEETH AND AMBITIONS ... to deal 2 damage to another chosen character\" (LorcanaJSON base + Lorcast challenge-promo printing); engine second target allows the same character",
+  "sourceValue": "TEETH AND AMBITIONS When you play this\ncharacter, deal 2 damage to chosen character of\nyours to deal 2 damage to another chosen character.",
+  "engineValue": "BARED TEETH When you play this character, deal 2 damage to chosen character of yours to deal 2 damage to chosen character."
+ },
+ {
+  "printing": "set6-p2-014-challenge",
+  "card": "Scar - Heartless Hunter",
+  "field": "text",
+  "source": "lorcast",
+  "triage": "engine-wrong?",
+  "note": "current official text: \"TEETH AND AMBITIONS ... to deal 2 damage to another chosen character\" (LorcanaJSON base + Lorcast challenge-promo printing); engine second target allows the same character",
+  "sourceValue": "TEETH AND AMBITIONS When you play this character, deal 2 damage to chosen character of yours to deal 2 damage to another chosen character.",
+  "engineValue": "BARED TEETH When you play this character, deal 2 damage to chosen character of yours to deal 2 damage to chosen character."
+ },
+ {
+  "printing": "set6-p2-014-challenge",
+  "card": "Scar - Heartless Hunter",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "engine-wrong?",
+  "note": "current official text: \"TEETH AND AMBITIONS ... to deal 2 damage to another chosen character\" (LorcanaJSON base + Lorcast challenge-promo printing); engine second target allows the same character",
+  "sourceValue": "TEETH AND AMBITIONS When you play this\ncharacter, deal 2 damage to chosen character\nof yours to deal 2 damage to another chosen\ncharacter.",
+  "engineValue": "BARED TEETH When you play this character, deal 2 damage to chosen character of yours to deal 2 damage to chosen character."
+ },
+ {
+  "printing": "set6-040",
+  "card": "The White Rose - Jewel of the Garden",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "cosmetic",
+  "note": "ability name",
+  "sourceValue": "A WEALTH OF HAPPINESS When you play this\ncharacter, gain 1 lore.",
+  "engineValue": "THE BEAUTY OF THE WORLD When you play this character, gain 1 lore."
+ },
+ {
+  "printing": "set6-160",
+  "card": "Yokai - Scientific Supervillain",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "engine-text",
+  "note": "card text \"with {S}\" lacks \"0\"; ability text and filter (strength = 0) are right",
+  "sourceValue": "Shift 6 (You may pay 6 ⬡ to play this on top of one\nof your characters named Yokai.)\nNEUROTRANSMITTER You may play items named\nMicrobots for free.\nTECHNICAL GAIN Whenever this character quests,\ndraw a card for each opposing character with 0 ¤.",
+  "engineValue": "Shift 6 NEUROTRANSMITTER You may play items named Microbots for free. TECHNICAL GAIN Whenever this character quests, draw a card for each opposing character with {S}."
+ },
+ {
+  "printing": "set6-163",
+  "card": "Sail the Azurite Sea",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "superseded",
+  "note": "engine keeps pre-update wording; LorcanaJSON historicData shows it as the old official text (same effect)",
+  "sourceValue": "This turn, you may ink an additional card. Draw a card.",
+  "engineValue": "This turn, you may put an additional card from your hand into your inkwell facedown. Draw a card."
+ },
+ {
+  "printing": "set6-133",
+  "card": "Gold Coin",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "cosmetic",
+  "note": "ability name",
+  "sourceValue": "SPARKLY ACCESS ⟳, 1 ⬡, Banish this item — Ready\nchosen character of yours. They can't quest for the\nrest of this turn.",
+  "engineValue": "GLITTERING ACCESS {E}, 1 {I}, Banish this item — Ready chosen character of yours. They can't quest for the rest of this turn."
+ },
+ {
+  "printing": "set6-067",
+  "card": "Pixie Dust",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "engine-text",
+  "note": "card text reminder prints \"+2 {1}\" (should be +2 {S}); ability text is right",
+  "sourceValue": "FAITH AND TRUST ⟳, 2 ⬡ — Chosen character gains\nChallenger +2 and Evasive until the start of your\nnext turn. (While challenging, they get +2 ¤. Only\ncharacters with Evasive can challenge them.)",
+  "engineValue": "FAITH AND TRUST {E}, {2} {I} — Chosen character gains Challenger +2 and Evasive until the start of your next turn. (While challenging, they get +2 {1}. Only characters with Evasive can challenge them.)"
+ },
+ {
+  "printing": "set6-034",
+  "card": "Hundred Acre Island - Pooh's Home",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "cosmetic",
+  "note": "\"banished here\" vs \"banished while here\"",
+  "sourceValue": "FRIENDS FOREVER During an opponent's turn, whenever a character is\nbanished while here, gain 1 lore.",
+  "engineValue": "FRIENDS FOREVER During an opponent's turn, whenever a character is banished here, gain 1 lore."
+ },
+ {
+  "printing": "set6-102",
+  "card": "Owl Island - Secluded Entrance",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "cosmetic",
+  "note": "ability name LOTS vs A LOT",
+  "sourceValue": "TEAMWORK For each character you have here, you pay 1 ⬡ less for the first\naction you play each turn.\nA LOT TO LEARN Whenever you play a second action in a turn, gain 3 lore.",
+  "engineValue": "TEAMWORK For each character you have here, you pay 1 {I} less for the first action you play each turn. LOTS TO LEARN Whenever you play a second action in a turn, gain 3 lore."
+ },
+ {
+  "printing": "set6-035",
+  "card": "Sugar Rush Speedway - Finish Line",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "cosmetic",
+  "note": "ability name; \"another location\" vs \"a location\" (same: moving here is always from another location)",
+  "sourceValue": "BRING IT HOME, KID! When you move a character here from a location,\nyou may banish this location to gain 3 lore and draw 3 cards.",
+  "engineValue": "BRING IT HOME, LITTLE ONE! When you move a character here from another location, you may banish this location to gain 3 lore and draw 3 cards."
+ },
+ {
+  "printing": "set6-207-enchanted",
+  "card": "Sugar Rush Speedway - Finish Line",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "cosmetic",
+  "note": "ability name; \"another location\" vs \"a location\" (same: moving here is always from another location)",
+  "sourceValue": "BRING IT HOME, KID! When you move a character here from a\nlocation, you may banish this location to gain 3 lore and draw 3 cards.",
+  "engineValue": "BRING IT HOME, LITTLE ONE! When you move a character here from another location, you may banish this location to gain 3 lore and draw 3 cards."
+ },
+ {
+  "printing": "set7-014",
+  "card": "Aurora - Waking Beauty",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [],
+  "engineValue": [
+   "Singer"
+  ]
+ },
+ {
+  "printing": "set7-205-enchanted",
+  "card": "Aurora - Waking Beauty",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [],
+  "engineValue": [
+   "Singer"
+  ]
+ },
+ {
+  "printing": "set7-198",
+  "card": "Bagheera - Guardian Jaguar",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "cosmetic",
+  "note": "ability name + clause order",
+  "sourceValue": "Bodyguard (This character may enter play exerted.\nAn opposing character who challenges one of your\ncharacters must choose one with Bodyguard if able.)\nYOU'VE GOT TO BE BRAVE During an opponent's turn,\nwhen this character is banished, deal 2 damage to\neach opposing character.",
+  "engineValue": "Bodyguard YOU MUST BE BRAVE When this character is banished during an opponent's turn, deal 2 damage to each opposing character."
+ },
+ {
+  "printing": "set7-198",
+  "card": "Bagheera - Guardian Jaguar",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [],
+  "engineValue": [
+   "Bodyguard"
+  ]
+ },
+ {
+  "printing": "set7-104",
+  "card": "Baymax - Giant Robot",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [],
+  "engineValue": [
+   "Shift"
+  ]
+ },
+ {
+  "printing": "set7-217-enchanted",
+  "card": "Belle - Mechanic Extraordinaire",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [],
+  "engineValue": [
+   "Shift"
+  ]
+ },
+ {
+  "printing": "set7-207-enchanted",
+  "card": "Bolt - Superdog",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [],
+  "engineValue": [
+   "Shift"
+  ]
+ },
+ {
+  "printing": "set7-223-epic",
+  "card": "Bolt - Superdog",
+  "field": "lore",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast data differs; engine matches LorcanaJSON",
+  "sourceValue": null,
+  "engineValue": 2
+ },
+ {
+  "printing": "set7-124",
+  "card": "Denahi - Impatient Hunter",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [
+   "Reckless"
+  ],
+  "engineValue": [
+   "Reckless",
+   "Resist"
+  ]
+ },
+ {
+  "printing": "set7-066",
+  "card": "Diablo - Spiteful Raven",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [
+   "Evasive"
+  ],
+  "engineValue": [
+   "Challenger",
+   "Evasive"
+  ]
+ },
+ {
+  "printing": "set7-224-epic",
+  "card": "Elsa - Ice Maker",
+  "field": "lore",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast data differs; engine matches LorcanaJSON",
+  "sourceValue": null,
+  "engineValue": 2
+ },
+ {
+  "printing": "set7-106",
+  "card": "Fidget - Sneaky Bat",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [],
+  "engineValue": [
+   "Evasive"
+  ]
+ },
+ {
+  "printing": "set7-057",
+  "card": "Giant Cobra - Ghostly Serpent",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [],
+  "engineValue": [
+   "Vanish"
+  ]
+ },
+ {
+  "printing": "set7-163",
+  "card": "Heihei - Expanded Consciousness",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [
+   "Shift"
+  ],
+  "engineValue": [
+   "Resist",
+   "Shift"
+  ]
+ },
+ {
+  "printing": "set7-049",
+  "card": "Iago - Giant Spectral Parrot",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [
+   "Evasive"
+  ],
+  "engineValue": [
+   "Evasive",
+   "Vanish"
+  ]
+ },
+ {
+  "printing": "set7-109",
+  "card": "John Silver - Vengeful Pirate",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "cosmetic",
+  "note": "\"was damaged\" vs \"took damage\" (2025 terminology)",
+  "sourceValue": "DRAWN TO A FIGHT If an opposing character took damage\nthis turn, you pay 2 ⬡ less to play this character.\nResist +1 (Damage dealt to this character is reduced by 1.)\nI AIN'T GONE SOFT! Whenever you play an action that isn't a\nsong, you may deal 1 damage to chosen character.",
+  "engineValue": "DRAWN TO A FIGHT If an opposing character was damaged this turn, you pay 2 {I} less to play this character. Resist +1 I AIN'T GONE SOFT! Whenever you play an action that isn't a song, you may deal 1 damage to chosen character."
+ },
+ {
+  "printing": "set7-164",
+  "card": "Kida - Creative Thinker",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "cosmetic",
+  "note": "\"ink supply\" vs \"inkwell\"",
+  "sourceValue": "Ward (Opponents can't choose this character\nexcept to challenge.)\nKEY TO THE PUZZLE ⟳ — Look at the top 2 cards of\nyour deck. Put one into your inkwell facedown and\nexerted and the other on the top of your deck.",
+  "engineValue": "Ward KEY TO THE PUZZLE {E} — Look at the top 2 cards of your deck. Put one into your ink supply, face down and exerted, and the other on top of your deck."
+ },
+ {
+  "printing": "set7-164",
+  "card": "Kida - Creative Thinker",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [],
+  "engineValue": [
+   "Ward"
+  ]
+ },
+ {
+  "printing": "set7-063",
+  "card": "Kronk - Laid Back",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [],
+  "engineValue": [
+   "Ward"
+  ]
+ },
+ {
+  "printing": "set7-172",
+  "card": "Lady Kluck - Protective Confidant",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [
+   "Bodyguard"
+  ],
+  "engineValue": [
+   "Bodyguard",
+   "Ward"
+  ]
+ },
+ {
+  "printing": "set7-133",
+  "card": "Li Shang - Newly Promoted",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "cosmetic",
+  "note": "ability name BIG vs ENORMOUS; \"is damaged\" vs \"has damage\"",
+  "sourceValue": "I WON'T LET YOU DOWN This character can\nchallenge ready characters.\nENORMOUS RESPONSIBILITY While this character\nhas damage, he gets +2 ¤.",
+  "engineValue": "I WON'T LET YOU DOWN This character can challenge ready characters. BIG RESPONSIBILITY While this character is damaged, he gets +2 {S}."
+ },
+ {
+  "printing": "set7-p2-022-challenge",
+  "card": "Li Shang - Newly Promoted",
+  "field": "text",
+  "source": "lorcast",
+  "triage": "cosmetic",
+  "note": "ability name BIG vs ENORMOUS; \"is damaged\" vs \"has damage\"",
+  "sourceValue": "I WON'T LET YOU DOWN This character can challenge ready characters.\nENORMOUS RESPONSIBILITY While this character has damage, he gets +2 {S}.",
+  "engineValue": "I WON'T LET YOU DOWN This character can challenge ready characters. BIG RESPONSIBILITY While this character is damaged, he gets +2 {S}."
+ },
+ {
+  "printing": "set7-p2-022-challenge",
+  "card": "Li Shang - Newly Promoted",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "cosmetic",
+  "note": "ability name BIG vs ENORMOUS; \"is damaged\" vs \"has damage\"",
+  "sourceValue": "I WON'T LET YOU DOWN This character can\nchallenge ready characters.\nENORMOUS RESPONSIBILITY While this character\nhas damage, he gets +2 ¤.",
+  "engineValue": "I WON'T LET YOU DOWN This character can challenge ready characters. BIG RESPONSIBILITY While this character is damaged, he gets +2 {S}."
+ },
+ {
+  "printing": "set7-176",
+  "card": "Maid Marian - Badminton Ace",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "superseded",
+  "note": "engine keeps pre-update wording; LorcanaJSON historicData shows it as the old official text (same effect)",
+  "sourceValue": "GOOD SHOT During an opponent's turn, whenever\none of your Ally characters takes damage, deal 1\ndamage to chosen opposing character.\nFAIR PLAY Your characters named Lady Kluck gain\nResist +1. (Damage dealt to them is reduced by 1.)",
+  "engineValue": "GOOD SHOT During an opponent's turn, whenever one of your Ally characters is damaged, deal 1 damage to chosen opposing character. FAIR PLAY Your characters named Lady Kluck gain Resist +1."
+ },
+ {
+  "printing": "set7-013",
+  "card": "Mirabel Madrigal - Hopeful Dreamer",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [
+   "Evasive"
+  ],
+  "engineValue": [
+   "Evasive",
+   "Singer"
+  ]
+ },
+ {
+  "printing": "set7-079",
+  "card": "Mufasa - Among the Stars",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [
+   "Shift"
+  ],
+  "engineValue": [
+   "Evasive",
+   "Resist",
+   "Shift"
+  ]
+ },
+ {
+  "printing": "set7-141",
+  "card": "Mulan - Imperial General",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [
+   "Shift"
+  ],
+  "engineValue": [
+   "Evasive",
+   "Shift"
+  ]
+ },
+ {
+  "printing": "set7-032",
+  "card": "Perla - Nimble Seamstress",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [
+   "Evasive"
+  ],
+  "engineValue": [
+   "Evasive",
+   "Support"
+  ]
+ },
+ {
+  "printing": "set7-062",
+  "card": "Rajah - Ghostly Tiger",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [],
+  "engineValue": [
+   "Vanish"
+  ]
+ },
+ {
+  "printing": "set7-024",
+  "card": "The Prince - Vigilant Suitor",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [],
+  "engineValue": [
+   "Bodyguard"
+  ]
+ },
+ {
+  "printing": "set7-011",
+  "card": "The Troubadour - Musical Narrator",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [
+   "Resist"
+  ],
+  "engineValue": [
+   "Resist",
+   "Singer"
+  ]
+ },
+ {
+  "printing": "set7-023",
+  "card": "Thunderbolt - Wonder Dog",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [
+   "bodyguard",
+   "shift"
+  ],
+  "engineValue": [
+   "Bodyguard",
+   "Shift"
+  ]
+ },
+ {
+  "printing": "set7-187",
+  "card": "Tuk Tuk - Disarmingly Cute",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [
+   "Bodyguard"
+  ],
+  "engineValue": [
+   "Bodyguard",
+   "Resist"
+  ]
+ },
+ {
+  "printing": "set7-068",
+  "card": "Yzma - Above It All",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [
+   "Shift"
+  ],
+  "engineValue": [
+   "Evasive",
+   "Shift"
+  ]
+ },
+ {
+  "printing": "set7-152",
+  "card": "Devil's Eye Diamond",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "superseded",
+  "note": "engine keeps pre-update wording; LorcanaJSON historicData shows it as the old official text (same effect)",
+  "sourceValue": "THE PRICE OF POWER ⟳ — If one of your characters\ntook damage this turn, gain 1 lore.",
+  "engineValue": "THE PRICE OF POWER {E} — If one of your characters was damaged this turn, gain 1 lore."
+ },
+ {
+  "printing": "set7-218-enchanted",
+  "card": "Devil's Eye Diamond",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "superseded",
+  "note": "engine keeps pre-update wording; LorcanaJSON historicData shows it as the old official text (same effect)",
+  "sourceValue": "THE PRICE OF POWER ⟳ — If one of your\ncharacters took damage this turn, gain 1 lore.",
+  "engineValue": "THE PRICE OF POWER {E} — If one of your characters was damaged this turn, gain 1 lore."
+ },
+ {
+  "printing": "set8-072",
+  "card": "Anna - Magical Mission",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [
+   "Shift"
+  ],
+  "engineValue": [
+   "Shift",
+   "Support"
+  ]
+ },
+ {
+  "printing": "set8-p2-034-promo",
+  "card": "Archimedes - Resourceful Owl",
+  "field": "lore",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast data differs; engine matches LorcanaJSON",
+  "sourceValue": null,
+  "engineValue": 2
+ },
+ {
+  "printing": "set8-071",
+  "card": "Blue Fairy - Guiding Light",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [
+   "Evasive"
+  ],
+  "engineValue": [
+   "Evasive",
+   "Support"
+  ]
+ },
+ {
+  "printing": "set8-125",
+  "card": "Brutus - Fearsome Crocodile",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "superseded",
+  "note": "engine keeps pre-update wording; LorcanaJSON historicData shows it as the old official text (same effect)",
+  "sourceValue": "SPITEFUL During your turn, when this character\nis banished, if one of your characters took damage\nthis turn, gain 2 lore.",
+  "engineValue": "SPITEFUL During your turn, when this character is banished, if one of your characters was damaged this turn, gain 2 lore."
+ },
+ {
+  "printing": "set8-109",
+  "card": "Captain Hook - The Pirate King",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "superseded",
+  "note": "engine keeps pre-update wording; LorcanaJSON historicData shows it as the old official text (same effect)",
+  "sourceValue": "Shift 3 (You may pay 3 ⬡ to play this on top of one\nof your characters named Captain Hook.)\nGIVE 'EM ALL YOU GOT! Once during your turn,\nwhenever an opposing character takes damage, your\nPirate characters get +2 ¤ and gain Resist +2 this\nturn. (Damage dealt to them is reduced by 2.)",
+  "engineValue": "Shift 3 GIVE 'EM ALL YOU GOT! Once during your turn, whenever an opposing character is damaged, your Pirate characters get +2 {S} and gain Resist +2 this turn."
+ },
+ {
+  "printing": "set8-215-enchanted",
+  "card": "Captain Hook - The Pirate King",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "superseded",
+  "note": "engine keeps pre-update wording; LorcanaJSON historicData shows it as the old official text (same effect)",
+  "sourceValue": "Shift 3 (You may pay 3 ⬡ to play this on top of one\nof your characters named Captain Hook.)\nGIVE 'EM ALL YOU GOT! Once during your turn,\nwhenever an opposing character takes damage,\nyour Pirate characters get +2 ¤ and gain Resist +2\nthis turn. (Damage dealt to them is reduced by 2.)",
+  "engineValue": "Shift 3 GIVE 'EM ALL YOU GOT! Once during your turn, whenever an opposing character is damaged, your Pirate characters get +2 {S} and gain Resist +2 this turn."
+ },
+ {
+  "printing": "set8-223-epic",
+  "card": "Goofy - Groundbreaking Chef",
+  "field": "lore",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast data differs; engine matches LorcanaJSON",
+  "sourceValue": null,
+  "engineValue": 2
+ },
+ {
+  "printing": "set8-139",
+  "card": "Lumiere - Fired Up",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "engine-text",
+  "note": "card text lists \"Evasive, Ward\"; official text and engine abilities have Evasive only (Lorcast also lists Ward)",
+  "sourceValue": "Shift 3 (You may pay 3 ⬡ to play this on top of one of\nyour characters named Lumiere.)\nEvasive (Only characters with Evasive can challenge\nthis character.)\nSACREBLEU! Whenever one of your items is\nbanished, this character gets +1 ◊ this turn.",
+  "engineValue": "Shift 3 Evasive, Ward SACREBLEU!: Whenever one of your items is banished, this character gets +1 {L} this turn."
+ },
+ {
+  "printing": "set8-069",
+  "card": "Madam Mim - Rhino",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [],
+  "engineValue": [
+   "Shift"
+  ]
+ },
+ {
+  "printing": "set8-066",
+  "card": "Magica De Spell - Shadow Form",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "cosmetic",
+  "note": "\"one of your other characters\" vs \"another chosen character of yours\" (own characters; Ward irrelevant)",
+  "sourceValue": "Evasive (Only characters with Evasive can\nchallenge this character.)\nDANCE OF DARKNESS When you play this\ncharacter, you may return another chosen\ncharacter of yours to your hand to draw a card.",
+  "engineValue": "Evasive DANCE OF DARKNESS When you play this character, you may return one of your other characters to your hand to draw a card."
+ },
+ {
+  "printing": "set8-196",
+  "card": "Nathaniel Flint - Notorious Pirate",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "superseded",
+  "note": "engine keeps pre-update wording; LorcanaJSON historicData shows it as the old official text (same effect)",
+  "sourceValue": "PREDATORY INSTINCT You can't play this character\nunless an opposing character took damage this turn.",
+  "engineValue": "PREDATORY INSTINCT You can't play this character unless an opposing character was damaged this turn."
+ },
+ {
+  "printing": "set8-207-enchanted",
+  "card": "Perdita - Determined Mother",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [],
+  "engineValue": [
+   "Shift"
+  ]
+ },
+ {
+  "printing": "set8-224-epic",
+  "card": "Pinocchio - Strings Attached",
+  "field": "lore",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast data differs; engine matches LorcanaJSON",
+  "sourceValue": null,
+  "engineValue": 2
+ },
+ {
+  "printing": "set8-140",
+  "card": "The Coachman - Greedy Deceiver",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [
+   "Reckless"
+  ],
+  "engineValue": []
+ },
+ {
+  "printing": "set8-134",
+  "card": "Thumper - Young Bunny",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "engine-text",
+  "note": "card and ability text \"+3 this turn\" lack {S}; effect is strength +3 (right)",
+  "sourceValue": "YOU CAN DO IT! ⟳ — Chosen character gets +3 ¤\nthis turn.",
+  "engineValue": "YOU CAN DO IT! {E} — Chosen character gets +3 this turn."
+ },
+ {
+  "printing": "set8-202",
+  "card": "Beyond the Horizon",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "representation",
+  "note": "Sing Together only in card text title; engine falls back to parseTextSingTogetherThreshold (play-card-rules.ts:687)",
+  "sourceValue": [
+   "Sing Together"
+  ],
+  "engineValue": []
+ },
+ {
+  "printing": "set8-202",
+  "card": "Beyond the Horizon",
+  "field": "keywords",
+  "source": "lorcanajson",
+  "triage": "representation",
+  "note": "Sing Together only in card text title; engine falls back to parseTextSingTogetherThreshold (play-card-rules.ts:687)",
+  "sourceValue": [
+   "Sing Together 7"
+  ],
+  "engineValue": []
+ },
+ {
+  "printing": "set8-079",
+  "card": "Fantastical and Magical",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "representation",
+  "note": "Sing Together only in card text title; engine falls back to parseTextSingTogetherThreshold (play-card-rules.ts:687)",
+  "sourceValue": [
+   "Sing Together"
+  ],
+  "engineValue": []
+ },
+ {
+  "printing": "set8-079",
+  "card": "Fantastical and Magical",
+  "field": "keywords",
+  "source": "lorcanajson",
+  "triage": "representation",
+  "note": "Sing Together only in card text title; engine falls back to parseTextSingTogetherThreshold (play-card-rules.ts:687)",
+  "sourceValue": [
+   "Sing Together 9"
+  ],
+  "engineValue": []
+ },
+ {
+  "printing": "set8-212-enchanted",
+  "card": "Fantastical and Magical",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "representation",
+  "note": "Sing Together only in card text title; engine falls back to parseTextSingTogetherThreshold (play-card-rules.ts:687)",
+  "sourceValue": [
+   "Sing Together"
+  ],
+  "engineValue": []
+ },
+ {
+  "printing": "set8-212-enchanted",
+  "card": "Fantastical and Magical",
+  "field": "keywords",
+  "source": "lorcanajson",
+  "triage": "representation",
+  "note": "Sing Together only in card text title; engine falls back to parseTextSingTogetherThreshold (play-card-rules.ts:687)",
+  "sourceValue": [
+   "Sing Together 9"
+  ],
+  "engineValue": []
+ },
+ {
+  "printing": "set8-175",
+  "card": "Heads Held High",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "representation",
+  "note": "Sing Together only in card text title; engine falls back to parseTextSingTogetherThreshold (play-card-rules.ts:687)",
+  "sourceValue": [
+   "Sing Together"
+  ],
+  "engineValue": []
+ },
+ {
+  "printing": "set8-175",
+  "card": "Heads Held High",
+  "field": "keywords",
+  "source": "lorcanajson",
+  "triage": "representation",
+  "note": "Sing Together only in card text title; engine falls back to parseTextSingTogetherThreshold (play-card-rules.ts:687)",
+  "sourceValue": [
+   "Sing Together 6"
+  ],
+  "engineValue": []
+ },
+ {
+  "printing": "set8-042",
+  "card": "It Means No Worries",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "representation",
+  "note": "Sing Together only in card text title; engine falls back to parseTextSingTogetherThreshold (play-card-rules.ts:687)",
+  "sourceValue": [
+   "Sing Together"
+  ],
+  "engineValue": []
+ },
+ {
+  "printing": "set8-042",
+  "card": "It Means No Worries",
+  "field": "keywords",
+  "source": "lorcanajson",
+  "triage": "representation",
+  "note": "Sing Together only in card text title; engine falls back to parseTextSingTogetherThreshold (play-card-rules.ts:687)",
+  "sourceValue": [
+   "Sing Together 9"
+  ],
+  "engineValue": []
+ },
+ {
+  "printing": "set8-208-enchanted",
+  "card": "It Means No Worries",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "representation",
+  "note": "Sing Together only in card text title; engine falls back to parseTextSingTogetherThreshold (play-card-rules.ts:687)",
+  "sourceValue": [
+   "Sing Together"
+  ],
+  "engineValue": []
+ },
+ {
+  "printing": "set8-208-enchanted",
+  "card": "It Means No Worries",
+  "field": "keywords",
+  "source": "lorcanajson",
+  "triage": "representation",
+  "note": "Sing Together only in card text title; engine falls back to parseTextSingTogetherThreshold (play-card-rules.ts:687)",
+  "sourceValue": [
+   "Sing Together 9"
+  ],
+  "engineValue": []
+ },
+ {
+  "printing": "set8-147",
+  "card": "Nothing We Won't Do",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "representation",
+  "note": "Sing Together only in card text title; engine falls back to parseTextSingTogetherThreshold (play-card-rules.ts:687)",
+  "sourceValue": [
+   "Sing Together"
+  ],
+  "engineValue": []
+ },
+ {
+  "printing": "set8-147",
+  "card": "Nothing We Won't Do",
+  "field": "keywords",
+  "source": "lorcanajson",
+  "triage": "representation",
+  "note": "Sing Together only in card text title; engine falls back to parseTextSingTogetherThreshold (play-card-rules.ts:687)",
+  "sourceValue": [
+   "Sing Together 8"
+  ],
+  "engineValue": []
+ },
+ {
+  "printing": "set8-115",
+  "card": "Stopped Chaos in Its Tracks",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "representation",
+  "note": "Sing Together only in card text title; engine falls back to parseTextSingTogetherThreshold (play-card-rules.ts:687)",
+  "sourceValue": [
+   "Sing Together"
+  ],
+  "engineValue": []
+ },
+ {
+  "printing": "set8-115",
+  "card": "Stopped Chaos in Its Tracks",
+  "field": "keywords",
+  "source": "lorcanajson",
+  "triage": "representation",
+  "note": "Sing Together only in card text title; engine falls back to parseTextSingTogetherThreshold (play-card-rules.ts:687)",
+  "sourceValue": [
+   "Sing Together 8"
+  ],
+  "engineValue": []
+ },
+ {
+  "printing": "set8-116",
+  "card": "Wrong Lever!",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "cosmetic",
+  "note": "\"Pull the Lever! card\" vs \"card named Pull the Lever!\"; \"owner's deck\" vs \"player's deck\"",
+  "sourceValue": "Choose one:\n• Return chosen character to their player's hand.\n• Put a card named Pull the Lever! from your discard on\nthe bottom of your deck to put chosen character on\nthe bottom of their player's deck.",
+  "engineValue": "Choose one:\n- Return chosen character to their player's hand.\n- Put a Pull the Lever! card from your discard pile on the bottom of your deck to put chosen character on the bottom of their owner's deck."
+ },
+ {
+  "printing": "set8-216-enchanted",
+  "card": "Wrong Lever!",
+  "field": "text",
+  "source": "lorcast",
+  "triage": "cosmetic",
+  "note": "\"Pull the Lever! card\" vs \"card named Pull the Lever!\"; \"owner's deck\" vs \"player's deck\"",
+  "sourceValue": "Choose one:\n- Return chosen character to their player's hand.\n- Put a card named Pull the Lever! from your discard on the bottom of your deck to put chosen character on the bottom of their player's deck.",
+  "engineValue": "Choose one:\n- Return chosen character to their player's hand.\n- Put a Pull the Lever! card from your discard pile on the bottom of your deck to put chosen character on the bottom of their owner's deck."
+ },
+ {
+  "printing": "set8-216-enchanted",
+  "card": "Wrong Lever!",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "cosmetic",
+  "note": "\"Pull the Lever! card\" vs \"card named Pull the Lever!\"; \"owner's deck\" vs \"player's deck\"",
+  "sourceValue": "Choose one:\n• Return chosen character to their player's hand.\n• Put a card named Pull the Lever! from your discard\non the bottom of your deck to put chosen character\non the bottom of their player's deck.",
+  "engineValue": "Choose one:\n- Return chosen character to their player's hand.\n- Put a Pull the Lever! card from your discard pile on the bottom of your deck to put chosen character on the bottom of their owner's deck."
+ },
+ {
+  "printing": "set9-093",
+  "card": "Daisy Duck - Secret Agent",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [
+   "Evasive"
+  ],
+  "engineValue": []
+ },
+ {
+  "printing": "set9-242-iconic",
+  "card": "Mickey Mouse - Brave Little Prince",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [
+   "Shift"
+  ],
+  "engineValue": [
+   "Evasive",
+   "Shift"
+  ]
+ },
+ {
+  "printing": "set9-c2-005-challenge",
+  "card": "Pegasus - Gift for Hercules",
+  "field": "classifications",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast data differs; engine matches LorcanaJSON",
+  "sourceValue": [],
+  "engineValue": [
+   "Ally",
+   "Storyborn"
+  ]
+ },
+ {
+  "printing": "set9-110",
+  "card": "Powerline - World's Greatest Rock Star",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [
+   "Shift"
+  ],
+  "engineValue": [
+   "Shift",
+   "Singer"
+  ]
+ },
+ {
+  "printing": "set9-233-enchanted",
+  "card": "Powerline - World's Greatest Rock Star",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [],
+  "engineValue": [
+   "Shift",
+   "Singer"
+  ]
+ },
+ {
+  "printing": "set9-p3-011-promo",
+  "card": "Tinker Bell - Giant Fairy",
+  "field": "text",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast P3 printing typo \"PUN PIRATE!\"",
+  "sourceValue": "Shift 4 {I} (You may pay 4 {I} to play this on top of one of your characters named Tinker Bell.)\nROCK THE BOAT When you play this character, deal 1 damage to each opposing character.\nPUN PIRATE! During your turn, whenever this character banishes another character in a challenge, you may deal 2 damage to chosen opposing character.",
+  "engineValue": "Shift 4 {I} ROCK THE BOAT When you play this character, deal 1 damage to each opposing character. PUNY PIRATE! During your turn, whenever this character banishes another character in a challenge, you may deal 2 damage to chosen opposing character."
+ },
+ {
+  "printing": "set9-132",
+  "card": "A Pirate’s Life",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "representation",
+  "note": "Sing Together only in card text title; engine falls back to parseTextSingTogetherThreshold (play-card-rules.ts:687)",
+  "sourceValue": [
+   "Sing Together"
+  ],
+  "engineValue": []
+ },
+ {
+  "printing": "set9-132",
+  "card": "A Pirate’s Life",
+  "field": "keywords",
+  "source": "lorcanajson",
+  "triage": "representation",
+  "note": "Sing Together only in card text title; engine falls back to parseTextSingTogetherThreshold (play-card-rules.ts:687)",
+  "sourceValue": [
+   "Sing Together 6"
+  ],
+  "engineValue": []
+ },
+ {
+  "printing": "set9-166",
+  "card": "Dig a Little Deeper",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "representation",
+  "note": "Sing Together only in card text title; engine falls back to parseTextSingTogetherThreshold (play-card-rules.ts:687)",
+  "sourceValue": [
+   "Sing Together"
+  ],
+  "engineValue": []
+ },
+ {
+  "printing": "set9-166",
+  "card": "Dig a Little Deeper",
+  "field": "keywords",
+  "source": "lorcanajson",
+  "triage": "representation",
+  "note": "Sing Together only in card text title; engine falls back to parseTextSingTogetherThreshold (play-card-rules.ts:687)",
+  "sourceValue": [
+   "Sing Together 8"
+  ],
+  "engineValue": []
+ },
+ {
+  "printing": "set9-130",
+  "card": "I2I",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "representation",
+  "note": "Sing Together only in card text title; engine falls back to parseTextSingTogetherThreshold (play-card-rules.ts:687)",
+  "sourceValue": [
+   "Sing Together"
+  ],
+  "engineValue": []
+ },
+ {
+  "printing": "set9-130",
+  "card": "I2I",
+  "field": "keywords",
+  "source": "lorcanajson",
+  "triage": "representation",
+  "note": "Sing Together only in card text title; engine falls back to parseTextSingTogetherThreshold (play-card-rules.ts:687)",
+  "sourceValue": [
+   "Sing Together 9"
+  ],
+  "engineValue": []
+ },
+ {
+  "printing": "set9-234-enchanted",
+  "card": "I2I",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "representation",
+  "note": "Sing Together only in card text title; engine falls back to parseTextSingTogetherThreshold (play-card-rules.ts:687)",
+  "sourceValue": [
+   "Sing Together"
+  ],
+  "engineValue": []
+ },
+ {
+  "printing": "set9-234-enchanted",
+  "card": "I2I",
+  "field": "keywords",
+  "source": "lorcanajson",
+  "triage": "representation",
+  "note": "Sing Together only in card text title; engine falls back to parseTextSingTogetherThreshold (play-card-rules.ts:687)",
+  "sourceValue": [
+   "Sing Together 9"
+  ],
+  "engineValue": []
+ },
+ {
+  "printing": "set9-025",
+  "card": "Look at This Family",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "representation",
+  "note": "Sing Together only in card text title; engine falls back to parseTextSingTogetherThreshold (play-card-rules.ts:687)",
+  "sourceValue": [
+   "Sing Together"
+  ],
+  "engineValue": []
+ },
+ {
+  "printing": "set9-025",
+  "card": "Look at This Family",
+  "field": "keywords",
+  "source": "lorcanajson",
+  "triage": "representation",
+  "note": "Sing Together only in card text title; engine falls back to parseTextSingTogetherThreshold (play-card-rules.ts:687)",
+  "sourceValue": [
+   "Sing Together 7"
+  ],
+  "engineValue": []
+ },
+ {
+  "printing": "set9-060",
+  "card": "Second Star to the Right",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "representation",
+  "note": "Sing Together only in card text title; engine falls back to parseTextSingTogetherThreshold (play-card-rules.ts:687)",
+  "sourceValue": [
+   "Sing Together"
+  ],
+  "engineValue": []
+ },
+ {
+  "printing": "set9-060",
+  "card": "Second Star to the Right",
+  "field": "keywords",
+  "source": "lorcanajson",
+  "triage": "representation",
+  "note": "Sing Together only in card text title; engine falls back to parseTextSingTogetherThreshold (play-card-rules.ts:687)",
+  "sourceValue": [
+   "Sing Together 10"
+  ],
+  "engineValue": []
+ },
+ {
+  "printing": "set9-202",
+  "card": "The Mob Song",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "representation",
+  "note": "Sing Together only in card text title; engine falls back to parseTextSingTogetherThreshold (play-card-rules.ts:687)",
+  "sourceValue": [
+   "Sing Together"
+  ],
+  "engineValue": []
+ },
+ {
+  "printing": "set9-202",
+  "card": "The Mob Song",
+  "field": "keywords",
+  "source": "lorcanajson",
+  "triage": "representation",
+  "note": "Sing Together only in card text title; engine falls back to parseTextSingTogetherThreshold (play-card-rules.ts:687)",
+  "sourceValue": [
+   "Sing Together 10"
+  ],
+  "engineValue": []
+ },
+ {
+  "printing": "set10-123",
+  "card": "Aladdin - Barreling Through",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [
+   "Reckless"
+  ],
+  "engineValue": [
+   "Boost",
+   "Reckless"
+  ]
+ },
+ {
+  "printing": "set10-216-epic",
+  "card": "Aladdin - Barreling Through",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [
+   "Reckless"
+  ],
+  "engineValue": [
+   "Boost",
+   "Reckless"
+  ]
+ },
+ {
+  "printing": "set10-017",
+  "card": "Ariel - Ethereal Voice",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [],
+  "engineValue": [
+   "Boost"
+  ]
+ },
+ {
+  "printing": "set10-241-iconic",
+  "card": "Ariel - Ethereal Voice",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [],
+  "engineValue": [
+   "Boost"
+  ]
+ },
+ {
+  "printing": "set10-113",
+  "card": "Beast - Aggressive Lord",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [],
+  "engineValue": [
+   "Boost"
+  ]
+ },
+ {
+  "printing": "set10-060",
+  "card": "Cheshire Cat - Inexplicable",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [],
+  "engineValue": [
+   "Boost"
+  ]
+ },
+ {
+  "printing": "set10-175",
+  "card": "Clawhauser - Donut Detective",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [],
+  "engineValue": [
+   "Challenger"
+  ]
+ },
+ {
+  "printing": "set10-142",
+  "card": "Cri-Kee - Good Luck Charm",
+  "field": "keywords",
+  "source": "lorcanajson",
+  "triage": "engine-wrong",
+  "note": "Alert printed but no keyword ability; card flagged missingImplementation: true",
+  "sourceValue": [
+   "Alert"
+  ],
+  "engineValue": []
+ },
+ {
+  "printing": "set10-154",
+  "card": "Daisy Duck - Paranormal Investigator",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [
+   "Shift"
+  ],
+  "engineValue": [
+   "Shift",
+   "Support"
+  ]
+ },
+ {
+  "printing": "set10-192",
+  "card": "Fairy Godmother - Magical Benefactor",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [],
+  "engineValue": [
+   "Boost"
+  ]
+ },
+ {
+  "printing": "set10-081",
+  "card": "Flynn Rider - Spectral Scoundrel",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "cosmetic",
+  "note": "phrasing only",
+  "sourceValue": "Boost 2 ⬡ (Once during your turn, you may pay\n2 ⬡ to put the top card of your deck facedown\nunder this character.)\nI'LL TAKE THAT While there's a card under this\ncharacter, he gets +2 ¤ and +1 ◊.",
+  "engineValue": "Boost 2 {I} (Once during your turn, you may pay 2 {I} to put the top card of your deck face down under this character.) I'LL TAKE THAT As long as this character has at least one card under it, it gets +2 {S} and +1 {L}."
+ },
+ {
+  "printing": "set10-081",
+  "card": "Flynn Rider - Spectral Scoundrel",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [],
+  "engineValue": [
+   "Boost"
+  ]
+ },
+ {
+  "printing": "set10-002",
+  "card": "Gaston - Frightful Bully",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [],
+  "engineValue": [
+   "Boost"
+  ]
+ },
+ {
+  "printing": "set10-206-epic",
+  "card": "Gaston - Frightful Bully",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [],
+  "engineValue": [
+   "Boost"
+  ]
+ },
+ {
+  "printing": "set10-149",
+  "card": "Jasmine - Soothing Princess",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [],
+  "engineValue": [
+   "Boost"
+  ]
+ },
+ {
+  "printing": "set10-159",
+  "card": "Kristoff - Mining the Ruins",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [],
+  "engineValue": [
+   "Boost"
+  ]
+ },
+ {
+  "printing": "set10-218-epic",
+  "card": "Kristoff - Mining the Ruins",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [],
+  "engineValue": [
+   "Boost"
+  ]
+ },
+ {
+  "printing": "set10-124",
+  "card": "Lady Tremaine - Sinister Socialite",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [],
+  "engineValue": [
+   "Boost"
+  ]
+ },
+ {
+  "printing": "set10-233-enchanted",
+  "card": "Lady Tremaine - Sinister Socialite",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [],
+  "engineValue": [
+   "Boost"
+  ]
+ },
+ {
+  "printing": "set10-183",
+  "card": "Lexington - Small in Stature",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [],
+  "engineValue": [
+   "Alert"
+  ]
+ },
+ {
+  "printing": "set10-092",
+  "card": "Little John - Impermanent Outlaw",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [],
+  "engineValue": [
+   "Boost"
+  ]
+ },
+ {
+  "printing": "set10-086",
+  "card": "Megara - Secret Keeper",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [],
+  "engineValue": [
+   "Boost"
+  ]
+ },
+ {
+  "printing": "set10-213-epic",
+  "card": "Megara - Secret Keeper",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [],
+  "engineValue": [
+   "Boost"
+  ]
+ },
+ {
+  "printing": "set10-058",
+  "card": "Merlin - Completing His Research",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [],
+  "engineValue": [
+   "Boost"
+  ]
+ },
+ {
+  "printing": "set10-209-epic",
+  "card": "Merlin - Completing His Research",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [],
+  "engineValue": [
+   "Boost"
+  ]
+ },
+ {
+  "printing": "set10-171",
+  "card": "Robin Hood - Ephemeral Archer",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [],
+  "engineValue": [
+   "Boost"
+  ]
+ },
+ {
+  "printing": "set10-221-epic",
+  "card": "Robin Hood - Ephemeral Archer",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [],
+  "engineValue": [
+   "Boost"
+  ]
+ },
+ {
+  "printing": "set10-153",
+  "card": "Scar - Eerily Prepared",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [],
+  "engineValue": [
+   "Boost"
+  ]
+ },
+ {
+  "printing": "set10-020",
+  "card": "Simba - King in the Making",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [],
+  "engineValue": [
+   "Boost"
+  ]
+ },
+ {
+  "printing": "set10-224-enchanted",
+  "card": "Simba - King in the Making",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [],
+  "engineValue": [
+   "Boost"
+  ]
+ },
+ {
+  "printing": "set10-059",
+  "card": "Ursula - Whisper of Vanessa",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [],
+  "engineValue": [
+   "Boost"
+  ]
+ },
+ {
+  "printing": "set10-093",
+  "card": "Webby Vanderquack - Junior Prospector",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [
+   "Shift"
+  ],
+  "engineValue": [
+   "Shift",
+   "Ward"
+  ]
+ },
+ {
+  "printing": "set10-229-enchanted",
+  "card": "Webby Vanderquack - Junior Prospector",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [
+   "Shift"
+  ],
+  "engineValue": [
+   "Shift",
+   "Ward"
+  ]
+ },
+ {
+  "printing": "set10-193",
+  "card": "Zeus - Missing His Spark",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [],
+  "engineValue": [
+   "Boost"
+  ]
+ },
+ {
+  "printing": "set10-129",
+  "card": "Next Stop, Olympus",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "cosmetic",
+  "note": "\"ACTION\" prefix (Lorcast artifact) and \"another character\" vs \"a character\" in the enchanted print",
+  "sourceValue": "If you have a character with 5 ¤ or more in play, you\npay 2 ⬡ less to play this action.\nReady chosen character. They can't quest for the rest\nof this turn. The next time they challenge another\ncharacter this turn, gain 1 lore.",
+  "engineValue": "ACTION If you have a character with 5 {S} or more in play, you pay 2 {I} less to play this action. Ready chosen character. They can't quest for the rest of this turn. The next time they challenge another character this turn, gain 1 lore."
+ },
+ {
+  "printing": "set10-234-enchanted",
+  "card": "Next Stop, Olympus",
+  "field": "text",
+  "source": "lorcast",
+  "triage": "cosmetic",
+  "note": "\"ACTION\" prefix (Lorcast artifact) and \"another character\" vs \"a character\" in the enchanted print",
+  "sourceValue": "Action If you have a character with 5 {S} or more in play, you pay 2 {I} less to play this action.\nReady chosen character. They can't quest for the rest of this turn. The next time they challenge a character this turn, gain 1 lore.",
+  "engineValue": "ACTION If you have a character with 5 {S} or more in play, you pay 2 {I} less to play this action. Ready chosen character. They can't quest for the rest of this turn. The next time they challenge another character this turn, gain 1 lore."
+ },
+ {
+  "printing": "set10-234-enchanted",
+  "card": "Next Stop, Olympus",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "cosmetic",
+  "note": "\"ACTION\" prefix (Lorcast artifact) and \"another character\" vs \"a character\" in the enchanted print",
+  "sourceValue": "If you have a character with 5 ¤ or more in play,\nyou pay 2 ⬡ less to play this action.\nReady chosen character. They can't quest for the\nrest of this turn. The next time they challenge a\ncharacter this turn, gain 1 lore.",
+  "engineValue": "ACTION If you have a character with 5 {S} or more in play, you pay 2 {I} less to play this action. Ready chosen character. They can't quest for the rest of this turn. The next time they challenge another character this turn, gain 1 lore."
+ },
+ {
+  "printing": "set10-095",
+  "card": "Trust In Me",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "engine-text",
+  "note": "card text \"-1 until\" lacks {L}; effect is lore -1 (right)",
+  "sourceValue": "(A character with cost 6 or more can ⟳ to sing this song\nfor free.)\nChoose one:\n• Each opposing character gets -1 ◊ until the start of\nyour next turn.\n• Each opponent chooses and discards 2 cards.",
+  "engineValue": "Choose one:\n- Each opposing character gets -1 until the start of your next turn.\n- Each opponent chooses and discards 2 cards."
+ },
+ {
+  "printing": "set10-034",
+  "card": "Duckburg - Funso’s Funzone",
+  "field": "text",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast drops {I}; engine ability-name casing is cosmetic",
+  "sourceValue": "WHERE FUN IS IN THE ZONE Whenever a character quests while here, you pay 2 less for the next character you play this turn.",
+  "engineValue": "Where Fun Is in the Zone Whenever a character quests while here, you pay 2 {I} less for the next character you play this turn."
+ },
+ {
+  "printing": "set10-p3-019-challenge",
+  "card": "The Great Illuminary - Abandoned Laboratory",
+  "field": "text",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast drops {E}",
+  "sourceValue": "STARTLING DISCOVERY Characters gain \" — Draw a card\" while here.",
+  "engineValue": "STARTLING DISCOVERY Characters gain \" {E} — Draw a card\" while here."
+ },
+ {
+  "printing": "set11-180",
+  "card": "Amos Slade - Tenacious Tracker",
+  "field": "keywords",
+  "source": "lorcanajson",
+  "triage": "engine-wrong",
+  "note": "Alert printed but no keyword ability; card flagged missingImplementation: true",
+  "sourceValue": [
+   "Alert"
+  ],
+  "engineValue": []
+ },
+ {
+  "printing": "set11-227-enchanted",
+  "card": "Anna - Soothing Sister",
+  "field": "text",
+  "source": "lorcast",
+  "triage": "cosmetic",
+  "note": "\"this card gains Shift\" vs \"this character gains Shift\"",
+  "sourceValue": "UNUSUAL TRANSFORMATION If a card left a player's discard this turn, this character gains Shift 0 {I}. WARM HEART Whenever this character quests, you may gain lore equal to the {L} of a character card in your discard. If you do, put that card on the bottom of your deck.",
+  "engineValue": "UNUSUAL TRANSFORMATION If a card left a player's discard this turn, this card gains Shift 0 {I}. WARM HEART Whenever this character quests, you may gain lore equal to the {L} of a character card in your discard. If you do, put that card on the bottom of your deck."
+ },
+ {
+  "printing": "set11-227-enchanted",
+  "card": "Anna - Soothing Sister",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "cosmetic",
+  "note": "\"this card gains Shift\" vs \"this character gains Shift\"",
+  "sourceValue": "UNUSUAL TRANSFORMATION If a card left a player's\ndiscard this turn, this character gains Shift 0 ⬡.\nWARM HEART Whenever this character quests, you\nmay gain lore equal to the ◊ of a character card in\nyour discard. If you do, put that card on the bottom\nof your deck.",
+  "engineValue": "UNUSUAL TRANSFORMATION If a card left a player's discard this turn, this card gains Shift 0 {I}. WARM HEART Whenever this character quests, you may gain lore equal to the {L} of a character card in your discard. If you do, put that card on the bottom of your deck."
+ },
+ {
+  "printing": "set11-189",
+  "card": "Gigi - Best in Snow",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [],
+  "engineValue": [
+   "Alert"
+  ]
+ },
+ {
+  "printing": "set11-223-enchanted",
+  "card": "Lilo - Rock Star",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [],
+  "engineValue": [
+   "Shift"
+  ]
+ },
+ {
+  "printing": "set11-219-epic",
+  "card": "Mickey Mouse - Bob Cratchit",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "superseded",
+  "note": "official update adds \"facedown\"",
+  "sourceValue": "HARD WORK Whenever this character quests, put\nthe top card of your deck facedown under him.\nA GIVING HEART When this character is banished\nin a challenge, you may put all cards that were\nunder him under another chosen character or\nlocation of yours facedown.",
+  "engineValue": "HARD WORK Whenever this character quests, put the top card of your deck facedown under him. A GIVING HEART When this character is banished in a challenge, you may put all cards that were under him under another chosen character or location of yours."
+ },
+ {
+  "printing": "set11-108",
+  "card": "Mulan - Ready for Battle",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "engine-text",
+  "note": "card text \"5 or more\" lacks {S}; ability text and condition are right",
+  "sourceValue": "NOBLE SPIRIT If you have a character in play with\ndamage, you pay 1 ⬡ less to play this character.\nFIGHTING SPIRIT If you have a character in play\nwith 5 ¤ or more, you pay 1 ⬡ less to play this\ncharacter.",
+  "engineValue": "NOBLE SPIRIT If you have a character in play with damage, you pay 1 {I} less to play this character. FIGHTING SPIRIT If you have a character in play with 5 or more, you pay 1 {I} less to play this character."
+ },
+ {
+  "printing": "set11-142",
+  "card": "Sina - Vigilant Parent",
+  "field": "keywords",
+  "source": "lorcanajson",
+  "triage": "engine-wrong",
+  "note": "Alert printed but no keyword ability; card flagged missingImplementation: true",
+  "sourceValue": [
+   "Alert"
+  ],
+  "engineValue": []
+ },
+ {
+  "printing": "set11-228-enchanted",
+  "card": "Colors of the Wind",
+  "field": "text",
+  "source": "lorcast",
+  "triage": "engine-text",
+  "note": "enchanted printing card text \"ink type of cards\" differs from base/official \"ink symbol on cards\"; both printings share the same effect (distinct-revealed-ink-types); dual-ink counting is a behavior check for CHORE-121",
+  "sourceValue": "Each player reveals the top card of their deck. Draw a card for each different ink symbol on cards revealed this way.",
+  "engineValue": "Each player reveals the top card of their deck. Draw a card for each different ink type of cards revealed this way."
+ },
+ {
+  "printing": "set11-228-enchanted",
+  "card": "Colors of the Wind",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "engine-text",
+  "note": "enchanted printing card text \"ink type of cards\" differs from base/official \"ink symbol on cards\"; both printings share the same effect (distinct-revealed-ink-types); dual-ink counting is a behavior check for CHORE-121",
+  "sourceValue": "Each player reveals the top card of their deck. Draw a\ncard for each different ink symbol on cards revealed\nthis way.",
+  "engineValue": "Each player reveals the top card of their deck. Draw a card for each different ink type of cards revealed this way."
+ },
+ {
+  "printing": "set11-134",
+  "card": "Scrooge's Counting House - Ebenezer's Office",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [],
+  "engineValue": [
+   "Boost"
+  ]
+ },
+ {
+  "printing": "set12-143",
+  "card": "Syndrome - Evil Inventor",
+  "field": "keywords",
+  "source": "lorcanajson",
+  "triage": "engine-wrong",
+  "note": "Alert printed but no keyword ability; card flagged missingImplementation: true",
+  "sourceValue": [
+   "Alert"
+  ],
+  "engineValue": []
+ },
+ {
+  "printing": "set12-178",
+  "card": "Violet Parr - At Wits' End",
+  "field": "keywords",
+  "source": "lorcanajson",
+  "triage": "engine-wrong",
+  "note": "Alert printed but no keyword ability; card flagged missingImplementation: true",
+  "sourceValue": [
+   "Alert"
+  ],
+  "engineValue": []
+ },
+ {
+  "printing": "set12-031",
+  "card": "Metamorphosis",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [
+   "Shift"
+  ],
+  "engineValue": []
+ },
+ {
+  "printing": "set13-133",
+  "card": "Dash Parr & Violet Parr - Super Siblings",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [
+   "Evasive"
+  ],
+  "engineValue": [
+   "Evasive",
+   "Resist",
+   "Shift"
+  ]
+ },
+ {
+  "printing": "set13-241-enchanted",
+  "card": "Dash Parr & Violet Parr - Super Siblings",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [
+   "Evasive"
+  ],
+  "engineValue": [
+   "Evasive",
+   "Resist",
+   "Shift"
+  ]
+ },
+ {
+  "printing": "set13-184",
+  "card": "Dr. Hamsterviel - Evil Observer",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [],
+  "engineValue": [
+   "Alert"
+  ]
+ },
+ {
+  "printing": "set13-120",
+  "card": "Grandma Wu - Fierce Red Panda",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [],
+  "engineValue": [
+   "Shift"
+  ]
+ },
+ {
+  "printing": "set13-143",
+  "card": "Launchpad - Sky Patrol",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [],
+  "engineValue": [
+   "Alert"
+  ]
+ },
+ {
+  "printing": "set13-125",
+  "card": "Meilin Lee - Popular Red Panda",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [],
+  "engineValue": [
+   "Shift"
+  ]
+ },
+ {
+  "printing": "set13-240-enchanted",
+  "card": "Meilin Lee - Popular Red Panda",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [],
+  "engineValue": [
+   "Shift"
+  ]
+ },
+ {
+  "printing": "set13-099",
+  "card": "Mickey Mouse & Minnie Mouse - Adventuring Duo",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [],
+  "engineValue": [
+   "Shift"
+  ]
+ },
+ {
+  "printing": "set13-238-enchanted",
+  "card": "Mickey Mouse & Minnie Mouse - Adventuring Duo",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [],
+  "engineValue": [
+   "Shift"
+  ]
+ },
+ {
+  "printing": "set13-129",
+  "card": "Ming Lee - Giant Red Panda",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [],
+  "engineValue": [
+   "Shift"
+  ]
+ },
+ {
+  "printing": "set13-002",
+  "card": "Ming Lee - Proud Parent",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "engine-text",
+  "note": "card text says \"Mei Lee\"; ability text and filter say \"Meilin Lee\" (official). Text-only",
+  "sourceValue": "BIGGEST FAN If you have a character named\nMeilin Lee in play, you pay 1 ⬡ less to play this\ncharacter.\nFOLLOW THE MUSIC If you played a song this turn,\nyou pay 1 ⬡ less to play this character.",
+  "engineValue": "BIGGEST FAN If you have a character named Mei Lee in play, you pay 1 {I} less to play this character. FOLLOW THE MUSIC If you played a song this turn, you pay 1 {I} less to play this character."
+ },
+ {
+  "printing": "set13-091",
+  "card": "Posey - Vampire Potato",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [],
+  "engineValue": [
+   "Shift"
+  ]
+ },
+ {
+  "printing": "set13-029",
+  "card": "Sulley & Boo - Scare Buddies",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [],
+  "engineValue": [
+   "Shift"
+  ]
+ },
+ {
+  "printing": "set13-229-enchanted",
+  "card": "Sulley & Boo - Scare Buddies",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [],
+  "engineValue": [
+   "Shift"
+  ]
+ },
+ {
+  "printing": "set13-119",
+  "card": "Sun Yee - Red Panda Spirit",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [],
+  "engineValue": [
+   "Shift"
+  ]
+ },
+ {
+  "printing": "set13-218-epic",
+  "card": "Sun Yee - Red Panda Spirit",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [],
+  "engineValue": [
+   "Shift"
+  ]
+ },
+ {
+  "printing": "set13-030",
+  "card": "The Madrigal Family - Every Generation",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [],
+  "engineValue": [
+   "Shift"
+  ]
+ },
+ {
+  "printing": "set13-230-enchanted",
+  "card": "The Madrigal Family - Every Generation",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [],
+  "engineValue": [
+   "Shift"
+  ]
+ },
+ {
+  "printing": "set13-197",
+  "card": "The Vine - Towering Stalk",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [],
+  "engineValue": [
+   "Shift"
+  ]
+ },
+ {
+  "printing": "set14-110",
+  "card": "Donald Duck - Taxi Driver",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [
+   "Rush"
+  ],
+  "engineValue": []
+ },
+ {
+  "printing": "set14-142",
+  "card": "Lafayette - All Ears",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [],
+  "engineValue": [
+   "Alert"
+  ]
+ },
+ {
+  "printing": "set14-147",
+  "card": "Lionheart - Cleaning Up the City",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [],
+  "engineValue": [
+   "Alert"
+  ]
+ },
+ {
+  "printing": "set14-023",
+  "card": "Mickey Mouse - Best in Town",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [],
+  "engineValue": [
+   "Adventurous"
+  ]
+ },
+ {
+  "printing": "set14-241-iconic",
+  "card": "Mickey Mouse - Best in Town",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [],
+  "engineValue": [
+   "Adventurous"
+  ]
+ },
+ {
+  "printing": "set14-179",
+  "card": "Napoleon - Patient Watchdog",
+  "field": "keywordNames",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast keywords list incomplete or includes granted/ability-name keywords; engine matches LorcanaJSON",
+  "sourceValue": [],
+  "engineValue": [
+   "Alert"
+  ]
+ },
+ {
+  "printing": "set14-134",
+  "card": "Jukebox",
+  "field": "text",
+  "source": "lorcast",
+  "triage": "source-wrong",
+  "note": "Lorcast \"a card\"; LorcanaJSON and engine \"another card\"",
+  "sourceValue": "ON REPEAT Once during your turn, whenever you play a song, if it has the same name as a card in your discard, you may ready chosen character. If you do, they can't quest for the rest of this turn.",
+  "engineValue": "ON REPEAT Once during your turn, whenever you play a song, if it has the same name as another card in your discard, you may ready chosen character. If you do, they can't quest for the rest of this turn."
+ },
+ {
+  "printing": "set11-159",
+  "card": "Mickey Mouse - Bob Cratchit",
+  "field": "text",
+  "source": "lorcanajson",
+  "triage": "superseded",
+  "note": "official text adds \"facedown\" (epic printing has it in LorcanaJSON historicData); same effect",
+  "sourceValue": "HARD WORK Whenever this character quests, put\nthe top card of your deck facedown under him.\nA GIVING HEART When this character is banished\nin a challenge, you may put all cards that were\nunder him under another chosen character or\nlocation of yours facedown.",
+  "engineValue": "HARD WORK Whenever this character quests, put the top card of your deck facedown under him. A GIVING HEART When this character is banished in a challenge, you may put all cards that were under him under another chosen character or location of yours."
+ }
+]

@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "0.3.0",
-  "nextId": 132,
+  "nextId": 136,
   "items": [
     {
       "id": 1,
@@ -1188,6 +1188,38 @@
       "type": "bug",
       "version": "0.4.0",
       "file": "plans/131-lorcana-an-each-opponent-any-number-discard-never-prompts-the-second-opponent-in-a-3-player-game.md"
+    },
+    {
+      "id": 132,
+      "slug": "lorcana-maximus-relentless-pursuer-set1-011-has-rush-it-does-not-print",
+      "title": "Lorcana: Maximus - Relentless Pursuer (set1-011) has Rush it does not print",
+      "type": "bug",
+      "version": "0.3.0",
+      "file": "plans/132-lorcana-maximus-relentless-pursuer-set1-011-has-rush-it-does-not-print.md"
+    },
+    {
+      "id": 133,
+      "slug": "lorcana-five-printed-alert-cards-have-no-alert-keyword-ability-set10-142-set11-142-set11-180-set12-143-set12-178",
+      "title": "Lorcana: five printed-Alert cards have no Alert keyword ability (set10-142, set11-142, set11-180, set12-143, set12-178)",
+      "type": "bug",
+      "version": "0.3.0",
+      "file": "plans/133-lorcana-five-printed-alert-cards-have-no-alert-keyword-ability-set10-142-set11-142-set11-180-set12-143-set12-178.md"
+    },
+    {
+      "id": 134,
+      "slug": "lorcana-scar-heartless-hunter-and-kanga-nurturing-mother-may-target-themselves-where-the-card-says-another-chosen",
+      "title": "Lorcana: Scar - Heartless Hunter and Kanga - Nurturing Mother may target themselves where the card says \"another chosen character\" (rules check)",
+      "type": "bug",
+      "version": "0.3.0",
+      "file": "plans/134-lorcana-scar-heartless-hunter-and-kanga-nurturing-mother-may-target-themselves-where-the-card-says-another-chosen.md"
+    },
+    {
+      "id": 135,
+      "slug": "lorcana-card-text-glitches-with-correct-effects-q3y-dzp-ti0-c7r-rjk-ltk-qi3-www",
+      "title": "Lorcana: card text glitches with correct effects (Q3Y, dzp, tI0, c7R, rjK, lTK, QI3, wWW)",
+      "type": "bug",
+      "version": "0.4.0",
+      "file": "plans/135-lorcana-card-text-glitches-with-correct-effects-q3y-dzp-ti0-c7r-rjk-ltk-qi3-www.md"
     }
   ],
   "settings": {
@@ -1195,7 +1227,7 @@
     "gitTagOnRelease": false,
     "requireAcceptance": true
   },
-  "last_seen_sha": "b4844c2429cf2aa39f56c31d17ebe230c7cd0677",
+  "last_seen_sha": "85a685b63e629640eb3be532385f81bbe443e5f0",
   "versionDates": {
     "0.1.1": "2026-12-12",
     "0.1.0": "2026-12-12",
