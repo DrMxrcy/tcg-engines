@@ -25,6 +25,7 @@ const KNOWN_ABILITY_DRIFT: Record<string, string> = {
 // Promo-only cards: no expansion prints them, so they have no base card.
 const PROMO_ONLY: Record<string, string> = {
   hDu: "Hades - Dark Usurper (C3 #28a, #28b, #29)",
+  oWr: "Oswald - Unpredictable Rabbit (D23 Collection #0)",
 };
 
 const PLAY_FIELDS = [
