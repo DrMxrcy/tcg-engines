@@ -30,7 +30,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 
 ### 🐛 Fixed
 - Lorcana: no test covers per-player gain-lore replacement or that a blocked player does not consume it; base-0 gain-lore now returns before the replacement runs
-- (pending) Lorcana: Hades - Dark Usurper format test uses a stub lookup and the lore-win guard test asserts nothing; public inkwell reveal still logs as a look
+- Lorcana: Hades - Dark Usurper format test uses a stub lookup and the lore-win guard test asserts nothing; public inkwell reveal still logs as a look
 - Lorcana: chosen-by-you/opponent per-player discard tests do not assert each target player was asked
 - Lorcana: planner overflow diagnostics report lower bounds as exact counts; countProduct is unused
 - Lorcana: reveal-window-expiry.ts is committed executable (mode 100755)
@@ -38,7 +38,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 - Lorcana: with 10 or more ready items and the first one unusable, the exert-items cost search hits its 64-check cap and still hides a legal play
 - Lorcana: an any-number discard treats selection state already on the input as the first discarder's answer (chosen-player discards, EACH_OPPONENT played with targets: [])
 - (pending) Lorcana: reveal windows follow card ids after the card leaves the revealed zone, so a moved card stays identifiable (Mirabel song put on deck, Hades inkwell card returned at random by Ink Geyser)
-- (pending) Lorcana: win-game does not stop resolution, and the bot reads face-down inkwell identities for the Hades reveal choice
+- Lorcana: win-game does not stop resolution, and the bot reads face-down inkwell identities for the Hades reveal choice
 - Lorcana: replays recorded before BUG-95/BUG-100 may diverge because each-player effects now consume RNG and bag order active player first
 - (pending) The bot must quest with a ready Adventurous character instead of stalling at pass-turn.
 - (pending) Enters-exerted and enters-with-damage now apply before the card is in play, per CR 2.3.0.
@@ -51,7 +51,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 - (pending) Engine comments cite CR 2.3.0 numbering (6.7.6 active-first, 6.7.8.1 played-during-resolution).
 - (pending) Every engine card is compared with two card-data sources; text, name and stat mismatches are listed and routed.
 - (pending) App handoff 2 ask 6 confirms this target (funkmetalbass/lorcana-deck_design, run.py manifest, Sets 1-14). The repo has no licence: read it for ideas only, copy no code or text.
-- (pending) Hades sits in placeholder folder 015 with set id set15; the real Set 15 needs both. Move it to a promo folder and set id, keep its three printing ids, aux kv, printing metadata and identity-registry entries, and keep it illegal in every format.
+- Hades sits in placeholder folder 015 with set id set15; the real Set 15 needs both. Move it to a promo folder and set id, keep its three printing ids, aux kv, printing metadata and identity-registry entries, and keep it illegal in every format.
 
 ## v0.2.0 — 2026-12-19
 

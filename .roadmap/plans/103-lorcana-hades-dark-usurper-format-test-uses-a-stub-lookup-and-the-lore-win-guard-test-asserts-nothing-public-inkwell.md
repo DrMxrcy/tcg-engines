@@ -3,7 +3,7 @@ id: 103
 title: Lorcana: Hades - Dark Usurper format test uses a stub lookup and the lore-win guard test asserts nothing; public inkwell reveal still logs as a look
 type: bug
 version: 0.3.0
-status: planned
+status: done
 created: 2026-12-19
 foundIn: 30
 ---
@@ -22,10 +22,15 @@ foundIn: 30
 
 ## ✅ Acceptance
 - **Passes when:** the repro steps above no longer reproduce the symptom
+  > accepted: 2026-12-19 repro gone; Sonnet verifier CONFIRMED
 - **Passes when:** the regression test fails on the old code and passes on the fix
+  > accepted: 2026-12-19 new tests fail with the fix reverted, pass with it (shown on fivem)
 - **Fails if:** Pongo or Minnie private inkwell look logs change, any Hades behaviour changes, or the app-facing typed log ids for existing effects change.
 
 ## 🛠️ Checklist
-- [ ] Step 1: Write a reproduction test
-- [ ] Step 2: Apply the fix
-- [ ] Step 3: Verify suite is green
+- [x] Step 1: Write a reproduction test
+  > evidence: fix reverted: public reveal log test fails; live-status guard removed: two-winner test fails (winner player_two); catalog without Hades: real-lookup format test fails (2026-12-19)
+- [x] Step 2: Apply the fix
+  > evidence: 682c0292b (stack e2ec101e7): real getLorcanaCardFormatLookup; real resolver two-winner test; public reveal logs lorcana.effect.revealInkwell with ids visible to all (private Pongo/Minnie logs byte-identical); engine 100 pass, cards/015 10 pass (2026-12-19)
+- [x] Step 3: Verify suite is green
+  > evidence: stack 55745eac3 (683335320 + e2ec101e7, 48b65c845, 55745eac3): check-types 3 pkgs 0; engine 1577 pass 1 fail, cards 11029 pass 7 fail, 0 new; fuzz 60/60 GATE PASS; Sonnet verifier CONFIRMED all three (suites rerun 1577/1, 10923/0 vs base) (2026-12-19)
