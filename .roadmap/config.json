@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "0.3.0",
-  "nextId": 113,
+  "nextId": 117,
   "items": [
     {
       "id": 1,
@@ -994,6 +994,46 @@
       "type": "bug",
       "version": "0.3.0",
       "file": "plans/112-lorcana-replays-recorded-before-bug-95-bug-100-may-diverge-because-each-player-effects-now-consume-rng-and-bag-order.md"
+    },
+    {
+      "id": 113,
+      "slug": "cr-2-3-0-regression-tests-for-the-hyperia-city-rulings-no-test-covers",
+      "title": "CR 2.3.0: regression tests for the Hyperia City rulings no test covers",
+      "type": "chore",
+      "version": "0.3.0",
+      "file": "plans/113-cr-2-3-0-regression-tests-for-the-hyperia-city-rulings-no-test-covers.md",
+      "note": "Pins the October 2026 Hyperia City release-note rulings the engine has no test for.",
+      "audience": "internal"
+    },
+    {
+      "id": 114,
+      "slug": "lorcana-bot-planner-ignores-must-quest-adventurous-cr-8-16",
+      "title": "Lorcana: bot planner ignores must-quest (Adventurous, CR 8.16)",
+      "type": "bug",
+      "version": "0.3.0",
+      "file": "plans/114-lorcana-bot-planner-ignores-must-quest-adventurous-cr-8-16.md",
+      "note": "The bot must quest with a ready Adventurous character instead of stalling at pass-turn.",
+      "audience": "internal"
+    },
+    {
+      "id": 115,
+      "slug": "lorcana-enters-effects-applied-after-the-card-is-in-play-cr-4-3-3-6-7-9",
+      "title": "Lorcana: enters effects applied after the card is in play (CR 4.3.3, 6.7.9)",
+      "type": "bug",
+      "version": "0.3.0",
+      "file": "plans/115-lorcana-enters-effects-applied-after-the-card-is-in-play-cr-4-3-3-6-7-9.md",
+      "note": "Enters-exerted and enters-with-damage now apply before the card is in play, per CR 2.3.0.",
+      "audience": "internal"
+    },
+    {
+      "id": 116,
+      "slug": "lorcana-refresh-cr-rule-citations-in-engine-comments-and-tests-to-2-3-0",
+      "title": "Lorcana: refresh CR rule citations in engine comments and tests to 2.3.0",
+      "type": "chore",
+      "version": "0.3.0",
+      "file": "plans/116-lorcana-refresh-cr-rule-citations-in-engine-comments-and-tests-to-2-3-0.md",
+      "note": "Engine comments cite CR 2.3.0 numbering (6.7.6 active-first, 6.7.8.1 played-during-resolution).",
+      "audience": "internal"
     }
   ],
   "settings": {
