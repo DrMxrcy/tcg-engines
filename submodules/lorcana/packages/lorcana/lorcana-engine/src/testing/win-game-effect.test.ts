@@ -1,6 +1,9 @@
 import { describe, expect, it } from "bun:test";
 import type { CharacterCard, Effect } from "@tcg/lorcana-types";
+import { createEventAPI } from "../core/runtime/match-runtime.apis";
+import { resolveActionEffect } from "../runtime-moves/resolution/action-effects/composed-effect-resolver";
 import { LorcanaMultiplayerTestEngine, PLAYER_ONE, PLAYER_TWO, createMockCharacter } from ".";
+import { createCardPlayed, createTestContext } from "./unit-harness";
 
 /**
  * End-to-end coverage for "you win the game" through the real runtime: a
@@ -99,33 +102,42 @@ describe("win-game through the runtime", () => {
     expect(typeof window?.expiresAtStateID).toBe("number");
   });
 
-  it("keeps the first win when two win effects resolve in one move", () => {
-    const doubleWinner = createMockCharacter({
-      id: "win-game-double",
-      name: "Double Winner",
-      cost: 1,
-      abilities: [
-        {
-          type: "triggered",
-          trigger: { event: "quest", on: "SELF", timing: "whenever" },
-          effect: { type: "sequence", steps: [{ type: "win-game" }, { type: "win-game" }] },
-        },
-      ],
+  it("keeps the first winner when a win for the other player resolves later in the same move", () => {
+    // Inside one move the runtime's endGame writes the live match status at
+    // once, while the snapshot's gameEnded flag keeps its value from the start
+    // of the move. Only the live status can stop a second, different winner.
+    const ctx = createTestContext({
+      definitions: {
+        first: { id: "first", cardType: "character", name: "First Winner" },
+        second: { id: "second", cardType: "character", name: "Second Winner" },
+      },
     });
-    const g = LorcanaMultiplayerTestEngine.createWithFixture(
-      { play: [{ card: doubleWinner }], deck: 3 },
-      { deck: 3 },
+    const status = ctx.framework.state.status as unknown as Record<string, unknown>;
+    const draft = { ctx: { status, time: { mode: "none" } } };
+    (ctx.framework as unknown as { events: unknown }).events = createEventAPI(
+      () => undefined,
+      draft as never,
     );
-    g.asPlayerOne().quest(doubleWinner);
-    const pending = g.asPlayerOne().getBagEffects();
-    if (pending.length > 0) {
-      expect(g.asPlayerOne().resolvePendingByCard(doubleWinner)).toBeSuccessfulCommand();
-    }
+    const winGame: Effect = { type: "win-game" };
 
-    expect(g.getAuthoritativeState().ctx.status).toMatchObject({
+    resolveActionEffect(
+      ctx,
+      createCardPlayed({ cardId: "first", playerId: PLAYER_ONE }),
+      winGame,
+      {},
+    );
+    resolveActionEffect(
+      ctx,
+      createCardPlayed({ cardId: "second", playerId: PLAYER_TWO }),
+      winGame,
+      {},
+    );
+
+    expect(ctx.framework.state.gameEnded).toBe(false);
+    expect(status).toMatchObject({
       gameEnded: true,
       winner: PLAYER_ONE,
-      reason: "Won by card effect (Double Winner)",
+      reason: "Won by card effect (First Winner)",
     });
   });
 
@@ -151,9 +163,20 @@ describe("win-game through the runtime", () => {
     expect(g.getAuthoritativeState().ctx.zones.reveals.active).toEqual([]);
   });
 
-  it("leaves the opponent's lore win path alone", () => {
-    const g = LorcanaMultiplayerTestEngine.createWithFixture({ deck: 3 }, { deck: 3, lore: 0 });
-    expect(g.getAuthoritativeState().ctx.status.gameEnded).not.toBe(true);
-    expect(g.getLore(PLAYER_TWO)).toBe(0);
+  it("a lore win at the quest ends the game before the reveal can resolve", () => {
+    const g = LorcanaMultiplayerTestEngine.createWithFixture(
+      { play: [{ card: usurper }], inkwell: titans, deck: 3, lore: 19 },
+      { deck: 3 },
+    );
+    expect(g.asPlayerOne().quest(usurper)).toBeSuccessfulCommand();
+
+    expect(g.getAuthoritativeState().ctx.status).toMatchObject({
+      gameEnded: true,
+      winner: PLAYER_ONE,
+      reason: "Reached 20 lore",
+    });
+    expect(g.asPlayerOne().resolvePendingByCard(usurper, { resolveOptional: true }).success).toBe(
+      false,
+    );
   });
 });

@@ -13,6 +13,7 @@
   "lorcana.scry.detail": "Sah sich die obersten {count} Karten an: {lookedAt}.",
   "lorcana.effect.lookAtInkwell": "Sah sich die Tintenfass-Karten an ({count} Karten).",
   "lorcana.effect.lookAtInkwell.detail": "Sah sich die Tintenfass-Karten an ({count} Karten): {cardIds}.",
+  "lorcana.effect.revealInkwell": "Deckte die Tintenfass-Karten auf ({count} Karten): {cardIds}.",
   "lorcana.move.playCard": "Spielte {cardId}.",
   "lorcana.move.playCard.fromDiscard": "Spielte {cardId} aus dem Ablagestapel.",
   "lorcana.move.quest": "Schickte {cardId} fuer {loreGained} Legendenpunkte auf Quest.",

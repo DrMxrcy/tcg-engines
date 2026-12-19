@@ -121,6 +121,11 @@ const FORMAT_CASES = {
     values: { playerId: "player_one", count: 2, cardIds: ["card-primary", "card-secondary"] },
     expected: "Looked at their inkwell (2 cards): Ariel - On Human Legs, Mickey Mouse - Detective.",
   },
+  "lorcana.effect.revealInkwell": {
+    moveId: "resolveBag",
+    values: { playerId: "player_one", count: 2, cardIds: ["card-primary", "card-secondary"] },
+    expected: "Revealed their inkwell (2 cards): Ariel - On Human Legs, Mickey Mouse - Detective.",
+  },
   "lorcana.move.playCard": {
     moveId: "playCard",
     values: { playerId: "player_one", cardId: "card-primary" },

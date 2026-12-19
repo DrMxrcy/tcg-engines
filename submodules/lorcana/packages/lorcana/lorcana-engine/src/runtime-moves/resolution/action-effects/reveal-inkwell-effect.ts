@@ -65,26 +65,41 @@ export function resolveRevealInkwellEffect(
       ...inkwellCards,
     ];
 
-    const detailMessage = createLorcanaLogMessage("lorcana.effect.lookAtInkwell.detail", {
-      playerId,
-      count: inkwellCards.length,
-      cardIds: inkwellCards,
-    });
-    const visibility = isPublicReveal
-      ? { mode: "PUBLIC" as const }
-      : {
-          mode: "PUBLIC_WITH_OVERRIDES" as const,
-          overrides: { [playerId]: detailMessage },
-        };
+    if (isPublicReveal) {
+      // Every player saw the cards, so the entry carries the card ids publicly.
+      const revealValues = { playerId, count: inkwellCards.length, cardIds: inkwellCards };
+      const visibility = { mode: "PUBLIC" as const };
+      ctx.framework.log({
+        category: "rules",
+        visibility,
+        defaultMessage: createLorcanaLogMessage("lorcana.effect.revealInkwell", revealValues),
+        typedEntry: createLorcanaGameLogEntry(
+          "lorcana.effect.revealInkwell",
+          revealValues,
+          visibility,
+          "rules",
+        ),
+      });
+      continue;
+    }
+
+    const visibility = {
+      mode: "PUBLIC_WITH_OVERRIDES" as const,
+      overrides: {
+        [playerId]: createLorcanaLogMessage("lorcana.effect.lookAtInkwell.detail", {
+          playerId,
+          count: inkwellCards.length,
+          cardIds: inkwellCards,
+        }),
+      },
+    };
     ctx.framework.log({
       category: "rules",
       visibility,
-      defaultMessage: isPublicReveal
-        ? detailMessage
-        : createLorcanaLogMessage("lorcana.effect.lookAtInkwell", {
-            playerId,
-            count: inkwellCards.length,
-          }),
+      defaultMessage: createLorcanaLogMessage("lorcana.effect.lookAtInkwell", {
+        playerId,
+        count: inkwellCards.length,
+      }),
       typedEntry: createLorcanaGameLogEntry(
         "lorcana.effect.lookAtInkwell",
         { playerId, count: inkwellCards.length },

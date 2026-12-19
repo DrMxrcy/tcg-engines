@@ -13,6 +13,7 @@
   "lorcana.scry.detail": "Ha guardato le prime {count} carte: {lookedAt}.",
   "lorcana.effect.lookAtInkwell": "Ha guardato le carte del calamaio ({count} carte).",
   "lorcana.effect.lookAtInkwell.detail": "Ha guardato le carte del calamaio ({count} carte): {cardIds}.",
+  "lorcana.effect.revealInkwell": "Ha rivelato le carte del calamaio ({count} carte): {cardIds}.",
   "lorcana.move.playCard": "Ha giocato {cardId}.",
   "lorcana.move.playCard.fromDiscard": "Ha giocato {cardId} dalla pila degli scarti.",
   "lorcana.move.quest": "Ha mandato {cardId} in missione per {loreGained} lore.",

@@ -72,6 +72,13 @@ export interface LookAtInkwellDetailLogValues {
   cardIds: CardInstanceId[];
 }
 
+/** A public inkwell reveal: every player sees the card ids. */
+export interface RevealInkwellLogValues {
+  playerId: PlayerId;
+  count: number;
+  cardIds: CardInstanceId[];
+}
+
 export interface PlayCardLogValues {
   playerId: PlayerId;
   cardId: CardInstanceId;
@@ -451,6 +458,7 @@ export interface LorcanaLogMessageMap {
   "lorcana.scry.detail": ScryDetailLogValues;
   "lorcana.effect.lookAtInkwell": LookAtInkwellLogValues;
   "lorcana.effect.lookAtInkwell.detail": LookAtInkwellDetailLogValues;
+  "lorcana.effect.revealInkwell": RevealInkwellLogValues;
   "lorcana.move.playCard": PlayCardLogValues;
   "lorcana.move.playCard.fromDiscard": PlayCardLogValues;
   "lorcana.move.quest": QuestLogValues;
@@ -648,6 +656,7 @@ export const LORCANA_LOG_TRANSLATION_KEYS = {
   "lorcana.scry.detail": "lorcana.scry.detail",
   "lorcana.effect.lookAtInkwell": "lorcana.effect.lookAtInkwell",
   "lorcana.effect.lookAtInkwell.detail": "lorcana.effect.lookAtInkwell.detail",
+  "lorcana.effect.revealInkwell": "lorcana.effect.revealInkwell",
   "lorcana.move.playCard": "lorcana.move.playCard",
   "lorcana.move.playCard.fromDiscard": "lorcana.move.playCard.fromDiscard",
   "lorcana.move.quest": "lorcana.move.quest",
@@ -756,6 +765,7 @@ export const LORCANA_LOG_TRANSLATION_VALUE_KEYS = {
   "lorcana.scry.detail": ["count", "lookedAt"],
   "lorcana.effect.lookAtInkwell": ["count"],
   "lorcana.effect.lookAtInkwell.detail": ["count", "cardIds"],
+  "lorcana.effect.revealInkwell": ["count", "cardIds"],
   "lorcana.move.playCard": ["cardId"],
   "lorcana.move.playCard.fromDiscard": ["cardId"],
   "lorcana.move.quest": ["cardId", "loreGained"],

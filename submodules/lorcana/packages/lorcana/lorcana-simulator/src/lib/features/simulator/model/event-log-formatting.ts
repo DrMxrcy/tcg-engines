@@ -194,6 +194,7 @@ const MARKER_BY_LOG_KEY: Partial<Record<LorcanaLogMessageKey, EventLogMarkerId>>
   "lorcana.scry.detail": "scry",
   "lorcana.effect.lookAtInkwell": "ability",
   "lorcana.effect.lookAtInkwell.detail": "ability",
+  "lorcana.effect.revealInkwell": "ability",
   "lorcana.move.playCard": "play",
   "lorcana.move.playCard.fromDiscard": "play",
   "lorcana.move.quest": "quest",

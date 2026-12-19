@@ -191,6 +191,12 @@ function appendSecondaryProjectedMessages(
       continue;
     }
 
+    if (typedEntry.type === "lorcana.effect.revealInkwell") {
+      // A public reveal: the card ids are shown to every viewer.
+      visible.public.push(createLogMessage("lorcana.effect.revealInkwell", typedEntry.values));
+      continue;
+    }
+
     if (typedEntry.type === "lorcana.outcome.locationLoreGained") {
       // The Set-step gain belongs to the incoming player, not the player
       // who passed. Keep the published rules event and its original owner.

@@ -13,6 +13,7 @@
   "lorcana.scry.detail": "Olhou as {count} cartas do topo: {lookedAt}.",
   "lorcana.effect.lookAtInkwell": "Olhou as cartas do tinteiro ({count} cartas).",
   "lorcana.effect.lookAtInkwell.detail": "Olhou as cartas do tinteiro ({count} cartas): {cardIds}.",
+  "lorcana.effect.revealInkwell": "Revelou as cartas do tinteiro ({count} cartas): {cardIds}.",
   "lorcana.move.playCard": "Jogou {cardId}.",
   "lorcana.move.playCard.fromDiscard": "Jogou {cardId} do descarte.",
   "lorcana.move.quest": "Enviou {cardId} em missao por {loreGained} lore.",
