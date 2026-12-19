@@ -2,7 +2,13 @@
 
 _Full work log — every item, including internal/dev work. The curated public changelog is CHANGELOG.md._
 
-## v0.2.0 — (in progress)
+## v0.3.0 — (in progress)
+
+### ⚡ Improved
+- (pending) More of the engine and card catalog is covered by automated tests.
+- (pending) Follow-up: Track upstream intake of #236, #237 and #238 so the app can return its pin to an upstream commit — remaining steps
+
+## v0.2.0 — 2026-12-19
 
 ### ✨ New
 - From the CHORE-26 / FEAT-25 promo audit (dlpromos.ink 2026-12-04). Not reprints: need rules text from an official source before any card script.
@@ -13,10 +19,6 @@ _Full work log — every item, including internal/dev work. The curated public c
 - Lorcana: targetSelectionResolved is shared across players, so a multi-player zero-minimum discard would skip the second player
 - Lorcana: draw, mill, gain-lore and lose-lore each-player switches still act in seat order instead of active player first (CR 6.7.5)
 - Lorcana: Mirabel - Curious Child's reveal opens no reveal window, so the opponent never sees the revealed song
-
-### ⚡ Improved
-- (pending) More of the engine and card catalog is covered by automated tests.
-- (pending) Follow-up: Track upstream intake of #236, #237 and #238 so the app can return its pin to an upstream commit — remaining steps
 
 ## v0.1.3 — 2026-12-18
 

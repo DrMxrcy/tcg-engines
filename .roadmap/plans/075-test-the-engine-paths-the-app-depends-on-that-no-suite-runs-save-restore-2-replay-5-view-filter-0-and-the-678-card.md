@@ -2,7 +2,7 @@
 id: 75
 title: Test the engine paths the app depends on that no suite runs (save/restore 2%, replay 5%, view filter 0%) and the 678 card files without active tests
 type: chore
-version: 0.2.0
+version: 0.3.0
 status: planned
 created: 2026-12-09
 ---
