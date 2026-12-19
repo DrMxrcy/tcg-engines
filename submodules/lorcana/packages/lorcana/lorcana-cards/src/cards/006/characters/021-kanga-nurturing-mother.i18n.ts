@@ -8,7 +8,7 @@ export const kangaNurturingMotherI18n: Record<Languages, I18nProperties> = {
       {
         title: "SAFE AND SOUND",
         description:
-          "Whenever this character quests, choose a character of yours and that character can't be challenged until the start of your next turn.",
+          "Whenever this character quests, another chosen character of yours can't be challenged until the start of your next turn.",
       },
     ],
   },

@@ -6,9 +6,9 @@ export const scarHeartlessHunterI18n: Record<Languages, I18nProperties> = {
     version: "Heartless Hunter",
     text: [
       {
-        title: "BARED TEETH",
+        title: "TEETH AND AMBITIONS",
         description:
-          "When you play this character, deal 2 damage to chosen character of yours to deal 2 damage to chosen character.",
+          "When you play this character, deal 2 damage to chosen character of yours to deal 2 damage to another chosen character.",
       },
     ],
   },
