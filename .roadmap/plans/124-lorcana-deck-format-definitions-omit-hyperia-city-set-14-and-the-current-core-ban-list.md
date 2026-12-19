@@ -33,3 +33,7 @@ created: 2026-12-19
   > evidence: fix edd322b2e (stack 089b81203): Core allowedSets FAB/WIW/WSP/WUN/013/014, Core bans [ph9]; Infinity + 014, bans [LsX]; 47 pass 0 fail; snapshot formats pinned unchanged (2026-12-19)
 - [x] Step 3: Verify suite is green
   > evidence: stack 089b81203: check-types 3 pkgs 0; engine 1571 pass 1 fail, cards 11027 pass 7 fail, 0 new; fuzz 60/60 GATE PASS; Sonnet verifier CONFIRMED. App change list: set-14 cards Core+Infinity legal by set code; My Adventure Book makes a deck Core-illegal; Core no longer lists Hiram/Fortisphere bans (their sets are outside Core anyway) (2026-12-19)
+
+## ⚖️ Rulings
+
+- **Ruling (2026-12-19, official-source):** Official ban list as of 2026-11-03 (disneylorcana.com/en/news/2026/11/update-to-core-constructed-format-and-format-coconut/): Core Constructed bans My Adventure Book (ph9, set13-106) only; Infinity bans Hiram Flaversham - Toymaker only. Rotation 2026-08-04 (/en/news/2026/08/rotation/): Core = Fabled (set 9) onward, so sets 9-14 incl. Hyperia City (14, released Oct 2026). No official page states when a new set becomes legal; set 14 counted from its general release. Re-checked by verifier (HTTP 200).
