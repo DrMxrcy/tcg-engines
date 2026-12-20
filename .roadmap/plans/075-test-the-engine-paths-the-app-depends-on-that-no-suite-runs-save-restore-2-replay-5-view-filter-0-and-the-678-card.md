@@ -3,7 +3,7 @@ id: 75
 title: Test the engine paths the app depends on that no suite runs (save/restore 2%, replay 5%, view filter 0%) and the 678 card files without active tests
 type: chore
 version: 0.3.0
-status: active
+status: done
 created: 2026-12-09
 ---
 
@@ -25,6 +25,7 @@ created: 2026-12-09
 - **Passes when:** snapshot save/load round-trip tests for every pending-decision type
   > accepted: 2026-12-19 snapshot-round-trip.test.ts covers choose-first, mulligan, bag target, choose-one (bag + pending), optional, discard own/opponent, player target, scry, name-card, bag ordering, reveal window, trigger in challenge
 - **Passes when:** card files with no active test reduced to a stated number, highest-risk (non-keyword abilities) first
+  > accepted: 2026-12-19 card files without an active test 597 -> 504: 93 of the 97 highest-risk (non-keyword abilities, no tested printing) now have behavioural tests (batch A 49, batch B 44; 15 + 12 legacy commented-out files replaced); the other 4 fail correctly and are BUG-138
 - **Fails if:** anything in the app repo or its worktrees is edited
 
 ## 🚶 Step-by-Step Checklist
@@ -32,7 +33,8 @@ created: 2026-12-09
   > evidence: note .roadmap/notes/2026-12-19-chore-75-untested-cards.md on 773a9fbf8: 70 test files without an active test (62 commented-out legacy, 8 empty stubs) + 527 card files with no test = 597 (was 145 + 533 = 678); 433 with non-keyword abilities, 369 reprints tested in another printing; 97 with non-keyword abilities and no tested printing = step 3 batch; ranked top 150 + per-set summary; counting method stated (2026-12-19)
 - [x] Step 2: Write the snapshot round-trip tests -> target: see scope
   > evidence: test/lorcana-snapshot-roundtrip (on FEAT-90 tip 0036b8df8): 20db3b878 round-trip tests for 14 pending-decision states + pregame/bag/reveal/challenge (full state, staticEffectsVersion, bot fingerprint, next moves); 09e65abda clearMeta ignores undefined static fields (version test 10 vs 9 before, 29/29 after); snapshot fuzz 240 games: 22 snapshot-divergence issues before, 0 after, 0 gameplay differences; stack 5bbecb879 engine 1630/1 cards 11038/7 0 new, check-types 0, fuzz 60/60; Sonnet verifier CONFIRMED (no skipped needed bump; patch-id equal) (2026-12-19)
-- [ ] Step 3: Generate card tests in batches with the lorcana-test-generation skill -> target: see scope
+- [x] Step 3: Generate card tests in batches with the lorcana-test-generation skill -> target: see scope
+  > evidence: test/lorcana-untested-cards-a (11 commits) + -b (9 commits) on ea0f368fc, tightened by 655d331b8 after Sonnet review (PARTIAL: Raya once-reading, 5 negatives ignoring results, vacuous Yzma, lenient bag guards -> fixed; gaps added); ink/app 655d331b8: check-types 3 pkgs 0; engine 1645 pass 1 fail, cards 11409 pass 7 fail, 0 new; repro 0 regression; fuzz 1200/1200 winners. Bugs filed: BUG-138 (4 cards), BUG-139 (Bogo DEPUTIZE static classification), BUG-140 (Hana's Inkcaster up to 2), BUG-141 (Vine Pod lenient choice) (2026-12-19)
 
 ## ⚖️ Rulings
 
