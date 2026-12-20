@@ -1,0 +1,23 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/013/items/171-hanas-inkcaster.ts
+  s_9c509ad8502305::t_305f3935fee724 52
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/013/items/171-hanas-inkcaster.test.ts
+  s_9c509ad8502305::t_e10f62a2bceb95 73-83,87-100,104-108
+  s_9c509ad8502305::t_76ea4e11ea8549 84-86,101-103,109,111,114-125,127
+  s_9c509ad8502305::t_f47bf7b6aa9631 110,112-113,126
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7cbc50ba7e122afa88527c3e462873025ee3bd21",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
