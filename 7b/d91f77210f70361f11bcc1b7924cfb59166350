@@ -1,0 +1,24 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/testing/replacement-their-next-turn-four-player.test.ts
+  s_9c509ad8502305::t_b0c45b6baa3fca 30
+  s_9c509ad8502305::t_506fa3b90dacc4 1-20,35-107
+  s_9c509ad8502305::t_40612b15cc8e80 21-22,24-29,31-34
+  s_9c509ad8502305::t_ccbfadacff807d 23
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/effects/replacement-effects.ts
+  s_9c509ad8502305::t_e06419e7df6681 749-753
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7bd91f77210f70361f11bcc1b7924cfb59166350",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
