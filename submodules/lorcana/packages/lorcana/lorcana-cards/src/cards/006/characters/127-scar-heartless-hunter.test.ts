@@ -46,7 +46,8 @@ describe("Scar - Heartless Hunter", () => {
     expect(testEngine.asPlayerTwo().getDamage(opposingCharacter)).toBe(2);
   });
 
-  it("TEETH AND AMBITIONS - second damage is not dealt when first damage is fully prevented", () => {
+  // Ruling (Teeth and Ambitions FAQ 2, CR 6.1.5.1): the first damage is a cost; Resist reducing it to 0 does not stop the second.
+  it("TEETH AND AMBITIONS - second damage is still dealt when Resist reduces the first damage to 0", () => {
     const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
       {
         hand: [scarHeartlessHunter],
@@ -69,7 +70,7 @@ describe("Scar - Heartless Hunter", () => {
     ).toBeSuccessfulCommand();
 
     expect(testEngine.asPlayerOne().getDamage(tianaCelebratingPrincess)).toBe(0);
-    expect(testEngine.asPlayerTwo().getDamage(opposingCharacter)).toBe(0);
+    expect(testEngine.asPlayerTwo().getDamage(opposingCharacter)).toBe(2);
   });
 
   it("TEETH AND AMBITIONS - Scar himself can't be the second target (another chosen character)", () => {

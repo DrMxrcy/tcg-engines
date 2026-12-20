@@ -88,7 +88,9 @@ describe("Hades - Fast Talker", () => {
       expect(testEngine.asPlayerTwo().getCardZone(banishableOpponent)).toBe("play");
     });
 
-    it("does not banish the follow-up target when Resist reduces the self-damage to 0 (if-you-do is false)", () => {
+    // Ruling (Teeth and Ambitions FAQ 2, CR 6.1.5.1): "[A] to [B]" makes the damage a cost;
+    // Resist reducing it to 0 still pays it, so the banish happens.
+    it("still banishes the chosen character when Resist reduces the self-damage to 0", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
         {
           hand: [hadesFastTalker],
@@ -112,6 +114,30 @@ describe("Hades - Fast Talker", () => {
       ).toBeSuccessfulCommand();
 
       expect(testEngine.asPlayerOne().getDamage(highResistAlly)).toBe(0);
+      expect(testEngine.asPlayerTwo().getCardZone(banishableOpponent)).toBe("discard");
+    });
+
+    it("banishes nothing when you have no other character to deal the damage to", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          hand: [hadesFastTalker],
+          inkwell: hadesFastTalker.cost,
+          deck: 2,
+        },
+        {
+          play: [banishableOpponent],
+          deck: 2,
+        },
+      );
+
+      expect(testEngine.asPlayerOne().playCard(hadesFastTalker)).toBeSuccessfulCommand();
+
+      testEngine.asPlayerOne().resolvePendingByCard(hadesFastTalker, {
+        resolveOptional: true,
+        targets: [banishableOpponent],
+      });
+
+      expect(testEngine.asPlayerOne().getDamage(hadesFastTalker)).toBe(0);
       expect(testEngine.asPlayerTwo().getCardZone(banishableOpponent)).toBe("play");
     });
   });
