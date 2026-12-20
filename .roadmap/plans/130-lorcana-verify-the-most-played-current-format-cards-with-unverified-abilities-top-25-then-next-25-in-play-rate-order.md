@@ -3,8 +3,9 @@ id: 130
 title: Lorcana: verify the most-played current-format cards with unverified abilities, top 25 then next 25, in play-rate order
 type: chore
 version: 0.4.0
-status: active
+status: done
 created: 2026-12-19
+follow_ups: 184
 ---
 
 # Plan 130: Lorcana: verify the most-played current-format cards with unverified abilities, top 25 then next 25, in play-rate order
@@ -29,9 +30,9 @@ created: 2026-12-19
 ## 🚶 Step-by-Step Checklist
 - [x] Step 1: Receive the app's ranked list of the most-played current-format cards with unverified abilities -> target: .roadmap/notes/
   > evidence: Top 25 received in app handoff 2 follow-up; saved to .roadmap/notes/2026-12-19-play-rate-top-25.md (2026-12-19)
-- [ ] Step 2: Verify the top 25: a card test per card, a verdict per card, bugs filed -> target: lorcana-cards tests, report JSON
-- [~] Step 3: Verify the next 25 the same way -> target: lorcana-cards tests, report JSON (waiting on: illumineer.ink app (ranks 26-50); since: 2026-12-19: follow-up sent only the top 25)
-- [ ] Step 4: Hand the report and any fix SHAs to the app -> target: .roadmap/notes/
+- ↪ Moved to follow-up #184 (v0.7.0): Step 2: Verify the top 25: a card test per card, a verdict per card, bugs filed -> target: lorcana-cards tests, report JSON
+- ↪ Moved to follow-up #184 (v0.7.0): Step 3: Verify the next 25 the same way -> target: lorcana-cards tests, report JSON
+- ↪ Moved to follow-up #184 (v0.7.0): Step 4: Hand the report and any fix SHAs to the app -> target: .roadmap/notes/
 
 ## 📚 Sources
 - App handoff 2 (2026-12-19): /Users/jp/Desktop/Dev/handoff-2026-12-12-v115/ai-audit-2026-12-19/engine-handoff-2.md, ask 3.
