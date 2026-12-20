@@ -137,4 +137,29 @@ describe("Develop Your Brain", () => {
       ],
     });
   });
+  it("ruling: with one card left in the deck you look at it and put it into your hand", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      hand: [developYourBrain],
+      inkwell: developYourBrain.cost,
+      deck: [aladdinPrinceAli],
+    });
+
+    expect(testEngine.asPlayerOne().playCard(developYourBrain)).toBeSuccessfulCommand();
+
+    if (testEngine.asPlayerOne().getPendingEffects().length > 0) {
+      const onlyCardId = testEngine.findCardInstanceId(aladdinPrinceAli, "deck", PLAYER_ONE);
+      expect(
+        testEngine.asPlayerOne().resolvePendingEffect(developYourBrain, {
+          destinations: [
+            { zone: "hand", cards: [onlyCardId] },
+            { zone: "deck-bottom", cards: [] },
+          ],
+        }),
+      ).toBeSuccessfulCommand();
+    }
+
+    expect(testEngine.asPlayerOne().getPendingEffects()).toHaveLength(0);
+    expect(testEngine.asPlayerOne().getCardZone(aladdinPrinceAli)).toBe("hand");
+    expect(testEngine.getCardInstanceIdsInZone("deck", PLAYER_ONE)).toHaveLength(0);
+  });
 });

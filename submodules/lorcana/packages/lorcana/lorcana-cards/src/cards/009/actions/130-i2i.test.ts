@@ -1,5 +1,10 @@
 import { describe, expect, it } from "bun:test";
-import { LorcanaMultiplayerTestEngine, PLAYER_ONE, PLAYER_TWO } from "@tcg/lorcana-engine/testing";
+import {
+  LorcanaMultiplayerTestEngine,
+  PLAYER_ONE,
+  PLAYER_TWO,
+  createMockCharacter,
+} from "@tcg/lorcana-engine/testing";
 import {
   mickeyMouseTrueFriend,
   moanaChosenByTheOcean,
@@ -104,5 +109,41 @@ describe("I2I", () => {
     expect(testEngine.asPlayerOne().isExerted(tinkerBellPeterPansAlly)).toBe(false);
     expect(testEngine.hasRestriction(moanaChosenByTheOcean, "cant-quest")).toBe(true);
     expect(testEngine.hasRestriction(tinkerBellPeterPansAlly, "cant-quest")).toBe(true);
+  });
+});
+
+describe("I2I — official rulings (CHORE-121)", () => {
+  it("ruling: sung by only 1 character, the quest restriction does not apply, so that character can quest after being readied", () => {
+    const soloSinger = createMockCharacter({
+      id: "i2i-ruling-solo-singer",
+      name: "Solo Singer",
+      cost: 9,
+      strength: 3,
+      willpower: 5,
+      lore: 2,
+    });
+
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        hand: [i2i],
+        play: [{ card: soloSinger, isDrying: false }],
+        deck: [simbaProtectiveCub, simbaProtectiveCub],
+      },
+      {
+        deck: [goofyKnightForADay, mickeyMouseTrueFriend],
+      },
+    );
+
+    expect(testEngine.asPlayerOne().singSong(i2i, soloSinger)).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().isExerted(soloSinger)).toBe(true);
+    expect(testEngine.hasRestriction(soloSinger, "cant-quest")).toBe(false);
+
+    const singerId = testEngine.findCardInstanceId(soloSinger, "play", PLAYER_ONE);
+    expect(testEngine.asServer().manualReadyCard(singerId)).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().isExerted(soloSinger)).toBe(false);
+
+    const loreBefore = testEngine.getLore(PLAYER_ONE);
+    expect(testEngine.asPlayerOne().quest(soloSinger)).toBeSuccessfulCommand();
+    expect(testEngine.getLore(PLAYER_ONE)).toBe(loreBefore + 2);
   });
 });

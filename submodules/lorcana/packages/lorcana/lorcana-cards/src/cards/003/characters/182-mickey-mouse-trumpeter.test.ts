@@ -1,6 +1,8 @@
 import { describe, expect, it } from "bun:test";
 import { LorcanaMultiplayerTestEngine, createMockCharacter } from "@tcg/lorcana-engine/testing";
 import { mickeyMouseTrumpeter } from "./182-mickey-mouse-trumpeter";
+import { plutoDeterminedDefender } from "./017-pluto-determined-defender";
+import { plutoFriendlyPooch } from "./018-pluto-friendly-pooch";
 
 const characterToPlay = createMockCharacter({
   id: "trumpeter-003-target-char",
@@ -143,6 +145,32 @@ describe("Mickey Mouse - Trumpeter (set 003)", () => {
       });
 
       expect(result.success).toBe(false);
+    });
+
+    // RULING FAILS (CHORE-121, BUG-164): engine rejects the shift base as a target ("Target ... is not a legal target"); the play-card effect has no Shift route, so it only plays the character normally
+    it.skip("ruling: Sound the Call can Shift a character for free", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          play: [{ card: mickeyMouseTrumpeter, isDrying: false }, plutoFriendlyPooch],
+          hand: [plutoDeterminedDefender],
+          inkwell: 2,
+          deck: 1,
+        },
+        {
+          deck: 1,
+        },
+      );
+
+      expect(
+        testEngine.asPlayerOne().activateAbility(mickeyMouseTrumpeter, {
+          targets: [plutoDeterminedDefender, plutoFriendlyPooch],
+        }),
+      ).toBeSuccessfulCommand();
+
+      expect(testEngine.asPlayerOne().getCardZone(plutoDeterminedDefender)).toBe("play");
+      expect(
+        testEngine.asPlayerOne().isCardUnder(plutoDeterminedDefender, plutoFriendlyPooch),
+      ).toBe(true);
     });
   });
 });

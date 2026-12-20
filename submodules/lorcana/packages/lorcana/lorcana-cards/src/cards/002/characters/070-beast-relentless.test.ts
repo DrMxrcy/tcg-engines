@@ -1,8 +1,14 @@
 import { describe, expect, it } from "bun:test";
-import { LorcanaMultiplayerTestEngine, createMockCharacter } from "@tcg/lorcana-engine/testing";
+import {
+  LorcanaMultiplayerTestEngine,
+  PLAYER_TWO,
+  createMockCharacter,
+} from "@tcg/lorcana-engine/testing";
 import { beastRelentless } from "./070-beast-relentless";
 import { fireTheCannons } from "../../001/actions/197-fire-the-cannons";
 import { dragonFire } from "../../001/actions/130-dragon-fire";
+import { flounderVoiceOfReason } from "../../001/characters/145-flounder-voice-of-reason";
+import { mouseArmor } from "../items/203-mouse-armor";
 
 const opponent = createMockCharacter({
   id: "beast-test-opponent",
@@ -163,5 +169,47 @@ describe("Beast - Relentless", () => {
       // Beast stays exerted
       expect(testEngine.asPlayerOne().getCard(beastRelentless).exerted).toBe(true);
     });
+  });
+
+  it("ruling: no Second Wind when Resist 4 from 4 Mouse Armors prevents all 4 damage", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        play: [{ card: beastRelentless, isDrying: false }],
+        deck: 2,
+      },
+      {
+        play: [
+          { card: flounderVoiceOfReason, isDrying: false },
+          mouseArmor,
+          mouseArmor,
+          mouseArmor,
+          mouseArmor,
+        ],
+        deck: 2,
+      },
+    );
+
+    // Opponent's turn: exert Flounder by questing, then use all 4 Mouse Armors on him.
+    expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerTwo().quest(flounderVoiceOfReason)).toBeSuccessfulCommand();
+    const armorIds = testEngine
+      .getCardInstanceIdsInZone("play", PLAYER_TWO)
+      .filter((id) => testEngine.getCardDefinitionId(id) === mouseArmor.id);
+    expect(armorIds).toHaveLength(4);
+    for (const armorId of armorIds) {
+      expect(
+        testEngine.asPlayerTwo().activateAbility(armorId, { targets: [flounderVoiceOfReason] }),
+      ).toBeSuccessfulCommand();
+    }
+    expect(testEngine.asPlayerTwo().getKeywordValue(flounderVoiceOfReason, "Resist")).toBe(4);
+    expect(testEngine.asPlayerTwo().passTurn()).toBeSuccessfulCommand();
+
+    expect(
+      testEngine.asPlayerOne().challenge(beastRelentless, flounderVoiceOfReason),
+    ).toBeSuccessfulCommand();
+
+    expect(testEngine.asPlayerOne().getDamage(flounderVoiceOfReason)).toBe(0);
+    expect(testEngine.asPlayerOne().getBagCount()).toBe(0);
+    expect(testEngine.asPlayerOne().getCard(beastRelentless).exerted).toBe(true);
   });
 });

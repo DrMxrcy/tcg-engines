@@ -5,6 +5,7 @@ import {
   createMockCharacter,
 } from "@tcg/lorcana-engine/testing";
 import { queenOfHeartsSensingWeakness } from "./120-queen-of-hearts-sensing-weakness";
+import { jafarKeeperOfSecrets, stitchNewDog } from "../../001/characters";
 
 const exertedDefender = createMockCharacter({
   id: "queen-sw-defender",
@@ -205,5 +206,34 @@ describe("Queen of Hearts - Sensing Weakness", () => {
       const handAfter = testEngine.asPlayerOne().getCardsInZone("hand", "player_one").count;
       expect(handAfter).toBe(handBefore + 2);
     });
+  });
+
+  it("ruling: the draw happens before challenge damage, so Jafar deals damage with the new hand size", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        play: [queenOfHeartsSensingWeakness, { card: jafarKeeperOfSecrets, isDrying: false }],
+        hand: [friendlyAttacker],
+        deck: 5,
+      },
+      {
+        play: [{ card: stitchNewDog, exerted: true }],
+        deck: 3,
+      },
+    );
+
+    expect(testEngine.asPlayerOne().getCardStrength(jafarKeeperOfSecrets)).toBe(1);
+
+    expect(
+      testEngine.asPlayerOne().challenge(jafarKeeperOfSecrets, stitchNewDog),
+    ).toBeSuccessfulCommand();
+    expect(
+      testEngine
+        .asPlayerOne()
+        .resolvePendingByCard(queenOfHeartsSensingWeakness, { resolveOptional: true }),
+    ).toBeSuccessfulCommand();
+
+    // Jafar has 2 cards in hand when damage is dealt: 2 damage banishes Stitch (willpower 2).
+    expect(testEngine.asPlayerOne().getCardsInZone("hand", "player_one").count).toBe(2);
+    expect(testEngine.asPlayerTwo().getCardZone(stitchNewDog)).toBe("discard");
   });
 });

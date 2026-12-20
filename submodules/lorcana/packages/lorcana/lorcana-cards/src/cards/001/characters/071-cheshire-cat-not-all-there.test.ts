@@ -2,6 +2,7 @@ import { describe, expect, it } from "bun:test";
 import { LorcanaMultiplayerTestEngine, PLAYER_ONE, PLAYER_TWO } from "@tcg/lorcana-engine/testing";
 import { cheshireCatNotAllThere } from "./071-cheshire-cat-not-all-there";
 import { teKTheBurningOne } from "./126-te-ka-the-burning-one";
+import { marshmallowPersistentGuardian } from "./050-marshmallow-persistent-guardian";
 
 describe("Cheshire Cat - Not All There", () => {
   describe("LOSE SOMETHING? When this character is challenged and banished, banish the challenging character.", () => {
@@ -73,5 +74,37 @@ describe("Cheshire Cat - Not All There", () => {
         testEngine.asPlayerOne().challenge(teKTheBurningOne, cheshireCatNotAllThere),
       ).toBeSuccessfulCommand();
     });
+  });
+  it("ruling: a banished-in-challenge ability happens during the challenge (Marshmallow banished by Cheshire Cat returns to hand)", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        play: [{ card: marshmallowPersistentGuardian, isDrying: false }],
+        deck: 2,
+      },
+      {
+        play: [{ card: cheshireCatNotAllThere, exerted: true }],
+        deck: 2,
+      },
+    );
+
+    expect(
+      testEngine.asPlayerOne().challenge(marshmallowPersistentGuardian, cheshireCatNotAllThere),
+    ).toBeSuccessfulCommand();
+
+    if (testEngine.asPlayerTwo().getBagCount() > 0) {
+      expect(
+        testEngine.asPlayerTwo().resolvePendingByCard(cheshireCatNotAllThere),
+      ).toBeSuccessfulCommand();
+    }
+
+    expect(testEngine.asPlayerTwo().getCardZone(cheshireCatNotAllThere)).toBe("discard");
+    expect(testEngine.asPlayerOne().getCardZone(marshmallowPersistentGuardian)).toBe("discard");
+    expect(testEngine.asPlayerOne().getBagCount()).toBe(1);
+    expect(
+      testEngine
+        .asPlayerOne()
+        .resolvePendingByCard(marshmallowPersistentGuardian, { resolveOptional: true }),
+    ).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().getCardZone(marshmallowPersistentGuardian)).toBe("hand");
   });
 });

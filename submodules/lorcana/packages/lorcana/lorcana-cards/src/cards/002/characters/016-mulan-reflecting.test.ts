@@ -1,8 +1,9 @@
 import { describe, expect, it } from "bun:test";
-import { LorcanaMultiplayerTestEngine } from "@tcg/lorcana-engine/testing";
+import { LorcanaMultiplayerTestEngine, PLAYER_ONE } from "@tcg/lorcana-engine/testing";
 import { mulanReflecting } from "./016-mulan-reflecting";
 import { bibbidiBobbidiBoo } from "../../002/actions/096-bibbidi-bobbidi-boo";
 import { gastonBaritoneBully } from "./008-gaston-baritone-bully";
+import { bePrepared } from "../../001/actions/128-be-prepared";
 
 describe("Mulan - Reflecting", () => {
   it("HONOR TO THE ANCESTORS - When quests, reveals top card. If song, play for free.", () => {
@@ -67,5 +68,28 @@ describe("Mulan - Reflecting", () => {
       gastonId
     ]?.zoneKey;
     expect(gastonZone?.startsWith("deck")).toBe(true);
+  });
+
+  it("ruling: a revealed song you choose not to play is returned to the top of your deck", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      play: [{ card: mulanReflecting, isDrying: false }],
+      deck: [bePrepared, bePrepared],
+    });
+
+    const deckBefore = testEngine.getCardInstanceIdsInZone("deck", PLAYER_ONE);
+
+    expect(testEngine.asPlayerOne().quest(mulanReflecting)).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().resolvePendingByCard(mulanReflecting)).toBeSuccessfulCommand();
+
+    // Decline to play the revealed song.
+    expect(
+      testEngine.asPlayerOne().resolveNextPending({ destinations: [] }),
+    ).toBeSuccessfulCommand();
+
+    // The song was not played: Be Prepared did not resolve and nothing went to the discard.
+    expect(testEngine.asPlayerOne().getCardZone(mulanReflecting)).toBe("play");
+    expect(testEngine.getCardInstanceIdsInZone("discard", PLAYER_ONE)).toHaveLength(0);
+    // The card is back on top of the deck: deck order is unchanged.
+    expect(testEngine.getCardInstanceIdsInZone("deck", PLAYER_ONE)).toEqual(deckBefore);
   });
 });

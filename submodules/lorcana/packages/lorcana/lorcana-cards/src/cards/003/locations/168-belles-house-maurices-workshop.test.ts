@@ -1,6 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import {
   LorcanaMultiplayerTestEngine,
+  PLAYER_ONE,
   createMockCharacter,
   createMockItem,
 } from "@tcg/lorcana-engine/testing";
@@ -64,5 +65,59 @@ describe("Belle's House - Maurice's Workshop", () => {
     // Item costs 1, with reduction it costs 0 - playable with no ink
     expect(testEngine.asPlayerOne().canPlayCard(cheapItem)).toBe(true);
     expect(testEngine.asPlayerOne().playCard(cheapItem)).toBeSuccessfulCommand();
+  });
+
+  it("ruling: two characters at one Belle's House still reduce item costs by only 1", () => {
+    const secondHelper = createMockCharacter({
+      id: "workshop-second-helper",
+      name: "Second Workshop Helper",
+      cost: 2,
+    });
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      hand: [expensiveItem],
+      play: [
+        bellesHouseMauricesWorkshop,
+        { card: workshopHelper, atLocation: bellesHouseMauricesWorkshop },
+        { card: secondHelper, atLocation: bellesHouseMauricesWorkshop },
+      ],
+      inkwell: 1,
+    });
+
+    // Item costs 3: one reduction makes it 2, more than the 1 ink available.
+    expect(testEngine.asPlayerOne().canPlayCard(expensiveItem)).toBe(false);
+  });
+
+  it("ruling: two copies of Belle's House with a character at each reduce item costs by 2", () => {
+    const secondHelper = createMockCharacter({
+      id: "workshop-second-helper",
+      name: "Second Workshop Helper",
+      cost: 2,
+    });
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      hand: [expensiveItem],
+      play: [
+        bellesHouseMauricesWorkshop,
+        bellesHouseMauricesWorkshop,
+        { card: workshopHelper, isDrying: false },
+        { card: secondHelper, isDrying: false },
+      ],
+      inkwell: bellesHouseMauricesWorkshop.moveCost * 2 + 1,
+    });
+    const houseIds = testEngine
+      .getCardInstanceIdsInZone("play", PLAYER_ONE)
+      .filter((id) => testEngine.getCardDefinitionId(id) === bellesHouseMauricesWorkshop.id);
+    expect(houseIds).toHaveLength(2);
+
+    expect(
+      testEngine.asPlayerOne().moveCharacterToLocation(workshopHelper, houseIds[0]!),
+    ).toBeSuccessfulCommand();
+    expect(
+      testEngine.asPlayerOne().moveCharacterToLocation(secondHelper, houseIds[1]!),
+    ).toBeSuccessfulCommand();
+    expect(testEngine.asServer().getAvailableInk(PLAYER_ONE)).toBe(1);
+
+    // Item costs 3: two reductions make it 1.
+    expect(testEngine.asPlayerOne().canPlayCard(expensiveItem)).toBe(true);
+    expect(testEngine.asPlayerOne().playCard(expensiveItem)).toBeSuccessfulCommand();
   });
 });

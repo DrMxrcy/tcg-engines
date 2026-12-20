@@ -133,5 +133,37 @@ describe("Pongo - Determined Father", () => {
         }),
       ).not.toBeSuccessfulCommand();
     });
+
+    it("ruling: with 3 copies in play, Twilight Bark can be used once per copy (3 times)", () => {
+      // deck array: last element = top of deck
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+        play: [
+          { card: pongoDeterminedFather, isDrying: false },
+          { card: pongoDeterminedFather, isDrying: false },
+          { card: pongoDeterminedFather, isDrying: false },
+        ],
+        inkwell: 8,
+        deck: [fillerB, fillerA, characterCard],
+      });
+      const pongoIds = testEngine.getCardInstanceIdsInZone("play", PLAYER_ONE);
+      expect(pongoIds).toHaveLength(3);
+      const revealedInOrder = [characterCard, fillerA, fillerB];
+
+      for (const [index, pongoId] of pongoIds.entries()) {
+        expect(
+          testEngine.asPlayerOne().activateAbility(pongoId, { ability: "TWILIGHT BARK" }),
+        ).toBeSuccessfulCommand();
+        expect(
+          testEngine.asPlayerOne().resolveNextPending({
+            destinations: [{ zone: "hand", cards: [revealedInOrder[index]!] }],
+          }),
+        ).toBeSuccessfulCommand();
+      }
+
+      expect(testEngine.asPlayerOne()).toHaveZoneCounts({ hand: 3, deck: 0 });
+      expect(
+        testEngine.asPlayerOne().activateAbility(pongoIds[0]!, { ability: "TWILIGHT BARK" }),
+      ).not.toBeSuccessfulCommand();
+    });
   });
 });

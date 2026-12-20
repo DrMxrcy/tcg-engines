@@ -5,6 +5,8 @@ import {
   createMockCharacter,
 } from "@tcg/lorcana-engine/testing";
 import { ladyTremaineImperiousQueen } from "./110-lady-tremaine-imperious-queen";
+import { liloMakingAWish } from "../../001/characters/009-lilo-making-a-wish";
+import { princeJohnGreediestOfAll } from "./089-prince-john-greediest-of-all";
 
 const opponentCharacter = createMockCharacter({
   id: "lady-tremaine-iq-opp-char-1",
@@ -79,5 +81,27 @@ describe("Lady Tremaine - Imperious Queen", () => {
       // The other character should still be in play
       expect(testEngine.asPlayerTwo().getCardZone(opponentCharacter2)).toBe("play");
     });
+  });
+
+  it("ruling: the opponent chooses, so a Ward character like Prince John can be banished", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        hand: [ladyTremaineImperiousQueen],
+        inkwell: ladyTremaineImperiousQueen.cost,
+        deck: 2,
+      },
+      {
+        play: [liloMakingAWish, princeJohnGreediestOfAll],
+        deck: 2,
+      },
+    );
+
+    expect(testEngine.asPlayerOne().playCard(ladyTremaineImperiousQueen)).toBeSuccessfulCommand();
+    expect(
+      testEngine.asPlayerTwo().resolveNextPending({ targets: [princeJohnGreediestOfAll] }),
+    ).toBeSuccessfulCommand();
+
+    expect(testEngine.asPlayerTwo().getCardZone(princeJohnGreediestOfAll)).toBe("discard");
+    expect(testEngine.asPlayerTwo().getCardZone(liloMakingAWish)).toBe("play");
   });
 });

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { LorcanaMultiplayerTestEngine, createMockCharacter } from "@tcg/lorcana-engine/testing";
 import { elsaSpiritOfWinter } from "./042-elsa-spirit-of-winter";
+import { fanTheFlames } from "../actions/131-fan-the-flames";
 
 const opponentCharacterOne = createMockCharacter({
   id: "elsa-sow-opp-char-1",
@@ -264,5 +265,37 @@ describe("Elsa - Spirit of Winter", () => {
       expect(testEngine.asPlayerTwo().passTurn()).toBeSuccessfulCommand();
       expect(testEngine.asPlayerOne().isExerted(elsaSpiritOfWinter)).toBe(true);
     });
+  });
+  it("ruling: characters exerted by Deep Freeze can be readied by Fan the Flames on their next turn", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        hand: [elsaSpiritOfWinter],
+        inkwell: elsaSpiritOfWinter.cost,
+        deck: 2,
+      },
+      {
+        hand: [fanTheFlames],
+        inkwell: fanTheFlames.cost,
+        play: [opponentCharacterOne, opponentCharacterTwo],
+        deck: 2,
+      },
+    );
+
+    expect(testEngine.asPlayerOne().playCard(elsaSpiritOfWinter)).toBeSuccessfulCommand();
+    expect(
+      testEngine.asPlayerOne().resolvePendingByCard(elsaSpiritOfWinter, {
+        targets: [opponentCharacterOne, opponentCharacterTwo],
+      }),
+    ).toBeSuccessfulCommand();
+
+    expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerTwo().isExerted(opponentCharacterOne)).toBe(true);
+    expect(testEngine.asPlayerTwo().isExerted(opponentCharacterTwo)).toBe(true);
+
+    expect(
+      testEngine.asPlayerTwo().playCard(fanTheFlames, { targets: [opponentCharacterOne] }),
+    ).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerTwo().isExerted(opponentCharacterOne)).toBe(false);
+    expect(testEngine.asPlayerTwo().isExerted(opponentCharacterTwo)).toBe(true);
   });
 });

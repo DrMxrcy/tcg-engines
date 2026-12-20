@@ -1,9 +1,33 @@
 import { describe, expect, it } from "bun:test";
-import { LorcanaMultiplayerTestEngine, PLAYER_ONE } from "@tcg/lorcana-engine/testing";
+import {
+  LorcanaMultiplayerTestEngine,
+  PLAYER_ONE,
+  createMockCharacter,
+} from "@tcg/lorcana-engine/testing";
 import { rapunzelGiftedArtist } from "./019-rapunzel-gifted-artist";
 import { gastonBaritoneBully } from "./008-gaston-baritone-bully";
 import { magicGoldenFlower } from "../../001/items/169-magic-golden-flower";
 import { healingGlow } from "../../001/actions/028-healing-glow";
+import { hakunaMatata } from "../../001/actions/027-hakuna-matata";
+
+const rapunzelDamagedOne = createMockCharacter({
+  id: "rapunzel-damaged-1",
+  name: "Damaged One",
+  cost: 2,
+  willpower: 5,
+});
+const rapunzelDamagedTwo = createMockCharacter({
+  id: "rapunzel-damaged-2",
+  name: "Damaged Two",
+  cost: 2,
+  willpower: 5,
+});
+const rapunzelDamagedThree = createMockCharacter({
+  id: "rapunzel-damaged-3",
+  name: "Damaged Three",
+  cost: 2,
+  willpower: 5,
+});
 
 describe("Rapunzel - Gifted Artist", () => {
   it("LET YOUR POWER SHINE - does NOT draw a card when the opponent removes damage from one of your characters", () => {
@@ -64,5 +88,32 @@ describe("Rapunzel - Gifted Artist", () => {
     // Should have drawn a card
     const handSizeAfter = testEngine.getCardInstanceIdsInZone("hand", "player_one").length;
     expect(handSizeAfter).toBe(handSizeBefore + 1);
+  });
+
+  it("ruling: singing Hakuna Matata with three damaged characters draws 3 cards", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      hand: [hakunaMatata],
+      play: [
+        { card: rapunzelGiftedArtist, isDrying: false },
+        { card: rapunzelDamagedOne, damage: 2 },
+        { card: rapunzelDamagedTwo, damage: 2 },
+        { card: rapunzelDamagedThree, damage: 2 },
+      ],
+      deck: 5,
+    });
+
+    expect(
+      testEngine.asPlayerOne().singSong(hakunaMatata, rapunzelGiftedArtist),
+    ).toBeSuccessfulCommand();
+
+    // One trigger per character that had damage removed.
+    expect(testEngine.asPlayerOne().getBagCount()).toBe(3);
+    for (const bagEffect of testEngine.asPlayerOne().getBagEffects()) {
+      expect(
+        testEngine.asPlayerOne().resolveBag(bagEffect.id, { resolveOptional: true }),
+      ).toBeSuccessfulCommand();
+    }
+
+    expect(testEngine.asPlayerOne()).toHaveZoneCounts({ hand: 3, deck: 2 });
   });
 });

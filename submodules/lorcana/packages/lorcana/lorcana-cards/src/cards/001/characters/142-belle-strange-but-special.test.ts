@@ -5,6 +5,12 @@ import {
   PLAYER_ONE,
 } from "@tcg/lorcana-engine/testing";
 import { belleStrangeButSpecial } from "./142-belle-strange-but-special";
+const uninkableCard = createMockCharacter({
+  id: "belle-sbs-uninkable",
+  name: "Uninkable Card",
+  cost: 1,
+  inkable: false,
+});
 
 const inkFodder1 = createMockCharacter({
   id: "ink-fodder-1",
@@ -122,5 +128,18 @@ describe("Belle - Strange but Special", () => {
       expect(testEngine.asPlayerOne().getCardLore(belleStrangeButSpecial)).toBe(5);
       expect(testEngine.asPlayerOne().getCardLore(otherCharacter)).toBe(2);
     });
+  });
+  it("ruling: Read a Book's additional card must still have the inkwell symbol", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      hand: [inkFodder1, uninkableCard, inkFodder2],
+      play: [belleStrangeButSpecial],
+      inkwell: 0,
+      deck: 5,
+    });
+
+    expect(testEngine.asPlayerOne().ink(inkFodder1)).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().ink(uninkableCard)).not.toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().getCardZone(uninkableCard)).toBe("hand");
+    expect(testEngine.asPlayerOne().ink(inkFodder2)).toBeSuccessfulCommand();
   });
 });

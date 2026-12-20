@@ -26,4 +26,23 @@ describe("The Most Diabolical Scheme", () => {
     expect(testEngine.asPlayerOne().getCardZone(villainId)).toBe("discard");
     expect(testEngine.asPlayerTwo().getCardZone(opposingId)).toBe("discard");
   });
+
+  it("ruling: can be played without a Villain, but then no character is banished", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        hand: [theMostDiabolicalScheme],
+        inkwell: theMostDiabolicalScheme.cost,
+      },
+      {
+        play: [goofyKnightForADay],
+      },
+    );
+    const opposingId = testEngine.findCardInstanceId(goofyKnightForADay, "play", "p2");
+
+    expect(
+      testEngine.asPlayerOne().playCard(theMostDiabolicalScheme, { targets: [] }),
+    ).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().getCardZone(theMostDiabolicalScheme)).toBe("discard");
+    expect(testEngine.asPlayerTwo().getCardZone(opposingId)).toBe("play");
+  });
 });

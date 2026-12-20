@@ -1,5 +1,11 @@
 import { describe, expect, it } from "bun:test";
-import { LorcanaMultiplayerTestEngine, createMockCharacter } from "@tcg/lorcana-engine/testing";
+import {
+  LorcanaMultiplayerTestEngine,
+  PLAYER_ONE,
+  createMockCharacter,
+} from "@tcg/lorcana-engine/testing";
+import { plutoDeterminedDefender } from "./014-pluto-determined-defender";
+import { plutoFriendlyPooch } from "./021-pluto-friendly-pooch";
 import { mickeyMouseTrumpeter } from "./172-mickey-mouse-trumpeter";
 
 const characterToPlay = createMockCharacter({
@@ -66,5 +72,36 @@ describe("Mickey Mouse - Trumpeter", () => {
 
       expect(testEngine.asPlayerOne().getCardZone(expensiveCharacter)).toBe("play");
     });
+  });
+});
+
+describe("Mickey Mouse - Trumpeter — official rulings (CHORE-121)", () => {
+  // RULING FAILS (CHORE-121, BUG-164): Sound the Call rejects the Shift base as a target (INVALID_ACTION_TARGET); its play-card effect only does a standard free play, never Shift
+  it.skip("ruling: Sound the Call can play a character with an ink-only Shift cost using Shift for free", () => {
+    // Pluto - Determined Defender: Shift 5 {I}, an ink-only Shift cost.
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        play: [
+          { card: mickeyMouseTrumpeter, isDrying: false },
+          { card: plutoFriendlyPooch, isDrying: false },
+        ],
+        hand: [plutoDeterminedDefender],
+        inkwell: 2,
+        deck: 1,
+      },
+      {
+        deck: 1,
+      },
+    );
+    const shiftBase = testEngine.findCardInstanceId(plutoFriendlyPooch, "play", PLAYER_ONE);
+
+    expect(
+      testEngine.asPlayerOne().activateAbility(mickeyMouseTrumpeter, {
+        targets: [plutoDeterminedDefender, shiftBase],
+      }),
+    ).toBeSuccessfulCommand();
+
+    expect(testEngine.asPlayerOne().getCardZone(plutoDeterminedDefender)).toBe("play");
+    expect(testEngine.getCardsUnder(plutoDeterminedDefender)).toEqual([shiftBase]);
   });
 });

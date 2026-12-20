@@ -6,6 +6,7 @@ import {
 } from "@tcg/lorcana-engine/testing";
 import { liloMakingAWish, stitchNewDog } from "../../001";
 import { liloEscapeArtist } from "../../006";
+import { lantern } from "../items/032-lantern";
 import { stitchRockStar } from "./003-stitch-rock-star";
 
 describe("Stitch - Rock Star (Set 9 reprint)", () => {
@@ -161,5 +162,38 @@ describe("Stitch - Rock Star (Set 9 reprint)", () => {
       expect(testEngine.isExerted(liloEscapeArtist)).toBe(true);
       expect(testEngine.asPlayerOne().getZonesCardCount().deck).toBe(initialDeckCount);
     });
+  });
+});
+
+describe("Stitch - Rock Star — official rulings (CHORE-121)", () => {
+  it("ruling: a cost 3 character played for 1 less with Lantern still has cost 3, so Adoring Fans does not trigger", () => {
+    const costThreeCharacter = createMockCharacter({
+      id: "stitch-rock-star-cost-three",
+      name: "Cost Three Character",
+      cost: 3,
+      strength: 2,
+      willpower: 2,
+      lore: 1,
+    });
+
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        deck: 3,
+        inkwell: costThreeCharacter.cost - 1,
+        hand: [costThreeCharacter],
+        play: [stitchRockStar, lantern],
+      },
+      { deck: 2 },
+    );
+
+    expect(
+      testEngine.asPlayerOne().activateAbility(lantern, { ability: "BIRTHDAY LIGHTS" }),
+    ).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().playCard(costThreeCharacter)).toBeSuccessfulCommand();
+
+    expect(testEngine.asPlayerOne().getCardZone(costThreeCharacter)).toBe("play");
+    expect(testEngine.asPlayerOne().getBagCount()).toBe(0);
+    expect(testEngine.isExerted(costThreeCharacter)).toBe(false);
+    expect(testEngine.asPlayerOne().getZonesCardCount().deck).toBe(3);
   });
 });

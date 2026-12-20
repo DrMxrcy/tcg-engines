@@ -24,4 +24,30 @@ describe("Improvise", () => {
     testEngine.asServer().passTurn();
     expect(testEngine.asPlayerOne().getCardStrength(arielOnHumanLegs)).toEqual(strengthBefore);
   });
+
+  it("ruling: must choose a character for +1 strength when one can be chosen", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      hand: [improvise],
+      inkwell: improvise.cost,
+      deck: 2,
+      play: [arielOnHumanLegs],
+    });
+
+    expect(testEngine.asPlayerOne().playCard(improvise, { targets: [] })).toBeSuccessfulCommand();
+
+    // The target choice cannot be skipped: an empty selection is rejected.
+    expect(
+      testEngine.asPlayerOne().resolveNextPending({ targets: [] }),
+    ).not.toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().getCardStrength(arielOnHumanLegs)).toBe(
+      arielOnHumanLegs.strength,
+    );
+
+    expect(
+      testEngine.asPlayerOne().resolveNextPending({ targets: [arielOnHumanLegs] }),
+    ).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().getCardStrength(arielOnHumanLegs)).toBe(
+      arielOnHumanLegs.strength + 1,
+    );
+  });
 });

@@ -1,5 +1,9 @@
 import { describe, expect, it } from "bun:test";
-import { LorcanaMultiplayerTestEngine, createMockCharacter } from "@tcg/lorcana-engine/testing";
+import {
+  LorcanaMultiplayerTestEngine,
+  createMockCharacter,
+  createMockSong,
+} from "@tcg/lorcana-engine/testing";
 import { oneJumpAhead } from "../../001/actions/164-one-jump-ahead";
 import { ursulasShellNecklace } from "./033-ursulas-shell-necklace";
 
@@ -57,6 +61,37 @@ describe("Ursula's Shell Necklace", () => {
     expect(testEngine.asPlayerOne().getCardZone(drawnCard)).toBe("deck");
     expect(testEngine.asPlayerOne().getZonesCardCount()).toEqual(
       expect.objectContaining({ hand: 0, deck: 1 }),
+    );
+  });
+});
+
+describe("Ursula's Shell Necklace — official rulings (CHORE-121)", () => {
+  it("ruling: singing a cost 2 song with a cost 3 character generates no ink to pay for Now, Sing!", () => {
+    const costTwoSong = createMockSong({
+      id: "ursulas-shell-necklace-cost-two-song",
+      name: "Cost Two Song",
+      cost: 2,
+      text: "A cost 2 song.",
+    });
+    const costThreeSinger = createMockCharacter({
+      id: "ursulas-shell-necklace-cost-three-singer",
+      name: "Cost Three Singer",
+      cost: 3,
+    });
+
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      hand: [costTwoSong],
+      inkwell: 0,
+      play: [ursulasShellNecklace, { card: costThreeSinger, isDrying: false }],
+      deck: [drawnCard, inkedCard],
+    });
+
+    expect(testEngine.asPlayerOne().singSong(costTwoSong, costThreeSinger)).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().isExerted(costThreeSinger)).toBe(true);
+
+    expect(testEngine.asPlayerOne().getBagCount()).toBe(0);
+    expect(testEngine.asPlayerOne().getZonesCardCount()).toEqual(
+      expect.objectContaining({ hand: 0, deck: 2 }),
     );
   });
 });

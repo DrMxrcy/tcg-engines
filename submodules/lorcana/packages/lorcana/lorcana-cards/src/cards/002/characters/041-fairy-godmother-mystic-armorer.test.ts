@@ -5,6 +5,7 @@ import {
   createMockCharacter,
 } from "@tcg/lorcana-engine/testing";
 import { fairyGodmotherMysticArmorer } from "./041-fairy-godmother-mystic-armorer";
+import { mauiHeroToAll } from "../../001/characters/114-maui-hero-to-all";
 
 const allyOne = createMockCharacter({
   id: "fg-ma-ally-1",
@@ -143,5 +144,26 @@ describe("Fairy Godmother - Mystic Armorer", () => {
       // Ability should have expired
       expect(testEngine.hasGrantedAbility(allyOne, "return-to-hand-when-banished")).toBe(false);
     });
+  });
+
+  it("ruling: characters played after the quest do not gain Challenger +3 or the return-to-hand ability", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        play: [{ card: fairyGodmotherMysticArmorer, isDrying: false }],
+        hand: [mauiHeroToAll],
+        inkwell: mauiHeroToAll.cost,
+        deck: 2,
+      },
+      {
+        play: [{ card: opponentDefender, exerted: true }],
+        deck: 2,
+      },
+    );
+
+    expect(testEngine.asPlayerOne().quest(fairyGodmotherMysticArmorer)).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().playCard(mauiHeroToAll)).toBeSuccessfulCommand();
+
+    expect(testEngine.asPlayerOne().hasKeyword(mauiHeroToAll, "Challenger")).toBe(false);
+    expect(testEngine.hasGrantedAbility(mauiHeroToAll, "return-to-hand-when-banished")).toBe(false);
   });
 });

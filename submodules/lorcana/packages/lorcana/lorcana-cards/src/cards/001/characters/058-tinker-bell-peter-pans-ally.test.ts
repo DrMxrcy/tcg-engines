@@ -58,4 +58,15 @@ describe("Tinker Bell - Peter Pan's Ally", () => {
       });
     });
   });
+  it("ruling: Challenger is additive — two Tinker Bells give Peter Pan Challenger +2", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      play: [tinkerBellPeterPansAlly, tinkerBellPeterPansAlly, peterPanFearlessFighter],
+    });
+
+    expect(testEngine.asPlayerOne()).toHaveKeyword({
+      card: peterPanFearlessFighter,
+      keyword: "Challenger",
+      value: 2,
+    });
+  });
 });

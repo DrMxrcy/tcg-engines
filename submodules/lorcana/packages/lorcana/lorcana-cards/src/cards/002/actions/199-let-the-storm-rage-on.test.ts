@@ -24,4 +24,18 @@ describe("Let the Storm Rage On", () => {
     expect(testEngine.asPlayerTwo()).toHaveDamage({ card: goofyKnightForADay, value: 2 });
     expect(testEngine.asPlayerOne().getCardsInZone("hand", PLAYER_ONE).count).toBe(1);
   });
+
+  it("ruling: can be played with no characters in play and only draws a card", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      hand: [letTheStormRageOn],
+      inkwell: letTheStormRageOn.cost,
+      deck: [simbaProtectiveCub],
+    });
+
+    expect(
+      testEngine.asPlayerOne().playCard(letTheStormRageOn, { targets: [] }),
+    ).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().getCardZone(letTheStormRageOn)).toBe("discard");
+    expect(testEngine.asPlayerOne().getCardsInZone("hand", PLAYER_ONE).count).toBe(1);
+  });
 });

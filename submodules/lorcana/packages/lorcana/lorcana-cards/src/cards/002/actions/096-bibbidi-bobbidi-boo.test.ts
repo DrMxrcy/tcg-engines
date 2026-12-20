@@ -1,8 +1,20 @@
 import { describe, expect, it } from "bun:test";
-import { LorcanaMultiplayerTestEngine } from "@tcg/lorcana-engine/testing";
+import { LorcanaMultiplayerTestEngine, createMockCharacter } from "@tcg/lorcana-engine/testing";
 import { donaldDuckBoisterousFowl, tamatoaDrabLittleCrab } from "../../001";
 import { cheshireCatAlwaysGrinning, flynnRiderConfidentVagabond } from "../characters";
 import { bibbidiBobbidiBoo } from "./096-bibbidi-bobbidi-boo";
+import { mickeyMouseArtfulRogue, mickeyMouseBraveLittleTailor } from "../../001/characters";
+
+const bibbidiCostSeven = createMockCharacter({
+  id: "bibbidi-cost-seven",
+  name: "Cost Seven",
+  cost: 7,
+});
+const bibbidiCostEight = createMockCharacter({
+  id: "bibbidi-cost-eight",
+  name: "Cost Eight",
+  cost: 8,
+});
 
 describe("Bibbidi Bobbidi Boo", () => {
   it("returns your chosen character to play a character with the same cost for free", () => {
@@ -121,5 +133,31 @@ describe("Bibbidi Bobbidi Boo", () => {
       expect(pendingEffect.selectionContext.cardCandidateIds).toContain(playId);
       expect(pendingEffect.selectionContext.cardCandidateIds).toContain(returnId);
     }
+  });
+
+  it("ruling: returning a shifted Mickey Mouse - Artful Rogue allows a character of cost 7 or lower", () => {
+    const setup = () =>
+      LorcanaMultiplayerTestEngine.createWithFixture({
+        hand: [bibbidiBobbidiBoo, bibbidiCostSeven, bibbidiCostEight],
+        inkwell: bibbidiBobbidiBoo.cost,
+        play: [{ card: mickeyMouseArtfulRogue, cardsUnder: [mickeyMouseBraveLittleTailor] }],
+      });
+
+    // Cost 7 (Artful Rogue's cost) is allowed.
+    const allowed = setup();
+    const returnId = allowed.findCardInstanceId(mickeyMouseArtfulRogue, "play", "p1");
+    const sevenId = allowed.findCardInstanceId(bibbidiCostSeven, "hand", "p1");
+    expect(
+      allowed.asPlayerOne().playCard(bibbidiBobbidiBoo, { targets: [returnId, sevenId] }),
+    ).toBeSuccessfulCommand();
+    expect(allowed.asPlayerOne().getCardZone(returnId)).toBe("hand");
+    expect(allowed.asPlayerOne().getCardZone(sevenId)).toBe("play");
+
+    // Cost 8 (the Brave Little Tailor under it) is not.
+    const denied = setup();
+    const deniedReturnId = denied.findCardInstanceId(mickeyMouseArtfulRogue, "play", "p1");
+    const eightId = denied.findCardInstanceId(bibbidiCostEight, "hand", "p1");
+    denied.asPlayerOne().playCard(bibbidiBobbidiBoo, { targets: [deniedReturnId, eightId] });
+    expect(denied.asPlayerOne().getCardZone(eightId)).toBe("hand");
   });
 });

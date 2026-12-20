@@ -146,4 +146,15 @@ describe("Mickey Mouse - Wayward Sorcerer", () => {
       expect(testEngine.asPlayerTwo().getCardZone(magicBroomBucketBrigade)).toBe("discard");
     });
   });
+  it("ruling: with 2 Mickey Mouse - Wayward Sorcerer in play, Magic Broom costs 2 less", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      hand: [magicBroomBucketBrigade],
+      inkwell: magicBroomBucketBrigade.cost - 2,
+      play: [mickeyMouseWaywardSorcerer, mickeyMouseWaywardSorcerer],
+      deck: 2,
+    });
+
+    expect(testEngine.asPlayerOne().playCard(magicBroomBucketBrigade)).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().getCardZone(magicBroomBucketBrigade)).toBe("play");
+  });
 });

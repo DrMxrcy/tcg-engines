@@ -4,6 +4,8 @@ import {
   PLAYER_ONE,
   createMockCharacter,
 } from "@tcg/lorcana-engine/testing";
+import { flounderVoiceOfReason } from "./147-flounder-voice-of-reason";
+import { jafarKeeperOfSecrets } from "./038-jafar-keeper-of-secrets";
 import { queenOfHeartsSensingWeakness } from "./120-queen-of-hearts-sensing-weakness";
 
 const challengeTarget = createMockCharacter({
@@ -157,5 +159,40 @@ describe("Queen of Hearts - Sensing Weakness [Set 009]", () => {
       expect(handAfter).toBe(handBefore);
     }
     // If challenging a location is not supported, the test still validates
+  });
+});
+
+describe("Queen of Hearts - Sensing Weakness — official rulings (CHORE-121)", () => {
+  it("ruling: Let the Game Begin draws as soon as the challenge is declared, so Jafar - Keeper of Secrets with 1 card in hand deals 2 damage to Flounder - Voice of Reason", () => {
+    const handCard = createMockCharacter({
+      id: "queen-009-sensing-hand-card",
+      name: "Hand Card",
+      cost: 1,
+    });
+
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        play: [queenOfHeartsSensingWeakness, { card: jafarKeeperOfSecrets, isDrying: false }],
+        hand: [handCard],
+        deck: 3,
+      },
+      {
+        play: [{ card: flounderVoiceOfReason, exerted: true }],
+        deck: 3,
+      },
+    );
+
+    expect(
+      testEngine.asPlayerOne().challenge(jafarKeeperOfSecrets, flounderVoiceOfReason),
+    ).toBeSuccessfulCommand();
+    expect(
+      testEngine
+        .asPlayerOne()
+        .resolvePendingByCard(queenOfHeartsSensingWeakness, { resolveOptional: true }),
+    ).toBeSuccessfulCommand();
+
+    expect(testEngine.asPlayerOne().getCardsInZone("hand", PLAYER_ONE).count).toBe(2);
+    // Flounder (2 willpower) takes 2 damage and is banished.
+    expect(testEngine.asPlayerTwo().getCardZone(flounderVoiceOfReason)).toBe("discard");
   });
 });

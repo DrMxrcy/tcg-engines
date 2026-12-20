@@ -2,6 +2,7 @@ import { describe, expect, it } from "bun:test";
 import { LorcanaMultiplayerTestEngine, createMockCharacter } from "@tcg/lorcana-engine/testing";
 import { sheriffOfNottinghamCorruptOfficial } from "./191-sheriff-of-nottingham-corrupt-official";
 import { suddenChill } from "../../001/actions/098-sudden-chill";
+import { aWholeNewWorld } from "../../001/actions/195-a-whole-new-world";
 
 const opposingCharacter = createMockCharacter({
   id: "sheriff-co-opposing-char",
@@ -92,6 +93,54 @@ describe("Sheriff of Nottingham - Corrupt Official", () => {
       ).toBeSuccessfulCommand();
 
       expect(testEngine.asPlayerOne().getDamage(opposingCharacter)).toBe(0);
+    });
+
+    // RULING FAILS (CHORE-121, BUG-170): engine batches the 7 simultaneous discards into one Taxes Should Hurt trigger (triggerAmount 7), so only 1 damage is dealt
+    it.skip("ruling: discarding 7 cards at once with A Whole New World lets Taxes Should Hurt deal 7 damage", () => {
+      const sturdyOpponent = createMockCharacter({
+        id: "sheriff-co-sturdy-opponent",
+        name: "Sturdy Opponent",
+        cost: 5,
+        strength: 1,
+        willpower: 10,
+      });
+      const handFillers = Array.from({ length: 7 }, (_, index) =>
+        createMockCharacter({
+          id: `sheriff-co-hand-filler-${index}`,
+          name: `Hand Filler ${index}`,
+          cost: 1,
+        }),
+      );
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          hand: [aWholeNewWorld, ...handFillers],
+          inkwell: aWholeNewWorld.cost,
+          play: [sheriffOfNottinghamCorruptOfficial],
+          deck: 10,
+        },
+        {
+          play: [sturdyOpponent],
+          deck: 10,
+        },
+      );
+
+      expect(testEngine.asPlayerOne().playCard(aWholeNewWorld)).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerOne().getBagCount()).toBe(7);
+
+      const bagIds = testEngine
+        .asPlayerOne()
+        .getBagEffects()
+        .map((bagEffect) => bagEffect.id);
+      for (const bagId of bagIds) {
+        expect(
+          testEngine.asPlayerOne().resolveBag(bagId, {
+            resolveOptional: true,
+            targets: [sturdyOpponent],
+          }),
+        ).toBeSuccessfulCommand();
+      }
+
+      expect(testEngine.asPlayerTwo().getDamage(sturdyOpponent)).toBe(7);
     });
   });
 });

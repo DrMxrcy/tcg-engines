@@ -132,3 +132,36 @@ describe("Pongo - Determined Father", () => {
     });
   });
 });
+
+describe("Pongo - Determined Father — official rulings (CHORE-121)", () => {
+  it("ruling: with 3 copies in play, Twilight Bark can be used 3 times per turn (once per copy)", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      play: [
+        { card: pongoDeterminedFather, isDrying: false },
+        { card: pongoDeterminedFather, isDrying: false },
+        { card: pongoDeterminedFather, isDrying: false },
+      ],
+      inkwell: 8,
+      deck: [fillerA, fillerB, nonCharacterCard, nonCharacterCard, nonCharacterCard],
+    });
+
+    const pongoIds = testEngine
+      .getCardInstanceIdsInZone("play", PLAYER_ONE)
+      .filter((cardId) => testEngine.getCardDefinitionId(cardId) === pongoDeterminedFather.id);
+    expect(pongoIds).toHaveLength(3);
+
+    for (const pongoId of pongoIds) {
+      expect(
+        testEngine.asPlayerOne().activateAbility(pongoId, { ability: "TWILIGHT BARK" }),
+      ).toBeSuccessfulCommand();
+      expect(
+        testEngine.asPlayerOne().resolveNextPending({ destinations: [] }),
+      ).toBeSuccessfulCommand();
+    }
+
+    // Each copy is still limited to once per turn (ink remains: 8 - 6 = 2).
+    expect(
+      testEngine.asPlayerOne().activateAbility(pongoIds[0]!, { ability: "TWILIGHT BARK" }),
+    ).not.toBeSuccessfulCommand();
+  });
+});

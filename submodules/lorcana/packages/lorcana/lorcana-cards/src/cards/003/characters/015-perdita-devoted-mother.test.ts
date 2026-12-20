@@ -1,6 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { LorcanaMultiplayerTestEngine, createMockCharacter } from "@tcg/lorcana-engine/testing";
 import { perditaDevotedMother } from "./015-perdita-devoted-mother";
+import { madamMimSnake } from "../../002/characters/049-madam-mim-snake";
 
 const cheapCharacter = createMockCharacter({
   id: "perdita-test-cheap",
@@ -133,6 +134,32 @@ describe("Perdita - Devoted Mother", () => {
       ).toBeSuccessfulCommand();
 
       expect(testEngine.asPlayerOne().getCardZone(cheapCharacter)).toBe("discard");
+    });
+
+    it("ruling: a character played with Come Along, Children still has its play abilities (Madam Mim - Snake)", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+        hand: [perditaDevotedMother],
+        inkwell: perditaDevotedMother.cost,
+        discard: [madamMimSnake],
+        deck: 2,
+      });
+
+      expect(testEngine.asPlayerOne().playCard(perditaDevotedMother)).toBeSuccessfulCommand();
+      expect(
+        testEngine.asPlayerOne().resolvePendingByCard(perditaDevotedMother, {
+          targets: [madamMimSnake],
+        }),
+      ).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerOne().getCardZone(madamMimSnake)).toBe("play");
+
+      // Madam Mim's JUST YOU WAIT still triggers: banish her or return another character.
+      expect(testEngine.asPlayerOne().getBagCount()).toBe(1);
+      expect(testEngine.asPlayerOne().resolvePendingByCard(madamMimSnake)).toBeSuccessfulCommand();
+      expect(
+        testEngine.asPlayerOne().resolveNextPending({ choiceIndex: 0 }),
+      ).toBeSuccessfulCommand();
+
+      expect(testEngine.asPlayerOne().getCardZone(madamMimSnake)).toBe("discard");
     });
   });
 });

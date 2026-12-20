@@ -198,3 +198,29 @@ describe("Ursula - Voice Stealer", () => {
     expect(testEngine.asPlayerOne().getCardZone(cheapSong)).toBe("discard");
   });
 });
+
+describe("Ursula - Voice Stealer — official rulings (CHORE-121)", () => {
+  it("ruling: with no opposing ready character, Sing for Me has no cost to reference and no song can be played", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        hand: [ursulaVoiceStealer, cheapSong],
+        inkwell: ursulaVoiceStealer.cost,
+      },
+      {
+        play: [{ card: opposingCharacter, exerted: true }],
+      },
+    );
+
+    expect(testEngine.asPlayerOne().playCard(ursulaVoiceStealer)).toBeSuccessfulCommand();
+
+    if (testEngine.asPlayerOne().getBagCount() > 0) {
+      testEngine.asPlayerOne().resolvePendingByCard(ursulaVoiceStealer, {
+        targets: [cheapSong],
+        resolveOptional: true,
+      });
+    }
+
+    expect(testEngine.asPlayerOne().getCardZone(cheapSong)).toBe("hand");
+    expect(testEngine.asPlayerOne().getCardZone(ursulaVoiceStealer)).toBe("play");
+  });
+});

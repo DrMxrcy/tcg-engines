@@ -89,4 +89,35 @@ describe("Minnie Mouse - Wide-Eyed Diver", () => {
       );
     });
   });
+
+  it("ruling: lore gained by the first copy remains after shifting a second copy onto it (3 lore)", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      hand: [actionOne, actionTwo, minnieMouseWideeyedDiver],
+      play: [{ card: minnieMouseWideeyedDiver, isDrying: false }],
+      inkwell: 4,
+      deck: 2,
+    });
+
+    const firstCopyId = testEngine.findCardInstanceId(minnieMouseWideeyedDiver, "play", PLAYER_ONE);
+    const secondCopyId = testEngine.findCardInstanceId(
+      minnieMouseWideeyedDiver,
+      "hand",
+      PLAYER_ONE,
+    );
+
+    expect(testEngine.asPlayerOne().playCard(actionOne)).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().playCard(actionTwo)).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().getCardLore(firstCopyId)).toBe(
+      minnieMouseWideeyedDiver.lore + 2,
+    );
+
+    expect(
+      testEngine
+        .asPlayerOne()
+        .playCard(secondCopyId, { cost: { cost: "shift", shiftTarget: firstCopyId } }),
+    ).toBeSuccessfulCommand();
+
+    expect(testEngine.asPlayerOne().getCardZone(secondCopyId)).toBe("play");
+    expect(testEngine.asPlayerOne().getCardLore(secondCopyId)).toBe(3);
+  });
 });

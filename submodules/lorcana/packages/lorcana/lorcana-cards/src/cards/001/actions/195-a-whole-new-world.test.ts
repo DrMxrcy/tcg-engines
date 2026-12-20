@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import type { CardInstanceId } from "@tcg/lorcana-engine";
-import { LorcanaMultiplayerTestEngine } from "@tcg/lorcana-engine/testing";
+import { LorcanaMultiplayerTestEngine, PLAYER_TWO } from "@tcg/lorcana-engine/testing";
 import { magicBroomBucketBrigade, moanaOfMotunui, teKTheBurningOne } from "../characters";
 import { dinglehopper } from "../items";
 import { aWholeNewWorld } from "./195-a-whole-new-world";
@@ -52,5 +52,32 @@ describe("A Whole New World", () => {
     expect(testEngine.asPlayerTwo().getZonesCardCount()).toEqual(
       expect.objectContaining({ hand: 7, discard: 0, deck: 0 }),
     );
+  });
+  it("ruling: when every player has fewer than 7 cards in deck, the active player loses", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        hand: [aWholeNewWorld],
+        inkwell: aWholeNewWorld.cost,
+        deck: 3,
+      },
+      {
+        deck: 3,
+      },
+    );
+
+    expect(testEngine.asPlayerOne().playCard(aWholeNewWorld)).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().getZonesCardCount()).toEqual(
+      expect.objectContaining({ hand: 3, deck: 0 }),
+    );
+    expect(testEngine.asPlayerTwo().getZonesCardCount()).toEqual(
+      expect.objectContaining({ hand: 3, deck: 0 }),
+    );
+
+    // The active player's turn ends first with an empty deck (CR 1.8.1.2).
+    testEngine.asPlayerOne().passTurn();
+    expect(testEngine.getAuthoritativeState().ctx.status).toMatchObject({
+      gameEnded: true,
+      winner: PLAYER_TWO,
+    });
   });
 });
