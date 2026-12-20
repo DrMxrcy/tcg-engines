@@ -179,6 +179,15 @@ export type {
   LorcanaEngineInit,
 } from "./lorcana-server";
 
+// Match presets: the pod (3-4 players, normal rules, random starting player).
+export {
+  LORCANA_POD_PRESET,
+  isLorcanaPodDeckFormat,
+  pickLorcanaPodStartingPlayer,
+  validateLorcanaPodSeats,
+} from "./runtime-moves/state/pod-preset";
+export type { LorcanaPodDeckFormatId } from "./runtime-moves/state/pod-preset";
+
 // ============================================================================
 // Production Serialization Helpers
 // ============================================================================
