@@ -5,6 +5,7 @@ type: feature
 version: 0.5.0
 status: done
 created: 2026-12-19
+bugsFound: 201
 ---
 
 # Plan 147: Lorcana multiplayer: opponent conditions and amounts (any / each / sum), "that player" and "their next turn" with N players
