@@ -45,7 +45,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 - Headless telemetry gives lore and ink per turn for each player, and the turn a player first reaches 20 lore.
 - Headless telemetry records, for each banish, challenge or forced discard, the acting card and the target, with owners.
 - Headless games accept an optional mulligan callback; the bot's opening plan per ink pair is exported.
-- (pending) The bot's per-card roles (removal, sweeper, must-answer threat, evasive threat, synergy anchor) are exported.
+- The bot's per-card roles (removal, sweeper, must-answer threat, evasive threat, synergy anchor) are exported.
 - (pending) Bot: information-set MCTS with determinization as an optional stronger policy for headless games and hints
 
 ### 🐛 Fixed
