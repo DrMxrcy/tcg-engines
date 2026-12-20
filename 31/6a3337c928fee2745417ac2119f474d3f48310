@@ -1,0 +1,35 @@
+.roadmap/plans/204-lorcana-multiplayer-the-engine-s-own-clock-expiry-handlereserveexpiry-handlewindowexpiry-ends-a-3-4-player-match.md
+  s_9c509ad8502305::t_6c38e6a2255d3a 1-31
+.roadmap/plans/203-lorcana-multiplayer-a-player-who-leaves-during-choose-first-player-or-mulligan-corrupts-setup-or-wedges-the-game.md
+  s_9c509ad8502305::t_9f9758738422ba 1-31
+ROADMAP.md
+  s_9c509ad8502305::t_6c38e6a2255d3a 31,59
+  s_9c509ad8502305::t_0915e688f64f1a 57
+  s_9c509ad8502305::t_9f9758738422ba 58
+.roadmap/plans/144-lorcana-multiplayer-a-player-who-leaves-concede-deck-out-forfeit-clock-is-removed-and-the-game-goes-on-last-player-wins.md
+  s_9c509ad8502305::t_6c38e6a2255d3a 8
+.roadmap/plans/202-lorcana-multiplayer-during-your-turn-during-an-opponent-s-turn-trigger-restrictions-and-end-of-turn-delayed-triggers.md
+  s_9c509ad8502305::t_0915e688f64f1a 1-31
+.roadmap/config.json
+  s_9c509ad8502305::t_9f9758738422ba 1810-1817
+  s_9c509ad8502305::t_6c38e6a2255d3a 4,1818-1825
+  s_9c509ad8502305::t_0915e688f64f1a 1802-1809
+.roadmap/notes/2026-12-20-external-audit-triage.md
+  s_9c509ad8502305::t_0df98fcf450617 1-32
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "316a3337c928fee2745417ac2119f474d3f48310",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
