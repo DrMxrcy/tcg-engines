@@ -2,9 +2,12 @@
 // Env: FUZZ_START, FUZZ_COUNT or FUZZ_SEEDS, FUZZ_OUT, FUZZ_EXERCISED (deck bias list for seed % 4 === 2; keep it fixed so decks match the baseline).
 // FUZZ_SEATS (2, 3 or 4; default 2): seats 3 and 4 join as additional fixture players (player_three, player_four) with their own
 // random decks drawn after the first two, so a 2-seat game is unchanged. Multi-seat games scale the action and turn limits by seats.
+// FUZZ_PRESET (optional; needs FUZZ_SEATS 3 or 4): "pod" (plan 151) opens each game with the engine's seeded random starting player
+// (pickLorcanaPodStartingPlayer, seed "fuzz-<seed>") instead of the bots' first-player choice; decks, rules and 20 lore are unchanged.
 import { appendFileSync, mkdirSync } from "node:fs";
 import { describe, expect, it } from "bun:test";
 import { computeAutomatedActionStateFingerprint, createRecordCardCatalog, getLorcanaServerAuthoritativeSnapshot, loadLorcanaServerAuthoritativeState, type LorcanaCard } from "@tcg/lorcana-engine";
+import * as LorcanaEngine from "@tcg/lorcana-engine";
 import { LorcanaMultiplayerTestEngine } from "@tcg/lorcana-engine/testing";
 import { createFixture } from "../../lib/features/simulator-devtools/fixtures/fixture-factory.js";
 import { all001Cards } from "@tcg/lorcana-cards/cards/001";
@@ -35,6 +38,9 @@ const MULTI = SEATS > 2;
 const EXTRA_IDS = ["player_three", "player_four"].slice(0, SEATS - 2);
 const PLAYERS = ["player_one", "player_two", ...EXTRA_IDS];
 const ACTION_LIMIT = MULTI ? 1250 * SEATS : 2500;
+const PRESET = process.env.FUZZ_PRESET ?? "";
+if (PRESET !== "" && PRESET !== "pod") throw new Error("FUZZ_PRESET must be pod, got " + PRESET);
+if (PRESET === "pod" && !MULTI) throw new Error("FUZZ_PRESET=pod needs FUZZ_SEATS 3 or 4");
 import { readFileSync as __rf } from "node:fs";
 const EXERCISED = new Set<string>((() => { try { return JSON.parse(__rf(process.env.FUZZ_EXERCISED ?? "/suite/harness/exercised.json", "utf8")); } catch { return []; } })());
 const SETS = [all001Cards, all002Cards, all003Cards, all004Cards, all005Cards, all006Cards, all007Cards, all008Cards, all009Cards, all010Cards, all011Cards, all012Cards, all013Cards, all014Cards].map((s) => new Set((s as any[]).map((c) => c?.id)));
@@ -70,6 +76,15 @@ function playGame(seedNum: number, captureAll = false) {
   const fps: string[] = []; const snaps: string[] = [];
   let actions = 0; let conservationFlagged = false; let lastFp = ""; let repeat = 0;
   try {
+    if (PRESET === "pod") {
+      const pick = (LorcanaEngine as any).pickLorcanaPodStartingPlayer as ((seed: string, seats: readonly string[]) => string) | undefined;
+      if (!pick) throw new Error("FUZZ_PRESET=pod: this engine has no pickLorcanaPodStartingPlayer (plan 151)");
+      const server = engine.asServer(); const first = pick("fuzz-" + seedNum, PLAYERS);
+      const chooser = (server.getState() as any).ctx.status.choosingFirstPlayer;
+      const chosen = server.chooseFirstPlayer(chooser, first);
+      if (!chosen.success) throw new Error("FUZZ_PRESET=pod: starting player refused: " + (chosen as any).error);
+      rec.preset = "pod"; rec.startingPlayer = first;
+    }
     for (; actions < ACTION_LIMIT; actions++) {
       const server = engine.asServer();
       if (server.getWinner()) { rec.end = "winner"; break; }
