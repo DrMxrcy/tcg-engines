@@ -59,7 +59,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 - Lorcana multiplayer: a card id passed to the chosen-opponent prompt is accepted without progress, so bots loop on Do You Want to Build A Snowman? until the action limit
 
 ### ⚡ Improved
-- (pending) Lorcana multiplayer: 3/4-seat bot fuzz in the gates, and a 3-player test for every corrected card
+- Lorcana multiplayer: 3/4-seat bot fuzz in the gates, and a 3-player test for every corrected card
 
 ## v0.4.0 — 2026-12-20
 
