@@ -1408,7 +1408,10 @@ export function getActiveStaticClassificationGrants(args: {
   const { state, zoneID, cardInstanceId, registry } = args;
   const normalizedZone = zoneID?.split(":")[0];
 
-  if (!registry || !cardInstanceId || normalizedZone !== "play") return [];
+  // Temporary classifications live on the card's meta, so they count even when
+  // no registry is available (static conditions evaluated while the registry
+  // is being built, such as Owl - Hunny Ranger's HUNNY ALLIANCE).
+  if (!cardInstanceId || normalizedZone !== "play") return [];
   const activeTemporaryClassifications = getActiveTemporaryMap(
     state.ctx.zones?.private?.cardMeta?.[cardInstanceId]?.temporaryClassifications,
     state.ctx.zones?.private?.cardMeta?.[cardInstanceId]?.temporaryClassificationStarts,
@@ -1417,9 +1420,11 @@ export function getActiveStaticClassificationGrants(args: {
   const tempClassifications = activeTemporaryClassifications
     ? Object.keys(activeTemporaryClassifications)
     : [];
-  const staticGrants = registryEffectsForCard(registry, cardInstanceId, "grant-classification").map(
-    (e) => e.payload.classification as string,
-  );
+  const staticGrants = registry
+    ? registryEffectsForCard(registry, cardInstanceId, "grant-classification").map(
+        (e) => e.payload.classification as string,
+      )
+    : [];
   return [...new Set([...tempClassifications, ...staticGrants])].sort((a, b) => a.localeCompare(b));
 }
 
