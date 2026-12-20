@@ -1,0 +1,42 @@
+.roadmap/plans/184-follow-up-lorcana-verify-the-most-played-current-format-cards-with-unverified-abilities-top-25-then-next-25-in-play.md
+  s_9c509ad8502305::t_eafa786a42358f 1-25
+CHANGELOG.md
+  s_9c509ad8502305::t_eafa786a42358f 7-10,19
+.roadmap/plans/130-lorcana-verify-the-most-played-current-format-cards-with-unverified-abilities-top-25-then-next-25-in-play-rate-order.md
+  s_9c509ad8502305::t_eafa786a42358f 6,8,33-35
+ROADMAP.md
+  s_9c509ad8502305::t_eafa786a42358f 29,35-36,91-93
+  s_9c509ad8502305::t_184eba562539e2 94
+.roadmap/config.json
+  s_9c509ad8502305::t_fc8b496fd51a61 4,1172-1175,1185-1188,1648-1665,1680-1681
+.roadmap/plans/128-bot-information-set-mcts-with-determinization-as-an-optional-stronger-policy-for-headless-games-and-hints.md
+  s_9c509ad8502305::t_1b776bd34d7dae 6,8,51
+CHANGELOG.internal.md
+  s_9c509ad8502305::t_d32f4750fa63af 10-17,50,57,93
+.roadmap/plans/183-follow-up-bot-information-set-mcts-with-determinization-as-an-optional-stronger-policy-for-headless-games-and-hints.md
+  s_989d8078d8a610::t_9a5bc3d92c62ac 1-23
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "dd9d8ba8edb17876877eed5d26701cb6d93fe536",
+  "prompts": {},
+  "sessions": {
+    "s_989d8078d8a610": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-ab709992639b144cf",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    },
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
