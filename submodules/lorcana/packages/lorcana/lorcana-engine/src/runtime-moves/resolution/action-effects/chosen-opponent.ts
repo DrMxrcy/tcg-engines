@@ -54,25 +54,26 @@ export function getSelectedChosenOpponent(
 }
 
 const strippedCache = new WeakMap<object, unknown>();
+const hiddenCache = new WeakMap<object, unknown>();
 
-/**
- * The same value with every unresolved "chosen opponent" wrapper replaced by its
- * child (the two-seat reading, as printed). Unchanged values keep their reference.
- */
-export function stripChosenOpponentWrappers<T>(value: T): T {
+function mapChosenOpponentWrappers(
+  value: unknown,
+  replace: (wrapper: { effect: unknown }) => unknown,
+  cache: WeakMap<object, unknown>,
+): unknown {
   if (!value || typeof value !== "object") return value;
-  const cached = strippedCache.get(value);
-  if (cached !== undefined) return cached as T;
+  const cached = cache.get(value);
+  if (cached !== undefined) return cached;
   let result: unknown = value;
   if (isUnresolvedChosenOpponentEffect(value)) {
-    result = stripChosenOpponentWrappers(value.effect);
+    result = replace(value);
   } else if (Array.isArray(value)) {
-    const items = value.map((item) => stripChosenOpponentWrappers(item));
+    const items = value.map((item) => mapChosenOpponentWrappers(item, replace, cache));
     if (items.some((item, index) => item !== value[index])) result = items;
   } else {
     let copy: Record<string, unknown> | undefined;
     for (const [key, entry] of Object.entries(value)) {
-      const next = stripChosenOpponentWrappers(entry);
+      const next = mapChosenOpponentWrappers(entry, replace, cache);
       if (next !== entry) {
         copy ??= { ...(value as Record<string, unknown>) };
         copy[key] = next;
@@ -80,6 +81,30 @@ export function stripChosenOpponentWrappers<T>(value: T): T {
     }
     if (copy) result = copy;
   }
-  strippedCache.set(value, result);
-  return result as T;
+  cache.set(value, result);
+  return result;
+}
+
+const stripWrapper = (wrapper: { effect: unknown }): unknown =>
+  mapChosenOpponentWrappers(wrapper.effect, stripWrapper, strippedCache);
+
+/**
+ * The same value with every unresolved "chosen opponent" wrapper replaced by its
+ * child (the two-seat reading, as printed). Unchanged values keep their reference.
+ */
+export function stripChosenOpponentWrappers<T>(value: T): T {
+  return mapChosenOpponentWrappers(value, stripWrapper, strippedCache) as T;
+}
+
+const hideWrapperChild = ({ effect: _child, ...wrapper }: { effect: unknown }): unknown => wrapper;
+
+/**
+ * Three or more seats: the child of an unresolved "chosen opponent" wrapper is
+ * chosen for only once the opponent is chosen, as the wrapper resolves (plan 197),
+ * so it takes no target before then: the same value with each such child
+ * removed. Two seats: unchanged (the wrapper is its child, as printed).
+ */
+export function hideChosenOpponentChildren<T>(value: T, playerIds: readonly string[]): T {
+  if (playerIds.length <= 2) return value;
+  return mapChosenOpponentWrappers(value, hideWrapperChild, hiddenCache) as T;
 }

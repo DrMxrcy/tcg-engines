@@ -503,6 +503,43 @@ describe("chosen opponent - seats", () => {
     expect(g.getLore(PLAYER_TWO) + g.getLore(FOUR)).toBe(9);
   });
 
+  // Plan 197: fuzz seeds 2103 (3 seats) and 2048/2064/2119/2125 (4 seats) looped on
+  // Do You Want to Build A Snowman?: a card id answered the opponent prompt, which
+  // came back forever. The opponent's card is chosen by them, after the choice.
+  it("Do You Want to Build A Snowman?: a card is not an opponent; the prompt waits for one", () => {
+    const card = doYouWantToBuildASnowman;
+    const g = threePlayers({ hand: [card], inkwell: card.cost }, { play: [filler] });
+    const theirs = g.findCardInstanceId(filler, "play", THREE);
+    expect(g.asPlayerOne().playCard(card)).toBeSuccessfulCommand();
+    const prompt = g.asPlayerOne().getPendingEffects().map((effect) => effect.id);
+    expect(g.asPlayerOne().resolveNextPending({ targets: [theirs] })).toMatchObject({
+      success: false,
+      errorCode: "INVALID_ACTION_TARGET",
+    });
+    expect(g.asPlayerOne().getPendingEffects().map((effect) => effect.id)).toEqual(prompt);
+    chooseOpponent(g, THREE);
+    expect(asThree(g).resolveNextPending({ choiceIndex: 1 })).toBeSuccessfulCommand();
+    expect(asThree(g).resolveNextPending({ targets: [theirs] })).toBeSuccessfulCommand();
+    expect(g.getCardInstanceIdsInZone("play", THREE)).toHaveLength(0);
+    expect(g.getCardInstanceIdsInZone("play", PLAYER_TWO)).toHaveLength(1);
+  });
+
+  it("Do You Want to Build A Snowman?: playing it takes no card target; bots offer none", () => {
+    const card = doYouWantToBuildASnowman;
+    const g = threePlayers({ hand: [card], inkwell: card.cost }, { play: [filler] });
+    const theirs = g.findCardInstanceId(filler, "play", THREE);
+    const plays = g
+      .asPlayerOne()
+      .enumerateAutomatedActions()
+      .candidates.filter((candidate) => candidate.family === "playCard");
+    expect(plays.length).toBeGreaterThan(0);
+    expect(plays.every((candidate) => !("targets" in candidate) || !candidate.targets?.length)).toBe(
+      true,
+    );
+    expect(g.asPlayerOne().playCard(card, { targets: [theirs] })).not.toBeSuccessfulCommand();
+    expect(g.asPlayerOne().getCardZone(handOf(g, card, PLAYER_ONE))).toBe("hand");
+  });
+
   it("two players: no prompt, the only opponent is affected", () => {
     const g = LorcanaMultiplayerTestEngine.createWithFixture(
       { deck: 6, hand: [thievery, stabbingtonBrotherWithAPatch], inkwell: 10 },
