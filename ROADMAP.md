@@ -42,6 +42,7 @@
 - [ ] **#141 Lorcana: Vine Pod accepts a different-name card for its same-name choice and silently does nothing (resolve returns success)** `bug` — 0% ([plan](.roadmap/plans/141-lorcana-vine-pod-accepts-a-different-name-card-for-its-same-name-choice-and-silently-does-nothing-resolve-returns.md))
 - [ ] **#142 Lorcana: an any-number discard where the actor is also the chooser may skip the controller's own prompt when played with targets: [] (targetSelectionResolved still counts as an answer)** `bug` — 0% ([plan](.roadmap/plans/142-lorcana-an-any-number-discard-where-the-actor-is-also-the-chooser-may-skip-the-controller-s-own-prompt-when-played-with.md))
 - [ ] **#143 Lorcana: Spanish text of Scar - Heartless Hunter and Kanga - Nurturing Mother still has the old wording; five Alert cards keep missingTests: true** `bug` — 0% ([plan](.roadmap/plans/143-lorcana-spanish-text-of-scar-heartless-hunter-and-kanga-nurturing-mother-still-has-the-old-wording-five-alert-cards.md))
+- [ ] **#160 Triage app handoff 3: 11 suspected card-rules bugs from another client's community reports, plus a Support-then-removal bot idea** `chore` — 0% ([plan](.roadmap/plans/160-triage-app-handoff-3-11-suspected-card-rules-bugs-from-another-client-s-community-reports-plus-a-support-then-removal.md))
 
 ### [ ] v0.5.0 — 4%
 - [ ] **#131 Lorcana: an EACH_OPPONENT any-number discard never prompts the second opponent in a 3-player game** `bug` — 0% ([plan](.roadmap/plans/131-lorcana-an-each-opponent-any-number-discard-never-prompts-the-second-opponent-in-a-3-player-game.md))

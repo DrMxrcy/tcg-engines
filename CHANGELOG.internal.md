@@ -61,6 +61,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 ### ⚡ Improved
 - (pending) Each official card clarification in LorcanaJSON is checked against the engine; mismatches become bugs.
 - (pending) App handoff 2 ask 3. Input: the app's ranked list (pending). Per card verdict: verified / inconclusive / no model; every fix ships with a card test.
+- (pending) Triage app handoff 3: 11 suspected card-rules bugs from another client's community reports, plus a Support-then-removal bot idea
 
 ## v0.3.0 — 2026-12-19
 

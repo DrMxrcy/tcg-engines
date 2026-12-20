@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "0.4.0",
-  "nextId": 160,
+  "nextId": 161,
   "items": [
     {
       "id": 1,
@@ -1454,6 +1454,14 @@
         157,
         158
       ]
+    },
+    {
+      "id": 160,
+      "slug": "triage-app-handoff-3-11-suspected-card-rules-bugs-from-another-client-s-community-reports-plus-a-support-then-removal",
+      "title": "Triage app handoff 3: 11 suspected card-rules bugs from another client's community reports, plus a Support-then-removal bot idea",
+      "type": "chore",
+      "version": "0.4.0",
+      "file": "plans/160-triage-app-handoff-3-11-suspected-card-rules-bugs-from-another-client-s-community-reports-plus-a-support-then-removal.md"
     }
   ],
   "settings": {
