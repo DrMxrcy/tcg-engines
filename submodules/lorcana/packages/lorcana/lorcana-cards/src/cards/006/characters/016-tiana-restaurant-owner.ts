@@ -45,7 +45,7 @@ export const tianaRestaurantOwner: CharacterCard = {
     {
       effect: {
         type: "or",
-        chooser: "OPPONENT",
+        chooser: "CHALLENGING_PLAYER",
         optionLabels: ["Pay 3 {I}", "The challenging character gets -3 {S} this turn"],
         options: [
           {

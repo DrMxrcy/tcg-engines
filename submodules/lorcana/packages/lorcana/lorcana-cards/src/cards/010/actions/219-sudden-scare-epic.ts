@@ -43,7 +43,7 @@ export const suddenScareEpic: ActionCard = {
           {
             facedown: true,
             source: "top-of-deck",
-            target: "OPPONENT",
+            target: { ref: "previous-target" },
             type: "put-into-inkwell",
           },
         ],

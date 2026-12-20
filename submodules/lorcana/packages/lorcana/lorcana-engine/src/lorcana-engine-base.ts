@@ -3926,9 +3926,21 @@ export abstract class LorcanaEngineBase {
     return 1;
   }
 
-  private getOrTargetPlayerIds(target: unknown, controllerId: string): string[] {
+  private getOrTargetPlayerIds(
+    target: unknown,
+    controllerId: string,
+    attackerId?: unknown,
+  ): string[] {
     const playerOrder = this.getBoard().playerOrder;
     switch (target) {
+      case "CHALLENGING_PLAYER": {
+        // The attacking character's player (the challenge trigger's snapshot).
+        const ownerId =
+          typeof attackerId === "string"
+            ? this.findProjectedCardById(attackerId as CardInstanceId)?.ownerId
+            : undefined;
+        return ownerId ? [String(ownerId)] : [];
+      }
       case "OPPONENT":
       case "OPPONENTS":
       case "EACH_OPPONENT":
@@ -3947,6 +3959,7 @@ export abstract class LorcanaEngineBase {
     effect: unknown,
     controllerId: string,
     sourceCardId: string,
+    attackerId?: unknown,
   ): boolean {
     if (!effect || typeof effect !== "object") {
       return false;
@@ -3963,7 +3976,7 @@ export abstract class LorcanaEngineBase {
           : [];
       const firstNestedEffect = nestedEffects[0];
       return firstNestedEffect
-        ? this.isProjectedOrOptionLegal(firstNestedEffect, controllerId, sourceCardId)
+        ? this.isProjectedOrOptionLegal(firstNestedEffect, controllerId, sourceCardId, attackerId)
         : false;
     }
 
@@ -3978,7 +3991,12 @@ export abstract class LorcanaEngineBase {
           : undefined;
       const sourceZone = typeof effectRecord.from === "string" ? effectRecord.from : "hand";
 
-      return this.getOrTargetPlayerIds(effectRecord.target, controllerId).every((playerId) => {
+      const targetPlayerIds = this.getOrTargetPlayerIds(
+        effectRecord.target,
+        controllerId,
+        attackerId,
+      );
+      return targetPlayerIds.every((playerId) => {
         const candidates = this.selectZoneCards(playerId, sourceZone).filter((card) => {
           const definition = this.getCardDefinitionByInstanceId(card.id as CardInstanceId);
           const cardType = typeof filter?.cardType === "string" ? filter.cardType : undefined;
@@ -4109,6 +4127,7 @@ export abstract class LorcanaEngineBase {
         option,
         pendingEffect.cardPlayed!.playerId!,
         pendingEffect.cardPlayed!.cardId!,
+        pendingEffect.resolutionInput?.eventSnapshot?.attackerId,
       )
         ? [index]
         : [],

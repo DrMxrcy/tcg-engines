@@ -75,7 +75,7 @@ export const chernabogUnnaturalForce: CharacterCard = {
             },
             then: {
               type: "optional",
-              chooser: "OPPONENT",
+              chooser: "CARD_OWNER",
               effect: {
                 type: "play-card",
                 from: "discard",

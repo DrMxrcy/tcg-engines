@@ -82,8 +82,8 @@ export const fairyGodmotherMagicalBenefactor: CharacterCard = {
               then: {
                 type: "scry",
                 amount: 1,
-                target: "OPPONENT",
-                chooser: "OPPONENT",
+                target: "CARD_OWNER",
+                chooser: "CARD_OWNER",
                 destinations: [
                   {
                     zone: "play",

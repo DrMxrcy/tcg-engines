@@ -236,6 +236,7 @@ import {
   normalizeTargetDescriptor,
   resolveCandidateTargets,
   resolveEffectTargets,
+  resolveCurrentTurnPlayerId,
   resolveSelectedPlayerIds,
   resolveTargetBounds,
 } from "../../../targeting/runtime";
@@ -973,9 +974,19 @@ function resolveChoiceChooserId(
       );
     }
 
+    // "their player" of a questing character: only the active player quests.
+    if (effect.chooser === "CURRENT_TURN") {
+      return resolveCurrentTurnPlayerId(ctx) ?? cardPlayed.playerId;
+    }
+
     return (
-      resolveTargetPlayerIds(ctx, cardPlayed, effect.chooser as never, chooserSelectionInput)[0] ??
-      cardPlayed.playerId
+      resolveTargetPlayerIds(
+        ctx,
+        cardPlayed,
+        effect.chooser as never,
+        chooserSelectionInput,
+        resolutionInput.eventSnapshot,
+      )[0] ?? cardPlayed.playerId
     );
   }
 
@@ -1028,8 +1039,13 @@ function resolveOptionalChooserId(
   }
 
   return (
-    resolveTargetPlayerIds(ctx, cardPlayed, effect.chooser as never, chooserSelectionInput)[0] ??
-    cardPlayed.playerId
+    resolveTargetPlayerIds(
+      ctx,
+      cardPlayed,
+      effect.chooser as never,
+      chooserSelectionInput,
+      resolutionInput.eventSnapshot,
+    )[0] ?? cardPlayed.playerId
   );
 }
 
@@ -2779,7 +2795,12 @@ const actionEffectResolvers: Record<SupportedActionEffectType, ActionEffectResol
     const effectChooser = (effect as { chooser?: unknown }).chooser;
     const chooserId =
       effectChooser != null
-        ? (resolveTargetPlayerIds(ctx, cardPlayed, effectChooser as never)[0] ?? defaultChooser)
+        ? (resolveTargetPlayerIds(
+            ctx,
+            cardPlayed,
+            effectChooser as never,
+            getEffectTargetSelectionInput(effectChooser, resolutionInput),
+          )[0] ?? defaultChooser)
         : defaultChooser;
     const actorId = getCurrentActionActorId(ctx, cardPlayed);
     const chooserIsNotCurrentActor = chooserId !== actorId;
@@ -4010,6 +4031,7 @@ function isEffectCurrentlyLegal(
       cardPlayed,
       effect.target,
       resolutionInput.targets,
+      resolutionInput.eventSnapshot,
     );
     return hasDiscardOptionCandidates(ctx, cardPlayed, effect, targetPlayerIds, legalityOptions);
   }

@@ -45,13 +45,13 @@ export const flynnRiderBreakingAndEntering: CharacterCard = {
     {
       effect: {
         type: "or",
-        chooser: "OPPONENT",
+        chooser: "CHALLENGING_PLAYER",
         optionLabels: ["discard a card", "you gain 2 lore"],
         options: [
           {
             amount: 1,
             chosen: true,
-            target: "OPPONENT",
+            target: "CHALLENGING_PLAYER",
             type: "discard",
           },
           {
