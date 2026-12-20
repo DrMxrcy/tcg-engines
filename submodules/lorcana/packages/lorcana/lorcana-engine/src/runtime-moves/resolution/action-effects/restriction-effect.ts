@@ -43,10 +43,16 @@ export function resolveRestrictionEffect(
     const currentTurn = ctx.framework.state.status.turn ?? 1;
     const currentPlayerId = ctx.framework.state.currentPlayer;
     const turnPlayerId = resolveTurnOwnerId(ctx.framework.state, ctx.G);
+    // "Opponents" / "each opponent" is every other player (CR 1.3.5.1), not the
+    // first opponent the 1v1 "OPPONENTS" alias resolves to.
+    const playerTarget =
+      effect.target === "OPPONENTS" || effect.target === "EACH_OPPONENT"
+        ? { selector: "each-player", excludeSelf: true }
+        : effect.target;
     const targetPlayerIds = resolveTargetPlayerIds(
       ctx,
       cardPlayed,
-      effect.target,
+      playerTarget,
       getEffectTargetSelectionInput(effect.target, resolutionInput),
     );
     if (targetPlayerIds.length === 0) {
