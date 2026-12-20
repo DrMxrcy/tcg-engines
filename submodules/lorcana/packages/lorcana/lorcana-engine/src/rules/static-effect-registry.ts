@@ -121,6 +121,34 @@ export function getEffectsFromCard(
   return kind ? effects.filter((e) => e.kind === kind) : effects;
 }
 
+/**
+ * Returns `definition` with the classifications granted to `cardId` by
+ * static abilities (`grant-classification` entries) appended. Returns the
+ * same object when nothing is granted.
+ */
+export function withGrantedClassifications(
+  definition: LorcanaCardDefinition | undefined,
+  effects: readonly MaterializedStaticEffect[] | undefined,
+): LorcanaCardDefinition | undefined {
+  if (!definition || !effects || effects.length === 0) return definition;
+
+  const printed = (definition.classifications ?? []) as Classification[];
+  const added: Classification[] = [];
+  for (const effect of effects) {
+    if (effect.kind !== "grant-classification") continue;
+    const classification = effect.payload.classification as Classification;
+    if (!printed.includes(classification) && !added.includes(classification)) {
+      added.push(classification);
+    }
+  }
+  if (added.length === 0) return definition;
+
+  return {
+    ...definition,
+    classifications: [...printed, ...added],
+  } as LorcanaCardDefinition;
+}
+
 // ============================================================================
 // Internal helpers
 // ============================================================================
@@ -699,6 +727,7 @@ export function buildStaticEffectRegistry(
   // Materialized before the keyword pass; later passes read the
   // classification-augmented definition getter below.
   // ------------------------------------------------------------------
+  let hasClassificationGrants = false;
   for (const sourceId of inPlayIds) {
     const sourceDef = getDefinitionByInstanceId(sourceId);
     if (!sourceDef) continue;
@@ -746,6 +775,7 @@ export function buildStaticEffectRegistry(
         )
           continue;
 
+        hasClassificationGrants = true;
         addToTarget(byTarget, targetId, {
           sourceId,
           sourceControllerId: controllerId!,
@@ -760,21 +790,8 @@ export function buildStaticEffectRegistry(
 
   const getDefinitionWithGrantedClassifications: GetDef = (id: CardInstanceId) => {
     const baseDef = getDefinitionByInstanceId(id);
-    if (!baseDef) return undefined;
-
-    const granted = (byTarget.get(id) ?? [])
-      .filter((e) => e.kind === "grant-classification")
-      .map((e) => e.payload.classification as Classification);
-    if (granted.length === 0) return baseDef;
-
-    const printed = (baseDef.classifications ?? []) as Classification[];
-    const added = [...new Set(granted)].filter((c) => !printed.includes(c));
-    if (added.length === 0) return baseDef;
-
-    return {
-      ...baseDef,
-      classifications: [...printed, ...added],
-    } as LorcanaCardDefinition;
+    if (!hasClassificationGrants) return baseDef;
+    return withGrantedClassifications(baseDef, byTarget.get(id));
   };
 
   // ------------------------------------------------------------------
@@ -1125,7 +1142,7 @@ export function buildStaticEffectRegistry(
         state: flatState,
         controllerId,
         sourceId,
-        getDefinitionByInstanceId,
+        getDefinitionByInstanceId: getDefinitionWithGrantedClassifications,
         getCardStrengthByInstanceId: getRegistryStrength,
         getCardWillpowerByInstanceId: getRegistryWillpower,
       });
@@ -1161,7 +1178,7 @@ export function buildStaticEffectRegistry(
                 state: flatState,
                 controllerId,
                 sourceId,
-                getDefinitionByInstanceId,
+                getDefinitionByInstanceId: getDefinitionWithGrantedClassifications,
                 getCardStrengthByInstanceId: getRegistryStrength,
                 getCardWillpowerByInstanceId: getRegistryWillpower,
               })
@@ -1236,7 +1253,7 @@ export function buildStaticEffectRegistry(
                   sourceId,
                   targetCardId: targetId,
                   controllerId,
-                  getDefinitionByInstanceId,
+                  getDefinitionByInstanceId: getDefinitionWithGrantedClassifications,
                 }) &&
                 !matchesLegacyStaticTarget({
                   state: flatState,
@@ -1244,7 +1261,7 @@ export function buildStaticEffectRegistry(
                   sourceId,
                   targetCardId: targetId,
                   controllerId: controllerId!,
-                  getDefinitionByInstanceId,
+                  getDefinitionByInstanceId: getDefinitionWithGrantedClassifications,
                 })
               )
                 continue;
@@ -1266,7 +1283,7 @@ export function buildStaticEffectRegistry(
                   state: flatState,
                   controllerId: targetControllerId ?? controllerId,
                   sourceId: targetId,
-                  getDefinitionByInstanceId,
+                  getDefinitionByInstanceId: getDefinitionWithGrantedClassifications,
                 });
                 if (!conditionPasses) continue;
               }

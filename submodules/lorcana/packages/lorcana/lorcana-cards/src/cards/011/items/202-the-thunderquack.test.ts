@@ -8,6 +8,7 @@ import { mickeyMouseTrueFriend } from "../../001/characters/012-mickey-mouse-tru
 import { hiddenTrap } from "./170-hidden-trap";
 import { theThunderquack } from "./202-the-thunderquack";
 import { theFrozenVineMonstrousPlant } from "../locations/068-the-frozen-vine-monstrous-plant";
+import { diabloStoneServant } from "../../012/characters/196-diablo-stone-servant";
 
 const thunderquackAttacker = createMockCharacter({
   id: "the-thunderquack-attacker",
@@ -123,6 +124,66 @@ describe("The Thunderquack", () => {
 
       expect(testEngine.getCard(mickeyMouseTrueFriend).classifications?.includes("Villain")).toBe(
         true,
+      );
+    });
+
+    it("granted Villain counts for the opponent's Villain-matters static abilities (Diablo - Stone Servant)", () => {
+      // VILLAINOUS BOND: while Diablo is exerted, its controller's Villain characters can't be challenged.
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          play: [theThunderquack, { card: thunderquackAttacker, isDrying: false }],
+        },
+        {
+          play: [
+            { card: diabloStoneServant, exerted: true },
+            { card: thunderquackDefender, exerted: true },
+          ],
+        },
+      );
+
+      expect(
+        testEngine.asPlayerOne().challenge(thunderquackAttacker, thunderquackDefender).success,
+      ).toBe(false);
+    });
+
+    it("without The Thunderquack, the opponent's non-Villain characters can still be challenged", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          play: [{ card: thunderquackAttacker, isDrying: false }],
+        },
+        {
+          play: [
+            { card: diabloStoneServant, exerted: true },
+            { card: thunderquackDefender, exerted: true },
+          ],
+        },
+      );
+
+      expect(
+        testEngine.asPlayerOne().challenge(thunderquackAttacker, thunderquackDefender),
+      ).toBeSuccessfulCommand();
+    });
+
+    it("granted Villain turns on the opponent's Villain-count conditions in challenge damage (Diablo - Stone Servant)", () => {
+      // CRUEL INTENT: while you have a Villain character in play, Diablo gets +2 {S}.
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          play: [theThunderquack, { card: strongThunderquackDefender, exerted: true }],
+        },
+        {
+          play: [{ card: diabloStoneServant, isDrying: false }],
+        },
+      );
+
+      expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerTwo().getCardStrength(diabloStoneServant)).toBe(
+        (diabloStoneServant.strength ?? 0) + 2,
+      );
+      expect(
+        testEngine.asPlayerTwo().challenge(diabloStoneServant, strongThunderquackDefender),
+      ).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerOne().getDamage(strongThunderquackDefender)).toBe(
+        (diabloStoneServant.strength ?? 0) + 2,
       );
     });
   });
