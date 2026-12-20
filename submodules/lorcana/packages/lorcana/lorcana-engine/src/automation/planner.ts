@@ -9,6 +9,7 @@ import type {
 } from "#core";
 import type { Effect, ScryDestination, ScryEffect } from "@tcg/lorcana-types";
 import { toTwoSeatPlanningAdapter } from "./two-seat-chosen-opponent";
+import { filterPlayersInGame } from "../runtime-moves/state/player-removal";
 import { buildValidationContext } from "../core/runtime/match-runtime.utils";
 import type { ChallengePreviewResult, PlayCardCostInput } from "../lorcana-engine-base";
 import { lorcanaRuntimeConfig } from "../runtime-game";
@@ -1032,14 +1033,15 @@ function getOrTargetPlayerIds(
   target: unknown,
   controllerId: PlayerId,
 ): PlayerId[] {
+  const playerOrder = filterPlayersInGame(board, board.playerOrder);
   switch (target) {
     case "OPPONENT":
     case "OPPONENTS":
     case "EACH_OPPONENT":
-      return board.playerOrder.filter((playerId) => playerId !== controllerId);
+      return playerOrder.filter((playerId) => playerId !== controllerId);
     case "EACH_PLAYER":
     case "ALL_PLAYERS":
-      return [...board.playerOrder];
+      return playerOrder;
     case "CONTROLLER":
     case "CURRENT_TURN":
     default:

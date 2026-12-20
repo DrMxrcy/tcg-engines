@@ -31,6 +31,17 @@ export function isPlayerRemovedFromGame(
   return G.removedPlayers?.includes(playerId) ?? false;
 }
 
+/** `playerIds` without the players who left the game (CR 9.2.3), order kept. */
+export function filterPlayersInGame<T extends string>(
+  G: { readonly removedPlayers?: readonly string[] } | undefined,
+  playerIds: readonly T[],
+): T[] {
+  const removed = G?.removedPlayers;
+  return removed?.length
+    ? playerIds.filter((playerId) => !removed.includes(playerId))
+    : [...playerIds];
+}
+
 /** Players still in the game, in seat order. */
 export function getPlayersInGame(G: PlayersInGameState): PlayerId[] {
   const players = Object.keys(G.lore) as PlayerId[];

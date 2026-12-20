@@ -4,7 +4,11 @@ import type { PlayerId } from "#core";
 import type { CardPlayedPayload } from "../../../types/index";
 import type { DynamicAmountEventSnapshot } from "../../../types/domain-events";
 import type { PlayCardExecutionContext } from "./types";
-import { resolveCurrentTurnPlayerId, resolvePlayersActiveFirst } from "../../../targeting/runtime";
+import {
+  resolveCurrentTurnPlayerId,
+  resolvePlayersActiveFirst,
+  resolvePlayersInGame,
+} from "../../../targeting/runtime";
 import { emitTriggeredLorcanaEvent } from "../../effects/triggered-abilities";
 import { applyReplacementEffects } from "../../effects/replacement-effects";
 
@@ -30,7 +34,7 @@ function resolveLoseLoreTargetPlayerIds(
   selectedPlayerIds?: PlayerId[],
 ): PlayerId[] {
   const normalizedTarget = target ?? "OPPONENT";
-  const opponents = ctx.framework.state.playerIds.filter(
+  const opponents = resolvePlayersInGame(ctx).filter(
     (playerId) => playerId !== cardPlayed.playerId,
   );
 

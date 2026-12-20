@@ -3,7 +3,11 @@ import type { MillEffect } from "@tcg/lorcana-types/abilities";
 import type { CardPlayedPayload } from "../../../types/index";
 import type { DynamicAmountEventSnapshot } from "../../../types/domain-events";
 import type { PlayCardExecutionContext } from "./types";
-import { resolveCurrentTurnPlayerId, resolvePlayersActiveFirst } from "../../../targeting/runtime";
+import {
+  resolveCurrentTurnPlayerId,
+  resolvePlayersActiveFirst,
+  resolvePlayersInGame,
+} from "../../../targeting/runtime";
 import { queueTriggeredEvent } from "../../effects/triggered-abilities";
 
 type ResolvedMillEffectInput = {
@@ -28,7 +32,7 @@ function resolveMillTargetPlayerIds(
   selectedPlayerIds?: PlayerId[],
 ): PlayerId[] {
   const normalizedTarget = target ?? "CONTROLLER";
-  const opponents = ctx.framework.state.playerIds.filter(
+  const opponents = resolvePlayersInGame(ctx).filter(
     (playerId) => playerId !== cardPlayed.playerId,
   );
 
@@ -46,7 +50,7 @@ function resolveMillTargetPlayerIds(
       return resolvePlayersActiveFirst(ctx).filter((playerId) => playerId !== cardPlayed.playerId);
     case "CHOSEN_PLAYER": {
       const selected = [...new Set(selectedPlayerIds ?? [])];
-      const validPlayers = new Set(ctx.framework.state.playerIds);
+      const validPlayers = new Set(resolvePlayersInGame(ctx));
       return selected.filter((playerId) => validPlayers.has(playerId)).slice(0, 1);
     }
     case "CURRENT_TURN": {
