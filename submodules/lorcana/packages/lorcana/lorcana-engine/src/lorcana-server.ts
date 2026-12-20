@@ -49,6 +49,7 @@ import {
   type FastRolloutOptions,
   type FastRolloutResult,
 } from "./automation/fast-rollout";
+import { createIsmctsRolloutPolicy } from "./automation/ismcts-policy";
 import type { AutomatedActionCandidate } from "./automation/types";
 import type {
   AutomatedActionEnumerationOptions,
@@ -568,9 +569,21 @@ export class LorcanaServer extends LorcanaEngineBase {
    * applied. Uses candidate enumeration without deck profiling (unless the
    * policy is `strategy`) and applies each pick directly. Mutates this server's
    * state: run it on a restored or determinized copy. Same position and same
-   * seed give the same result.
+   * seed give the same result. The opt-in `ismcts` policy searches each
+   * decision on determinized copies of this server (see `chooseIsmctsMove`).
    */
   public fastRollout(options: FastRolloutOptions): FastRolloutResult {
+    const policy = options.policy;
+    const rolloutOptions =
+      policy?.kind === "ismcts"
+        ? {
+            ...options,
+            policy: createIsmctsRolloutPolicy(this, policy, {
+              seed: options.seed,
+              searchCaps: options.searchCaps,
+            }),
+          }
+        : options;
     return runFastRollout(
       {
         enumerate: (enumerationOptions) =>
@@ -601,7 +614,7 @@ export class LorcanaServer extends LorcanaEngineBase {
           };
         },
       },
-      options,
+      rolloutOptions,
     );
   }
 
