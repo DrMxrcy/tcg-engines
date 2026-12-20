@@ -81,8 +81,7 @@ export const annaDiplomaticQueen: CharacterCard = {
                 from: "hand",
                 amount: 1,
                 chosen: true,
-                chosenBy: "opponent",
-                target: "OPPONENT",
+                target: "EACH_OPPONENT",
               },
               {
                 type: "modify-stat",

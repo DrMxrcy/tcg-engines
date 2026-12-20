@@ -49,18 +49,21 @@ export const theReturnOfHercules: ActionCard = {
             type: "optional",
           },
           {
-            chooser: "OPPONENT",
+            type: "for-each-opponent",
             effect: {
-              cardType: "character",
-              cost: "free",
-              filter: {
+              chooser: "OPPONENT",
+              effect: {
                 cardType: "character",
+                cost: "free",
+                filter: {
+                  cardType: "character",
+                },
+                from: "hand",
+                target: "OPPONENT",
+                type: "play-card",
               },
-              from: "hand",
-              target: "OPPONENT",
-              type: "play-card",
+              type: "optional",
             },
-            type: "optional",
           },
         ],
         type: "sequence",

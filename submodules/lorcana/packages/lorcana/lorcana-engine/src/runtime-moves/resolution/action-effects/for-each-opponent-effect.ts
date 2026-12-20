@@ -9,6 +9,7 @@ import type { ActionEffectResolutionOptions } from "./types";
 import type { PlayerId } from "#core";
 import { resolveActionEffect } from "./composed-effect-resolver";
 import { evaluateActionCondition } from "./action-condition-evaluator";
+import { isPlayerRemovedFromGame } from "../../state/player-removal";
 
 export function isForEachOpponentEffect(effect: unknown): effect is ForEachOpponentEffect {
   return (
@@ -93,6 +94,8 @@ export function resolveForEachOpponentEffect(
 
   for (let index = 0; index < opponentIds.length; index++) {
     const opponentId = opponentIds[index] as PlayerId;
+    // A queued opponent who left the game meanwhile is skipped (CR 9.2.3).
+    if (isPlayerRemovedFromGame(ctx.G, opponentId)) continue;
     const perOpponentCtx = buildPerOpponentContext(ctx, currentPlayerId, opponentId);
     resolutionInput.eventSnapshot.iteratedOpponentId = opponentId;
     resolutionInput.eventSnapshot.lastEffectPerformed = undefined;

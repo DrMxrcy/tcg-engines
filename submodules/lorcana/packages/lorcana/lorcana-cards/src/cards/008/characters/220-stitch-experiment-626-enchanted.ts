@@ -53,7 +53,7 @@ export const stitchExperiment626Enchanted: CharacterCard = {
         exerted: true,
         facedown: true,
         source: "top-of-deck",
-        target: "OPPONENT",
+        target: "EACH_OPPONENT",
         type: "put-into-inkwell",
       },
       id: "bxo-1",

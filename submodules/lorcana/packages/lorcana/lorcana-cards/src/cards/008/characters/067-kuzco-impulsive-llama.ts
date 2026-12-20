@@ -53,23 +53,29 @@ export const kuzcoImpulsiveLlama: CharacterCard = {
         type: "sequence",
         steps: [
           {
-            type: "put-on-bottom",
-            chosenBy: "opponent",
-            target: {
-              selector: "chosen",
-              count: 1,
-              owner: "opponent",
-              zones: ["play"],
-              cardTypes: ["character"],
+            type: "for-each-opponent",
+            effect: {
+              type: "put-on-bottom",
+              chosenBy: "opponent",
+              target: {
+                selector: "chosen",
+                count: 1,
+                owner: "opponent",
+                zones: ["play"],
+                cardTypes: ["character"],
+              },
             },
           },
           {
-            type: "optional",
-            chooser: "EACH_OPPONENT",
+            type: "for-each-opponent",
             effect: {
-              type: "draw",
-              amount: 1,
-              target: "EACH_OPPONENT",
+              type: "optional",
+              chooser: "OPPONENT",
+              effect: {
+                type: "draw",
+                amount: 1,
+                target: "OPPONENT",
+              },
             },
           },
         ],

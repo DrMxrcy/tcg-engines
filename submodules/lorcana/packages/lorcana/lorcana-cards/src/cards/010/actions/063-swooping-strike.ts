@@ -34,19 +34,22 @@ export const swoopingStrike: ActionCard = {
     {
       type: "action",
       effect: {
-        type: "exert",
-        chosenBy: "opponent",
-        target: {
-          selector: "chosen",
-          count: 1,
-          owner: "opponent",
-          zones: ["play"],
-          cardTypes: ["character"],
-          filter: [
-            {
-              type: "ready",
-            },
-          ],
+        type: "for-each-opponent",
+        effect: {
+          type: "exert",
+          chosenBy: "opponent",
+          target: {
+            selector: "chosen",
+            count: 1,
+            owner: "opponent",
+            zones: ["play"],
+            cardTypes: ["character"],
+            filter: [
+              {
+                type: "ready",
+              },
+            ],
+          },
         },
       },
     },

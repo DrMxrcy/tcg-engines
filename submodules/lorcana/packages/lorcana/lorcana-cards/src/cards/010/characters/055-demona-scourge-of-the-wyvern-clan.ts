@@ -72,7 +72,7 @@ export const demonaScourgeOfTheWyvernClan: CharacterCard = {
           {
             size: 3,
             type: "draw-until-hand-size",
-            target: "OPPONENT",
+            target: "EACH_OPPONENT",
           },
         ],
         type: "sequence",

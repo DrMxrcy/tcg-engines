@@ -36,14 +36,17 @@ export const beKingUndisputedEpic: ActionCard = {
     {
       type: "action",
       effect: {
-        type: "banish",
-        chosenBy: "opponent",
-        target: {
-          selector: "chosen",
-          count: 1,
-          owner: "opponent",
-          zones: ["play"],
-          cardTypes: ["character"],
+        type: "for-each-opponent",
+        effect: {
+          type: "banish",
+          chosenBy: "opponent",
+          target: {
+            selector: "chosen",
+            count: 1,
+            owner: "opponent",
+            zones: ["play"],
+            cardTypes: ["character"],
+          },
         },
       },
     },

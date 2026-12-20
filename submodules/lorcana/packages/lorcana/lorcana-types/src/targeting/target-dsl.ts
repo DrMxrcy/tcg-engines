@@ -186,6 +186,7 @@ export interface TargetDSL<TFilter = unknown, TContext extends BaseContext = Bas
 export type PlayerTargetScope =
   | "you" // The controller
   | "opponent" // The opponent (engine is 1v1 only)
+  | "each-opponent" // Every other player, active player first (CR 1.3.5.2)
   | "each-player" // All players including self
   | "chosen" // Player chooses a player
   | "challenging-player"; // The player who initiated the challenge (attacker's controller)

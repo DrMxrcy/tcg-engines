@@ -78,27 +78,30 @@ export const mikeWazowskiHeroicClimber: CharacterCard = {
             ],
           },
           {
-            type: "scry",
-            amount: 1,
-            target: "OPPONENT",
-            chooser: "OPPONENT",
-            revealAll: true,
-            destinations: [
-              {
-                zone: "hand",
-                min: 0,
-                max: 1,
-                filter: {
-                  type: "card-type",
-                  cardType: "character",
+            type: "for-each-opponent",
+            effect: {
+              type: "scry",
+              amount: 1,
+              target: "OPPONENT",
+              chooser: "OPPONENT",
+              revealAll: true,
+              destinations: [
+                {
+                  zone: "hand",
+                  min: 0,
+                  max: 1,
+                  filter: {
+                    type: "card-type",
+                    cardType: "character",
+                  },
+                  reveal: true,
                 },
-                reveal: true,
-              },
-              {
-                zone: "deck-bottom",
-                remainder: true,
-              },
-            ],
+                {
+                  zone: "deck-bottom",
+                  remainder: true,
+                },
+              ],
+            },
           },
         ],
       },

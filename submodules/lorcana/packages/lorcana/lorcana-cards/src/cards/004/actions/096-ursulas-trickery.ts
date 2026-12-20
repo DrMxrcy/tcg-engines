@@ -33,30 +33,33 @@ export const ursulasTrickery: ActionCard = {
   abilities: [
     {
       effect: {
-        steps: [
-          {
-            type: "optional",
-            chooser: "OPPONENT",
-            effect: {
-              amount: 1,
-              chosen: true,
-              target: "OPPONENT",
-              type: "discard",
+        type: "for-each-opponent",
+        effect: {
+          steps: [
+            {
+              type: "optional",
+              chooser: "OPPONENT",
+              effect: {
+                amount: 1,
+                chosen: true,
+                target: "OPPONENT",
+                type: "discard",
+              },
             },
-          },
-          {
-            type: "conditional",
-            condition: {
-              type: "if-you-do",
+            {
+              type: "conditional",
+              condition: {
+                type: "if-you-do",
+              },
+              else: {
+                amount: 1,
+                target: "CONTROLLER",
+                type: "draw",
+              },
             },
-            else: {
-              amount: 1,
-              target: "CONTROLLER",
-              type: "draw",
-            },
-          },
-        ],
-        type: "sequence",
+          ],
+          type: "sequence",
+        },
       },
       id: "1sb-1",
       text: "Each opponent may choose and discard a card. For each opponent who doesn't, you draw a card.",

@@ -65,27 +65,30 @@ export const letsGetDangerous: ActionCard = {
             ],
           },
           {
-            type: "scry",
-            amount: 1,
-            target: "OPPONENT",
-            chooser: "OPPONENT",
-            revealAll: true,
-            destinations: [
-              {
-                zone: "play",
-                min: 0,
-                max: 1,
-                cost: "free",
-                filter: {
-                  type: "card-type",
-                  cardType: "character",
+            type: "for-each-opponent",
+            effect: {
+              type: "scry",
+              amount: 1,
+              target: "OPPONENT",
+              chooser: "OPPONENT",
+              revealAll: true,
+              destinations: [
+                {
+                  zone: "play",
+                  min: 0,
+                  max: 1,
+                  cost: "free",
+                  filter: {
+                    type: "card-type",
+                    cardType: "character",
+                  },
                 },
-              },
-              {
-                zone: "deck-bottom",
-                remainder: true,
-              },
-            ],
+                {
+                  zone: "deck-bottom",
+                  remainder: true,
+                },
+              ],
+            },
           },
         ],
       },

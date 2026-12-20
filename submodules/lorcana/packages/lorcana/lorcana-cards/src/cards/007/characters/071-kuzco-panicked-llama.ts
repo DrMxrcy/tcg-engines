@@ -78,7 +78,7 @@ export const kuzcoPanickedLlama: CharacterCard = {
               {
                 type: "draw",
                 amount: 1,
-                target: "OPPONENT",
+                target: "EACH_OPPONENT",
               },
             ],
           },
@@ -94,7 +94,7 @@ export const kuzcoPanickedLlama: CharacterCard = {
               {
                 type: "discard",
                 amount: 1,
-                target: "OPPONENT",
+                target: "EACH_OPPONENT",
                 chosen: true,
               },
             ],

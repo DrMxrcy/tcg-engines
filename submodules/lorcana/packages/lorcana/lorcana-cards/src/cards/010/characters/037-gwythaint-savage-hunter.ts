@@ -59,20 +59,23 @@ export const gwythaintSavageHunter: CharacterCard = {
         timing: "whenever",
       },
       effect: {
-        type: "exert",
-        chosenBy: "opponent",
-        target: {
-          selector: "chosen",
-          count: 1,
-          owner: "opponent",
-          cardTypes: ["character"],
-          zones: ["play"],
-          filter: [
-            {
-              type: "status",
-              status: "ready",
-            },
-          ],
+        type: "for-each-opponent",
+        effect: {
+          type: "exert",
+          chosenBy: "opponent",
+          target: {
+            selector: "chosen",
+            count: 1,
+            owner: "opponent",
+            cardTypes: ["character"],
+            zones: ["play"],
+            filter: [
+              {
+                type: "status",
+                status: "ready",
+              },
+            ],
+          },
         },
       },
     },
