@@ -59,7 +59,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 - Lorcana: an any-number discard where the actor is also the chooser may skip the controller's own prompt when played with targets: [] (targetSelectionResolved still counts as an answer)
 - Lorcana: Spanish text of Scar - Heartless Hunter and Kanga - Nurturing Mother still has the old wording; five Alert cards keep missingTests: true
 - Lorcana: Metamorphosis can shift Anna - Soothing Sister from the discard even when no card left a discard this turn (her Shift 0 condition is skipped)
-- (pending) Lorcana: Gramma Tala - Storyteller goes from inkwell back to hand when Dr. Facilier - Agent Provocateur's trigger resolves after hers (set1-146 ruling)
+- Lorcana: Gramma Tala - Storyteller goes from inkwell back to hand when Dr. Facilier - Agent Provocateur's trigger resolves after hers (set1-146 ruling)
 - Lorcana: Mickey Mouse - Trumpeter's Sound the Call cannot play a character with Shift (set3-182, set9-172 ruling)
 - Lorcana: King Louie - Jungle VIP triggers for itself when banished in the same challenge (set2-012 ruling)
 - Lorcana: Madam Mim - Rival of Merlin banishes a character at end of turn after it left play and returned to hand (set2-048 ruling)
@@ -73,8 +73,10 @@ _Full work log — every item, including internal/dev work. The curated public c
 - Lorcana: Rapunzel & Flynn Rider - Unlikely Pair (FRESH START) triggers once for several character cards discarded at the same time
 - Lorcana: "deal damage to your character to ..." costs on Scar - Heartless Hunter and Hades - Fast Talker skip the second part when Resist prevents the first damage
 - Lorcana: the caster can skip the owner's ordering prompt for Under the Sea by passing a full ordering when playing the card
-- (pending) Lorcana: classifications granted by activated or temporary effects (Detective's Badge, Magical Hunny Staff) are not seen by static abilities that filter on a classification
-- (pending) Lorcana: challenge damage redirected to Beast - Selfless Protector uses Beast's Resist instead of the original defender's
+- Lorcana: classifications granted by activated or temporary effects (Detective's Badge, Magical Hunny Staff) are not seen by static abilities that filter on a classification
+- Lorcana: challenge damage redirected to Beast - Selfless Protector uses Beast's Resist instead of the original defender's
+- (pending) Lorcana: static-effect registry Pass 1 stat and count logic does not see classifications granted by Pass 1.9 (Hades - King of Olympus misses Villains from The Thunderquack)
+- (pending) Lorcana: "whenever you play a damaged or exerted character" observers miss a character that enters with lethal damage and is banished before triggers are processed
 
 ### ⚡ Improved
 - Each official card clarification in LorcanaJSON is checked against the engine; mismatches become bugs.

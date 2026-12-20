@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "0.4.0",
-  "nextId": 179,
+  "nextId": 181,
   "items": [
     {
       "id": 1,
@@ -1607,6 +1607,22 @@
       "type": "bug",
       "version": "0.4.0",
       "file": "plans/178-lorcana-challenge-damage-redirected-to-beast-selfless-protector-uses-beast-s-resist-instead-of-the-original-defender-s.md"
+    },
+    {
+      "id": 179,
+      "slug": "lorcana-static-effect-registry-pass-1-stat-and-count-logic-does-not-see-classifications-granted-by-pass-1-9-hades-king",
+      "title": "Lorcana: static-effect registry Pass 1 stat and count logic does not see classifications granted by Pass 1.9 (Hades - King of Olympus misses Villains from The Thunderquack)",
+      "type": "bug",
+      "version": "0.4.0",
+      "file": "plans/179-lorcana-static-effect-registry-pass-1-stat-and-count-logic-does-not-see-classifications-granted-by-pass-1-9-hades-king.md"
+    },
+    {
+      "id": 180,
+      "slug": "lorcana-whenever-you-play-a-damaged-or-exerted-character-observers-miss-a-character-that-enters-with-lethal-damage-and",
+      "title": "Lorcana: \"whenever you play a damaged or exerted character\" observers miss a character that enters with lethal damage and is banished before triggers are processed",
+      "type": "bug",
+      "version": "0.4.0",
+      "file": "plans/180-lorcana-whenever-you-play-a-damaged-or-exerted-character-observers-miss-a-character-that-enters-with-lethal-damage-and.md"
     }
   ],
   "settings": {
@@ -1614,7 +1630,7 @@
     "gitTagOnRelease": false,
     "requireAcceptance": true
   },
-  "last_seen_sha": "a1009626bc5308060c601427db952d69e4ab8143",
+  "last_seen_sha": "33b845371391d3d1a5101b778f8e4ad8d8bf2a86",
   "versionDates": {
     "0.1.1": "2026-12-12",
     "0.1.0": "2026-12-12",
