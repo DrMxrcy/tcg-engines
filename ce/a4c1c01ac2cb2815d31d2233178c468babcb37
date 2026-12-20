@@ -1,0 +1,25 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/moves/turn/forfeit-game.test.ts
+  s_9c509ad8502305::t_98893b0c2afed6 5,30-63
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/moves/turn/concede.ts
+  s_9c509ad8502305::t_9086cc553e6a4a 28-35
+  s_9c509ad8502305::t_dd4dd92e40add8 26-27
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/moves/turn/concede.test.ts
+  s_9c509ad8502305::t_722b119c44a1a1 2,66-121
+  s_9c509ad8502305::t_7fa946b4609163 122-126
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "cea4c1c01ac2cb2815d31d2233178c468babcb37",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
