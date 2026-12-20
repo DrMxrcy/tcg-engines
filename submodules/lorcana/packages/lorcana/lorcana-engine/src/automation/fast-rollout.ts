@@ -33,6 +33,8 @@ export interface FastRolloutDecisionContext {
  * - `strategy`: the first candidate after full strategy scoring (the normal bot's
  *   choice; slower because it builds deck profiles every step).
  * - `custom`: your own function; return a candidate, its index, or `"pass"`.
+ * - `ismcts`: information-set Monte Carlo tree search (see
+ *   `FastRolloutIsmctsPolicy`). Needs a server host: `LorcanaServer.fastRollout`.
  */
 export type FastRolloutPolicy =
   | { kind: "random" }
@@ -43,7 +45,26 @@ export type FastRolloutPolicy =
       choose(
         context: FastRolloutDecisionContext,
       ): AutomatedActionCandidate | number | "pass" | undefined;
-    };
+    }
+  | FastRolloutIsmctsPolicy;
+
+/**
+ * Opt-in search policy: at each decision the acting seat samples the hidden
+ * cards it cannot see (determinization), tries its candidates on the sampled
+ * copies with short seeded rollouts, and plays the most-visited candidate.
+ * Strength and cost grow with `iterations`. Deterministic under a seed.
+ */
+export interface FastRolloutIsmctsPolicy {
+  kind: "ismcts";
+  /** Sampled playouts per decision. */
+  iterations: number;
+  /** Seeds the search. Default: the rollout's `seed`. */
+  seed?: number | string;
+  /** Turns each playout covers, the current turn included. Default 6. */
+  rolloutMaxTurns?: number;
+  /** How playouts pick their moves. Default `random`. */
+  rolloutPolicy?: "random" | "first";
+}
 
 /** One card in the hand a mulligan callback decides on. */
 export interface FastRolloutMulliganCard {
@@ -173,6 +194,10 @@ function pickCandidate(
       return candidates[
         Math.floor(context.random() * candidates.length)
       ] as AutomatedActionCandidate;
+    case "ismcts":
+      throw new Error(
+        "fastRollout: the ismcts policy needs a server host; call LorcanaServer.fastRollout",
+      );
     case "custom": {
       const choice = policy.choose(context);
       if (choice === undefined || choice === "pass") {

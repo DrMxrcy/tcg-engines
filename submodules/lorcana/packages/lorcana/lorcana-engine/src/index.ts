@@ -96,6 +96,13 @@ export {
 } from "./automation/deck-profile";
 export type { DeckAwareOpeningFamilyBias, DeckAwareOpeningPlan } from "./automation/deck-profile";
 export { createLorcanaMatchTemplate } from "./automation/headless-match";
+export { chooseIsmctsMove } from "./automation/ismcts-policy";
+export type {
+  IsmctsChoice,
+  IsmctsChoiceStats,
+  IsmctsMoveResult,
+  IsmctsSearchOptions,
+} from "./automation/ismcts-policy";
 export { createGameTelemetryCollector } from "./automation/game-telemetry";
 export type {
   GameTelemetryCollector,
@@ -119,6 +126,7 @@ export type {
   AutomatedActionEnumerationResult,
   AutomatedActionDeckRoleTag,
   FastRolloutDecisionContext,
+  FastRolloutIsmctsPolicy,
   FastRolloutMulligan,
   FastRolloutMulliganCard,
   FastRolloutMulliganView,
