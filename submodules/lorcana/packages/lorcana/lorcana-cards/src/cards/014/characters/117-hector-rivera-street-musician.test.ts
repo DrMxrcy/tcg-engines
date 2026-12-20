@@ -9,7 +9,9 @@ import {
   createMockSong,
 } from "@tcg/lorcana-engine/testing";
 import { hesATramp } from "../../007/actions/117-hes-a-tramp";
+import { letsGetDangerous } from "../../011/actions/198-lets-get-dangerous";
 import { hctorRiveraStreetMusician as hector } from "./117-hector-rivera-street-musician";
+import { ladyTremaineScornfulSnob } from "./126-lady-tremaine-scornful-snob";
 const bottom = createMockCharacter({ id: "street-bottom", name: "Bottom", cost: 1 });
 const middle = createMockCharacter({ id: "street-middle", name: "Middle", cost: 1 });
 const top = createMockCharacter({ id: "street-top", name: "Top", cost: 1 });
@@ -228,3 +230,33 @@ it.each([PLAYER_ONE, PLAYER_TWO])(
     expect(client.getCardStrength(singer)).toBe(2);
   },
 );
+
+describe("Héctor Rivera - Street Musician - played by Let's Get Dangerous into HARSH CRITIQUE", () => {
+  // CR 1.8, 6.2.3: Strike a Chord triggers as Héctor enters play; the game state check that
+  // banishes him for HARSH CRITIQUE's lethal entry damage doesn't undo that trigger.
+  it("Strike a Chord still triggers when Héctor is banished by lethal entry damage", () => {
+    const game = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        hand: [letsGetDangerous],
+        inkwell: letsGetDangerous.cost,
+        play: [ladyTremaineScornfulSnob],
+        deck: [two],
+      },
+      { deck: [hector] },
+    );
+    expect(game.asPlayerOne().playCard(letsGetDangerous)).toBeSuccessfulCommand();
+    expect(game.asPlayerOne().resolveNextPending({ destinations: [] })).toBeSuccessfulCommand();
+    expect(
+      game.asPlayerTwo().resolveNextPending({ destinations: [{ zone: "play", cards: [hector] }] }),
+    ).toBeSuccessfulCommand();
+    expect(game.asServer().getCardZone(hector)).toBe("discard");
+    expect(game.asServer().getBagCount()).toBe(2);
+    // The active player's DELICATE SENSIBILITIES (from the song) resolves first.
+    expect(
+      game.asPlayerOne().resolvePendingByCard(ladyTremaineScornfulSnob, { resolveOptional: false }),
+    ).toBeSuccessfulCommand();
+    expect(
+      game.asPlayerTwo().resolvePendingByCard(hector, { resolveOptional: true }),
+    ).toBeSuccessfulCommand();
+  });
+});
