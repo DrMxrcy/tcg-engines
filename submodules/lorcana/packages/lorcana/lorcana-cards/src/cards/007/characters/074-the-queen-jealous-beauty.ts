@@ -53,14 +53,18 @@ export const theQueenJealousBeauty: CharacterCard = {
         type: "sequence",
         steps: [
           {
-            type: "put-on-bottom",
-            target: {
-              selector: "chosen",
-              count: {
-                exactly: 3,
+            type: "for-each-opponent",
+            chosen: true,
+            effect: {
+              type: "put-on-bottom",
+              target: {
+                selector: "chosen",
+                count: {
+                  exactly: 3,
+                },
+                owner: "opponent",
+                zones: ["discard"],
               },
-              owner: "opponent",
-              zones: ["discard"],
             },
           },
           {

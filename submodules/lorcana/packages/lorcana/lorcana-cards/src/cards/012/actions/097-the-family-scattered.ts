@@ -35,42 +35,46 @@ export const theFamilyScattered: ActionCard = {
       type: "action",
       text: "Chosen opponent chooses 3 of their characters and returns one of those cards to their hand, puts one on the bottom of their deck, and puts one on the top of their deck.",
       effect: {
-        type: "sequence",
-        steps: [
-          {
-            type: "return-to-hand",
-            chosenBy: "opponent",
-            target: {
-              selector: "chosen",
-              count: 1,
-              owner: "opponent",
-              zones: ["play"],
-              cardTypes: ["character"],
+        type: "for-each-opponent",
+        chosen: true,
+        effect: {
+          type: "sequence",
+          steps: [
+            {
+              type: "return-to-hand",
+              chosenBy: "opponent",
+              target: {
+                selector: "chosen",
+                count: 1,
+                owner: "opponent",
+                zones: ["play"],
+                cardTypes: ["character"],
+              },
             },
-          },
-          {
-            type: "put-on-bottom",
-            chosenBy: "opponent",
-            target: {
-              selector: "chosen",
-              count: 1,
-              owner: "opponent",
-              zones: ["play"],
-              cardTypes: ["character"],
+            {
+              type: "put-on-bottom",
+              chosenBy: "opponent",
+              target: {
+                selector: "chosen",
+                count: 1,
+                owner: "opponent",
+                zones: ["play"],
+                cardTypes: ["character"],
+              },
             },
-          },
-          {
-            type: "put-on-top",
-            chosenBy: "opponent",
-            target: {
-              selector: "chosen",
-              count: 1,
-              owner: "opponent",
-              zones: ["play"],
-              cardTypes: ["character"],
+            {
+              type: "put-on-top",
+              chosenBy: "opponent",
+              target: {
+                selector: "chosen",
+                count: 1,
+                owner: "opponent",
+                zones: ["play"],
+                cardTypes: ["character"],
+              },
             },
-          },
-        ],
+          ],
+        },
       },
     },
   ],

@@ -53,8 +53,12 @@ export const doloresMadrigalWithinEarshot: CharacterCard = {
         timing: "whenever",
       },
       effect: {
-        type: "reveal-hand",
-        target: "OPPONENT",
+        type: "for-each-opponent",
+        chosen: true,
+        effect: {
+          type: "reveal-hand",
+          target: "OPPONENT",
+        },
       },
     },
   ],

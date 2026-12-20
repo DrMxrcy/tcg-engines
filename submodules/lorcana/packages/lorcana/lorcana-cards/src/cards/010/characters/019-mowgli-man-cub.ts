@@ -53,24 +53,28 @@ export const mowgliManCub: CharacterCard = {
         timing: "when",
       },
       effect: {
-        type: "sequence",
-        steps: [
-          {
-            type: "reveal-hand",
-            target: "OPPONENT",
-          },
-          {
-            type: "discard",
-            amount: 1,
-            target: "OPPONENT",
-            from: "hand",
-            chosen: true,
-            chosenBy: "opponent",
-            filter: {
-              notCardType: "character",
+        type: "for-each-opponent",
+        chosen: true,
+        effect: {
+          type: "sequence",
+          steps: [
+            {
+              type: "reveal-hand",
+              target: "OPPONENT",
             },
-          },
-        ],
+            {
+              type: "discard",
+              amount: 1,
+              target: "OPPONENT",
+              from: "hand",
+              chosen: true,
+              chosenBy: "opponent",
+              filter: {
+                notCardType: "character",
+              },
+            },
+          ],
+        },
       },
     },
   ],

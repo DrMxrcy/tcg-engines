@@ -32,22 +32,26 @@ export const shedYourWearyLoad: ActionCard = {
       type: "action",
       text: "Chosen opponent reveals their hand and discards each non-character card revealed this way.",
       effect: {
-        type: "sequence",
-        steps: [
-          {
-            type: "reveal-hand",
-            target: "OPPONENT",
-          },
-          {
-            type: "discard",
-            amount: "all",
-            target: "OPPONENT",
-            from: "hand",
-            filter: {
-              notCardType: "character",
+        type: "for-each-opponent",
+        chosen: true,
+        effect: {
+          type: "sequence",
+          steps: [
+            {
+              type: "reveal-hand",
+              target: "OPPONENT",
             },
-          },
-        ],
+            {
+              type: "discard",
+              amount: "all",
+              target: "OPPONENT",
+              from: "hand",
+              filter: {
+                notCardType: "character",
+              },
+            },
+          ],
+        },
       },
     },
   ],

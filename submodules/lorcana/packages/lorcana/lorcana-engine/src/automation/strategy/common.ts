@@ -51,7 +51,10 @@ export function getPrintedCost(context: AutomatedActionPlanningContext, cardId: 
 }
 
 export function resolveOpponentId(context: AutomatedActionPlanningContext): string | undefined {
-  return context.board.playerOrder.find((playerId) => playerId !== context.actorId);
+  const removed = context.board.removedPlayers;
+  return context.board.playerOrder.find(
+    (playerId) => playerId !== context.actorId && !removed?.includes(playerId),
+  );
 }
 
 export function getPlayerLore(

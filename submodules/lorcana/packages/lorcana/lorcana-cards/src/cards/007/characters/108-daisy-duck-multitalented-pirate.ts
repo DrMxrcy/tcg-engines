@@ -60,20 +60,24 @@ export const daisyDuckMultitalentedPirate: CharacterCard = {
         ],
       },
       effect: {
-        type: "choice",
-        chooser: "OPPONENT",
-        options: [
-          {
-            type: "return-to-hand",
-            target: {
-              selector: "chosen",
-              count: 1,
-              owner: "opponent",
-              zones: ["play"],
-              cardTypes: ["character"],
+        type: "for-each-opponent",
+        chosen: true,
+        effect: {
+          type: "choice",
+          chooser: "OPPONENT",
+          options: [
+            {
+              type: "return-to-hand",
+              target: {
+                selector: "chosen",
+                count: 1,
+                owner: "opponent",
+                zones: ["play"],
+                cardTypes: ["character"],
+              },
             },
-          },
-        ],
+          ],
+        },
       },
       type: "triggered",
     },

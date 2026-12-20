@@ -68,24 +68,28 @@ export const ursulaEricsBride: CharacterCard = {
         timing: "whenever",
       },
       effect: {
-        type: "sequence",
-        steps: [
-          {
-            type: "reveal-hand",
-            target: "OPPONENT",
-          },
-          {
-            type: "discard",
-            amount: 1,
-            target: "OPPONENT",
-            from: "hand",
-            chosen: true,
-            chosenBy: "you",
-            filter: {
-              notCardType: "character",
+        type: "for-each-opponent",
+        chosen: true,
+        effect: {
+          type: "sequence",
+          steps: [
+            {
+              type: "reveal-hand",
+              target: "OPPONENT",
             },
-          },
-        ],
+            {
+              type: "discard",
+              amount: 1,
+              target: "OPPONENT",
+              from: "hand",
+              chosen: true,
+              chosenBy: "you",
+              filter: {
+                notCardType: "character",
+              },
+            },
+          ],
+        },
       },
     },
   ],

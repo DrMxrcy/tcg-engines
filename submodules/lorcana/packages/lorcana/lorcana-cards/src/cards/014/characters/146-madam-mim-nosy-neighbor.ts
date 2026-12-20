@@ -51,9 +51,13 @@ export const madamMimNosyNeighbor: CharacterCard = {
         timing: "when",
       },
       effect: {
-        type: "reveal-hand",
-        target: "OPPONENT",
-        visibility: "controller",
+        type: "for-each-opponent",
+        chosen: true,
+        effect: {
+          type: "reveal-hand",
+          target: "OPPONENT",
+          visibility: "controller",
+        },
       },
     },
   ],

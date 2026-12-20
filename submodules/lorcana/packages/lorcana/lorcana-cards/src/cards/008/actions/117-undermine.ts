@@ -35,11 +35,15 @@ export const undermine: ActionCard = {
       effect: {
         steps: [
           {
-            amount: 1,
+            type: "for-each-opponent",
             chosen: true,
-            from: "hand",
-            target: "OPPONENT",
-            type: "discard",
+            effect: {
+              amount: 1,
+              chosen: true,
+              from: "hand",
+              target: "OPPONENT",
+              type: "discard",
+            },
           },
           {
             chosenBy: "you",

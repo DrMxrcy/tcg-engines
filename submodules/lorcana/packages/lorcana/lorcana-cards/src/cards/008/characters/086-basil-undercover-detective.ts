@@ -76,10 +76,14 @@ export const basilUndercoverDetective: CharacterCard = {
         timing: "whenever",
       },
       effect: {
-        type: "discard",
-        amount: 1,
-        random: true,
-        target: "OPPONENT",
+        type: "for-each-opponent",
+        chosen: true,
+        effect: {
+          type: "discard",
+          amount: 1,
+          random: true,
+          target: "OPPONENT",
+        },
       },
     },
   ],
