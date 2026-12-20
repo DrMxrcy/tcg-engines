@@ -1,0 +1,33 @@
+submodules/lorcana/packages/lorcana/lorcana-types/src/abilities/effect-types/scry-effects.ts
+  s_9c509ad8502305::t_65a5c44798830a 96-100
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/scry-effect.ts
+  s_9c509ad8502305::t_90ea7ce660ef7a 414-421
+  s_9c509ad8502305::t_d1484c4182b655 475-483
+submodules/lorcana/packages/lorcana/lorcana-engine/src/types/resolution-selection.ts
+  s_9c509ad8502305::t_7ed5ff13bd1bfc 81
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/selection-context.ts
+  s_9c509ad8502305::t_8f3e15e82fbf2c 767
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/003/characters/008-lucky-the-15th-puppy.test.ts
+  s_9c509ad8502305::t_251eb981b39153 257
+  s_9c509ad8502305::t_78bc76df9c59ec 279-304
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/003/characters/008-lucky-the-15th-puppy.ts
+  s_9c509ad8502305::t_ddb7ac46ddd60c 64
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/__tests__/scry-all-or-none-destination.test.ts
+  s_9c509ad8502305::t_b9a110216b8a32 1-89
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a3ab88ee28c452b5f6ef18f4d1efbff4004342e4",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
