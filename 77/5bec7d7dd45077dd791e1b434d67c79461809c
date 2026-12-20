@@ -1,0 +1,53 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/006/actions/095-heffalumps-and-woozles-four-player.test.ts
+  s_9c509ad8502305::t_441bdcbe100ff5 24-26
+  s_9c509ad8502305::t_f0d0c8b84f2f65 1-23,27-32
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/006/actions/095-heffalumps-and-woozles.ts
+  s_9c509ad8502305::t_92ff2a0a077b9a 39
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/restriction-effect.ts
+  s_9c509ad8502305::t_6934ca9d4dd76b 66
+  s_9c509ad8502305::t_9e0a61bdcb641a 67-69
+submodules/lorcana/packages/lorcana/lorcana-engine/src/testing/for-each-opponent-windows-four-player.test.ts
+  s_9c509ad8502305::t_d8a0a9e1c0de60 1-24,32-50,58-63,70-91,93-114
+  s_9c509ad8502305::t_c5eb07ad3d1b31 25-31,51-57,64-69,92
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/grant-ability-effect.ts
+  s_9c509ad8502305::t_6ee7d53e22acab 83-85
+  s_9c509ad8502305::t_3f78d47046cbfd 82
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/lose-keyword-effect.ts
+  s_9c509ad8502305::t_2ad908eaf2be48 64-66
+  s_9c509ad8502305::t_b64c016ac3859f 63
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/modify-stat-effect.ts
+  s_9c509ad8502305::t_1d88d61a9a0ed3 89
+  s_9c509ad8502305::t_5b81597e37e076 1
+  s_9c509ad8502305::t_86e7aa1e486b12 17-18
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/gain-keyword-effect.ts
+  s_9c509ad8502305::t_fb2d6d621d989f 78-80
+  s_9c509ad8502305::t_eea2b3f54ee522 77
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/composed-effect-resolver.ts
+  s_9c509ad8502305::t_13ec0a8534865f 3087
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/001/characters/081-jasper-common-crook.ts
+  s_9c509ad8502305::t_1b210d47ef83c7 57
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/011/characters/045-eeyore-in-the-way-four-player.test.ts
+  s_9c509ad8502305::t_31ef61842573db 1,4-14,16-46
+  s_9c509ad8502305::t_b149f76e1cfc8c 2-3,15
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/006/characters/146-heihei-not-so-tricky-chicken.ts
+  s_9c509ad8502305::t_0d0672cb7f7de6 64
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/property-modification-effect.ts
+  s_9c509ad8502305::t_9cf0ce842628d6 69
+  s_9c509ad8502305::t_56d721f9ea67d8 70-72
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "775bec7d7dd45077dd791e1b434d67c79461809c",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
