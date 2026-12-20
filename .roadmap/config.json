@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "0.5.0",
-  "nextId": 202,
+  "nextId": 205,
   "items": [
     {
       "id": 1,
@@ -1799,6 +1799,30 @@
       "type": "bug",
       "version": "0.5.0",
       "file": "plans/201-lorcana-multiplayer-their-next-turn-replacement-effects-use-two-player-turn-arithmetic-with-3-4-seats.md"
+    },
+    {
+      "id": 202,
+      "slug": "lorcana-multiplayer-during-your-turn-during-an-opponent-s-turn-trigger-restrictions-and-end-of-turn-delayed-triggers",
+      "title": "Lorcana multiplayer: \"during your turn\" / \"during an opponent's turn\" trigger restrictions and end-of-turn delayed triggers track the wrong player after a removed seat is skipped",
+      "type": "bug",
+      "version": "0.5.0",
+      "file": "plans/202-lorcana-multiplayer-during-your-turn-during-an-opponent-s-turn-trigger-restrictions-and-end-of-turn-delayed-triggers.md"
+    },
+    {
+      "id": 203,
+      "slug": "lorcana-multiplayer-a-player-who-leaves-during-choose-first-player-or-mulligan-corrupts-setup-or-wedges-the-game",
+      "title": "Lorcana multiplayer: a player who leaves during choose-first-player or mulligan corrupts setup or wedges the game",
+      "type": "bug",
+      "version": "0.5.0",
+      "file": "plans/203-lorcana-multiplayer-a-player-who-leaves-during-choose-first-player-or-mulligan-corrupts-setup-or-wedges-the-game.md"
+    },
+    {
+      "id": 204,
+      "slug": "lorcana-multiplayer-the-engine-s-own-clock-expiry-handlereserveexpiry-handlewindowexpiry-ends-a-3-4-player-match",
+      "title": "Lorcana multiplayer: the engine's own clock expiry (handleReserveExpiry / handleWindowExpiry) ends a 3-4 player match instead of removing the timed-out player",
+      "type": "bug",
+      "version": "0.5.0",
+      "file": "plans/204-lorcana-multiplayer-the-engine-s-own-clock-expiry-handlereserveexpiry-handlewindowexpiry-ends-a-3-4-player-match.md"
     }
   ],
   "settings": {

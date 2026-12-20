@@ -5,7 +5,7 @@ type: feature
 version: 0.5.0
 status: done
 created: 2026-12-19
-bugsFound: 199, 200
+bugsFound: 199, 200, 202, 203, 204
 ---
 
 # Plan 144: Lorcana multiplayer: a player who leaves (concede, deck-out, forfeit, clock) is removed and the game goes on; last player wins
