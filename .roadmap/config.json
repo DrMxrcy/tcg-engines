@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "0.4.0",
-  "nextId": 161,
+  "nextId": 163,
   "items": [
     {
       "id": 1,
@@ -1337,7 +1337,8 @@
       "dependsOn": [
         145,
         146,
-        147
+        147,
+        162
       ]
     },
     {
@@ -1462,6 +1463,22 @@
       "type": "chore",
       "version": "0.4.0",
       "file": "plans/160-triage-app-handoff-3-11-suspected-card-rules-bugs-from-another-client-s-community-reports-plus-a-support-then-removal.md"
+    },
+    {
+      "id": 161,
+      "slug": "lorcana-metamorphosis-can-shift-anna-soothing-sister-from-the-discard-even-when-no-card-left-a-discard-this-turn-her",
+      "title": "Lorcana: Metamorphosis can shift Anna - Soothing Sister from the discard even when no card left a discard this turn (her Shift 0 condition is skipped)",
+      "type": "bug",
+      "version": "0.4.0",
+      "file": "plans/161-lorcana-metamorphosis-can-shift-anna-soothing-sister-from-the-discard-even-when-no-card-left-a-discard-this-turn-her.md"
+    },
+    {
+      "id": 162,
+      "slug": "lorcana-multiplayer-an-opponents-player-restriction-reaches-only-one-opponent-in-a-3-player-game-toulouse-rough-and",
+      "title": "Lorcana multiplayer: an \"opponents\" player restriction reaches only one opponent in a 3-player game (Toulouse - Rough and Tumble)",
+      "type": "bug",
+      "version": "0.5.0",
+      "file": "plans/162-lorcana-multiplayer-an-opponents-player-restriction-reaches-only-one-opponent-in-a-3-player-game-toulouse-rough-and.md"
     }
   ],
   "settings": {
@@ -1469,7 +1486,7 @@
     "gitTagOnRelease": false,
     "requireAcceptance": true
   },
-  "last_seen_sha": "f9e269540b9b047701772ecf14d4325e6a6a59fd",
+  "last_seen_sha": "453c4505d79b72cfb981bd7bb9cc1c8645b4e66f",
   "versionDates": {
     "0.1.1": "2026-12-12",
     "0.1.0": "2026-12-12",

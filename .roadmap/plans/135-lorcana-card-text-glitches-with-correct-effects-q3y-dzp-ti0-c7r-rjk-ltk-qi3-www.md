@@ -29,3 +29,7 @@ foundIn: 125
 - [ ] Step 1: Write a reproduction test
 - [ ] Step 2: Apply the fix
 - [ ] Step 3: Verify suite is green
+
+## ⚖️ Rulings
+
+- **Ruling (2026-12-19, engine-coder):** Scope extended (app handoff 3 probe): also fix the cosmetic text of Gazelle - Angel with Horns (ability name "YOU CAN REALLY MOVE" in LorcanaJSON vs "YOU ARE A REALLY HOT DANCER") and The Leviathan (abilities[0].text says "total cost 10", printed and implemented "total strength 10"). Effects already correct.
