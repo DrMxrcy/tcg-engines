@@ -30,6 +30,7 @@ import { hasTemporaryKeyword } from "../../runtime-moves/effects/temporary-effec
 import { getEffectsForCard } from "../../rules/static-effect-registry";
 import { resolveTurnOwnerId } from "../../core/runtime/turn-owner";
 import { isLockedInkwellCard } from "../../runtime-moves/state/locked-inkwell";
+import { filterPlayersInGame } from "../../runtime-moves/state/player-removal";
 
 type FilterRecord = Record<string, unknown>;
 
@@ -1263,7 +1264,7 @@ function resolveCandidateTargetsInternal(
   const ownerPlayerIds = resolveOwnerPlayerIds(
     descriptor.owner,
     controllerId,
-    ctx.framework.state.playerIds,
+    resolvePlayersInGame(ctx),
   );
   const candidates = new Set<CardInstanceId>();
 
@@ -1473,8 +1474,16 @@ export function resolveCandidateTargets(
   );
 }
 
+/** Seats still in the game (CR 9.2.3), in seat order: the players an effect can pick. */
+export function resolvePlayersInGame(ctx: EffectTargetRuntimeContext): PlayerId[] {
+  return filterPlayersInGame(ctx.G, ctx.framework.state.playerIds);
+}
+
 export function resolvePlayersActiveFirst(ctx: EffectTargetRuntimeContext): PlayerId[] {
-  return orderPlayersFromActive(ctx.framework.state.playerIds, resolveCurrentTurnPlayerId(ctx));
+  return filterPlayersInGame(
+    ctx.G,
+    orderPlayersFromActive(ctx.framework.state.playerIds, resolveCurrentTurnPlayerId(ctx)),
+  );
 }
 
 function orderPlayersFromActive(
@@ -1496,7 +1505,7 @@ export function resolvePlayerTargets(
 ): PlayerId[] {
   const selector = descriptor.selector ?? "you";
   const controllerId = queryContext?.controllerId ?? cardPlayed.playerId;
-  const opponents = ctx.framework.state.playerIds.filter((playerId) => playerId !== controllerId);
+  const opponents = resolvePlayersInGame(ctx).filter((playerId) => playerId !== controllerId);
   // CR 6.7.6: when several players act on one effect, the active player goes first,
   // then the others in turn order.
   const playersFromActive = resolvePlayersActiveFirst(ctx);
@@ -1516,7 +1525,7 @@ export function resolvePlayerTargets(
       candidates = playersFromActive;
       break;
     case "chosen":
-      candidates = queryContext?.strictUnknownFilters ? [] : [...ctx.framework.state.playerIds];
+      candidates = queryContext?.strictUnknownFilters ? [] : resolvePlayersInGame(ctx);
       break;
     case "challenging-player": {
       const attackerCardId = queryContext?.eventSnapshot?.attackerId as CardInstanceId | undefined;

@@ -34,6 +34,7 @@ import {
   resolveCurrentTurnPlayerId,
   normalizeTargetDescriptor,
   resolveEffectTargets,
+  resolvePlayersInGame,
   resolveSelectedPlayerIds,
   resolveTargetPlayerIds,
 } from "../../../targeting/runtime";
@@ -246,7 +247,7 @@ function resolveDefaultTargetChooserId(
 
   if (chosenBy === "opponent") {
     return (
-      ctx.framework.state.playerIds.find((playerId) => playerId !== cardPlayed.playerId) ??
+      resolvePlayersInGame(ctx).find((playerId) => playerId !== cardPlayed.playerId) ??
       cardPlayed.playerId
     );
   }
@@ -347,7 +348,7 @@ function resolveChoiceChooserId(
 
   if (effect.chosenBy === "opponent") {
     return (
-      ctx.framework.state.playerIds.find((playerId) => playerId !== cardPlayed.playerId) ??
+      resolvePlayersInGame(ctx).find((playerId) => playerId !== cardPlayed.playerId) ??
       cardPlayed.playerId
     );
   }
@@ -438,7 +439,7 @@ function buildChosenPlayerTargetSelectionContext(
     canDeclineSelection: args.canDeclineSelection,
     targetDsl: [{ selector: "chosen", count: 1 }],
     cardCandidateIds: [],
-    playerCandidateIds: args.ctx.framework.state.playerIds.filter((id) => {
+    playerCandidateIds: resolvePlayersInGame(args.ctx).filter((id) => {
       const chooser = args.chooserTarget;
       return !(
         typeof chooser === "object" &&

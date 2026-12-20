@@ -4,7 +4,11 @@ import type { PlayerId } from "#core";
 import type { CardPlayedPayload } from "../../../types/index";
 import type { PlayCardExecutionContext } from "./types";
 import { resolveTargetPlayerIds } from "../../../targeting/runtime/target-resolver";
-import { resolveCurrentTurnPlayerId, resolvePlayersActiveFirst } from "../../../targeting/runtime";
+import {
+  resolveCurrentTurnPlayerId,
+  resolvePlayersActiveFirst,
+  resolvePlayersInGame,
+} from "../../../targeting/runtime";
 import { gainInkDrops } from "../../rules/ink-drops";
 
 type ResolvedGainInkDropEffectInput = {
@@ -36,7 +40,7 @@ export function resolveGainInkDropTargetPlayerIds(
     });
   }
   const normalizedTarget = target ?? "CONTROLLER";
-  const opponents = ctx.framework.state.playerIds.filter(
+  const opponents = resolvePlayersInGame(ctx).filter(
     (playerId) => playerId !== cardPlayed.playerId,
   );
 

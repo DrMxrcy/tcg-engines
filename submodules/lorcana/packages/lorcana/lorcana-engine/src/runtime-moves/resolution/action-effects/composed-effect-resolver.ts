@@ -237,6 +237,7 @@ import {
   resolveCandidateTargets,
   resolveEffectTargets,
   resolveCurrentTurnPlayerId,
+  resolvePlayersInGame,
   resolveSelectedPlayerIds,
   resolveTargetBounds,
 } from "../../../targeting/runtime";
@@ -992,7 +993,7 @@ function resolveChoiceChooserId(
 
   if (effect.chosenBy === "opponent") {
     return (
-      ctx.framework.state.playerIds.find((playerId) => playerId !== cardPlayed.playerId) ??
+      resolvePlayersInGame(ctx).find((playerId) => playerId !== cardPlayed.playerId) ??
       cardPlayed.playerId
     );
   }
@@ -1224,7 +1225,7 @@ function resolveDefaultTargetChooserId(
 
   if (chosenBy === "opponent") {
     return (
-      ctx.framework.state.playerIds.find((playerId) => playerId !== cardPlayed.playerId) ??
+      resolvePlayersInGame(ctx).find((playerId) => playerId !== cardPlayed.playerId) ??
       cardPlayed.playerId
     );
   }

@@ -3,7 +3,11 @@ import type { GainLoreEffect } from "@tcg/lorcana-types";
 import type { PlayerId } from "#core";
 import type { CardPlayedPayload } from "../../../types/index";
 import type { PlayCardExecutionContext } from "./types";
-import { resolveCurrentTurnPlayerId, resolvePlayersActiveFirst } from "../../../targeting/runtime";
+import {
+  resolveCurrentTurnPlayerId,
+  resolvePlayersActiveFirst,
+  resolvePlayersInGame,
+} from "../../../targeting/runtime";
 import { emitTriggeredLorcanaEvent } from "../../effects/triggered-abilities";
 import { isPlayerBlockedFromGainingLore } from "../../rules/lore-gain-restriction";
 
@@ -32,7 +36,7 @@ function resolveGainLoreTargetPlayerIds(
   selectedTargets?: CardInstanceId[],
 ): PlayerId[] {
   const normalizedTarget = target ?? "CONTROLLER";
-  const opponents = ctx.framework.state.playerIds.filter(
+  const opponents = resolvePlayersInGame(ctx).filter(
     (playerId) => playerId !== cardPlayed.playerId,
   );
 

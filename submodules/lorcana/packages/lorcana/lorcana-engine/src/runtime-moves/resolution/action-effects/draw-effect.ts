@@ -3,7 +3,11 @@ import type { CardInstanceId, PlayerId } from "#core";
 import type { CardPlayedPayload } from "../../../types/index";
 import type { PlayCardExecutionContext } from "./types";
 import type { ActionResolutionInput } from "./types";
-import { resolveCurrentTurnPlayerId, resolvePlayersActiveFirst } from "../../../targeting/runtime";
+import {
+  resolveCurrentTurnPlayerId,
+  resolvePlayersActiveFirst,
+  resolvePlayersInGame,
+} from "../../../targeting/runtime";
 import { emitTriggeredLorcanaEvent } from "../../effects/triggered-abilities";
 import { recordCardDrawnThisTurn } from "../../state/turn-metrics";
 import { markLastEffectPerformed } from "./event-snapshot-utils";
@@ -32,7 +36,7 @@ function resolveDrawTargetPlayerIds(
   selectedTargets?: CardInstanceId[],
 ): PlayerId[] {
   const normalizedTarget = target ?? "CONTROLLER";
-  const opponents = ctx.framework.state.playerIds.filter(
+  const opponents = resolvePlayersInGame(ctx).filter(
     (playerId) => playerId !== cardPlayed.playerId,
   );
 
@@ -50,7 +54,7 @@ function resolveDrawTargetPlayerIds(
       return resolvePlayersActiveFirst(ctx).filter((playerId) => playerId !== cardPlayed.playerId);
     case "CHOSEN_PLAYER": {
       const selected = [...new Set(selectedPlayerIds ?? [])];
-      const validPlayers = new Set(ctx.framework.state.playerIds);
+      const validPlayers = new Set(resolvePlayersInGame(ctx));
       return selected.filter((playerId) => validPlayers.has(playerId)).slice(0, 1);
     }
     case "CARD_OWNER":

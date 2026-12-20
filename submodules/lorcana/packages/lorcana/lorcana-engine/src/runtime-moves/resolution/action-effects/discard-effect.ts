@@ -10,7 +10,7 @@ import { applyReplacementEffects } from "../../effects/replacement-effects";
 import { resolveTargetPlayerIds } from "./player-target-resolver";
 import { createPendingActionEffect, enqueuePendingActionEffect } from "./pending-action-effects";
 import { markLastEffectPerformed } from "./event-snapshot-utils";
-import { passesFilter } from "../../../targeting/runtime/target-resolver";
+import { passesFilter, resolvePlayersInGame } from "../../../targeting/runtime/target-resolver";
 import type {
   ActionEffectResolutionOptions,
   ActionResolutionInput,
@@ -276,7 +276,7 @@ export function resolveDiscardEffect(
       effect.chosenBy === "you"
         ? cardPlayed.playerId
         : effect.chosenBy === "opponent"
-          ? ((ctx.framework.state.playerIds.find((playerId) => playerId !== cardPlayed.playerId) ??
+          ? ((resolvePlayersInGame(ctx).find((playerId) => playerId !== cardPlayed.playerId) ??
               targetPlayerId) as PlayerId)
           : targetPlayerId;
     const requiresExplicitSelectionByRules =

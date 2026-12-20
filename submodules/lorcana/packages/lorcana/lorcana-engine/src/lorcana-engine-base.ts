@@ -112,6 +112,7 @@ import {
   type ActionTargetResolutionContext,
 } from "./targeting/targeting-service";
 import { shouldSkipEffectWithNoValidTargets } from "./targeting/runtime/optional-skip-analysis";
+import { filterPlayersInGame } from "./runtime-moves/state/player-removal";
 import { buildResolutionSelectionContext } from "./runtime-moves/resolution/action-effects/selection-context";
 import { isScryEffect } from "./runtime-moves/resolution/action-effects/scry-effect";
 import { evaluateActionCondition } from "./runtime-moves/resolution/action-effects/action-condition-evaluator";
@@ -3931,7 +3932,8 @@ export abstract class LorcanaEngineBase {
     controllerId: string,
     attackerId?: unknown,
   ): string[] {
-    const playerOrder = this.getBoard().playerOrder;
+    const board = this.getBoard();
+    const playerOrder = filterPlayersInGame(board, board.playerOrder);
     switch (target) {
       case "CHALLENGING_PLAYER": {
         // The attacking character's player (the challenge trigger's snapshot).
