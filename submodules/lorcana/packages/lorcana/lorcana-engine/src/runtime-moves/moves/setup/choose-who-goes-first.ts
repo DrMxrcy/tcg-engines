@@ -37,15 +37,14 @@ export const chooseWhoGoesFirst: LorcanaMoveDefinition<"chooseWhoGoesFirst"> = {
       playerIds: framework.state.playerIds,
       _zonesPrivate: framework.state._zonesPrivate,
     });
-    // Historical save-games may omit `playerIds` from move context; fallback to the chosen
-    // player so mulligan flow still has a valid starting player list.
+    // CR 2.2.2: players alter their hands beginning with the starting player, then in turn order
+    // (seat order, wrapping around). Historical save-games may omit `playerIds` from move context;
+    // fallback to the chosen player so mulligan flow still has a valid starting player list.
+    const chosenIndex = resolvedPlayerIds.indexOf(chosenPlayer);
     const pendingMulligan =
-      resolvedPlayerIds.length > 0
-        ? [
-            chosenPlayer,
-            ...resolvedPlayerIds.filter((runtimePlayerId) => runtimePlayerId !== chosenPlayer),
-          ]
-        : [chosenPlayer];
+      chosenIndex >= 0
+        ? [...resolvedPlayerIds.slice(chosenIndex), ...resolvedPlayerIds.slice(0, chosenIndex)]
+        : [chosenPlayer, ...resolvedPlayerIds];
 
     framework.status.patch({
       otp: chosenPlayer,
