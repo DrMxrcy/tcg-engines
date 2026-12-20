@@ -1,0 +1,57 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/state/game-state-check.ts
+  s_9c509ad8502305::t_ae8d59310b8d71 125
+  s_9c509ad8502305::t_76a7c61d49d5aa 132-133
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/moves/turn/leave-game.ts
+  s_9c509ad8502305::t_276e06d177b05f 1-46
+  s_9c509ad8502305::t_a1e3aa897985d4 47-49
+submodules/lorcana/packages/lorcana/lorcana-engine/src/types/runtime-move-params.ts
+  s_9c509ad8502305::t_4add5da9c05816 153-154
+submodules/lorcana/packages/lorcana/lorcana-engine/src/types/projected-board.ts
+  s_9c509ad8502305::t_11bed57df59e7c 137-138
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-game/project-board.ts
+  s_9c509ad8502305::t_2914cc1551e97c 1080
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/moves/turn/forfeit-game.ts
+  s_9c509ad8502305::t_a8aedaa4203f6c 3-4,12-15,22,27-35,40,51-54
+  s_9c509ad8502305::t_c6890722752110 55
+submodules/lorcana/packages/lorcana/lorcana-engine/src/testing/player-removal.test.ts
+  s_9c509ad8502305::t_e0a1797db542a7 170-172
+  s_9c509ad8502305::t_cbf00518bc6882 1-6,14,17-169,173-199
+  s_9c509ad8502305::t_9be6aa16d170a0 15-16
+  s_9c509ad8502305::t_b5589e3b9078b8 7-13
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/moves/turn/pass-turn.ts
+  s_9c509ad8502305::t_f5c4291d67c45f 668-679
+  s_9c509ad8502305::t_4923e61cd2841e 489-500
+  s_9c509ad8502305::t_9f0b68fdd256a8 509-512
+  s_9c509ad8502305::t_31efa3eb694de3 61
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/moves/turn/concede.ts
+  s_9c509ad8502305::t_14e1ac4de9ea53 6-7,19-22,42-44
+submodules/lorcana/packages/lorcana/lorcana-engine/src/lorcana-server.ts
+  s_9c509ad8502305::t_24cdd89d52846c 354-364
+  s_9c509ad8502305::t_874584f3869415 347-349
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/state/player-removal.ts
+  s_9c509ad8502305::t_800f1f124fc0d6 28
+  s_9c509ad8502305::t_35ad1127143126 35
+  s_9c509ad8502305::t_0220a277cab3f1 43
+  s_9c509ad8502305::t_4ca0b7673bb161 61
+  s_9c509ad8502305::t_2a525f5e3b889f 1-12,17,23-27,29-34,36-42,44-60,62-99
+  s_9c509ad8502305::t_adba1b98c00c59 13-16
+  s_9c509ad8502305::t_64c48f91f85e90 18-22
+submodules/lorcana/packages/lorcana/lorcana-engine/src/types/runtime-state.ts
+  s_9c509ad8502305::t_f123d8ee4bea6e 677-683
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7abac6b938015bcee12113402d7c576a9221403d",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
