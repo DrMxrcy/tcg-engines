@@ -6,13 +6,14 @@
 
 import type { PlayerId, RuntimeValidationResult } from "#core";
 import { createLorcanaLogProjection, type LorcanaMoveDefinition } from "../../../types";
+import { isPlayerRemovedFromGame } from "../../state/player-removal";
 import { resolveRuntimePlayerIds } from "./resolve-player-ids";
 
 /**
  * Choose who goes first move
  */
 export const chooseWhoGoesFirst: LorcanaMoveDefinition<"chooseWhoGoesFirst"> = {
-  validate: ({ args, framework, validationMode }): RuntimeValidationResult => {
+  validate: ({ args, framework, G, validationMode }): RuntimeValidationResult => {
     const { playerId } = args;
     if (validationMode === "preflight" && playerId == null) {
       return { valid: true };
@@ -22,15 +23,18 @@ export const chooseWhoGoesFirst: LorcanaMoveDefinition<"chooseWhoGoesFirst"> = {
       _zonesPrivate: framework.state._zonesPrivate,
     });
 
-    // Validate player exists
-    if (!resolvedPlayerIds.includes(playerId as PlayerId)) {
+    // Validate player exists and is still in the game (CR 9.2.3)
+    if (
+      !resolvedPlayerIds.includes(playerId as PlayerId) ||
+      isPlayerRemovedFromGame(G, playerId as PlayerId)
+    ) {
       return { valid: false, error: `Invalid player ID: ${playerId}`, errorCode: "INVALID_PLAYER" };
     }
 
     return { valid: true };
   },
 
-  execute: ({ playerId: chooser, args, framework }) => {
+  execute: ({ playerId: chooser, args, framework, G }) => {
     const { playerId } = args;
     const chosenPlayer = playerId as PlayerId;
     const resolvedPlayerIds = resolveRuntimePlayerIds({
@@ -41,10 +45,12 @@ export const chooseWhoGoesFirst: LorcanaMoveDefinition<"chooseWhoGoesFirst"> = {
     // (seat order, wrapping around). Historical save-games may omit `playerIds` from move context;
     // fallback to the chosen player so mulligan flow still has a valid starting player list.
     const chosenIndex = resolvedPlayerIds.indexOf(chosenPlayer);
-    const pendingMulligan =
+    // A player who already left (CR 9.2.3) has no hand to alter.
+    const pendingMulligan = (
       chosenIndex >= 0
         ? [...resolvedPlayerIds.slice(chosenIndex), ...resolvedPlayerIds.slice(0, chosenIndex)]
-        : [chosenPlayer, ...resolvedPlayerIds];
+        : [chosenPlayer, ...resolvedPlayerIds]
+    ).filter((id) => !isPlayerRemovedFromGame(G, id));
 
     framework.status.patch({
       otp: chosenPlayer,

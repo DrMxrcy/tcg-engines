@@ -13,6 +13,7 @@ import {
   getPlayersRemainingAfter,
   removePlayerFromGame,
 } from "../../state/player-removal";
+import { leaveDuringSetup } from "../setup/leave-during-setup";
 import { continuePendingTurnTransition } from "./pass-turn";
 
 type LeaveGameContext = Pick<
@@ -36,6 +37,10 @@ export function loseAndLeaveGame(ctx: LeaveGameContext, playerId: PlayerId, reas
   const remainingPlayers = getPlayersRemainingAfter(ctx.G, playerId);
   if (remainingPlayers.length <= 1) {
     ctx.framework.events.endGame({ winner: remainingPlayers[0], reason });
+    return;
+  }
+  if (ctx.framework.state.status.gameSegment === "startingAGame") {
+    leaveDuringSetup(ctx, playerId);
     return;
   }
 
