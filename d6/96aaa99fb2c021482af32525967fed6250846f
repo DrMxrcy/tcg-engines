@@ -1,0 +1,32 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/triggered-abilities/lethal-entrant-play-trigger.test.ts
+  s_9c509ad8502305::t_cd61daa4cc1276 1-9,11-19,21-30,36-78,86-87
+  s_9c509ad8502305::t_9a470f11f4d91c 10,20,31-35,79-85
+submodules/lorcana/packages/lorcana/lorcana-engine/src/targeting/runtime/target-resolver.ts
+  s_9c509ad8502305::t_bc2a21c15779ab 590-598,686,688
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-game/project-board.ts
+  s_9c509ad8502305::t_2bf2fc4f394aaf 422-424
+submodules/lorcana/packages/lorcana/lorcana-engine/src/triggered-abilities/index.ts
+  s_9c509ad8502305::t_51666fc3d2da3d 909
+  s_9c509ad8502305::t_1a736eecb85c43 906-908,910-912,920,925,930,2178-2179,2181,2184-2194
+  s_9c509ad8502305::t_d20688151f66ae 2180
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/013/characters/050-merida-wisp-conjurer.test.ts
+  s_9c509ad8502305::t_bbd10574707962 4,264-331
+submodules/lorcana/packages/lorcana/lorcana-engine/src/types/domain-events.ts
+  s_9c509ad8502305::t_8a6a2ac430e265 40-44
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d696aaa99fb2c021482af32525967fed6250846f",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
