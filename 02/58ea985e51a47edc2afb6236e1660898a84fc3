@@ -1,0 +1,26 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/composed-effect-resolver.ts
+  s_9c509ad8502305::t_cbfdd30b3490bc 3943
+  s_9c509ad8502305::t_d17b2dd5a56956 3958
+  s_9c509ad8502305::t_c097edc6e0a6a5 4086
+  s_9c509ad8502305::t_db2d644bfad783 4189-4193
+  s_9c509ad8502305::t_840f6946033302 3919-3927,3933
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/002/characters/085-lucifer-cunning-cat.test.ts
+  s_9c509ad8502305::t_1f97804a73aaa6 93-117
+  s_9c509ad8502305::t_12741587392c0f 65
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0258ea985e51a47edc2afb6236e1660898a84fc3",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
