@@ -1,0 +1,41 @@
+.roadmap/config.json
+  s_9c509ad8502305::t_32395985ce6aeb 4,1762-1769
+  s_9c509ad8502305::t_42e0d6e4bc1da8 1777
+.roadmap/plans/197-lorcana-multiplayer-a-card-id-passed-to-the-chosen-opponent-prompt-is-accepted-without-progress-so-bots-loop-on-do-you.md
+  s_9c509ad8502305::t_fdb3484dc5bbba 6,34-35
+  s_9c509ad8502305::t_5d2ad1470be993 15
+  s_9c509ad8502305::t_7ff152c5db1c61 19
+  s_9c509ad8502305::t_a13318e568cb65 26
+  s_9c509ad8502305::t_6d3d69a27f093c 32-33
+  s_9c509ad8502305::t_32395985ce6aeb 1-5,7-14,17-18,21-23,25,28-29
+  s_9c509ad8502305::t_5101e7e0d7a300 16
+  s_9c509ad8502305::t_fad50099f0f3eb 20
+  s_9c509ad8502305::t_683417d77e1ce3 24
+  s_9c509ad8502305::t_c9ffc0035cc878 27
+  s_9c509ad8502305::t_42e0d6e4bc1da8 30-31
+CHANGELOG.internal.md
+  s_9c509ad8502305::t_fdb3484dc5bbba 59
+.roadmap/plans/148-lorcana-multiplayer-3-4-seat-bot-fuzz-in-the-gates-and-a-3-player-test-for-every-corrected-card.md
+  s_9c509ad8502305::t_d90aa20aba9299 25
+  s_9c509ad8502305::t_f8ce12cf834c2b 6,31-32
+  s_9c509ad8502305::t_aa45b7ae3ae92f 27
+ROADMAP.md
+  s_9c509ad8502305::t_fdb3484dc5bbba 52
+  s_9c509ad8502305::t_f8ce12cf834c2b 31,37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d28373f050626e95bb81bea3070832ed19b41f48",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
