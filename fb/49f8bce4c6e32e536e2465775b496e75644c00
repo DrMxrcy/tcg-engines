@@ -1,0 +1,23 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/planner.ts
+  s_9c509ad8502305::t_fa1dd9b9ba93ca 29,2931-2937,2942-2946
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/011/items/202-the-thunderquack.test.ts
+  s_9c509ad8502305::t_5f692b3ae11391 189-198,201-205,209,220-221,223-246
+  s_9c509ad8502305::t_59a9b0bb10a890 199-200
+  s_9c509ad8502305::t_e38ead60f6e2d5 206-208,210-219,222
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "fb49f8bce4c6e32e536e2465775b496e75644c00",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
