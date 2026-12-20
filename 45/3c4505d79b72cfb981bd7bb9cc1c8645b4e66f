@@ -1,0 +1,36 @@
+.roadmap/plans/160-triage-app-handoff-3-11-suspected-card-rules-bugs-from-another-client-s-community-reports-plus-a-support-then-removal.md
+  s_af20639fe91756::t_5e226599aba8dc 14-31
+  s_ce4ea925c91cf3::t_6f2508da093e34 1-13
+.roadmap/config.json
+  s_ce4ea925c91cf3::t_f704e675cc3395 4,1457-1464
+.roadmap/notes/app-handoff-3/engine-handoff-3.md
+  s_ce4ea925c91cf3::t_056d5f1e3ae8f0 1-51
+CHANGELOG.internal.md
+  s_ce4ea925c91cf3::t_862abac8b14ecb 64
+ROADMAP.md
+  s_ce4ea925c91cf3::t_08deaa1617e1c2 45
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "453c4505d79b72cfb981bd7bb9cc1c8645b4e66f",
+  "prompts": {},
+  "sessions": {
+    "s_af20639fe91756": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6ccc00ca-dea3-4f96-81eb-732366b77a25",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    },
+    "s_ce4ea925c91cf3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2dfebb5c-5f29-4fe5-afc8-63ef4c11e9de",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
