@@ -1,0 +1,24 @@
+.roadmap/config.json
+  s_9c509ad8502305::t_98bfaf7c21176d 3
+  s_9c509ad8502305::t_e8de16ef8a3898 1732-1733
+ROADMAP.md
+  s_9c509ad8502305::t_98bfaf7c21176d 13,29
+CHANGELOG.md
+  s_9c509ad8502305::t_e8de16ef8a3898 21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "cbe71f5ad0d50b45608749de7c9f8014d3343a3a",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
