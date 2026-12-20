@@ -28,6 +28,16 @@ type ResolvedDealDamageEffectInput = {
   eventSnapshot?: DynamicAmountEventSnapshot;
   targets: CardInstanceId[];
   amountByTarget?: Record<CardInstanceId, number>;
+  /**
+   * Damage a replacement effect moved to another card ("put that many damage counters
+   * on this character instead"). The original target's Resist reduces it first; the
+   * new target takes it as put counters, so its own Resist does not apply (CR 8.8.3).
+   */
+  redirectedDamage?: Array<{
+    originalTargetId: CardInstanceId;
+    targetId: CardInstanceId;
+    amount: number;
+  }>;
 };
 
 export function isDealDamageEffect(effect: unknown): effect is DealDamageEffect {
@@ -71,6 +81,7 @@ type ApplyDamageOptions = {
   emitDealDamage: boolean;
   outcomeDamageType: "effect" | "put";
   checkDamageRestriction?: boolean;
+  putAmountByTarget?: Record<CardInstanceId, number>;
   boardCandidatesSnapshot?: TriggeredEventCandidate[];
   registry?: import("../../../rules/static-effect-registry").StaticEffectRegistry;
 };
@@ -89,8 +100,9 @@ function applyDamage(
       typeof resolvedAmount === "number" && Number.isFinite(resolvedAmount)
         ? Math.max(0, resolvedAmount)
         : 0;
+    const putAmount = Math.max(0, options.putAmountByTarget?.[targetId] ?? 0);
 
-    if (amount <= 0) {
+    if (amount <= 0 && putAmount <= 0) {
       effectLogger.warn(`Target ${targetId} has no damage to deal`);
       continue;
     }
@@ -118,9 +130,11 @@ function applyDamage(
 
     const meta = ctx.cards.require(targetId).meta ?? {};
     const currentDamage = Number(meta.damage ?? 0);
-    const appliedDamage = options.applyResist
-      ? Math.max(0, amount - getResistValue(ctx, targetId, options.registry))
-      : amount;
+    const dealtDamage =
+      options.applyResist && amount > 0
+        ? Math.max(0, amount - getResistValue(ctx, targetId, options.registry))
+        : amount;
+    const appliedDamage = dealtDamage + putAmount;
     if (appliedDamage <= 0) {
       ctx.framework.log(
         createLorcanaLogProjection(
@@ -264,8 +278,18 @@ export function resolveDealDamageEffect(
   const boardCandidatesSnapshot =
     resolvedInput.targets.length > 1 ? snapshotBoardTriggerCandidates(ctx) : undefined;
   const registry = getOrBuildMoveRegistry(ctx);
+  const applyResist = _effect.ignoreResist !== true;
+  let putAmountByTarget: Record<CardInstanceId, number> | undefined;
+  for (const redirect of resolvedInput.redirectedDamage ?? []) {
+    const reduced = applyResist
+      ? Math.max(0, redirect.amount - getResistValue(ctx, redirect.originalTargetId, registry))
+      : Math.max(0, redirect.amount);
+    putAmountByTarget ??= {};
+    putAmountByTarget[redirect.targetId] = (putAmountByTarget[redirect.targetId] ?? 0) + reduced;
+  }
   const dealtAnyDamage = applyDamage(ctx, cardPlayed, resolvedInput, {
-    applyResist: _effect.ignoreResist !== true,
+    applyResist,
+    putAmountByTarget,
     emitDealDamage: true,
     outcomeDamageType: "effect",
     checkDamageRestriction: true,
