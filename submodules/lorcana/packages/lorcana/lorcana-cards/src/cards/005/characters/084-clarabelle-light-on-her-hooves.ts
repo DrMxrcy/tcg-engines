@@ -73,19 +73,23 @@ export const clarabelleLightOnHerHooves: CharacterCard = {
         type: "optional",
         chooser: "CONTROLLER",
         effect: {
-          type: "draw",
-          target: "CONTROLLER",
-          amount: {
-            type: "difference",
-            left: {
-              type: "cards-in-hand",
-              controller: "you",
+          type: "for-each-opponent",
+          chosen: true,
+          effect: {
+            type: "draw",
+            target: "CONTROLLER",
+            amount: {
+              type: "difference",
+              left: {
+                type: "cards-in-hand",
+                controller: "you",
+              },
+              right: {
+                type: "cards-in-hand",
+                controller: "opponent",
+              },
+              invert: true,
             },
-            right: {
-              type: "cards-in-hand",
-              controller: "opponent",
-            },
-            invert: true,
           },
         },
       },

@@ -48,29 +48,33 @@ export const doYouWantToBuildASnowman: ActionCard = {
       type: "action",
       text: "Chosen opponent chooses YES! or NO!: YES! You gain 3 lore. NO! They choose a character of theirs and put that card on the bottom of their deck.",
       effect: {
-        type: "choice",
-        chooser: "OPPONENT",
-        optionLabels: [
-          "YES! They gain 3 lore.",
-          "NO! Choose one of your characters and put it on the bottom of your deck.",
-        ],
-        options: [
-          {
-            type: "gain-lore",
-            amount: 3,
-            target: "CONTROLLER",
-          },
-          {
-            type: "put-on-bottom",
-            target: {
-              selector: "chosen",
-              count: 1,
-              owner: "opponent",
-              zones: ["play"],
-              cardTypes: ["character"],
+        type: "for-each-opponent",
+        chosen: true,
+        effect: {
+          type: "choice",
+          chooser: "OPPONENT",
+          optionLabels: [
+            "YES! They gain 3 lore.",
+            "NO! Choose one of your characters and put it on the bottom of your deck.",
+          ],
+          options: [
+            {
+              type: "gain-lore",
+              amount: 3,
+              target: "CONTROLLER",
             },
-          },
-        ],
+            {
+              type: "put-on-bottom",
+              target: {
+                selector: "chosen",
+                count: 1,
+                owner: "opponent",
+                zones: ["play"],
+                cardTypes: ["character"],
+              },
+            },
+          ],
+        },
       },
     },
   ],

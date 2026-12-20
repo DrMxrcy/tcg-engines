@@ -210,6 +210,7 @@ import {
   resolveForEachOpponentEffect,
   scopeResolutionToOpponent,
 } from "./for-each-opponent-effect";
+import { isUnresolvedChosenOpponentEffect, unwrapTwoSeatChosenOpponent } from "./chosen-opponent";
 import { markLastEffectPerformed, resetLastEffectPerformed } from "./event-snapshot-utils";
 import { sweepLethalDamageInPlay } from "../../state/lethal-damage-sweep";
 import { handleUnsupportedActionEffect } from "./unsupported-action-effect";
@@ -768,7 +769,10 @@ function canStageSequenceTargetCollection(
   cardPlayed: CardPlayedPayload,
   effect: SequenceLikeEffect,
 ): boolean {
-  const nestedEffects = effect.steps ?? effect.effects ?? [];
+  const seats = ctx.framework.state.playerIds;
+  const nestedEffects = (effect.steps ?? effect.effects ?? []).map((step) =>
+    unwrapTwoSeatChosenOpponent(step, seats),
+  );
   let explicitSelectionSteps = 0;
   const targetSignatures = new Set<string>();
 
@@ -776,6 +780,8 @@ function canStageSequenceTargetCollection(
     const nestedType = getEffectType(nestedEffect);
     if (
       !nestedType ||
+      // The chosen opponent is picked as the step resolves, then scopes its child.
+      isUnresolvedChosenOpponentEffect(nestedEffect) ||
       nestedType === "choice" ||
       nestedType === "conditional" ||
       nestedType === "discard" ||
@@ -1604,7 +1610,10 @@ const actionEffectResolvers: Record<SupportedActionEffectType, ActionEffectResol
     // object spread (which shallow-copies the reference, not the property value).
     resolutionInput.eventSnapshot ??= {};
 
-    const nestedEffects = effect.steps ?? effect.effects ?? [];
+    // A two-seat "chosen opponent" step is its child, as printed.
+    const nestedEffects = (effect.steps ?? effect.effects ?? []).map((step) =>
+      unwrapTwoSeatChosenOpponent(step, ctx.framework.state.playerIds),
+    );
     const stagedSequence =
       options?.continuation?.stagedSequence?.sequenceEffect === effect
         ? options.continuation.stagedSequence

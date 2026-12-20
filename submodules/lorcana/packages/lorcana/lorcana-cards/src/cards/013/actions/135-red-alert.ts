@@ -62,9 +62,13 @@ export const redAlert: ActionCard = {
               classification: "Monster",
             },
             effect: {
-              type: "lose-lore",
-              amount: 1,
-              target: "OPPONENT",
+              type: "for-each-opponent",
+              chosen: true,
+              effect: {
+                type: "lose-lore",
+                amount: 1,
+                target: "OPPONENT",
+              },
             },
           },
         ],

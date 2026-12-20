@@ -41,16 +41,20 @@ export const itCallsMe: ActionCard = {
             type: "draw",
           },
           {
-            type: "shuffle-into-deck",
-            intoDeck: "owner",
-            target: {
-              selector: "chosen",
-              count: {
-                upTo: 3,
+            type: "for-each-opponent",
+            chosen: true,
+            effect: {
+              type: "shuffle-into-deck",
+              intoDeck: "owner",
+              target: {
+                selector: "chosen",
+                count: {
+                  upTo: 3,
+                },
+                owner: "opponent",
+                zones: ["discard"],
+                cardTypes: ["action", "character", "item", "location"],
               },
-              owner: "opponent",
-              zones: ["discard"],
-              cardTypes: ["action", "character", "item", "location"],
             },
           },
         ],

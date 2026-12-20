@@ -44,24 +44,28 @@ export const ursulaDeceiver: CharacterCard = {
   abilities: [
     {
       effect: {
-        type: "sequence",
-        steps: [
-          {
-            type: "reveal-hand",
-            target: "OPPONENT",
-          },
-          {
-            type: "discard",
-            amount: 1,
-            target: "OPPONENT",
-            from: "hand",
-            chosen: true,
-            chosenBy: "you",
-            filter: {
-              cardType: "song",
+        type: "for-each-opponent",
+        chosen: true,
+        effect: {
+          type: "sequence",
+          steps: [
+            {
+              type: "reveal-hand",
+              target: "OPPONENT",
             },
-          },
-        ],
+            {
+              type: "discard",
+              amount: 1,
+              target: "OPPONENT",
+              from: "hand",
+              chosen: true,
+              chosenBy: "you",
+              filter: {
+                cardType: "song",
+              },
+            },
+          ],
+        },
       },
       id: "d21-1",
       name: "YOU'LL NEVER EVEN MISS IT",

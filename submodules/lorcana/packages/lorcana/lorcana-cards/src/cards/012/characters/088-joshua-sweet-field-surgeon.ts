@@ -44,11 +44,15 @@ export const joshuaSweetFieldSurgeon: CharacterCard = {
   abilities: [
     {
       effect: {
-        amount: 1,
+        type: "for-each-opponent",
         chosen: true,
-        from: "hand",
-        target: "OPPONENT",
-        type: "discard",
+        effect: {
+          amount: 1,
+          chosen: true,
+          from: "hand",
+          target: "OPPONENT",
+          type: "discard",
+        },
       },
       id: "zgi-1",
       name: "NO PATIENCE",

@@ -50,9 +50,13 @@ export const lefouCakeThief: CharacterCard = {
       effect: {
         steps: [
           {
-            amount: 1,
-            target: "OPPONENT",
-            type: "lose-lore",
+            type: "for-each-opponent",
+            chosen: true,
+            effect: {
+              amount: 1,
+              target: "OPPONENT",
+              type: "lose-lore",
+            },
           },
           {
             amount: 1,

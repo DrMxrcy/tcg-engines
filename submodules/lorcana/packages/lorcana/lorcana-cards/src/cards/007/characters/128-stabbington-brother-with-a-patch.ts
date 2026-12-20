@@ -43,9 +43,13 @@ export const stabbingtonBrotherWithAPatch: CharacterCard = {
   abilities: [
     {
       effect: {
-        amount: 1,
-        target: "OPPONENT",
-        type: "lose-lore",
+        type: "for-each-opponent",
+        chosen: true,
+        effect: {
+          amount: 1,
+          target: "OPPONENT",
+          type: "lose-lore",
+        },
       },
       id: "y6f-1",
       name: "CRIME OF OPPORTUNITY",

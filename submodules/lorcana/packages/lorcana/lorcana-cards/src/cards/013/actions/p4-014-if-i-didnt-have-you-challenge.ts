@@ -45,9 +45,13 @@ export const ifIDidntHaveYouP4Challenge: ActionCard = {
             target: "CONTROLLER",
           },
           {
-            type: "draw",
-            amount: 2,
-            target: "OPPONENT",
+            type: "for-each-opponent",
+            chosen: true,
+            effect: {
+              type: "draw",
+              amount: 2,
+              target: "OPPONENT",
+            },
           },
         ],
       },

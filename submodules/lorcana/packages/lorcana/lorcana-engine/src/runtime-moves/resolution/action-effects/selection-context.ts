@@ -38,6 +38,11 @@ import {
 } from "../../../targeting/runtime";
 import { evaluateActionCondition } from "./action-condition-evaluator";
 import {
+  getChosenOpponentCandidates,
+  getSelectedChosenOpponent,
+  isUnresolvedChosenOpponentEffect,
+} from "./chosen-opponent";
+import {
   effectTargetUsesSelectionContext,
   getEffectTargetSelectionInput,
   getCombinedSelectionInput,
@@ -1991,6 +1996,27 @@ function buildImmediateSelectionContext(
   if (effectRecord.type === "for-each-opponent") {
     if (!effectRecord.effect) {
       return undefined;
+    }
+    if (isUnresolvedChosenOpponentEffect(effectRecord)) {
+      const seats = args.ctx.framework.state.playerIds;
+      if (seats.length <= 2) {
+        return buildImmediateSelectionContext({ ...args, effect: effectRecord.effect });
+      }
+      const candidates = getChosenOpponentCandidates(args.ctx.G, seats, args.cardPlayed.playerId);
+      if (
+        candidates.length <= 1 ||
+        getSelectedChosenOpponent(candidates, getCombinedSelectionInput(args.resolutionInput))
+      ) {
+        // Chosen: the child prompts later, scoped to that opponent.
+        return undefined;
+      }
+      return {
+        ...buildChosenPlayerTargetSelectionContext({
+          ...args,
+          chooserId: args.cardPlayed.playerId,
+        }),
+        playerCandidateIds: candidates,
+      };
     }
 
     const childContext = buildImmediateSelectionContext({

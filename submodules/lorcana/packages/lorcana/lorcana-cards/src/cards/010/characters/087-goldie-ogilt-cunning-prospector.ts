@@ -57,24 +57,28 @@ export const goldieOgiltCunningProspector: CharacterCard = {
         timing: "when",
       },
       effect: {
-        type: "sequence",
-        steps: [
-          {
-            type: "reveal-hand",
-            target: "OPPONENT",
-          },
-          {
-            type: "discard",
-            amount: 1,
-            target: "OPPONENT",
-            from: "hand",
-            chosen: true,
-            chosenBy: "you",
-            filter: {
-              cardType: "location",
+        type: "for-each-opponent",
+        chosen: true,
+        effect: {
+          type: "sequence",
+          steps: [
+            {
+              type: "reveal-hand",
+              target: "OPPONENT",
             },
-          },
-        ],
+            {
+              type: "discard",
+              amount: 1,
+              target: "OPPONENT",
+              from: "hand",
+              chosen: true,
+              chosenBy: "you",
+              filter: {
+                cardType: "location",
+              },
+            },
+          ],
+        },
       },
       text: "CLAIM JUMPER When you play this character, chosen opponent reveals their hand and discards a location card of your choice.",
     },

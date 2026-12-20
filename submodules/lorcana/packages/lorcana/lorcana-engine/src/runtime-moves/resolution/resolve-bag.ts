@@ -18,6 +18,7 @@ import {
   clearPendingActionChoice,
 } from "./action-effects/pending-action-effects";
 import { buildResolutionSelectionContext } from "./action-effects/selection-context";
+import { unwrapTwoSeatChosenOpponent } from "./action-effects/chosen-opponent";
 import {
   getCurrentSelectionInput,
   type SelectionTarget,
@@ -1160,7 +1161,12 @@ export const resolveBag: LorcanaMoveDefinition<"resolveBag"> = {
     // the optional step will create its own pending-effect prompt after
     // preceding steps (like draw) have completed.
     const effectRequirements = analyzeResolutionRequirements(bagEffect.effect);
-    const topLevelType = (bagEffect.effect as unknown as Record<string, unknown> | null)?.type as
+    // A two-seat "chosen opponent" wrapper is its child, as printed.
+    const topLevelEffect = unwrapTwoSeatChosenOpponent(
+      bagEffect.effect,
+      ctx.framework.state.playerIds,
+    );
+    const topLevelType = (topLevelEffect as Record<string, unknown> | null)?.type as
       | string
       | undefined;
     if (
@@ -1425,7 +1431,10 @@ export const resolveBag: LorcanaMoveDefinition<"resolveBag"> = {
           // For control-flow effects like "or" and "choice", skip the post-resolution auto-rejection check.
           // These effects have already validated their branches/options during resolution and should not be
           // marked as "no-valid-targets" after successful resolution of one branch.
-          const effectRecord = bagEffect.effect as unknown as Record<string, unknown> | null;
+          const effectRecord = unwrapTwoSeatChosenOpponent(
+            bagEffect.effect,
+            ctx.framework.state.playerIds,
+          ) as Record<string, unknown> | null;
           if (
             effectRecord?.type === "or" ||
             effectRecord?.type === "choice" ||

@@ -36,24 +36,28 @@ export const theBareNecessities: ActionCard = {
       type: "action",
       text: "Chosen opponent reveals their hand and discards a non-character card of your choice.",
       effect: {
-        type: "sequence",
-        steps: [
-          {
-            type: "reveal-hand",
-            target: "OPPONENT",
-          },
-          {
-            type: "discard",
-            amount: 1,
-            target: "OPPONENT",
-            from: "hand",
-            chosen: true,
-            chosenBy: "you",
-            filter: {
-              notCardType: "character",
+        type: "for-each-opponent",
+        chosen: true,
+        effect: {
+          type: "sequence",
+          steps: [
+            {
+              type: "reveal-hand",
+              target: "OPPONENT",
             },
-          },
-        ],
+            {
+              type: "discard",
+              amount: 1,
+              target: "OPPONENT",
+              from: "hand",
+              chosen: true,
+              chosenBy: "you",
+              filter: {
+                notCardType: "character",
+              },
+            },
+          ],
+        },
       },
     },
   ],

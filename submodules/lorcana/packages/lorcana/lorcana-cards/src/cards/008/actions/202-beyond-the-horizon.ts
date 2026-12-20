@@ -81,19 +81,23 @@ export const beyondTheHorizon: ActionCard = {
             ],
           },
           {
-            type: "sequence",
-            steps: [
-              {
-                type: "discard",
-                amount: "all",
-                target: "OPPONENT",
-              },
-              {
-                type: "draw",
-                amount: 3,
-                target: "OPPONENT",
-              },
-            ],
+            type: "for-each-opponent",
+            chosen: true,
+            effect: {
+              type: "sequence",
+              steps: [
+                {
+                  type: "discard",
+                  amount: "all",
+                  target: "OPPONENT",
+                },
+                {
+                  type: "draw",
+                  amount: 3,
+                  target: "OPPONENT",
+                },
+              ],
+            },
           },
         ],
       },

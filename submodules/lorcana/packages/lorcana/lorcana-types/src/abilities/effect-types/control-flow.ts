@@ -462,6 +462,11 @@ export interface ForEachOpponentEffect {
   type: "for-each-opponent";
   /** Runtime continuation cursor. Omitted on printed card definitions. */
   remainingOpponentIds?: string[];
+  /**
+   * "Chosen opponent" (CR 1.3.5.2): the controller chooses one opponent still in
+   * the game and the effect resolves for that opponent only.
+   */
+  chosen?: boolean;
   effect: Effect;
   condition?: Condition;
 }
