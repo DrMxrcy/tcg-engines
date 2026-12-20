@@ -11,9 +11,8 @@ describe("Yzma - Choosy Customer", () => {
       );
 
       expect(testEngine.asPlayerOne().playCard(yzmaChoosyCustomer)).toBeSuccessfulCommand();
-      if (testEngine.asPlayerOne().getBagCount() > 0) {
-        expect(testEngine.asPlayerOne().resolveOnlyBag()).toBeSuccessfulCommand();
-      }
+      // No choice to make: the trigger resolves without waiting in the bag.
+      expect(testEngine.asPlayerOne().getBagCount()).toBe(0);
 
       expect(testEngine.getLore(PLAYER_TWO)).toBe(2);
       expect(testEngine.getLore(PLAYER_ONE)).toBe(2);
@@ -21,15 +20,20 @@ describe("Yzma - Choosy Customer", () => {
 
     it("does not reduce lore below 0", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
-        { hand: [yzmaChoosyCustomer], inkwell: yzmaChoosyCustomer.cost, deck: 2 },
-        { lore: 0, deck: 2 },
+        {
+          hand: [yzmaChoosyCustomer, yzmaChoosyCustomer],
+          inkwell: yzmaChoosyCustomer.cost * 2,
+          deck: 2,
+        },
+        { lore: 1, deck: 2 },
       );
 
       expect(testEngine.asPlayerOne().playCard(yzmaChoosyCustomer)).toBeSuccessfulCommand();
-      if (testEngine.asPlayerOne().getBagCount() > 0) {
-        expect(testEngine.asPlayerOne().resolveOnlyBag()).toBeSuccessfulCommand();
-      }
+      expect(testEngine.getLore(PLAYER_TWO)).toBe(0);
 
+      const secondYzma = testEngine.findCardInstanceId(yzmaChoosyCustomer, "hand", PLAYER_ONE);
+      expect(testEngine.asPlayerOne().playCard(secondYzma)).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerOne()).toHaveZoneCounts({ hand: 0, play: 2 });
       expect(testEngine.getLore(PLAYER_TWO)).toBe(0);
     });
   });

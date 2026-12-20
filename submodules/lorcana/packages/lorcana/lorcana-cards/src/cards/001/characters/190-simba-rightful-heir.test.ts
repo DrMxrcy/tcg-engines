@@ -39,9 +39,8 @@ describe("Simba - Rightful Heir", () => {
       expect(
         testEngine.asPlayerOne().challenge(simbaRightfulHeir, weakDefender),
       ).toBeSuccessfulCommand();
-      if (testEngine.asPlayerOne().getBagCount() > 0) {
-        expect(testEngine.asPlayerOne().resolveOnlyBag()).toBeSuccessfulCommand();
-      }
+      // No choice to make: the trigger resolves without waiting in the bag.
+      expect(testEngine.asPlayerOne().getBagCount()).toBe(0);
 
       expect(testEngine.asPlayerTwo().getCardZone(weakDefender)).toBe("discard");
       expect(testEngine.getLore(PLAYER_ONE)).toBe(1);

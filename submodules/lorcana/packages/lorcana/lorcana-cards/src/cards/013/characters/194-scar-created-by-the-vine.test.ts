@@ -33,6 +33,23 @@ const fragileFloodborn = createMockCharacter({
   classifications: ["Floodborn"],
 });
 
+const fragileStoryborn = createMockCharacter({
+  id: "scar-vine-fragile-storyborn",
+  name: "Fragile Storyborn",
+  cost: 1,
+  strength: 1,
+  willpower: 1,
+  classifications: ["Storyborn"],
+});
+
+const weakAttacker = createMockCharacter({
+  id: "scar-vine-weak-attacker",
+  name: "Weak Attacker",
+  cost: 1,
+  strength: 1,
+  willpower: 1,
+});
+
 const weakDefender = createMockCharacter({
   id: "scar-vine-weak-defender",
   name: "Weak Defender",
@@ -118,6 +135,26 @@ describe("Scar - Created by the Vine", () => {
       expect(testEngine.asPlayerTwo().getCardZone(toughDefender)).toBe("play");
       expect(testEngine.getLore(PLAYER_ONE)).toBe(0);
     });
+
+    it("does not gain lore when your Floodborn character banishes a challenger during an opponent's turn", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          play: [scarCreatedByTheVine, { card: floodbornAlly, exerted: true, isDrying: false }],
+          deck: 2,
+        },
+        { play: [{ card: weakAttacker, isDrying: false }], deck: 2 },
+      );
+
+      expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+      expect(
+        testEngine.asPlayerTwo().challenge(weakAttacker, floodbornAlly),
+      ).toBeSuccessfulCommand();
+
+      expect(testEngine.asPlayerTwo().getCardZone(weakAttacker)).toBe("discard");
+      expect(testEngine.asPlayerOne().getCardZone(floodbornAlly)).toBe("play");
+      expect(testEngine.asPlayerOne().getBagCount()).toBe(0);
+      expect(testEngine.getLore(PLAYER_ONE)).toBe(0);
+    });
   });
 
   describe("FILL THE RANKS - During an opponent's turn, whenever one of your Floodborn characters is banished, draw a card.", () => {
@@ -157,6 +194,26 @@ describe("Scar - Created by the Vine", () => {
       testEngine.asPlayerOne().resolveAllBagEffects();
 
       expect(testEngine.asPlayerOne().getCardZone(fragileFloodborn)).toBe("discard");
+      expect(testEngine.asPlayerOne()).toHaveZoneCounts({ hand: 0, deck: 5 });
+    });
+
+    it("does not draw when a non-Floodborn character of yours is banished during an opponent's turn", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          play: [scarCreatedByTheVine, { card: fragileStoryborn, exerted: true, isDrying: false }],
+          hand: [],
+          deck: 5,
+        },
+        { play: [{ card: opposingAttacker, isDrying: false }], deck: 5 },
+      );
+
+      expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+      expect(
+        testEngine.asPlayerTwo().challenge(opposingAttacker, fragileStoryborn),
+      ).toBeSuccessfulCommand();
+
+      expect(testEngine.asPlayerOne().getCardZone(fragileStoryborn)).toBe("discard");
+      expect(testEngine.asPlayerOne().getBagCount()).toBe(0);
       expect(testEngine.asPlayerOne()).toHaveZoneCounts({ hand: 0, deck: 5 });
     });
   });

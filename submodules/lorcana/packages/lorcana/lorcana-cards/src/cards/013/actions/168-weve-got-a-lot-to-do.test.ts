@@ -67,7 +67,9 @@ describe("We've Got a Lot to Do!", () => {
         { play: [opposingCharacter], deck: 2 },
       );
 
-      testEngine.asPlayerOne().playCard(weveGotALotToDo, { targets: [opposingCharacter] });
+      expect(
+        testEngine.asPlayerOne().playCard(weveGotALotToDo, { targets: [opposingCharacter] }),
+      ).not.toBeSuccessfulCommand();
       expect(testEngine.asPlayerTwo().getCardZone(opposingCharacter)).toBe("play");
     });
   });
