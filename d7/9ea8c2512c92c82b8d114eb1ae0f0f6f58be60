@@ -1,0 +1,37 @@
+CHANGELOG.internal.md
+  s_9c509ad8502305::t_9fd3af3a6009a8 35,60
+.roadmap/config.json
+  s_9c509ad8502305::t_9fd3af3a6009a8 1793-1794
+  s_9c509ad8502305::t_78d0cff6011073 1785
+ROADMAP.md
+  s_9c509ad8502305::t_9fd3af3a6009a8 31,53
+CHANGELOG.md
+  s_9c509ad8502305::t_9fd3af3a6009a8 15
+.roadmap/plans/198-lorcana-multiplayer-mulligan-order-runs-from-seat-1-instead-of-clockwise-from-the-chosen-starting-player-with-3-4-seats.md
+  s_9c509ad8502305::t_b85702461f8450 19
+  s_9c509ad8502305::t_06d8f14a16ac9c 16
+  s_9c509ad8502305::t_78d0cff6011073 30-31
+  s_9c509ad8502305::t_2fa594f687e3d1 32-33
+  s_9c509ad8502305::t_9fd3af3a6009a8 6,34-35
+  s_9c509ad8502305::t_6ae35d98212d87 26
+  s_9c509ad8502305::t_6abea3400e553a 20
+  s_9c509ad8502305::t_93f7aa216af284 15
+  s_9c509ad8502305::t_98e23f414556bd 24
+  s_9c509ad8502305::t_3ee69bfa336c9c 27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d79ea8c2512c92c82b8d114eb1ae0f0f6f58be60",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
