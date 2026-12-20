@@ -3,7 +3,7 @@ id: 150
 title: Lorcana server adapter: N seats, forwarded match rules and N-player clocks (changes what the app imports; needs owner OK)
 type: feature
 version: 0.5.0
-status: planned
+status: active
 created: 2026-12-19
 ---
 
@@ -22,14 +22,20 @@ created: 2026-12-19
 
 ## ✅ Acceptance
 - **Passes when:** owner approval recorded as a ruling on this item
+  > accepted: 2026-12-19 owner approval ruling recorded 2026-12-20 (--approval)
 - **Passes when:** 3/4-seat adapter tests pass; 2-player adapter tests unchanged
 - **Passes when:** check-types clean for engine, cards, types, adapter
 - **Fails if:** 2-player API breaks for the app.
 
 ## 🚶 Step-by-Step Checklist
-- [ ] Step 1: Owner approval of the contract change -> target: ruling
+- [x] Step 1: Owner approval of the contract change -> target: ruling
+  > evidence: owner approval ruling recorded on #150 (2026-12-20) (2026-12-19)
 - [ ] Step 2: Adapter and types for N seats -> target: submodules/lorcana/packages/lorcana/lorcana-server-adapter
 - [ ] Step 3: Tests, check-types, suites -> target: test box
 
 ## 📚 Sources
 - Research: .roadmap/notes/coconut-2026-12-19/ (official CR 2.3.0, staff Discord rulings, community findings, card audit, probes); CHORE-126 cross-check note.
+
+## ⚖️ Rulings
+
+- **Ruling (2026-12-19, owner, approval):** 2026-12-20, owner: approved the server adapter / shared types change for N seats (2 to 3-4), matchRules forwarding and N-player clocks. The app adopts it through its own pin move ("i will give a SHA ... we can change sha after everything is done"); the 2-player path must keep working unchanged.
