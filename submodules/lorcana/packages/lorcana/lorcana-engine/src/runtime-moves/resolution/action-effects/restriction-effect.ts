@@ -43,16 +43,10 @@ export function resolveRestrictionEffect(
     const currentTurn = ctx.framework.state.status.turn ?? 1;
     const currentPlayerId = ctx.framework.state.currentPlayer;
     const turnPlayerId = resolveTurnOwnerId(ctx.framework.state, ctx.G);
-    // "Opponents" / "each opponent" is every other player (CR 1.3.5.1), not the
-    // first opponent the 1v1 "OPPONENTS" alias resolves to.
-    const playerTarget =
-      effect.target === "OPPONENTS" || effect.target === "EACH_OPPONENT"
-        ? { selector: "each-player", excludeSelf: true }
-        : effect.target;
     const targetPlayerIds = resolveTargetPlayerIds(
       ctx,
       cardPlayed,
-      playerTarget,
+      effect.target,
       getEffectTargetSelectionInput(effect.target, resolutionInput),
     );
     if (targetPlayerIds.length === 0) {
@@ -109,6 +103,10 @@ export function resolveRestrictionEffect(
   const currentTurn = ctx.framework.state.status.turn ?? 1;
   const currentPlayerId = ctx.framework.state.currentPlayer;
   const turnPlayerId = resolveTurnOwnerId(ctx.framework.state, ctx.G);
+  // Inside a for-each-opponent iteration the seats are narrowed to [controller,
+  // opponent]; turn windows count the real seats (all players).
+  const seatPlayerIds =
+    resolutionInput.eventSnapshot?.opponentIterationPlayerIds ?? ctx.framework.state.playerIds;
 
   const restrictionKeys =
     restriction === "cant-challenge" && effect.defenderPlayers
@@ -128,7 +126,7 @@ export function resolveRestrictionEffect(
       {
         currentPlayerId,
         targetOwnerId,
-        playerIds: ctx.framework.state.playerIds,
+        playerIds: seatPlayerIds,
         controllerId: cardPlayed.playerId,
         turnPlayerId,
       },

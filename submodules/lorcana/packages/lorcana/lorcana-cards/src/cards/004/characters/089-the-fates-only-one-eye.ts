@@ -43,15 +43,18 @@ export const theFatesOnlyOneEye: CharacterCard = {
   abilities: [
     {
       effect: {
-        type: "scry",
-        amount: 1,
-        target: "EACH_OPPONENT",
-        destinations: [
-          {
-            zone: "deck-top",
-            remainder: true,
-          },
-        ],
+        type: "for-each-opponent",
+        effect: {
+          type: "scry",
+          amount: 1,
+          target: "OPPONENT",
+          destinations: [
+            {
+              zone: "deck-top",
+              remainder: true,
+            },
+          ],
+        },
       },
       id: "Sh7-1",
       name: "ALL WILL BE SEEN",

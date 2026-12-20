@@ -56,14 +56,17 @@ export const guntherInteriorDesigner: CharacterCard = {
         timing: "when",
       },
       effect: {
-        type: "return-to-hand",
-        chosenBy: "opponent",
-        target: {
-          selector: "chosen",
-          count: 1,
-          owner: "opponent",
-          zones: ["play"],
-          cardTypes: ["character"],
+        type: "for-each-opponent",
+        effect: {
+          type: "return-to-hand",
+          chosenBy: "opponent",
+          target: {
+            selector: "chosen",
+            count: 1,
+            owner: "opponent",
+            zones: ["play"],
+            cardTypes: ["character"],
+          },
         },
       },
       text: "SAD-EYED PUPPY When this character is challenged and banished, each opponent chooses one of their characters and returns that card to their hand.",

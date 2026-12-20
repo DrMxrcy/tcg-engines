@@ -90,20 +90,23 @@ export const kidaCrystalScion: CharacterCard = {
         timing: "when",
       },
       effect: {
-        type: "put-into-inkwell",
-        source: {
-          selector: "chosen",
-          count: {
-            upTo: 5,
+        type: "for-each-opponent",
+        effect: {
+          type: "put-into-inkwell",
+          source: {
+            selector: "chosen",
+            count: {
+              upTo: 5,
+            },
+            owner: "opponent",
+            zones: ["discard"],
           },
-          owner: "opponent",
-          zones: ["discard"],
+          target: "OPPONENT",
+          chosenBy: "opponent",
+          chooser: "OPPONENT",
+          facedown: true,
+          exerted: true,
         },
-        target: "OPPONENT",
-        chosenBy: "opponent",
-        chooser: "OPPONENT",
-        facedown: true,
-        exerted: true,
       },
     },
     {

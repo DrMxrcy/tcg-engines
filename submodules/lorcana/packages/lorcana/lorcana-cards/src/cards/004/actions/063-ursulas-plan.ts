@@ -33,28 +33,31 @@ export const ursulasPlan: ActionCard = {
   abilities: [
     {
       effect: {
-        type: "sequence",
-        steps: [
-          {
-            type: "exert",
-            chosenBy: "opponent",
-            target: {
-              selector: "chosen",
-              count: 1,
-              owner: "opponent",
-              zones: ["play"],
-              cardTypes: ["character"],
+        type: "for-each-opponent",
+        effect: {
+          type: "sequence",
+          steps: [
+            {
+              type: "exert",
+              chosenBy: "opponent",
+              target: {
+                selector: "chosen",
+                count: 1,
+                owner: "opponent",
+                zones: ["play"],
+                cardTypes: ["character"],
+              },
             },
-          },
-          {
-            duration: "until-start-of-next-turn",
-            restriction: "cant-ready",
-            target: {
-              ref: "previous-target",
+            {
+              duration: "until-start-of-next-turn",
+              restriction: "cant-ready",
+              target: {
+                ref: "previous-target",
+              },
+              type: "restriction",
             },
-            type: "restriction",
-          },
-        ],
+          ],
+        },
       },
       id: "ygy-1",
       text: "Each opponent chooses and exerts one of their characters. Those characters can't ready at the start of their next turn.",

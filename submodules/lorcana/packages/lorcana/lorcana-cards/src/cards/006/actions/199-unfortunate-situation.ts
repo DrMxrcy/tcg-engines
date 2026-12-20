@@ -33,15 +33,18 @@ export const unfortunateSituation: ActionCard = {
   abilities: [
     {
       effect: {
-        type: "deal-damage",
-        amount: 4,
-        chosenBy: "opponent",
-        target: {
-          selector: "chosen",
-          count: 1,
-          owner: "opponent",
-          zones: ["play"],
-          cardTypes: ["character"],
+        type: "for-each-opponent",
+        effect: {
+          type: "deal-damage",
+          amount: 4,
+          chosenBy: "opponent",
+          target: {
+            selector: "chosen",
+            count: 1,
+            owner: "opponent",
+            zones: ["play"],
+            cardTypes: ["character"],
+          },
         },
       },
       id: "dpk-1",

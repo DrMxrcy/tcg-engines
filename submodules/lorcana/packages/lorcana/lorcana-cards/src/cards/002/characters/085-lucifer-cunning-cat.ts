@@ -53,26 +53,29 @@ export const luciferCunningCat: CharacterCard = {
         timing: "when",
       },
       effect: {
-        type: "choice",
-        chooser: "OPPONENT",
-        optionLabels: ["discard 2 cards", "discard 1 action card"],
-        options: [
-          {
-            amount: 2,
-            chosen: true,
-            target: "OPPONENT",
-            type: "discard",
-          },
-          {
-            amount: 1,
-            chosen: true,
-            target: "OPPONENT",
-            type: "discard",
-            filter: {
-              cardType: "action",
+        type: "for-each-opponent",
+        effect: {
+          type: "choice",
+          chooser: "OPPONENT",
+          optionLabels: ["discard 2 cards", "discard 1 action card"],
+          options: [
+            {
+              amount: 2,
+              chosen: true,
+              target: "OPPONENT",
+              type: "discard",
             },
-          },
-        ],
+            {
+              amount: 1,
+              chosen: true,
+              target: "OPPONENT",
+              type: "discard",
+              filter: {
+                cardType: "action",
+              },
+            },
+          ],
+        },
       },
     },
   ],

@@ -33,30 +33,33 @@ export const signTheScroll: ActionCard = {
   abilities: [
     {
       effect: {
-        steps: [
-          {
-            type: "optional",
-            chooser: "OPPONENT",
-            effect: {
-              amount: 1,
-              chosen: true,
-              target: "OPPONENT",
-              type: "discard",
+        type: "for-each-opponent",
+        effect: {
+          steps: [
+            {
+              type: "optional",
+              chooser: "OPPONENT",
+              effect: {
+                amount: 1,
+                chosen: true,
+                target: "OPPONENT",
+                type: "discard",
+              },
             },
-          },
-          {
-            type: "conditional",
-            condition: {
-              type: "if-you-do",
+            {
+              type: "conditional",
+              condition: {
+                type: "if-you-do",
+              },
+              else: {
+                amount: 2,
+                target: "CONTROLLER",
+                type: "gain-lore",
+              },
             },
-            else: {
-              amount: 2,
-              target: "CONTROLLER",
-              type: "gain-lore",
-            },
-          },
-        ],
-        type: "sequence",
+          ],
+          type: "sequence",
+        },
       },
       id: "ggh-1",
       text: "Each opponent may choose and discard a card. For each opponent who doesn't, you gain 2 lore.",

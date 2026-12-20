@@ -53,13 +53,16 @@ export const amethystChromicon: ItemCard = {
             type: "optional",
           },
           {
-            chooser: "OPPONENT",
+            type: "for-each-opponent",
             effect: {
-              amount: 1,
-              target: "OPPONENT",
-              type: "draw",
+              chooser: "OPPONENT",
+              effect: {
+                amount: 1,
+                target: "OPPONENT",
+                type: "draw",
+              },
+              type: "optional",
             },
-            type: "optional",
           },
         ],
         type: "sequence",

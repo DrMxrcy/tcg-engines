@@ -83,12 +83,15 @@ export const donaldDuckPerfectGentleman: CharacterCard = {
         timing: "at",
       },
       effect: {
-        type: "optional",
-        chooser: "OPPONENT",
+        type: "for-each-opponent",
         effect: {
-          amount: 1,
-          target: "OPPONENT",
-          type: "draw",
+          type: "optional",
+          chooser: "OPPONENT",
+          effect: {
+            amount: 1,
+            target: "OPPONENT",
+            type: "draw",
+          },
         },
       },
     },

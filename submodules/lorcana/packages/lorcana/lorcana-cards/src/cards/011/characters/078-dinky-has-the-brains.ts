@@ -52,15 +52,18 @@ export const dinkyHasTheBrains: CharacterCard = {
         timing: "when",
       },
       effect: {
-        type: "deal-damage",
-        amount: 1,
-        chosenBy: "opponent",
-        target: {
-          cardTypes: ["character"],
-          count: 1,
-          owner: "opponent",
-          selector: "chosen",
-          zones: ["play"],
+        type: "for-each-opponent",
+        effect: {
+          type: "deal-damage",
+          amount: 1,
+          chosenBy: "opponent",
+          target: {
+            cardTypes: ["character"],
+            count: 1,
+            owner: "opponent",
+            selector: "chosen",
+            zones: ["play"],
+          },
         },
       },
       text: "GET HIM! When you play this character, each opponent chooses one of their characters and deals 1 damage to them.",
