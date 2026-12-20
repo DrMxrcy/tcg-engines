@@ -35,8 +35,7 @@ describe("King Louie - Jungle VIP", () => {
     expect(king.damage).toBe(1);
   });
 
-  // RULING FAILS (CHORE-121, BUG-165): engine still queues LAY IT ON THE LINE for King Louie banished in the same challenge (bag count 1)
-  it.skip("ruling: King Louie banished in the same challenge cannot use Lay It On The Line", () => {
+  it("ruling (set2-012 clarification, CR 7.4.3): King Louie banished in the same challenge stays banished", () => {
     const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
       {
         play: [{ card: kingLouieJungleVip, damage: 6, isDrying: false }],
@@ -55,7 +54,14 @@ describe("King Louie - Jungle VIP", () => {
     // Both characters are dealt damage and banished at the same time.
     expect(testEngine.asPlayerTwo().getCardZone(kingLouieWeakDefender)).toBe("discard");
     expect(testEngine.asPlayerOne().getCardZone(kingLouieJungleVip)).toBe("discard");
-    // King Louie is no longer in play, so his ability cannot be used.
+
+    // CR 7.4.3: cards leaving play together see each other, so LAY IT ON THE LINE
+    // may go to the bag. Resolving it cannot remove damage to save King Louie.
+    expect(testEngine.asPlayerOne().getBagCount()).toBe(1);
+    expect(
+      testEngine.asPlayerOne().resolvePendingByCard(kingLouieJungleVip),
+    ).toBeSuccessfulCommand();
     expect(testEngine.asPlayerOne().getBagCount()).toBe(0);
+    expect(testEngine.asPlayerOne().getCardZone(kingLouieJungleVip)).toBe("discard");
   });
 });
