@@ -27,7 +27,7 @@ describe("Under the Sea", () => {
     );
   });
 
-  it("puts all opposing characters with 2 strength or less on the bottom without target selection", () => {
+  it("puts all opposing characters with 2 strength or less on the bottom in the order their owner chooses", () => {
     const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
       {
         hand: [underTheSea],
@@ -38,22 +38,29 @@ describe("Under the Sea", () => {
       },
     );
 
+    const simba = testEngine.findCardInstanceId(simbaProtectiveCub, "play", PLAYER_TWO);
+    const minnie = testEngine.findCardInstanceId(minnieMouseBelovedPrincess, "play", PLAYER_TWO);
+
     expect(testEngine.asPlayerOne().playCard(underTheSea).success).toBe(true);
+    // CR 7.2.3 example: the owner of the characters orders them.
+    expect(testEngine.asServer().getState().G.pendingEffects[0]?.chooserId).toBe(PLAYER_TWO);
+    expect(
+      testEngine.asPlayerTwo().resolvePendingByCard(underTheSea, { targets: [minnie, simba] }),
+    ).toBeSuccessfulCommand();
     expect(testEngine.asServer().getState().G.pendingEffects).toHaveLength(0);
 
     expect(testEngine.asPlayerTwo().getCardZone(simbaProtectiveCub)).toBe("deck");
     expect(testEngine.asPlayerTwo().getCardZone(minnieMouseBelovedPrincess)).toBe("deck");
     expect(testEngine.asPlayerTwo().getCardZone(arielOnHumanLegs)).toBe("play");
-    expect(testEngine.getCardDefinitionIdsInZone("deck", PLAYER_TWO).slice(0, 2)).toEqual([
-      simbaProtectiveCub.id,
-      minnieMouseBelovedPrincess.id,
+    expect(testEngine.getCardInstanceIdsInZone("deck", PLAYER_TWO).slice(0, 2)).toEqual([
+      minnie,
+      simba,
     ]);
 
-    const playLog = [...testEngine.getServerEngine().getRuntime().getMoveLogHistory()]
-      .reverse()
-      .find((log) => log.moveType === "playCard");
-    expect(playLog).toMatchObject({
-      moveType: "playCard",
+    // The cards move when the owner submits the order, so the outcome is logged
+    // on that move rather than on playCard.
+    const moveLog = [...testEngine.getServerEngine().getRuntime().getMoveLogHistory()].pop();
+    expect(moveLog).toMatchObject({
       public: expect.arrayContaining([
         expect.objectContaining({
           key: "lorcana.outcome.cardsPutOnBottom",
@@ -87,6 +94,14 @@ describe("Under the Sea", () => {
     expect(testEngine.asPlayerOne().isExerted(moanaChosenByTheOcean)).toBe(true);
     expect(testEngine.asPlayerOne().isExerted(simbaReturnedKing)).toBe(true);
 
+    expect(
+      testEngine.asPlayerTwo().resolvePendingByCard(underTheSea, {
+        targets: [
+          testEngine.findCardInstanceId(simbaProtectiveCub, "play", PLAYER_TWO),
+          testEngine.findCardInstanceId(minnieMouseBelovedPrincess, "play", PLAYER_TWO),
+        ],
+      }),
+    ).toBeSuccessfulCommand();
     expect(testEngine.asServer().getState().G.pendingEffects).toHaveLength(0);
 
     expect(testEngine.asPlayerTwo().getCardZone(simbaProtectiveCub)).toBe("deck");

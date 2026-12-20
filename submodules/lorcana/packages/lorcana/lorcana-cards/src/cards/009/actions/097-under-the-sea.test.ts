@@ -69,25 +69,33 @@ describe("Under the Sea", () => {
     expect(testEngine.asPlayerTwo().getCardZone(tinkerBellPeterPansAlly)).toBe("play");
   });
 
-  it("puts multiple qualifying characters on the bottom without target selection", () => {
-    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
-      {
-        hand: [underTheSea],
-        inkwell: underTheSea.cost,
-      },
-      {
-        play: [weakCharacterA, weakCharacterB],
-      },
-    );
+  // CR 7.2.3 example: the owner of the characters orders them on the bottom of their deck.
+  for (const order of ["a-first", "b-first"] as const) {
+    it(`lets the owner order multiple qualifying characters on the bottom (${order})`, () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          hand: [underTheSea],
+          inkwell: underTheSea.cost,
+        },
+        {
+          play: [weakCharacterA, weakCharacterB],
+        },
+      );
+      const a = testEngine.findCardInstanceId(weakCharacterA, "play", PLAYER_TWO);
+      const b = testEngine.findCardInstanceId(weakCharacterB, "play", PLAYER_TWO);
+      const ordered = order === "a-first" ? [a, b] : [b, a];
 
-    expect(testEngine.asPlayerOne().playCard(underTheSea)).toBeSuccessfulCommand();
-    expect(testEngine.asServer().getState().G.pendingEffects).toHaveLength(0);
+      expect(testEngine.asPlayerOne().playCard(underTheSea)).toBeSuccessfulCommand();
+      const pending = testEngine.asServer().getState().G.pendingEffects;
+      expect(pending).toHaveLength(1);
+      expect(pending[0]?.chooserId).toBe(PLAYER_TWO);
+      expect(testEngine.asPlayerTwo().getCardZone(weakCharacterA)).toBe("play");
 
-    expect(testEngine.asPlayerTwo().getCardZone(weakCharacterA)).toBe("deck");
-    expect(testEngine.asPlayerTwo().getCardZone(weakCharacterB)).toBe("deck");
-    expect(testEngine.getCardDefinitionIdsInZone("deck", PLAYER_TWO).slice(0, 2)).toEqual([
-      weakCharacterA.id,
-      weakCharacterB.id,
-    ]);
-  });
+      expect(
+        testEngine.asPlayerTwo().resolvePendingByCard(underTheSea, { targets: ordered }),
+      ).toBeSuccessfulCommand();
+      expect(testEngine.asServer().getState().G.pendingEffects).toHaveLength(0);
+      expect(testEngine.getCardInstanceIdsInZone("deck", PLAYER_TWO).slice(0, 2)).toEqual(ordered);
+    });
+  }
 });

@@ -1282,7 +1282,9 @@ function maybeSuspendForTargetOrdering(
     orderBy?: unknown;
     target?: unknown;
   };
-  if (isAllTargetDescriptor(effectRecord.target)) {
+  // "All" targets skip the ordering prompt, except when the cards' owner orders
+  // them (CR 7.2.3 example: Under the Sea's owner orders their characters).
+  if (isAllTargetDescriptor(effectRecord.target) && effectRecord.orderBy !== "owner") {
     return undefined;
   }
 

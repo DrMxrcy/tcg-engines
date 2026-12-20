@@ -52,7 +52,7 @@ export const underTheSea: ActionCard = {
       effect: {
         type: "put-on-bottom",
         ordering: "player-choice",
-        orderBy: "controller",
+        orderBy: "owner",
         target: {
           selector: "all",
           count: "all",
