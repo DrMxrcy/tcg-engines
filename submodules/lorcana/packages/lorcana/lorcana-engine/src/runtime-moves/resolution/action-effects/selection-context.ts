@@ -47,7 +47,10 @@ import type { SlottedTargetKind } from "../../../targeting/slotted-targets";
 import { hasBodyguard, hasMayEnterPlayExertedOption } from "../../../card-utils";
 import { getShiftRules, resolveShiftTargetCandidates } from "../../rules/play-card-rules";
 import { isLockedInkwellCard } from "../../state/locked-inkwell";
-import { findUnmetSelfPlayCondition } from "../../rules/static-ability-utils";
+import {
+  evaluateStaticCondition,
+  findUnmetSelfPlayCondition,
+} from "../../rules/static-ability-utils";
 
 type MoveDamageEndpoint = NonNullable<MoveDamageEffect["from"] | MoveDamageEffect["to"]>;
 type MoveDamageRefValue = Extract<MoveDamageEndpoint, { ref: string }>["ref"];
@@ -1625,6 +1628,7 @@ function getEligibleZoneCardsForPlayCardEffect(
 
     // Handle CardFilter[] format — e.g. [{ type: "has-keyword", keyword: "Shift" }]
     if (Array.isArray(filter)) {
+      const G = args.ctx.G;
       if (
         !matchesCardFilterArray(
           filter,
@@ -1632,6 +1636,27 @@ function getEligibleZoneCardsForPlayCardEffect(
             abilities?: Array<{ type?: string; keyword?: string }>;
             classifications?: string[];
           },
+          // A conditional keyword (Anna - Soothing Sister's Shift 0) only counts
+          // while its condition holds; mirrors the execution path.
+          G
+            ? (ability) =>
+                evaluateStaticCondition({
+                  condition: ability.condition as Condition | undefined,
+                  state: {
+                    priority: args.ctx.framework.state.priority,
+                    status: args.ctx.framework.state.status,
+                    _zonesPrivate: args.ctx.framework.state._zonesPrivate,
+                    _zonesPublic: args.ctx.framework.state._zonesPublic,
+                    G,
+                  },
+                  controllerId:
+                    (args.ctx.framework.zones.getCardOwner(cardId) as PlayerId | undefined) ??
+                    args.cardPlayed.playerId,
+                  sourceId: cardId,
+                  getDefinitionByInstanceId: (instanceId) =>
+                    args.ctx.cards.getDefinition(instanceId) as LorcanaCardDefinition | undefined,
+                })
+            : undefined,
         )
       ) {
         return false;

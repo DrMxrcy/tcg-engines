@@ -537,6 +537,23 @@ function matchesPlayableCardCriteria(
           abilities?: Array<{ type?: string; keyword?: string }>;
           classifications?: string[];
         },
+        // A conditional keyword (Anna - Soothing Sister's Shift 0) only counts
+        // while its condition holds.
+        (ability) =>
+          evaluateStaticCondition({
+            condition: ability.condition as Condition | undefined,
+            state: {
+              priority: ctx.framework.state.priority,
+              status: ctx.framework.state.status,
+              _zonesPrivate: ctx.framework.state._zonesPrivate,
+              _zonesPublic: ctx.framework.state._zonesPublic,
+              G: ctx.G,
+            },
+            controllerId: playerId,
+            sourceId: cardId,
+            getDefinitionByInstanceId: (instanceId) =>
+              ctx.cards.getDefinition(instanceId) as LorcanaCardDefinition | undefined,
+          }),
       )
     ) {
       return false;

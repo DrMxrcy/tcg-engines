@@ -35,4 +35,20 @@ describe("Metamorphosis - Anna - Soothing Sister's conditional Shift", () => {
     ).toBeSuccessfulCommand();
     expect(g.asPlayerOne().getCardZone(annaSoothingSister)).toBe("play");
   });
+
+  it("cannot shift Anna from the discard when no card left a discard this turn", () => {
+    const g = LorcanaMultiplayerTestEngine.createWithFixture({
+      hand: [metamorphosis],
+      play: [annaLittleSister],
+      discard: [annaSoothingSister],
+      inkwell: metamorphosis.cost,
+      deck: 10,
+    });
+
+    g.asPlayerOne().playCard(metamorphosis, {
+      targets: [annaSoothingSister, annaLittleSister],
+    });
+    expect(g.asPlayerOne().getCardZone(annaSoothingSister)).toBe("discard");
+    expect(g.asPlayerOne().getCardZone(annaLittleSister)).toBe("play");
+  });
 });
