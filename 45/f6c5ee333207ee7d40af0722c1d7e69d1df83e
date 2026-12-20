@@ -1,0 +1,25 @@
+CHANGELOG.internal.md
+  s_9c509ad8502305::t_8bd828216752b0 62
+ROADMAP.md
+  s_9c509ad8502305::t_8bd828216752b0 31,37
+.roadmap/config.json
+  s_9c509ad8502305::t_8bd828216752b0 1777
+.roadmap/plans/148-lorcana-multiplayer-3-4-seat-bot-fuzz-in-the-gates-and-a-3-player-test-for-every-corrected-card.md
+  s_9c509ad8502305::t_8bd828216752b0 6,25,27,33-34
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "45f6c5ee333207ee7d40af0722c1d7e69d1df83e",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
