@@ -1,0 +1,55 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/game-telemetry.test.ts
+  s_9c509ad8502305::t_ca4a25c01d98e7 92-94
+  s_9c509ad8502305::t_989b9e04376e63 100-107
+  s_9c509ad8502305::t_b14a01e000cdd4 145-151
+  s_9c509ad8502305::t_bdd85cb913381e 182-184,188-214
+  s_9c509ad8502305::t_541688e76ed597 564-678,682-703
+  s_9c509ad8502305::t_cad9773a0533b5 133-138
+  s_9c509ad8502305::t_67c648c78b79f1 289-291
+  s_9c509ad8502305::t_8bc09efd16e925 679-681
+  s_9c509ad8502305::t_057a9979748c47 230-234
+  s_ce4ea925c91cf3::t_1a9ab380e8f2e9 235,292,704-716
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/headless-telemetry.test.ts
+  s_9c509ad8502305::t_3d76adcd123866 173-179
+  s_9c509ad8502305::t_e1dfc212cbe6e5 120-122
+  s_9c509ad8502305::t_7578efbcde7b41 128-135
+  s_9c509ad8502305::t_27ab6971cc6ba9 304-307
+  s_9c509ad8502305::t_a666e2e74f580b 210-212,216-241
+  s_9c509ad8502305::t_88e6cbee8078db 161-166
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/game-telemetry.ts
+  s_9c509ad8502305::t_dc46ccf6c5f127 122-124,127-133
+  s_9c509ad8502305::t_abafd7f64be333 376,408,416-435
+  s_9c509ad8502305::t_be742865b189db 249,251,253-255
+  s_9c509ad8502305::t_d92cc3068a2213 88-96
+  s_9c509ad8502305::t_e354d67c0176cd 186-189
+  s_9c509ad8502305::t_82f8f6e6d14ddd 203-205
+  s_9c509ad8502305::t_ed37898f0a95a8 60-78
+  s_9c509ad8502305::t_a3e88b8bf40936 154-166
+  s_9c509ad8502305::t_acb1f6f811e72b 269-276
+  s_9c509ad8502305::t_692b6230f6f077 375
+  s_9c509ad8502305::t_5cfafb0816b0f3 134,277-279,336,351,369,377-378,406-407,436-438
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "95538a8f25cdfec4deef238e000cdd62898d293f",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    },
+    "s_ce4ea925c91cf3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2dfebb5c-5f29-4fe5-afc8-63ef4c11e9de",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
