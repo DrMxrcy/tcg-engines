@@ -1,6 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { LorcanaMultiplayerTestEngine } from "@tcg/lorcana-engine/testing";
 import { dragonFire, mickeyMouseTrueFriend, simbaProtectiveCub } from "../../001";
+import { mulanInjuredSoldier } from "../../009/characters/125-mulan-injured-soldier";
 import { letsGetDangerous } from "./198-lets-get-dangerous";
 
 describe("Let's Get Dangerous", () => {
@@ -136,6 +137,28 @@ describe("Let's Get Dangerous", () => {
 
     expect(testEngine.asPlayerOne().getCardZone(simbaProtectiveCub)).toBe("play");
     expect(testEngine.asPlayerTwo().getCardZone(mickeyMouseTrueFriend)).toBe("play");
+  });
+
+  // CR 6.6.1: a printed "enters play with N damage" applies to a character played for free.
+  it("a character played for free enters play with its printed entry damage", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        hand: [letsGetDangerous],
+        inkwell: letsGetDangerous.cost,
+        deck: [mulanInjuredSoldier],
+      },
+      { deck: [] },
+    );
+
+    expect(testEngine.asPlayerOne().playCard(letsGetDangerous)).toBeSuccessfulCommand();
+    expect(
+      testEngine.asPlayerOne().resolveNextPending({
+        destinations: [{ zone: "play", cards: [mulanInjuredSoldier] }],
+      }),
+    ).toBeSuccessfulCommand();
+
+    expect(testEngine.asPlayerOne().getCardZone(mulanInjuredSoldier)).toBe("play");
+    expect(testEngine.asPlayerOne().getDamage(mulanInjuredSoldier)).toBe(2);
   });
 
   it.todo("regression: Bodyguard characters should prompt to exert when played free via Let's Get Dangerous", () => {});

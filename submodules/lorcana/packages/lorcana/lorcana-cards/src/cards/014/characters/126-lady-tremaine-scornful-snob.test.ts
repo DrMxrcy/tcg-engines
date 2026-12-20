@@ -14,6 +14,7 @@ import { resist } from "../../../helpers/abilities/resist";
 import { shift } from "../../../helpers/abilities/shift";
 import { singer } from "../../../helpers/abilities/singer";
 import { ladyTremaineScornfulSnob } from "./126-lady-tremaine-scornful-snob";
+import { letsGetDangerous } from "../../011/actions/198-lets-get-dangerous";
 
 const firstSong = createMockSong({
   id: "tremaine-first-song",
@@ -761,5 +762,70 @@ describe("Lady Tremaine - Scornful Snob", () => {
     expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
     expect(testEngine.asPlayerTwo().playCard(opponentPlain)).toBeSuccessfulCommand();
     expect(testEngine.asPlayerTwo()).toHaveDamage({ card: opponentPlain, value: 0 });
+  });
+});
+
+describe("Lady Tremaine - Scornful Snob - HARSH CRITIQUE on a scry play", () => {
+  // CR 6.6.1, 8.4: a character played for free from a scry still enters play; HARSH CRITIQUE
+  // gives an opposing Singer its entry damage however it is played.
+  it("an opposing Singer played for free by Let's Get Dangerous enters with 1 damage", () => {
+    const g = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        hand: [letsGetDangerous],
+        inkwell: letsGetDangerous.cost,
+        play: [ladyTremaineScornfulSnob],
+        deck: [firstSong],
+      },
+      { deck: [opponentSinger] },
+    );
+    expect(g.asPlayerOne().playCard(letsGetDangerous)).toBeSuccessfulCommand();
+    expect(g.asPlayerOne().resolveNextPending({ destinations: [] })).toBeSuccessfulCommand();
+    expect(
+      g
+        .asPlayerTwo()
+        .resolveNextPending({ destinations: [{ zone: "play", cards: [opponentSinger] }] }),
+    ).toBeSuccessfulCommand();
+    expect(g.asPlayerTwo().getCardZone(opponentSinger)).toBe("play");
+    expect(g.asPlayerTwo().getDamage(opponentSinger)).toBe(1);
+  });
+
+  it("an opposing character without Singer played the same way enters undamaged", () => {
+    const g = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        hand: [letsGetDangerous],
+        inkwell: letsGetDangerous.cost,
+        play: [ladyTremaineScornfulSnob],
+        deck: [firstSong],
+      },
+      { deck: [opponentPlain] },
+    );
+    expect(g.asPlayerOne().playCard(letsGetDangerous)).toBeSuccessfulCommand();
+    expect(g.asPlayerOne().resolveNextPending({ destinations: [] })).toBeSuccessfulCommand();
+    expect(
+      g
+        .asPlayerTwo()
+        .resolveNextPending({ destinations: [{ zone: "play", cards: [opponentPlain] }] }),
+    ).toBeSuccessfulCommand();
+    expect(g.asPlayerTwo().getCardZone(opponentPlain)).toBe("play");
+    expect(g.asPlayerTwo().getDamage(opponentPlain)).toBe(0);
+  });
+
+  // CR 1.8.1.4: lethal entry damage banishes the character after it enters play.
+  it("a 1-willpower opposing Singer played the same way is banished by the entry damage", () => {
+    const g = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        hand: [letsGetDangerous],
+        inkwell: letsGetDangerous.cost,
+        play: [ladyTremaineScornfulSnob],
+        deck: [firstSong],
+      },
+      { deck: [hector] },
+    );
+    expect(g.asPlayerOne().playCard(letsGetDangerous)).toBeSuccessfulCommand();
+    expect(g.asPlayerOne().resolveNextPending({ destinations: [] })).toBeSuccessfulCommand();
+    expect(
+      g.asPlayerTwo().resolveNextPending({ destinations: [{ zone: "play", cards: [hector] }] }),
+    ).toBeSuccessfulCommand();
+    expect(g.asServer().getCardZone(hector)).toBe("discard");
   });
 });

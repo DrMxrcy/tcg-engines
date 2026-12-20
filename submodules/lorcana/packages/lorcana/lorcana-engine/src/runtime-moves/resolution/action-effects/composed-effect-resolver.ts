@@ -2971,6 +2971,9 @@ const actionEffectResolvers: Record<SupportedActionEffectType, ActionEffectResol
           },
         );
       }
+      // CR 1.8.1.4: a character that entered play with lethal entry damage is banished by
+      // the game state check after its play event is recorded.
+      sweepLethalDamageInPlay(ctx, { reasonCardId: cardPlayed.cardId });
     }
 
     return RESOLVED_ACTION_EFFECT;
