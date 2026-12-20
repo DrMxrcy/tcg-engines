@@ -76,6 +76,28 @@ function getResistValue(
   return Math.max(0, derived.keywordValues?.resist ?? 0);
 }
 
+/** "Can't be dealt damage" and "takes no damage while challenging" stop dealt damage only. */
+function isDealtDamagePrevented(
+  ctx: PlayCardExecutionContext,
+  targetId: CardInstanceId,
+  registry: import("../../../rules/static-effect-registry").StaticEffectRegistry,
+): boolean {
+  return (
+    hasStaticCardRestriction({
+      state: ctx.framework.state as Parameters<typeof hasStaticCardRestriction>[0]["state"],
+      cardId: targetId,
+      restriction: "cant-be-dealt-damage",
+      registry,
+    }) ||
+    preventsDamageWhileChallenging(
+      ctx.cards.require(targetId).meta ?? {},
+      ctx.framework.state.status.turn ?? 1,
+      ctx.G.challengeState?.attacker,
+      targetId,
+    )
+  );
+}
+
 type ApplyDamageOptions = {
   applyResist: boolean;
   emitDealDamage: boolean;
@@ -96,7 +118,7 @@ function applyDamage(
 
   for (const targetId of resolvedInput.targets) {
     const resolvedAmount = resolvedInput.amountByTarget?.[targetId];
-    const amount =
+    let amount =
       typeof resolvedAmount === "number" && Number.isFinite(resolvedAmount)
         ? Math.max(0, resolvedAmount)
         : 0;
@@ -107,24 +129,12 @@ function applyDamage(
       continue;
     }
 
-    // Check for "cant-be-dealt-damage" static restriction (only for dealt damage, not put damage)
-    if (options.checkDamageRestriction) {
-      const hasDamageRestriction = hasStaticCardRestriction({
-        state: ctx.framework.state as Parameters<typeof hasStaticCardRestriction>[0]["state"],
-        cardId: targetId,
-        restriction: "cant-be-dealt-damage",
-        registry: options.registry!,
-      });
-      if (
-        hasDamageRestriction ||
-        preventsDamageWhileChallenging(
-          ctx.cards.require(targetId).meta ?? {},
-          ctx.framework.state.status.turn ?? 1,
-          ctx.G.challengeState?.attacker,
-          targetId,
-        )
-      ) {
-        continue;
+    // "Can't be dealt damage" stops dealt damage only; counters a redirect puts here stay
+    // (CR 1.9.1.2: put damage isn't dealt damage).
+    if (options.checkDamageRestriction && amount > 0) {
+      if (isDealtDamagePrevented(ctx, targetId, options.registry!)) {
+        if (putAmount <= 0) continue;
+        amount = 0;
       }
     }
 
@@ -281,6 +291,9 @@ export function resolveDealDamageEffect(
   const applyResist = _effect.ignoreResist !== true;
   let putAmountByTarget: Record<CardInstanceId, number> | undefined;
   for (const redirect of resolvedInput.redirectedDamage ?? []) {
+    // The original target is the one that "would be dealt damage" (CR 6.5.3): if it can't be,
+    // there is no event to redirect.
+    if (isDealtDamagePrevented(ctx, redirect.originalTargetId, registry)) continue;
     const reduced = applyResist
       ? Math.max(0, redirect.amount - getResistValue(ctx, redirect.originalTargetId, registry))
       : Math.max(0, redirect.amount);
