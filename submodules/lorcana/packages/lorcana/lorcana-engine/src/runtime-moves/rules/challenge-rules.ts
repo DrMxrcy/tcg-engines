@@ -42,7 +42,11 @@ import {
   hasTemporaryRestriction,
 } from "../effects/temporary-effects";
 import { getOrBuildMoveRegistry } from "./move-registry-cache";
-import { buildStaticEffectRegistry, getEffectsForCard } from "../../rules/static-effect-registry";
+import {
+  buildStaticEffectRegistry,
+  getEffectsForCard,
+  withGrantedClassifications,
+} from "../../rules/static-effect-registry";
 import type { StaticEffectRegistry } from "../../rules/static-effect-registry";
 import { previewReplacementEffects } from "../effects/replacement-effects";
 import type { ReplacementContext } from "../effects/replacement-effects";
@@ -397,20 +401,27 @@ function cantBeChallenged(
     return true;
   }
 
-  // Check for static cant-be-challenged restrictions, including challenger-filtered ones
+  // Check for static cant-be-challenged restrictions, including challenger-filtered ones.
+  // Classifications granted by static abilities count for the restriction's
+  // target filter (The Thunderquack's Villain + Diablo - Stone Servant's VILLAINOUS BOND).
+  const registry = getOrBuildMoveRegistry(ctx);
   if (
     hasStaticChallengerFilteredRestriction({
       state: ctx.framework.state,
       cardId,
       attackerId,
-      getDefinitionByInstanceId: (instanceId) => getCardDefinition(ctx, instanceId),
+      getDefinitionByInstanceId: (instanceId) =>
+        withGrantedClassifications(
+          getCardDefinition(ctx, instanceId),
+          getEffectsForCard(registry, instanceId, "grant-classification"),
+        ),
       getAttackerStrength: (instanceId) =>
         getEffectiveStrength(
           getCardDefinition(ctx, instanceId),
           createProjectionState(ctx.framework.state, ctx.G),
           instanceId,
           (defId) => getCardDefinition(ctx, defId),
-          getOrBuildMoveRegistry(ctx),
+          registry,
         ),
     })
   ) {
