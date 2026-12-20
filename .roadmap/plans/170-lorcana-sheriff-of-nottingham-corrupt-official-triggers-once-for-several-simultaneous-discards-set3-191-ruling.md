@@ -21,7 +21,9 @@ created: 2026-12-19
 
 ## ✅ Acceptance
 - **Passes when:** the repro steps above no longer reproduce the symptom
+  > accepted: 2026-12-20 7 simultaneous discards give 7 triggers and 7 damage
 - **Passes when:** the regression test fails on the old code and passes on the fix
+  > accepted: 2026-12-20 before Expected 7 Received 1, after pass; 442 nearby card tests pass
 - **Fails if:** <previously green test or adjacent behavior breaks>
 
 ## 🛠️ Checklist

@@ -3,7 +3,7 @@ id: 137
 title: Lorcana: Under the Sea "in any order" never lets the card's owner order the cards put on the bottom (CR 7.2.3)
 type: bug
 version: 0.4.0
-status: planned
+status: done
 created: 2026-12-19
 foundIn: 126
 ---
@@ -22,10 +22,15 @@ foundIn: 126
 
 ## ✅ Acceptance
 - **Passes when:** the repro steps above no longer reproduce the symptom
+  > accepted: 2026-12-20 the owner orders the cards; deck bottom matches the chosen order
 - **Passes when:** the regression test fails on the old code and passes on the fix
+  > accepted: 2026-12-20 before 2 fail, after 41 pass across Under the Sea + other bottom-of-deck cards
 - **Fails if:** other bottom-of-deck effects change order.
 
 ## 🛠️ Checklist
-- [ ] Step 1: Write a reproduction test
-- [ ] Step 2: Apply the fix
-- [ ] Step 3: Verify suite is green
+- [x] Step 1: Write a reproduction test
+  > evidence: new a-first/b-first order tests: before Expected length 1 Received 0; ink/app e78a97b75 (2026-12-20)
+- [x] Step 2: Apply the fix
+  > evidence: composed-effect-resolver: "all" targets prompt when orderBy is owner (CR 7.2.3); Under the Sea 004/009 orderBy owner; parallel executor lane (own worktree + fivem checkout); verifier (sonnet) CONFIRMED (reverting the hunk fails 4 tests; bot resolves P2 prompt) (2026-12-20)
+- [x] Step 3: Verify suite is green
+  > evidence: fivem at ink/app 05a599c4b (batch: 169,170,137,161,165,174): engine 1678 pass / 1 fail (baseline); cards 11570 pass / 7 fail (generate-legacy-card-map, baseline); check-types types/engine/cards 0 errors. App note: Under the Sea now gives the opponent an ordering prompt; outcome logs on the resolving move. (2026-12-20)
