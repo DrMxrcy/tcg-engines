@@ -52,7 +52,7 @@ export const sourceOfTheVine: ItemCard = {
       },
       effect: {
         type: "or",
-        chooser: "OPPONENT",
+        chooser: "CURRENT_TURN",
         optionLabels: ["Pay 1 {I}", "Source of the Vine's controller gains 1 lore"],
         options: [
           {

@@ -31,6 +31,7 @@ import {
   hasNoLegalDamageMovePair,
   normalizeSelectedTargets,
   resolveCandidateTargets,
+  resolveCurrentTurnPlayerId,
   normalizeTargetDescriptor,
   resolveEffectTargets,
   resolveSelectedPlayerIds,
@@ -314,6 +315,11 @@ function resolveChoiceChooserId(
           getCombinedSelectionInput(resolutionInput),
         )?.[0] ?? cardPlayed.playerId
       );
+    }
+
+    // "their player" of a questing character: only the active player quests.
+    if (effect.chooser === "CURRENT_TURN") {
+      return resolveCurrentTurnPlayerId(ctx) ?? cardPlayed.playerId;
     }
 
     if (effect.chooser === "CARD_OWNER") {

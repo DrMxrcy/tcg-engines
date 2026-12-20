@@ -65,7 +65,7 @@ export const hadesLookingForADealIconic: CharacterCard = {
             },
             {
               type: "choice",
-              chooser: "OPPONENT",
+              chooser: "CARD_OWNER",
               optionLabels: ["put that character on the bottom of their deck", "you draw 2 cards"],
               options: [
                 {
