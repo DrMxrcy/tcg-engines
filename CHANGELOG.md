@@ -12,7 +12,7 @@ _Plus behind-the-scenes performance and reliability work._
 
 _Plus behind-the-scenes performance and reliability work._
 
-## v0.5.0 — (in progress)
+## v0.5.0 — 2026-12-20
 
 _Plus behind-the-scenes performance and reliability work._
 
