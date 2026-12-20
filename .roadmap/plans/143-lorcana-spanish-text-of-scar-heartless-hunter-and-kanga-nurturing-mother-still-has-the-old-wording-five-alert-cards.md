@@ -3,7 +3,7 @@ id: 143
 title: Lorcana: Spanish text of Scar - Heartless Hunter and Kanga - Nurturing Mother still has the old wording; five Alert cards keep missingTests: true
 type: bug
 version: 0.4.0
-status: planned
+status: done
 created: 2026-12-19
 ---
 
@@ -21,10 +21,15 @@ created: 2026-12-19
 
 ## ✅ Acceptance
 - **Passes when:** the repro steps above no longer reproduce the symptom
+  > accepted: 2026-12-20 Scar 127 + promo p2-014 Spanish title DIENTES Y AMBICIONES and text, Kanga "elige otro personaje tuyo", Alert missingTests removed, input data/canonical/CSV English updated. Spanish wording written from the English (no official Spanish source)
 - **Passes when:** the regression test fails on the old code and passes on the fix
+  > accepted: 2026-12-20 8 fails before (DIENTES DESNUDOS title, Kanga without "otro", 5 Alert missingTests flags); pass after on fivem
 - **Fails if:** card behaviour changes.
 
 ## 🛠️ Checklist
-- [ ] Step 1: Write a reproduction test
-- [ ] Step 2: Apply the fix
-- [ ] Step 3: Verify suite is green
+- [x] Step 1: Write a reproduction test
+  > evidence: 8 fails before (DIENTES DESNUDOS title, Kanga without "otro", 5 Alert missingTests flags); ink/app 603293d04 (2026-12-20)
+- [x] Step 2: Apply the fix
+  > evidence: Scar 127 + promo p2-014 Spanish title DIENTES Y AMBICIONES and text, Kanga "elige otro personaje tuyo", Alert missingTests removed, input data/canonical/CSV English updated. Spanish wording written from the English (no official Spanish source); ink/app 603293d04 (2026-12-20)
+- [x] Step 3: Verify suite is green
+  > evidence: fivem at ink/app 603293d04 (135+138+140+143 together): engine 1676 pass / 1 fail (baseline); cards 11563 pass / 7 fail (generate-legacy-card-map x7, baseline); lorcana-cards check-types 0 errors. Parallel executor lane in its own worktree; parent spot review of the diff (self-review, no independent verifier) (2026-12-20)
