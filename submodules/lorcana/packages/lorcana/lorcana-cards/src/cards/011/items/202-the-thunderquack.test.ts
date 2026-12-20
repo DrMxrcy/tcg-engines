@@ -186,6 +186,64 @@ describe("The Thunderquack", () => {
         (diabloStoneServant.strength ?? 0) + 2,
       );
     });
+
+    it("the automated planner proposes no challenge against a defender protected by granted Villain", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          play: [theThunderquack, { card: thunderquackAttacker, isDrying: false }],
+        },
+        {
+          play: [
+            { card: diabloStoneServant, exerted: true },
+            { card: thunderquackDefender, exerted: true },
+            // A location is not a character, so it stays challengeable and keeps the move available.
+            theFrozenVineMonstrousPlant,
+          ],
+        },
+      );
+
+      const defenderId = testEngine.asPlayerTwo().getCard(thunderquackDefender).id;
+      const result = testEngine.asPlayerOne().enumerateAutomatedActions();
+      const challengeDefenders = result.candidates
+        .filter((candidate) => candidate.family === "challenge")
+        .map((candidate) => (candidate as { defenderId?: string }).defenderId);
+      // The planner filters the defender itself; the challenge move never has to reject it.
+      const rejectedChallengeDefenders = result.diagnostics
+        .filter(
+          (diagnostic) =>
+            diagnostic.kind === "validation-reject" && diagnostic.family === "challenge",
+        )
+        .map(
+          (diagnostic) =>
+            (diagnostic as { candidate?: { defenderId?: string } }).candidate?.defenderId,
+        );
+
+      expect(challengeDefenders).not.toContain(defenderId);
+      expect(rejectedChallengeDefenders).not.toContain(defenderId);
+    });
+
+    it("without The Thunderquack, the automated planner proposes the challenge", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          play: [{ card: thunderquackAttacker, isDrying: false }],
+        },
+        {
+          play: [
+            { card: diabloStoneServant, exerted: true },
+            { card: thunderquackDefender, exerted: true },
+          ],
+        },
+      );
+
+      const defenderId = testEngine.asPlayerTwo().getCard(thunderquackDefender).id;
+      const challengeDefenders = testEngine
+        .asPlayerOne()
+        .enumerateAutomatedActions()
+        .candidates.filter((candidate) => candidate.family === "challenge")
+        .map((candidate) => (candidate as { defenderId?: string }).defenderId);
+
+      expect(challengeDefenders).toContain(defenderId);
+    });
   });
 
   describe("LAY OF THE LAND - {E} If a character was banished in a challenge this turn, gain 1 lore", () => {
