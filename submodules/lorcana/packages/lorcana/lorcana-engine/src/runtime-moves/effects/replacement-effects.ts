@@ -746,6 +746,11 @@ export function registerReplacementEffect(
   const { startsAtTurn, expiresAtTurn } = resolveEffectWindow(currentTurn, duration, {
     currentPlayerId: cardPlayed.playerId,
     targetOwnerId: getCardOwnerId(ctx, targetId),
+    controllerId: cardPlayed.playerId,
+    turnPlayerId: resolveTurnOwnerId(ctx.framework.state, ctx.G),
+    // Inside for-each-opponent the seats are narrowed; windows count real seats.
+    playerIds:
+      resolutionInput.eventSnapshot?.opponentIterationPlayerIds ?? ctx.framework.state.playerIds,
   });
 
   const replacementEffects = ensureReplacementEffectsState(ctx);
