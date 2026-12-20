@@ -962,33 +962,6 @@ function mergeRoleWeights(...weights: Array<RoleWeightMap | undefined>): RoleWei
   return merged;
 }
 
-function normalizeCardTextEntries(text: LorcanaCardDefinition["text"]): string[] {
-  if (!text) {
-    return [];
-  }
-
-  if (typeof text === "string") {
-    return [text];
-  }
-
-  return text.flatMap((entry) =>
-    [entry.title, entry.description].filter((value): value is string => typeof value === "string"),
-  );
-}
-
-function definitionTextIncludes(definition: LorcanaCardDefinition, phrase: string): boolean {
-  const normalizedPhrase = phrase.toLowerCase();
-  const textEntries = normalizeCardTextEntries(definition.text);
-  const abilityEntries =
-    definition.abilities?.flatMap((ability) =>
-      [ability.name, ability.text].filter((value): value is string => typeof value === "string"),
-    ) ?? [];
-
-  return [...textEntries, ...abilityEntries].some((entry) =>
-    entry.toLowerCase().includes(normalizedPhrase),
-  );
-}
-
 function inspectEffectSummary(node: EffectInspectionNode, summary: EffectSummary): void {
   switch (node.type) {
     case "additional-inkwell":
@@ -1085,6 +1058,19 @@ function getDefinitionEffectSummary(definition: LorcanaCardDefinition): EffectSu
   return summary;
 }
 
+/**
+ * The card has the keyword as one of its own abilities (printed or written
+ * into its definition), not merely in its text: a card that grants Evasive to
+ * other characters does not have it.
+ */
+function hasPrintedKeyword(definition: LorcanaCardDefinition, keyword: string): boolean {
+  return (definition.abilities ?? []).some(
+    (ability) =>
+      (ability as { type?: string }).type === "keyword" &&
+      (ability as { keyword?: string }).keyword === keyword,
+  );
+}
+
 function resolveBaseRoles(definition: LorcanaCardDefinition): AutomatedActionDeckRoleTag[] {
   const roles = new Set<AutomatedActionDeckRoleTag>();
   const effectSummary = getDefinitionEffectSummary(definition);
@@ -1106,7 +1092,7 @@ function resolveBaseRoles(definition: LorcanaCardDefinition): AutomatedActionDec
     roles.add("mustAnswerThreat");
   }
 
-  if (definitionTextIncludes(definition, "evasive")) {
+  if (hasPrintedKeyword(definition, "Evasive")) {
     roles.add("evasiveThreat");
     roles.add("mustAnswerThreat");
   }
@@ -1146,6 +1132,17 @@ function resolveBaseRoles(definition: LorcanaCardDefinition): AutomatedActionDec
   }
 
   return [...roles].sort();
+}
+
+/**
+ * The role tags the deck-aware bot gives a card definition (its base roles
+ * plus the per-card overrides), sorted. Read-only: the same list the bot's
+ * deck profiles use.
+ */
+export function getAutomatedActionCardRoles(
+  definition: LorcanaCardDefinition,
+): readonly AutomatedActionDeckRoleTag[] {
+  return buildRoleList(definition);
 }
 
 function buildRoleList(definition: LorcanaCardDefinition): AutomatedActionDeckRoleTag[] {
