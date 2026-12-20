@@ -1514,7 +1514,13 @@ function getEligibleZoneCardsForPlayCardEffect(
       return false;
     }
     const definition = args.ctx.cards.getDefinition(cardId) as
-      | { actionSubtype?: string; cost?: number; cardType?: string; classifications?: string[] }
+      | {
+          actionSubtype?: string;
+          cost?: number;
+          cardType?: string;
+          classifications?: string[];
+          name?: string;
+        }
       | undefined;
     if (!definition) {
       return false;
@@ -1598,6 +1604,17 @@ function getEligibleZoneCardsForPlayCardEffect(
       ) {
         return false;
       }
+      if (filterRecord.sameNameAsChosenCard === true) {
+        const chosenCardId = args.resolutionInput.eventSnapshot?.chosenCardId as
+          | CardInstanceId
+          | undefined;
+        const chosenName = chosenCardId
+          ? (args.ctx.cards.getDefinition(chosenCardId) as { name?: string } | undefined)?.name
+          : undefined;
+        if (!chosenName || definition.name !== chosenName) {
+          return false;
+        }
+      }
       if (filterRecord.inEventSnapshotCardsUnder === true) {
         const cardsUnderIds = args.resolutionInput.eventSnapshot?.cardsUnderIdsBeforeBanish;
         if (!Array.isArray(cardsUnderIds) || !cardsUnderIds.includes(cardId)) {
@@ -1660,6 +1677,49 @@ function getEligibleZoneCardsForPlayCardEffect(
   });
 }
 
+/**
+ * "Same name as the chosen card" leaves a real choice only when the matching
+ * cards differ in full name (name + version): copies of one full name are the
+ * same card (CR 5.2.6, 5.3.6.1), so auto-selecting any of them is equivalent.
+ */
+function hasSeveralSameNameAsChosenCardCandidates(
+  args: ResolutionSelectionBuildArgs,
+  effectRecord: Record<string, unknown>,
+): boolean {
+  const filter = effectRecord.filter;
+  if (
+    !filter ||
+    typeof filter !== "object" ||
+    Array.isArray(filter) ||
+    (filter as Record<string, unknown>).sameNameAsChosenCard !== true
+  ) {
+    return false;
+  }
+  // Only zones the picker can offer; other sources (deck, under-self) keep auto-selecting.
+  const from = effectRecord.from;
+  if (
+    from !== undefined &&
+    from !== "hand" &&
+    from !== "discard" &&
+    from !== "inkwell" &&
+    !Array.isArray(from)
+  ) {
+    return false;
+  }
+  const candidates = getPlayableSourceZones(from).flatMap((zone) =>
+    getEligibleZoneCardsForPlayCardEffect(args, effectRecord as PlayCardEffectRecord, zone),
+  );
+  const fullNames = new Set(
+    candidates.map((cardId) => {
+      const definition = args.ctx.cards.getDefinition(cardId) as
+        | { name?: string; version?: string }
+        | undefined;
+      return `${definition?.name ?? ""} - ${definition?.version ?? ""}`;
+    }),
+  );
+  return fullNames.size > 1;
+}
+
 function buildPlayCardSelectionContext(
   args: ResolutionSelectionBuildArgs,
   effectRecord: Record<string, unknown>,
@@ -1680,8 +1740,14 @@ function buildPlayCardSelectionContext(
   const isContextDependent = isContextDependentPlayCardFilter(effectRecord.filter);
 
   // If the effect is name-restricted (filter.name / sameNameAsChosenCard),
-  // the card to play is unambiguous — let the engine auto-select.
-  if (isNameRestrictedPlayCard(effectRecord)) {
+  // the card to play is usually unambiguous — let the engine auto-select.
+  // "Same name as the chosen card" still needs a picker when two cards with
+  // different full names share that name (Hades - Double Dealer): the player
+  // chooses which.
+  if (
+    isNameRestrictedPlayCard(effectRecord) &&
+    !hasSeveralSameNameAsChosenCardCandidates(args, effectRecord)
+  ) {
     return undefined;
   }
 

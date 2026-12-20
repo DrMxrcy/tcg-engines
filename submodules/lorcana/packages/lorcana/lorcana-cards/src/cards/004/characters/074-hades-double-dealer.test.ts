@@ -11,7 +11,15 @@ const mickeyBraveLittleTailor = createMockCharacter({
 const mickeyMouseTrueFriend = createMockCharacter({
   id: "hades-double-dealer-mickey-mouse-true-friend",
   name: "Mickey Mouse",
+  version: "True Friend",
   cost: 3,
+});
+
+const mickeyMouseSteamboatPilot = createMockCharacter({
+  id: "hades-double-dealer-mickey-mouse-steamboat-pilot",
+  name: "Mickey Mouse",
+  version: "Steamboat Pilot",
+  cost: 5,
 });
 
 const madamMimFox = createMockCharacter({
@@ -44,6 +52,78 @@ describe("Hades - Double Dealer", () => {
       expect(testEngine.asPlayerOne().getCardZone(mickeyMouseTrueFriend)).toBe("play");
       expect(testEngine.asPlayerOne().getCardZone(madamMimFox)).toBe("hand");
       expect(testEngine.asPlayerOne().isExerted(hadesDoubleDealer)).toBe(true);
+    });
+
+    it("lets you choose which same-name character to play when your hand holds two different ones", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+        play: [hadesDoubleDealer, mickeyBraveLittleTailor],
+        hand: [mickeyMouseTrueFriend, mickeyMouseSteamboatPilot, madamMimFox],
+      });
+      const trueFriendId = testEngine.findCardInstanceId(
+        mickeyMouseTrueFriend,
+        "hand",
+        "player_one",
+      );
+      const steamboatPilotId = testEngine.findCardInstanceId(
+        mickeyMouseSteamboatPilot,
+        "hand",
+        "player_one",
+      );
+
+      expect(
+        testEngine.asPlayerOne().activateAbility(hadesDoubleDealer, {
+          ability: "HERE'S THE TRADE-OFF",
+          costs: {
+            banishCharacters: [
+              testEngine.findCardInstanceId(mickeyBraveLittleTailor, "play", "player_one"),
+            ],
+          },
+        }),
+      ).toBeSuccessfulCommand();
+
+      // Neither Mickey Mouse is played automatically: the player picks one.
+      expect(testEngine.asPlayerOne().getCardZone(mickeyMouseTrueFriend)).toBe("hand");
+      expect(testEngine.asPlayerOne().getCardZone(mickeyMouseSteamboatPilot)).toBe("hand");
+
+      const [pendingEffect] = testEngine.asPlayerOne().getPendingEffects();
+      expect(pendingEffect?.selectionContext?.kind).toBe("target-selection");
+      if (pendingEffect?.selectionContext?.kind !== "target-selection") {
+        throw new Error("expected a target-selection picker");
+      }
+      expect([...pendingEffect.selectionContext.cardCandidateIds].sort()).toEqual(
+        [trueFriendId, steamboatPilotId].sort(),
+      );
+
+      expect(
+        testEngine.asPlayerOne().resolvePendingByCard(hadesDoubleDealer, {
+          targets: [steamboatPilotId],
+        }),
+      ).toBeSuccessfulCommand();
+
+      expect(testEngine.asPlayerOne().getCardZone(mickeyMouseSteamboatPilot)).toBe("play");
+      expect(testEngine.asPlayerOne().getCardZone(mickeyMouseTrueFriend)).toBe("hand");
+      expect(testEngine.asPlayerOne().getCardZone(madamMimFox)).toBe("hand");
+    });
+
+    it("still plays the only same-name character without a picker", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+        play: [hadesDoubleDealer, mickeyBraveLittleTailor],
+        hand: [mickeyMouseTrueFriend, madamMimFox],
+      });
+
+      expect(
+        testEngine.asPlayerOne().activateAbility(hadesDoubleDealer, {
+          ability: "HERE'S THE TRADE-OFF",
+          costs: {
+            banishCharacters: [
+              testEngine.findCardInstanceId(mickeyBraveLittleTailor, "play", "player_one"),
+            ],
+          },
+        }),
+      ).toBeSuccessfulCommand();
+
+      expect(testEngine.asPlayerOne().getCardZone(mickeyMouseTrueFriend)).toBe("play");
+      expect(testEngine.asPlayerOne().getCardZone(madamMimFox)).toBe("hand");
     });
 
     it("does not let you banish Hades himself as the character cost", () => {
