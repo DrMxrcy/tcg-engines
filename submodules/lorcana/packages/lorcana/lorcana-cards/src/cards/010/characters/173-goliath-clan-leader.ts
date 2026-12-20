@@ -110,40 +110,45 @@ export const goliathClanLeader: CharacterCard = {
         timing: "at",
       },
       effect: {
-        type: "conditional",
-        condition: {
-          type: "resource-count",
-          what: "cards-in-hand",
-          controller: "opponent",
-          comparison: "greater-than",
-          value: 2,
-        },
-        then: {
-          type: "discard",
-          chosen: true,
-          amount: {
-            type: "difference",
-            left: {
-              type: "cards-in-hand",
-              controller: "opponent",
-            },
-            right: 2,
-          },
-          target: "OPPONENT",
-        },
-        else: {
+        type: "for-each-opponent",
+        effect: {
           type: "conditional",
           condition: {
             type: "resource-count",
+            opponents: "active",
             what: "cards-in-hand",
             controller: "opponent",
-            comparison: "less-than",
+            comparison: "greater-than",
             value: 2,
           },
           then: {
-            type: "draw-until-hand-size",
-            size: 2,
+            type: "discard",
+            chosen: true,
+            amount: {
+              type: "difference",
+              left: {
+                type: "cards-in-hand",
+                controller: "opponent",
+              },
+              right: 2,
+            },
             target: "OPPONENT",
+          },
+          else: {
+            type: "conditional",
+            condition: {
+              type: "resource-count",
+              opponents: "active",
+              what: "cards-in-hand",
+              controller: "opponent",
+              comparison: "less-than",
+              value: 2,
+            },
+            then: {
+              type: "draw-until-hand-size",
+              size: 2,
+              target: "OPPONENT",
+            },
           },
         },
       },

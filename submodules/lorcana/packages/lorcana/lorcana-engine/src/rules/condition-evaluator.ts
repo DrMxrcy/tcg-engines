@@ -327,31 +327,45 @@ function getOpponentsInGame(ctx: ConditionEvaluationContext): PlayerId[] {
  * checked once per opponent, scoped to that opponent the same way
  * `for-each-opponent` scopes its effect, so "opponent" values, owners and
  * selectors in it all mean that one opponent. With one opponent this is the
- * same as checking the condition once.
+ * same as checking the condition once. "active" checks it only for the
+ * opponent whose turn it is ("at the end of each opponent's turn, if they
+ * ..."), and is false during the controller's own turn.
  */
 function evaluateForOpponents(
   condition: Condition,
-  quantifier: "any" | "each",
+  quantifier: OpponentQuantifier,
   ctx: ConditionEvaluationContext,
 ): boolean {
   const opponents = getOpponentsInGame(ctx);
+  const holdsFor = (opponentId: PlayerId) =>
+    ctx.framework.state.playerIds.length <= 2
+      ? evaluateCondition(condition, ctx)
+      : evaluateCondition(condition, {
+          ...ctx,
+          framework: {
+            ...ctx.framework,
+            state: { ...ctx.framework.state, playerIds: [ctx.playerId, opponentId] },
+          },
+        });
+  if (quantifier === "active") {
+    const turnPlayerId = resolveTurnOwnerId(ctx.framework.state, ctx.G);
+    return turnPlayerId !== undefined && opponents.includes(turnPlayerId)
+      ? holdsFor(turnPlayerId)
+      : false;
+  }
   if (ctx.framework.state.playerIds.length <= 2 || opponents.length === 0) {
     return evaluateCondition(condition, ctx);
   }
-  const holdsFor = (opponentId: PlayerId) =>
-    evaluateCondition(condition, {
-      ...ctx,
-      framework: {
-        ...ctx.framework,
-        state: { ...ctx.framework.state, playerIds: [ctx.playerId, opponentId] },
-      },
-    });
   return quantifier === "each" ? opponents.every(holdsFor) : opponents.some(holdsFor);
 }
 
-function getOpponentQuantifier(condition: Condition): "any" | "each" | undefined {
+type OpponentQuantifier = "any" | "each" | "active";
+
+function getOpponentQuantifier(condition: Condition): OpponentQuantifier | undefined {
   const quantifier = (condition as { opponents?: unknown }).opponents;
-  return quantifier === "any" || quantifier === "each" ? quantifier : undefined;
+  return quantifier === "any" || quantifier === "each" || quantifier === "active"
+    ? quantifier
+    : undefined;
 }
 
 function countCardsInZoneForScope(

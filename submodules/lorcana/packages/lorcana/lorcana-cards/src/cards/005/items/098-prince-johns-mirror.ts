@@ -68,20 +68,32 @@ export const princeJohnsMirror: ItemCard = {
         type: "resource-count",
         value: 3,
         what: "cards-in-hand",
+        opponents: "active",
       },
       effect: {
-        type: "discard",
-        amount: {
-          type: "difference",
-          left: {
-            type: "cards-in-hand",
-            controller: "opponent",
-          },
-          right: 3,
+        type: "for-each-opponent",
+        condition: {
+          comparison: "greater-than",
+          controller: "opponent",
+          type: "resource-count",
+          value: 3,
+          what: "cards-in-hand",
+          opponents: "active",
         },
-        target: "OPPONENT",
-        chosen: true,
-        from: "hand",
+        effect: {
+          type: "discard",
+          amount: {
+            type: "difference",
+            left: {
+              type: "cards-in-hand",
+              controller: "opponent",
+            },
+            right: 3,
+          },
+          target: "OPPONENT",
+          chosen: true,
+          from: "hand",
+        },
       },
       trigger: {
         event: "end-turn",
