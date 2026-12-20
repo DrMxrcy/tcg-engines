@@ -1,0 +1,18 @@
+.roadmap/config.json
+  h_d6b80c4f15405d 1464
+.roadmap/plans/150-lorcana-server-adapter-n-seats-forwarded-match-rules-and-n-player-clocks-changes-what-the-app-imports-needs-owner-ok.md
+  h_d6b80c4f15405d 6,25,31-32,38-41
+ROADMAP.md
+  h_d6b80c4f15405d 46,54
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "bf932383e96bc9d005d05d825fbe22e0e98a0925",
+  "prompts": {},
+  "humans": {
+    "h_d6b80c4f15405d": {
+      "author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
