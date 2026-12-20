@@ -1,0 +1,38 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/strategy/families/challenge.ts
+  s_9c509ad8502305::t_16281758cb792f 11
+  s_9c509ad8502305::t_e21bea864a6dfc 88-91
+  s_9c509ad8502305::t_cb91a8e548ff9f 178
+  s_9c509ad8502305::t_0a913529a4ce8c 181
+  s_9c509ad8502305::t_e33341cc4ca3b5 172
+  s_9c509ad8502305::t_b0aa4d4af851ab 138
+  s_9c509ad8502305::t_2b6a997a321cc4 119-120
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-game/project-board.ts
+  s_9c509ad8502305::t_2f8163dc680f2d 45-46
+  s_9c509ad8502305::t_6b92f6d9efd2fe 828-830,833
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-game/project-board.test.ts
+  s_9c509ad8502305::t_e1fff84b306b10 492-512
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/automated-actions.test.ts
+  s_9c509ad8502305::t_fd3f7e62cbcc0b 2614-2661
+submodules/lorcana/packages/lorcana/lorcana-engine/src/types/projected-board.ts
+  s_9c509ad8502305::t_b0d07cd6112724 85-89
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/strategy/common.ts
+  s_9c509ad8502305::t_b2e0f981f110b9 135
+  s_9c509ad8502305::t_556188a8554cb8 1
+  s_9c509ad8502305::t_0c9cccb94fd5e5 68-79
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b32401731e07e5d845d4109e85376d8a7f8b66cc",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
