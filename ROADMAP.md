@@ -26,7 +26,7 @@
 
 ### [x] v0.3.0 — 100% · 25 items · shipped 2026-12-19 ([history](CHANGELOG.internal.md))
 
-### [ ] v0.4.0 — 94%
+### [ ] v0.4.0 — 97%
 - [x] **#117 Lorcana: game telemetry records lore and ink after each own turn and the turn lore reaches 20** `feature` — 100% ([plan](.roadmap/plans/117-lorcana-game-telemetry-records-lore-and-ink-after-each-own-turn-and-the-turn-lore-reaches-20.md))
 - [x] **#118 Lorcana: game telemetry records which card removed which (banish, challenge, forced discard)** `feature` — 100% ([plan](.roadmap/plans/118-lorcana-game-telemetry-records-which-card-removed-which-banish-challenge-forced-discard.md))
 - [x] **#119 Lorcana: optional mulligan callback for headless games, and export the opening plan** `feature` — 100% ([plan](.roadmap/plans/119-lorcana-optional-mulligan-callback-for-headless-games-and-export-the-opening-plan.md))
@@ -64,7 +64,7 @@
 - [x] **#179 Lorcana: static-effect registry Pass 1 stat and count logic does not see classifications granted by Pass 1.9 (Hades - King of Olympus misses Villains from The Thunderquack)** `bug` — 100% ([plan](.roadmap/plans/179-lorcana-static-effect-registry-pass-1-stat-and-count-logic-does-not-see-classifications-granted-by-pass-1-9-hades-king.md))
 - [x] **#180 Lorcana: "whenever you play a damaged or exerted character" observers miss a character that enters with lethal damage and is banished before triggers are processed** `bug` — 100% ([plan](.roadmap/plans/180-lorcana-whenever-you-play-a-damaged-or-exerted-character-observers-miss-a-character-that-enters-with-lethal-damage-and.md))
 - [x] **#181 Lorcana: play-card effects restricted by filter.name (e.g. Widow Tweed, "named Tod") auto-pick when two different versions of that name are playable** `bug` — 100% ([plan](.roadmap/plans/181-lorcana-play-card-effects-restricted-by-filter-name-e-g-widow-tweed-named-tod-auto-pick-when-two-different-versions-of.md))
-- [ ] **#182 Lorcana: self play triggers with an exerted or damaged condition read live state after a lethal entrant is banished (Merida - Wisp Conjurer FOCUSED ENERGY)** `bug` — 0% ([plan](.roadmap/plans/182-lorcana-self-play-triggers-with-an-exerted-or-damaged-condition-read-live-state-after-a-lethal-entrant-is-banished.md))
+- [x] **#182 Lorcana: self play triggers with an exerted or damaged condition read live state after a lethal entrant is banished (Merida - Wisp Conjurer FOCUSED ENERGY)** `bug` — 100% ([plan](.roadmap/plans/182-lorcana-self-play-triggers-with-an-exerted-or-damaged-condition-read-live-state-after-a-lethal-entrant-is-banished.md))
 
 ### [ ] v0.5.0 — 4%
 - [ ] **#131 Lorcana: an EACH_OPPONENT any-number discard never prompts the second opponent in a 3-player game** `bug` — 0% ([plan](.roadmap/plans/131-lorcana-an-each-opponent-any-number-discard-never-prompts-the-second-opponent-in-a-3-player-game.md))
