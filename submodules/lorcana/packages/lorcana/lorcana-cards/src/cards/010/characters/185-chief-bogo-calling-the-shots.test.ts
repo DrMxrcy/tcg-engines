@@ -2,6 +2,7 @@ import { describe, expect, it } from "bun:test";
 import { LorcanaMultiplayerTestEngine, createMockCharacter } from "@tcg/lorcana-engine/testing";
 import { chiefBogoCallingTheShots } from "./185-chief-bogo-calling-the-shots";
 import { flashRecordsSpecialist } from "./014-flash-records-specialist";
+import { judyHoppsLeadDetective } from "./150-judy-hopps-lead-detective";
 
 const sturdyDefender = createMockCharacter({
   id: "chief-bogo-sturdy-defender",
@@ -95,6 +96,33 @@ describe("Chief Bogo - Calling the Shots", () => {
       });
 
       expect(testEngine.asPlayerOne().getCardStrength(ally)).toBe(ally.strength);
+    });
+
+    it("makes your other characters Detectives for other static abilities", () => {
+      // Judy Hopps - Lead Detective: during your turn, your Detective characters gain Alert and Resist +2.
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          play: [chiefBogoCallingTheShots, judyHoppsLeadDetective, { card: ally, isDrying: false }],
+          deck: 2,
+        },
+        { play: [{ card: sturdyDefender, exerted: true }], deck: 2 },
+      );
+
+      expect(testEngine.asPlayerOne().hasKeyword(ally, "Alert")).toBe(true);
+      expect(testEngine.asPlayerOne().getKeywordValue(ally, "Resist")).toBe(2);
+      expect(testEngine.asPlayerOne().challenge(ally, sturdyDefender)).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerOne().getDamage(ally)).toBe(1);
+    });
+
+    it("without Chief Bogo, other static abilities do not see your characters as Detectives", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        { play: [judyHoppsLeadDetective, { card: ally, isDrying: false }], deck: 2 },
+        { play: [{ card: sturdyDefender, exerted: true }], deck: 2 },
+      );
+
+      expect(testEngine.asPlayerOne().hasKeyword(ally, "Resist")).toBe(false);
+      expect(testEngine.asPlayerOne().challenge(ally, sturdyDefender)).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerOne().getDamage(ally)).toBe(3);
     });
 
     it("does not make opposing characters Detectives", () => {
