@@ -87,3 +87,47 @@ describe("LorcanaServerEngine.forfeit with a losing seat", () => {
     expect(engine.getGameEndResult()?.winnerId).toBe("p2");
   });
 });
+
+describe("LorcanaServerEngine.forfeit rejects an invalid losing seat", () => {
+  // The running chess clock settles on any command, rejected or not, so the
+  // snapshot leaves out ctx.time: the game state and its version must not move.
+  function snapshot(engine: LorcanaServerEngine) {
+    const { G, ctx } = engine.getState() as MatchState;
+    const { time: _time, ...rest } = ctx as unknown as Record<string, unknown>;
+    return { stateID: engine.getStateID(), G: JSON.stringify(G), ctx: JSON.stringify(rest) };
+  }
+
+  it("rejects a loser who is also the winner", async () => {
+    const engine = await createEngine(["p1", "p2", "p3"]);
+    const before = snapshot(engine);
+    expect(engine.forfeit("p2", "loss-on-time", CONTEXT, { loserId: "p2" }).success).toBe(false);
+    expect(snapshot(engine)).toEqual(before);
+    expect(engine.hasGameEnded()).toBe(false);
+  });
+
+  it("rejects a loser who is not seated", async () => {
+    const engine = await createEngine(["p1", "p2", "p3"]);
+    const before = snapshot(engine);
+    expect(engine.forfeit("p2", "loss-on-time", CONTEXT, { loserId: "p9" }).success).toBe(false);
+    expect(snapshot(engine)).toEqual(before);
+    expect(engine.hasGameEnded()).toBe(false);
+  });
+
+  it("rejects a loser who already left the game", async () => {
+    const engine = await createEngine(["p1", "p2", "p3", "p4"]);
+    expect(engine.forfeit("p2", "loss-on-time", CONTEXT, { loserId: "p1" }).success).toBe(true);
+    const before = snapshot(engine);
+    expect(engine.forfeit("p3", "disconnect", CONTEXT, { loserId: "p1" }).success).toBe(false);
+    expect(snapshot(engine)).toEqual(before);
+    expect(removedPlayers(engine)).toEqual(["p1"]);
+  });
+
+  it("rejects a winner who already left the game", async () => {
+    const engine = await createEngine(["p1", "p2", "p3", "p4"]);
+    expect(engine.forfeit("p2", "loss-on-time", CONTEXT, { loserId: "p1" }).success).toBe(true);
+    const before = snapshot(engine);
+    expect(engine.forfeit("p1", "disconnect", CONTEXT, { loserId: "p3" }).success).toBe(false);
+    expect(snapshot(engine)).toEqual(before);
+    expect(removedPlayers(engine)).toEqual(["p1"]);
+  });
+});
