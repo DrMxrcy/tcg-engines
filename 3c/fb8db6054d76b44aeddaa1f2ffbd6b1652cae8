@@ -1,0 +1,18 @@
+.roadmap/config.json
+  h_d6b80c4f15405d 3,1302-1304
+CHANGELOG.md
+  h_d6b80c4f15405d 11,13
+ROADMAP.md
+  h_d6b80c4f15405d 12,26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3cfb8db6054d76b44aeddaa1f2ffbd6b1652cae8",
+  "prompts": {},
+  "humans": {
+    "h_d6b80c4f15405d": {
+      "author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
