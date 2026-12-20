@@ -77,6 +77,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 - Lorcana: challenge damage redirected to Beast - Selfless Protector uses Beast's Resist instead of the original defender's
 - (pending) Lorcana: static-effect registry Pass 1 stat and count logic does not see classifications granted by Pass 1.9 (Hades - King of Olympus misses Villains from The Thunderquack)
 - (pending) Lorcana: "whenever you play a damaged or exerted character" observers miss a character that enters with lethal damage and is banished before triggers are processed
+- Lorcana: play-card effects restricted by filter.name (e.g. Widow Tweed, "named Tod") auto-pick when two different versions of that name are playable
 
 ### ⚡ Improved
 - Each official card clarification in LorcanaJSON is checked against the engine; mismatches become bugs.
