@@ -26,7 +26,9 @@ describe("Petrify", () => {
         { play: [opposing], deck: 2 },
       );
 
-      testEngine.asPlayerOne().playCard(petrify, { targets: [mine] });
+      expect(
+        testEngine.asPlayerOne().playCard(petrify, { targets: [mine] }),
+      ).not.toBeSuccessfulCommand();
       expect(testEngine.asPlayerOne().isExerted(mine)).toBe(false);
     });
   });

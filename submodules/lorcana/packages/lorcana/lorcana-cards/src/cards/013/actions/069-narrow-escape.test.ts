@@ -79,9 +79,26 @@ describe("Narrow Escape", () => {
         { play: [expensiveCharacter], deck: 2 },
       );
 
-      testEngine.asPlayerOne().playCard(narrowEscape, { targets: [expensiveCharacter] });
+      expect(
+        testEngine.asPlayerOne().playCard(narrowEscape, { targets: [expensiveCharacter] }),
+      ).not.toBeSuccessfulCommand();
 
       expect(testEngine.asPlayerTwo().getCardZone(expensiveCharacter)).toBe("play");
+    });
+
+    it("cannot choose a third card", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        { hand: [narrowEscape], inkwell: narrowEscape.cost, deck: 2 },
+        { play: [cheapCharacter, cheapItem, cheapLocation], deck: 2 },
+      );
+
+      expect(
+        testEngine.asPlayerOne().playCard(narrowEscape, {
+          targets: [cheapCharacter, cheapItem, cheapLocation],
+        }),
+      ).not.toBeSuccessfulCommand();
+
+      expect(testEngine.asPlayerTwo()).toHaveZoneCounts({ play: 3, hand: 0 });
     });
   });
 });

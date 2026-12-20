@@ -93,6 +93,51 @@ describe("Vine Entrance - Ominous Passageway", () => {
       expect(testEngine.asPlayerTwo().getDamage(target)).toBe(1);
     });
 
+    it("triggers again on a later turn", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          play: [
+            vineEntranceOminousPassageway,
+            { card: floodbornOne, isDrying: false },
+            { card: floodbornTwo, isDrying: false },
+          ],
+          inkwell: 2,
+          deck: 2,
+        },
+        { play: [target], deck: 2 },
+      );
+
+      expect(
+        testEngine
+          .asPlayerOne()
+          .moveCharacterToLocation(floodbornOne, vineEntranceOminousPassageway),
+      ).toBeSuccessfulCommand();
+      expect(
+        testEngine.asPlayerOne().resolvePendingByCard(vineEntranceOminousPassageway, {
+          resolveOptional: true,
+          targets: [target],
+        }),
+      ).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerTwo().getDamage(target)).toBe(1);
+
+      expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerTwo().passTurn()).toBeSuccessfulCommand();
+
+      expect(
+        testEngine
+          .asPlayerOne()
+          .moveCharacterToLocation(floodbornTwo, vineEntranceOminousPassageway),
+      ).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerOne().getBagCount()).toBe(1);
+      expect(
+        testEngine.asPlayerOne().resolvePendingByCard(vineEntranceOminousPassageway, {
+          resolveOptional: true,
+          targets: [target],
+        }),
+      ).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerTwo().getDamage(target)).toBe(2);
+    });
+
     it("does not trigger when a non-Floodborn character moves here", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
         {

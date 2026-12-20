@@ -57,10 +57,12 @@ describe("Aladdin - Doing His Part", () => {
       );
 
       expect(testEngine.asPlayerOne().playCard(aladdinDoingHisPart)).toBeSuccessfulCommand();
-      testEngine.asPlayerOne().resolvePendingByCard(aladdinDoingHisPart, {
-        resolveOptional: true,
-        targets: [opposingItem],
-      });
+      expect(
+        testEngine.asPlayerOne().resolvePendingByCard(aladdinDoingHisPart, {
+          resolveOptional: true,
+          targets: [opposingItem],
+        }),
+      ).not.toBeSuccessfulCommand();
 
       expect(testEngine.asPlayerTwo().getCardZone(opposingItem)).toBe("play");
     });

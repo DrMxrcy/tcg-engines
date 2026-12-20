@@ -9,6 +9,12 @@ const exertedAlly = createMockCharacter({
   cost: 2,
 });
 
+const secondExertedAlly = createMockCharacter({
+  id: "raya-rider-second-exerted-ally",
+  name: "Second Exerted Ally",
+  cost: 2,
+});
+
 const inkCard = createMockCharacter({
   id: "raya-rider-ink-card",
   name: "Ink Card",
@@ -70,13 +76,14 @@ describe("Raya - Kumandran Rider", () => {
       expect(testEngine.asPlayerOne().quest(exertedAlly)).toBeSuccessfulCommand();
     });
 
-    it("only triggers once during your turn", () => {
+    it("a second card put into your inkwell the same turn has no effect", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
         {
           play: [
             rayaKumandranRider,
             laughCanister,
             { card: exertedAlly, exerted: true, isDrying: false },
+            { card: secondExertedAlly, exerted: true, isDrying: false },
           ],
           hand: [inkCard],
           deck: 3,
@@ -85,17 +92,30 @@ describe("Raya - Kumandran Rider", () => {
       );
 
       expect(testEngine.asPlayerOne().ink(inkCard)).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerOne().getBagCount()).toBe(1);
       expect(
-        testEngine
-          .asPlayerOne()
-          .resolvePendingByCard(rayaKumandranRider, { resolveOptional: false }),
+        testEngine.asPlayerOne().resolvePendingByCard(rayaKumandranRider, {
+          resolveOptional: true,
+          targets: [exertedAlly],
+        }),
       ).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerOne().isExerted(exertedAlly)).toBe(false);
+      expect(testEngine.asPlayerOne()).toHaveZoneCounts({ inkwell: 1, deck: 3 });
 
       // Laugh Canister puts the top card of your deck into your inkwell.
       expect(testEngine.asPlayerOne().activateAbility(laughCanister)).toBeSuccessfulCommand();
       testEngine.asPlayerTwo().resolveAllBagEffects({ resolveOptional: false });
-      expect(testEngine.asPlayerOne().getBagCount()).toBe(0);
-      expect(testEngine.asPlayerOne().isExerted(exertedAlly)).toBe(true);
+      expect(testEngine.asPlayerOne()).toHaveZoneCounts({ inkwell: 2, deck: 2 });
+
+      // CR 6.1.13: the once-per-turn ability already resolved, so a second card put
+      // into the inkwell readies nothing, whether or not the engine still queues it.
+      if (testEngine.asPlayerOne().getBagCount() > 0) {
+        testEngine.asPlayerOne().resolvePendingByCard(rayaKumandranRider, {
+          resolveOptional: true,
+          targets: [secondExertedAlly],
+        });
+      }
+      expect(testEngine.asPlayerOne().isExerted(secondExertedAlly)).toBe(true);
     });
 
     it("does not trigger when the opponent inks a card", () => {

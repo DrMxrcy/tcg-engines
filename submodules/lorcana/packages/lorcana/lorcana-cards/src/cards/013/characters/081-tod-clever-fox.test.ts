@@ -19,17 +19,14 @@ describe("Tod - Clever Fox", () => {
       });
 
       expect(testEngine.asPlayerOne().playCard(todCleverFox)).toBeSuccessfulCommand();
-      if (testEngine.asPlayerOne().getBagCount() > 0) {
-        expect(testEngine.asPlayerOne().resolveOnlyBag()).toBeSuccessfulCommand();
-      }
+      // The draw resolves at once; only the discard choice stays pending.
+      expect(testEngine.asPlayerOne().getBagCount()).toBe(0);
       expect(testEngine.asPlayerOne()).toHaveZoneCounts({ hand: 2, deck: 0 });
 
       expect(
-        testEngine
-          .asPlayerOne()
-          .resolveNextPending({
-            targets: [testEngine.findCardInstanceId(drawOne, "hand", PLAYER_ONE)],
-          }),
+        testEngine.asPlayerOne().resolveNextPending({
+          targets: [testEngine.findCardInstanceId(drawOne, "hand", PLAYER_ONE)],
+        }),
       ).toBeSuccessfulCommand();
 
       expect(testEngine.asPlayerOne().getCardZone(drawOne)).toBe("discard");
