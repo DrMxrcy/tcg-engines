@@ -3,7 +3,7 @@ id: 139
 title: Lorcana: a classification gained from a static ability is ignored by other static abilities (Chief Bogo - Calling the Shots DEPUTIZE + Judy Hopps - Lead Detective)
 type: bug
 version: 0.4.0
-status: planned
+status: done
 created: 2026-12-19
 ---
 
@@ -21,10 +21,15 @@ created: 2026-12-19
 
 ## ✅ Acceptance
 - **Passes when:** the repro steps above no longer reproduce the symptom
+  > accepted: 2026-12-20 Bogo+Judy ally has Alert and Resist 2 (1 damage); Thunderquack+exerted Diablo blocks the challenge; planner proposes none
 - **Passes when:** the regression test fails on the old code and passes on the fix
+  > accepted: 2026-12-20 tests fail on 05a599c4b engine, pass after (verifier rerun)
 - **Fails if:** FEAT-90 cache equivalence breaks; static fuzz differs outside classification cases. High risk: shared static layer.
 
 ## 🛠️ Checklist
-- [ ] Step 1: Write a reproduction test
-- [ ] Step 2: Apply the fix
-- [ ] Step 3: Verify suite is green
+- [x] Step 1: Write a reproduction test
+  > evidence: Bogo/Judy test before: Expected true Received false (6 pass 1 fail); Thunderquack/Diablo before 11 pass 1 fail; planner validation-reject before; ink/app e349da910 (2026-12-20)
+- [x] Step 2: Apply the fix
+  > evidence: Pass 1.9 classification grants before the keyword pass; 2b restriction getters; challenge-rules and planner use withGrantedClassifications (new additive export); lane executor; verifier (sonnet) PARTIAL -> fixed -> second pass PARTIAL (low only: BUG-177 filed); reverting the engine fails all new tests; LORCANA_STATIC_REGISTRY_VERIFY=1 suites clean; strategy fuzz 16 games identical before/after (md5 5659661e) (2026-12-20)
+- [x] Step 3: Verify suite is green
+  > evidence: fivem at ink/app f4939124f (batch: 139,167,171): engine 1678 pass / 1 fail (baseline); cards 11581 pass / 7 fail (generate-legacy-card-map, baseline); check-types types/engine/cards 0 errors (2026-12-20)

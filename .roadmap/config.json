@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "0.4.0",
-  "nextId": 177,
+  "nextId": 178,
   "items": [
     {
       "id": 1,
@@ -1591,6 +1591,14 @@
       "type": "bug",
       "version": "0.4.0",
       "file": "plans/176-lorcana-the-caster-can-skip-the-owner-s-ordering-prompt-for-under-the-sea-by-passing-a-full-ordering-when-playing-the.md"
+    },
+    {
+      "id": 177,
+      "slug": "lorcana-classifications-granted-by-activated-or-temporary-effects-detective-s-badge-magical-hunny-staff-are-not-seen-by",
+      "title": "Lorcana: classifications granted by activated or temporary effects (Detective's Badge, Magical Hunny Staff) are not seen by static abilities that filter on a classification",
+      "type": "bug",
+      "version": "0.4.0",
+      "file": "plans/177-lorcana-classifications-granted-by-activated-or-temporary-effects-detective-s-badge-magical-hunny-staff-are-not-seen-by.md"
     }
   ],
   "settings": {
@@ -1598,7 +1606,7 @@
     "gitTagOnRelease": false,
     "requireAcceptance": true
   },
-  "last_seen_sha": "97d41fe0e6a56fb895214992505d1ac60ed32074",
+  "last_seen_sha": "fac72bdcbc183038852a7768ebbbeb9cad819497",
   "versionDates": {
     "0.1.1": "2026-12-12",
     "0.1.0": "2026-12-12",
