@@ -1,0 +1,30 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/003/characters/220-mickey-mouse-trumpeter-enchanted.ts
+  s_9c509ad8502305::t_a3bf6cf51702d0 53
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/003/characters/182-mickey-mouse-trumpeter.test.ts
+  s_9c509ad8502305::t_eda52af9f823a1 2-6,166,170,175,199
+  s_9c509ad8502305::t_c6813c81509ee9 177-190,192-198
+  s_9c509ad8502305::t_2cedbb9168c4e7 154
+  s_9c509ad8502305::t_5e82cb01a9a4b5 176
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/009/characters/172-mickey-mouse-trumpeter.ts
+  s_9c509ad8502305::t_5c08d97089da21 52
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/009/characters/172-mickey-mouse-trumpeter.test.ts
+  s_9c509ad8502305::t_dc80b07b9b57e2 79
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/003/characters/182-mickey-mouse-trumpeter.ts
+  s_9c509ad8502305::t_98f1e5081cb077 52
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "888ecff34e0d6581ea6ebde1027ac86105c3c251",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
