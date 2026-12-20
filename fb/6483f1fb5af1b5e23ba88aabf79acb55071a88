@@ -1,0 +1,20 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/chosen-opponent-three-player.test.ts
+  s_9c509ad8502305::t_bd8c97cf5a0d8a 518-522,524-545
+  s_9c509ad8502305::t_f05768e02ffde7 523
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "fb6483f1fb5af1b5e23ba88aabf79acb55071a88",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
