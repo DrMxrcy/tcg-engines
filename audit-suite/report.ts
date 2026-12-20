@@ -1,9 +1,10 @@
 // CHORE-38 audit-suite report. Run with bun (see run.sh).
 //   bun report.ts repro <junit.xml> <known-failures.json>   exit 1 on REGRESSION
 //   bun report.ts fuzz <out-dir> <baseline.jsonl>            exit 1 on a new hard issue
+//   bun report.ts seats <out-dir>                            multi-seat games (FUZZ_SEATS 3|4): exit 1 unless every game has a winner and no hard issue
 //   bun report.ts reduce <games-*.jsonl ...>                 print the reduced baseline lines
 //   bun report.ts known <junit.xml> <item-map.json>          print a known-failures.json for the current failures
-import { readFileSync, readdirSync } from "node:fs";
+import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 
 type Case = { key: string; failed: boolean };
 
@@ -117,9 +118,36 @@ function fuzz(dir: string, baselinePath: string): number {
   return hard ? 1 : 0;
 }
 
+/**
+ * Multi-seat fuzz (CHORE-148). No baseline: the gate is absolute. Every game must end with a winner,
+ * with no action limit, no stall and no hard issue. A stall is a game with no legal progress: the
+ * repeated-state guard fired, or the bot fell back to conceding. One line per game goes to summary.txt.
+ */
+function seats(dir: string): number {
+  const recs = readdirSync(dir).filter((f) => /^games-.*\.jsonl$/.test(f)).flatMap((f) => readJsonl(`${dir}/${f}`)).sort((a, b) => a.seed - b.seed);
+  const stall = (r: any) => r.end === "repeated-state" || r.end === "concede";
+  const row = (r: any) => {
+    const kinds = [...new Set<string>((r.issues ?? []).map(issueKind))].sort();
+    return `seed ${r.seed} seats ${r.seats ?? "?"} end ${r.end} winner ${r.winner ?? "-"} turns ${r.turns} actions ${r.actions} action-limit ${r.end === "action-limit" ? "yes" : "no"} stall ${stall(r) ? "yes" : "no"} removed ${(r.removed ?? []).join("|") || "-"} issues ${kinds.join(",") || "-"}`;
+  };
+  writeFileSync(`${dir}/summary.txt`, recs.map(row).join("\n") + "\n");
+  const kinds: Record<string, number> = {};
+  for (const r of recs) for (const k of new Set<string>((r.issues ?? []).map(issueKind))) kinds[k] = (kinds[k] ?? 0) + 1;
+  const hardGames = recs.filter((r) => (r.issues ?? []).some((i: any) => HARD.has(issueKind(i))));
+  const noWinner = recs.filter((r) => !r.winner || r.end !== "winner");
+  const seatSet = [...new Set(recs.map((r) => r.seats))].join(",");
+  console.log(`fuzz-seats: ${recs.length} games, seats ${seatSet}: winner ${recs.filter((r) => r.end === "winner" && r.winner).length}, action-limit ${recs.filter((r) => r.end === "action-limit").length}, stalls ${recs.filter(stall).length}, turn-limit ${recs.filter((r) => r.end === "turn-limit").length}, crash ${recs.filter((r) => r.end === "crash").length}, games with a hard issue ${hardGames.length}`);
+  console.log("issues:   " + JSON.stringify(kinds));
+  const bad = [...new Set([...noWinner, ...hardGames])].sort((a, b) => a.seed - b.seed);
+  if (bad.length) console.log("\n" + bad.map(row).join("\n"));
+  console.log(bad.length ? `\nGATE: FAIL (${bad.length} games without a winner or with a hard issue)` : "\nGATE: PASS (every game has a winner, no hard issue)");
+  return bad.length ? 1 : 0;
+}
+
 const [mode, ...args] = process.argv.slice(2);
 if (mode === "repro") process.exit(repro(args[0]!, args[1]!));
 if (mode === "fuzz") process.exit(fuzz(args[0]!, args[1]!));
+if (mode === "seats") process.exit(seats(args[0]!));
 if (mode === "reduce") { for (const p of args) for (const r of readJsonl(p)) console.log(JSON.stringify(reduce(r))); process.exit(0); }
 if (mode === "known") {
   const map: { byFile: Record<string, string>; byDescribe: Record<string, string> } = JSON.parse(readFileSync(args[1]!, "utf8"));
@@ -136,5 +164,5 @@ if (mode === "known") {
   console.log(JSON.stringify({ knownFailures: out, unmapped }, null, 2));
   process.exit(0);
 }
-console.error("usage: report.ts repro|fuzz|reduce|known ...");
+console.error("usage: report.ts repro|fuzz|seats|reduce|known ...");
 process.exit(2);

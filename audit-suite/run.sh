@@ -2,6 +2,7 @@
 # Lorcana audit regression suite (roadmap CHORE-38). See README.md.
 #   run.sh repro <pin-checkout>                         repro tests vs known-failures.json
 #   run.sh fuzz  <pin-checkout> [START] [COUNT] [SHARDS]  seeded bot games vs the fuzz baseline
+#   FUZZ_SEATS=3|4 run.sh fuzz ...                         3- or 4-seat bot games; gate: every game has a winner, no hard issue
 # The pin checkout needs its pnpm install done (node_modules) and bun at $TOOLS inside the container.
 set -euo pipefail
 SUITE="$(cd "$(dirname "$0")" && pwd)"
@@ -36,18 +37,23 @@ case "$MODE" in
     exit "${PIPESTATUS[0]}"
     ;;
   fuzz)
-    START="${3:-2000}"; COUNT="${4:-1200}"; SHARDS="${5:-4}"
+    START="${3:-2000}"; COUNT="${4:-1200}"; SHARDS="${5:-4}"; SEATS="${FUZZ_SEATS:-2}"
+    case "$SEATS" in 2) SEATS_ENV="" ;; 3|4) SEATS_ENV="FUZZ_SEATS=$SEATS " ;; *) echo "FUZZ_SEATS must be 2, 3 or 4" >&2; exit 2 ;; esac
     cp "$SUITE/harness/fuzz.test.ts" "$SIM_FILE"
     PER=$(( (COUNT + SHARDS - 1) / SHARDS ))
     pids=()
     for ((i = 0; i < SHARDS; i++)); do
       S=$(( START + i * PER )); N=$(( PER < START + COUNT - S ? PER : START + COUNT - S ))
       (( N > 0 )) || continue
-      in_docker 1 lorcana-simulator "FUZZ_START=$S FUZZ_COUNT=$N FUZZ_OUT=$OUT bun test --timeout 0 src/testing/ai-strategy/zz-audit-suite-fuzz.test.ts > $OUT/shard-$S.log 2>&1" &
+      in_docker 1 lorcana-simulator "${SEATS_ENV}FUZZ_START=$S FUZZ_COUNT=$N FUZZ_OUT=$OUT bun test --timeout 0 src/testing/ai-strategy/zz-audit-suite-fuzz.test.ts > $OUT/shard-$S.log 2>&1" &
       pids+=($!)
     done
     for p in "${pids[@]}"; do wait "$p" || true; done
-    in_docker 1 lorcana-simulator "bun /suite/report.ts fuzz $OUT /suite/baseline/fuzz-78dab91a0.jsonl" | tee "$OUT_HOST/report.txt"
+    if [[ "$SEATS" == 2 ]]; then
+      in_docker 1 lorcana-simulator "bun /suite/report.ts fuzz $OUT /suite/baseline/fuzz-78dab91a0.jsonl" | tee "$OUT_HOST/report.txt"
+    else
+      in_docker 1 lorcana-simulator "bun /suite/report.ts seats $OUT" | tee "$OUT_HOST/report.txt"
+    fi
     exit "${PIPESTATUS[0]}"
     ;;
   *) echo "unknown mode $MODE" >&2; exit 2 ;;
