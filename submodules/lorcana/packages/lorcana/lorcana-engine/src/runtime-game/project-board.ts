@@ -1077,6 +1077,7 @@ export function projectLorcanaBoardView(
     matchID: state.ctx.matchID,
     stateID: state.ctx._stateID,
     playerOrder: [...state.ctx.playerIds],
+    ...(state.G.removedPlayers?.length ? { removedPlayers: [...state.G.removedPlayers] } : {}),
     turnPlayer: resolveTurnPlayer(state),
     priorityPlayer: (resolvePriorityPlayer(state.ctx.priority) as PlayerId | undefined) ?? null,
     turnNumber: state.ctx.status.turn ?? 0,

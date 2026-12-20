@@ -134,6 +134,8 @@ export type LorcanaProjectedBoardView = {
   matchID: string;
   stateID: number;
   playerOrder: PlayerId[];
+  /** Players who left a multiplayer game (CR 9.2.3). Absent while nobody has. */
+  removedPlayers?: PlayerId[];
   turnPlayer: PlayerId | null;
   priorityPlayer: PlayerId | null;
   turnNumber: number;

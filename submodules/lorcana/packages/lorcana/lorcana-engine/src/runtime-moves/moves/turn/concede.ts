@@ -3,6 +3,8 @@
 
 import type { PlayerId, RuntimeValidationResult } from "#core";
 import { createLorcanaLogProjection, type LorcanaMoveDefinition } from "../../../types";
+import { isPlayerRemovedFromGame } from "../../state/player-removal";
+import { loseAndLeaveGame } from "./leave-game";
 
 /**
  * Concede the game
@@ -14,7 +16,10 @@ export const concede: LorcanaMoveDefinition<"concede"> = {
     const { playerId } = ctx.args;
 
     const players = Object.keys(ctx.G.lore) as PlayerId[];
-    if (!players.includes(playerId as PlayerId)) {
+    if (
+      !players.includes(playerId as PlayerId) ||
+      isPlayerRemovedFromGame(ctx.G, playerId as PlayerId)
+    ) {
       return { valid: false, error: "Invalid player", errorCode: "INVALID_PLAYER" };
     }
 
@@ -34,14 +39,9 @@ export const concede: LorcanaMoveDefinition<"concede"> = {
       ),
     );
 
-    // Determine winner (other player)
-    const players = Object.keys(ctx.G.lore) as PlayerId[];
-    const winner = players.find((p) => p !== playerId);
-
-    ctx.framework.events.endGame({
-      winner,
-      reason: `${playerId} conceded`,
-    });
+    // CR 2.3.3.4: conceding loses. Two players: the other one wins. More:
+    // the conceding player leaves and the game goes on (CR 9.2.3, 1.8.1.3).
+    loseAndLeaveGame(ctx, playerId as PlayerId, `${playerId} conceded`);
   },
 
   available: () => true,
