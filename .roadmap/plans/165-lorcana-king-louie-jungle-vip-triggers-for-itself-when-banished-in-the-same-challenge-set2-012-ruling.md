@@ -12,24 +12,26 @@ created: 2026-12-19
 
 ## 🔍 Symptom & Reproduction
 - **Observed:** Ruling: King Louie banished in the same challenge does not trigger LAY IT ON THE LINE. Engine still queues it (bag count 1). Skipped test: 002/characters/012-king-louie-jungle-vip.test.ts:40 (found in CHORE-121)
-- **Expected:**
-- **Repro steps:**
+- **Expected:** King Louie banished in the same challenge cannot remove damage to survive (set2-012 clarification); per CR 7.4.3 his trigger may still be queued.
+- **Repro steps:** King Louie challenges and both characters are banished at the same time.
 
 ## 🩺 Root Cause
-- **Culprit:**
-- **Why:**
+- **Culprit:** none (not a bug): the engine follows CR 7.4.3
+- **Why:** the CHORE-121 test asserted the clarification's reasoning (no trigger) instead of its outcome; CR 7.4.3 supersedes the reasoning
 
 ## ✅ Acceptance
 - **Passes when:** the repro steps above no longer reproduce the symptom
   > accepted: 2026-12-20 not a bug: CR 7.4.3; the practical answer (he cannot heal to survive) holds and is asserted
 - **Passes when:** the regression test fails on the old code and passes on the fix
   > failed: 2026-12-20 not applicable: test-only fix, the rewritten test passes on old and new code (ruling recorded)
-- **Fails if:** <previously green test or adjacent behavior breaks>
+- **Fails if:** the rewritten test shows King Louie leaving the discard
 
 ## 🛠️ Checklist
-- [ ] Step 1: Write a reproduction test
+- [x] Step 1: Write a reproduction test
+  > evidence: probe: LAY IT ON THE LINE is queued and King Louie stays in discard; ink/app bb20f5780 (2026-12-20)
 - [ ] Step 2: Apply the fix
 - [x] Step 3: Verify suite is green
+  > evidence: fivem at ink/app 05a599c4b (batch: 169,170,137,161,165,174): engine 1678 pass / 1 fail (baseline); cards 11570 pass / 7 fail (generate-legacy-card-map, baseline); check-types types/engine/cards 0 errors. Closed as not-a-bug per the 2026-12-20 CR 7.4.3 ruling; acceptance 2 not applicable (test-only). (2026-12-20)
   > evidence: fivem at ink/app 05a599c4b (batch: 169,170,137,161,165,174): engine 1678 pass / 1 fail (baseline); cards 11570 pass / 7 fail (generate-legacy-card-map, baseline); check-types types/engine/cards 0 errors. Closed as not-a-bug per the 2026-12-20 ruling. · forced past empty template (Root Cause, Acceptance) (2026-12-20)
 
 ## ⚖️ Rulings
