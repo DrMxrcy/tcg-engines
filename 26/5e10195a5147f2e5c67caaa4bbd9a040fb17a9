@@ -1,0 +1,22 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/006/characters/146-heihei-not-so-tricky-chicken-three-player.test.ts
+  s_9c509ad8502305::t_469f60003fac76 1-47
+  s_9c509ad8502305::t_55c1a701f880b2 48-51
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/001/characters/081-jasper-common-crook-three-player.test.ts
+  s_9c509ad8502305::t_5b6c929ca384d6 1-50
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "265e10195a5147f2e5c67caaa4bbd9a040fb17a9",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
