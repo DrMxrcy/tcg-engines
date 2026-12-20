@@ -3,8 +3,9 @@ id: 128
 title: Bot: information-set MCTS with determinization as an optional stronger policy for headless games and hints
 type: feature
 version: 0.4.0
-status: active
+status: done
 created: 2026-12-19
+follow_ups: 183
 ---
 
 # Plan 128: Bot: information-set MCTS with determinization as an optional stronger policy for headless games and hints
@@ -47,7 +48,7 @@ created: 2026-12-19
   > evidence: FastRolloutPolicy {kind:"ismcts"} handled in LorcanaServer.fastRollout; index.ts exports chooseIsmctsMove + Ismcts* types + FastRolloutIsmctsPolicy (additive); fivem: ismcts-policy + fast-rollout + mulligan + headless-match 38 pass / 0 fail; check-types 0 errors; vp fmt/lint clean; executor (opus) implemented, verifier (sonnet) PARTIAL -> 5 fixes, mutation checks fail as expected; ink/app adc57a656 (2026-12-20)
 - [x] Step 5: Paired-seed gauntlet against greedy at two budgets; record the results in a note -> target: .roadmap/notes/
   > evidence: gauntlet 120 games (3 matchups x 8 paired seeds, both seats, budgets 2 and 8): ISMCTS 21/48 (44%, Wilson 31-58%) at it=2, 23/48 (48%, 34-62%) at it=8; median wall 20 s / 78 s per game vs 1.1 s greedy; notes/2026-12-20-feat-128-ismcts-gauntlet.md (2026-12-20)
-- [ ] Step 6: Suites against the baseline; hand the SHA to the app -> target: test box
+- ↪ Moved to follow-up #183 (v0.7.0): Step 6: Suites against the baseline; hand the SHA to the app -> target: test box
 
 ## 📚 Sources
 - App handoff 2 (2026-12-19): /Users/jp/Desktop/Dev/handoff-2026-12-12-v115/ai-audit-2026-12-19/engine-handoff-2.md, ask 1.

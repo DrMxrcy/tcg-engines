@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "0.4.0",
-  "nextId": 183,
+  "nextId": 185,
   "items": [
     {
       "id": 1,
@@ -1169,7 +1169,10 @@
       "title": "Bot: information-set MCTS with determinization as an optional stronger policy for headless games and hints",
       "type": "feature",
       "version": "0.4.0",
-      "file": "plans/128-bot-information-set-mcts-with-determinization-as-an-optional-stronger-policy-for-headless-games-and-hints.md"
+      "file": "plans/128-bot-information-set-mcts-with-determinization-as-an-optional-stronger-policy-for-headless-games-and-hints.md",
+      "followUps": [
+        183
+      ]
     },
     {
       "id": 130,
@@ -1179,7 +1182,10 @@
       "version": "0.4.0",
       "file": "plans/130-lorcana-verify-the-most-played-current-format-cards-with-unverified-abilities-top-25-then-next-25-in-play-rate-order.md",
       "note": "App handoff 2 ask 3. Input: the app's ranked list (pending). Per card verdict: verified / inconclusive / no model; every fix ships with a card test.",
-      "audience": "internal"
+      "audience": "internal",
+      "followUps": [
+        184
+      ]
     },
     {
       "id": 131,
@@ -1639,6 +1645,24 @@
       "type": "bug",
       "version": "0.4.0",
       "file": "plans/182-lorcana-self-play-triggers-with-an-exerted-or-damaged-condition-read-live-state-after-a-lethal-entrant-is-banished.md"
+    },
+    {
+      "id": 183,
+      "slug": "follow-up-bot-information-set-mcts-with-determinization-as-an-optional-stronger-policy-for-headless-games-and-hints",
+      "title": "Follow-up: Bot: information-set MCTS with determinization as an optional stronger policy for headless games and hints \u2014 remaining steps",
+      "type": "feature",
+      "version": "0.7.0",
+      "file": "plans/183-follow-up-bot-information-set-mcts-with-determinization-as-an-optional-stronger-policy-for-headless-games-and-hints.md",
+      "followUpOf": 128
+    },
+    {
+      "id": 184,
+      "slug": "follow-up-lorcana-verify-the-most-played-current-format-cards-with-unverified-abilities-top-25-then-next-25-in-play",
+      "title": "Follow-up: Lorcana: verify the most-played current-format cards with unverified abilities, top 25 then next 25, in play-rate order \u2014 remaining steps",
+      "type": "chore",
+      "version": "0.7.0",
+      "file": "plans/184-follow-up-lorcana-verify-the-most-played-current-format-cards-with-unverified-abilities-top-25-then-next-25-in-play.md",
+      "followUpOf": 130
     }
   ],
   "settings": {
@@ -1653,7 +1677,8 @@
     "0.1.3": "2026-12-18",
     "0.1.2": "2026-12-18",
     "0.2.0": "2026-12-19",
-    "0.3.0": "2026-12-19"
+    "0.3.0": "2026-12-19",
+    "0.4.0": "2026-12-20"
   },
   "releaseNotes": {
     "0.3.0": "A big round of rules accuracy for Lorcana games. Several cards now match their printed text exactly, multi-player effects resolve in the right order, revealed cards stay hidden once they move, and the computer opponent no longer gets stuck shuffling characters between locations. Saved games now reload exactly as they were, the Hyperia City ban list and set rules are in place, and two new promo cards are playable. Thanks for playing!"

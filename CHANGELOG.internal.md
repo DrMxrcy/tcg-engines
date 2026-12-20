@@ -7,6 +7,14 @@ _Full work log — every item, including internal/dev work. The curated public c
 ### ⚡ Improved
 - (pending) Follow-up: Track upstream intake of #236, #237 and #238 so the app can return its pin to an upstream commit — remaining steps
 
+## v0.7.0 — (in progress)
+
+### ✨ New
+- (pending) Follow-up: Bot: information-set MCTS with determinization as an optional stronger policy for headless games and hints — remaining steps
+
+### ⚡ Improved
+- (pending) Follow-up: Lorcana: verify the most-played current-format cards with unverified abilities, top 25 then next 25, in play-rate order — remaining steps
+
 ## v0.6.0 — (in progress)
 
 ### ✨ New
@@ -39,14 +47,14 @@ _Full work log — every item, including internal/dev work. The curated public c
 ### ⚡ Improved
 - (pending) Lorcana multiplayer: 3/4-seat bot fuzz in the gates, and a 3-player test for every corrected card
 
-## v0.4.0 — (in progress)
+## v0.4.0 — 2026-12-20
 
 ### ✨ New
 - Headless telemetry gives lore and ink per turn for each player, and the turn a player first reaches 20 lore.
 - Headless telemetry records, for each banish, challenge or forced discard, the acting card and the target, with owners.
 - Headless games accept an optional mulligan callback; the bot's opening plan per ink pair is exported.
 - The bot's per-card roles (removal, sweeper, must-answer threat, evasive threat, synergy anchor) are exported.
-- (pending) Bot: information-set MCTS with determinization as an optional stronger policy for headless games and hints
+- Bot: information-set MCTS with determinization as an optional stronger policy for headless games and hints
 
 ### 🐛 Fixed
 - Lorcana: card text glitches with correct effects (Q3Y, dzp, tI0, c7R, rjK, lTK, QI3, wWW)
@@ -82,7 +90,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 
 ### ⚡ Improved
 - Each official card clarification in LorcanaJSON is checked against the engine; mismatches become bugs.
-- (pending) App handoff 2 ask 3. Input: the app's ranked list (pending). Per card verdict: verified / inconclusive / no model; every fix ships with a card test.
+- App handoff 2 ask 3. Input: the app's ranked list (pending). Per card verdict: verified / inconclusive / no model; every fix ships with a card test.
 - Triage app handoff 3: 11 suspected card-rules bugs from another client's community reports, plus a Support-then-removal bot idea
 
 ## v0.3.0 — 2026-12-19
