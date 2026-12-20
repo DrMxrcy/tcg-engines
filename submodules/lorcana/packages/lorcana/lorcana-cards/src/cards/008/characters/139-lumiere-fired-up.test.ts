@@ -192,3 +192,15 @@ describe("Lumiere - Fired Up", () => {
     });
   });
 });
+
+describe("card text (plan 135)", () => {
+  it("matches the official English wording", () => {
+    const printed = JSON.stringify({
+      text: lumiereFiredUp.text,
+      abilities: lumiereFiredUp.abilities,
+      en: lumiereFiredUp.i18n?.en,
+    });
+    expect(printed).toContain("\"title\":\"Evasive\"}");
+    expect(printed).not.toContain("Ward");
+  });
+});

@@ -37,7 +37,7 @@ export const mingLeeProudParent: CharacterCard = {
     {
       title: "BIGGEST FAN",
       description:
-        "If you have a character named Mei Lee in play, you pay 1 {I} less to play this character.",
+        "If you have a character named Meilin Lee in play, you pay 1 {I} less to play this character.",
     },
     {
       title: "FOLLOW THE MUSIC",

@@ -46,7 +46,7 @@ export const yokaiScientificSupervillain: CharacterCard = {
     {
       title: "TECHNICAL GAIN",
       description:
-        "Whenever this character quests, draw a card for each opposing character with {S}.",
+        "Whenever this character quests, draw a card for each opposing character with 0 {S}.",
     },
   ],
   classifications: ["Floodborn", "Villain", "Inventor"],

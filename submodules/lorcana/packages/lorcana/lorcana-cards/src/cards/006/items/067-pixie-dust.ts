@@ -33,7 +33,7 @@ export const pixieDust: ItemCard = {
     {
       title: "FAITH AND TRUST",
       description:
-        "{E}, {2} {I} — Chosen character gains Challenger +2 and Evasive until the start of your next turn. (While challenging, they get +2 {1}. Only characters with Evasive can challenge them.)",
+        "{E}, {2} {I} — Chosen character gains Challenger +2 and Evasive until the start of your next turn. (While challenging, they get +2 {S}. Only characters with Evasive can challenge them.)",
     },
   ],
   abilities: [

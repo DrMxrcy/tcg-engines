@@ -7,6 +7,7 @@ import {
   createMockCharacter,
 } from "@tcg/lorcana-engine/testing";
 import { theLeviathanGuardianOfAtlantis } from "./125-the-leviathan-guardian-of-atlantis";
+import { theLeviathanGuardianOfAtlantisEnchanted } from "./233-the-leviathan-guardian-of-atlantis-enchanted";
 
 const discardFodderA = createMockCharacter({
   id: "leviathan-discard-fodder-a",
@@ -280,5 +281,33 @@ describe("The Leviathan - Guardian of Atlantis", () => {
       // Sanity: confirm The Leviathan's printed classifications include "Monster".
       expect(theLeviathanGuardianOfAtlantis.classifications).toContain("Monster");
     });
+  });
+});
+
+describe("card text (plan 135)", () => {
+  it("matches the official English wording", () => {
+    const printed = JSON.stringify({
+      text: theLeviathanGuardianOfAtlantis.text,
+      abilities: theLeviathanGuardianOfAtlantis.abilities,
+      en: theLeviathanGuardianOfAtlantis.i18n?.en,
+    });
+    expect(printed).toContain("IT'S A MACHINE!");
+    expect(printed).toContain("total {S} 10 or less");
+    expect(printed).not.toContain("total cost 10");
+    expect(printed).not.toContain("\"IT'S\"");
+  });
+});
+
+describe("enchanted card text (plan 135)", () => {
+  it("matches the official English wording", () => {
+    const printed = JSON.stringify({
+      text: theLeviathanGuardianOfAtlantisEnchanted.text,
+      abilities: theLeviathanGuardianOfAtlantisEnchanted.abilities,
+      en: theLeviathanGuardianOfAtlantisEnchanted.i18n?.en,
+    });
+    expect(printed).toContain("IT'S A MACHINE!");
+    expect(printed).toContain("total {S} 10 or less");
+    expect(printed).not.toContain("total cost 10");
+    expect(printed).not.toContain("\"IT'S\"");
   });
 });

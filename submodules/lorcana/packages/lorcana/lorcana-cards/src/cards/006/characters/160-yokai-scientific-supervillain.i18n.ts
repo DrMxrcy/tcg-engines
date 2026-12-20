@@ -15,7 +15,7 @@ export const yokaiScientificSupervillainI18n: Record<Languages, I18nProperties> 
       {
         title: "TECHNICAL GAIN",
         description:
-          "Whenever this character quests, draw a card for each opposing character with {S}.",
+          "Whenever this character quests, draw a card for each opposing character with 0 {S}.",
       },
     ],
   },

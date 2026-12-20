@@ -12,7 +12,7 @@ const targetCharacter = createMockCharacter({
 });
 
 describe("Gazelle - Angel with Horns", () => {
-  describe("YOU ARE A REALLY HOT DANCER", () => {
+  describe("YOU CAN REALLY MOVE", () => {
     it("grants Evasive to chosen character when played", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
         play: [targetCharacter],
@@ -88,5 +88,18 @@ describe("Gazelle - Angel with Horns: Evasive lasts through the opponent's turn"
 
     expect(game.asPlayerTwo().passTurn()).toBeSuccessfulCommand();
     expect(game.hasKeyword(targetCharacter, "Evasive")).toBe(false);
+  });
+});
+
+describe("card text (plan 135)", () => {
+  it("matches the official English wording", () => {
+    const printed = JSON.stringify({
+      text: gazelleAngelWithHorns.text,
+      abilities: gazelleAngelWithHorns.abilities,
+      en: gazelleAngelWithHorns.i18n?.en,
+    });
+    expect(printed).toContain("YOU CAN REALLY MOVE");
+    expect(printed).not.toContain("HOT DANCER");
+    expect(printed).not.toContain("\"YOU ARE\"");
   });
 });

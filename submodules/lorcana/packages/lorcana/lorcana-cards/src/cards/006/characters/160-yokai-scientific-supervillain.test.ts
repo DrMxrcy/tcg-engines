@@ -69,3 +69,15 @@ describe("Yokai - Scientific Supervillain", () => {
     });
   });
 });
+
+describe("card text (plan 135)", () => {
+  it("matches the official English wording", () => {
+    const printed = JSON.stringify({
+      text: yokaiScientificSupervillain.text,
+      abilities: yokaiScientificSupervillain.abilities,
+      en: yokaiScientificSupervillain.i18n?.en,
+    });
+    expect(printed).toContain("opposing character with 0 {S}.");
+    expect(printed).not.toContain("character with {S}");
+  });
+});

@@ -71,3 +71,15 @@ describe("Thumper - Young Bunny", () => {
     });
   });
 });
+
+describe("card text (plan 135)", () => {
+  it("matches the official English wording", () => {
+    const printed = JSON.stringify({
+      text: thumperYoungBunny.text,
+      abilities: thumperYoungBunny.abilities,
+      en: thumperYoungBunny.i18n?.en,
+    });
+    expect(printed).toContain("gets +3 {S} this turn.");
+    expect(printed).not.toContain("+3 this turn");
+  });
+});

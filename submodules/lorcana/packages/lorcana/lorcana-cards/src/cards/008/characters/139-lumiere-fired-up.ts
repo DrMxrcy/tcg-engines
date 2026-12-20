@@ -41,7 +41,7 @@ export const lumiereFiredUp: CharacterCard = {
       title: "Shift 3",
     },
     {
-      title: "Evasive, Ward",
+      title: "Evasive",
     },
     {
       title: "SACREBLEU!:",

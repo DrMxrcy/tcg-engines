@@ -166,3 +166,15 @@ describe("Trust In Me", () => {
     expect(testEngine.asPlayerOne().getLore(PLAYER_ONE)).toBe(0);
   });
 });
+
+describe("card text (plan 135)", () => {
+  it("matches the official English wording", () => {
+    const printed = JSON.stringify({
+      text: trustInMe.text,
+      abilities: trustInMe.abilities,
+      en: trustInMe.i18n?.en,
+    });
+    expect(printed).toContain("gets -1 {L} until");
+    expect(printed).not.toContain("-1 until");
+  });
+});

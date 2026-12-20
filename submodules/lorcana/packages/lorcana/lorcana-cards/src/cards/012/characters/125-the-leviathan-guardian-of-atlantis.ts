@@ -35,9 +35,9 @@ export const theLeviathanGuardianOfAtlantis: CharacterCard = {
   },
   text: [
     {
-      title: "IT'S",
+      title: "IT'S A MACHINE!",
       description:
-        "A MACHINE! When you play this character, if 2 or more cards were put into your discard this turn, you may banish any number of chosen opposing characters with total {S} 10 or less.",
+        "When you play this character, if 2 or more cards were put into your discard this turn, you may banish any number of chosen opposing characters with total {S} 10 or less.",
     },
   ],
   classifications: ["Dreamborn", "Monster", "Robot"],
@@ -46,7 +46,7 @@ export const theLeviathanGuardianOfAtlantis: CharacterCard = {
       id: "lYe-1",
       name: "IT'S A MACHINE!",
       type: "triggered",
-      text: "IT'S A MACHINE! When you play this character, if 2 or more cards were put into your discard this turn, you may banish any number of chosen opposing characters with total cost 10 or less.",
+      text: "IT'S A MACHINE! When you play this character, if 2 or more cards were put into your discard this turn, you may banish any number of chosen opposing characters with total {S} 10 or less.",
       trigger: {
         event: "play",
         on: "SELF",
