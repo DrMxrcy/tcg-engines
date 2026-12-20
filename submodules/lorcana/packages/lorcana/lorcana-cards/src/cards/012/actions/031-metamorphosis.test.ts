@@ -1,5 +1,10 @@
 import { describe, expect, it } from "bun:test";
-import { LorcanaMultiplayerTestEngine, createMockCharacter } from "@tcg/lorcana-engine/testing";
+import type { CharacterCard } from "@tcg/lorcana-types";
+import {
+  LorcanaMultiplayerTestEngine,
+  PLAYER_ONE,
+  createMockCharacter,
+} from "@tcg/lorcana-engine/testing";
 import { shift } from "../../../helpers/abilities/shift";
 import { mrsIncredibleCreatedByTheVine } from "../../013/characters/051-mrs-incredible-created-by-the-vine";
 import { metamorphosis } from "./031-metamorphosis";
@@ -236,5 +241,52 @@ describe("Metamorphosis", () => {
       discard: 1,
       play: 1,
     });
+  });
+  // CR 1.8.1, 4.3.3, 6.7.9: a character shifted by Metamorphosis onto a base whose
+  // damage reaches its willpower was still played; its own "when you play this
+  // character" trigger is added before the game state check banishes it (BUG-136).
+  describe("lethal Shift (BUG-136)", () => {
+    const shifterWithPlayTrigger = createMockCharacter({
+      id: "metamorphosis-lethal-shifter",
+      name: "Shiftable Hero",
+      version: "Fragile",
+      cost: 5,
+      strength: 2,
+      willpower: 3,
+      lore: 1,
+      abilities: [
+        shift(3),
+        {
+          id: "metamorphosis-lethal-shifter-play",
+          type: "triggered",
+          text: "When you play this character, gain 1 lore.",
+          trigger: { event: "play", on: "SELF", timing: "when" },
+          effect: { type: "gain-lore", amount: 1, target: "CONTROLLER" },
+        } as unknown as NonNullable<CharacterCard["abilities"]>[number],
+      ],
+    });
+
+    for (const baseDamage of [3, 0]) {
+      const lethal = baseDamage >= 3;
+      it(`${lethal ? "lethal" : "non-lethal"} inherited damage: the shifted character's own play trigger fires`, () => {
+        const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+          hand: [metamorphosis],
+          inkwell: metamorphosis.cost,
+          discard: [shifterWithPlayTrigger],
+          play: [{ card: shiftTarget, damage: baseDamage }],
+          deck: 2,
+        });
+
+        expect(
+          testEngine.asPlayerOne().playCard(metamorphosis, {
+            targets: [shifterWithPlayTrigger, shiftTarget],
+          }),
+        ).toBeSuccessfulCommand();
+        expect(testEngine.asPlayerOne().getCardZone(shifterWithPlayTrigger)).toBe(
+          lethal ? "discard" : "play",
+        );
+        expect(testEngine.getLore(PLAYER_ONE)).toBe(1);
+      });
+    }
   });
 });
