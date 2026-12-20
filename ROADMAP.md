@@ -28,9 +28,9 @@
 
 ### [x] v0.4.0 — 100% · 39 items · shipped 2026-12-20 ([history](CHANGELOG.internal.md))
 
-### [ ] v0.5.0 — 61%
+### [ ] v0.5.0 — 65%
 - [x] **#131 Lorcana: an EACH_OPPONENT any-number discard never prompts the second opponent in a 3-player game** `bug` — 100% ([plan](.roadmap/plans/131-lorcana-an-each-opponent-any-number-discard-never-prompts-the-second-opponent-in-a-3-player-game.md))
-- [ ] **#144 Lorcana multiplayer: a player who leaves (concede, deck-out, forfeit, clock) is removed and the game goes on; last player wins** `feature` — 0% ([plan](.roadmap/plans/144-lorcana-multiplayer-a-player-who-leaves-concede-deck-out-forfeit-clock-is-removed-and-the-game-goes-on-last-player-wins.md))
+- [x] **#144 Lorcana multiplayer: a player who leaves (concede, deck-out, forfeit, clock) is removed and the game goes on; last player wins** `feature` — 100% ([plan](.roadmap/plans/144-lorcana-multiplayer-a-player-who-leaves-concede-deck-out-forfeit-clock-is-removed-and-the-game-goes-on-last-player-wins.md))
 - [ ] **#145 Lorcana multiplayer: "each opponent" effects reach every opponent, and "chosen by an opponent" prompts ask each opponent** `feature` — 0% ([plan](.roadmap/plans/145-lorcana-multiplayer-each-opponent-effects-reach-every-opponent-and-chosen-by-an-opponent-prompts-ask-each-opponent.md))
 - [ ] **#146 Lorcana multiplayer: "chosen opponent" offers a real choice of opponent (about 34 cards)** `feature` — 0% ([plan](.roadmap/plans/146-lorcana-multiplayer-chosen-opponent-offers-a-real-choice-of-opponent-about-34-cards.md))
 - [ ] **#147 Lorcana multiplayer: opponent conditions and amounts (any / each / sum), "that player" and "their next turn" with N players** `feature` — 0% ([plan](.roadmap/plans/147-lorcana-multiplayer-opponent-conditions-and-amounts-any-each-sum-that-player-and-their-next-turn-with-n-players.md))
@@ -45,7 +45,9 @@
 - [x] **#190 Lorcana: filterMatchView (core/runtime/view-filter.ts, used by playerView) returns G unfiltered, including the bag, pending effects and hidden card data, for every role** `bug` — 100% ([plan](.roadmap/plans/190-lorcana-filtermatchview-core-runtime-view-filter-ts-used-by-playerview-returns-g-unfiltered-including-the-bag-pending.md))
 - [x] **#191 Lorcana: characters played through a scry "play" destination skip enters-with-damage (printed, and from other cards such as Lady Tremaine - Scornful Snob HARSH CRITIQUE)** `bug` — 100% ([plan](.roadmap/plans/191-lorcana-characters-played-through-a-scry-play-destination-skip-enters-with-damage-printed-and-from-other-cards-such-as.md))
 - [x] **#192 Lorcana: characters put into play by search-deck or return-from-discard "play" destinations skip entry damage, the lethal-damage check and the play event** `bug` — 100% ([plan](.roadmap/plans/192-lorcana-characters-put-into-play-by-search-deck-or-return-from-discard-play-destinations-skip-entry-damage-the-lethal.md))
-- [ ] **#193 Lorcana: concede trusts the playerId argument, so a player can concede on another player's behalf (wins a 2-player game; removes a player in 3-4 seats)** `bug` — 0% ([plan](.roadmap/plans/193-lorcana-concede-trusts-the-playerid-argument-so-a-player-can-concede-on-another-player-s-behalf-wins-a-2-player-game.md))
+- [x] **#193 Lorcana: concede trusts the playerId argument, so a player can concede on another player's behalf (wins a 2-player game; removes a player in 3-4 seats)** `bug` — 100% ([plan](.roadmap/plans/193-lorcana-concede-trusts-the-playerid-argument-so-a-player-can-concede-on-another-player-s-behalf-wins-a-2-player-game.md))
+- [ ] **#194 Lorcana multiplayer: when a leaving player was making a mandatory choice for another player's effect, the rest of that effect is dropped** `bug` — 0% ([plan](.roadmap/plans/194-lorcana-multiplayer-when-a-leaving-player-was-making-a-mandatory-choice-for-another-player-s-effect-the-rest-of-that.md))
+- [ ] **#195 Lorcana: manual debug moves (manualSetLore, manualSetInkDrops, manualShuffleDeck and the other manual* moves) are valid in main game for any player, with no server-only flag or actor check** `bug` — 0% ([plan](.roadmap/plans/195-lorcana-manual-debug-moves-manualsetlore-manualsetinkdrops-manualshuffledeck-and-the-other-manual-moves-are-valid-in.md))
 
 ### [ ] v0.6.0 — 0%
 - [ ] **#152 Coconut: record the rulings for questions no official source answers** `chore` — 0% ([plan](.roadmap/plans/152-coconut-record-the-rulings-for-questions-no-official-source-answers.md))

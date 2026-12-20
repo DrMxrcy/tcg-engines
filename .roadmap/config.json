@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "0.5.0",
-  "nextId": 194,
+  "nextId": 196,
   "items": [
     {
       "id": 1,
@@ -1735,6 +1735,22 @@
       "type": "bug",
       "version": "0.5.0",
       "file": "plans/193-lorcana-concede-trusts-the-playerid-argument-so-a-player-can-concede-on-another-player-s-behalf-wins-a-2-player-game.md"
+    },
+    {
+      "id": 194,
+      "slug": "lorcana-multiplayer-when-a-leaving-player-was-making-a-mandatory-choice-for-another-player-s-effect-the-rest-of-that",
+      "title": "Lorcana multiplayer: when a leaving player was making a mandatory choice for another player's effect, the rest of that effect is dropped",
+      "type": "bug",
+      "version": "0.5.0",
+      "file": "plans/194-lorcana-multiplayer-when-a-leaving-player-was-making-a-mandatory-choice-for-another-player-s-effect-the-rest-of-that.md"
+    },
+    {
+      "id": 195,
+      "slug": "lorcana-manual-debug-moves-manualsetlore-manualsetinkdrops-manualshuffledeck-and-the-other-manual-moves-are-valid-in",
+      "title": "Lorcana: manual debug moves (manualSetLore, manualSetInkDrops, manualShuffleDeck and the other manual* moves) are valid in main game for any player, with no server-only flag or actor check",
+      "type": "bug",
+      "version": "0.5.0",
+      "file": "plans/195-lorcana-manual-debug-moves-manualsetlore-manualsetinkdrops-manualshuffledeck-and-the-other-manual-moves-are-valid-in.md"
     }
   ],
   "settings": {
@@ -1742,7 +1758,7 @@
     "gitTagOnRelease": false,
     "requireAcceptance": true
   },
-  "last_seen_sha": "53589d9424097e93281acb49c4fa0448039fd175",
+  "last_seen_sha": "a8d883865fbe8331dd211b27c43aee7d012cbd0d",
   "versionDates": {
     "0.1.1": "2026-12-12",
     "0.1.0": "2026-12-12",
