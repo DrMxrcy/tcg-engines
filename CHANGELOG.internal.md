@@ -44,7 +44,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 
 ### 🐛 Fixed
 - Lorcana: an EACH_OPPONENT any-number discard never prompts the second opponent in a 3-player game
-- (pending) Lorcana: the bot ignores the match lore goal (Pack Rush, multiplayer presets) and plans for 20
+- Lorcana: the bot ignores the match lore goal (Pack Rush, multiplayer presets) and plans for 20
 - Lorcana multiplayer: an "opponents" player restriction reaches only one opponent in a 3-player game (Toulouse - Rough and Tumble)
 - Lorcana: damage redirected to Beast - Selfless Protector checks damage restrictions on different cards in challenges and effects
 - Lorcana: zonesAtTrigger is recorded when the trigger is enqueued, so a lethal Shift entrant's own this-card/trigger-source effect still finds it in the discard
