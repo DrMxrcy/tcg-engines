@@ -14,6 +14,7 @@ import {
   hasMayEnterPlayExertedOption,
 } from "../../../card-utils";
 import { findUnmetSelfPlayCondition } from "../../rules/static-ability-utils";
+import { getEntersWithDamageAmount, getObservingEntersWithDamage } from "./play-card-effect";
 
 export type ScryDestinationSelection = {
   zone: string;
@@ -643,6 +644,16 @@ function moveDestinationCards(
           ctx.cards.patchMeta(cardId, { state: "exerted", isDrying: true });
         } else {
           ctx.cards.patchMeta(cardId, { isDrying: true });
+        }
+        // A character played for free still enters with its printed and observed entry
+        // damage (e.g. HARSH CRITIQUE), as in a normal play (CR 6.6.1).
+        if (cardType === "character") {
+          const entryDamage =
+            getEntersWithDamageAmount(definition) +
+            getObservingEntersWithDamage(ctx, definition, zonePlayerId as PlayerId, cardId);
+          if (entryDamage > 0) {
+            ctx.cards.patchMeta(cardId, { damage: entryDamage });
+          }
         }
       }
       break;
