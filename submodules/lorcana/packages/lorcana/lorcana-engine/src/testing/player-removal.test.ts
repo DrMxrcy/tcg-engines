@@ -3,7 +3,8 @@
 // wins), 2.3.3.4 (conceding loses), 1.8.1.2 (ending a turn with an empty deck).
 
 import { describe, expect, it } from "bun:test";
-import type { PlayerId } from "#core";
+import type { MatchState, PlayerId } from "#core";
+import { handleReserveExpiry } from "../core/runtime/time-control";
 import { checkLoreWinCondition } from "../runtime-moves/state/game-state-check";
 import type { LorcanaG } from "../types";
 import {
@@ -249,6 +250,28 @@ describe("CR 9.2.3: a player who leaves a multiplayer game", () => {
     expect(g.asServer().hasGameEnded()).toBe(true);
     expect(g.asServer().getWinner()).toBe(PLAYER_TWO);
   });
+
+  for (const seats of [3, 4]) {
+    it(`reserve expiry with ${seats} seats leaves the game to the clock-loss forfeit`, () => {
+      const extra = { [third]: { deck: 6 }, ...(seats === 4 ? { [fourth]: { deck: 6 } } : {}) };
+      const g = LorcanaMultiplayerTestEngine.createWithFixture(
+        { deck: 6 },
+        { deck: 6 },
+        { additionalPlayers: extra },
+      );
+      const state = g.asServer().getState() as unknown as MatchState;
+      const expired = handleReserveExpiry(state, PLAYER_ONE);
+      expect(expired).toBe(state);
+      expect(expired.ctx.status.gameEnded).toBeFalsy();
+
+      expect(
+        g.asServer().forfeitGame(PLAYER_TWO, "loss-on-time", { loserId: PLAYER_ONE }),
+      ).toBeSuccessfulCommand();
+      expect(g.asServer().hasGameEnded()).toBe(false);
+      expect(removedPlayers(g)).toEqual([PLAYER_ONE]);
+      expect(g.getBoard("authoritative").turnPlayer).toBe(PLAYER_TWO);
+    });
+  }
 
   it("a removed player's timed effect lasts until their next turn would start (Pete example)", () => {
     const g = LorcanaMultiplayerTestEngine.createWithFixture(

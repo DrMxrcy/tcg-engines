@@ -424,6 +424,63 @@ describe("Time Control", () => {
     });
   });
 
+  // CR 9.2.3: a player who loses a multiplayer game leaves it; CR 1.8.1.3: the
+  // last player remaining wins.
+  describe("clock expiry with 3-4 seats", () => {
+    function createSeatedState(seats: number, removedPlayers: string[] = []) {
+      const state = createTestState("chess");
+      const playerIds = ["p1", "p2", "p3", "p4"].slice(0, seats);
+      for (const playerId of playerIds) {
+        state.ctx.time.players[playerId] = { ...state.ctx.time.players["p1"]! };
+      }
+      state.G = {
+        lore: Object.fromEntries(playerIds.map((playerId) => [playerId, 0])),
+        removedPlayers,
+      } as any;
+      return state;
+    }
+
+    for (const seats of [3, 4]) {
+      it(`reserve expiry with ${seats} seats leaves the game running`, () => {
+        const state = createSeatedState(seats);
+        const result = handleReserveExpiry(state, "p1");
+
+        expect(result).toBe(state);
+        expect(result.ctx.status.gameEnded).toBeFalsy();
+        expect(result.ctx.status.winner).toBeUndefined();
+      });
+
+      it(`window forfeit with ${seats} seats leaves the game running`, () => {
+        const state = createSeatedState(seats);
+        const result = handleWindowExpiry(state, "p2", false);
+
+        expect(result.action).toBe("forfeit");
+        expect(result.state).toBe(state);
+        expect(result.state.ctx.status.gameEnded).toBeFalsy();
+      });
+    }
+
+    it("ends the game for the last player remaining, not a seat that already left", () => {
+      const state = createSeatedState(3, ["p2"]);
+      const result = handleReserveExpiry(state, "p1");
+
+      expect(result.ctx.status.gameEnded).toBe(true);
+      expect(result.ctx.status.winner).toBe("p3");
+      expect(result.ctx.status.reason).toBe("loss-on-time");
+    });
+
+    it("still ends a two-seat game", () => {
+      const state = createSeatedState(2);
+      const reserve = handleReserveExpiry(state, "p1");
+      const window = handleWindowExpiry(state, "p1", false);
+
+      expect(reserve.ctx.status.gameEnded).toBe(true);
+      expect(reserve.ctx.status.winner).toBe("p2");
+      expect(window.state.ctx.status.gameEnded).toBe(true);
+      expect(window.state.ctx.status.reason).toBe("forfeit-window-expired");
+    });
+  });
+
   describe("getPlayerTimeSummary", () => {
     it("should return null for no time control", () => {
       const state = createTestState("none");

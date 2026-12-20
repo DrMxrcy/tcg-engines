@@ -433,6 +433,9 @@ export function handleWindowExpiry(
   if (canAutoPass) {
     const newState = passPriority(state, playerId);
     return { action: "auto-pass", state: newState };
+  } else if (getPlayersRemainingAfterTimeout(state, playerId).length > 1) {
+    // Multiplayer: only this player loses; see getPlayersRemainingAfterTimeout.
+    return { action: "forfeit", state };
   } else {
     // Forfeit the game
     const newState = createRuntimeState(state, (draft) => {
@@ -452,9 +455,14 @@ export function handleWindowExpiry(
  * Uses Mutative's create() for immutability - safe to call from anywhere.
  */
 export function handleReserveExpiry(state: MatchState, playerId: string): MatchState {
+  const remainingPlayers = getPlayersRemainingAfterTimeout(state, playerId);
+  if (remainingPlayers.length > 1) {
+    // Multiplayer: only this player loses; see getPlayersRemainingAfterTimeout.
+    return state;
+  }
   return createRuntimeState(state, (draft) => {
     draft.ctx.status.gameEnded = true;
-    draft.ctx.status.winner = getOpponentId(state, playerId);
+    draft.ctx.status.winner = remainingPlayers[0] ?? getOpponentId(state, playerId);
     draft.ctx.status.reason = "loss-on-time";
     if (draft.ctx.time.mode !== "none") {
       draft.ctx.time.running = false;
@@ -599,6 +607,26 @@ export function resetPlayerTimeAfterSkip(
 // =============================================================================
 // Helpers
 // =============================================================================
+
+/**
+ * Players still in the game if `playerId` loses on time, in seat order (same
+ * rule as getPlayersRemainingAfter in runtime-moves/state/player-removal.ts).
+ * A player who loses a multiplayer game leaves it and the game goes on (CR
+ * 9.2.3) until one player remains (CR 1.8.1.3). With more than one remaining
+ * the expiry handlers leave the state unchanged: the host removes the player
+ * with LorcanaServer.forfeitGame(winnerId, reason, { loserId }), which runs the
+ * leave-game path. Empty when the state carries no seats (`G.lore`).
+ */
+function getPlayersRemainingAfterTimeout(state: MatchState, playerId: string): string[] {
+  const G = state.G as {
+    lore?: Readonly<Record<string, number>>;
+    removedPlayers?: readonly string[];
+  };
+  if (!G?.lore) return [];
+  return Object.keys(G.lore).filter(
+    (candidate) => candidate !== playerId && !G.removedPlayers?.includes(candidate),
+  );
+}
 
 function getOpponentId(state: MatchState, playerId: string): string | undefined {
   const time = state.ctx.time;
