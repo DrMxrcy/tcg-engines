@@ -1187,8 +1187,15 @@ export function buildStaticEffectRegistry(
             // itself (e.g. Peter Pan - Never Land Prankster: "While this character
             // is exerted, ... unless one of their characters has challenged this
             // turn"). It describes the source, so evaluate it against the source.
+            // With 3+ seats an OPPONENTS restriction checks it per opponent
+            // below: "their" is each opponent on their own (CR 1.3.3).
+            const perOpponentCondition =
+              restrictionTarget === "OPPONENTS" &&
+              effectCondition !== undefined &&
+              allPlayerIds.length > 2;
             if (
               effectCondition !== undefined &&
+              !perOpponentCondition &&
               !evaluateStaticCondition({
                 condition: effectCondition as Parameters<
                   typeof evaluateStaticCondition
@@ -1227,6 +1234,23 @@ export function buildStaticEffectRegistry(
               // Applies to every opponent of the source controller
               for (const pid of allPlayerIds) {
                 if (pid === controllerId) continue;
+                if (
+                  perOpponentCondition &&
+                  !evaluateStaticCondition({
+                    condition: effectCondition as Parameters<
+                      typeof evaluateStaticCondition
+                    >[0]["condition"],
+                    state: flatState,
+                    controllerId,
+                    sourceId,
+                    getDefinitionByInstanceId: getDefinitionWithGrantedClassifications,
+                    getCardStrengthByInstanceId: getRegistryStrength,
+                    getCardWillpowerByInstanceId: getRegistryWillpower,
+                    playerIds: [controllerId!, pid],
+                  })
+                ) {
+                  continue;
+                }
                 const entry: MaterializedStaticEffect = {
                   sourceId,
                   sourceControllerId: controllerId!,

@@ -581,8 +581,10 @@ export interface ResourceCountCondition {
    * Multiplayer (CR 1.3.3): check the count once per opponent. "any" = "one or
    * more opponents have ..."; "each" = every opponent. Absent: one check over
    * the summed opponents. With one opponent all of these agree.
+   * "active" = only the opponent whose turn it is ("they" at the end of an
+   * opponent's turn).
    */
-  opponents?: "any" | "each";
+  opponents?: "any" | "each" | "active";
 }
 
 /**
@@ -645,8 +647,10 @@ export interface ComparisonCondition {
    * Multiplayer (CR 1.3.3): compare once per opponent. "any" = "if an opponent
    * has more ... than you"; "each" = "than each opponent". Absent: one
    * comparison against the first opponent. With one opponent all agree.
+   * "active" = only the opponent whose turn it is ("they" at the end of an
+   * opponent's turn).
    */
-  opponents?: "any" | "each";
+  opponents?: "any" | "each" | "active";
 }
 
 export type ComparisonValue =
@@ -969,8 +973,10 @@ export interface TargetQueryCondition {
    * owners and selectors meaning that opponent. "any" = "if an opponent has
    * ..."; "each" = every opponent. Absent: one query over all opponents
    * together. With one opponent all of these agree.
+   * "active" = only the opponent whose turn it is ("they" at the end of an
+   * opponent's turn).
    */
-  opponents?: "any" | "each";
+  opponents?: "any" | "each" | "active";
 }
 
 export type TargetAggregateAttribute = "strength" | "willpower" | "cost" | "lore" | "damage";

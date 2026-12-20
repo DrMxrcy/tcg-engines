@@ -759,6 +759,8 @@ export function evaluateStaticCondition(args: {
   getDefinitionByInstanceId: (cardId: CardInstanceId) => LorcanaCardDefinition | undefined;
   getCardStrengthByInstanceId?: (cardId: CardInstanceId) => number;
   getCardWillpowerByInstanceId?: (cardId: CardInstanceId) => number;
+  /** Seats to evaluate against; narrows "opponent" to one player when set. */
+  playerIds?: readonly PlayerId[];
 }): boolean {
   const { condition, state, controllerId, sourceId, getDefinitionByInstanceId } = args;
 
@@ -777,7 +779,7 @@ export function evaluateStaticCondition(args: {
     playerId: controllerId,
     sourceCardId: sourceId,
     currentPlayer: getActivePlayerId(state),
-    playerIds: getStatePlayerIds(state),
+    playerIds: args.playerIds ?? getStatePlayerIds(state),
     getDefinitionByInstanceId,
     getCardStrengthByInstanceId: args.getCardStrengthByInstanceId,
     getCardWillpowerByInstanceId: args.getCardWillpowerByInstanceId,
