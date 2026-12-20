@@ -196,6 +196,43 @@ describe("Hana's Inkcaster", () => {
       expect(testEngine.asPlayerOne().getDamage(damagedCharacter)).toBe(3);
     });
 
+    it("rejects a fractional amount", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+        play: [hanasInkcaster, { card: damagedCharacter, damage: 3 }],
+        deck: 2,
+      });
+
+      expect(
+        testEngine.asPlayerOne().activateAbility(hanasInkcaster, {
+          ability: "REJUVENATING FLOURISH",
+          targets: [damagedCharacter],
+          amount: 1.5,
+        }),
+      ).not.toBeSuccessfulCommand();
+      expect(testEngine.asPlayerOne().isExerted(hanasInkcaster)).toBe(false);
+      expect(testEngine.asPlayerOne().getDamage(damagedCharacter)).toBe(3);
+    });
+
+    it("rejects a raw activateAbility move with a non-number amount", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+        play: [hanasInkcaster, { card: damagedCharacter, damage: 3 }],
+        deck: 2,
+      });
+
+      const result = testEngine.getServerEngine().engine.executeMove("activateAbility", {
+        args: {
+          cardId: testEngine.findCardInstanceId(hanasInkcaster, "play"),
+          abilityIndex: 0,
+          targets: [testEngine.findCardInstanceId(damagedCharacter, "play")],
+          amount: "1" as unknown as number,
+        },
+      });
+
+      expect(result.success).toBe(false);
+      expect(testEngine.asPlayerOne().isExerted(hanasInkcaster)).toBe(false);
+      expect(testEngine.asPlayerOne().getDamage(damagedCharacter)).toBe(3);
+    });
+
     it("cannot be activated while exerted", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
         play: [
