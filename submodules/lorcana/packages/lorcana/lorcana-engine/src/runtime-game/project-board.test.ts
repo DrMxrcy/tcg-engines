@@ -974,6 +974,29 @@ describe("projectLorcanaBoardView", () => {
     expect(JSON.stringify(judgeBoard.bagEffects)).toContain(hiddenDrawnId);
   });
 
+  it("never projects engine-internal zonesAtTrigger in bag payloads", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        play: [{ card: projectedDrawWatcher, exerted: true }],
+        deck: 5,
+      },
+      {
+        deck: 5,
+      },
+    );
+
+    expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+
+    for (const board of [
+      testEngine.asPlayerOne().getBoard(),
+      testEngine.asPlayerTwo().getBoard(),
+      testEngine.asServer().getBoard(),
+    ]) {
+      expect(board.bagEffects).toHaveLength(1);
+      expect(JSON.stringify(board.bagEffects)).not.toContain("zonesAtTrigger");
+    }
+  });
+
   it("preserves face-up private card ids in opponent draw-trigger bag payloads", () => {
     const faceUpDrawnCard = createMockCharacter({
       id: "projected-face-up-drawn-card",

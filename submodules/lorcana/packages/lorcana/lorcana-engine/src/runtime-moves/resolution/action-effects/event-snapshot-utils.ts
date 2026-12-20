@@ -22,6 +22,8 @@ export function markLastEffectPerformed(
 /**
  * CR 7.1.6: false when a card the trigger refers to ("that card", "this card")
  * has changed zones since the trigger was added to the bag (it is a new card).
+ * Known limit: zone keys only, so a same-zone round trip (discard -> hand -> discard)
+ * before resolution is not detected.
  */
 export function isStillTriggerCard(
   ctx: Pick<PlayCardExecutionContext, "framework">,

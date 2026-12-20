@@ -409,10 +409,6 @@ function sanitizeProjectedBagPayload(
   state: LorcanaMatchState,
   roleCtx: ViewRoleContext,
 ): unknown {
-  if (roleCtx.role === "judge") {
-    return value;
-  }
-
   if (Array.isArray(value)) {
     return value.map((entry) => sanitizeProjectedBagPayload(entry, state, roleCtx));
   }
@@ -423,7 +419,12 @@ function sanitizeProjectedBagPayload(
 
   const sanitized: Record<string, unknown> = {};
   for (const [key, child] of Object.entries(value)) {
+    // Engine-internal trigger bookkeeping (CR 7.1.6 zone check): never projected, judge included.
+    if (key === "zonesAtTrigger") {
+      continue;
+    }
     if (
+      roleCtx.role !== "judge" &&
       key === "subjectCardId" &&
       typeof child === "string" &&
       !isCardVisibleToRole(state, child, roleCtx)
