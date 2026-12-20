@@ -71,38 +71,64 @@ describe("Gramma Tala - Storyteller", () => {
       expect(testEngine.asPlayerOne().getCardZone(grammaTalaStoryteller)).toBe("discard");
     });
   });
-  // RULING FAILS (CHORE-121, BUG-163): after Gramma Tala goes to the inkwell, Dr. Facilier's resolved trigger still moves her from the inkwell to hand
-  it.skip("ruling: with Dr. Facilier - Agent Provocateur, you choose the order and so where Gramma Tala goes (inkwell first keeps her there)", () => {
-    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
-      {
-        play: [{ card: grammaTalaStoryteller, exerted: true }, drFacilierAgentProvocateur],
-        deck: 1,
-      },
-      {
-        play: [strongAttacker],
-        deck: 1,
-      },
-    );
+  describe("ruling: with Dr. Facilier - Agent Provocateur, you choose the order and so where Gramma Tala goes", () => {
+    const setUp = () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          play: [{ card: grammaTalaStoryteller, exerted: true }, drFacilierAgentProvocateur],
+          deck: 1,
+        },
+        {
+          play: [strongAttacker],
+          deck: 1,
+        },
+      );
 
-    expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
-    expect(
-      testEngine.asPlayerTwo().challenge(strongAttacker, grammaTalaStoryteller),
-    ).toBeSuccessfulCommand();
-    expect(testEngine.asPlayerOne().getBagCount()).toBe(2);
+      expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+      expect(
+        testEngine.asPlayerTwo().challenge(strongAttacker, grammaTalaStoryteller),
+      ).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerOne().getBagCount()).toBe(2);
+      return testEngine;
+    };
 
-    expect(
-      testEngine
-        .asPlayerOne()
-        .resolvePendingByCard(grammaTalaStoryteller, { resolveOptional: true }),
-    ).toBeSuccessfulCommand();
-    expect(testEngine.asPlayerOne().getCardZone(grammaTalaStoryteller)).toBe("inkwell");
+    it("inkwell first keeps her in the inkwell: Dr. Facilier's trigger can no longer return that card", () => {
+      const testEngine = setUp();
 
-    // Dr. Facilier's trigger can no longer find the card in the discard.
-    if (testEngine.asPlayerOne().getBagCount() > 0) {
-      testEngine
-        .asPlayerOne()
-        .resolvePendingByCard(drFacilierAgentProvocateur, { resolveOptional: true });
-    }
-    expect(testEngine.asPlayerOne().getCardZone(grammaTalaStoryteller)).toBe("inkwell");
+      expect(
+        testEngine
+          .asPlayerOne()
+          .resolvePendingByCard(grammaTalaStoryteller, { resolveOptional: true }),
+      ).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerOne().getCardZone(grammaTalaStoryteller)).toBe("inkwell");
+
+      // Dr. Facilier's trigger can no longer find the card in the discard.
+      if (testEngine.asPlayerOne().getBagCount() > 0) {
+        testEngine
+          .asPlayerOne()
+          .resolvePendingByCard(drFacilierAgentProvocateur, { resolveOptional: true });
+      }
+      expect(testEngine.asPlayerOne().getCardZone(grammaTalaStoryteller)).toBe("inkwell");
+      expect(testEngine.asPlayerOne().getBagCount()).toBe(0);
+    });
+
+    it("hand first keeps her in hand: her own trigger can no longer put that card into the inkwell", () => {
+      const testEngine = setUp();
+
+      expect(
+        testEngine
+          .asPlayerOne()
+          .resolvePendingByCard(drFacilierAgentProvocateur, { resolveOptional: true }),
+      ).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerOne().getCardZone(grammaTalaStoryteller)).toBe("hand");
+
+      if (testEngine.asPlayerOne().getBagCount() > 0) {
+        testEngine
+          .asPlayerOne()
+          .resolvePendingByCard(grammaTalaStoryteller, { resolveOptional: true });
+      }
+      expect(testEngine.asPlayerOne().getCardZone(grammaTalaStoryteller)).toBe("hand");
+      expect(testEngine.asPlayerOne().getBagCount()).toBe(0);
+    });
   });
 });

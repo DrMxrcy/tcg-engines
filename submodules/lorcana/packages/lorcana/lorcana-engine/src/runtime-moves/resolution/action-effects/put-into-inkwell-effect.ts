@@ -8,7 +8,7 @@ import {
 import { moveCardOutOfPlayWithStack } from "../../state/shift-stack";
 import { resolveTargetPlayerIds } from "./player-target-resolver";
 import type { ActionResolutionInput, PlayCardExecutionContext } from "./types";
-import { markLastEffectPerformed } from "./event-snapshot-utils";
+import { isStillTriggerCard, markLastEffectPerformed } from "./event-snapshot-utils";
 import { handleUnsupportedActionEffect } from "./unsupported-action-effect";
 import {
   isDiscardZoneKey,
@@ -213,7 +213,14 @@ function getSourceCards(
   );
 
   if (source === "this-card") {
-    return [cardPlayed.cardId];
+    return isStillTriggerCard(
+      ctx,
+      resolutionInput.eventSnapshot,
+      cardPlayed.cardId,
+      cardPlayed.cardId,
+    )
+      ? [cardPlayed.cardId]
+      : [];
   }
 
   if (source === "revealed") {

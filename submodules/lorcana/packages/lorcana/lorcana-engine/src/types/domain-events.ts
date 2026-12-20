@@ -63,6 +63,11 @@ export interface DynamicAmountEventSnapshot {
   chosenCardCost?: number;
   subjectCardId?: CardInstanceId;
   triggerSourceCardId?: CardInstanceId;
+  /**
+   * CR 7.1.6: zone of the trigger's cards when the trigger was added to the bag.
+   * A card that has changed zones since is a new card the trigger can't find.
+   */
+  zonesAtTrigger?: Readonly<{ source?: string; triggerSource?: string; subject?: string }>;
   attackerId?: CardInstanceId;
   defenderId?: CardInstanceId;
   fromZone?: string;

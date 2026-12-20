@@ -1954,6 +1954,26 @@ function collectFloatingTriggerCandidates(ctx: TriggerRuntimeContext): TriggerMa
     }));
 }
 
+function recordZonesAtTrigger(
+  ctx: TriggerRuntimeContext,
+  resolutionInput: PendingActionResolutionInput,
+  sourceId: CardInstanceId,
+  event: PendingTriggeredEvent,
+): void {
+  if (!resolutionInput.eventSnapshot) {
+    return;
+  }
+  const zoneOf = (cardId: CardInstanceId | undefined): string | undefined => {
+    const zone = cardId ? ctx.framework.zones.getCardZone(cardId) : undefined;
+    return typeof zone === "string" ? zone : undefined;
+  };
+  resolutionInput.eventSnapshot.zonesAtTrigger = {
+    source: zoneOf(sourceId),
+    triggerSource: zoneOf(event.triggerSourceCardId),
+    subject: zoneOf(event.subjectCardId),
+  };
+}
+
 function enqueueMatchedTrigger(
   ctx: TriggerRuntimeContext,
   candidate: TriggerMatchCandidate,
@@ -1967,6 +1987,7 @@ function enqueueMatchedTrigger(
   );
 
   const resolutionInput = buildTriggeredResolutionInput(candidate, event);
+  recordZonesAtTrigger(ctx, resolutionInput, candidate.sourceId, event);
   // Conditions like played-card-name read the card whose play triggered this
   // ability (the event subject, e.g. the song) — overlay its identity on the
   // source payload while keeping the source controller perspective intact.
