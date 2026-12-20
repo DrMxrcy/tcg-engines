@@ -19,6 +19,7 @@ import {
 } from "./target-resolver";
 import type { TargetDescriptor } from "./target-resolver";
 import { flattenSlottedTargets, isSlottedTargetInput } from "../slotted-targets";
+import { hideChosenOpponentChildren } from "../../runtime-moves/resolution/action-effects/chosen-opponent";
 
 type DiscardTargetSourceZone = "deck" | "hand" | "play" | "discard" | "inkwell";
 type ActionSelectionZone = "deck" | "hand" | "play" | "discard" | "inkwell" | "limbo";
@@ -1781,12 +1782,14 @@ function collectMovementTargetPairs(
 }
 
 export function analyzeEffectTargets(
-  effect: unknown,
+  printedEffect: unknown,
   playerId: PlayerId,
   ctx: ActionTargetRuntimeContext,
   sourceCardId?: CardInstanceId,
   options?: TargetAnalysisOptions,
 ): TargetAnalysis {
+  // A "chosen opponent" child takes its targets once that opponent is chosen.
+  const effect = hideChosenOpponentChildren(printedEffect, ctx.framework.state.playerIds);
   const movementTargetPairs = collectMovementTargetPairs(effect);
   const removeDamageTargetDescriptors = collectRemoveDamageTargetDescriptors(effect);
   const chosenDamageMovePair = findChosenDamageMovePair(effect);
