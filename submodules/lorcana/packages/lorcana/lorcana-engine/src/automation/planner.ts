@@ -8,6 +8,7 @@ import type {
   PlayerId,
 } from "#core";
 import type { Effect, ScryDestination, ScryEffect } from "@tcg/lorcana-types";
+import { toTwoSeatPlanningAdapter } from "./two-seat-chosen-opponent";
 import { buildValidationContext } from "../core/runtime/match-runtime.utils";
 import type { ChallengePreviewResult, PlayCardCostInput } from "../lorcana-engine-base";
 import { lorcanaRuntimeConfig } from "../runtime-game";
@@ -3492,7 +3493,7 @@ export function enumerateAutomatedActionsWithAdapter(
   options: AutomatedActionEnumerationOptions = {},
   seedDiagnostics: AutomatedActionDiagnostic[] = [],
 ): AutomatedActionEnumerationResult {
-  const plan = planAutomatedActions(adapter, options, seedDiagnostics);
+  const plan = planAutomatedActions(toTwoSeatPlanningAdapter(adapter), options, seedDiagnostics);
   options.traceSink?.push(
     createTraceFromPlan({
       kind: "enumeration",
@@ -3507,6 +3508,7 @@ export function takeAutomatedActionWithAdapter(
   options: AutomatedActionExecutionOptions = {},
   seedDiagnostics: AutomatedActionDiagnostic[] = [],
 ): AutomatedActionExecutionResult {
+  adapter = toTwoSeatPlanningAdapter(adapter);
   let plan = planAutomatedActions(adapter, options, seedDiagnostics);
   let enumeration = plan.enumeration;
   const actorId = enumeration.actorId;
