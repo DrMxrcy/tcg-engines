@@ -1,0 +1,29 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/triggered-abilities/index.ts
+  s_9c509ad8502305::t_be158e8003e23d 1493,1498
+  s_9c509ad8502305::t_7716165c40365c 1491-1492,1494,1497,1499-1502
+  s_9c509ad8502305::t_e259d4a28ec343 1495-1496
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/013/characters/050-merida-wisp-conjurer.test.ts
+  s_9c509ad8502305::t_0262c24d49b0b7 332-375,378-400
+  s_9c509ad8502305::t_a113a897ee63b6 376-377
+submodules/lorcana/packages/lorcana/lorcana-engine/src/rules/condition-evaluator.ts
+  s_9c509ad8502305::t_7a09c6125b1d70 1525-1536
+submodules/lorcana/packages/lorcana/lorcana-engine/src/triggered-abilities/lethal-entrant-self-play-trigger.test.ts
+  s_9c509ad8502305::t_5ad36592bfe0e7 1-74
+  s_9c509ad8502305::t_41313c01a5be0a 75
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8c1895dbae6d26634965855776ad14be10fd9e93",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
