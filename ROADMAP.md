@@ -28,7 +28,7 @@
 
 ### [x] v0.4.0 — 100% · 39 items · shipped 2026-12-20 ([history](CHANGELOG.internal.md))
 
-### [ ] v0.5.0 — 88%
+### [ ] v0.5.0 — 78%
 - [x] **#131 Lorcana: an EACH_OPPONENT any-number discard never prompts the second opponent in a 3-player game** `bug` — 100% ([plan](.roadmap/plans/131-lorcana-an-each-opponent-any-number-discard-never-prompts-the-second-opponent-in-a-3-player-game.md))
 - [x] **#144 Lorcana multiplayer: a player who leaves (concede, deck-out, forfeit, clock) is removed and the game goes on; last player wins** `feature` — 100% ([plan](.roadmap/plans/144-lorcana-multiplayer-a-player-who-leaves-concede-deck-out-forfeit-clock-is-removed-and-the-game-goes-on-last-player-wins.md))
 - [x] **#145 Lorcana multiplayer: "each opponent" effects reach every opponent, and "chosen by an opponent" prompts ask each opponent** `feature` — 100% ([plan](.roadmap/plans/145-lorcana-multiplayer-each-opponent-effects-reach-every-opponent-and-chosen-by-an-opponent-prompts-ask-each-opponent.md))
@@ -54,6 +54,9 @@
 - [ ] **#199 Lorcana multiplayer: a clock or disconnect forfeit through the server adapter ends the whole 3-4 player match instead of removing the forfeiting player** `bug` — 0% ([plan](.roadmap/plans/199-lorcana-multiplayer-a-clock-or-disconnect-forfeit-through-the-server-adapter-ends-the-whole-3-4-player-match-instead-of.md))
 - [ ] **#200 Lorcana multiplayer: after a player leaves, single-opponent and chosen-player targets can still pick the removed player** `bug` — 0% ([plan](.roadmap/plans/200-lorcana-multiplayer-after-a-player-leaves-single-opponent-and-chosen-player-targets-can-still-pick-the-removed-player.md))
 - [ ] **#201 Lorcana multiplayer: "their next turn" replacement effects use two-player turn arithmetic with 3-4 seats** `bug` — 0% ([plan](.roadmap/plans/201-lorcana-multiplayer-their-next-turn-replacement-effects-use-two-player-turn-arithmetic-with-3-4-seats.md))
+- [ ] **#202 Lorcana multiplayer: "during your turn" / "during an opponent's turn" trigger restrictions and end-of-turn delayed triggers track the wrong player after a removed seat is skipped** `bug` — 0% ([plan](.roadmap/plans/202-lorcana-multiplayer-during-your-turn-during-an-opponent-s-turn-trigger-restrictions-and-end-of-turn-delayed-triggers.md))
+- [ ] **#203 Lorcana multiplayer: a player who leaves during choose-first-player or mulligan corrupts setup or wedges the game** `bug` — 0% ([plan](.roadmap/plans/203-lorcana-multiplayer-a-player-who-leaves-during-choose-first-player-or-mulligan-corrupts-setup-or-wedges-the-game.md))
+- [ ] **#204 Lorcana multiplayer: the engine's own clock expiry (handleReserveExpiry / handleWindowExpiry) ends a 3-4 player match instead of removing the timed-out player** `bug` — 0% ([plan](.roadmap/plans/204-lorcana-multiplayer-the-engine-s-own-clock-expiry-handlereserveexpiry-handlewindowexpiry-ends-a-3-4-player-match.md))
 
 ### [ ] v0.6.0 — 0%
 - [ ] **#152 Coconut: record the rulings for questions no official source answers** `chore` — 0% ([plan](.roadmap/plans/152-coconut-record-the-rulings-for-questions-no-official-source-answers.md))
