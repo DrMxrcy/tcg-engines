@@ -54,7 +54,7 @@ export const jasperCommonCrook: CharacterCard = {
       },
       effect: {
         type: "restriction",
-        duration: "next-turn",
+        duration: "their-next-turn",
         restriction: "cant-quest",
         target: {
           selector: "chosen",

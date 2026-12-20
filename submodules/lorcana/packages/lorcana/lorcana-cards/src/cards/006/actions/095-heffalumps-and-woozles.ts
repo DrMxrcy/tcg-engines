@@ -36,7 +36,7 @@ export const heffalumpsAndWoozles: ActionCard = {
       effect: {
         steps: [
           {
-            duration: "next-turn",
+            duration: "their-next-turn",
             restriction: "cant-quest",
             target: {
               selector: "chosen",

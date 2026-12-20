@@ -74,7 +74,10 @@ export function resolveGainKeywordEffect(
       effect.duration,
       {
         currentPlayerId,
-        playerIds: ctx.framework.state.playerIds,
+        // Inside for-each-opponent the seats are narrowed; windows count real seats.
+        playerIds:
+          resolutionInput.eventSnapshot?.opponentIterationPlayerIds ??
+          ctx.framework.state.playerIds,
         targetOwnerId,
         controllerId: cardPlayed.playerId,
         turnPlayerId,

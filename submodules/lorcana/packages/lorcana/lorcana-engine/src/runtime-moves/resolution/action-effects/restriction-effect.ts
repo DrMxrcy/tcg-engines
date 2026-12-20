@@ -63,7 +63,10 @@ export function resolveRestrictionEffect(
           targetOwnerId: playerId,
           controllerId: cardPlayed.playerId,
           turnPlayerId,
-          playerIds: ctx.framework.state.playerIds,
+          // Inside for-each-opponent the seats are narrowed; windows count real seats.
+          playerIds:
+            resolutionInput.eventSnapshot?.opponentIterationPlayerIds ??
+            ctx.framework.state.playerIds,
         },
       );
       nextState = addTemporaryPlayerRestriction(

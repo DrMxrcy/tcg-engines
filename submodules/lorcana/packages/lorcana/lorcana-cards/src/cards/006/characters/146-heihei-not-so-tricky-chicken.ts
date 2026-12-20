@@ -61,7 +61,7 @@ export const heiheiNotsotrickyChicken: CharacterCard = {
             type: "exert",
           },
           {
-            duration: "next-turn",
+            duration: "their-next-turn",
             restriction: "cant-ready",
             target: {
               ref: "previous-target",
