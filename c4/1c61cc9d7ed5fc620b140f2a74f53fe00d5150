@@ -1,0 +1,309 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/002/characters/048-madam-mim-rival-of-merlin.test.ts
+  s_9c509ad8502305::t_e71b37d58cdbef 4,84,87-113
+  s_9c509ad8502305::t_9ffe0fe9505274 85
+  s_9c509ad8502305::t_a49902685943bd 86
+  s_9c509ad8502305::t_439c6a5ea2d33c 114
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/003/actions/062-last-ditch-effort.test.ts
+  s_9c509ad8502305::t_b5cd71aa44acb3 5,29-48
+  s_9c509ad8502305::t_752f15be478ffe 49-50
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/003/characters/116-moana-born-leader.test.ts
+  s_9c509ad8502305::t_20551e8a9afa19 8,131-146
+  s_6f7bd06b52aab6::t_f5e8174d9e6abf 147
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/001/characters/051-mickey-mouse-wayward-sorcerer.test.ts
+  s_9c509ad8502305::t_3b881ae8d03d32 149-159
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/002/characters/026-the-queen-commanding-presence.test.ts
+  s_9c509ad8502305::t_c6f1d75fddd324 4-6,8,80-116
+  s_6f7bd06b52aab6::t_10b8bd5d8e190a 7,117
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/002/characters/054-merlin-squirrel.test.ts
+  s_9c509ad8502305::t_0ebc604cb8e872 8,119-128,130-135
+  s_6f7bd06b52aab6::t_e93f3549901e4c 129,136
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/001/characters/039-dr-facilier-remarkable-gentleman.test.ts
+  s_9c509ad8502305::t_a6d6b35b077e9b 9-14,75-107
+  s_6f7bd06b52aab6::t_ba758a208dd534 108
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/001/characters/056-the-queen-wicked-and-vain.test.ts
+  s_9c509ad8502305::t_c3b1ac702979a7 8,33-56
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/009/characters/150-grand-pabbie-oldest-and-wisest.test.ts
+  s_9c509ad8502305::t_918a847de102d8 7,64-92
+  s_6f7bd06b52aab6::t_cfafac2cae9d85 93-94
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/001/characters/190-simba-rightful-heir.test.ts
+  s_9c509ad8502305::t_3e918db0da2682 8-9,80-89,91-96
+  s_6f7bd06b52aab6::t_1c0f5f018401e5 90
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/001/characters/047-magic-broom-bucket-brigade.test.ts
+  s_9c509ad8502305::t_3636744e533c00 9,145-155
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/009/characters/038-jafar-keeper-of-secrets.test.ts
+  s_9c509ad8502305::t_38ca56e2a08714 25-107
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/002/characters/177-cinderella-stouthearted.test.ts
+  s_9c509ad8502305::t_85b428b7479bd7 9-10,53-71,73-81,83
+  s_6f7bd06b52aab6::t_06d2c41571c03f 72,82,84
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/001/characters/146-gramma-tala-storyteller.test.ts
+  s_9c509ad8502305::t_df2e2a687848f3 4,76-107
+  s_9c509ad8502305::t_b5a3c38a3073e6 74
+  s_9c509ad8502305::t_8945504e1d0877 75
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/001/actions/161-develop-your-brain.test.ts
+  s_9c509ad8502305::t_8720e9d2176f9d 140-164
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/001/characters/142-belle-strange-but-special.test.ts
+  s_9c509ad8502305::t_240560c39d4f36 8-13,132-143
+  s_6f7bd06b52aab6::t_ae11c98d2dc896 144
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/009/characters/172-mickey-mouse-trumpeter.test.ts
+  s_9c509ad8502305::t_d854b310f56436 105
+  s_9c509ad8502305::t_397d2d7fc31883 2-8,77-78,81-104
+  s_9c509ad8502305::t_bcd3c9d0d21e3d 79
+  s_9c509ad8502305::t_21699ab358a6e2 80
+  s_9c509ad8502305::t_e21084f642a510 106-107
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/002/characters/082-flynn-rider-his-own-biggest-fan.test.ts
+  s_9c509ad8502305::t_85aac25d58ec99 105-119
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/001/characters/042-elsa-spirit-of-winter.test.ts
+  s_9c509ad8502305::t_7279a1ac3aa4ae 4,269-300
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/009/characters/020-moana-of-motunui.test.ts
+  s_9c509ad8502305::t_d7b5f09866928c 79-110
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/009/characters/120-queen-of-hearts-sensing-weakness.test.ts
+  s_9c509ad8502305::t_b79a9f835568e3 7-8,164-196
+  s_6f7bd06b52aab6::t_e11a94c7123d16 197-198
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/002/characters/142-cogsworth-grandfather-clock.test.ts
+  s_9c509ad8502305::t_2b4810090ca818 65-76
+  s_9c509ad8502305::t_1fe33c3cfd4375 2-4,6
+  s_6f7bd06b52aab6::t_2bb9a805492962 5,77
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/009/characters/003-stitch-rock-star.test.ts
+  s_9c509ad8502305::t_4c5f88bec23300 9,167-197
+  s_6f7bd06b52aab6::t_dde81581dcd7d9 198-199
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/002/items/136-sword-in-the-stone.test.ts
+  s_9c509ad8502305::t_50a31428a87dc2 25-36,38-39
+  s_6f7bd06b52aab6::t_f143b194f153d9 37
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/001/actions/131-fan-the-flames.test.ts
+  s_9c509ad8502305::t_512be8208dc764 2
+  s_9c509ad8502305::t_32ed15693ee051 5-8,10-13,15,41-72
+  s_6f7bd06b52aab6::t_13e442174c5e71 9,14
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/009/actions/062-last-ditch-effort.test.ts
+  s_9c509ad8502305::t_7c6b42550b365c 4,35-56
+  s_6f7bd06b52aab6::t_9855621bd03685 57-59
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/001/actions/063-freeze.test.ts
+  s_9c509ad8502305::t_a9f8dd1cd4eba0 5,28-51
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/002/actions/131-the-most-diabolical-scheme.test.ts
+  s_9c509ad8502305::t_0d1ea23b56868f 29-47
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/003/characters/008-lucky-the-15th-puppy.test.ts
+  s_9c509ad8502305::t_882af5d6cadf7f 257
+  s_9c509ad8502305::t_97cc48a8d58d09 256,259-279
+  s_9c509ad8502305::t_0298c1a5c3bbba 258
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/009/characters/117-powerline-musical-superstar.test.ts
+  s_9c509ad8502305::t_5db2393b2c37f7 51-66
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/009/characters/103-lefou-instigator.test.ts
+  s_9c509ad8502305::t_8b4572a68010bb 23-85
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/003/characters/018-pluto-friendly-pooch.test.ts
+  s_9c509ad8502305::t_2c3c69c4c64a7a 9,117-142
+  s_9c509ad8502305::t_86f66b1308762d 4
+  s_6f7bd06b52aab6::t_9219c1b02e81f4 143
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/003/characters/044-magic-broom-dancing-duster.test.ts
+  s_9c509ad8502305::t_f55547dd350fbc 204-232
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/001/characters/044-jafar-keeper-of-secrets.test.ts
+  s_9c509ad8502305::t_781899214112e6 4,91-105,107-122
+  s_6f7bd06b52aab6::t_422e2661463fd5 106
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/002/characters/085-lucifer-cunning-cat.test.ts
+  s_9c509ad8502305::t_1ae09171063963 66
+  s_9c509ad8502305::t_6418d987dc9172 82-84
+  s_9c509ad8502305::t_4a07f4a867dd4e 64,67-81,85-93
+  s_9c509ad8502305::t_1b6bc71d210886 65
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/002/characters/120-queen-of-hearts-sensing-weakness.test.ts
+  s_9c509ad8502305::t_3d95b48e98d500 8,210-226,228-237
+  s_6f7bd06b52aab6::t_40b4fa7fd2aa54 227,238
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/003/locations/168-belles-house-maurices-workshop.test.ts
+  s_9c509ad8502305::t_d9c963ba121bbb 69-122
+  s_9c509ad8502305::t_59ff177ff1516b 4
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/009/characters/021-pluto-friendly-pooch.test.ts
+  s_9c509ad8502305::t_3e5e0494b1ae8e 25-52,54-55
+  s_9c509ad8502305::t_52cd2a1b4a2cab 53
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/003/characters/051-maleficent-mistress-of-all-evil.test.ts
+  s_9c509ad8502305::t_d734571e280488 9-11,199-230
+  s_6f7bd06b52aab6::t_bbcb4caf19d7e6 231
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/001/characters/071-cheshire-cat-not-all-there.test.ts
+  s_9c509ad8502305::t_ef4c9cc8e15668 5,78-109
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/009/items/032-lantern.test.ts
+  s_9c509ad8502305::t_577498d2c14e7a 2,4,28-57
+  s_6f7bd06b52aab6::t_414b8d0cae0a7a 58-59
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/003/actions/128-divebomb.test.ts
+  s_9c509ad8502305::t_b5b38a5f5b785a 2,6-7,47-52,54-117
+  s_9c509ad8502305::t_3870115e980a2b 53
+  s_6f7bd06b52aab6::t_c646ff316a2e43 118
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/009/items/033-ursulas-shell-necklace.test.ts
+  s_9c509ad8502305::t_666ffefdefc7cf 2-6,67-94
+  s_6f7bd06b52aab6::t_b59f754ab1c9a2 95-97
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/002/characters/110-lady-tremaine-imperious-queen.test.ts
+  s_9c509ad8502305::t_17bb9639e5e7d7 8-9,85-105
+  s_6f7bd06b52aab6::t_f88b458ded4ae5 106
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/009/characters/044-ursula-voice-stealer.test.ts
+  s_9c509ad8502305::t_cc124986824a3e 201-226
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/002/characters/116-mother-gothel-withered-and-wicked.test.ts
+  s_9c509ad8502305::t_e2a597bb230cab 4,33-41,43-45,47-48
+  s_6f7bd06b52aab6::t_fb106dd2f002c0 42,46,49
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/001/items/034-ursulas-shell-necklace.test.ts
+  s_9c509ad8502305::t_3e31b65fa813a4 78-88,90,92-94
+  s_9c509ad8502305::t_e385f064e9bca3 5-10,68-77,89,91
+  s_6f7bd06b52aab6::t_9ed8277b1a58ad 95
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/002/characters/041-fairy-godmother-mystic-armorer.test.ts
+  s_9c509ad8502305::t_c3441f881f246c 8,148-167
+  s_6f7bd06b52aab6::t_cec989990cefd6 168
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/002/characters/012-king-louie-jungle-vip.test.ts
+  s_9c509ad8502305::t_d052b7f62114a4 38
+  s_9c509ad8502305::t_0fd59ee92df0e4 2
+  s_9c509ad8502305::t_586796cdf14fe5 39
+  s_9c509ad8502305::t_aac626c19d52b4 6-13,37,40-59
+  s_9c509ad8502305::t_2d21b32a66bb3f 60
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/009/characters/014-pluto-determined-defender.test.ts
+  s_9c509ad8502305::t_de35e661b20c1b 43-82,84-86
+  s_9c509ad8502305::t_8b3ca9aa7706f5 83
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/002/characters/114-minnie-mouse-wide-eyed-diver.test.ts
+  s_9c509ad8502305::t_c6073e5343bc0f 92-104,106-110,112-122
+  s_6f7bd06b52aab6::t_d00b4842cb4438 105,111
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/003/characters/007-kida-protector-of-atlantis.test.ts
+  s_9c509ad8502305::t_dbf89269da1346 4,97-116
+  s_6f7bd06b52aab6::t_a3d8a2d5ea15dd 117
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/003/characters/017-pluto-determined-defender.test.ts
+  s_9c509ad8502305::t_b4e7140003ceb2 2,4,77-112
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/001/actions/195-a-whole-new-world.test.ts
+  s_9c509ad8502305::t_fb4337e0ed08b4 3
+  s_9c509ad8502305::t_17910177abcecc 56-82
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/003/characters/019-pongo-determined-father.test.ts
+  s_9c509ad8502305::t_570013615b29a8 136-167
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/003/characters/083-prince-john-phony-king.test.ts
+  s_9c509ad8502305::t_47a55508fa46b7 80-95
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/003/characters/191-sheriff-of-nottingham-corrupt-official.test.ts
+  s_9c509ad8502305::t_c9aff1b5f2860e 98
+  s_9c509ad8502305::t_ffe218f85b8326 5,97,100-127,135,137-143
+  s_9c509ad8502305::t_e957410c263d6e 99
+  s_9c509ad8502305::t_6461e598a2e3dd 128-134,136
+  s_6f7bd06b52aab6::t_1dafdcdef239f3 144
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/003/locations/034-tianas-palace-jazz-restaurant.test.ts
+  s_9c509ad8502305::t_0c90e1720cb7dc 4,45-69
+  s_9c509ad8502305::t_83d29a1f4f79b8 70
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/002/characters/159-sisu-divine-water-dragon.test.ts
+  s_9c509ad8502305::t_2050b6f1f31f3d 45-54,56-72
+  s_6f7bd06b52aab6::t_e499e199a0efa0 55
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/002/actions/099-improvise.test.ts
+  s_9c509ad8502305::t_4fd93245ed0eb1 27-35,42,44,52
+  s_9c509ad8502305::t_bd2f1bdd8e6248 36-39,41,45-51
+  s_6f7bd06b52aab6::t_0375f5c027126e 40,43
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/009/characters/160-alice-growing-girl.test.ts
+  s_9c509ad8502305::t_03454863898eb5 2-7,137-160
+  s_6f7bd06b52aab6::t_31f2ff1824a960 161-162
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/003/actions/061-it-calls-me.test.ts
+  s_9c509ad8502305::t_0c71d7fff536c6 51-74
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/002/characters/143-cogsworth-talking-clock.test.ts
+  s_9c509ad8502305::t_783f6c077b397d 4-5,51-84
+  s_6f7bd06b52aab6::t_e3d16226834986 85
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/003/characters/015-perdita-devoted-mother.test.ts
+  s_9c509ad8502305::t_d2ec6f8b2fb0d6 4,138-158,160-162
+  s_6f7bd06b52aab6::t_7d658371fe8258 159,163
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/003/characters/042-jafar-striking-illusionist.test.ts
+  s_9c509ad8502305::t_e922086d99a91f 64-95
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/002/characters/093-the-queen-disguised-peddler.test.ts
+  s_9c509ad8502305::t_5fee7e0df46ec9 45-55
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/002/characters/148-grand-pabbie-oldest-and-wisest.test.ts
+  s_9c509ad8502305::t_0e471dde3877fc 2-4,6
+  s_9c509ad8502305::t_8d70bcfbd4b2b3 10-15,17-21,23,83-105
+  s_6f7bd06b52aab6::t_df42a21a1fe491 5,16,22,106
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/003/characters/003-chernabog-evildoer.test.ts
+  s_9c509ad8502305::t_32825bac39aee4 2-6
+  s_9c509ad8502305::t_16365ee684a672 9,43-62
+  s_6f7bd06b52aab6::t_f98536c3d8a117 63
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/002/characters/070-beast-relentless.test.ts
+  s_9c509ad8502305::t_1f380294ece3a6 10-11,173-207,209-213
+  s_9c509ad8502305::t_039d6c38587c55 2-4,6
+  s_6f7bd06b52aab6::t_7436a1fb9fb7ee 5,208,214
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/002/characters/172-beast-selfless-protector.test.ts
+  s_9c509ad8502305::t_882bb5de145b51 121
+  s_9c509ad8502305::t_b288314673da2b 120
+  s_9c509ad8502305::t_e9741d811bb689 4-6,119,122-140
+  s_6f7bd06b52aab6::t_0f297231da3e34 141
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/009/characters/002-pongo-determined-father.test.ts
+  s_9c509ad8502305::t_5fc4f0110064a9 135-167
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/001/characters/035-anna-heir-to-arendelle.test.ts
+  s_9c509ad8502305::t_36bd78a7e08236 5,80-109
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/001/characters/037-dr-facilier-agent-provocateur.test.ts
+  s_9c509ad8502305::t_02f8db9199a9f7 7-8,172-188,190-200
+  s_6f7bd06b52aab6::t_539c1f31d2b263 189
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/001/characters/074-flynn-rider-charming-rogue.test.ts
+  s_9c509ad8502305::t_229518a35fdac8 8-13,181-195,197-212
+  s_6f7bd06b52aab6::t_9a9194a90efc1a 196
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/001/characters/050-marshmallow-persistent-guardian.test.ts
+  s_9c509ad8502305::t_83e48e7754a0d3 5,133-164
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/002/actions/096-bibbidi-bobbidi-boo.test.ts
+  s_9c509ad8502305::t_d866e71dc08d46 6-10,12-15,17,137-161
+  s_9c509ad8502305::t_f33bf6b6beaaea 2
+  s_6f7bd06b52aab6::t_7283e1af606435 11,16,162
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/009/characters/035-the-queen-wicked-and-vain.test.ts
+  s_9c509ad8502305::t_dbf844cfedd3f4 75-96
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/001/characters/058-tinker-bell-peter-pans-ally.test.ts
+  s_9c509ad8502305::t_89909d71a7348d 61-71
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/009/items/135-dinner-bell.test.ts
+  s_9c509ad8502305::t_a9e04c7c9e53f8 28-49
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/002/actions/129-go-the-distance.test.ts
+  s_9c509ad8502305::t_1afb082a866c9b 40
+  s_9c509ad8502305::t_f2394c8d3d6b2f 26-35,37-39,41-42
+  s_6f7bd06b52aab6::t_4cf930150f3dfe 36
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/002/actions/199-let-the-storm-rage-on.test.ts
+  s_9c509ad8502305::t_0e700747923207 27-35,37-40
+  s_6f7bd06b52aab6::t_6a579961c9ad16 36
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/002/characters/019-rapunzel-gifted-artist.test.ts
+  s_9c509ad8502305::t_3acbd4e60f0e07 2-4,6
+  s_9c509ad8502305::t_caec6c7831ee79 11-30,92-105,107-110,112,114-117
+  s_9c509ad8502305::t_98b38c7bbd8b26 111,113
+  s_6f7bd06b52aab6::t_ceb6e97af8bac6 5,106,118
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/003/actions/130-on-your-feet-now.test.ts
+  s_9c509ad8502305::t_78e1f56cd5052e 5,27-40
+  s_6f7bd06b52aab6::t_365091decaddd3 41
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/003/characters/091-ursula-deceiver-of-all.test.ts
+  s_9c509ad8502305::t_444f6f787ee2ee 2,13-14,41-137
+  s_9c509ad8502305::t_58821125297a86 6
+  s_9c509ad8502305::t_dea282e648fb95 3-5,7-11
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/003/characters/182-mickey-mouse-trumpeter.test.ts
+  s_9c509ad8502305::t_a33166a5769286 4-5,149,152-173
+  s_9c509ad8502305::t_e4d6b3269da649 150
+  s_9c509ad8502305::t_636df3a9c84fac 151
+  s_9c509ad8502305::t_9b7ee8b2a65247 174
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/002/characters/016-mulan-reflecting.test.ts
+  s_9c509ad8502305::t_88dbea2fbb1ae1 6,72-85,87-93
+  s_9c509ad8502305::t_c2fcac45faec78 2
+  s_6f7bd06b52aab6::t_c225ab9d65ed14 86,94
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/002/characters/002-christopher-robin-adventurer.test.ts
+  s_9c509ad8502305::t_c5d66d8c1f59d2 87-107
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/003/characters/047-magic-carpet-flying-rug.test.ts
+  s_9c509ad8502305::t_bb49a91b370cbb 71-96
+  s_9c509ad8502305::t_a147249abc75dd 2-6
+  s_6f7bd06b52aab6::t_6dbf1e83592be1 97
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/003/characters/108-hydra-deadly-serpent.test.ts
+  s_9c509ad8502305::t_b0346442838455 5-6,89-113
+  s_9c509ad8502305::t_b329b3afebf346 114
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/002/actions/030-painting-the-roses-red.test.ts
+  s_9c509ad8502305::t_6d0b4536d1408b 59-78
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/002/actions/032-zero-to-hero.test.ts
+  s_9c509ad8502305::t_2393248bf0f562 19-21,23-26,28-31,33-34,67-85
+  s_6f7bd06b52aab6::t_70ca773ca1bf41 2-6,22,27,32,86
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/009/characters/043-elsa-spirit-of-winter.test.ts
+  s_9c509ad8502305::t_91cc70bbfe6da7 32-91
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/009/actions/130-i2i.test.ts
+  s_9c509ad8502305::t_03f6b7593af4f8 3-7,114-147
+  s_6f7bd06b52aab6::t_1d97931a981cdd 2,148-149
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c41c61cc9d7ed5fc620b140f2a74f53fe00d5150",
+  "prompts": {},
+  "sessions": {
+    "s_6f7bd06b52aab6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "69acb8af-7ab9-4e97-9216-c6ab9679ed6f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    },
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
