@@ -52,7 +52,7 @@ export const kangaNurturingMotherI18n: Record<Languages, I18nProperties> = {
       {
         title: "SANO Y SALVO",
         description:
-          "Siempre que este personaje realice una misión, elige un personaje tuyo y ese personaje no podrá ser desafiado hasta el comienzo de tu próximo turno.",
+          "Siempre que este personaje realice una misión, elige otro personaje tuyo y ese personaje no podrá ser desafiado hasta el comienzo de tu próximo turno.",
       },
     ],
   },

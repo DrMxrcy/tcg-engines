@@ -94,3 +94,9 @@ describe("Syndrome - Evil Inventor", () => {
     });
   });
 });
+
+describe("syndromeEvilInventor card data", () => {
+  it("is no longer flagged missingTests now that its tests exist", () => {
+    expect(syndromeEvilInventor.missingTests).toBeUndefined();
+  });
+});

@@ -31,7 +31,6 @@ export const violetParrAtWitsEnd: CharacterCard = {
   willpower: 1,
   lore: 1,
   inkable: true,
-  missingTests: true,
   externalIds: {
     lorcast: "crd_92fe9e279ebd46b5922826303ea92d27",
     tcgPlayer: "692077",

@@ -184,3 +184,13 @@ describe("Kanga - Nurturing Mother", () => {
     });
   });
 });
+
+describe("kangaNurturingMother i18n", () => {
+  it("Spanish text says another chosen character of yours (otro)", () => {
+    expect(kangaNurturingMother.i18n.es.text?.[0]).toEqual({
+      title: "SANO Y SALVO",
+      description:
+        "Siempre que este personaje realice una misión, elige otro personaje tuyo y ese personaje no podrá ser desafiado hasta el comienzo de tu próximo turno.",
+    });
+  });
+});

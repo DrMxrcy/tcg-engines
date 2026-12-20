@@ -50,9 +50,9 @@ export const scarHeartlessHunterP2ChallengeI18n: Record<Languages, I18nPropertie
     version: "Cazador sin corazón",
     text: [
       {
-        title: "DIENTES DESNUDOS",
+        title: "DIENTES Y AMBICIONES",
         description:
-          "Cuando juegues con este personaje, inflige 2 daños al personaje tuyo elegido para infligir 2 daños al personaje elegido.",
+          "Cuando juegues con este personaje, inflige 2 daños a un personaje tuyo elegido para infligir 2 daños a otro personaje elegido.",
       },
     ],
   },

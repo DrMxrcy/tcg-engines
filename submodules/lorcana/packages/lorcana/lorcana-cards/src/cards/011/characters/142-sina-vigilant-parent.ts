@@ -31,7 +31,6 @@ export const sinaVigilantParent: CharacterCard = {
   willpower: 1,
   lore: 1,
   inkable: true,
-  missingTests: true,
   externalIds: {
     lorcast: "crd_6f3a637fc61e4ad084fc878c55ff543c",
     tcgPlayer: "673739",
