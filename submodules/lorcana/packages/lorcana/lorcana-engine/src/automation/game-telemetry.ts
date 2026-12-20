@@ -80,6 +80,31 @@ export interface HeadlessPlayerTelemetry {
   cards: Record<string, HeadlessCardTelemetry>;
 }
 
+/**
+ * How a card left: `challenge` is a banish from challenge damage, `banish`
+ * any other banish (an effect, damage resolved at once or at the game state
+ * check, an ability cost), `discard` a card an effect made a player discard
+ * from hand.
+ */
+export type HeadlessRemovalKind = "banish" | "challenge" | "discard";
+
+export interface HeadlessRemovalRecord {
+  kind: HeadlessRemovalKind;
+  /**
+   * The card that caused the removal: the other combatant in a challenge, or
+   * the card whose effect banished or made discard. Null when no card caused
+   * it: a game rule (a banish at the game state check with no cause) or a
+   * cost the player paid (banishing a card to activate an ability).
+   */
+  actorDefinitionId: string | null;
+  /** The actor card's owner; null with a null actor. */
+  actorOwner: PlayerId | null;
+  targetDefinitionId: string;
+  targetOwner: PlayerId;
+  /** The game turn the removal happened in. */
+  turn: number;
+}
+
 export interface HeadlessGameTelemetry {
   winner?: PlayerId;
   /** The turn number when the summary is taken. */
@@ -94,6 +119,8 @@ export interface HeadlessGameTelemetry {
    * winner counts.
    */
   decidedTurn: number | null;
+  /** Every banish and effect discard observed, in order. */
+  removals: HeadlessRemovalRecord[];
   players: Record<PlayerId, HeadlessPlayerTelemetry>;
 }
 
@@ -184,6 +211,34 @@ export function createGameTelemetryCollector(): GameTelemetryCollector {
   let currentTurn = 0;
   const firstFromZone = new Map<string, string>();
   const turnLore: TurnLoreSnapshot[] = [];
+  const removals: HeadlessRemovalRecord[] = [];
+
+  const ownerOf = (instanceId: string): PlayerId | undefined =>
+    (server?.staticResources.instances.get(instanceId) as { ownerID?: string } | undefined)
+      ?.ownerID as PlayerId | undefined;
+
+  const recordRemoval = (
+    kind: HeadlessRemovalKind,
+    actorId: string | null,
+    targetId: string,
+    turn: number,
+    fallbackOwner?: string,
+  ) => {
+    const targetOwner = ownerOf(targetId) ?? (fallbackOwner as PlayerId | undefined);
+    if (targetOwner === undefined) {
+      return;
+    }
+    const actorOwner = actorId === null ? undefined : ownerOf(actorId);
+    const hasActor = actorId !== null && actorOwner !== undefined;
+    removals.push({
+      kind,
+      actorDefinitionId: hasActor ? definitionOf(actorId) : null,
+      actorOwner: hasActor ? actorOwner : null,
+      targetDefinitionId: definitionOf(targetId),
+      targetOwner,
+      turn,
+    });
+  };
 
   const snapshotLore = (state: LorcanaMatchState): Map<string, number> =>
     new Map([...players.keys()].map((playerId) => [playerId, readLore(state, playerId)]));
@@ -279,8 +334,14 @@ export function createGameTelemetryCollector(): GameTelemetryCollector {
 
   const observe = (events: readonly PublishedGameEvent[], state: LorcanaMatchState) => {
     firstFromZone.clear();
+    // The turn each event happened in: the command's turn until a new turn starts.
+    let eventTurn = currentTurn;
     for (const { event } of events) {
       switch (event.kind) {
+        case "TURN_STARTED": {
+          eventTurn = event.turn;
+          break;
+        }
         case "CARD_MOVED": {
           if (!firstFromZone.has(event.cardId)) {
             firstFromZone.set(event.cardId, event.fromZone ?? "");
@@ -312,6 +373,23 @@ export function createGameTelemetryCollector(): GameTelemetryCollector {
           break;
         }
         case "CUSTOM": {
+          if (event.customType === "cardBanished") {
+            const { cardId, sourceId, reason } = event.data;
+            const kind = reason === "lethal damage from challenge" ? "challenge" : "banish";
+            // A paid cost, or a state-based banish with no cause (its source is the card itself).
+            const noActor =
+              reason === "activated ability cost" ||
+              (reason === "lethal damage (state-based)" && sourceId === cardId);
+            recordRemoval(kind, noActor ? null : sourceId, cardId, eventTurn);
+            break;
+          }
+          if (event.customType === "cardsDiscarded") {
+            const { cardIds, sourceId, playerId } = event.data;
+            for (const cardId of cardIds) {
+              recordRemoval("discard", sourceId ?? null, cardId, eventTurn, playerId);
+            }
+            break;
+          }
           if (event.customType !== "cardPlayed") {
             break;
           }
@@ -367,6 +445,7 @@ export function createGameTelemetryCollector(): GameTelemetryCollector {
         totalTurns: state.ctx.status.turn ?? 0,
         endReason,
         decidedTurn: null,
+        removals: removals.map((removal) => ({ ...removal })),
         players: {} as Record<PlayerId, HeadlessPlayerTelemetry>,
       };
       const winner = server.getWinner();

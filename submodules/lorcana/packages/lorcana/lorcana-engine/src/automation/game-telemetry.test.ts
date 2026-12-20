@@ -8,6 +8,7 @@ import {
   LorcanaMultiplayerTestEngine,
   PLAYER_ONE,
   PLAYER_TWO,
+  createMockAction,
   createMockCharacter,
 } from "../testing";
 import type { LorcanaMatchState } from "../types";
@@ -291,6 +292,28 @@ describe("game telemetry", () => {
         expect(telemetry.decidedTurn).toBe(
           referenceDecidedTurn(telemetry.winner, reference.turnEnds, reference.final),
         );
+        // Every card that went from play to a discard is one banish record, of its owner.
+        const banished: string[] = [];
+        let before = initial;
+        for (const record of records) {
+          for (const playerId of [PLAYER_ONE, PLAYER_TWO]) {
+            const discard = record.state.ctx.zones.private.zoneCards[`discard:${playerId}`] ?? [];
+            const play = before.ctx.zones.private.zoneCards[`play:${playerId}`] ?? [];
+            for (const cardId of play) {
+              if (discard.includes(cardId)) banished.push(`${playerId}:${definitionOf(cardId)}`);
+            }
+          }
+          before = record.state;
+        }
+        const recorded = telemetry.removals
+          .filter((removal) => removal.kind !== "discard")
+          .map((removal) => `${removal.targetOwner}:${removal.targetDefinitionId}`);
+        expect(recorded.toSorted()).toEqual(banished.toSorted());
+        for (const removal of telemetry.removals) {
+          expect(removal.turn).toBeLessThanOrEqual(telemetry.totalTurns);
+          if (removal.kind === "challenge")
+            expect(removal.actorOwner).not.toBe(removal.targetOwner);
+        }
         expect(telemetry.winner).toBe(rollout.winner);
         expect(telemetry.totalTurns).toBe(rollout.endTurn);
         expect(telemetry.endReason).toBe("game-ended");
@@ -713,5 +736,181 @@ describe("game telemetry", () => {
       expect(one.loreGoalTurn).toBe(first + 2);
       expect(two.loreGoalTurn).toBeNull();
     });
+  });
+});
+
+describe("removal records", () => {
+  const hero = (id: string, strength: number, willpower: number) =>
+    createMockCharacter({ id, name: `Removal ${id}`, cost: 1, strength, willpower, lore: 1 });
+  const action = (id: string, effect: unknown) =>
+    createMockAction({
+      id,
+      name: `Removal ${id}`,
+      cost: 0,
+      abilities: [{ type: "action", effect } as never],
+    });
+  const turnOf = (engine: LorcanaMultiplayerTestEngine) => engine.getServerEngine().getTurnNumber();
+  const removalsOf = (collector: ReturnType<typeof createGameTelemetryCollector>) =>
+    collector.summarize("no-actor").removals;
+  const observe = (engine: LorcanaMultiplayerTestEngine) => {
+    const collector = createGameTelemetryCollector();
+    collector.attach(engine.getServerEngine());
+    return collector;
+  };
+
+  it("records a challenge banish with the attacker as actor", () => {
+    const attacker = hero("attacker", 5, 9);
+    const defender = hero("defender", 1, 2);
+    const engine = LorcanaMultiplayerTestEngine.createWithFixture(
+      { play: [attacker], deck: 3 },
+      { play: [{ card: defender, exerted: true }], deck: 3 },
+    );
+    const collector = observe(engine);
+    expect(engine.asPlayerOne().challenge(attacker, defender)).toBeSuccessfulCommand();
+    expect(removalsOf(collector)).toEqual([
+      {
+        kind: "challenge",
+        actorDefinitionId: attacker.id,
+        actorOwner: PLAYER_ONE as PlayerId,
+        targetDefinitionId: defender.id,
+        targetOwner: PLAYER_TWO as PlayerId,
+        turn: turnOf(engine),
+      },
+    ]);
+  });
+
+  it("records a banish effect with its card as actor", () => {
+    const victim = hero("banish-victim", 1, 4);
+    const banish = action("banish-action", { type: "banish", target: "CHOSEN_CHARACTER" });
+    const engine = LorcanaMultiplayerTestEngine.createWithFixture(
+      { hand: [banish], deck: 3 },
+      { play: [victim], deck: 3 },
+    );
+    const collector = observe(engine);
+    const target = engine.findCardInstanceId(victim, "play", PLAYER_TWO);
+    expect(engine.asPlayerOne().playCard(banish, { targets: [target] })).toBeSuccessfulCommand();
+    expect(removalsOf(collector)).toEqual([
+      {
+        kind: "banish",
+        actorDefinitionId: banish.id,
+        actorOwner: PLAYER_ONE as PlayerId,
+        targetDefinitionId: victim.id,
+        targetOwner: PLAYER_TWO as PlayerId,
+        turn: turnOf(engine),
+      },
+    ]);
+  });
+
+  it("records lethal effect damage with its card as actor", () => {
+    const victim = hero("damage-victim", 1, 2);
+    const damage = action("damage-action", {
+      type: "deal-damage",
+      amount: 3,
+      target: "CHOSEN_CHARACTER",
+    });
+    const engine = LorcanaMultiplayerTestEngine.createWithFixture(
+      { hand: [damage], deck: 3 },
+      { play: [victim], deck: 3 },
+    );
+    const collector = observe(engine);
+    const target = engine.findCardInstanceId(victim, "play", PLAYER_TWO);
+    expect(engine.asPlayerOne().playCard(damage, { targets: [target] })).toBeSuccessfulCommand();
+    expect(engine.asPlayerTwo().getCardZone(victim)).toBe("discard");
+    expect(removalsOf(collector)).toEqual([
+      expect.objectContaining({
+        kind: "banish",
+        actorDefinitionId: damage.id,
+        actorOwner: PLAYER_ONE,
+        targetDefinitionId: victim.id,
+        targetOwner: PLAYER_TWO,
+      }),
+    ]);
+  });
+
+  it("keeps the effect as actor for a banish at the game state check", () => {
+    const victim = hero("state-check-victim", 1, 3);
+    const shrink = action("shrink-action", {
+      type: "modify-stat",
+      stat: "willpower",
+      modifier: -2,
+      duration: "this-turn",
+      target: "CHOSEN_CHARACTER",
+    });
+    const engine = LorcanaMultiplayerTestEngine.createWithFixture(
+      { hand: [shrink], deck: 3 },
+      { play: [{ card: victim, damage: 1 }], deck: 3 },
+    );
+    const collector = observe(engine);
+    const target = engine.findCardInstanceId(victim, "play", PLAYER_TWO);
+    expect(engine.asPlayerOne().playCard(shrink, { targets: [target] })).toBeSuccessfulCommand();
+    // 1 damage against 3 - 2 = 1 willpower: banished by the game state check.
+    expect(engine.asPlayerTwo().getCardZone(victim)).toBe("discard");
+    expect(removalsOf(collector)).toEqual([
+      expect.objectContaining({
+        kind: "banish",
+        actorDefinitionId: shrink.id,
+        actorOwner: PLAYER_ONE,
+        targetDefinitionId: victim.id,
+        targetOwner: PLAYER_TWO,
+      }),
+    ]);
+  });
+
+  it("records a banish paid as a cost with no actor", () => {
+    const vanisher = createMockCharacter({
+      id: "removal-cost-vanisher",
+      name: "Removal Cost Vanisher",
+      cost: 1,
+      abilities: [
+        {
+          id: "removal-cost-vanish",
+          name: "VANISH",
+          type: "activated",
+          cost: { banishSelf: true },
+          effect: { type: "draw", amount: 1, target: "CONTROLLER" },
+          text: "VANISH — Banish this character to draw a card.",
+        } as never,
+      ],
+    });
+    const engine = LorcanaMultiplayerTestEngine.createWithFixture({ play: [vanisher], deck: 3 });
+    const collector = observe(engine);
+    expect(engine.asPlayerOne().activateAbility(vanisher, "VANISH")).toBeSuccessfulCommand();
+    expect(removalsOf(collector)).toEqual([
+      {
+        kind: "banish",
+        actorDefinitionId: null,
+        actorOwner: null,
+        targetDefinitionId: vanisher.id,
+        targetOwner: PLAYER_ONE as PlayerId,
+        turn: turnOf(engine),
+      },
+    ]);
+  });
+
+  it("records a forced discard with the effect's card as actor", () => {
+    const kept = hero("discard-kept", 1, 1);
+    const discard = action("discard-action", {
+      type: "discard",
+      amount: 1,
+      target: "OPPONENT",
+      random: true,
+    });
+    const engine = LorcanaMultiplayerTestEngine.createWithFixture(
+      { hand: [discard], deck: 3 },
+      { hand: [kept], deck: 3 },
+    );
+    const collector = observe(engine);
+    expect(engine.asPlayerOne().playCard(discard)).toBeSuccessfulCommand();
+    expect(engine.asPlayerTwo().getCardZone(kept)).toBe("discard");
+    expect(removalsOf(collector)).toEqual([
+      {
+        kind: "discard",
+        actorDefinitionId: discard.id,
+        actorOwner: PLAYER_ONE as PlayerId,
+        targetDefinitionId: kept.id,
+        targetOwner: PLAYER_TWO as PlayerId,
+        turn: turnOf(engine),
+      },
+    ]);
   });
 });

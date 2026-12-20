@@ -203,6 +203,8 @@ export interface CardsDiscardedPayload {
   playerId: PlayerId;
   amount: number;
   cardIds: CardInstanceId[];
+  /** The card whose effect made the player discard. */
+  sourceId?: CardInstanceId;
 }
 
 export interface TurnPassedPayload {
