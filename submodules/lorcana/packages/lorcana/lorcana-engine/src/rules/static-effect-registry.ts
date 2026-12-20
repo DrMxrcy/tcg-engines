@@ -691,6 +691,93 @@ export function buildStaticEffectRegistry(
   };
 
   // ------------------------------------------------------------------
+  // Pass 1.9 — Classification grants (property-modification[classification]).
+  // A classification gained from a static ability is part of the card's
+  // characteristics, so every other static ability that filters on it must
+  // see it (Chief Bogo - Calling the Shots DEPUTIZE makes your other
+  // characters Detectives for Judy Hopps - Lead Detective's LATERAL THINKING).
+  // Materialized before the keyword pass; later passes read the
+  // classification-augmented definition getter below.
+  // ------------------------------------------------------------------
+  for (const sourceId of inPlayIds) {
+    const sourceDef = getDefinitionByInstanceId(sourceId);
+    if (!sourceDef) continue;
+    const controllerId = cardIndex[sourceId]?.controllerID as PlayerId | undefined;
+
+    for (let abilityIdx = 0; abilityIdx < (sourceDef.abilities ?? []).length; abilityIdx++) {
+      const ability = (sourceDef.abilities ?? [])[abilityIdx];
+      if (ability.type !== "static") continue;
+      const effect = ability.effect as unknown as Record<string, unknown>;
+      if (
+        effect.type !== "property-modification" ||
+        effect.property !== "classification" ||
+        effect.operation !== "add"
+      )
+        continue;
+
+      const classification =
+        typeof effect.value === "string" && (effect.value as string).trim().length > 0
+          ? (effect.value as string).trim()
+          : undefined;
+      if (!classification) continue;
+
+      const condOk = evaluateStaticCondition({
+        condition: ability.condition,
+        state: flatState,
+        controllerId,
+        sourceId,
+        getDefinitionByInstanceId,
+        getCardStrengthByInstanceId: getRegistryStrength,
+        getCardWillpowerByInstanceId: getRegistryWillpower,
+      });
+      if (!condOk) continue;
+
+      for (const targetId of inPlayIds) {
+        if (
+          !matchesDerivedStateTarget(
+            state,
+            flatState,
+            effect.target,
+            sourceId,
+            targetId,
+            controllerId,
+            getDefinitionByInstanceId,
+          )
+        )
+          continue;
+
+        addToTarget(byTarget, targetId, {
+          sourceId,
+          sourceControllerId: controllerId!,
+          abilityIndex: abilityIdx,
+          abilityName: ability.name,
+          kind: "grant-classification",
+          payload: { classification },
+        });
+      }
+    }
+  }
+
+  const getDefinitionWithGrantedClassifications: GetDef = (id: CardInstanceId) => {
+    const baseDef = getDefinitionByInstanceId(id);
+    if (!baseDef) return undefined;
+
+    const granted = (byTarget.get(id) ?? [])
+      .filter((e) => e.kind === "grant-classification")
+      .map((e) => e.payload.classification as Classification);
+    if (granted.length === 0) return baseDef;
+
+    const printed = (baseDef.classifications ?? []) as Classification[];
+    const added = [...new Set(granted)].filter((c) => !printed.includes(c));
+    if (added.length === 0) return baseDef;
+
+    return {
+      ...baseDef,
+      classifications: [...printed, ...added],
+    } as LorcanaCardDefinition;
+  };
+
+  // ------------------------------------------------------------------
   // Pass 2a — Keywords (gain-keyword, lose-keyword)
   // Evaluated before grants/restrictions so that keyword-dependent
   // targets (e.g. YOUR_OTHER_EVASIVE_CHARACTERS) see conditionally
@@ -717,7 +804,7 @@ export function buildStaticEffectRegistry(
         state: flatState,
         controllerId,
         sourceId,
-        getDefinitionByInstanceId,
+        getDefinitionByInstanceId: getDefinitionWithGrantedClassifications,
         getCardStrengthByInstanceId: getRegistryStrength,
         getCardWillpowerByInstanceId: getRegistryWillpower,
       });
@@ -745,7 +832,7 @@ export function buildStaticEffectRegistry(
                     controllerId:
                       controllerId ?? (cardIndex[sourceId]?.controllerID as PlayerId | undefined),
                     sourceId,
-                    getDefinitionByInstanceId,
+                    getDefinitionByInstanceId: getDefinitionWithGrantedClassifications,
                   });
                   return v > 0 ? v : undefined;
                 })()
@@ -775,7 +862,7 @@ export function buildStaticEffectRegistry(
                 sourceId,
                 targetId,
                 sourceControllerId,
-                getDefinitionByInstanceId,
+                getDefinitionWithGrantedClassifications,
               )
             )
               continue;
@@ -814,7 +901,7 @@ export function buildStaticEffectRegistry(
               sourceId,
               targetId,
               sourceControllerId,
-              getDefinitionByInstanceId,
+              getDefinitionWithGrantedClassifications,
             )
           )
             continue;
@@ -841,7 +928,7 @@ export function buildStaticEffectRegistry(
   // targets like YOUR_OTHER_EVASIVE_CHARACTERS.
   // ------------------------------------------------------------------
   const getDefinitionWithGrantedKeywords: GetDef = (id: CardInstanceId) => {
-    const baseDef = getDefinitionByInstanceId(id);
+    const baseDef = getDefinitionWithGrantedClassifications(id);
     if (!baseDef) return undefined;
 
     const keywordEffects = (byTarget.get(id) ?? []).filter(
@@ -1025,7 +1112,10 @@ export function buildStaticEffectRegistry(
         effectType === "lose-keyword" ||
         (effectType === "conditional" &&
           (effect.then as Record<string, unknown> | undefined)?.type === "modify-stat") ||
-        (effectType === "property-modification" && effect.property === "singer-threshold")
+        (effectType === "property-modification" && effect.property === "singer-threshold") ||
+        (effectType === "property-modification" &&
+          effect.property === "classification" &&
+          effect.operation === "add")
       ) {
         continue;
       }
@@ -1040,45 +1130,6 @@ export function buildStaticEffectRegistry(
         getCardWillpowerByInstanceId: getRegistryWillpower,
       });
       if (!condOk) continue;
-
-      // ----- property-modification[classification] -----
-      if (
-        effectType === "property-modification" &&
-        effect.property === "classification" &&
-        effect.operation === "add"
-      ) {
-        const classification =
-          typeof effect.value === "string" && (effect.value as string).trim().length > 0
-            ? (effect.value as string).trim()
-            : undefined;
-        if (!classification) continue;
-
-        const sourceControllerId = controllerId;
-        for (const targetId of inPlayIds) {
-          if (
-            !matchesDerivedStateTarget(
-              state,
-              flatState,
-              effect.target,
-              sourceId,
-              targetId,
-              sourceControllerId,
-              getDefinitionByInstanceId,
-            )
-          )
-            continue;
-
-          addToTarget(byTarget, targetId, {
-            sourceId,
-            sourceControllerId: controllerId!,
-            abilityIndex: abilityIdx,
-            abilityName: ability.name,
-            kind: "grant-classification",
-            payload: { classification },
-          });
-        }
-        continue;
-      }
 
       // ----- restriction -----
       // Handle direct restriction effects and conditional wrappers.
