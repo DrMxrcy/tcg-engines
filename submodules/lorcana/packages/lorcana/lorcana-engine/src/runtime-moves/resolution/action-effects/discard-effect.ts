@@ -179,7 +179,11 @@ export function resolveDiscardEffect(
       : resolveTargetPlayerIds(
           ctx,
           cardPlayed,
-          effect.target,
+          // The shared EACH_OPPONENT expansion is a single-opponent alias; every
+          // opponent discards, in turn order from the active player (CR 6.7.6).
+          effect.target === "EACH_OPPONENT"
+            ? { selector: "each-player", excludeSelf: true }
+            : effect.target,
           getCombinedSelectionInput(resolutionInput),
           resolutionInput.eventSnapshot,
         );
