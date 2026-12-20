@@ -1,4 +1,4 @@
-import type { CardInstanceId } from "#core";
+import type { CardInstanceId, PlayerId } from "#core";
 import type { ModifyStatEffect } from "@tcg/lorcana-types";
 import type { CardPlayedPayload } from "../../../types";
 import { createLorcanaLogProjection } from "../../../types";
@@ -14,6 +14,8 @@ import type { PlayCardExecutionContext } from "./types";
 type ResolvedModifyStatEffectInput = {
   targets: CardInstanceId[];
   modifierByTarget?: Record<CardInstanceId, number>;
+  /** Real seats for turn windows (inside for-each-opponent the context is narrowed). */
+  seatPlayerIds?: readonly PlayerId[];
 };
 
 function isSupportedStat(
@@ -84,7 +86,7 @@ export function resolveModifyStatEffect(
       currentTurn,
       nonStacking: effect.nonStacking === true,
       turnPlayerId,
-      playerIds: ctx.framework.state.playerIds,
+      playerIds: resolvedInput.seatPlayerIds ?? ctx.framework.state.playerIds,
     });
     if (stat === "willpower" && modifier < 0) {
       reducedWillpower = true;

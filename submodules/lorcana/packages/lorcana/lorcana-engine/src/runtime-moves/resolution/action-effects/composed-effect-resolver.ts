@@ -3093,6 +3093,7 @@ const actionEffectResolvers: Record<SupportedActionEffectType, ActionEffectResol
     resolveModifyStatEffect(ctx, cardPlayed, effect as ModifyStatEffect, {
       modifierByTarget: Object.keys(combinedByTarget).length > 0 ? combinedByTarget : undefined,
       targets: resolved.resolvedTargets,
+      seatPlayerIds: resolutionInput.eventSnapshot?.opponentIterationPlayerIds,
     });
     return RESOLVED_ACTION_EFFECT;
   },

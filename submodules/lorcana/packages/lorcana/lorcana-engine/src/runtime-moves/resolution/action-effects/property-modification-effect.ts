@@ -66,7 +66,10 @@ export function resolvePropertyModificationEffect(
         targetOwnerId,
         controllerId: cardPlayed.playerId,
         turnPlayerId,
-        playerIds: ctx.framework.state.playerIds,
+        // Inside for-each-opponent the seats are narrowed; windows count real seats.
+        playerIds:
+          resolutionInput.eventSnapshot?.opponentIterationPlayerIds ??
+          ctx.framework.state.playerIds,
       },
     );
     const currentMeta = (ctx.cards.require(targetId).meta ?? {}) as LorcanaCardMeta;
