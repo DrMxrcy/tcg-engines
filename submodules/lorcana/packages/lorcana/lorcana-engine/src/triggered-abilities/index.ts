@@ -1488,6 +1488,18 @@ function evaluateTriggeredAbilityCondition(args: {
       if (!targetId) {
         return false;
       }
+      // CR 6.7.6: a self play trigger checked after the card left play (lethal damage, CR 1.8)
+      // reads the card's state as it entered play.
+      const eventSnapshot = resolutionInput.eventSnapshot;
+      const stateAtPlay =
+        eventSnapshot !== undefined &&
+        eventSnapshot.subjectCardId === targetId &&
+        ctx.framework.zones.getCardZone(targetId)?.split(":")[0] !== "play"
+          ? eventSnapshot.subjectStateAtPlay
+          : undefined;
+      if (stateAtPlay) {
+        return stateAtPlay.exerted;
+      }
       return ctx.cards.require(targetId).meta?.state === "exerted";
     }
     case "opponent-has-damaged-character": {

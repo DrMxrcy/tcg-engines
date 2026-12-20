@@ -329,3 +329,72 @@ describe("Merida - Wisp Conjurer - BECKON sees an entrant banished by lethal dam
     expect(testEngine.asPlayerOne().getBagCount()).toBe(0);
   });
 });
+
+const lethalWelcome = createMockCharacter({
+  id: "merida-wisp-conjurer-lethal-welcome",
+  name: "Lethal Welcome",
+  cost: 2,
+  abilities: [
+    {
+      id: "merida-wisp-conjurer-lethal-welcome-1",
+      name: "HARSH WELCOME",
+      type: "triggered",
+      text: "HARSH WELCOME Whenever you play a character, deal 3 damage to chosen character.",
+      trigger: {
+        event: "play",
+        on: { controller: "you", cardType: "character" },
+        timing: "whenever",
+      },
+      effect: { type: "deal-damage", amount: 3, target: "CHOSEN_CHARACTER" },
+    },
+  ],
+});
+
+describe("Merida - Wisp Conjurer - FOCUSED ENERGY after she is banished", () => {
+  // FOCUSED ENERGY has no "if" clause (CR 6.2.4 does not apply): the draw is the payoff for
+  // entering play exerted. If she leaves play before it resolves, CR 6.7.6 uses her last known
+  // state, exerted, so the draw still happens.
+  it("still draws when she entered exerted and was banished before the draw resolved", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      play: [lethalWelcome],
+      hand: [meridaWispConjurer],
+      deck: [focusedEnergyDraw],
+      inkwell: meridaWispConjurer.cost,
+    });
+
+    expect(
+      testEngine.asPlayerOne().playCard(meridaWispConjurer, { resolveOptional: true }),
+    ).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().getBagCount()).toBe(2);
+
+    const merida = testEngine.findCardInstanceId(meridaWispConjurer, "play");
+    expect(
+      testEngine.asPlayerOne().resolvePendingByCard(lethalWelcome, { targets: [merida] }),
+    ).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().getCardZone(meridaWispConjurer)).toBe("discard");
+
+    // The draw is the only bag item left and resolves on its own.
+    expect(testEngine.asPlayerOne().getBagCount()).toBe(0);
+    expect(testEngine.asPlayerOne().getCardZone(focusedEnergyDraw)).toBe("hand");
+  });
+
+  it("does not draw when she entered ready and was banished", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      play: [lethalWelcome],
+      hand: [meridaWispConjurer],
+      deck: [focusedEnergyDraw],
+      inkwell: meridaWispConjurer.cost,
+    });
+
+    expect(
+      testEngine.asPlayerOne().playCard(meridaWispConjurer, { resolveOptional: false }),
+    ).toBeSuccessfulCommand();
+    const merida = testEngine.findCardInstanceId(meridaWispConjurer, "play");
+    expect(
+      testEngine.asPlayerOne().resolvePendingByCard(lethalWelcome, { targets: [merida] }),
+    ).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().getCardZone(meridaWispConjurer)).toBe("discard");
+    expect(testEngine.asPlayerOne().getCardZone(focusedEnergyDraw)).toBe("deck");
+    expect(testEngine.asPlayerOne().getBagCount()).toBe(0);
+  });
+});
