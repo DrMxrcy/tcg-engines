@@ -37,6 +37,11 @@ export interface DynamicAmountEventSnapshot {
   cardsUnderCountBeforeBanish?: number;
   cardsUnderIdsBeforeBanish?: ReadonlyArray<CardInstanceId>;
   classificationsBeforeBanish?: ReadonlyArray<Classification>;
+  /**
+   * CR 6.2.3: the played card's exerted state and damage as it entered play, read only once
+   * that card has left play (e.g. banished by the game state check for lethal damage, CR 1.8).
+   */
+  subjectStateAtPlay?: Readonly<{ exerted: boolean; damage: number }>;
   keywordsBeforeBanish?: ReadonlyArray<string>;
   damageDealt?: number;
   healedAmount?: number;
