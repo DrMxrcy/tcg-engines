@@ -351,6 +351,8 @@ export type ActivateAbilityExecutionOptions = {
   inkDrops?: number;
   abilityIndex?: number;
   targets?: CardInput[];
+  /** Chosen amount for an "up to N" effect when `targets` are given at activation. */
+  amount?: number;
   /** Structured effect selections; merged into `targets` for the runtime move. */
   effectSelections?: LorcanaRuntimeMoveParams["activateAbility"]["effectSelections"];
   choiceIndex?: number;
@@ -4597,6 +4599,7 @@ export abstract class LorcanaEngineBase {
           "inkDrops" in cardOrAbility ||
           "abilityIndex" in cardOrAbility ||
           "targets" in cardOrAbility ||
+          "amount" in cardOrAbility ||
           "effectSelections" in cardOrAbility ||
           "choiceIndex" in cardOrAbility ||
           "costs" in cardOrAbility));
@@ -4748,6 +4751,7 @@ export abstract class LorcanaEngineBase {
         ? { effectSelections: resolvedOptions.effectSelections }
         : {}),
       ...(resolvedOptions.inkDrops !== undefined ? { inkDrops: resolvedOptions.inkDrops } : {}),
+      ...(resolvedOptions.amount !== undefined ? { amount: resolvedOptions.amount } : {}),
       ...(resolvedOptions.choiceIndex !== undefined
         ? { choiceIndex: resolvedOptions.choiceIndex }
         : {}),

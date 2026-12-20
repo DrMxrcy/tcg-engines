@@ -908,6 +908,15 @@ export const activateAbility: LorcanaMoveDefinition<"activateAbility"> = {
       return pendingFailure;
     }
 
+    if (
+      ctx.args.amount !== undefined &&
+      (typeof ctx.args.amount !== "number" ||
+        !Number.isFinite(ctx.args.amount) ||
+        ctx.args.amount < 0)
+    ) {
+      return createFailure("Ability amount must be a non-negative number", "INVALID_ACTION_AMOUNT");
+    }
+
     const { cardId, abilityIndex } = ctx.args;
     const currentPlayer = ctx.framework.state.currentPlayer as PlayerId | undefined;
     if (!currentPlayer) {
@@ -1417,6 +1426,9 @@ export const activateAbility: LorcanaMoveDefinition<"activateAbility"> = {
     }
     if (ctx.args.choiceIndex !== undefined) {
       resolutionInput.choiceIndex = ctx.args.choiceIndex;
+    }
+    if (ctx.args.amount !== undefined) {
+      resolutionInput.amount = ctx.args.amount;
     }
 
     // Emit be-chosen events for targets of this activated ability
