@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "0.5.0",
-  "nextId": 196,
+  "nextId": 197,
   "items": [
     {
       "id": 1,
@@ -1751,6 +1751,14 @@
       "type": "bug",
       "version": "0.5.0",
       "file": "plans/195-lorcana-manual-debug-moves-manualsetlore-manualsetinkdrops-manualshuffledeck-and-the-other-manual-moves-are-valid-in.md"
+    },
+    {
+      "id": 196,
+      "slug": "lorcana-eeyore-in-the-way-and-ursula-s-plan-encode-their-next-turn-as-until-start-of-next-turn-so-in-3-players-every",
+      "title": "Lorcana: Eeyore - In the Way and Ursula's Plan encode \"their next turn\" as until-start-of-next-turn, so in 3+ players every opponent's restriction lasts until the controller's next turn",
+      "type": "bug",
+      "version": "0.5.0",
+      "file": "plans/196-lorcana-eeyore-in-the-way-and-ursula-s-plan-encode-their-next-turn-as-until-start-of-next-turn-so-in-3-players-every.md"
     }
   ],
   "settings": {
@@ -1758,7 +1766,7 @@
     "gitTagOnRelease": false,
     "requireAcceptance": true
   },
-  "last_seen_sha": "a8d883865fbe8331dd211b27c43aee7d012cbd0d",
+  "last_seen_sha": "aea5aa5752cb31cc64a5079c8870eddd88736d8c",
   "versionDates": {
     "0.1.1": "2026-12-12",
     "0.1.0": "2026-12-12",
