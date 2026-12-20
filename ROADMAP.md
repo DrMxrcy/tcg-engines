@@ -26,12 +26,12 @@
 
 ### [x] v0.3.0 — 100% · 25 items · shipped 2026-12-19 ([history](CHANGELOG.internal.md))
 
-### [ ] v0.4.0 — 30%
+### [ ] v0.4.0 — 24%
 - [x] **#117 Lorcana: game telemetry records lore and ink after each own turn and the turn lore reaches 20** `feature` — 100% ([plan](.roadmap/plans/117-lorcana-game-telemetry-records-lore-and-ink-after-each-own-turn-and-the-turn-lore-reaches-20.md))
 - [x] **#118 Lorcana: game telemetry records which card removed which (banish, challenge, forced discard)** `feature` — 100% ([plan](.roadmap/plans/118-lorcana-game-telemetry-records-which-card-removed-which-banish-challenge-forced-discard.md))
 - [x] **#119 Lorcana: optional mulligan callback for headless games, and export the opening plan** `feature` — 100% ([plan](.roadmap/plans/119-lorcana-optional-mulligan-callback-for-headless-games-and-export-the-opening-plan.md))
 - [x] **#120 Lorcana: export the bot's per-card role tags** `feature` — 100% ([plan](.roadmap/plans/120-lorcana-export-the-bot-s-per-card-role-tags.md))
-- [ ] **#121 Lorcana: check engine behavior against LorcanaJSON card clarifications** `chore` — 25% ([plan](.roadmap/plans/121-lorcana-check-engine-behavior-against-lorcanajson-card-clarifications.md))
+- [x] **#121 Lorcana: check engine behavior against LorcanaJSON card clarifications** `chore` — 100% ([plan](.roadmap/plans/121-lorcana-check-engine-behavior-against-lorcanajson-card-clarifications.md))
 - [ ] **#128 Bot: information-set MCTS with determinization as an optional stronger policy for headless games and hints** `feature` — 0% ([plan](.roadmap/plans/128-bot-information-set-mcts-with-determinization-as-an-optional-stronger-policy-for-headless-games-and-hints.md))
 - [ ] **#130 Lorcana: verify the most-played current-format cards with unverified abilities, top 25 then next 25, in play-rate order** `chore` — 25% (+1 waiting) ([plan](.roadmap/plans/130-lorcana-verify-the-most-played-current-format-cards-with-unverified-abilities-top-25-then-next-25-in-play-rate-order.md))
 - [ ] **#135 Lorcana: card text glitches with correct effects (Q3Y, dzp, tI0, c7R, rjK, lTK, QI3, wWW)** `bug` — 0% ([plan](.roadmap/plans/135-lorcana-card-text-glitches-with-correct-effects-q3y-dzp-ti0-c7r-rjk-ltk-qi3-www.md))
@@ -45,6 +45,15 @@
 - [ ] **#143 Lorcana: Spanish text of Scar - Heartless Hunter and Kanga - Nurturing Mother still has the old wording; five Alert cards keep missingTests: true** `bug` — 0% ([plan](.roadmap/plans/143-lorcana-spanish-text-of-scar-heartless-hunter-and-kanga-nurturing-mother-still-has-the-old-wording-five-alert-cards.md))
 - [x] **#160 Triage app handoff 3: 11 suspected card-rules bugs from another client's community reports, plus a Support-then-removal bot idea** `chore` — 100% ([plan](.roadmap/plans/160-triage-app-handoff-3-11-suspected-card-rules-bugs-from-another-client-s-community-reports-plus-a-support-then-removal.md))
 - [ ] **#161 Lorcana: Metamorphosis can shift Anna - Soothing Sister from the discard even when no card left a discard this turn (her Shift 0 condition is skipped)** `bug` — 0% ([plan](.roadmap/plans/161-lorcana-metamorphosis-can-shift-anna-soothing-sister-from-the-discard-even-when-no-card-left-a-discard-this-turn-her.md))
+- [ ] **#163 Lorcana: Gramma Tala - Storyteller goes from inkwell back to hand when Dr. Facilier - Agent Provocateur's trigger resolves after hers (set1-146 ruling)** `bug` — 0% ([plan](.roadmap/plans/163-lorcana-gramma-tala-storyteller-goes-from-inkwell-back-to-hand-when-dr-facilier-agent-provocateur-s-trigger-resolves.md))
+- [ ] **#164 Lorcana: Mickey Mouse - Trumpeter's Sound the Call cannot play a character with Shift (set3-182, set9-172 ruling)** `bug` — 0% ([plan](.roadmap/plans/164-lorcana-mickey-mouse-trumpeter-s-sound-the-call-cannot-play-a-character-with-shift-set3-182-set9-172-ruling.md))
+- [ ] **#165 Lorcana: King Louie - Jungle VIP triggers for itself when banished in the same challenge (set2-012 ruling)** `bug` — 0% ([plan](.roadmap/plans/165-lorcana-king-louie-jungle-vip-triggers-for-itself-when-banished-in-the-same-challenge-set2-012-ruling.md))
+- [ ] **#166 Lorcana: Madam Mim - Rival of Merlin banishes a character at end of turn after it left play and returned to hand (set2-048 ruling)** `bug` — 0% ([plan](.roadmap/plans/166-lorcana-madam-mim-rival-of-merlin-banishes-a-character-at-end-of-turn-after-it-left-play-and-returned-to-hand-set2-048.md))
+- [ ] **#167 Lorcana: Lucifer - Cunning Cat "discard 2 cards" with one card in hand discards nothing (set2-085 ruling)** `bug` — 0% ([plan](.roadmap/plans/167-lorcana-lucifer-cunning-cat-discard-2-cards-with-one-card-in-hand-discards-nothing-set2-085-ruling.md))
+- [ ] **#168 Lorcana: Beast - Selfless Protector redirected damage ignores Resist of the original target (set2-172 ruling)** `bug` — 0% ([plan](.roadmap/plans/168-lorcana-beast-selfless-protector-redirected-damage-ignores-resist-of-the-original-target-set2-172-ruling.md))
+- [ ] **#169 Lorcana: Lucky - The 15th Puppy lets the player keep fewer revealed cost-2-or-less characters than the card requires (set3-008 ruling)** `bug` — 0% ([plan](.roadmap/plans/169-lorcana-lucky-the-15th-puppy-lets-the-player-keep-fewer-revealed-cost-2-or-less-characters-than-the-card-requires-set3.md))
+- [ ] **#170 Lorcana: Sheriff of Nottingham - Corrupt Official triggers once for several simultaneous discards (set3-191 ruling)** `bug` — 0% ([plan](.roadmap/plans/170-lorcana-sheriff-of-nottingham-corrupt-official-triggers-once-for-several-simultaneous-discards-set3-191-ruling.md))
+- [ ] **#171 Lorcana: Teeth and Ambitions skips the second damage when the first is fully prevented; the ruling says it is still dealt (set2-130)** `bug` — 0% ([plan](.roadmap/plans/171-lorcana-teeth-and-ambitions-skips-the-second-damage-when-the-first-is-fully-prevented-the-ruling-says-it-is-still-dealt.md))
 
 ### [ ] v0.5.0 — 4%
 - [ ] **#131 Lorcana: an EACH_OPPONENT any-number discard never prompts the second opponent in a 3-player game** `bug` — 0% ([plan](.roadmap/plans/131-lorcana-an-each-opponent-any-number-discard-never-prompts-the-second-opponent-in-a-3-player-game.md))

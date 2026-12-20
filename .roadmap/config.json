@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "0.4.0",
-  "nextId": 163,
+  "nextId": 172,
   "items": [
     {
       "id": 1,
@@ -1479,6 +1479,78 @@
       "type": "bug",
       "version": "0.5.0",
       "file": "plans/162-lorcana-multiplayer-an-opponents-player-restriction-reaches-only-one-opponent-in-a-3-player-game-toulouse-rough-and.md"
+    },
+    {
+      "id": 163,
+      "slug": "lorcana-gramma-tala-storyteller-goes-from-inkwell-back-to-hand-when-dr-facilier-agent-provocateur-s-trigger-resolves",
+      "title": "Lorcana: Gramma Tala - Storyteller goes from inkwell back to hand when Dr. Facilier - Agent Provocateur's trigger resolves after hers (set1-146 ruling)",
+      "type": "bug",
+      "version": "0.4.0",
+      "file": "plans/163-lorcana-gramma-tala-storyteller-goes-from-inkwell-back-to-hand-when-dr-facilier-agent-provocateur-s-trigger-resolves.md"
+    },
+    {
+      "id": 164,
+      "slug": "lorcana-mickey-mouse-trumpeter-s-sound-the-call-cannot-play-a-character-with-shift-set3-182-set9-172-ruling",
+      "title": "Lorcana: Mickey Mouse - Trumpeter's Sound the Call cannot play a character with Shift (set3-182, set9-172 ruling)",
+      "type": "bug",
+      "version": "0.4.0",
+      "file": "plans/164-lorcana-mickey-mouse-trumpeter-s-sound-the-call-cannot-play-a-character-with-shift-set3-182-set9-172-ruling.md"
+    },
+    {
+      "id": 165,
+      "slug": "lorcana-king-louie-jungle-vip-triggers-for-itself-when-banished-in-the-same-challenge-set2-012-ruling",
+      "title": "Lorcana: King Louie - Jungle VIP triggers for itself when banished in the same challenge (set2-012 ruling)",
+      "type": "bug",
+      "version": "0.4.0",
+      "file": "plans/165-lorcana-king-louie-jungle-vip-triggers-for-itself-when-banished-in-the-same-challenge-set2-012-ruling.md"
+    },
+    {
+      "id": 166,
+      "slug": "lorcana-madam-mim-rival-of-merlin-banishes-a-character-at-end-of-turn-after-it-left-play-and-returned-to-hand-set2-048",
+      "title": "Lorcana: Madam Mim - Rival of Merlin banishes a character at end of turn after it left play and returned to hand (set2-048 ruling)",
+      "type": "bug",
+      "version": "0.4.0",
+      "file": "plans/166-lorcana-madam-mim-rival-of-merlin-banishes-a-character-at-end-of-turn-after-it-left-play-and-returned-to-hand-set2-048.md"
+    },
+    {
+      "id": 167,
+      "slug": "lorcana-lucifer-cunning-cat-discard-2-cards-with-one-card-in-hand-discards-nothing-set2-085-ruling",
+      "title": "Lorcana: Lucifer - Cunning Cat \"discard 2 cards\" with one card in hand discards nothing (set2-085 ruling)",
+      "type": "bug",
+      "version": "0.4.0",
+      "file": "plans/167-lorcana-lucifer-cunning-cat-discard-2-cards-with-one-card-in-hand-discards-nothing-set2-085-ruling.md"
+    },
+    {
+      "id": 168,
+      "slug": "lorcana-beast-selfless-protector-redirected-damage-ignores-resist-of-the-original-target-set2-172-ruling",
+      "title": "Lorcana: Beast - Selfless Protector redirected damage ignores Resist of the original target (set2-172 ruling)",
+      "type": "bug",
+      "version": "0.4.0",
+      "file": "plans/168-lorcana-beast-selfless-protector-redirected-damage-ignores-resist-of-the-original-target-set2-172-ruling.md"
+    },
+    {
+      "id": 169,
+      "slug": "lorcana-lucky-the-15th-puppy-lets-the-player-keep-fewer-revealed-cost-2-or-less-characters-than-the-card-requires-set3",
+      "title": "Lorcana: Lucky - The 15th Puppy lets the player keep fewer revealed cost-2-or-less characters than the card requires (set3-008 ruling)",
+      "type": "bug",
+      "version": "0.4.0",
+      "file": "plans/169-lorcana-lucky-the-15th-puppy-lets-the-player-keep-fewer-revealed-cost-2-or-less-characters-than-the-card-requires-set3.md"
+    },
+    {
+      "id": 170,
+      "slug": "lorcana-sheriff-of-nottingham-corrupt-official-triggers-once-for-several-simultaneous-discards-set3-191-ruling",
+      "title": "Lorcana: Sheriff of Nottingham - Corrupt Official triggers once for several simultaneous discards (set3-191 ruling)",
+      "type": "bug",
+      "version": "0.4.0",
+      "file": "plans/170-lorcana-sheriff-of-nottingham-corrupt-official-triggers-once-for-several-simultaneous-discards-set3-191-ruling.md"
+    },
+    {
+      "id": 171,
+      "slug": "lorcana-teeth-and-ambitions-skips-the-second-damage-when-the-first-is-fully-prevented-the-ruling-says-it-is-still-dealt",
+      "title": "Lorcana: Teeth and Ambitions skips the second damage when the first is fully prevented; the ruling says it is still dealt (set2-130)",
+      "type": "bug",
+      "version": "0.4.0",
+      "file": "plans/171-lorcana-teeth-and-ambitions-skips-the-second-damage-when-the-first-is-fully-prevented-the-ruling-says-it-is-still-dealt.md"
     }
   ],
   "settings": {
@@ -1486,7 +1558,7 @@
     "gitTagOnRelease": false,
     "requireAcceptance": true
   },
-  "last_seen_sha": "c8a15e998628f7e9c4fdaef0c84a99d5e69505c7",
+  "last_seen_sha": "ba569ce76ed695386d1c84ec6891f15e84d2623d",
   "versionDates": {
     "0.1.1": "2026-12-12",
     "0.1.0": "2026-12-12",
