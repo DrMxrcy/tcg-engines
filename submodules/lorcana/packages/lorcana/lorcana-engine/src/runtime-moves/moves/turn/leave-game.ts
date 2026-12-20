@@ -3,6 +3,7 @@
 // 1.8.1.3 (the last player remaining wins), 3.4 (End-of-Turn Phase).
 
 import type { MoveExecutionContext, PlayerId } from "#core";
+import type { PendingActionEffect } from "../../../types";
 import { resolveTurnOwnerId } from "../../../core/runtime/turn-owner";
 import { getNextBagResolver, hasPendingBagItems } from "../../effects/triggered-abilities";
 import { resolveEffect } from "../../resolution/resolve-effect";
@@ -73,7 +74,9 @@ export function loseAndLeaveGame(ctx: LeaveGameContext, playerId: PlayerId, reas
 /**
  * CR 9.2.3 removes what the leaving player added, not other players' effects:
  * a choice they were making for another player's effect is answered with no
- * selection, so that effect's remaining steps still resolve.
+ * selection when that is a legal answer (declining a "may", choosing up to
+ * zero). A mandatory choice (pick an option, choose at least one card) is
+ * skipped instead. Either way that effect's remaining steps still resolve.
  */
 function voidPendingChoicesOf(ctx: LeaveGameContext, playerId: PlayerId): void {
   const priority = ctx.framework.state.priority as {
@@ -85,13 +88,33 @@ function voidPendingChoicesOf(ctx: LeaveGameContext, playerId: PlayerId): void {
       break;
     }
     priority.pendingChoice = { type: "action-effect", playerID: playerId, requestID: pending.id };
-    resolveEffect.execute({
+    const moveCtx = {
       ...ctx,
       playerId,
       args: { effectId: pending.id, params: { resolveOptional: false, targets: [] } },
-    } as unknown as Parameters<typeof resolveEffect.execute>[0]);
+    } as unknown as Parameters<typeof resolveEffect.execute>[0];
+    if (!resolveEffect.validate?.({ ...moveCtx, validationMode: "final" }).valid) {
+      skipPendingStep(pending);
+    }
+    resolveEffect.execute(moveCtx);
   }
   dropPendingChoicesOf(ctx, playerId);
+}
+
+/**
+ * Turn a pending step the leaving player can't answer with nothing into a
+ * declined step that does nothing, keeping the effect's later steps.
+ */
+function skipPendingStep(pending: PendingActionEffect): void {
+  pending.kind = "optional-selection";
+  pending.effect = { type: "sequence", steps: [] };
+  delete pending.selectionContext;
+  const remainingEffects = pending.continuation?.remainingEffects;
+  if (remainingEffects) {
+    pending.continuation = { remainingEffects };
+  } else {
+    delete pending.continuation;
+  }
 }
 
 function nextPriorityHolder(

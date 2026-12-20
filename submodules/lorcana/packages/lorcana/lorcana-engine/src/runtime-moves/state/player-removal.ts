@@ -51,8 +51,8 @@ export function getPlayersRemainingAfter(G: PlayersInGameState, playerId: Player
  * Their cards go to their limbo zone (out of the game, hidden from projections),
  * their unresolved bag entries, delayed triggers and the pending effects they
  * control are dropped, and modifiers placed on their cards end. Choices they
- * were making for another player's effect stay pending: the caller resolves
- * them with no selection, then calls {@link dropPendingChoicesOf}. Effects they generated on
+ * were making for another player's effect stay pending: the caller answers
+ * them with no selection or skips them, then calls {@link dropPendingChoicesOf}. Effects they generated on
  * other players' cards or on players keep their stated duration. Passing the
  * turn when the removed player was the active player is up to the caller.
  */
