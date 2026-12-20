@@ -165,15 +165,21 @@ function readHiddenInformation(
 
   // The pool is a set the actor can work out: all of an owner's cards minus
   // the ones it sees. Sorting it by instance id drops where each card is and
-  // any dependence on deck-list order. If the owner's card list does not
-  // account for the slots exactly (a card outside every zone), fall back to
-  // the same set taken from the slots, also sorted.
+  // any dependence on deck-list order. It is never taken from the slots
+  // themselves: that set would tell the search which cards are hidden. When
+  // the pool is larger than the slots (an unseen card sits outside every
+  // zone), the seeded shuffle decides which of them are dealt; a pool smaller
+  // than its slots cannot be sampled without real slot contents, so it throws.
   const pools = new Map<string, string[]>();
   for (const ownerId of [...unknownByOwner.keys()].sort()) {
     const slotCards = unknownByOwner.get(ownerId) as Set<string>;
     const unseen = (cardsMaps.owners[ownerId] ?? []).filter((id) => !known.has(id));
-    const pool = unseen.length === slotCards.size ? unseen : [...slotCards];
-    pools.set(ownerId, pool.toSorted());
+    if (unseen.length < slotCards.size) {
+      throw new Error(
+        `determinization: '${ownerId}' has ${unseen.length} unseen cards for ${slotCards.size} hidden slots`,
+      );
+    }
+    pools.set(ownerId, unseen.toSorted());
   }
 
   const reveals = (view.ctx.zones.reveals?.active ?? []).flatMap((window) => {
@@ -243,7 +249,10 @@ function sampleDeterminization(
     const previousId = original.zoneCards[slot.zoneId]?.[slot.index] as string;
     const position = next.get(slot.ownerId) ?? 0;
     next.set(slot.ownerId, position + 1);
-    const dealtId = dealt.get(slot.ownerId)?.[position] ?? previousId;
+    const dealtId = dealt.get(slot.ownerId)?.[position];
+    if (dealtId === undefined) {
+      throw new Error(`determinization: no card left to deal for '${slot.ownerId}'`);
+    }
     return { slot, previousId, dealtId };
   });
   for (const { previousId } of placements) {
