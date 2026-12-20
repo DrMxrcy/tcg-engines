@@ -586,6 +586,20 @@ export class LorcanaServer extends LorcanaEngineBase {
           this.executeMoveInputForPlayer("passTurn", actorId, { args: {} }, undefined, {
             autoBagDrainResolverScope: "acting-player",
           }),
+        getMulliganView: (actorId) => {
+          const state = this.getState();
+          const zoneCards = state.ctx.zones.private.zoneCards;
+          const definitionOf = (instanceId: string) =>
+            this.staticResources.instances.get(instanceId)?.definitionId ?? instanceId;
+          return {
+            hand: (zoneCards[`hand:${actorId}`] ?? []).map((instanceId) => ({
+              instanceId,
+              definitionId: definitionOf(instanceId),
+            })),
+            deck: (zoneCards[`deck:${actorId}`] ?? []).map(definitionOf).sort(),
+            onPlay: state.ctx.status.otp === actorId,
+          };
+        },
       },
       options,
     );

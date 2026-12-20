@@ -45,6 +45,35 @@ export type FastRolloutPolicy =
       ): AutomatedActionCandidate | number | "pass" | undefined;
     };
 
+/** One card in the hand a mulligan callback decides on. */
+export interface FastRolloutMulliganCard {
+  instanceId: string;
+  definitionId: string;
+}
+
+/**
+ * Answers a player's mulligan instead of the rollout policy.
+ * - `hand`: the player's opening hand.
+ * - `deck`: the definition ids left in the player's deck, sorted (the
+ *   composition only, never the order, so no hidden draw leaks).
+ * - `onPlay`: the player goes first.
+ * Return the instance ids from `hand` to put on the bottom of the deck
+ * (an empty array keeps all seven).
+ */
+export type FastRolloutMulligan = (
+  hand: readonly FastRolloutMulliganCard[],
+  deck: readonly string[],
+  onPlay: boolean,
+  playerId: PlayerId,
+) => readonly string[];
+
+/** What a mulligan callback is shown, read from the host. */
+export interface FastRolloutMulliganView {
+  hand: FastRolloutMulliganCard[];
+  deck: string[];
+  onPlay: boolean;
+}
+
 export interface FastRolloutOptions {
   /** Seeds the policy's random generator. Same position + same seed = same rollout. */
   seed: number | string;
@@ -63,6 +92,12 @@ export interface FastRolloutOptions {
   policy?: FastRolloutPolicy;
   /** Forwarded to candidate enumeration. */
   searchCaps?: AutomatedActionEnumerationOptions["searchCaps"];
+  /**
+   * Answers every mulligan decision of the rollout (both players) instead of
+   * the policy. Absent, the policy picks among the enumerated mulligan
+   * candidates as before.
+   */
+  mulligan?: FastRolloutMulligan;
 }
 
 export type FastRolloutStopReason =
@@ -96,6 +131,8 @@ export interface FastRolloutHost {
   getWinner(): PlayerId | undefined;
   hasGameEnded(): boolean;
   passTurn(actorId: PlayerId): CommandResult;
+  /** The actor's mulligan view; needed only for `FastRolloutOptions.mulligan`. */
+  getMulliganView?(actorId: PlayerId): FastRolloutMulliganView;
 }
 
 const DEFAULT_MAX_STEPS = 5000;
@@ -149,6 +186,47 @@ function pickCandidate(
   }
 }
 
+/** The alterHand candidate for the mulligan callback's answer. */
+function mulliganCandidate(
+  host: FastRolloutHost,
+  actorId: PlayerId,
+  mulligan: FastRolloutMulligan,
+): AutomatedActionCandidate {
+  if (!host.getMulliganView) {
+    throw new Error("fastRollout: this host cannot show a mulligan callback the hand");
+  }
+  const view = host.getMulliganView(actorId);
+  const answer = mulligan(
+    view.hand.map((card) => ({ ...card })),
+    [...view.deck],
+    view.onPlay,
+    actorId,
+  );
+  const inHand = new Set(view.hand.map((card) => card.instanceId));
+  const cardsToMulligan: string[] = [];
+  for (const instanceId of answer) {
+    if (!inHand.has(instanceId)) {
+      throw new Error(`fastRollout: mulligan callback returned '${instanceId}', not in the hand`);
+    }
+    if (!cardsToMulligan.includes(instanceId)) {
+      cardsToMulligan.push(instanceId);
+    }
+  }
+  return {
+    family: "alterHand",
+    cardsToMulligan: cardsToMulligan as Extract<
+      AutomatedActionCandidate,
+      { family: "alterHand" }
+    >["cardsToMulligan"],
+    plan:
+      cardsToMulligan.length === 0
+        ? "keep-all"
+        : cardsToMulligan.length === view.hand.length
+          ? "full-mulligan"
+          : "structural-mulligan",
+  };
+}
+
 export function runFastRollout(
   host: FastRolloutHost,
   options: FastRolloutOptions,
@@ -196,6 +274,17 @@ export function runFastRollout(
     }
 
     const remaining = [...host.enumerate(enumerationOptions).candidates];
+    if (options.mulligan && remaining.some((candidate) => candidate.family === "alterHand")) {
+      const result = host.execute(actorId, mulliganCandidate(host, actorId, options.mulligan));
+      if (!result.success) {
+        throw new Error(
+          `fastRollout: the mulligan callback's answer was refused (${result.error})`,
+        );
+      }
+      steps += 1;
+      actionsThisTurn += 1;
+      continue;
+    }
     let applied = false;
     let attempts = 0;
     while (!applied && remaining.length > 0 && attempts < MAX_EXECUTION_RETRIES) {
