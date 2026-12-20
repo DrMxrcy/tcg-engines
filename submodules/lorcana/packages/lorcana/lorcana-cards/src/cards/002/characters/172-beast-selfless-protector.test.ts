@@ -4,6 +4,7 @@ import { beastSelflessProtector } from "./172-beast-selfless-protector";
 import { flounderVoiceOfReason } from "../../001/characters/145-flounder-voice-of-reason";
 import { teethAndAmbitions } from "../actions/130-teeth-and-ambitions";
 import { thePrinceNeverGivesUp } from "./195-the-prince-never-gives-up";
+import { resist } from "../../../helpers/abilities/resist";
 
 const allyCharacter = createMockCharacter({
   id: "beast-shield-ally",
@@ -11,6 +12,25 @@ const allyCharacter = createMockCharacter({
   cost: 2,
   strength: 3,
   willpower: 4,
+});
+
+const resistAlly = createMockCharacter({
+  id: "beast-shield-resist-ally",
+  name: "Beast Shield Resist Ally",
+  cost: 2,
+  strength: 1,
+  willpower: 4,
+  abilities: [resist(1)],
+});
+
+// Same SHIELD ANOTHER ability, plus Resist +1 of its own.
+const resistantBeast = createMockCharacter({
+  id: "beast-shield-resistant-beast",
+  name: "Resistant Beast",
+  cost: 6,
+  strength: 2,
+  willpower: 8,
+  abilities: [...beastSelflessProtector.abilities!, resist(1)],
 });
 
 const opponentAttacker = createMockCharacter({
@@ -114,6 +134,57 @@ describe("Beast - Selfless Protector", () => {
       expect(testEngine.asPlayerOne().getDamage(playerAttacker)).toBe(0);
       // Opponent's character takes normal damage from the attacker
       expect(testEngine.asPlayerTwo().getDamage(opponentCharacter)).toBe(playerAttacker.strength);
+    });
+  });
+
+  describe("challenge damage redirected to Beast", () => {
+    it("is reduced by the challenged ally's Resist before Beast takes it", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        { play: [beastSelflessProtector, { card: resistAlly, exerted: true }] },
+        { play: [opponentAttacker] },
+      );
+      expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+
+      expect(
+        testEngine.asPlayerTwo().challenge(opponentAttacker, resistAlly),
+      ).toBeSuccessfulCommand();
+
+      expect(testEngine.asPlayerOne().getDamage(beastSelflessProtector)).toBe(
+        opponentAttacker.strength - 1,
+      );
+      expect(testEngine.asPlayerOne().getDamage(resistAlly)).toBe(0);
+    });
+
+    it("is not reduced by Beast's own Resist (damage counters are put, CR 8.8.3)", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        { play: [resistantBeast, { card: allyCharacter, exerted: true }] },
+        { play: [opponentAttacker] },
+      );
+      expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+
+      expect(
+        testEngine.asPlayerTwo().challenge(opponentAttacker, allyCharacter),
+      ).toBeSuccessfulCommand();
+
+      expect(testEngine.asPlayerOne().getDamage(resistantBeast)).toBe(opponentAttacker.strength);
+      expect(testEngine.asPlayerOne().getDamage(allyCharacter)).toBe(0);
+    });
+
+    it("leaves Beast's own Resist in place when Beast itself is challenged", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        { play: [{ card: resistantBeast, exerted: true }, resistAlly] },
+        { play: [opponentAttacker] },
+      );
+      expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+
+      expect(
+        testEngine.asPlayerTwo().challenge(opponentAttacker, resistantBeast),
+      ).toBeSuccessfulCommand();
+
+      expect(testEngine.asPlayerOne().getDamage(resistantBeast)).toBe(
+        opponentAttacker.strength - 1,
+      );
+      expect(testEngine.asPlayerTwo().getDamage(opponentAttacker)).toBe(resistantBeast.strength);
     });
   });
 

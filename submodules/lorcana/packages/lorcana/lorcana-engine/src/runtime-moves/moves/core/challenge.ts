@@ -206,6 +206,8 @@ function resolveChallengeDamage(
     | typeof damageResult.defenderDefinition
     | typeof damageResult.attackerDefinition;
 
+  // Redirected damage (Beast - Selfless Protector) is reduced by the original target's Resist;
+  // the new target takes it as put counters, so its own Resist does not apply (CR 8.8.3).
   const attackerToDefenderDamage =
     finalDefenderTargetDef &&
     "cardType" in finalDefenderTargetDef &&
@@ -213,8 +215,8 @@ function resolveChallengeDamage(
       finalDefenderTargetDef.cardType === "location")
       ? finalizeChallengeDamageAmount(
           ctx,
-          finalDefenderTargetId,
-          finalDefenderTargetDef,
+          defenderId,
+          damageResult.defenderDefinition,
           defenderEvent.amount,
           attackerId,
           registry,
@@ -227,8 +229,8 @@ function resolveChallengeDamage(
       finalAttackerTargetDef.cardType === "location")
       ? finalizeChallengeDamageAmount(
           ctx,
-          finalAttackerTargetId,
-          finalAttackerTargetDef,
+          attackerId,
+          damageResult.attackerDefinition,
           attackerEvent.amount,
           defenderId,
           registry,
