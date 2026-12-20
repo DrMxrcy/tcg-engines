@@ -38,7 +38,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 - Lorcana multiplayer: a player who leaves (concede, deck-out, forfeit, clock) is removed and the game goes on; last player wins
 - Lorcana multiplayer: "each opponent" effects reach every opponent, and "chosen by an opponent" prompts ask each opponent
 - Lorcana multiplayer: "chosen opponent" offers a real choice of opponent (about 34 cards)
-- (pending) Lorcana multiplayer: opponent conditions and amounts (any / each / sum), "that player" and "their next turn" with N players
+- Lorcana multiplayer: opponent conditions and amounts (any / each / sum), "that player" and "their next turn" with N players
 - Lorcana server adapter: N seats, forwarded match rules and N-player clocks (changes what the app imports; needs owner OK)
 - (pending) Lorcana: Pod preset (Core/Infinity decks, 20 lore, 3-4 seats, random first player) and a 4-player bot gate
 
