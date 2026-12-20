@@ -18,7 +18,7 @@ _Plus behind-the-scenes performance and reliability work._
 
 ## v0.4.0 — 2026-12-20
 
-Another big round of rules accuracy for Lorcana. Dozens of cards now follow their official rulings: damage moved to Beast respects Resist, Gramma Tala and Madam Mim handle cards that leave play correctly, "up to" abilities let you choose a smaller amount, and you now pick which same-name character to play when more than one qualifies. Characters that enter play with lethal damage still trigger their abilities, granted classifications count everywhere they should, and a stronger optional computer opponent is available for practice games. Thanks for playing!
+Another big round of rules accuracy for Lorcana. Dozens of cards now follow their official rulings: damage moved to Beast respects Resist, Gramma Tala and Madam Mim handle cards that leave play correctly, "up to" abilities let you choose a smaller amount, and you now pick which same-name character to play when more than one qualifies. Characters that enter play with lethal damage still trigger their abilities, granted classifications count everywhere they should, and a new optional search-based computer opponent is available to try. Thanks for playing!
 
 ## v0.3.0 — 2026-12-19
 
