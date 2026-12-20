@@ -360,9 +360,18 @@ function lorcanaSkipEvaluation(
   input: EvaluateOpponentTimeoutInput,
   settled: MatchState,
 ): OpponentTimeoutSkipEvaluation {
-  if (!time.activePlayerID || time.activePlayerID === input.requesterPlayerId) {
+  // Only the seat holding priority can be skipped for stalling. With two
+  // seats that is the opponent or the requester; in a multiplayer game a
+  // third seat can hold priority, and the opponent is not on the clock.
+  if (time.activePlayerID !== input.opponentPlayerId) {
     if (!opponent.isInNegativeTime || opponent.timeoutCount < 1) {
-      return { allowed: false, reason: "requester_has_priority" };
+      return {
+        allowed: false,
+        reason:
+          !time.activePlayerID || time.activePlayerID === input.requesterPlayerId
+            ? "requester_has_priority"
+            : "within_limit",
+      };
     }
     return {
       allowed: true,

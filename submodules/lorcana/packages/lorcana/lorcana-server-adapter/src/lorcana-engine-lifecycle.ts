@@ -4,6 +4,7 @@ import {
   loadLorcanaServerAuthoritativeSnapshot,
   LorcanaServer,
   type LorcanaEngineInit,
+  type LorcanaMatchRulesInput,
   type LorcanaServerAuthoritativeSnapshot,
   type Player,
 } from "@tcg/lorcana-engine";
@@ -19,36 +20,90 @@ import type {
 } from "@tcg/shared/game-engine";
 import { LorcanaServerEngine } from "./lorcana-server-engine";
 
+/** Most seats a Lorcana match accepts: two players, or a 3-4 player multiplayer game (CR 9.1). */
+export const LORCANA_MAX_SEATS = 4;
+
+/**
+ * Lorcana create input: the universal {@link ServerEngineCreateInput} plus
+ * optional multiplayer seats and match rules. A 2-player caller passes the
+ * universal shape unchanged.
+ */
+export interface LorcanaServerEngineCreateInput extends ServerEngineCreateInput {
+  /**
+   * Every seat in turn order (CR 2.1.3: clockwise from the starting player),
+   * 2 to {@link LORCANA_MAX_SEATS} distinct ids. Must start with
+   * `player1Id`, `player2Id`. Omitted: the two seats `player1Id`, `player2Id`.
+   */
+  playerIds?: readonly string[];
+  /** Match-level rules (e.g. Pack Rush, CR 10.2) forwarded to the engine. Omitted: the normal game. */
+  matchRules?: LorcanaMatchRulesInput;
+}
+
+/**
+ * Lorcana restore context: the universal {@link ServerEngineRestoreContext}
+ * plus the seats of a multiplayer match (same rules as
+ * {@link LorcanaServerEngineCreateInput.playerIds}).
+ */
+export interface LorcanaServerEngineRestoreContext extends ServerEngineRestoreContext {
+  playerIds?: readonly string[];
+}
+
+/**
+ * The seat list of a match: `playerIds` when given, else the two universal
+ * seats. Throws on a list that is too short or long, repeats a seat, or does
+ * not start with `player1Id`, `player2Id`.
+ */
+export function resolveLorcanaSeatIds(input: {
+  player1Id: string;
+  player2Id: string;
+  playerIds?: readonly string[];
+}): string[] {
+  const seats = input.playerIds ? [...input.playerIds] : [input.player1Id, input.player2Id];
+  if (seats.length < 2 || seats.length > LORCANA_MAX_SEATS) {
+    throw new Error(
+      `Lorcana adapter: a match has 2 to ${LORCANA_MAX_SEATS} seats, got ${seats.length}`,
+    );
+  }
+  if (new Set(seats).size !== seats.length) {
+    throw new Error(`Lorcana adapter: seat ids must be distinct, got [${seats.join(", ")}]`);
+  }
+  if (seats[0] !== input.player1Id || seats[1] !== input.player2Id) {
+    throw new Error(
+      `Lorcana adapter: playerIds must start with player1Id ("${input.player1Id}") ` +
+        `and player2Id ("${input.player2Id}"), got [${seats.join(", ")}]`,
+    );
+  }
+  return seats;
+}
+
 /**
  * Lorcana implementation of the {@link GameAdapter.createServerEngine} hook.
  * Wires the play module's generic create-input into a {@link LorcanaServer}
  * and wraps the result in the game-agnostic {@link ServerGameEngine}.
  */
 export async function lorcanaCreateServerEngine(
-  input: ServerEngineCreateInput,
+  input: LorcanaServerEngineCreateInput,
 ): Promise<ServerGameEngine> {
-  const players: Player[] = [{ id: input.player1Id }, { id: input.player2Id }];
+  const seats = resolveLorcanaSeatIds(input);
+  const players: Player[] = seats.map((id) => ({ id }));
   // Series rule: when the play module designates a chooser (loser of the
   // most recent decisive game in a best-of-N), that player gets the
   // chooseWhoGoesFirst privilege. Game 1 has no designation, so we fall
-  // back to a coin flip. We refuse a chooser id that is neither seat —
-  // silently coercing one would produce a "player" the engine has no
-  // record of and break the setup phase.
-  if (
-    input.firstPlayerChooserId !== undefined &&
-    input.firstPlayerChooserId !== input.player1Id &&
-    input.firstPlayerChooserId !== input.player2Id
-  ) {
+  // back to a coin flip (a uniform draw among the seats). We refuse a
+  // chooser id that is no seat — silently coercing one would produce a
+  // "player" the engine has no record of and break the setup phase.
+  if (input.firstPlayerChooserId !== undefined && !seats.includes(input.firstPlayerChooserId)) {
     throw new Error(
-      `lorcanaCreateServerEngine: firstPlayerChooserId "${input.firstPlayerChooserId}" ` +
-        `must match player1Id ("${input.player1Id}") or player2Id ("${input.player2Id}")`,
+      seats.length === 2
+        ? `lorcanaCreateServerEngine: firstPlayerChooserId "${input.firstPlayerChooserId}" ` +
+            `must match player1Id ("${input.player1Id}") or player2Id ("${input.player2Id}")`
+        : `lorcanaCreateServerEngine: firstPlayerChooserId "${input.firstPlayerChooserId}" ` +
+            `must match one of the seats [${seats.join(", ")}]`,
     );
   }
-  const goingFirst = input.firstPlayerChooserId
-    ? createPlayerId(input.firstPlayerChooserId)
-    : Math.random() < 0.5
-      ? createPlayerId(input.player1Id)
-      : createPlayerId(input.player2Id);
+  const goingFirst = createPlayerId(
+    input.firstPlayerChooserId ?? seats[Math.floor(Math.random() * seats.length)]!,
+  );
   const init: LorcanaEngineInit = {
     seed: input.seed,
     cardsMaps: input.cardsMaps,
@@ -59,6 +114,7 @@ export async function lorcanaCreateServerEngine(
     goingFirst,
     capturePatches: true,
     timeControl: toLorcanaTimeControl(input.timeControl),
+    ...(input.matchRules ? { matchRules: input.matchRules } : {}),
   };
   const engine = new LorcanaServer({ ...init, players });
   return new LorcanaServerEngine(engine);
@@ -92,7 +148,7 @@ export function lorcanaSerializeEngine(
  */
 export async function lorcanaRestoreEngine(
   snapshot: EngineSnapshot,
-  context: ServerEngineRestoreContext,
+  context: LorcanaServerEngineRestoreContext,
 ): Promise<ServerGameEngine> {
   const cardsMaps =
     normalizeOptionalCardsMaps(snapshot.cardsMaps) ?? buildCardsMapsFromHistoricDecks(context);
@@ -117,10 +173,7 @@ export async function lorcanaRestoreEngine(
       ? snapshot.metadata.turnStartStateID
       : null;
   const cardCatalog = getLorcanaCardCatalogSync();
-  const players = [
-    { id: createPlayerId(context.player1Id) },
-    { id: createPlayerId(context.player2Id) },
-  ];
+  const players = resolveLorcanaSeatIds(context).map((id) => ({ id: createPlayerId(id) }));
 
   const lorcanaServer = loadLorcanaServerAuthoritativeSnapshot(
     {
