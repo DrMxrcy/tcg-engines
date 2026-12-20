@@ -1,0 +1,71 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/013/items/072-source-of-the-vine-three-player.test.ts
+  s_9c509ad8502305::t_9651a7114eae16 1-45
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/011/characters/077-chernabog-unnatural-force.ts
+  s_9c509ad8502305::t_a5f1f528b8bd67 78
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/008/characters/102-flynn-rider-breaking-and-entering-three-player.test.ts
+  s_9c509ad8502305::t_035bf4218cb26d 1-72
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/011/characters/077-chernabog-unnatural-force-three-player.test.ts
+  s_9c509ad8502305::t_14da905f85a9fa 1-65
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/010/characters/056-hades-looking-for-a-deal-three-player.test.ts
+  s_9c509ad8502305::t_53c3a0367249d1 1-51
+submodules/lorcana/packages/lorcana/lorcana-engine/src/lorcana-engine-base.ts
+  s_9c509ad8502305::t_182d19ad6b012c 3962
+  s_9c509ad8502305::t_68f3e15ca276a9 3929-3933,3936-3939,3941-3943
+  s_9c509ad8502305::t_b0f476221e99d0 3940
+  s_9c509ad8502305::t_1e9709ec406f88 3979
+  s_9c509ad8502305::t_8584184e4179e6 3994-3999
+  s_9c509ad8502305::t_3352e1d0e95bd0 4130
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/composed-effect-resolver.ts
+  s_9c509ad8502305::t_448815761e9e2e 977-981
+  s_9c509ad8502305::t_08736249bfba9e 239
+  s_9c509ad8502305::t_918e520db45abe 983-989,1042-1048
+  s_9c509ad8502305::t_949ee18f51af32 2798-2802
+  s_9c509ad8502305::t_1227a7dc668b19 2803,4034
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/010/characters/192-fairy-godmother-magical-benefactor-three-player.test.ts
+  s_9c509ad8502305::t_9c9b5955c24b89 1-69
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/006/characters/206-tiana-restaurant-owner-enchanted.ts
+  s_9c509ad8502305::t_5e158d03b283fa 49
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/010/actions/219-sudden-scare-epic.ts
+  s_9c509ad8502305::t_fa099ad970c13f 46
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/010/characters/056-hades-looking-for-a-deal.ts
+  s_9c509ad8502305::t_d4ff71e996e235 67
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/010/actions/164-sudden-scare-three-player.test.ts
+  s_9c509ad8502305::t_942183ebba613b 1-35
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/006/characters/016-tiana-restaurant-owner-three-player.test.ts
+  s_9c509ad8502305::t_cf909cd47ce92e 1-60
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/010/actions/164-sudden-scare.ts
+  s_9c509ad8502305::t_a4dbb7b4c64e8f 45
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/010/characters/242-hades-looking-for-a-deal-iconic.ts
+  s_9c509ad8502305::t_e87127cc3ecb12 68
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/010/characters/192-fairy-godmother-magical-benefactor.ts
+  s_9c509ad8502305::t_960db8c1a24265 85-86
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/001/characters/147-hades-infernal-schemer-three-player.test.ts
+  s_9c509ad8502305::t_e3549afc9106ac 1-35
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/008/characters/102-flynn-rider-breaking-and-entering.ts
+  s_9c509ad8502305::t_ec137db41a65c1 48
+  s_9c509ad8502305::t_805d4260e00905 54
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/selection-context.ts
+  s_9c509ad8502305::t_2b32120ec25775 34
+  s_9c509ad8502305::t_d22fc3d7f250d8 320-322
+  s_9c509ad8502305::t_754b794ea7aac0 323-324
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/006/characters/016-tiana-restaurant-owner.ts
+  s_9c509ad8502305::t_3f10051a16278c 48
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/013/items/072-source-of-the-vine.ts
+  s_9c509ad8502305::t_2c3dcecfa5f28b 55
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "444864aca1c562fde81e03f12a74271938ea717e",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
