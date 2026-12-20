@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { createPlayerId } from "#core";
+import { createPlayerId, type MatchState } from "#core";
 import { initializeMatchState } from "../core/runtime/match-runtime.init";
 import { createRecordCardCatalog, createRecordCardInstanceRegistry } from "../core/runtime";
 import {
@@ -214,6 +214,9 @@ describe("lorcanaRuntimeConfig.playerView", () => {
     }).G;
     expect(playerOneG.triggeredAbilities.bag.items).toHaveLength(1);
     expect(JSON.stringify(playerOneG)).not.toContain(hiddenDrawnId);
+    const spectatorG = runtime.getFilteredView({ role: "spectator" }).G;
+    expect(spectatorG.triggeredAbilities.bag.items).toHaveLength(1);
+    expect(JSON.stringify(spectatorG)).not.toContain(hiddenDrawnId);
 
     // The drawing player still sees their own card.
     const playerTwoG = runtime.getFilteredView({
@@ -221,5 +224,108 @@ describe("lorcanaRuntimeConfig.playerView", () => {
       playerID: CANONICAL_PLAYER_TWO,
     }).G;
     expect(JSON.stringify(playerTwoG.triggeredAbilities.bag.items)).toContain(hiddenDrawnId);
+  });
+
+  it("drops hidden-source trigger registrations and usage-ledger keys from other viewers' G", () => {
+    const handCard = createMockCharacter({ id: "pv-hand-source", name: "Pv Hand Source", cost: 4 });
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      { hand: [handCard], deck: 3 },
+      { deck: 3 },
+    );
+    const handId = testEngine.findCardInstanceId(handCard, "hand", CANONICAL_PLAYER_ONE);
+    const state = JSON.parse(JSON.stringify(testEngine.getAuthoritativeState())) as MatchState;
+    // A floating trigger whose source card is in its owner's hand, plus its usage-ledger entry.
+    state.G.triggeredAbilities.registrations.push({
+      id: "pv-registration",
+      abilityId: "pv-secret-ability",
+      sourceId: handId,
+      controllerId: CANONICAL_PLAYER_ONE,
+      cardPlayed: { playerId: CANONICAL_PLAYER_ONE, cardId: handId },
+      ability: { name: "PvSecretAbilityName" },
+      lifecycle: { kind: "floating", startsAtTurn: 1, expiresAtTurn: 2 },
+      resolutionInput: {},
+    } as never);
+    state.G.triggeredAbilities.usageLedger.occurrences[`1:${handId}:pv-secret-ability`] = 1;
+    state.G.replacementEffects.usageLedger.perTurn[`1:${handId}:pv-secret-replacement`] = 1;
+
+    const view = (roleCtx: Parameters<typeof lorcanaRuntimeConfig.playerView>[1]) =>
+      JSON.stringify(lorcanaRuntimeConfig.playerView(state, roleCtx).G);
+
+    const owner = view({ role: "player", playerID: CANONICAL_PLAYER_ONE });
+    for (const needle of [handId, "PvSecretAbilityName", "pv-secret-replacement"]) {
+      expect(owner).toContain(needle);
+    }
+
+    for (const viewer of [
+      view({ role: "player", playerID: CANONICAL_PLAYER_TWO }),
+      view({ role: "spectator" }),
+    ]) {
+      for (const needle of [
+        handId,
+        "PvSecretAbilityName",
+        "pv-secret-ability",
+        "pv-secret-replacement",
+      ]) {
+        expect(viewer).not.toContain(needle);
+      }
+    }
+    expect(view({ role: "judge" })).toContain("PvSecretAbilityName");
+  });
+
+  it("keeps hidden ids outside the choice itself out of the chooser's own pending effect", () => {
+    const looker = createMockCharacter({
+      id: "pv-chooser-looker",
+      name: "Chooser Looker",
+      cost: 1,
+      abilities: [
+        {
+          type: "triggered",
+          trigger: { event: "play", on: "SELF", timing: "when" },
+          effect: {
+            type: "scry",
+            amount: 2,
+            destinations: [
+              { zone: "hand", min: 0, max: 1 },
+              { zone: "deck-bottom", remainder: true },
+            ],
+          },
+        },
+      ] as never,
+    });
+    const opponentHandCard = createMockCharacter({
+      id: "pv-opponent-hand-card",
+      name: "Pv Opponent Hand Card",
+      cost: 3,
+    });
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      { hand: [looker], inkwell: 1, deck: [secretTop, secretSecond] },
+      { hand: [opponentHandCard], deck: 3 },
+    );
+    const lookedAtIds = [
+      testEngine.findCardInstanceId(secretTop, "deck", CANONICAL_PLAYER_ONE),
+      testEngine.findCardInstanceId(secretSecond, "deck", CANONICAL_PLAYER_ONE),
+    ];
+    const opponentHandId = testEngine.findCardInstanceId(
+      opponentHandCard,
+      "hand",
+      CANONICAL_PLAYER_TWO,
+    );
+
+    expect(testEngine.asPlayerOne().playCard(looker)).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().resolvePendingByCard(looker)).toBeSuccessfulCommand();
+
+    const state = JSON.parse(JSON.stringify(testEngine.getAuthoritativeState())) as MatchState;
+    const pending = state.G.pendingEffects[0] as unknown as Record<string, unknown>;
+    expect(pending).toBeDefined();
+    pending.eventCardPlayed = { cardId: opponentHandId };
+
+    const chooserJson = JSON.stringify(
+      lorcanaRuntimeConfig.playerView(state, { role: "player", playerID: CANONICAL_PLAYER_ONE }).G
+        .pendingEffects,
+    );
+    for (const id of lookedAtIds) {
+      expect(chooserJson).toContain(id);
+    }
+    expect(chooserJson).not.toContain(opponentHandId);
   });
 });
