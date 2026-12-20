@@ -1,0 +1,62 @@
+.roadmap/plans/121-lorcana-check-engine-behavior-against-lorcanajson-card-clarifications.md
+  s_9c509ad8502305::t_4f8b8ee3e5e615 30
+  s_9c509ad8502305::t_f6c0d313b992a6 24
+  s_9c509ad8502305::t_11c002e6374464 38-39
+  s_9c509ad8502305::t_42976a2c0a06f7 36-37
+  s_9c509ad8502305::t_1a5295ca950128 28
+  s_9c509ad8502305::t_34e4e0f9936b5e 6,40-41
+  s_9c509ad8502305::t_e7bd58e15fa281 26
+.roadmap/config.json
+  s_9c509ad8502305::t_42976a2c0a06f7 1561
+  s_9c509ad8502305::t_41a1f702a1e2af 4,1482-1553
+ROADMAP.md
+  s_9c509ad8502305::t_34e4e0f9936b5e 29,34
+  s_9c509ad8502305::t_58b0c56b361912 48-56
+.roadmap/notes/2026-12-19-chore-121-clarifications.md
+  s_9c509ad8502305::t_b201096687ca08 150-167
+CHANGELOG.internal.md
+  s_9c509ad8502305::t_34e4e0f9936b5e 73
+  s_9c509ad8502305::t_d4a16115ed0234 62-70
+.roadmap/plans/163-lorcana-gramma-tala-storyteller-goes-from-inkwell-back-to-hand-when-dr-facilier-agent-provocateur-s-trigger-resolves.md
+  s_6f7bd06b52aab6::t_6c421105eac8ec 1-30
+.roadmap/plans/164-lorcana-mickey-mouse-trumpeter-s-sound-the-call-cannot-play-a-character-with-shift-set3-182-set9-172-ruling.md
+  s_6f7bd06b52aab6::t_e3b0d21c8aaf45 1-30
+.roadmap/plans/165-lorcana-king-louie-jungle-vip-triggers-for-itself-when-banished-in-the-same-challenge-set2-012-ruling.md
+  s_6f7bd06b52aab6::t_da340700486a1f 1-30
+.roadmap/plans/166-lorcana-madam-mim-rival-of-merlin-banishes-a-character-at-end-of-turn-after-it-left-play-and-returned-to-hand-set2-048.md
+  s_6f7bd06b52aab6::t_3b02193d7f2071 1-30
+.roadmap/plans/167-lorcana-lucifer-cunning-cat-discard-2-cards-with-one-card-in-hand-discards-nothing-set2-085-ruling.md
+  s_6f7bd06b52aab6::t_e7978ac6e82a58 1-30
+.roadmap/plans/168-lorcana-beast-selfless-protector-redirected-damage-ignores-resist-of-the-original-target-set2-172-ruling.md
+  s_6f7bd06b52aab6::t_cdbdc53001dbf8 1-30
+.roadmap/plans/169-lorcana-lucky-the-15th-puppy-lets-the-player-keep-fewer-revealed-cost-2-or-less-characters-than-the-card-requires-set3.md
+  s_6f7bd06b52aab6::t_2abeda0d3b01db 1-30
+.roadmap/plans/170-lorcana-sheriff-of-nottingham-corrupt-official-triggers-once-for-several-simultaneous-discards-set3-191-ruling.md
+  s_6f7bd06b52aab6::t_4a20e662069d75 1-30
+.roadmap/plans/171-lorcana-teeth-and-ambitions-skips-the-second-damage-when-the-first-is-fully-prevented-the-ruling-says-it-is-still-dealt.md
+  s_6f7bd06b52aab6::t_cb494cb1016730 1-30
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ca1e4b41b498dd55feccdecd0217031eee0fa651",
+  "prompts": {},
+  "sessions": {
+    "s_6f7bd06b52aab6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "69acb8af-7ab9-4e97-9216-c6ab9679ed6f",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    },
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
