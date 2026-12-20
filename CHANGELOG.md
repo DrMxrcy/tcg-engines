@@ -8,9 +8,9 @@ _Plus behind-the-scenes performance and reliability work._
 
 _Plus behind-the-scenes performance and reliability work._
 
-## v0.3.0 — (in progress)
+## v0.3.0 — 2026-12-19
 
-_Plus behind-the-scenes performance and reliability work._
+A big round of rules accuracy for Lorcana games. Several cards now match their printed text exactly, multi-player effects resolve in the right order, revealed cards stay hidden once they move, and the computer opponent no longer gets stuck shuffling characters between locations. Saved games now reload exactly as they were, the Hyperia City ban list and set rules are in place, and two new promo cards are playable. Thanks for playing!
 
 ## v0.2.0 — 2026-12-19
 

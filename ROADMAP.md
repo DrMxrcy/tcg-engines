@@ -9,7 +9,7 @@
 <!-- Free-form; sync never rewrites this region. ONE bullet per idea (`roadmap.py idea`).
      Long write-ups (brainstorms, review findings) go to .roadmap/notes/ files and get linked. -->
 <!-- roadmap:auto:start -->
-**Current version: v0.3.0**
+**Current version: v0.4.0**
 
 ## 📊 Versions
 
@@ -23,32 +23,7 @@
 
 ### [x] v0.2.0 — 100% · 6 items · shipped 2026-12-19 ([history](CHANGELOG.internal.md))
 
-### [x] v0.3.0 — 100%
-- [x] **#124 Lorcana: deck format definitions omit Hyperia City (set 14) and the current Core ban list** `bug` — 100% ([plan](.roadmap/plans/124-lorcana-deck-format-definitions-omit-hyperia-city-set-14-and-the-current-core-ban-list.md))
-- [x] **#75 Test the engine paths the app depends on that no suite runs (save/restore 2%, replay 5%, view filter 0%) and the 678 card files without active tests** `chore` — 100% ([plan](.roadmap/plans/075-test-the-engine-paths-the-app-depends-on-that-no-suite-runs-save-restore-2-replay-5-view-filter-0-and-the-678-card.md))
-- [x] **#102 Lorcana: no test covers per-player gain-lore replacement or that a blocked player does not consume it; base-0 gain-lore now returns before the replacement runs** `bug` — 100% ([plan](.roadmap/plans/102-lorcana-no-test-covers-per-player-gain-lore-replacement-or-that-a-blocked-player-does-not-consume-it-base-0-gain-lore.md))
-- [x] **#103 Lorcana: Hades - Dark Usurper format test uses a stub lookup and the lore-win guard test asserts nothing; public inkwell reveal still logs as a look** `bug` — 100% ([plan](.roadmap/plans/103-lorcana-hades-dark-usurper-format-test-uses-a-stub-lookup-and-the-lore-win-guard-test-asserts-nothing-public-inkwell.md))
-- [x] **#104 Lorcana: chosen-by-you/opponent per-player discard tests do not assert each target player was asked** `bug` — 100% ([plan](.roadmap/plans/104-lorcana-chosen-by-you-opponent-per-player-discard-tests-do-not-assert-each-target-player-was-asked.md))
-- [x] **#105 Lorcana: planner overflow diagnostics report lower bounds as exact counts; countProduct is unused** `bug` — 100% ([plan](.roadmap/plans/105-lorcana-planner-overflow-diagnostics-report-lower-bounds-as-exact-counts-countproduct-is-unused.md))
-- [x] **#106 Lorcana: reveal-window-expiry.ts is committed executable (mode 100755)** `bug` — 100% ([plan](.roadmap/plans/106-lorcana-reveal-window-expiry-ts-is-committed-executable-mode-100755.md))
-- [x] **#107 Lorcana: the planner slices target combinations to 16 before ordering, so effects with more than 16 combinations (3 of 6+, 2 of 7+) still never try the rest** `bug` — 100% ([plan](.roadmap/plans/107-lorcana-the-planner-slices-target-combinations-to-16-before-ordering-so-effects-with-more-than-16-combinations-3-of-6-2.md))
-- [x] **#108 Lorcana: with 10 or more ready items and the first one unusable, the exert-items cost search hits its 64-check cap and still hides a legal play** `bug` — 100% ([plan](.roadmap/plans/108-lorcana-with-10-or-more-ready-items-and-the-first-one-unusable-the-exert-items-cost-search-hits-its-64-check-cap-and.md))
-- [x] **#109 Lorcana: an any-number discard treats selection state already on the input as the first discarder's answer (chosen-player discards, EACH_OPPONENT played with targets: [])** `bug` — 100% ([plan](.roadmap/plans/109-lorcana-an-any-number-discard-treats-selection-state-already-on-the-input-as-the-first-discarder-s-answer-chosen-player.md))
-- [x] **#110 Lorcana: reveal windows follow card ids after the card leaves the revealed zone, so a moved card stays identifiable (Mirabel song put on deck, Hades inkwell card returned at random by Ink Geyser)** `bug` — 100% ([plan](.roadmap/plans/110-lorcana-reveal-windows-follow-card-ids-after-the-card-leaves-the-revealed-zone-so-a-moved-card-stays-identifiable.md))
-- [x] **#111 Lorcana: win-game does not stop resolution, and the bot reads face-down inkwell identities for the Hades reveal choice** `bug` — 100% ([plan](.roadmap/plans/111-lorcana-win-game-does-not-stop-resolution-and-the-bot-reads-face-down-inkwell-identities-for-the-hades-reveal-choice.md))
-- [x] **#112 Lorcana: replays recorded before BUG-95/BUG-100 may diverge because each-player effects now consume RNG and bag order active player first** `bug` — 100% ([plan](.roadmap/plans/112-lorcana-replays-recorded-before-bug-95-bug-100-may-diverge-because-each-player-effects-now-consume-rng-and-bag-order.md))
-- [x] **#113 CR 2.3.0: regression tests for the Hyperia City rulings no test covers** `chore` — 100% ([plan](.roadmap/plans/113-cr-2-3-0-regression-tests-for-the-hyperia-city-rulings-no-test-covers.md))
-- [x] **#114 Lorcana: bot planner ignores must-quest (Adventurous, CR 8.16)** `bug` — 100% ([plan](.roadmap/plans/114-lorcana-bot-planner-ignores-must-quest-adventurous-cr-8-16.md))
-- [x] **#115 Lorcana: enters effects applied after the card is in play (CR 4.3.3, 6.7.9)** `bug` — 100% ([plan](.roadmap/plans/115-lorcana-enters-effects-applied-after-the-card-is-in-play-cr-4-3-3-6-7-9.md))
-- [x] **#116 Lorcana: refresh CR rule citations in engine comments and tests to 2.3.0** `chore` — 100% ([plan](.roadmap/plans/116-lorcana-refresh-cr-rule-citations-in-engine-comments-and-tests-to-2-3-0.md))
-- [x] **#122 Lorcana: the bot can still loop a character between two different free locations to the action limit (BUG-73 gap)** `bug` — 100% ([plan](.roadmap/plans/122-lorcana-the-bot-can-still-loop-a-character-between-two-different-free-locations-to-the-action-limit-bug-73-gap.md))
-- [x] **#123 Promo: Oswald - Unpredictable Rabbit** `feature` — 100% ([plan](.roadmap/plans/123-promo-oswald-unpredictable-rabbit.md))
-- [x] **#125 Lorcana: diff engine card text and names against Lorcast and LorcanaJSON** `chore` — 100% ([plan](.roadmap/plans/125-lorcana-diff-engine-card-text-and-names-against-lorcast-and-lorcanajson.md))
-- [x] **#126 Cross-check engine rulings against a second independent engine's documented assumptions** `chore` — 100% ([plan](.roadmap/plans/126-cross-check-engine-rulings-against-a-second-independent-engine-s-documented-assumptions.md))
-- [x] **#127 Move Hades - Dark Usurper out of folder 015 / set15 before the real Set 15 (Into the Inkdark, 2027-02-12) lands** `chore` — 100% ([plan](.roadmap/plans/127-move-hades-dark-usurper-out-of-folder-015-set15-before-the-real-set-15-into-the-inkdark-2027-02-12-lands.md))
-- [x] **#132 Lorcana: Maximus - Relentless Pursuer (set1-011) has Rush it does not print** `bug` — 100% ([plan](.roadmap/plans/132-lorcana-maximus-relentless-pursuer-set1-011-has-rush-it-does-not-print.md))
-- [x] **#133 Lorcana: five printed-Alert cards have no Alert keyword ability (set10-142, set11-142, set11-180, set12-143, set12-178)** `bug` — 100% ([plan](.roadmap/plans/133-lorcana-five-printed-alert-cards-have-no-alert-keyword-ability-set10-142-set11-142-set11-180-set12-143-set12-178.md))
-- [x] **#134 Lorcana: Scar - Heartless Hunter and Kanga - Nurturing Mother may target themselves where the card says "another chosen character" (rules check)** `bug` — 100% ([plan](.roadmap/plans/134-lorcana-scar-heartless-hunter-and-kanga-nurturing-mother-may-target-themselves-where-the-card-says-another-chosen.md))
+### [x] v0.3.0 — 100% · 25 items · shipped 2026-12-19 ([history](CHANGELOG.internal.md))
 
 ### [ ] v0.4.0 — 2%
 - [ ] **#117 Lorcana: game telemetry records lore and ink after each own turn and the turn lore reaches 20** `feature` — 0% ([plan](.roadmap/plans/117-lorcana-game-telemetry-records-lore-and-ink-after-each-own-turn-and-the-turn-lore-reaches-20.md))
