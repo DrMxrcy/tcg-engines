@@ -1,0 +1,68 @@
+.roadmap/config.json
+  s_9c509ad8502305::t_ae5ba22dece86d 1610-1617,1619,1623-1624
+  s_9c509ad8502305::t_31b30d4e918a66 1633
+  s_9c509ad8502305::t_9b9eaaad4e3556 4,1618,1620-1622,1625
+ROADMAP.md
+  s_9c509ad8502305::t_abfe8502fd5c77 48
+  s_9c509ad8502305::t_ae5ba22dece86d 64
+  s_9c509ad8502305::t_d18b4705b1cc83 63
+  s_9c509ad8502305::t_e3f18a3ec895ae 65
+  s_9c509ad8502305::t_2344c65a58b37a 29,62
+.roadmap/plans/177-lorcana-classifications-granted-by-activated-or-temporary-effects-detective-s-badge-magical-hunny-staff-are-not-seen-by.md
+  s_9c509ad8502305::t_2344c65a58b37a 6,34-35
+  s_9c509ad8502305::t_d5fc9810f38279 15
+  s_9c509ad8502305::t_03b912453622da 32-33
+  s_9c509ad8502305::t_886cf05cf69b93 27
+  s_9c509ad8502305::t_bbd8f430552020 19
+  s_9c509ad8502305::t_c22ddd7d5976c7 16
+  s_9c509ad8502305::t_f512301d038f8f 20
+  s_9c509ad8502305::t_9aec4618a27faf 30-31
+  s_9c509ad8502305::t_2c10e00c9db353 26
+  s_9c509ad8502305::t_16b4efbf332e6f 24
+.roadmap/plans/179-lorcana-static-effect-registry-pass-1-stat-and-count-logic-does-not-see-classifications-granted-by-pass-1-9-hades-king.md
+  s_9c509ad8502305::t_ae5ba22dece86d 1-30
+CHANGELOG.internal.md
+  s_9c509ad8502305::t_ae5ba22dece86d 78
+  s_9c509ad8502305::t_abfe8502fd5c77 62
+  s_9c509ad8502305::t_d18b4705b1cc83 77
+  s_9c509ad8502305::t_632c99d5c1daf5 76,79
+.roadmap/plans/178-lorcana-challenge-damage-redirected-to-beast-selfless-protector-uses-beast-s-resist-instead-of-the-original-defender-s.md
+  s_9c509ad8502305::t_918b1583ffb05f 15
+  s_9c509ad8502305::t_1942b707c6372f 26
+  s_9c509ad8502305::t_60d349ee42d0d9 27
+  s_9c509ad8502305::t_682c93bb189a15 19
+  s_9c509ad8502305::t_7c63c683d2704d 20
+  s_9c509ad8502305::t_9f345226859575 16
+  s_9c509ad8502305::t_31b30d4e918a66 30-31
+  s_9c509ad8502305::t_ab8742f06405b9 32-33
+  s_9c509ad8502305::t_d18b4705b1cc83 6,34-35
+  s_9c509ad8502305::t_1d45d24efe1dac 24
+.roadmap/plans/163-lorcana-gramma-tala-storyteller-goes-from-inkwell-back-to-hand-when-dr-facilier-agent-provocateur-s-trigger-resolves.md
+  s_9c509ad8502305::t_abfe8502fd5c77 6,34-35
+  s_9c509ad8502305::t_da393a498f292c 16
+  s_9c509ad8502305::t_a8561170247ade 30-33
+  s_9c509ad8502305::t_3ca7ad27648d36 27
+  s_9c509ad8502305::t_037e2d5b29055b 20
+  s_9c509ad8502305::t_e3a6d07f9d315f 24
+  s_9c509ad8502305::t_7ade950befa6e2 26
+  s_9c509ad8502305::t_0ccbc6fdfd628a 15
+  s_9c509ad8502305::t_7f7acb6b51379e 19
+.roadmap/plans/180-lorcana-whenever-you-play-a-damaged-or-exerted-character-observers-miss-a-character-that-enters-with-lethal-damage-and.md
+  s_9c509ad8502305::t_d0e90ef3ea3c4d 1-30
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "62ed7f219c23636043a6060ed7ed039b2eec5ab1",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
