@@ -1,0 +1,22 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/014/characters/117-hector-rivera-street-musician.test.ts
+  s_9c509ad8502305::t_646c3ee8795c16 12,14,233-252,258-262
+  s_9c509ad8502305::t_36cb5ae4640b28 253-257
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/composed-effect-resolver.ts
+  s_9c509ad8502305::t_8e399903d2a38f 254-257,2974-2976
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5edd4f73c6af6429c40a5b5c6f3c42b848b098c9",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
