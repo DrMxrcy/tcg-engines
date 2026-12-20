@@ -2,6 +2,12 @@ import { describe, expect, it } from "bun:test";
 import { createPlayerId } from "#core";
 import { initializeMatchState } from "../core/runtime/match-runtime.init";
 import { createRecordCardCatalog, createRecordCardInstanceRegistry } from "../core/runtime";
+import {
+  CANONICAL_PLAYER_ONE,
+  CANONICAL_PLAYER_TWO,
+  LorcanaMultiplayerTestEngine,
+  createMockCharacter,
+} from "../testing";
 import { lorcanaRuntimeConfig } from "./definition";
 
 const PLAYER_ONE = createPlayerId("player_one");
@@ -78,4 +84,142 @@ it("normal match admission rejects additional seats while fixture setup stays se
       },
     }),
   ).toThrow("exactly 2 players");
+});
+
+describe("lorcanaRuntimeConfig.playerView", () => {
+  const secretTop = createMockCharacter({
+    id: "pv-private-top",
+    name: "PvPrivateTopName",
+    cost: 5,
+  });
+  const secretSecond = createMockCharacter({
+    id: "pv-private-second",
+    name: "PvPrivateSecondName",
+    cost: 6,
+  });
+
+  it("keeps another player's suspended scry choice out of the opponent's and spectator's G", () => {
+    const looker = createMockCharacter({
+      id: "pv-private-looker",
+      name: "Private Looker",
+      cost: 1,
+      abilities: [
+        {
+          type: "triggered",
+          trigger: { event: "play", on: "SELF", timing: "when" },
+          effect: {
+            type: "scry",
+            amount: 2,
+            destinations: [
+              { zone: "hand", min: 0, max: 1 },
+              { zone: "deck-bottom", remainder: true },
+            ],
+          },
+        },
+      ] as never,
+    });
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      { hand: [looker], inkwell: 1, deck: [secretTop, secretSecond] },
+      { deck: 3 },
+    );
+    const lookedAtIds = [
+      testEngine.findCardInstanceId(secretTop, "deck", CANONICAL_PLAYER_ONE),
+      testEngine.findCardInstanceId(secretSecond, "deck", CANONICAL_PLAYER_ONE),
+    ];
+
+    expect(testEngine.asPlayerOne().playCard(looker)).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().resolvePendingByCard(looker)).toBeSuccessfulCommand();
+
+    const runtime = testEngine.getServerEngine().getRuntime();
+    const authoritativeG = testEngine.getAuthoritativeState().G;
+    expect(authoritativeG.pendingEffects.length).toBeGreaterThan(0);
+
+    // The chooser keeps the full choice.
+    const chooserG = runtime.getFilteredView({ role: "player", playerID: CANONICAL_PLAYER_ONE }).G;
+    const chooserJson = JSON.stringify(chooserG.pendingEffects);
+    for (const id of lookedAtIds) {
+      expect(chooserJson).toContain(id);
+    }
+
+    for (const viewerG of [
+      runtime.getFilteredView({ role: "player", playerID: CANONICAL_PLAYER_TWO }).G,
+      runtime.getFilteredView({ role: "spectator" }).G,
+    ]) {
+      // The pending choice stays visible; the looked-at cards do not.
+      expect(viewerG.pendingEffects.length).toBe(authoritativeG.pendingEffects.length);
+      const viewerJson = JSON.stringify(viewerG);
+      for (const id of lookedAtIds) {
+        expect(viewerJson).not.toContain(id);
+      }
+      expect(viewerJson).not.toContain("zonesAtTrigger");
+    }
+
+    // The judge sees G unchanged.
+    expect(runtime.getFilteredView({ role: "judge" }).G).toEqual(authoritativeG);
+  });
+
+  it("keeps an opponent's hidden drawn card out of the trigger controller's G bag", () => {
+    const drawWatcher = createMockCharacter({
+      id: "pv-draw-watcher",
+      name: "Pv Draw Watcher",
+      cost: 3,
+      strength: 2,
+      willpower: 2,
+      lore: 1,
+      abilities: [
+        {
+          id: "pv-draw-watcher-1",
+          name: "Watch the Draw",
+          text: "During each opponent's turn, whenever they draw a card while this character is exerted, you may draw a card.",
+          type: "triggered",
+          condition: { target: "SELF", type: "exerted" },
+          trigger: {
+            event: "draw",
+            on: "OPPONENT",
+            timing: "whenever",
+            restrictions: [{ type: "during-turn", whose: "opponent" }],
+          },
+          effect: {
+            chooser: "CONTROLLER",
+            effect: { amount: 1, target: "CONTROLLER", type: "draw" },
+            type: "optional",
+          },
+        },
+      ],
+    });
+    const hiddenDrawnCard = createMockCharacter({
+      id: "pv-hidden-drawn-card",
+      name: "Pv Hidden Drawn Card",
+      cost: 2,
+    });
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      { play: [{ card: drawWatcher, exerted: true }], deck: 5 },
+      { deck: [hiddenDrawnCard] },
+    );
+
+    expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+
+    const hiddenDrawnId = testEngine.findCardInstanceId(
+      hiddenDrawnCard,
+      "hand",
+      CANONICAL_PLAYER_TWO,
+    );
+    const authoritativeG = testEngine.getAuthoritativeState().G;
+    expect(JSON.stringify(authoritativeG.triggeredAbilities.bag.items)).toContain(hiddenDrawnId);
+
+    const runtime = testEngine.getServerEngine().getRuntime();
+    const playerOneG = runtime.getFilteredView({
+      role: "player",
+      playerID: CANONICAL_PLAYER_ONE,
+    }).G;
+    expect(playerOneG.triggeredAbilities.bag.items).toHaveLength(1);
+    expect(JSON.stringify(playerOneG)).not.toContain(hiddenDrawnId);
+
+    // The drawing player still sees their own card.
+    const playerTwoG = runtime.getFilteredView({
+      role: "player",
+      playerID: CANONICAL_PLAYER_TWO,
+    }).G;
+    expect(JSON.stringify(playerTwoG.triggeredAbilities.bag.items)).toContain(hiddenDrawnId);
+  });
 });

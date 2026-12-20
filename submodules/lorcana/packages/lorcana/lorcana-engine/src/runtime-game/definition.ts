@@ -23,7 +23,7 @@ import { lorcanaRuntimeZones } from "../zones";
 import { lorcanaRuntimeMoves } from "../runtime-moves";
 import { createLorcanaRuntimeCardDeriver } from "../runtime-moves/state/runtime-card-derived";
 import { lorcanaRuntimeFlow } from "../flow/runtime-flow-config";
-import { projectLorcanaBoardView } from "./project-board";
+import { filterLorcanaGForViewer, projectLorcanaBoardView } from "./project-board";
 import { deriveLorcanaPacketAnimations } from "./lorcanaPacketAnimations";
 import { buildZoneRegistry } from "../core/runtime/zone-registry";
 import {
@@ -130,11 +130,14 @@ export const lorcanaRuntimeConfig: MatchRuntimeConfig = {
   playerView: (state, roleCtx) => {
     // playerView only affects filtered/client-facing state snapshots.
     // Authoritative server projections are built from full state directly.
-    return filterMatchView(
-      state,
-      roleCtx,
-      buildZoneRegistry(lorcanaRuntimeZones, state.ctx.playerIds),
-    );
+    return {
+      ...filterMatchView(
+        state,
+        roleCtx,
+        buildZoneRegistry(lorcanaRuntimeZones, state.ctx.playerIds),
+      ),
+      G: filterLorcanaGForViewer(state, roleCtx),
+    };
   },
 
   // This return ALL the data the UI needs to render the board.

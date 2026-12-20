@@ -506,6 +506,41 @@ function isViewerTheChooser(roleCtx: ViewRoleContext, chooserId: unknown): boole
   );
 }
 
+/**
+ * The game state G as a viewer may see it (`playerView` / `getFilteredView`), with the
+ * same redaction as the projected board: bag items and pending effects drop engine-internal
+ * trigger bookkeeping and, unless the viewer makes that choice, every hidden card reference;
+ * the rest of G drops every hidden card reference. The judge sees G unchanged.
+ */
+export function filterLorcanaGForViewer(
+  state: LorcanaMatchState,
+  roleCtx: ViewRoleContext,
+): LorcanaG {
+  if (roleCtx.role === "judge") {
+    return state.G;
+  }
+
+  const filterChoice = <T extends { chooserId?: unknown; controllerId?: unknown }>(entry: T): T => {
+    const sanitized = sanitizeProjectedBagPayload(entry, state, roleCtx);
+    return (
+      isViewerTheChooser(roleCtx, entry.chooserId ?? entry.controllerId)
+        ? sanitized
+        : redactHiddenCardReferences(sanitized, state, roleCtx)
+    ) as T;
+  };
+
+  const { pendingEffects, triggeredAbilities, ...rest } = state.G;
+  const { bag, ...triggerState } = triggeredAbilities;
+  return {
+    ...(redactHiddenCardReferences(rest, state, roleCtx) as typeof rest),
+    triggeredAbilities: {
+      ...(redactHiddenCardReferences(triggerState, state, roleCtx) as typeof triggerState),
+      bag: { ...bag, items: bag.items.map(filterChoice) },
+    },
+    pendingEffects: pendingEffects.map(filterChoice),
+  };
+}
+
 function staticRevealAffectsPlayer(args: {
   sourceControllerId?: PlayerId;
   targetPlayerId: PlayerId;
