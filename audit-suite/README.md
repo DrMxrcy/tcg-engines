@@ -21,6 +21,7 @@ bash ~/ink-audit-suite/audit-suite/run.sh repro ~/ink-engine-audit
 bash ~/ink-audit-suite/audit-suite/run.sh fuzz ~/ink-engine-audit 2000 1200 4
 ```
 
+- Multi-seat fuzz (CHORE-148): `FUZZ_SEATS=3 bash run.sh fuzz <checkout> 2000 300 24` (or 4). Seats 3 and 4 get their own random decks, drawn after the first two, so `FUZZ_SEATS=2` (the default) plays exactly the 2-player games. Action and turn limits scale with seats (1,250 actions and 40 turns per seat). There is no baseline: `report.ts seats` passes only when every game ends with a winner, with no action limit, no stall (repeated state or a bot concession) and no hard issue. One line per game (winner, turns, actions, action-limit, stall, removed players, issue kinds) goes to `summary.txt`.
 - Env: `CPUS` (repro, default 2), `IMAGE` (node:24-bookworm), `TOOLS` (bun dir inside the container, default `/w/.tools/bin`), `RUN_ID`.
 - Output goes to `<checkout>/.runs/audit-suite/<sha>-<time>/`: `repro.xml` and `repro.log` for the repro gate; `games-*.jsonl` and `shard-*.log` for the fuzz gate; `report.txt` for both.
 

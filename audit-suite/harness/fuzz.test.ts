@@ -1,5 +1,7 @@
 // CHORE-38 gate harness: seeded random bot games over all 14 sets (copy of the 2026-12-10 zz-audit-fuzz3).
 // Env: FUZZ_START, FUZZ_COUNT or FUZZ_SEEDS, FUZZ_OUT, FUZZ_EXERCISED (deck bias list for seed % 4 === 2; keep it fixed so decks match the baseline).
+// FUZZ_SEATS (2, 3 or 4; default 2): seats 3 and 4 join as additional fixture players (player_three, player_four) with their own
+// random decks drawn after the first two, so a 2-seat game is unchanged. Multi-seat games scale the action and turn limits by seats.
 import { appendFileSync, mkdirSync } from "node:fs";
 import { describe, expect, it } from "bun:test";
 import { computeAutomatedActionStateFingerprint, createRecordCardCatalog, getLorcanaServerAuthoritativeSnapshot, loadLorcanaServerAuthoritativeState, type LorcanaCard } from "@tcg/lorcana-engine";
@@ -27,11 +29,16 @@ const INKS = ["amber", "amethyst", "emerald", "ruby", "sapphire", "steel"];
 const OUT = process.env.FUZZ_OUT ?? "/w/.runs/fuzz";
 const START = Number(process.env.FUZZ_START ?? 0);
 const COUNT = Number(process.env.FUZZ_COUNT ?? 10);
-const ACTION_LIMIT = 2500;
+const SEATS = Number(process.env.FUZZ_SEATS ?? 2);
+if (![2, 3, 4].includes(SEATS)) throw new Error("FUZZ_SEATS must be 2, 3 or 4, got " + process.env.FUZZ_SEATS);
+const MULTI = SEATS > 2;
+const EXTRA_IDS = ["player_three", "player_four"].slice(0, SEATS - 2);
+const PLAYERS = ["player_one", "player_two", ...EXTRA_IDS];
+const ACTION_LIMIT = MULTI ? 1250 * SEATS : 2500;
 import { readFileSync as __rf } from "node:fs";
 const EXERCISED = new Set<string>((() => { try { return JSON.parse(__rf(process.env.FUZZ_EXERCISED ?? "/suite/harness/exercised.json", "utf8")); } catch { return []; } })());
 const SETS = [all001Cards, all002Cards, all003Cards, all004Cards, all005Cards, all006Cards, all007Cards, all008Cards, all009Cards, all010Cards, all011Cards, all012Cards, all013Cards, all014Cards].map((s) => new Set((s as any[]).map((c) => c?.id)));
-const TURN_LIMIT = 80;
+const TURN_LIMIT = MULTI ? 40 * SEATS : 80;
 
 function rng(seed: number) { let s = seed >>> 0 || 1; return () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; }
 function buildDeck(r: () => number, mode: number): { deck: LorcanaCard[]; names: string[]; inks: string[] } {
@@ -56,10 +63,10 @@ function normJson(s: any) { return JSON.stringify(norm(s)); }
 function diffPaths(a: any, b: any, p = "", out: string[] = []): string[] { if (out.length > 12) return out; if (typeof a !== typeof b || Array.isArray(a) !== Array.isArray(b)) { out.push(p + " type"); return out; } if (a && typeof a === "object") { const ks = new Set([...Object.keys(a), ...Object.keys(b ?? {})]); for (const k of ks) diffPaths(a[k], b?.[k], p + "." + k, out); return out; } if (a !== b) out.push(p + " " + JSON.stringify(a)?.slice(0, 60) + " != " + JSON.stringify(b)?.slice(0, 60)); return out; }
 function playGame(seedNum: number, captureAll = false) {
   const r = rng(seedNum * 2654435761);
-  const mode = seedNum % 4; const d1 = buildDeck(r, mode), d2 = buildDeck(r, mode);
+  const mode = seedNum % 4; const d1 = buildDeck(r, mode), d2 = buildDeck(r, mode); const dx = EXTRA_IDS.map(() => buildDeck(r, mode));
   const fixture = createFixture({ description: "fuzz", id: "fuzz-" + seedNum, name: "fuzz", playerOne: { deck: d1.deck }, playerTwo: { deck: d2.deck }, seed: "fuzz-" + seedNum, skipPreGame: false } as any);
-  const engine = LorcanaMultiplayerTestEngine.createWithFixture(fixture.playerOne, fixture.playerTwo, { seed: "fuzz-" + seedNum, skipPreGame: false });
-  const rec: any = { mode, seed: seedNum, decks: [d1, d2].map((d) => ({ inks: d.inks, names: d.names })), issues: [] as any[], fallbacks: {}, blocked: {}, failedExec: 0, moves: {} };
+  const engine = LorcanaMultiplayerTestEngine.createWithFixture(fixture.playerOne, fixture.playerTwo, MULTI ? { seed: "fuzz-" + seedNum, skipPreGame: false, additionalPlayers: Object.fromEntries(EXTRA_IDS.map((id, i) => [id, { deck: dx[i]!.deck }])) } : { seed: "fuzz-" + seedNum, skipPreGame: false });
+  const rec: any = { mode, seed: seedNum, decks: [d1, d2, ...dx].map((d) => ({ inks: d.inks, names: d.names })), issues: [] as any[], fallbacks: {}, blocked: {}, failedExec: 0, moves: {} };
   const fps: string[] = []; const snaps: string[] = [];
   let actions = 0; let conservationFlagged = false; let lastFp = ""; let repeat = 0;
   try {
@@ -92,12 +99,14 @@ function playGame(seedNum: number, captureAll = false) {
       if (res.fallbackTaken) rec.fallbacks[res.fallbackTaken] = (rec.fallbacks[res.fallbackTaken] ?? 0) + 1;
       if (res.blocked) { const k = res.blocked.reason + ":" + res.blocked.passTurnErrorCode; rec.blocked[k] = (rec.blocked[k] ?? 0) + 1; }
       if (!res.finalResult.success) { rec.failedExec++; if (rec.failedExec <= 5) rec.issues.push({ kind: "exec-fail", turn: server.getTurnNumber(), error: (res.finalResult as any).error, code: (res.finalResult as any).errorCode, cand: res.selectedCandidate ? JSON.stringify(res.selectedCandidate).slice(0, 400) : undefined }); }
-      if (res.fallbackTaken === "concede") { let human: any = null; try { human = { p1: (engine.asPlayerOne() as any).enumerateMoves().filter((m: string) => !m.startsWith("manual") && m !== "concede"), p2: (engine.asPlayerTwo() as any).enumerateMoves().filter((m: string) => !m.startsWith("manual") && m !== "concede"), actor: (res as any).actorId }; } catch (e: any) { human = "err " + String(e?.message).slice(0, 80); } rec.end = "concede"; rec.issues.push({ kind: "concede", turn: server.getTurnNumber(), blocked: res.blocked, cands: res.orderedCandidates.length, human }); break; }
+      if (res.fallbackTaken === "concede") { let human: any = null; try { human = MULTI ? { ...Object.fromEntries(PLAYERS.map((p) => [p, (engine.asLorcanaPlayer(p) as any).enumerateMoves().filter((m: string) => !m.startsWith("manual") && m !== "concede")])), actor: (res as any).actorId } : { p1: (engine.asPlayerOne() as any).enumerateMoves().filter((m: string) => !m.startsWith("manual") && m !== "concede"), p2: (engine.asPlayerTwo() as any).enumerateMoves().filter((m: string) => !m.startsWith("manual") && m !== "concede"), actor: (res as any).actorId }; } catch (e: any) { human = "err " + String(e?.message).slice(0, 80); } rec.end = "concede"; rec.issues.push({ kind: "concede", turn: server.getTurnNumber(), blocked: res.blocked, cands: res.orderedCandidates.length, human }); break; }
       if (res.selectedCandidate && res.finalResult.success) { const fam = (res.selectedCandidate as any).family; rec.families = rec.families ?? {}; rec.families[fam] = (rec.families[fam] ?? 0) + 1; }
       {
         const S: any = server.getState(); const G = S.G; const bagN = G.triggeredAbilities?.bag?.items?.length ?? 0; const penN = G.pendingEffects?.length ?? 0;
         if (bagN === 0 && penN === 0 && !server.getWinner()) {
-          for (const p of ["player_one", "player_two"]) {
+          const removed: string[] = G.removedPlayers ?? [];
+          for (const p of PLAYERS) {
+            if (removed.includes(p)) continue; // CR 9.2.3: a player who left has all their cards in limbo
             const under = new Set<string>(); for (const id of engine.getCardInstanceIdsInZone("play", p)) for (const u of engine.getCardsUnder(id as any)) under.add(u);
             const lim = engine.getCardInstanceIdsInZone("limbo", p).filter((id: string) => !under.has(id));
             if (lim.length && !rec.limboFlag) { rec.limboFlag = true; rec.issues.push({ kind: "limbo-stuck", p, ids: lim.slice(0, 4), names: lim.slice(0, 4).map((id: string) => { try { return (engine.getCardDefinition(id as any) as any).name; } catch { return "?"; } }), turn: server.getTurnNumber(), last: engine.getMoveHistory(3).map((m: any) => m.moveId) }); }
@@ -110,7 +119,7 @@ function playGame(seedNum: number, captureAll = false) {
           }
         }
       }
-      if (!conservationFlagged) for (const p of ["player_one", "player_two"]) { const n = countCards(engine, p); if (n !== 60) { conservationFlagged = true; rec.issues.push({ kind: "card-count", player: p, count: n, turn: server.getTurnNumber(), actions, lastMoves: engine.getMoveHistory(4).map((m: any) => m.moveId + ":" + JSON.stringify(m.args ?? m.input ?? {}).slice(0, 200)) }); } }
+      if (!conservationFlagged) for (const p of PLAYERS) { const n = countCards(engine, p); if (n !== 60) { conservationFlagged = true; rec.issues.push({ kind: "card-count", player: p, count: n, turn: server.getTurnNumber(), actions, lastMoves: engine.getMoveHistory(4).map((m: any) => m.moveId + ":" + JSON.stringify(m.args ?? m.input ?? {}).slice(0, 200)) }); } }
       const lore = (server.getState() as any).G.lore ?? {};
       for (const [p, v] of Object.entries(lore)) if ((v as number) < 0) rec.issues.push({ kind: "negative-lore", p, v });
     }
@@ -121,6 +130,7 @@ function playGame(seedNum: number, captureAll = false) {
   rec.exercised = {}; try { for (const m of engine.getMoveHistory() as any[]) { rec.moves[m.moveId] = (rec.moves[m.moveId] ?? 0) + 1; const seen = new Set<string>(); const walk = (v: any) => { if (typeof v === "string") { if (seen.has(v)) return; seen.add(v); try { const d = engine.getCardDefinitionId(v); if (d) rec.exercised[m.moveId + "|" + d] = (rec.exercised[m.moveId + "|" + d] ?? 0) + 1; } catch {} } else if (v && typeof v === "object") for (const x of Object.values(v)) walk(x); }; walk(m.input); } } catch {}
   rec.actions = actions; rec.turns = engine.asServer().getTurnNumber(); rec.winner = engine.asServer().getWinner(); rec.lore = (engine.asServer().getState() as any).G.lore;
   rec.fpHash = fps.length + ":" + fps[fps.length - 1]; if (captureAll) rec.snaps = snaps;
+  if (MULTI) { rec.seats = SEATS; rec.removed = (engine.asServer().getState() as any).G.removedPlayers ?? []; }
   return rec;
 }
 describe("audit fuzz", () => {
