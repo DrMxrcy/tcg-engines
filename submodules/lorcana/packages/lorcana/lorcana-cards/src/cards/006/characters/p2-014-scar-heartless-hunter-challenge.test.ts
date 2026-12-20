@@ -126,3 +126,13 @@ describe("Scar - Heartless Hunter (challenge promo)", () => {
     expect(testEngine.asPlayerTwo().getDamage(opposingCharacter)).toBe(2);
   });
 });
+
+describe("scarHeartlessHunterP2Challenge i18n", () => {
+  it("Spanish text carries the updated TEETH AND AMBITIONS wording (another chosen character)", () => {
+    expect(scarHeartlessHunterP2Challenge.i18n.es.text?.[0]).toEqual({
+      title: "DIENTES Y AMBICIONES",
+      description:
+        "Cuando juegues con este personaje, inflige 2 daños a un personaje tuyo elegido para infligir 2 daños a otro personaje elegido.",
+    });
+  });
+});

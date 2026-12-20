@@ -129,3 +129,9 @@ describe("Amos Slade - Tenacious Tracker", () => {
     });
   });
 });
+
+describe("amosSladeTenaciousTracker card data", () => {
+  it("is no longer flagged missingTests now that its tests exist", () => {
+    expect(amosSladeTenaciousTracker.missingTests).toBeUndefined();
+  });
+});

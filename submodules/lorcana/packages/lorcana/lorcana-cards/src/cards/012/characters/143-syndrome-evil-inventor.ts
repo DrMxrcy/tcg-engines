@@ -31,7 +31,6 @@ export const syndromeEvilInventor: CharacterCard = {
   willpower: 3,
   lore: 1,
   inkable: true,
-  missingTests: true,
   externalIds: {
     lorcast: "crd_6a4abcb645cf41f282d3e6466283ea8d",
     tcgPlayer: "692064",

@@ -127073,7 +127073,7 @@
     "legalities": {
       "core": "not_legal"
     },
-    "rulesText": "SAFE AND SOUND Whenever this character quests, choose a character of yours and that character can't be challenged until the start of your next turn.",
+    "rulesText": "SAFE AND SOUND Whenever this character quests, another chosen character of yours can't be challenged until the start of your next turn.",
     "layout": "normal",
     "releasedAt": "2024-11-15",
     "language": "en",
@@ -127089,7 +127089,7 @@
         "text": [
           {
             "title": "SAFE AND SOUND",
-            "description": "Whenever this character quests, choose a character of yours and that character can't be challenged until the start of your next turn."
+            "description": "Whenever this character quests, another chosen character of yours can't be challenged until the start of your next turn."
           }
         ]
       },
@@ -127129,7 +127129,7 @@
         "text": [
           {
             "title": "SAFE AND SOUND",
-            "description": "Whenever this character quests, choose a character of yours and that character can't be challenged until the start of your next turn."
+            "description": "Whenever this character quests, another chosen character of yours can't be challenged until the start of your next turn."
           }
         ]
       }
@@ -133100,7 +133100,7 @@
     "legalities": {
       "core": "legal"
     },
-    "rulesText": "BARED TEETH When you play this character, deal 2 damage to chosen character of yours to deal 2 damage to chosen character.",
+    "rulesText": "TEETH AND AMBITIONS When you play this character, deal 2 damage to chosen character of yours to deal 2 damage to another chosen character.",
     "layout": "normal",
     "releasedAt": "2024-08-09",
     "language": "en",
@@ -133115,8 +133115,8 @@
         "version": "Heartless Hunter",
         "text": [
           {
-            "title": "BARED TEETH",
-            "description": "When you play this character, deal 2 damage to chosen character of yours to deal 2 damage to chosen character."
+            "title": "TEETH AND AMBITIONS",
+            "description": "When you play this character, deal 2 damage to chosen character of yours to deal 2 damage to another chosen character."
           }
         ]
       },
@@ -133155,8 +133155,8 @@
         "version": "Heartless Hunter",
         "text": [
           {
-            "title": "BARED TEETH",
-            "description": "When you play this character, deal 2 damage to chosen character of yours to deal 2 damage to chosen character."
+            "title": "TEETH AND AMBITIONS",
+            "description": "When you play this character, deal 2 damage to chosen character of yours to deal 2 damage to another chosen character."
           }
         ]
       }
@@ -139295,7 +139295,7 @@
     "legalities": {
       "core": "legal"
     },
-    "rulesText": "BARED TEETH When you play this character, deal 2 damage to chosen character of yours to deal 2 damage to chosen character.",
+    "rulesText": "TEETH AND AMBITIONS When you play this character, deal 2 damage to chosen character of yours to deal 2 damage to another chosen character.",
     "layout": "normal",
     "releasedAt": "2024-08-09",
     "language": "en",
@@ -139310,8 +139310,8 @@
         "version": "Heartless Hunter",
         "text": [
           {
-            "title": "BARED TEETH",
-            "description": "When you play this character, deal 2 damage to chosen character of yours to deal 2 damage to chosen character."
+            "title": "TEETH AND AMBITIONS",
+            "description": "When you play this character, deal 2 damage to chosen character of yours to deal 2 damage to another chosen character."
           }
         ]
       },
@@ -139350,8 +139350,8 @@
         "version": "Heartless Hunter",
         "text": [
           {
-            "title": "BARED TEETH",
-            "description": "When you play this character, deal 2 damage to chosen character of yours to deal 2 damage to chosen character."
+            "title": "TEETH AND AMBITIONS",
+            "description": "When you play this character, deal 2 damage to chosen character of yours to deal 2 damage to another chosen character."
           }
         ]
       }

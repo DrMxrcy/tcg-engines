@@ -61,3 +61,9 @@ describe("Sina - Vigilant Parent", () => {
     });
   });
 });
+
+describe("sinaVigilantParent card data", () => {
+  it("is no longer flagged missingTests now that its tests exist", () => {
+    expect(sinaVigilantParent.missingTests).toBeUndefined();
+  });
+});

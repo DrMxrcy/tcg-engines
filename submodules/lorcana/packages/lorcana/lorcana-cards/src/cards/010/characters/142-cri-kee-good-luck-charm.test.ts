@@ -109,3 +109,9 @@ describe("Cri-Kee - Good Luck Charm", () => {
     });
   });
 });
+
+describe("crikeeGoodLuckCharm card data", () => {
+  it("is no longer flagged missingTests now that its tests exist", () => {
+    expect(crikeeGoodLuckCharm.missingTests).toBeUndefined();
+  });
+});

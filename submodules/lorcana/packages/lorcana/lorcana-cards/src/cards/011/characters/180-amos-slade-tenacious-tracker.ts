@@ -31,7 +31,6 @@ export const amosSladeTenaciousTracker: CharacterCard = {
   willpower: 4,
   lore: 1,
   inkable: false,
-  missingTests: true,
   externalIds: {
     lorcast: "crd_da80d9da41e84566969a1c1585dfc75c",
     tcgPlayer: "673738",

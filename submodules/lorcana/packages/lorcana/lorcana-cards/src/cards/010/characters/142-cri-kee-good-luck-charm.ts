@@ -31,7 +31,6 @@ export const crikeeGoodLuckCharm: CharacterCard = {
   willpower: 2,
   lore: 1,
   inkable: true,
-  missingTests: true,
   externalIds: {
     lorcast: "crd_7b35f4aed143419a821f8426d17be7bf",
     tcgPlayer: "659454",

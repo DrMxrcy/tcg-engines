@@ -94,3 +94,9 @@ describe("Violet Parr - At Wits' End", () => {
     });
   });
 });
+
+describe("violetParrAtWitsEnd card data", () => {
+  it("is no longer flagged missingTests now that its tests exist", () => {
+    expect(violetParrAtWitsEnd.missingTests).toBeUndefined();
+  });
+});
