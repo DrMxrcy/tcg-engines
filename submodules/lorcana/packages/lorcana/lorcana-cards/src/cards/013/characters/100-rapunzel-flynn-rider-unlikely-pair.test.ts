@@ -48,6 +48,36 @@ const discardChosenCard = createMockAction({
   ],
 });
 
+const secondReplayedCharacter = createMockCharacter({
+  id: "rapunzel-flynn-unlikely-pair-second-replayed-character",
+  name: "Second Replayed Character",
+  cost: 2,
+});
+
+const discardedAction = createMockAction({
+  id: "rapunzel-flynn-unlikely-pair-discarded-action",
+  name: "Discarded Action",
+  cost: 1,
+});
+
+const discardThreeChosenCards = createMockAction({
+  id: "rapunzel-flynn-unlikely-pair-discard-three-action",
+  name: "Discard Three Chosen Cards",
+  cost: 1,
+  text: "Choose and discard 3 cards.",
+  abilities: [
+    {
+      type: "action",
+      effect: {
+        type: "discard",
+        amount: 3,
+        target: "CONTROLLER",
+        chosen: true,
+      },
+    },
+  ],
+});
+
 describe("Rapunzel & Flynn Rider - Unlikely Pair", () => {
   it("can shift onto a character named Rapunzel", () => {
     const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
@@ -118,5 +148,42 @@ describe("Rapunzel & Flynn Rider - Unlikely Pair", () => {
     ).toBeSuccessfulCommand();
 
     expect(testEngine.asPlayerOne().getCardZone(replayedCharacter)).toBe("play");
+  });
+
+  it("triggers once per character card discarded at the same time, and not for a non-character card", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      play: [rapunzelFlynnRiderUnlikelyPair],
+      hand: [discardThreeChosenCards, replayedCharacter, secondReplayedCharacter, discardedAction],
+      inkwell: discardThreeChosenCards.cost + replayedCharacter.cost + secondReplayedCharacter.cost,
+    });
+
+    expect(testEngine.asPlayerOne().playCard(discardThreeChosenCards)).toBeSuccessfulCommand();
+    expect(
+      testEngine.asPlayerOne().resolveNextPending({
+        targets: [
+          testEngine.findCardInstanceId(replayedCharacter, "hand", "player_one"),
+          testEngine.findCardInstanceId(secondReplayedCharacter, "hand", "player_one"),
+          testEngine.findCardInstanceId(discardedAction, "hand", "player_one"),
+        ],
+      }),
+    ).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().getCardZone(replayedCharacter)).toBe("discard");
+    expect(testEngine.asPlayerOne().getCardZone(secondReplayedCharacter)).toBe("discard");
+    expect(testEngine.asPlayerOne().getCardZone(discardedAction)).toBe("discard");
+
+    expect(testEngine.asPlayerOne().getBagCount()).toBe(2);
+    const bagIds = testEngine
+      .asPlayerOne()
+      .getBagEffects()
+      .map((bagEffect) => bagEffect.id);
+    for (const bagId of bagIds) {
+      expect(
+        testEngine.asPlayerOne().resolveBag(bagId, { resolveOptional: true }),
+      ).toBeSuccessfulCommand();
+    }
+
+    expect(testEngine.asPlayerOne().getCardZone(replayedCharacter)).toBe("play");
+    expect(testEngine.asPlayerOne().getCardZone(secondReplayedCharacter)).toBe("play");
+    expect(testEngine.asPlayerOne().getCardZone(discardedAction)).toBe("discard");
   });
 });

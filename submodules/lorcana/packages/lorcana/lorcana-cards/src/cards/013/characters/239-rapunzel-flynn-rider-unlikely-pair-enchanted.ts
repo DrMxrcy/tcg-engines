@@ -90,7 +90,7 @@ export const rapunzelFlynnRiderUnlikelyPairEnchanted: CharacterCard = {
       text: "FRESH START During your turn, whenever you discard a character card, you may play that character from your discard. (You pay all costs.)",
       trigger: {
         event: "discard",
-        on: "CONTROLLER",
+        on: { controller: "you", cardType: "character" },
         timing: "whenever",
         restrictions: [
           {
