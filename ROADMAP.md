@@ -28,14 +28,14 @@
 
 ### [x] v0.4.0 — 100% · 39 items · shipped 2026-12-20 ([history](CHANGELOG.internal.md))
 
-### [ ] v0.5.0 — 31%
+### [ ] v0.5.0 — 37%
 - [x] **#131 Lorcana: an EACH_OPPONENT any-number discard never prompts the second opponent in a 3-player game** `bug` — 100% ([plan](.roadmap/plans/131-lorcana-an-each-opponent-any-number-discard-never-prompts-the-second-opponent-in-a-3-player-game.md))
 - [ ] **#144 Lorcana multiplayer: a player who leaves (concede, deck-out, forfeit, clock) is removed and the game goes on; last player wins** `feature` — 0% ([plan](.roadmap/plans/144-lorcana-multiplayer-a-player-who-leaves-concede-deck-out-forfeit-clock-is-removed-and-the-game-goes-on-last-player-wins.md))
 - [ ] **#145 Lorcana multiplayer: "each opponent" effects reach every opponent, and "chosen by an opponent" prompts ask each opponent** `feature` — 0% ([plan](.roadmap/plans/145-lorcana-multiplayer-each-opponent-effects-reach-every-opponent-and-chosen-by-an-opponent-prompts-ask-each-opponent.md))
 - [ ] **#146 Lorcana multiplayer: "chosen opponent" offers a real choice of opponent (about 34 cards)** `feature` — 0% ([plan](.roadmap/plans/146-lorcana-multiplayer-chosen-opponent-offers-a-real-choice-of-opponent-about-34-cards.md))
 - [ ] **#147 Lorcana multiplayer: opponent conditions and amounts (any / each / sum), "that player" and "their next turn" with N players** `feature` — 0% ([plan](.roadmap/plans/147-lorcana-multiplayer-opponent-conditions-and-amounts-any-each-sum-that-player-and-their-next-turn-with-n-players.md))
 - [ ] **#148 Lorcana multiplayer: 3/4-seat bot fuzz in the gates, and a 3-player test for every corrected card** `chore` — 0% ([plan](.roadmap/plans/148-lorcana-multiplayer-3-4-seat-bot-fuzz-in-the-gates-and-a-3-player-test-for-every-corrected-card.md))
-- [ ] **#149 Lorcana: the bot ignores the match lore goal (Pack Rush, multiplayer presets) and plans for 20** `bug` — 0% ([plan](.roadmap/plans/149-lorcana-the-bot-ignores-the-match-lore-goal-pack-rush-multiplayer-presets-and-plans-for-20.md))
+- [x] **#149 Lorcana: the bot ignores the match lore goal (Pack Rush, multiplayer presets) and plans for 20** `bug` — 100% ([plan](.roadmap/plans/149-lorcana-the-bot-ignores-the-match-lore-goal-pack-rush-multiplayer-presets-and-plans-for-20.md))
 - [x] **#150 Lorcana server adapter: N seats, forwarded match rules and N-player clocks (changes what the app imports; needs owner OK)** `feature` — 100% ([plan](.roadmap/plans/150-lorcana-server-adapter-n-seats-forwarded-match-rules-and-n-player-clocks-changes-what-the-app-imports-needs-owner-ok.md))
 - [ ] **#151 Lorcana: Pod preset (Core/Infinity decks, 20 lore, 3-4 seats, random first player) and a 4-player bot gate** `feature` — 0% ([plan](.roadmap/plans/151-lorcana-pod-preset-core-infinity-decks-20-lore-3-4-seats-random-first-player-and-a-4-player-bot-gate.md))
 - [x] **#162 Lorcana multiplayer: an "opponents" player restriction reaches only one opponent in a 3-player game (Toulouse - Rough and Tumble)** `bug` — 100% ([plan](.roadmap/plans/162-lorcana-multiplayer-an-opponents-player-restriction-reaches-only-one-opponent-in-a-3-player-game-toulouse-rough-and.md))
