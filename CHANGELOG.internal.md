@@ -42,7 +42,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 ## v0.4.0 — (in progress)
 
 ### ✨ New
-- (pending) Headless telemetry gives lore and ink per turn for each player, and the turn a player first reaches 20 lore.
+- Headless telemetry gives lore and ink per turn for each player, and the turn a player first reaches 20 lore.
 - (pending) Headless telemetry records, for each banish, challenge or forced discard, the acting card and the target, with owners.
 - (pending) Headless games accept an optional mulligan callback; the bot's opening plan per ink pair is exported.
 - (pending) The bot's per-card roles (removal, sweeper, must-answer threat, evasive threat, synergy anchor) are exported.
