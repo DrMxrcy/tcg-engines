@@ -283,6 +283,12 @@ export interface MoveDefinition<TInput extends MoveInput = MoveInput, TTargetDSL
   optimistic?: boolean | "auto";
   ignoreStaleStateID?: boolean;
   serverOnly?: boolean;
+  /**
+   * Refused when the command arrives from a client connection (a transport
+   * `UPDATE_ACTION`, or a ClientEngine about to send one). In-process server
+   * calls (`dispatch`, `executeMove`) still run it with their usual role.
+   */
+  clientForbidden?: boolean;
   ignorePriority?: boolean;
 }
 

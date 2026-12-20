@@ -95,7 +95,7 @@ export const lorcanaRuntimeFlow: RuntimeFlowDefinition = {
         "manualSetInkDrops",
         "manualShuffleDeck",
         "manualPassTurn",
-      ], // manual* moves: server-only debug moves (judge role); players are refused (plan 195)
+      ], // manual* moves: server-side debug moves; a client may not send them (clientForbidden, plan 195)
       turn: {
         initialPhase: "beginning",
         phases: {
