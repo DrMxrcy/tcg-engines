@@ -162,36 +162,15 @@ function getCurrentTurn(ctx: Pick<TriggerRuntimeContext, "framework">): number {
 
 /**
  * Turn player for "during your turn" / "during an opponent's turn" trigger restrictions and
- * conditions — OTP + completed turns. `framework.state.currentPlayer` follows priority and can
- * differ from the turn player while bag effects resolve (e.g. Cursed Mermaid — Poor Souls, or
- * an opponent's trigger resolving during your turn for Chief Bogo — Commanding Officer).
+ * conditions. `framework.state.currentPlayer` follows priority and can differ from the turn
+ * player while bag effects resolve (e.g. Cursed Mermaid — Poor Souls, or an opponent's trigger
+ * resolving during your turn for Chief Bogo — Commanding Officer). The turn owner, not OTP +
+ * completed turns: play skips the seats of players who left the game (CR 9.2.3).
  */
 function resolveTurnPlayerForTriggerRestrictions(
   ctx: Pick<TriggerRuntimeContext, "framework" | "G">,
 ): PlayerId | undefined {
-  const otp = ctx.framework.state.status.otp as PlayerId | undefined;
-  if (!otp) {
-    return ctx.framework.state.currentPlayer as PlayerId | undefined;
-  }
-
-  const playerIds = ctx.framework.state.playerIds;
-  const turnsCompleted = (ctx.G.turnsCompletedByPlayer ?? {}) as Record<string, number>;
-  const totalCompletedTurns = Object.values(turnsCompleted).reduce(
-    (sum, count) => sum + (count ?? 0),
-    0,
-  );
-
-  if (totalCompletedTurns === 0) {
-    return otp;
-  }
-
-  const otpIndex = playerIds.findIndex((p) => p === otp);
-  if (otpIndex < 0 || playerIds.length === 0) {
-    return otp;
-  }
-
-  const offset = totalCompletedTurns % playerIds.length;
-  return playerIds[(otpIndex + offset) % playerIds.length] as PlayerId;
+  return resolveTurnOwnerId(ctx.framework.state, ctx.G);
 }
 
 function getCompletedTurnsForPlayer(G: LorcanaG, playerId: PlayerId): number {
