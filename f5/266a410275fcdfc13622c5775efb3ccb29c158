@@ -1,0 +1,56 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/data/spanish-translation-inventory.csv
+  s_9c509ad8502305::t_a0697801367717 3086,3226,3374
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/010/characters/142-cri-kee-good-luck-charm.test.ts
+  s_9c509ad8502305::t_3dacb3e40473f7 112-117
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/006/characters/127-scar-heartless-hunter.i18n.ts
+  s_9c509ad8502305::t_9da2a3286bc986 53,55
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/006/characters/p2-014-scar-heartless-hunter-challenge.i18n.ts
+  s_9c509ad8502305::t_93e2de541ebae4 53,55
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/006/characters/p2-014-scar-heartless-hunter-challenge.test.ts
+  s_9c509ad8502305::t_6a354139819806 132-136
+  s_9c509ad8502305::t_6574dc6c33f390 129-131,137-138
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/012/characters/178-violet-parr-at-wits-end.test.ts
+  s_9c509ad8502305::t_700ca2bf7a8b8b 97-102
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/012/characters/143-syndrome-evil-inventor.test.ts
+  s_9c509ad8502305::t_14ce3ad9f4d75a 97-102
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/011/characters/180-amos-slade-tenacious-tracker.test.ts
+  s_9c509ad8502305::t_7617dd4ef72be2 132-137
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/011/characters/142-sina-vigilant-parent.test.ts
+  s_9c509ad8502305::t_98786d0027a85c 64-69
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/006/characters/021-kanga-nurturing-mother.test.ts
+  s_9c509ad8502305::t_6d47f0d5645371 190-194
+  s_9c509ad8502305::t_7e89d497a83777 187-189,195-196
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/006/characters/021-kanga-nurturing-mother.i18n.ts
+  s_9c509ad8502305::t_f528587cced372 55
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/006/characters/127-scar-heartless-hunter.test.ts
+  s_9c509ad8502305::t_a379b4d8bef638 147-149,155-156
+  s_9c509ad8502305::t_160520b414157d 150-154
+submodules/lorcana/packages/lorcana/lorcana-cards/data/inputs/lorcast-input.json
+  s_ce4ea925c91cf3::t_6bab0299fdf07f 58532,63598
+submodules/lorcana/packages/lorcana/lorcana-cards/src/data/canonical-cards.json
+  s_ce4ea925c91cf3::t_4b7a6c8cb40874 127076,127092,127132,133103,133118-133119,133158-133159,139298,139313-139314,139353-139354
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f5266a410275fcdfc13622c5775efb3ccb29c158",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    },
+    "s_ce4ea925c91cf3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2dfebb5c-5f29-4fe5-afc8-63ef4c11e9de",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
