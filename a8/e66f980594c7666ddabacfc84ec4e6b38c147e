@@ -1,0 +1,171 @@
+submodules/lorcana/packages/lorcana/lorcana-types/src/targeting/enum-expansions.ts
+  s_9c509ad8502305::t_5c63066e316816 461-463
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/008/characters/067-kuzco-impulsive-llama.ts
+  s_9c509ad8502305::t_cc304a0e4c02b1 56-66,70,72-75
+  s_9c509ad8502305::t_ae7aade32d3462 76-78
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/013/characters/018-mike-wazowski-heroic-climber.ts
+  s_9c509ad8502305::t_c4be57e09a2921 81-82
+  s_9c509ad8502305::t_e1101aa7c07f85 83-97,99-104
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/011/characters/078-dinky-has-the-brains.ts
+  s_9c509ad8502305::t_73023fef64d442 55-56
+  s_9c509ad8502305::t_7316ad8bff4028 57-66
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/004/actions/096-ursulas-trickery.ts
+  s_9c509ad8502305::t_fa6662c4dfb3b9 36-37
+  s_9c509ad8502305::t_e259458306d53f 38-47,49-58,60-62
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/restriction-effect.ts
+  s_9c509ad8502305::t_9cf2cef2e27337 106-109
+  s_9c509ad8502305::t_11c7b832a571ab 129
+  s_9c509ad8502305::t_b537731957ed70 49
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/005/characters/016-daisy-duck-donalds-date.ts
+  s_9c509ad8502305::t_ae67f63d6ffcc2 55-59
+  s_9c509ad8502305::t_e405031658d2b0 60-71,73-79
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/009/actions/216-be-king-undisputed-epic.ts
+  s_9c509ad8502305::t_a1692d0d00046d 39-40
+  s_9c509ad8502305::t_046ae158554210 41-49
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/005/characters/056-anna-eager-acolyte.ts
+  s_9c509ad8502305::t_d657aa8cd8589f 56-57
+  s_9c509ad8502305::t_0e894a796d3b0c 58-72
+submodules/lorcana/packages/lorcana/lorcana-types/src/targeting/shared.ts
+  s_9c509ad8502305::t_1a9a817cd516cc 197
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/005/items/066-amethyst-chromicon.ts
+  s_9c509ad8502305::t_da10adfda6822b 56
+  s_9c509ad8502305::t_6672ff7f18a8ac 58-64
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/007/characters/050-chernabog-creature-of-the-night.ts
+  s_9c509ad8502305::t_d50fadcfbd6e8f 47-48
+  s_9c509ad8502305::t_fdeeaea7dbe539 49-66,68-74,76-77
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/discard-effect.ts
+  s_9c509ad8502305::t_d21454d52da227 182
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/010/characters/227-demona-scourge-of-the-wyvern-clan-enchanted.ts
+  s_9c509ad8502305::t_a0a62c9043ddfb 76
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/011/actions/198-lets-get-dangerous.ts
+  s_9c509ad8502305::t_4888a79e9c0ed0 68-69
+  s_9c509ad8502305::t_8787ae20540b4d 70-84,86-91
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/004/actions/129-be-king-undisputed.ts
+  s_9c509ad8502305::t_9c351205ffe15c 38-39
+  s_9c509ad8502305::t_039a14cefeba41 40-48
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/007/actions/118-the-return-of-hercules.ts
+  s_9c509ad8502305::t_47a2d61876d3fc 52
+  s_9c509ad8502305::t_28ae9a25685040 54-55,57-63,65
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/012/characters/236-kida-crystal-scion-enchanted.ts
+  s_9c509ad8502305::t_47c5b88389f6b1 94-95
+  s_9c509ad8502305::t_ae43fd4b9acf3a 96-103,105-109
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/006/actions/199-unfortunate-situation.ts
+  s_9c509ad8502305::t_6306893ab88524 36-37
+  s_9c509ad8502305::t_bc599a6a5f9446 38-47
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/008/characters/210-kuzco-impulsive-llama-enchanted.ts
+  s_9c509ad8502305::t_bd7ca6fb197da9 57-67,71,73-76
+  s_9c509ad8502305::t_8a3d1ed799190f 77-79
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/005/characters/085-anna-diplomatic-queen.ts
+  s_9c509ad8502305::t_8aca9f3fcc18e3 84
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/002/actions/162-falling-down-the-rabbit-hole.ts
+  s_9c509ad8502305::t_666b56e346d77e 53-54
+  s_9c509ad8502305::t_3e9bfcb0b29509 55-66
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/012/characters/160-kida-crystal-scion.ts
+  s_9c509ad8502305::t_6cce9b7b89ca86 93-94
+  s_9c509ad8502305::t_212af436246a02 95-102,104-108
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/010/characters/055-demona-scourge-of-the-wyvern-clan.ts
+  s_9c509ad8502305::t_62d7ed5853cc5a 75
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/008/characters/220-stitch-experiment-626-enchanted.ts
+  s_9c509ad8502305::t_d28affb87d2afc 56
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/002/characters/077-donald-duck-perfect-gentleman.ts
+  s_9c509ad8502305::t_bd45def19d840b 86
+  s_9c509ad8502305::t_430c0a3d36332e 88-94
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/010/characters/037-gwythaint-savage-hunter.ts
+  s_9c509ad8502305::t_6b3d57c66cc6d1 62-63
+  s_9c509ad8502305::t_54510df4a19291 64-78
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/011/actions/240-lets-get-dangerous-enchanted.ts
+  s_9c509ad8502305::t_c7b3e32cfd4d64 69-70
+  s_9c509ad8502305::t_bcf3242282c290 71-85,87-92
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/013/characters/226-mike-wazowski-heroic-climber-enchanted.ts
+  s_9c509ad8502305::t_6d5f168757b66a 82-83
+  s_9c509ad8502305::t_5fb54b4a014641 84-98,100-105
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/each-opponent-three-player.test.ts
+  s_9c509ad8502305::t_26b102d6c9b82d 1-143,145-185,187-295,297-302,304-309,311,313-316,318,320-327,329-340,355-359,366-393,395-407,409-426,428-447,449-481,483-486,488-497,499-510,512-532,534-549,551-556,558-569,571-585,587-601,603-633,635-662,664-691,693-707,709-711,713-729,731-750,754-755,757-791,794-795
+  s_9c509ad8502305::t_9e6e99509a2930 144,328,708
+  s_9c509ad8502305::t_bfc243a43699c4 296,341-354
+  s_9c509ad8502305::t_fa34014b7631fb 360-365
+  s_9c509ad8502305::t_16e5c9f1dd4e1f 751-753,792-793
+  s_9c509ad8502305::t_ffa475999c2f75 186
+  s_9c509ad8502305::t_85eb8aaebc93be 303
+  s_9c509ad8502305::t_025c4424a6117e 310
+  s_9c509ad8502305::t_90c0ce444dffb8 312
+  s_9c509ad8502305::t_63332c39089032 317
+  s_9c509ad8502305::t_a189852ac3e94d 319
+  s_9c509ad8502305::t_7fad0ff6c5ec7b 394
+  s_9c509ad8502305::t_4dc750c67c0b87 408
+  s_9c509ad8502305::t_f12a74771bee6d 427
+  s_9c509ad8502305::t_cc66658d4d3902 448
+  s_9c509ad8502305::t_03dbb07a3b4d5e 482
+  s_9c509ad8502305::t_90bec3e9e66554 487
+  s_9c509ad8502305::t_59c65a37876aff 498
+  s_9c509ad8502305::t_976701d7c45f45 511
+  s_9c509ad8502305::t_7c806d4848094d 533
+  s_9c509ad8502305::t_20b9f7b5c8121e 550
+  s_9c509ad8502305::t_03d85fdde1ebff 557
+  s_9c509ad8502305::t_bd21cd59e17792 570
+  s_9c509ad8502305::t_724a3aad12ee58 586
+  s_9c509ad8502305::t_df0d435e8c9efc 602
+  s_9c509ad8502305::t_4c68bd7a0d6528 634
+  s_9c509ad8502305::t_55bbf0f2866f18 663
+  s_9c509ad8502305::t_ad5e4fbd682a11 692
+  s_9c509ad8502305::t_104f2e472529e2 712
+  s_9c509ad8502305::t_48245f05b913df 730
+  s_9c509ad8502305::t_d91e647a92a9b9 756
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/004/actions/030-sign-the-scroll.ts
+  s_9c509ad8502305::t_4d69267cf69aed 36-37
+  s_9c509ad8502305::t_9a61c85c44dde3 38-47,49-58,60-62
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/004/characters/072-gunther-interior-designer.ts
+  s_9c509ad8502305::t_09a4cfd59fb1ea 59-60
+  s_9c509ad8502305::t_e856ac561bf74e 61-69
+submodules/lorcana/packages/lorcana/lorcana-types/src/targeting/target-dsl.ts
+  s_9c509ad8502305::t_f0c170eef28c45 189
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/007/characters/071-kuzco-panicked-llama.ts
+  s_9c509ad8502305::t_4ee87fa78f1e75 81,97
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/009/characters/085-donald-duck-perfect-gentleman.ts
+  s_9c509ad8502305::t_ba0e3e70f83a58 86
+  s_9c509ad8502305::t_d3266aa3f201bb 88-94
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/008/characters/166-stitch-experiment-626.ts
+  s_9c509ad8502305::t_e9aa8133881999 55
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/004/actions/199-tritons-decree.ts
+  s_9c509ad8502305::t_d454c3607b899f 37-38
+  s_9c509ad8502305::t_4fc6520844e345 39-48
+submodules/lorcana/packages/lorcana/lorcana-types/src/targeting/lorcana-target-dsl.ts
+  s_9c509ad8502305::t_9ef76e286723cd 217
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/010/actions/063-swooping-strike.ts
+  s_9c509ad8502305::t_be8b2d8aa3787e 37-38
+  s_9c509ad8502305::t_81b0f7c8fd2f9c 39-52
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/004/characters/089-the-fates-only-one-eye.ts
+  s_9c509ad8502305::t_20416a586e4252 46-50
+  s_9c509ad8502305::t_b5a70b96ff49b8 51-57
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/009/actions/133-be-king-undisputed.ts
+  s_9c509ad8502305::t_df5549a19bd816 38-39
+  s_9c509ad8502305::t_77f90eaf64a665 40-48
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/002/characters/085-lucifer-cunning-cat.ts
+  s_9c509ad8502305::t_b2513f2a85da5a 56-57
+  s_9c509ad8502305::t_01f40758041843 58-66,68-78
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/007/actions/215-the-return-of-hercules-enchanted.ts
+  s_9c509ad8502305::t_64d1686dfdfe54 53
+  s_9c509ad8502305::t_212f11c237c933 55-56,58-64,66
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/004/actions/063-ursulas-plan.ts
+  s_9c509ad8502305::t_17035cb0be049e 36-37
+  s_9c509ad8502305::t_cf5f9ef55f20fa 38-49,51-57,59-60
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/for-each-opponent-effect.ts
+  s_9c509ad8502305::t_d5a13ca9f1c64e 97-98
+  s_9c509ad8502305::t_2ff85641d4b60c 12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a8e66f980594c7666ddabacfc84ec4e6b38c147e",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
