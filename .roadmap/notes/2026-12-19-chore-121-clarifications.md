@@ -147,3 +147,21 @@ Counts at mapping time: {"tested":26,"untested":100,"untestable":5}. Steps 2 and
 | 9-150 Grand Pabbie - Oldest and Wisest | 0 | untested | `lorcana-cards/src/cards/009/characters/150-grand-pabbie-oldest-and-wisest.test.ts:19` | single heal only; no simultaneous multi-character heal |
 | 9-160 Alice - Growing Girl | 0 | untested | `lorcana-cards/src/cards/002/items/033-dragon-gem.test.ts:39` | it.todo only; Alice no-Support asserted at 009/160:34 but not Dragon Gem |
 | 9-172 Mickey Mouse - Trumpeter | 0 | untested | `lorcana-cards/src/cards/009/characters/172-mickey-mouse-trumpeter.test.ts:39` | free cost 8 played; no Shift case |
+
+## Steps 2-3 results (ink/app c41c61cc9)
+
+Every "untested" row above now has a test in the card's own .test.ts (titled "ruling: ..."), written by four executor agents (one per set) and run on fivem. 91 pass. Failing rulings are it.skip with a `// RULING FAILS (CHORE-121, BUG-n)` comment and filed as bugs:
+
+- BUG-163 Gramma Tala - Storyteller (1-146): returned inkwell->hand by Dr. Facilier's later trigger
+- BUG-164 Mickey Mouse - Trumpeter (3-182, 9-172): Sound the Call cannot Shift
+- BUG-165 King Louie - Jungle VIP (2-12): triggers for itself banished in the same challenge
+- BUG-166 Madam Mim - Rival of Merlin (2-48): banishes a character that left play and returned to hand
+- BUG-167 Lucifer - Cunning Cat (2-85): discard 2 with 1 card discards nothing
+- BUG-168 Beast - Selfless Protector (2-172): Resist not applied before the redirect
+- BUG-169 Lucky - The 15th Puppy (3-8): keeps fewer revealed characters than required
+- BUG-170 Sheriff of Nottingham - Corrupt Official (3-191): one trigger for 7 simultaneous discards
+- BUG-171 Teeth and Ambitions (2-130): existing test asserts the opposite of the ruling (no new test)
+
+Untestable (5, from the map): Mickey Mouse - Detective and Fishbone Quill (hidden-card visibility), The Sorcerer's Hat (naming wording/UI), Mufasa (face-down deck state not observable), Alice - Growing Girl 2-137 (a reminder with no Q/A).
+
+Partial coverage noted by the writers: Pongo (replay part), Queen/Freeze ("can't use until readied"), Pluto 9-14 (0 only), Ursula - Deceiver of All idx 0 (only the decline path), Mulan - Reflecting (face down not asserted).
