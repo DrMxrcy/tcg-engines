@@ -21,7 +21,9 @@ created: 2026-12-19
 
 ## ✅ Acceptance
 - **Passes when:** the repro steps above no longer reproduce the symptom
+  > accepted: 2026-12-20 a 1-of-2 pick is rejected, all or none accepted (008-lucky-the-15th-puppy.test.ts, scry-all-or-none-destination.test.ts)
 - **Passes when:** the regression test fails on the old code and passes on the fix
+  > accepted: 2026-12-20 before 1 fail, after 10 pass; engine test fails on old validator
 - **Fails if:** <previously green test or adjacent behavior breaks>
 
 ## 🛠️ Checklist

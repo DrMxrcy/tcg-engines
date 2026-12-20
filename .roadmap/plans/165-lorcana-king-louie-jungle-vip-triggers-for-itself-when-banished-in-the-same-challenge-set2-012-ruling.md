@@ -3,7 +3,7 @@ id: 165
 title: Lorcana: King Louie - Jungle VIP triggers for itself when banished in the same challenge (set2-012 ruling)
 type: bug
 version: 0.4.0
-status: planned
+status: active
 created: 2026-12-19
 ---
 
@@ -21,10 +21,17 @@ created: 2026-12-19
 
 ## ✅ Acceptance
 - **Passes when:** the repro steps above no longer reproduce the symptom
+  > accepted: 2026-12-20 not a bug: CR 7.4.3; the practical answer (he cannot heal to survive) holds and is asserted
 - **Passes when:** the regression test fails on the old code and passes on the fix
+  > failed: 2026-12-20 not applicable: test-only fix, the rewritten test passes on old and new code (ruling recorded)
 - **Fails if:** <previously green test or adjacent behavior breaks>
 
 ## 🛠️ Checklist
 - [ ] Step 1: Write a reproduction test
 - [ ] Step 2: Apply the fix
-- [ ] Step 3: Verify suite is green
+- [x] Step 3: Verify suite is green
+  > evidence: fivem at ink/app 05a599c4b (batch: 169,170,137,161,165,174): engine 1678 pass / 1 fail (baseline); cards 11570 pass / 7 fail (generate-legacy-card-map, baseline); check-types types/engine/cards 0 errors. Closed as not-a-bug per the 2026-12-20 ruling. · forced past empty template (Root Cause, Acceptance) (2026-12-20)
+
+## ⚖️ Rulings
+
+- **Ruling (2026-12-20, engine):** 2026-12-20: CR 7.4.3 (cards leaving play together see each other; Lyle Tiberius Rourke example) supersedes the set2-012 LorcanaJSON clarification reasoning. King Louie banished in the same challenge may trigger LAY IT ON THE LINE, but he stays banished, so the clarification's practical answer (he cannot heal to survive) holds. Engine already does this; not a bug. The skipped CHORE-121 test is rewritten to assert the outcome.

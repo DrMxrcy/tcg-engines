@@ -21,7 +21,9 @@ created: 2026-12-19
 
 ## ✅ Acceptance
 - **Passes when:** the repro steps above no longer reproduce the symptom
+  > accepted: 2026-12-20 Anna - Soothing Sister stays in discard without a card leaving a discard; the Hei Hei case still shifts
 - **Passes when:** the regression test fails on the old code and passes on the fix
+  > accepted: 2026-12-20 before 1 fail, after 19 pass
 - **Fails if:** <previously green test or adjacent behavior breaks>
 
 ## 🛠️ Checklist

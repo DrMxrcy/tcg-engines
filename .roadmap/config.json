@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "0.4.0",
-  "nextId": 174,
+  "nextId": 176,
   "items": [
     {
       "id": 1,
@@ -1567,6 +1567,22 @@
       "type": "bug",
       "version": "0.4.0",
       "file": "plans/173-lorcana-a-name-restricted-play-card-choice-same-name-as-chosen-card-builds-no-picker-so-with-two-different-same-name.md"
+    },
+    {
+      "id": 174,
+      "slug": "lorcana-rapunzel-flynn-rider-unlikely-pair-fresh-start-triggers-once-for-several-character-cards-discarded-at-the-same",
+      "title": "Lorcana: Rapunzel & Flynn Rider - Unlikely Pair (FRESH START) triggers once for several character cards discarded at the same time",
+      "type": "bug",
+      "version": "0.4.0",
+      "file": "plans/174-lorcana-rapunzel-flynn-rider-unlikely-pair-fresh-start-triggers-once-for-several-character-cards-discarded-at-the-same.md"
+    },
+    {
+      "id": 175,
+      "slug": "lorcana-deal-damage-to-your-character-to-costs-on-scar-heartless-hunter-and-hades-fast-talker-skip-the-second-part-when",
+      "title": "Lorcana: \"deal damage to your character to ...\" costs on Scar - Heartless Hunter and Hades - Fast Talker skip the second part when Resist prevents the first damage",
+      "type": "bug",
+      "version": "0.4.0",
+      "file": "plans/175-lorcana-deal-damage-to-your-character-to-costs-on-scar-heartless-hunter-and-hades-fast-talker-skip-the-second-part-when.md"
     }
   ],
   "settings": {
@@ -1574,7 +1590,7 @@
     "gitTagOnRelease": false,
     "requireAcceptance": true
   },
-  "last_seen_sha": "e16d0b6fc22b4d79a5c0349ba304b1eb2869d0f8",
+  "last_seen_sha": "29752137e7487fd2163aa126159efbd3230065b7",
   "versionDates": {
     "0.1.1": "2026-12-12",
     "0.1.0": "2026-12-12",
