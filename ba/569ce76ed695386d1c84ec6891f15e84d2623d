@@ -1,0 +1,33 @@
+.roadmap/notes/2026-12-19-chore-121-clarifications.md
+  s_9c509ad8502305::t_6e909d64807a86 1-149
+.roadmap/config.json
+  s_9c509ad8502305::t_d33460486f611e 1489
+.roadmap/notes/chore-121/c121-map-set1.json
+  s_9c509ad8502305::t_16d2f6f135c7ef 1-252
+.roadmap/notes/chore-121/c121-map-set2.json
+  s_9c509ad8502305::t_2aac3fac7219ca 1-442
+.roadmap/notes/chore-121/c121-map-set3.json
+  s_9c509ad8502305::t_86023114fdb0ee 1-372
+.roadmap/notes/chore-121/c121-map-set9.json
+  s_9c509ad8502305::t_7b5394cb695f83 1-252
+.roadmap/plans/121-lorcana-check-engine-behavior-against-lorcanajson-card-clarifications.md
+  s_9c509ad8502305::t_1dfa9624d324d1 6,30-31
+ROADMAP.md
+  s_9c509ad8502305::t_830381616af440 29,34
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ba569ce76ed695386d1c84ec6891f15e84d2623d",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
