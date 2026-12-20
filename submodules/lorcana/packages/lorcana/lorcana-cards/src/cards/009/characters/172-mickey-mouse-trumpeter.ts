@@ -49,6 +49,7 @@ export const mickeyMouseTrumpeter: CharacterCard = {
         cardType: "character",
         cost: "free",
         from: "hand",
+        playMethod: "either",
         type: "play-card",
       },
       id: "6jz-1",
