@@ -1,0 +1,94 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/008/characters/139-lumiere-fired-up.test.ts
+  s_9c509ad8502305::t_c846ae8651ffa4 195-206
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/006/characters/160-yokai-scientific-supervillain.ts
+  s_9c509ad8502305::t_2a287d17450d09 49
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/008/characters/134-thumper-young-bunny.test.ts
+  s_9c509ad8502305::t_4eef7e4fc56536 74-85
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/011/actions/228-colors-of-the-wind-enchanted.test.ts
+  s_9c509ad8502305::t_52a3b0562865fb 1-14
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/011/characters/108-mulan-ready-for-battle.test.ts
+  s_9c509ad8502305::t_c8ff16698c6d51 146-157
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/006/items/067-pixie-dust.ts
+  s_9c509ad8502305::t_337e777a38778c 36
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/013/characters/164-eeyore-hunny-scholar.ts
+  s_9c509ad8502305::t_a317868c4993a7 47
+  s_9c509ad8502305::t_73ddd42c332215 48
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/011/actions/228-colors-of-the-wind-enchanted.i18n.ts
+  s_9c509ad8502305::t_e8e223b7095b75 6
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/012/characters/233-the-leviathan-guardian-of-atlantis-enchanted.ts
+  s_9c509ad8502305::t_ad5f2bfc20e01b 39,41
+  s_9c509ad8502305::t_1f062a67a30077 50
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/006/characters/088-gazelle-angel-with-horns.test.ts
+  s_9c509ad8502305::t_a2115919d0b514 15
+  s_9c509ad8502305::t_da012146b19107 93-105
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/013/characters/002-ming-lee-proud-parent.test.ts
+  s_9c509ad8502305::t_31f70393691fe4 61-72
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/012/characters/125-the-leviathan-guardian-of-atlantis.test.ts
+  s_9c509ad8502305::t_8741e74764bbdd 10
+  s_9c509ad8502305::t_ad7bb7a571f02a 286-299
+  s_9c509ad8502305::t_a57758b16ca833 300-313
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/006/characters/088-gazelle-angel-with-horns.ts
+  s_9c509ad8502305::t_9c6d4c5208dab2 38,40
+  s_9c509ad8502305::t_5d674e7b344baa 59
+  s_9c509ad8502305::t_d36873842b162a 60
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/006/characters/160-yokai-scientific-supervillain.test.ts
+  s_9c509ad8502305::t_48d24a97fe5c07 72-83
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/013/characters/002-ming-lee-proud-parent.ts
+  s_9c509ad8502305::t_2831960cd26800 40
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/011/actions/228-colors-of-the-wind-enchanted.ts
+  s_9c509ad8502305::t_96fc79ffbdcdc8 33,39
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/013/characters/164-eeyore-hunny-scholar.i18n.ts
+  s_9c509ad8502305::t_2bc623e548e92e 9
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/008/characters/134-thumper-young-bunny.ts
+  s_9c509ad8502305::t_b65e2164e80281 39
+  s_9c509ad8502305::t_d47b8e812c2d28 63
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/011/characters/108-mulan-ready-for-battle.i18n.ts
+  s_9c509ad8502305::t_fb86084e40d590 16
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/008/characters/134-thumper-young-bunny.i18n.ts
+  s_9c509ad8502305::t_7cef2c972632bb 10
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/012/characters/233-the-leviathan-guardian-of-atlantis-enchanted.i18n.ts
+  s_9c509ad8502305::t_d5dbfca5a6f465 9,11
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/010/actions/095-trust-in-me.test.ts
+  s_9c509ad8502305::t_a78d0236fd554c 169-180
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/010/actions/095-trust-in-me.i18n.ts
+  s_9c509ad8502305::t_75003ec2a96dd2 6
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/006/characters/160-yokai-scientific-supervillain.i18n.ts
+  s_9c509ad8502305::t_384723333629f2 18
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/006/items/067-pixie-dust.i18n.ts
+  s_9c509ad8502305::t_bbb9429497d79e 10
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/012/characters/125-the-leviathan-guardian-of-atlantis.ts
+  s_9c509ad8502305::t_b7bf2cb7603835 38,40
+  s_9c509ad8502305::t_ad6d9131d0e2a7 49
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/013/characters/164-eeyore-hunny-scholar.test.ts
+  s_9c509ad8502305::t_da0dc6decf177f 84-95
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/012/characters/125-the-leviathan-guardian-of-atlantis.i18n.ts
+  s_9c509ad8502305::t_4077e310f4ed6a 9,11
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/008/characters/139-lumiere-fired-up.i18n.ts
+  s_9c509ad8502305::t_e42a55a408a32c 12
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/011/characters/108-mulan-ready-for-battle.ts
+  s_9c509ad8502305::t_2f5fe76587b110 45
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/006/characters/088-gazelle-angel-with-horns.i18n.ts
+  s_9c509ad8502305::t_f64cc991029afd 9,11
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/010/actions/095-trust-in-me.ts
+  s_9c509ad8502305::t_7eff972d1bcc19 32
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/006/items/067-pixie-dust.test.ts
+  s_9c509ad8502305::t_fd7dea1c0aa942 37-48
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/008/characters/139-lumiere-fired-up.ts
+  s_9c509ad8502305::t_c9d34a22b0f9d1 44
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a608ba3cdd0a70ff1c4b8405e28fb301282217c9",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
