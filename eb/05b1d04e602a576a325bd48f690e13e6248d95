@@ -1,0 +1,33 @@
+CHANGELOG.internal.md
+  s_9c509ad8502305::t_509d851fe76e32 60
+  s_9c509ad8502305::t_cb94366cdd5d30 43
+.roadmap/plans/151-lorcana-pod-preset-core-infinity-decks-20-lore-3-4-seats-random-first-player-and-a-4-player-bot-gate.md
+  s_9c509ad8502305::t_cb94366cdd5d30 6,33-34
+  s_9c509ad8502305::t_b86e50e6f5b1d3 25
+  s_9c509ad8502305::t_58d1158fc8f6c0 27
+  s_9c509ad8502305::t_f364f65cf2b766 31-32
+.roadmap/config.json
+  s_9c509ad8502305::t_509d851fe76e32 4,1770-1777
+  s_9c509ad8502305::t_f364f65cf2b766 1785
+ROADMAP.md
+  s_9c509ad8502305::t_cb94366cdd5d30 31,40
+  s_9c509ad8502305::t_509d851fe76e32 53
+.roadmap/plans/198-lorcana-multiplayer-mulligan-order-runs-from-seat-1-instead-of-clockwise-from-the-chosen-starting-player-with-3-4-seats.md
+  s_9c509ad8502305::t_509d851fe76e32 1-30
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "eb05b1d04e602a576a325bd48f690e13e6248d95",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
