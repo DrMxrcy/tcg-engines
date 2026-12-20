@@ -26,7 +26,7 @@
 
 ### [x] v0.3.0 — 100% · 25 items · shipped 2026-12-19 ([history](CHANGELOG.internal.md))
 
-### [ ] v0.4.0 — 55%
+### [ ] v0.4.0 — 58%
 - [x] **#117 Lorcana: game telemetry records lore and ink after each own turn and the turn lore reaches 20** `feature` — 100% ([plan](.roadmap/plans/117-lorcana-game-telemetry-records-lore-and-ink-after-each-own-turn-and-the-turn-lore-reaches-20.md))
 - [x] **#118 Lorcana: game telemetry records which card removed which (banish, challenge, forced discard)** `feature` — 100% ([plan](.roadmap/plans/118-lorcana-game-telemetry-records-which-card-removed-which-banish-challenge-forced-discard.md))
 - [x] **#119 Lorcana: optional mulligan callback for headless games, and export the opening plan** `feature` — 100% ([plan](.roadmap/plans/119-lorcana-optional-mulligan-callback-for-headless-games-and-export-the-opening-plan.md))
@@ -58,7 +58,7 @@
 - [ ] **#173 Lorcana: a name-restricted play-card choice (same name as chosen card) builds no picker, so with two different same-name cards one is picked automatically** `bug` — 0% ([plan](.roadmap/plans/173-lorcana-a-name-restricted-play-card-choice-same-name-as-chosen-card-builds-no-picker-so-with-two-different-same-name.md))
 - [x] **#174 Lorcana: Rapunzel & Flynn Rider - Unlikely Pair (FRESH START) triggers once for several character cards discarded at the same time** `bug` — 100% ([plan](.roadmap/plans/174-lorcana-rapunzel-flynn-rider-unlikely-pair-fresh-start-triggers-once-for-several-character-cards-discarded-at-the-same.md))
 - [ ] **#175 Lorcana: "deal damage to your character to ..." costs on Scar - Heartless Hunter and Hades - Fast Talker skip the second part when Resist prevents the first damage** `bug` — 0% ([plan](.roadmap/plans/175-lorcana-deal-damage-to-your-character-to-costs-on-scar-heartless-hunter-and-hades-fast-talker-skip-the-second-part-when.md))
-- [ ] **#176 Lorcana: the caster can skip the owner's ordering prompt for Under the Sea by passing a full ordering when playing the card** `bug` — 0% ([plan](.roadmap/plans/176-lorcana-the-caster-can-skip-the-owner-s-ordering-prompt-for-under-the-sea-by-passing-a-full-ordering-when-playing-the.md))
+- [x] **#176 Lorcana: the caster can skip the owner's ordering prompt for Under the Sea by passing a full ordering when playing the card** `bug` — 100% ([plan](.roadmap/plans/176-lorcana-the-caster-can-skip-the-owner-s-ordering-prompt-for-under-the-sea-by-passing-a-full-ordering-when-playing-the.md))
 
 ### [ ] v0.5.0 — 4%
 - [ ] **#131 Lorcana: an EACH_OPPONENT any-number discard never prompts the second opponent in a 3-player game** `bug` — 0% ([plan](.roadmap/plans/131-lorcana-an-each-opponent-any-number-discard-never-prompts-the-second-opponent-in-a-3-player-game.md))

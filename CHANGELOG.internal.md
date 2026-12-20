@@ -72,7 +72,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 - (pending) Lorcana: a name-restricted play-card choice (same name as chosen card) builds no picker, so with two different same-name cards one is picked automatically
 - Lorcana: Rapunzel & Flynn Rider - Unlikely Pair (FRESH START) triggers once for several character cards discarded at the same time
 - (pending) Lorcana: "deal damage to your character to ..." costs on Scar - Heartless Hunter and Hades - Fast Talker skip the second part when Resist prevents the first damage
-- (pending) Lorcana: the caster can skip the owner's ordering prompt for Under the Sea by passing a full ordering when playing the card
+- Lorcana: the caster can skip the owner's ordering prompt for Under the Sea by passing a full ordering when playing the card
 
 ### ⚡ Improved
 - Each official card clarification in LorcanaJSON is checked against the engine; mismatches become bugs.
