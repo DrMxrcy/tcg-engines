@@ -1,0 +1,30 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/composed-effect-resolver.ts
+  s_9c509ad8502305::t_87ce99a8759c36 1285-1287
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/009/actions/097-under-the-sea.test.ts
+  s_9c509ad8502305::t_14f14bc4e3cd71 72-86,88-92,94-100
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/004/actions/095-under-the-sea.test.ts
+  s_9c509ad8502305::t_181f55cd710019 60-63
+  s_9c509ad8502305::t_ae3e41c5d1ef03 30
+  s_9c509ad8502305::t_95a3b8fcf28f92 41-43,45-49,55-57
+  s_9c509ad8502305::t_38cb51633981f3 97-104
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/004/actions/095-under-the-sea.ts
+  s_9c509ad8502305::t_80507a42d96c6c 55
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/009/actions/097-under-the-sea.ts
+  s_9c509ad8502305::t_3e23567d94aec0 55
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1444cf9d2144b021fc68b35831227425701e0084",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
