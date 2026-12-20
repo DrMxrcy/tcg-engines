@@ -997,6 +997,65 @@ describe("projectLorcanaBoardView", () => {
     }
   });
 
+  it("never projects engine-internal eventSnapshot fields in suspended-trigger pendingEffects", () => {
+    const opponentScryQuestWatcher = createMockCharacter({
+      id: "projected-opponent-scry-quest-watcher",
+      name: "Projected Opponent Scry Quest Watcher",
+      cost: 2,
+      lore: 1,
+      abilities: [
+        {
+          id: "projected-opponent-scry-quest-watcher-1",
+          name: "Opponent Looks",
+          text: "Whenever this character quests, each opponent looks at the top card of their deck and puts it on the top or bottom of their deck.",
+          type: "triggered",
+          trigger: {
+            event: "quest",
+            on: "SELF",
+            timing: "whenever",
+          },
+          effect: {
+            type: "scry",
+            amount: 1,
+            target: "EACH_OPPONENT",
+            chooser: "OPPONENT",
+            destinations: [
+              { zone: "deck-top", min: 0, max: 1 },
+              { zone: "deck-bottom", remainder: true },
+            ],
+          },
+        },
+      ],
+    });
+
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        play: [opponentScryQuestWatcher],
+        deck: 2,
+      },
+      {
+        deck: 2,
+      },
+    );
+
+    expect(testEngine.asPlayerOne().quest(opponentScryQuestWatcher)).toBeSuccessfulCommand();
+    // The suspended trigger keeps its engine-internal snapshot in authoritative state.
+    expect(JSON.stringify(testEngine.getAuthoritativeState().G.pendingEffects)).toContain(
+      "zonesAtTrigger",
+    );
+
+    for (const board of [
+      testEngine.asPlayerOne().getBoard(),
+      testEngine.asPlayerTwo().getBoard(),
+      testEngine.asServer().getBoard(),
+    ]) {
+      expect(board.pendingEffects.length).toBeGreaterThan(0);
+      const projected = JSON.stringify(board.pendingEffects);
+      expect(projected).not.toContain("zonesAtTrigger");
+      expect(projected).not.toContain("subjectStateAtPlay");
+    }
+  });
+
   it("preserves face-up private card ids in opponent draw-trigger bag payloads", () => {
     const faceUpDrawnCard = createMockCharacter({
       id: "projected-face-up-drawn-card",
