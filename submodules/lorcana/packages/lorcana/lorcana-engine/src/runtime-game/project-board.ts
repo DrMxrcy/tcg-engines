@@ -991,6 +991,7 @@ export function projectLorcanaBoardView(
     pendingEffects: projection.pendingEffects
       .filter((pendingEffect) => pendingEffect.source !== "priority")
       .map((pendingEffect) => {
+        const payload = sanitizeProjectedBagPayload(pendingEffect.payload, state, roleCtx);
         const payloadRecord =
           pendingEffect.payload && typeof pendingEffect.payload === "object"
             ? (pendingEffect.payload as { chooserId?: unknown; controllerId?: unknown })
@@ -1002,7 +1003,7 @@ export function projectLorcanaBoardView(
           redactForViewer ? (redactHiddenCardReferences(value, state, roleCtx) as T) : value;
         return {
           ...pendingEffect,
-          payload: redact(pendingEffect.payload),
+          payload: redact(payload),
           abilityIndex:
             pendingEffect.source === "game" &&
             pendingEffect.payload &&
@@ -1013,12 +1014,12 @@ export function projectLorcanaBoardView(
               : undefined,
           selectionContext:
             pendingEffect.source === "game" &&
-            pendingEffect.payload &&
-            typeof pendingEffect.payload === "object" &&
-            "selectionContext" in pendingEffect.payload
+            payload &&
+            typeof payload === "object" &&
+            "selectionContext" in payload
               ? redact(
                   (
-                    pendingEffect.payload as {
+                    payload as {
                       selectionContext?: LorcanaProjectedBoardView["bagEffects"][number]["selectionContext"];
                     }
                   ).selectionContext ?? undefined,
