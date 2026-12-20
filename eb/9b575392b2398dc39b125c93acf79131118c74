@@ -1,0 +1,65 @@
+.roadmap/notes/app-handoff-3/rules-research.md
+  s_af20639fe91756::t_23c781428d98cf 1-100
+.roadmap/notes/app-handoff-3/verdicts.md
+  s_af20639fe91756::t_f5bef94bd4614f 1-22
+.roadmap/config.json
+  s_c4ad2f47b78c91::t_ee1f877c2695ae 4,1340-1341,1466-1481,1489
+.roadmap/notes/app-handoff-3/findings/031-metamorphosis-anna-soothing-sister-no-shift.finding.test.ts
+  s_60bb03ef8df76b::t_1c95a451f7d785 1-24
+.roadmap/notes/app-handoff-3/findings/182-toulouse-rough-and-tumble-three-player.finding.test.ts
+  s_60bb03ef8df76b::t_ac50d551d4b127 1-44
+.roadmap/notes/app-handoff-3/findings/README.md
+  s_60bb03ef8df76b::t_c9897a46c60389 1-20
+.roadmap/plans/135-lorcana-card-text-glitches-with-correct-effects-q3y-dzp-ti0-c7r-rjk-ltk-qi3-www.md
+  s_ce4ea925c91cf3::t_d764a42242ac51 32-35
+.roadmap/plans/160-triage-app-handoff-3-11-suspected-card-rules-bugs-from-another-client-s-community-reports-plus-a-support-then-removal.md
+  s_60bb03ef8df76b::t_c9e62cefcb9aa0 6,25,27,31-36
+.roadmap/plans/161-lorcana-metamorphosis-can-shift-anna-soothing-sister-from-the-discard-even-when-no-card-left-a-discard-this-turn-her.md
+  s_ce4ea925c91cf3::t_ad032ee162a540 1-30
+.roadmap/plans/162-lorcana-multiplayer-an-opponents-player-restriction-reaches-only-one-opponent-in-a-3-player-game-toulouse-rough-and.md
+  s_60bb03ef8df76b::t_24ae18d5d62283 1-30
+CHANGELOG.internal.md
+  s_60bb03ef8df76b::t_856582ad9b1e39 37,61,66
+ROADMAP.md
+  s_60bb03ef8df76b::t_b801a0641ccb17 4,29,46-47,59
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "eb9b575392b2398dc39b125c93acf79131118c74",
+  "prompts": {},
+  "sessions": {
+    "s_60bb03ef8df76b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0e141780-ee52-44cd-acd4-3396d9a72e79",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    },
+    "s_af20639fe91756": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6ccc00ca-dea3-4f96-81eb-732366b77a25",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    },
+    "s_c4ad2f47b78c91": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2c50298c-0ab4-4708-9c7d-e4ac6f7d3b91",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    },
+    "s_ce4ea925c91cf3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2dfebb5c-5f29-4fe5-afc8-63ef4c11e9de",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
