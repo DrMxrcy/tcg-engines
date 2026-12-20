@@ -1,6 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { LorcanaMultiplayerTestEngine, createMockCharacter } from "@tcg/lorcana-engine/testing";
 import { scarHeartlessHunterP2Challenge } from "./p2-014-scar-heartless-hunter-challenge";
+import { tianaCelebratingPrincess } from "../../002/characters/196-tiana-celebrating-princess";
 
 const ownCharacter = createMockCharacter({
   id: "scar-heartless-hunter-p2-own-char",
@@ -44,6 +45,35 @@ describe("Scar - Heartless Hunter (challenge promo)", () => {
     ).toBeSuccessfulCommand();
 
     expect(testEngine.asPlayerOne().getDamage(ownCharacter)).toBe(2);
+    expect(testEngine.asPlayerTwo().getDamage(opposingCharacter)).toBe(2);
+  });
+
+  // Ruling (Teeth and Ambitions FAQ 2, CR 6.1.5.1): the first damage is a cost; Resist reducing it to 0 does not stop the second.
+  it("TEETH AND AMBITIONS - second damage is still dealt when Resist reduces the first damage to 0", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        hand: [scarHeartlessHunterP2Challenge],
+        inkwell: scarHeartlessHunterP2Challenge.cost,
+        play: [tianaCelebratingPrincess],
+      },
+      {
+        play: [opposingCharacter],
+      },
+    );
+
+    const tianaId = testEngine.findCardInstanceId(tianaCelebratingPrincess, "play", "p1");
+    const opposingCharId = testEngine.findCardInstanceId(opposingCharacter, "play", "p2");
+
+    expect(
+      testEngine.asPlayerOne().playCard(scarHeartlessHunterP2Challenge),
+    ).toBeSuccessfulCommand();
+    expect(
+      testEngine.asPlayerOne().resolvePendingByCard(scarHeartlessHunterP2Challenge, {
+        targets: [tianaId, opposingCharId],
+      }),
+    ).toBeSuccessfulCommand();
+
+    expect(testEngine.asPlayerOne().getDamage(tianaCelebratingPrincess)).toBe(0);
     expect(testEngine.asPlayerTwo().getDamage(opposingCharacter)).toBe(2);
   });
 

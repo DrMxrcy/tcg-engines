@@ -45,26 +45,34 @@ export const hadesFastTalker: CharacterCard = {
     {
       effect: {
         chooser: "CONTROLLER",
+        // "[A] to [B]" (CR 6.1.5.1): the damage is a cost. It can't be paid without another
+        // character of yours, but Resist reducing it to 0 still pays it (Teeth and Ambitions
+        // FAQ 2), so the banish is not gated on damage actually dealt.
         effect: {
-          type: "sequence",
-          steps: [
-            {
-              amount: 2,
-              target: {
-                selector: "chosen",
-                count: 1,
-                owner: "you",
-                excludeSelf: true,
-                zones: ["play"],
-                cardTypes: ["character"],
+          type: "conditional",
+          condition: {
+            type: "has-character-count",
+            controller: "you",
+            comparison: "greater-or-equal",
+            count: 1,
+            excludeSelf: true,
+          },
+          then: {
+            type: "sequence",
+            steps: [
+              {
+                amount: 2,
+                target: {
+                  selector: "chosen",
+                  count: 1,
+                  owner: "you",
+                  excludeSelf: true,
+                  zones: ["play"],
+                  cardTypes: ["character"],
+                },
+                type: "deal-damage",
               },
-              type: "deal-damage",
-            },
-            {
-              condition: {
-                type: "if-you-do",
-              },
-              then: {
+              {
                 target: {
                   selector: "chosen",
                   count: 1,
@@ -81,9 +89,8 @@ export const hadesFastTalker: CharacterCard = {
                 },
                 type: "banish",
               },
-              type: "conditional",
-            },
-          ],
+            ],
+          },
         },
         type: "optional",
       },
