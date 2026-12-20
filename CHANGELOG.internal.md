@@ -37,7 +37,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 ### ✨ New
 - Lorcana multiplayer: a player who leaves (concede, deck-out, forfeit, clock) is removed and the game goes on; last player wins
 - Lorcana multiplayer: "each opponent" effects reach every opponent, and "chosen by an opponent" prompts ask each opponent
-- (pending) Lorcana multiplayer: "chosen opponent" offers a real choice of opponent (about 34 cards)
+- Lorcana multiplayer: "chosen opponent" offers a real choice of opponent (about 34 cards)
 - (pending) Lorcana multiplayer: opponent conditions and amounts (any / each / sum), "that player" and "their next turn" with N players
 - Lorcana server adapter: N seats, forwarded match rules and N-player clocks (changes what the app imports; needs owner OK)
 - (pending) Lorcana: Pod preset (Core/Infinity decks, 20 lore, 3-4 seats, random first player) and a 4-player bot gate
@@ -55,7 +55,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 - Lorcana: concede trusts the playerId argument, so a player can concede on another player's behalf (wins a 2-player game; removes a player in 3-4 seats)
 - Lorcana multiplayer: when a leaving player was making a mandatory choice for another player's effect, the rest of that effect is dropped
 - Lorcana: manual debug moves (manualSetLore, manualSetInkDrops, manualShuffleDeck and the other manual* moves) are valid in main game for any player, with no server-only flag or actor check
-- (pending) Lorcana: Eeyore - In the Way and Ursula's Plan encode "their next turn" as until-start-of-next-turn, so in 3+ players every opponent's restriction lasts until the controller's next turn
+- Lorcana: Eeyore - In the Way and Ursula's Plan encode "their next turn" as until-start-of-next-turn, so in 3+ players every opponent's restriction lasts until the controller's next turn
 
 ### ⚡ Improved
 - (pending) Lorcana multiplayer: 3/4-seat bot fuzz in the gates, and a 3-player test for every corrected card
