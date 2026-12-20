@@ -61,7 +61,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 - Lorcana: Metamorphosis can shift Anna - Soothing Sister from the discard even when no card left a discard this turn (her Shift 0 condition is skipped)
 - (pending) Lorcana: Gramma Tala - Storyteller goes from inkwell back to hand when Dr. Facilier - Agent Provocateur's trigger resolves after hers (set1-146 ruling)
 - (pending) Lorcana: Mickey Mouse - Trumpeter's Sound the Call cannot play a character with Shift (set3-182, set9-172 ruling)
-- (pending) Lorcana: King Louie - Jungle VIP triggers for itself when banished in the same challenge (set2-012 ruling)
+- Lorcana: King Louie - Jungle VIP triggers for itself when banished in the same challenge (set2-012 ruling)
 - (pending) Lorcana: Madam Mim - Rival of Merlin banishes a character at end of turn after it left play and returned to hand (set2-048 ruling)
 - (pending) Lorcana: Lucifer - Cunning Cat "discard 2 cards" with one card in hand discards nothing (set2-085 ruling)
 - (pending) Lorcana: Beast - Selfless Protector redirected damage ignores Resist of the original target (set2-172 ruling)
