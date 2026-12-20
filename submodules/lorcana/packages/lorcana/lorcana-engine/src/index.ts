@@ -91,6 +91,7 @@ export type { AutomatedActionCandidateSummary, AutomatedActionStrategyOption } f
 export { createFastRolloutRandom } from "./automation";
 export {
   DECK_AWARE_COLOR_PAIR_IDS,
+  getAutomatedActionCardRoles,
   getAutomatedActionOpeningPlan,
 } from "./automation/deck-profile";
 export type { DeckAwareOpeningFamilyBias, DeckAwareOpeningPlan } from "./automation/deck-profile";
@@ -116,6 +117,7 @@ export type {
   AutomatedActionCandidate,
   AutomatedActionEnumerationOptions,
   AutomatedActionEnumerationResult,
+  AutomatedActionDeckRoleTag,
   FastRolloutDecisionContext,
   FastRolloutMulligan,
   FastRolloutMulliganCard,
