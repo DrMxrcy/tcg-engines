@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "0.4.0",
-  "nextId": 181,
+  "nextId": 182,
   "items": [
     {
       "id": 1,
@@ -1623,6 +1623,14 @@
       "type": "bug",
       "version": "0.4.0",
       "file": "plans/180-lorcana-whenever-you-play-a-damaged-or-exerted-character-observers-miss-a-character-that-enters-with-lethal-damage-and.md"
+    },
+    {
+      "id": 181,
+      "slug": "lorcana-play-card-effects-restricted-by-filter-name-e-g-widow-tweed-named-tod-auto-pick-when-two-different-versions-of",
+      "title": "Lorcana: play-card effects restricted by filter.name (e.g. Widow Tweed, \"named Tod\") auto-pick when two different versions of that name are playable",
+      "type": "bug",
+      "version": "0.4.0",
+      "file": "plans/181-lorcana-play-card-effects-restricted-by-filter-name-e-g-widow-tweed-named-tod-auto-pick-when-two-different-versions-of.md"
     }
   ],
   "settings": {
@@ -1630,7 +1638,7 @@
     "gitTagOnRelease": false,
     "requireAcceptance": true
   },
-  "last_seen_sha": "33b845371391d3d1a5101b778f8e4ad8d8bf2a86",
+  "last_seen_sha": "62ed7f219c23636043a6060ed7ed039b2eec5ab1",
   "versionDates": {
     "0.1.1": "2026-12-12",
     "0.1.0": "2026-12-12",
