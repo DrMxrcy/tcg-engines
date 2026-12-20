@@ -3,7 +3,7 @@ id: 121
 title: Lorcana: check engine behavior against LorcanaJSON card clarifications
 type: chore
 version: 0.4.0
-status: planned
+status: active
 created: 2026-12-19
 ---
 
@@ -27,7 +27,8 @@ created: 2026-12-19
 - **Fails if:** a seeded game plays differently with the change than without it (telemetry and exports only read), except where this plan says so.
 
 ## 🚶 Step-by-Step Checklist
-- [ ] Step 1: Map clarifications and errata to existing tests; write the notes file -> target: .roadmap/notes
+- [x] Step 1: Map clarifications and errata to existing tests; write the notes file -> target: .roadmap/notes
+  > evidence: 4 read-only scouts (sonnet) mapped 131 rulings on 125 cards: {"tested":26,"untested":100,"untestable":5}; 8 errata checked by hand (engine matches; Befuddle text field outdated); notes/2026-12-19-chore-121-clarifications.md + notes/chore-121/*.json (2026-12-19)
 - [ ] Step 2: Tests for unmapped rulings, sets 1-7 -> target: submodules/lorcana/packages/lorcana/lorcana-cards/src/cards
 - [ ] Step 3: Tests for unmapped rulings, sets 8-13 -> target: submodules/lorcana/packages/lorcana/lorcana-cards/src/cards
 - [ ] Step 4: Errata check and full suites against the baseline -> target: test box

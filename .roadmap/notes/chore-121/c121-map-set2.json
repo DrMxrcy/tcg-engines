@@ -1,0 +1,442 @@
+[
+ {
+  "set": "2",
+  "number": 2,
+  "name": "Christopher Robin - Adventurer",
+  "clarificationIndex": 0,
+  "question": "Q: Can Christopher Robin - Adventurer's We'll Always Be Together ability trigger more than once in a turn?\nA: Yes, it ca",
+  "status": "untested",
+  "testPath": null,
+  "reason": "no test asserts the ruling outcome"
+ },
+ {
+  "set": "2",
+  "number": 12,
+  "name": "King Louie - Jungle VIP",
+  "clarificationIndex": 0,
+  "question": "Q: My King Louie - Jungle VIP has 6 damage on it. I use my King Louie to challenge a 2 strength character of my opponent",
+  "status": "untested",
+  "testPath": null,
+  "reason": "no test asserts the ruling outcome"
+ },
+ {
+  "set": "2",
+  "number": 14,
+  "name": "Mufasa - Betrayed Leader",
+  "clarificationIndex": 0,
+  "question": "Q: My Mufasa - Betrayed Leader is banished and I use his The Sun Will Set ability. The card on top of my deck when the a",
+  "status": "untestable",
+  "testPath": null,
+  "reason": "face-down deck state not modeled/observable"
+ },
+ {
+  "set": "2",
+  "number": 16,
+  "name": "Mulan - Reflecting",
+  "clarificationIndex": 0,
+  "question": "Q: I quest with my Mulan - Reflecting and use her Honor to the Ancestors ability. The card on the top of my deck is a co",
+  "status": "untested",
+  "testPath": null,
+  "reason": "no test asserts the ruling outcome"
+ },
+ {
+  "set": "2",
+  "number": 19,
+  "name": "Rapunzel - Gifted Artist",
+  "clarificationIndex": 0,
+  "question": "Q: Three of my characters have 2 damage each on them. If my Rapunzel - Gifted Artist sings Hakuna Matata in that situati",
+  "status": "untested",
+  "testPath": null,
+  "reason": "no test asserts the ruling outcome"
+ },
+ {
+  "set": "2",
+  "number": 26,
+  "name": "The Queen - Commanding Presence",
+  "clarificationIndex": 0,
+  "question": "Q: I have a The Queen - Commanding Presence and a Flounder - Voice of Reason in play. My opponent has a Mickey Mouse - T",
+  "status": "untested",
+  "testPath": null,
+  "reason": "no test asserts the ruling outcome"
+ },
+ {
+  "set": "2",
+  "number": 30,
+  "name": "Painting the Roses Red",
+  "clarificationIndex": 0,
+  "question": "Q: Can I choose the same character twice to receive the -1 strength from Painting the Roses Red?\nA: No, you cannot. If y",
+  "status": "untested",
+  "testPath": null,
+  "reason": "no test asserts the ruling outcome"
+ },
+ {
+  "set": "2",
+  "number": 32,
+  "name": "Zero to Hero",
+  "clarificationIndex": 0,
+  "question": "Q: I currently have 10 characters and play a copy of Zero to Hero. In this case can I play a character from my hand that",
+  "status": "untested",
+  "testPath": null,
+  "reason": "no test asserts the ruling outcome"
+ },
+ {
+  "set": "2",
+  "number": 33,
+  "name": "Dragon Gem",
+  "clarificationIndex": 0,
+  "question": "Q: Can I return a copy of Alice - Growing Girl from my discard to my hand with the effect of Dragon gem?\nA: No, you cann",
+  "status": "tested",
+  "testPath": "002/items/033-dragon-gem.test.ts:38",
+  "reason": "test asserts outcome"
+ },
+ {
+  "set": "2",
+  "number": 34,
+  "name": "Sleepy's Flute",
+  "clarificationIndex": 0,
+  "question": "Q: Can I use the A Silly Song ability of Sleepy's Flute even if I have not played a song this turn?\nA: Yes, you can. In ",
+  "status": "tested",
+  "testPath": "002/items/034-sleepys-flute.test.ts:27",
+  "reason": "test asserts outcome"
+ },
+ {
+  "set": "2",
+  "number": 41,
+  "name": "Fairy Godmother - Mystic Armorer",
+  "clarificationIndex": 0,
+  "question": "Q: If I quest my Fairy Godmother - Mystic Armorer and use her \"Forget the Coach, Here's a Sword\" ability and then play a",
+  "status": "untested",
+  "testPath": null,
+  "reason": "no test asserts the ruling outcome"
+ },
+ {
+  "set": "2",
+  "number": 48,
+  "name": "Madam Mim - Rival of Merlin",
+  "clarificationIndex": 0,
+  "question": "Q: If I use the Gruesome and Grim ability of Madam Mim - Rival of Merlin and play a character from my hand, if that char",
+  "status": "untested",
+  "testPath": null,
+  "reason": "no test asserts the ruling outcome"
+ },
+ {
+  "set": "2",
+  "number": 50,
+  "name": "Merlin - Crab",
+  "clarificationIndex": 0,
+  "question": "Q: If Merlin is chosen by the effect of Let it Go and placed into my inkwell does his ability trigger?\nA: Yes it does. B",
+  "status": "tested",
+  "testPath": "002/characters/050-merlin-crab.test.ts:74",
+  "reason": "test asserts outcome"
+ },
+ {
+  "set": "2",
+  "number": 51,
+  "name": "Merlin - Goat",
+  "clarificationIndex": 0,
+  "question": "Q: If Merlin is chosen by the effect of Let it Go and placed into my inkwell does his ability trigger?\nA: Yes it does. B",
+  "status": "tested",
+  "testPath": "002/characters/051-merlin-goat.test.ts:29",
+  "reason": "test asserts outcome"
+ },
+ {
+  "set": "2",
+  "number": 52,
+  "name": "Merlin - Rabbit",
+  "clarificationIndex": 0,
+  "question": "Q: If Merlin is chosen by the effect of Let it Go and placed into my inkwell does his ability trigger?\nA: Yes it does. B",
+  "status": "tested",
+  "testPath": "002/characters/052-merlin-rabbit.test.ts:69",
+  "reason": "test asserts outcome"
+ },
+ {
+  "set": "2",
+  "number": 54,
+  "name": "Merlin - Squirrel",
+  "clarificationIndex": 0,
+  "question": "Q: If Merlin is chosen by the effect of Let it Go and placed into my inkwell does his ability trigger?\nA: Yes it does. B",
+  "status": "untested",
+  "testPath": null,
+  "reason": "no test asserts the ruling outcome"
+ },
+ {
+  "set": "2",
+  "number": 65,
+  "name": "Binding Contract",
+  "clarificationIndex": 0,
+  "question": "Q: Can I exert a character I just played and an opposing character with Binding Contract?\nA: No, you cannot. In order to",
+  "status": "tested",
+  "testPath": "002/items/065-binding-contract.test.ts:36",
+  "reason": "test asserts outcome"
+ },
+ {
+  "set": "2",
+  "number": 70,
+  "name": "Beast - Relentless",
+  "clarificationIndex": 0,
+  "question": "Q: My opponent has a copy of Flounder and 4 copies of Mouse Armor in play. On my opponent's turn they used the Protectio",
+  "status": "untested",
+  "testPath": null,
+  "reason": "no test asserts the ruling outcome"
+ },
+ {
+  "set": "2",
+  "number": 77,
+  "name": "Donald Duck - Perfect Gentleman",
+  "clarificationIndex": 0,
+  "question": "Q: If I chose not to draw with Donald Duck - Perfect Gentleman's Allow Me ability, can my opponent still use it to draw ",
+  "status": "tested",
+  "testPath": "002/characters/077-donald-duck-perfect-gentleman.test.ts:67",
+  "reason": "test asserts outcome"
+ },
+ {
+  "set": "2",
+  "number": 82,
+  "name": "Flynn Rider - His Own Biggest Fan",
+  "clarificationIndex": 0,
+  "question": "Q: If I am playing a 4 player game and one of my opponent's has 2 cards in hand, another has 1 card in hand and my last ",
+  "status": "untested",
+  "testPath": null,
+  "reason": "no test asserts the ruling outcome"
+ },
+ {
+  "set": "2",
+  "number": 85,
+  "name": "Lucifer - Cunning Cat",
+  "clarificationIndex": 0,
+  "question": "Q: If my opponent plays a Lucifer - Cunning Cat and I have only 1 card in my hand which is a character card do I have to",
+  "status": "untested",
+  "testPath": null,
+  "reason": "no test asserts the ruling outcome"
+ },
+ {
+  "set": "2",
+  "number": 89,
+  "name": "Prince John - Greediest of All",
+  "clarificationIndex": 0,
+  "question": "Q: I have a Prince John - Greediest of All in play and play a You Have Forgotten Me, causing my opponent to discard 2 ca",
+  "status": "tested",
+  "testPath": "002/characters/089-prince-john-greediest-of-all.test.ts:119",
+  "reason": "test asserts outcome"
+ },
+ {
+  "set": "2",
+  "number": 93,
+  "name": "The Queen - Disguised Peddler",
+  "clarificationIndex": 0,
+  "question": "Q: Can I quest with The Queen - Peddler even though she has 0 lore?\nA: Yes, you can. When you quest with a character tha",
+  "status": "untested",
+  "testPath": null,
+  "reason": "no test asserts the ruling outcome"
+ },
+ {
+  "set": "2",
+  "number": 96,
+  "name": "Bibbidi Bobbidi Boo",
+  "clarificationIndex": 0,
+  "question": "Q: I shift a copy of Mickey Mouse - Artful Rogue onto a copy of Mickey Mouse - Brave Little Tailor. If I play Bibbidi Bo",
+  "status": "untested",
+  "testPath": null,
+  "reason": "no test asserts the ruling outcome"
+ },
+ {
+  "set": "2",
+  "number": 99,
+  "name": "Improvise",
+  "clarificationIndex": 0,
+  "question": "Q: Can I play Improvise and choose not to increase a character's strength if there is one in play?\nA: No, you cannot. If",
+  "status": "untested",
+  "testPath": null,
+  "reason": "no test asserts the ruling outcome"
+ },
+ {
+  "set": "2",
+  "number": 110,
+  "name": "Lady Tremaine - Imperious Queen",
+  "clarificationIndex": 0,
+  "question": "Q: When I play Lady Tremaine - Imperious Queen and use her Power to Rule at Last ability my opponent has a Lilo - Making",
+  "status": "untested",
+  "testPath": null,
+  "reason": "no test asserts the ruling outcome"
+ },
+ {
+  "set": "2",
+  "number": 114,
+  "name": "Minnie Mouse - Wide-Eyed Diver",
+  "clarificationIndex": 0,
+  "question": "Q: I control a Minnie Mouse - Wide-Eyed Diver that has been in play for an entire turn. I play two actions and due to he",
+  "status": "untested",
+  "testPath": null,
+  "reason": "no test asserts the ruling outcome"
+ },
+ {
+  "set": "2",
+  "number": 116,
+  "name": "Mother Gothel - Withered and Wicked",
+  "clarificationIndex": 0,
+  "question": "Q: I control Cogsworth - Grandfather Clock and his Unwind ability is giving all of my other characters Resist +1. If I p",
+  "status": "untested",
+  "testPath": null,
+  "reason": "no test asserts the ruling outcome"
+ },
+ {
+  "set": "2",
+  "number": 120,
+  "name": "Queen of Hearts - Sensing Weakness",
+  "clarificationIndex": 0,
+  "question": "Q: I control a Queen of Hearts - Sensing Weakness, a Jafar - Keeper of Secrets and have 1 card in my hand. If my Jafar -",
+  "status": "untested",
+  "testPath": null,
+  "reason": "no test asserts the ruling outcome"
+ },
+ {
+  "set": "2",
+  "number": 121,
+  "name": "Ratigan - Very Large Mouse",
+  "clarificationIndex": 0,
+  "question": "Q: If the only characters my opponent controls have greater than 3 strength can I still use Ratigan-Very Large Mouse's T",
+  "status": "tested",
+  "testPath": "002/characters/121-ratigan-very-large-mouse.test.ts:119",
+  "reason": "test asserts outcome"
+ },
+ {
+  "set": "2",
+  "number": 129,
+  "name": "Go the Distance",
+  "clarificationIndex": 0,
+  "question": "Q: Can I play Go the Distance if I do not control a damaged character?\nA: Yes, you can. In this case you will only draw ",
+  "status": "untested",
+  "testPath": null,
+  "reason": "no test asserts the ruling outcome"
+ },
+ {
+  "set": "2",
+  "number": 130,
+  "name": "Teeth and Ambitions",
+  "clarificationIndex": 0,
+  "question": "Q: When playing Teeth and Ambitions if I choose a copy of Cinderella - Singing Sword, which has Resist 2, as my characte",
+  "status": "untested",
+  "testPath": null,
+  "reason": "no test asserts the ruling outcome"
+ },
+ {
+  "set": "2",
+  "number": 131,
+  "name": "The Most Diabolical Scheme",
+  "clarificationIndex": 0,
+  "question": "Q: Can I play The Most Diabolical Scheme if I do not control a villain character?\nA:Yes, you can. However the first part",
+  "status": "untested",
+  "testPath": null,
+  "reason": "no test asserts the ruling outcome"
+ },
+ {
+  "set": "2",
+  "number": 134,
+  "name": "Dinner Bell",
+  "clarificationIndex": 0,
+  "question": "Q: Can I choose a character of mine with no damage counters on it for the You Know What Happens ability of Dinner Bell?\n",
+  "status": "tested",
+  "testPath": "002/items/134-dinner-bell.test.ts:31",
+  "reason": "test asserts outcome"
+ },
+ {
+  "set": "2",
+  "number": 136,
+  "name": "Sword in the Stone",
+  "clarificationIndex": 0,
+  "question": "Q:Can I choose a character with no damage on it for Sword in the Stone's ability?\nA: Yes, you can. However the chosen ch",
+  "status": "untested",
+  "testPath": null,
+  "reason": "no test asserts the ruling outcome"
+ },
+ {
+  "set": "2",
+  "number": 137,
+  "name": "Alice - Growing Girl",
+  "clarificationIndex": 0,
+  "question": "Remember that Support is not an additive Keyword",
+  "status": "untestable",
+  "testPath": null,
+  "reason": "wording-only reminder, no Q/A"
+ },
+ {
+  "set": "2",
+  "number": 142,
+  "name": "Cogsworth - Grandfather Clock",
+  "clarificationIndex": 0,
+  "question": "Q: If I have 2 copies of Cogsworth - Grandfather Clock in play, how much resist do each of my characters have?\nA: Resist",
+  "status": "untested",
+  "testPath": null,
+  "reason": "no test asserts the ruling outcome"
+ },
+ {
+  "set": "2",
+  "number": 143,
+  "name": "Cogsworth - Talking Clock",
+  "clarificationIndex": 0,
+  "question": "Q: My Basil - Of Baker Street was chosen by the effect of The Beast is Mine and is currently reckless. If I have a copy ",
+  "status": "untested",
+  "testPath": null,
+  "reason": "no test asserts the ruling outcome"
+ },
+ {
+  "set": "2",
+  "number": 148,
+  "name": "Grand Pabbie - Oldest and Wisest",
+  "clarificationIndex": 0,
+  "question": "Q: If I control 3 damaged characters, one of which is Grand Pabbie - Oldest and Wisest, and I play Hakuna Matata, how mu",
+  "status": "untested",
+  "testPath": null,
+  "reason": "no test asserts the ruling outcome"
+ },
+ {
+  "set": "2",
+  "number": 159,
+  "name": "Sisu - Divine Water Dragon",
+  "clarificationIndex": 0,
+  "question": "Q: When I quest with Sisu - Divine Water Dragon can I choose not to use her I Trust You ability?\nA: No, you cannot. When",
+  "status": "untested",
+  "testPath": null,
+  "reason": "no test asserts the ruling outcome"
+ },
+ {
+  "set": "2",
+  "number": 172,
+  "name": "Beast - Selfless Protector",
+  "clarificationIndex": 0,
+  "question": "Q: I control a copy of Beast - Selfless Protector and a copy of The Prince - Never Gives Up. My opponent controls a copy",
+  "status": "untested",
+  "testPath": null,
+  "reason": "no test asserts the ruling outcome"
+ },
+ {
+  "set": "2",
+  "number": 177,
+  "name": "Cinderella - Stouthearted",
+  "clarificationIndex": 0,
+  "question": "Q: I control a copy of Cinderella - Knight in Training that has been in play for a turn. If I play a Zero to Hero and th",
+  "status": "untested",
+  "testPath": null,
+  "reason": "no test asserts the ruling outcome"
+ },
+ {
+  "set": "2",
+  "number": 192,
+  "name": "Queen of Hearts - Capricious Monarch",
+  "clarificationIndex": 0,
+  "question": "Q: If an opposing character challenges a character during their owner's turn and is banished during the challenge can I ",
+  "status": "tested",
+  "testPath": "002/characters/192-queen-of-hearts-capricious-monarch.test.ts:10",
+  "reason": "test asserts outcome"
+ },
+ {
+  "set": "2",
+  "number": 199,
+  "name": "Let the Storm Rage On",
+  "clarificationIndex": 0,
+  "question": "Q: Can I play Let the Storm Rage On if there are no characters in play?\nA: Yes, you can. In this case you only draw a ca",
+  "status": "untested",
+  "testPath": null,
+  "reason": "no test asserts the ruling outcome"
+ }
+]
