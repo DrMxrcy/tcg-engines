@@ -9,7 +9,7 @@ import { moveCardOutOfPlayWithStack } from "../../state/shift-stack";
 import { isDiscardZoneKey, recordDiscardExitThisTurn } from "../../state/turn-metrics";
 import { isPlayZoneKey } from "../../../operations/zones";
 import type { ActionResolutionInput, PlayCardExecutionContext } from "./types";
-import { markLastEffectPerformed } from "./event-snapshot-utils";
+import { isStillTriggerCard, markLastEffectPerformed } from "./event-snapshot-utils";
 import { sweepLethalDamageInPlay } from "../../state/lethal-damage-sweep";
 import { resolveEffectTargets } from "../../../targeting/runtime";
 import { getEffectTargetSelectionInput } from "./selection-state";
@@ -90,14 +90,23 @@ export function resolveReturnToHandEffect(
   const selectionInput = getEffectTargetSelectionInput(effect.target, resolutionInput);
   void effectLogger.debug`[return-to-hand] resolveReturnToHandEffect — sourceCardId=${cardPlayed.cardId} target=${effect.target}`;
 
-  const resolvedTargets =
+  const targetRef =
+    typeof effect.target === "object" && effect.target !== null && "ref" in effect.target
+      ? (effect.target as { ref?: unknown }).ref
+      : undefined;
+  const refersToTriggerCard = targetRef === "trigger-source" || targetRef === "trigger-subject";
+  const resolvedTargets = (
     resolveEffectTargets(
       ctx,
       cardPlayed,
       effect.target,
       selectionInput,
       resolutionInput.eventSnapshot,
-    ) ?? [];
+    ) ?? []
+  ).filter(
+    (targetId) =>
+      !refersToTriggerCard || isStillTriggerCard(ctx, resolutionInput.eventSnapshot, targetId),
+  );
 
   void effectLogger.debug`[return-to-hand] resolvedTargets=${resolvedTargets}`;
 
