@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "0.4.0",
-  "nextId": 176,
+  "nextId": 177,
   "items": [
     {
       "id": 1,
@@ -1583,6 +1583,14 @@
       "type": "bug",
       "version": "0.4.0",
       "file": "plans/175-lorcana-deal-damage-to-your-character-to-costs-on-scar-heartless-hunter-and-hades-fast-talker-skip-the-second-part-when.md"
+    },
+    {
+      "id": 176,
+      "slug": "lorcana-the-caster-can-skip-the-owner-s-ordering-prompt-for-under-the-sea-by-passing-a-full-ordering-when-playing-the",
+      "title": "Lorcana: the caster can skip the owner's ordering prompt for Under the Sea by passing a full ordering when playing the card",
+      "type": "bug",
+      "version": "0.4.0",
+      "file": "plans/176-lorcana-the-caster-can-skip-the-owner-s-ordering-prompt-for-under-the-sea-by-passing-a-full-ordering-when-playing-the.md"
     }
   ],
   "settings": {
@@ -1590,7 +1598,7 @@
     "gitTagOnRelease": false,
     "requireAcceptance": true
   },
-  "last_seen_sha": "29752137e7487fd2163aa126159efbd3230065b7",
+  "last_seen_sha": "7df9f8c08984bab2499d81dde953d71e9da1ef4e",
   "versionDates": {
     "0.1.1": "2026-12-12",
     "0.1.0": "2026-12-12",
