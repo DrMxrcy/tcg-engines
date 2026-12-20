@@ -1,0 +1,60 @@
+ROADMAP.md
+  s_9c509ad8502305::t_cb64f6c850a8ce 46
+  s_9c509ad8502305::t_bd4f9dbbb875ea 31,44
+  s_9c509ad8502305::t_e2e13b4c2da7d1 45
+.roadmap/config.json
+  s_9c509ad8502305::t_b98fed0e443530 1745
+CHANGELOG.internal.md
+  s_9c509ad8502305::t_bd4f9dbbb875ea 51
+  s_9c509ad8502305::t_cb64f6c850a8ce 53
+  s_9c509ad8502305::t_e2e13b4c2da7d1 52
+.roadmap/plans/191-lorcana-characters-played-through-a-scry-play-destination-skip-enters-with-damage-printed-and-from-other-cards-such-as.md
+  s_9c509ad8502305::t_6bf740e8b00a1b 15
+  s_9c509ad8502305::t_8fcef3ba6fdf3e 19
+  s_9c509ad8502305::t_6658fb1054f9d4 26
+  s_9c509ad8502305::t_bf9db527f97704 27
+  s_9c509ad8502305::t_cb64f6c850a8ce 6,34-35
+  s_9c509ad8502305::t_e093c41ccadcc9 24
+  s_9c509ad8502305::t_6706106cac5948 20
+  s_9c509ad8502305::t_e1046318be08ae 16
+  s_9c509ad8502305::t_ca983f30b99799 30-31
+  s_9c509ad8502305::t_ff3c233cd2f1f9 32-33
+.roadmap/plans/190-lorcana-filtermatchview-core-runtime-view-filter-ts-used-by-playerview-returns-g-unfiltered-including-the-bag-pending.md
+  s_9c509ad8502305::t_b98fed0e443530 30-31
+  s_9c509ad8502305::t_a403380a154c24 27
+  s_9c509ad8502305::t_7c8fde08666591 20
+  s_9c509ad8502305::t_e2e13b4c2da7d1 6,34-35
+  s_9c509ad8502305::t_eb4eeef8fee6c7 15
+  s_9c509ad8502305::t_40aa47c2b76c54 16
+  s_9c509ad8502305::t_ec2b92bfde14da 26
+  s_9c509ad8502305::t_45dcd83b367312 24
+  s_9c509ad8502305::t_68ffe3a02ae0a3 19
+  s_9c509ad8502305::t_c2e68fa0ae9517 32-33
+.roadmap/plans/189-lorcana-scry-play-destination-emits-the-play-event-without-triggercandidates-so-a-lethal-entrant-loses-its-own-play.md
+  s_9c509ad8502305::t_bd4f9dbbb875ea 6,34-35
+  s_9c509ad8502305::t_178c06e148073e 27
+  s_9c509ad8502305::t_7c836587a24252 15
+  s_9c509ad8502305::t_8d00a71f8c1a94 20
+  s_9c509ad8502305::t_83b924ad22139d 19
+  s_9c509ad8502305::t_60b883e11310ea 26
+  s_9c509ad8502305::t_1068eb3c58c826 24
+  s_9c509ad8502305::t_e565911739a5d5 16
+  s_9c509ad8502305::t_bd258a74063f75 32-33
+  s_9c509ad8502305::t_a3b2a33372a60d 30-31
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a8d883865fbe8331dd211b27c43aee7d012cbd0d",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
