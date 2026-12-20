@@ -1,7 +1,7 @@
 import { createLorcanaLogProjection } from "../../../types";
 import { projectLorcanaCardDerived } from "../../../projection/card-derived";
 import { sweepLethalDamageInPlay } from "../../state/lethal-damage-sweep";
-import type { CardInstanceId, PlayerId } from "#core";
+import type { CardInstanceId, PlayerId, RuntimeValidationResult } from "#core";
 import type {
   CardSelectionFilter,
   ChosenCardCostMaxCostConstraint,
@@ -561,6 +561,69 @@ function matchesPlayableCardCriteria(
   }
 
   return true;
+}
+
+function hasNameRestrictedPlayCardFilter(effect: PlayCardEffect): boolean {
+  const filter =
+    effect.filter &&
+    !Array.isArray(effect.filter) &&
+    !("type" in effect.filter && typeof effect.filter.type === "string")
+      ? (effect.filter as PlayCardFilterLike)
+      : undefined;
+
+  return (
+    typeof filter?.name === "string" ||
+    filter?.sameNameAsSource === true ||
+    filter?.sameNameAsChosenCard === true
+  );
+}
+
+/**
+ * Checks an explicit choice for a name-restricted play-card effect before it
+ * resolves. A chosen card from the source zone that the effect cannot play (Vine
+ * Pod - "a character with the same name as that character") is an illegal choice:
+ * the move is rejected instead of resolving with no effect. Other selected ids
+ * (e.g. a Shift base in play) are left to the resolver.
+ */
+export function validatePlayCardEffectSelection(
+  ctx: PlayCardExecutionContext,
+  cardPlayed: CardPlayedPayload,
+  effect: PlayCardEffect,
+  resolutionInput: ActionResolutionInput,
+  selectedTargets: CardInstanceId[],
+): RuntimeValidationResult {
+  const from = effect.from ?? "hand";
+  if (
+    selectedTargets.length === 0 ||
+    !hasNameRestrictedPlayCardFilter(effect) ||
+    isPlayerTargetLike(effect.target) ||
+    (from !== "hand" && from !== "discard" && from !== "inkwell")
+  ) {
+    return { valid: true };
+  }
+
+  const playerId = (resolutionInput.chooserPlayerId ?? cardPlayed.playerId) as PlayerId;
+  const chosenSourceCards = resolveSourceCards(
+    ctx,
+    cardPlayed,
+    effect,
+    resolutionInput,
+    playerId,
+    selectedTargets,
+  );
+  const hasIllegalChoice = chosenSourceCards.some(
+    (cardId) =>
+      !matchesPlayableCardCriteria(ctx, cardPlayed, cardId, effect, resolutionInput, playerId),
+  );
+  if (hasIllegalChoice) {
+    return {
+      valid: false,
+      error: "Chosen card cannot be played by this effect",
+      errorCode: "INVALID_ACTION_TARGET",
+    };
+  }
+
+  return { valid: true };
 }
 
 /**
