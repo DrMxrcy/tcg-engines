@@ -1,0 +1,38 @@
+.roadmap/config.json
+  s_9c509ad8502305::t_3a83b424f7d8d8 4,1634-1641
+  s_9c509ad8502305::t_af204be14d6f6b 1649
+ROADMAP.md
+  s_9c509ad8502305::t_3a83b424f7d8d8 67
+  s_9c509ad8502305::t_7672b337e1052e 65
+.roadmap/plans/180-lorcana-whenever-you-play-a-damaged-or-exerted-character-observers-miss-a-character-that-enters-with-lethal-damage-and.md
+  s_9c509ad8502305::t_34ba3591793500 16
+  s_9c509ad8502305::t_7770e4d3c2587c 19
+  s_9c509ad8502305::t_6f0dba6ffd8ce0 20
+  s_9c509ad8502305::t_f003cac7ad3bfc 15
+  s_9c509ad8502305::t_0830416397f2db 24
+  s_9c509ad8502305::t_47599d91890e60 26
+  s_9c509ad8502305::t_9f41406bf0d618 30-33
+  s_9c509ad8502305::t_74c0aec2706f87 27
+  s_9c509ad8502305::t_2657dc49889d0d 6,34-35
+CHANGELOG.internal.md
+  s_9c509ad8502305::t_3a83b424f7d8d8 81
+  s_9c509ad8502305::t_2657dc49889d0d 79
+.roadmap/plans/182-lorcana-self-play-triggers-with-an-exerted-or-damaged-condition-read-live-state-after-a-lethal-entrant-is-banished.md
+  s_9c509ad8502305::t_3a83b424f7d8d8 1-30
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "14d158957321bac9ee727da33ceb812f1b8c399f",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
