@@ -507,10 +507,66 @@ function isViewerTheChooser(roleCtx: ViewRoleContext, chooserId: unknown): boole
 }
 
 /**
- * The game state G as a viewer may see it (`playerView` / `getFilteredView`), with the
- * same redaction as the projected board: bag items and pending effects drop engine-internal
- * trigger bookkeeping and, unless the viewer makes that choice, every hidden card reference;
- * the rest of G drops every hidden card reference. The judge sees G unchanged.
+ * Removes every card id the predicate marks hidden from a G subtree: plain id strings,
+ * composite strings and keys that embed one as a `:`-separated segment (usage-ledger keys
+ * such as `${turn}:${sourceId}:${abilityId}`), and array entries describing such a card.
+ */
+function redactHiddenIdsInG(value: unknown, isHidden: (id: string) => boolean): unknown {
+  const embedsHiddenId = (candidate: unknown): boolean =>
+    typeof candidate === "string" && candidate.split(":").some(isHidden);
+
+  if (Array.isArray(value)) {
+    const redacted: unknown[] = [];
+    for (const entry of value) {
+      if (embedsHiddenId(entry)) {
+        continue;
+      }
+      if (
+        entry &&
+        typeof entry === "object" &&
+        !Array.isArray(entry) &&
+        embedsHiddenId((entry as Record<string, unknown>).cardId)
+      ) {
+        continue;
+      }
+      redacted.push(redactHiddenIdsInG(entry, isHidden));
+    }
+    return redacted;
+  }
+
+  if (!value || typeof value !== "object") {
+    return value;
+  }
+
+  const redacted: Record<string, unknown> = {};
+  for (const [key, child] of Object.entries(value)) {
+    if (embedsHiddenId(key) || embedsHiddenId(child)) {
+      continue;
+    }
+    redacted[key] = redactHiddenIdsInG(child, isHidden);
+  }
+  return redacted;
+}
+
+/** Card ids a pending choice shows its chooser (the looked-at or candidate cards). */
+function collectChoiceCardIds(selectionContext: unknown, ids = new Set<string>()): Set<string> {
+  if (typeof selectionContext === "string") {
+    ids.add(selectionContext);
+  } else if (Array.isArray(selectionContext)) {
+    for (const entry of selectionContext) collectChoiceCardIds(entry, ids);
+  } else if (selectionContext && typeof selectionContext === "object") {
+    for (const child of Object.values(selectionContext)) collectChoiceCardIds(child, ids);
+  }
+  return ids;
+}
+
+/**
+ * The game state G as a viewer may see it (`playerView` / `getFilteredView`). Bag items
+ * and pending effects drop engine-internal trigger bookkeeping; every hidden card id is
+ * removed, including ids embedded in composite keys, except that the chooser of a pending
+ * choice keeps the cards that choice shows them. Trigger registrations whose source card the
+ * viewer cannot see are dropped, since their ability identifies the card. The judge sees G
+ * unchanged. The projected board (projectLorcanaBoardView) does not use this.
  */
 export function filterLorcanaGForViewer(
   state: LorcanaMatchState,
@@ -520,21 +576,27 @@ export function filterLorcanaGForViewer(
     return state.G;
   }
 
+  const isHidden = (id: string) => isHiddenCardReference(id, state, roleCtx);
+  const redact = <T>(value: T): T => redactHiddenIdsInG(value, isHidden) as T;
+
   const filterChoice = <T extends { chooserId?: unknown; controllerId?: unknown }>(entry: T): T => {
     const sanitized = sanitizeProjectedBagPayload(entry, state, roleCtx);
-    return (
-      isViewerTheChooser(roleCtx, entry.chooserId ?? entry.controllerId)
-        ? sanitized
-        : redactHiddenCardReferences(sanitized, state, roleCtx)
-    ) as T;
+    if (!isViewerTheChooser(roleCtx, entry.chooserId ?? entry.controllerId)) {
+      return redact(sanitized) as T;
+    }
+    const shown = collectChoiceCardIds((entry as { selectionContext?: unknown }).selectionContext);
+    return redactHiddenIdsInG(sanitized, (id) => !shown.has(id) && isHidden(id)) as T;
   };
 
   const { pendingEffects, triggeredAbilities, ...rest } = state.G;
-  const { bag, ...triggerState } = triggeredAbilities;
+  const { bag, registrations, ...triggerState } = triggeredAbilities;
   return {
-    ...(redactHiddenCardReferences(rest, state, roleCtx) as typeof rest),
+    ...redact(rest),
     triggeredAbilities: {
-      ...(redactHiddenCardReferences(triggerState, state, roleCtx) as typeof triggerState),
+      ...redact(triggerState),
+      registrations: redact(
+        registrations.filter((registration) => !isHidden(registration.sourceId)),
+      ),
       bag: { ...bag, items: bag.items.map(filterChoice) },
     },
     pendingEffects: pendingEffects.map(filterChoice),
