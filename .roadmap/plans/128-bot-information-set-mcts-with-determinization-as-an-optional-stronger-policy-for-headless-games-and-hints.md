@@ -3,7 +3,7 @@ id: 128
 title: Bot: information-set MCTS with determinization as an optional stronger policy for headless games and hints
 type: feature
 version: 0.4.0
-status: planned
+status: active
 created: 2026-12-19
 ---
 
@@ -31,10 +31,14 @@ created: 2026-12-19
 - **Fails if:** the default policy changes behaviour, any public name is renamed or removed, or the policy is not deterministic under a seed.
 
 ## 🚶 Step-by-Step Checklist
-- [ ] Step 1: Tests: default policy unchanged, seeded determinism, no hidden-card reads -> target: ismcts-policy.test.ts
-- [ ] Step 2: Determinization of the acting seat's view (sample hidden zones from the cards it does not know) -> target: ismcts-policy.ts
-- [ ] Step 3: Search loop with an iteration budget over the legal moves, using fast rollouts -> target: ismcts-policy.ts
-- [ ] Step 4: Wire it in as an opt-in headless policy option and export it -> target: headless options, src/index.ts
+- [x] Step 1: Tests: default policy unchanged, seeded determinism, no hidden-card reads -> target: ismcts-policy.test.ts
+  > evidence: tests (a) default pinned rollouts/state/telemetry for random+first x 2 seeds, (b) same seed+budget twice incl. timed match, (c) hidden swap across hand/inkwell/deck both seats -> same sample + decision, (d) real server unchanged; fivem: ismcts-policy + fast-rollout + mulligan + headless-match 38 pass / 0 fail; check-types 0 errors; vp fmt/lint clean; executor (opus) implemented, verifier (sonnet) PARTIAL -> 5 fixes, mutation checks fail as expected; ink/app adc57a656 (2026-12-20)
+- [x] Step 2: Determinization of the acting seat's view (sample hidden zones from the cards it does not know) -> target: ismcts-policy.ts
+  > evidence: determinizeLorcanaStateForActor: unseen pool per owner from deck list minus actor-visible cards, sorted, seeded deal into hidden slots keeping sizes; projected metadata only; fivem: ismcts-policy + fast-rollout + mulligan + headless-match 38 pass / 0 fail; check-types 0 errors; vp fmt/lint clean; executor (opus) implemented, verifier (sonnet) PARTIAL -> 5 fixes, mutation checks fail as expected; ink/app adc57a656 (2026-12-20)
+- [x] Step 3: Search loop with an iteration budget over the legal moves, using fast rollouts -> target: ismcts-policy.ts
+  > evidence: chooseIsmctsMove: per-iteration fresh determinized copy (own matchID), UCB1 C=1.4 at root incl. pass, seeded runFastRollout playouts, reward win/loss or lore heuristic, most visits; iterations validated; fivem: ismcts-policy + fast-rollout + mulligan + headless-match 38 pass / 0 fail; check-types 0 errors; vp fmt/lint clean; executor (opus) implemented, verifier (sonnet) PARTIAL -> 5 fixes, mutation checks fail as expected; ink/app adc57a656 (2026-12-20)
+- [x] Step 4: Wire it in as an opt-in headless policy option and export it -> target: headless options, src/index.ts
+  > evidence: FastRolloutPolicy {kind:"ismcts"} handled in LorcanaServer.fastRollout; index.ts exports chooseIsmctsMove + Ismcts* types + FastRolloutIsmctsPolicy (additive); fivem: ismcts-policy + fast-rollout + mulligan + headless-match 38 pass / 0 fail; check-types 0 errors; vp fmt/lint clean; executor (opus) implemented, verifier (sonnet) PARTIAL -> 5 fixes, mutation checks fail as expected; ink/app adc57a656 (2026-12-20)
 - [ ] Step 5: Paired-seed gauntlet against greedy at two budgets; record the results in a note -> target: .roadmap/notes/
 - [ ] Step 6: Suites against the baseline; hand the SHA to the app -> target: test box
 
