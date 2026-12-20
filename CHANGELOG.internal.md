@@ -12,6 +12,9 @@ _Full work log — every item, including internal/dev work. The curated public c
 ### ✨ New
 - (pending) Follow-up: Bot: information-set MCTS with determinization as an optional stronger policy for headless games and hints — remaining steps
 
+### 🐛 Fixed
+- (pending) Lorcana: ISMCTS determinization leaves a stale cardIndex entry when the unseen pool is larger than its slots
+
 ### ⚡ Improved
 - (pending) Follow-up: Lorcana: verify the most-played current-format cards with unverified abilities, top 25 then next 25, in play-rate order — remaining steps
 
@@ -43,6 +46,10 @@ _Full work log — every item, including internal/dev work. The curated public c
 - (pending) Lorcana: an EACH_OPPONENT any-number discard never prompts the second opponent in a 3-player game
 - (pending) Lorcana: the bot ignores the match lore goal (Pack Rush, multiplayer presets) and plans for 20
 - (pending) Lorcana multiplayer: an "opponents" player restriction reaches only one opponent in a 3-player game (Toulouse - Rough and Tumble)
+- (pending) Lorcana: damage redirected to Beast - Selfless Protector checks damage restrictions on different cards in challenges and effects
+- (pending) Lorcana: zonesAtTrigger is recorded when the trigger is enqueued, so a lethal Shift entrant's own this-card/trigger-source effect still finds it in the discard
+- (pending) Lorcana: scry "play" destination emits the play event without triggerCandidates, so a lethal entrant loses its own play trigger (same class as BUG-136)
+- (pending) Lorcana: filterMatchView (core/runtime/view-filter.ts, used by playerView) returns G unfiltered, including the bag, pending effects and hidden card data, for every role
 
 ### ⚡ Improved
 - (pending) Lorcana multiplayer: 3/4-seat bot fuzz in the gates, and a 3-player test for every corrected card
@@ -87,6 +94,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 - Lorcana: "whenever you play a damaged or exerted character" observers miss a character that enters with lethal damage and is banished before triggers are processed
 - Lorcana: play-card effects restricted by filter.name (e.g. Widow Tweed, "named Tod") auto-pick when two different versions of that name are playable
 - Lorcana: self play triggers with an exerted or damaged condition read live state after a lethal entrant is banished (Merida - Wisp Conjurer FOCUSED ENERGY)
+- Lorcana: engine-internal eventSnapshot fields (zonesAtTrigger, subjectStateAtPlay) reach every viewer through projected pendingEffects
 
 ### ⚡ Improved
 - Each official card clarification in LorcanaJSON is checked against the engine; mismatches become bugs.

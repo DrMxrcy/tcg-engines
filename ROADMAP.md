@@ -65,8 +65,9 @@
 - [x] **#180 Lorcana: "whenever you play a damaged or exerted character" observers miss a character that enters with lethal damage and is banished before triggers are processed** `bug` — 100% ([plan](.roadmap/plans/180-lorcana-whenever-you-play-a-damaged-or-exerted-character-observers-miss-a-character-that-enters-with-lethal-damage-and.md))
 - [x] **#181 Lorcana: play-card effects restricted by filter.name (e.g. Widow Tweed, "named Tod") auto-pick when two different versions of that name are playable** `bug` — 100% ([plan](.roadmap/plans/181-lorcana-play-card-effects-restricted-by-filter-name-e-g-widow-tweed-named-tod-auto-pick-when-two-different-versions-of.md))
 - [x] **#182 Lorcana: self play triggers with an exerted or damaged condition read live state after a lethal entrant is banished (Merida - Wisp Conjurer FOCUSED ENERGY)** `bug` — 100% ([plan](.roadmap/plans/182-lorcana-self-play-triggers-with-an-exerted-or-damaged-condition-read-live-state-after-a-lethal-entrant-is-banished.md))
+- [x] **#185 Lorcana: engine-internal eventSnapshot fields (zonesAtTrigger, subjectStateAtPlay) reach every viewer through projected pendingEffects** `bug` — 100% ([plan](.roadmap/plans/185-lorcana-engine-internal-eventsnapshot-fields-zonesattrigger-subjectstateatplay-reach-every-viewer-through-projected.md))
 
-### [ ] v0.5.0 — 4%
+### [ ] v0.5.0 — 2%
 - [ ] **#131 Lorcana: an EACH_OPPONENT any-number discard never prompts the second opponent in a 3-player game** `bug` — 0% ([plan](.roadmap/plans/131-lorcana-an-each-opponent-any-number-discard-never-prompts-the-second-opponent-in-a-3-player-game.md))
 - [ ] **#144 Lorcana multiplayer: a player who leaves (concede, deck-out, forfeit, clock) is removed and the game goes on; last player wins** `feature` — 0% ([plan](.roadmap/plans/144-lorcana-multiplayer-a-player-who-leaves-concede-deck-out-forfeit-clock-is-removed-and-the-game-goes-on-last-player-wins.md))
 - [ ] **#145 Lorcana multiplayer: "each opponent" effects reach every opponent, and "chosen by an opponent" prompts ask each opponent** `feature` — 0% ([plan](.roadmap/plans/145-lorcana-multiplayer-each-opponent-effects-reach-every-opponent-and-chosen-by-an-opponent-prompts-ask-each-opponent.md))
@@ -77,6 +78,10 @@
 - [ ] **#150 Lorcana server adapter: N seats, forwarded match rules and N-player clocks (changes what the app imports; needs owner OK)** `feature` — 33% ([plan](.roadmap/plans/150-lorcana-server-adapter-n-seats-forwarded-match-rules-and-n-player-clocks-changes-what-the-app-imports-needs-owner-ok.md))
 - [ ] **#151 Lorcana: Pod preset (Core/Infinity decks, 20 lore, 3-4 seats, random first player) and a 4-player bot gate** `feature` — 0% ([plan](.roadmap/plans/151-lorcana-pod-preset-core-infinity-decks-20-lore-3-4-seats-random-first-player-and-a-4-player-bot-gate.md))
 - [ ] **#162 Lorcana multiplayer: an "opponents" player restriction reaches only one opponent in a 3-player game (Toulouse - Rough and Tumble)** `bug` — 0% ([plan](.roadmap/plans/162-lorcana-multiplayer-an-opponents-player-restriction-reaches-only-one-opponent-in-a-3-player-game-toulouse-rough-and.md))
+- [ ] **#186 Lorcana: damage redirected to Beast - Selfless Protector checks damage restrictions on different cards in challenges and effects** `bug` — 0% ([plan](.roadmap/plans/186-lorcana-damage-redirected-to-beast-selfless-protector-checks-damage-restrictions-on-different-cards-in-challenges-and.md))
+- [ ] **#188 Lorcana: zonesAtTrigger is recorded when the trigger is enqueued, so a lethal Shift entrant's own this-card/trigger-source effect still finds it in the discard** `bug` — 0% ([plan](.roadmap/plans/188-lorcana-zonesattrigger-is-recorded-when-the-trigger-is-enqueued-so-a-lethal-shift-entrant-s-own-this-card-trigger.md))
+- [ ] **#189 Lorcana: scry "play" destination emits the play event without triggerCandidates, so a lethal entrant loses its own play trigger (same class as BUG-136)** `bug` — 0% ([plan](.roadmap/plans/189-lorcana-scry-play-destination-emits-the-play-event-without-triggercandidates-so-a-lethal-entrant-loses-its-own-play.md))
+- [ ] **#190 Lorcana: filterMatchView (core/runtime/view-filter.ts, used by playerView) returns G unfiltered, including the bag, pending effects and hidden card data, for every role** `bug` — 0% ([plan](.roadmap/plans/190-lorcana-filtermatchview-core-runtime-view-filter-ts-used-by-playerview-returns-g-unfiltered-including-the-bag-pending.md))
 
 ### [ ] v0.6.0 — 0%
 - [ ] **#152 Coconut: record the rulings for questions no official source answers** `chore` — 0% ([plan](.roadmap/plans/152-coconut-record-the-rulings-for-questions-no-official-source-answers.md))
@@ -91,6 +96,7 @@
 ### [ ] v0.7.0 — 0%
 - [ ] **#183 Follow-up: Bot: information-set MCTS with determinization as an optional stronger policy for headless games and hints — remaining steps** `feature` — 0% ([plan](.roadmap/plans/183-follow-up-bot-information-set-mcts-with-determinization-as-an-optional-stronger-policy-for-headless-games-and-hints.md))
 - [ ] **#184 Follow-up: Lorcana: verify the most-played current-format cards with unverified abilities, top 25 then next 25, in play-rate order — remaining steps** `chore` — 0% (+1 waiting) ([plan](.roadmap/plans/184-follow-up-lorcana-verify-the-most-played-current-format-cards-with-unverified-abilities-top-25-then-next-25-in-play.md))
+- [ ] **#187 Lorcana: ISMCTS determinization leaves a stale cardIndex entry when the unseen pool is larger than its slots** `bug` — 0% ([plan](.roadmap/plans/187-lorcana-ismcts-determinization-leaves-a-stale-cardindex-entry-when-the-unseen-pool-is-larger-than-its-slots.md))
 
 ### [ ] v1.0.0 — 0%
 - [ ] **#89 Follow-up: Track upstream intake of #236, #237 and #238 so the app can return its pin to an upstream commit — remaining steps** `chore` — 0% (+1 waiting) ([plan](.roadmap/plans/089-follow-up-track-upstream-intake-of-236-237-and-238-so-the-app-can-return-its-pin-to-an-upstream-commit-remaining-steps.md))

@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "0.4.0",
-  "nextId": 185,
+  "nextId": 191,
   "items": [
     {
       "id": 1,
@@ -1663,6 +1663,54 @@
       "version": "0.7.0",
       "file": "plans/184-follow-up-lorcana-verify-the-most-played-current-format-cards-with-unverified-abilities-top-25-then-next-25-in-play.md",
       "followUpOf": 130
+    },
+    {
+      "id": 185,
+      "slug": "lorcana-engine-internal-eventsnapshot-fields-zonesattrigger-subjectstateatplay-reach-every-viewer-through-projected",
+      "title": "Lorcana: engine-internal eventSnapshot fields (zonesAtTrigger, subjectStateAtPlay) reach every viewer through projected pendingEffects",
+      "type": "bug",
+      "version": "0.4.0",
+      "file": "plans/185-lorcana-engine-internal-eventsnapshot-fields-zonesattrigger-subjectstateatplay-reach-every-viewer-through-projected.md"
+    },
+    {
+      "id": 186,
+      "slug": "lorcana-damage-redirected-to-beast-selfless-protector-checks-damage-restrictions-on-different-cards-in-challenges-and",
+      "title": "Lorcana: damage redirected to Beast - Selfless Protector checks damage restrictions on different cards in challenges and effects",
+      "type": "bug",
+      "version": "0.5.0",
+      "file": "plans/186-lorcana-damage-redirected-to-beast-selfless-protector-checks-damage-restrictions-on-different-cards-in-challenges-and.md"
+    },
+    {
+      "id": 187,
+      "slug": "lorcana-ismcts-determinization-leaves-a-stale-cardindex-entry-when-the-unseen-pool-is-larger-than-its-slots",
+      "title": "Lorcana: ISMCTS determinization leaves a stale cardIndex entry when the unseen pool is larger than its slots",
+      "type": "bug",
+      "version": "0.7.0",
+      "file": "plans/187-lorcana-ismcts-determinization-leaves-a-stale-cardindex-entry-when-the-unseen-pool-is-larger-than-its-slots.md"
+    },
+    {
+      "id": 188,
+      "slug": "lorcana-zonesattrigger-is-recorded-when-the-trigger-is-enqueued-so-a-lethal-shift-entrant-s-own-this-card-trigger",
+      "title": "Lorcana: zonesAtTrigger is recorded when the trigger is enqueued, so a lethal Shift entrant's own this-card/trigger-source effect still finds it in the discard",
+      "type": "bug",
+      "version": "0.5.0",
+      "file": "plans/188-lorcana-zonesattrigger-is-recorded-when-the-trigger-is-enqueued-so-a-lethal-shift-entrant-s-own-this-card-trigger.md"
+    },
+    {
+      "id": 189,
+      "slug": "lorcana-scry-play-destination-emits-the-play-event-without-triggercandidates-so-a-lethal-entrant-loses-its-own-play",
+      "title": "Lorcana: scry \"play\" destination emits the play event without triggerCandidates, so a lethal entrant loses its own play trigger (same class as BUG-136)",
+      "type": "bug",
+      "version": "0.5.0",
+      "file": "plans/189-lorcana-scry-play-destination-emits-the-play-event-without-triggercandidates-so-a-lethal-entrant-loses-its-own-play.md"
+    },
+    {
+      "id": 190,
+      "slug": "lorcana-filtermatchview-core-runtime-view-filter-ts-used-by-playerview-returns-g-unfiltered-including-the-bag-pending",
+      "title": "Lorcana: filterMatchView (core/runtime/view-filter.ts, used by playerView) returns G unfiltered, including the bag, pending effects and hidden card data, for every role",
+      "type": "bug",
+      "version": "0.5.0",
+      "file": "plans/190-lorcana-filtermatchview-core-runtime-view-filter-ts-used-by-playerview-returns-g-unfiltered-including-the-bag-pending.md"
     }
   ],
   "settings": {
@@ -1670,7 +1718,7 @@
     "gitTagOnRelease": false,
     "requireAcceptance": true
   },
-  "last_seen_sha": "14d158957321bac9ee727da33ceb812f1b8c399f",
+  "last_seen_sha": "dd9d8ba8edb17876877eed5d26701cb6d93fe536",
   "versionDates": {
     "0.1.1": "2026-12-12",
     "0.1.0": "2026-12-12",
