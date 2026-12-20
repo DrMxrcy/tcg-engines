@@ -1,0 +1,34 @@
+.roadmap/config.json
+  s_9c509ad8502305::t_9cc29cd5a456bb 1489
+.roadmap/plans/118-lorcana-game-telemetry-records-which-card-removed-which-banish-challenge-forced-discard.md
+  s_9c509ad8502305::t_9cc29cd5a456bb 6,24,26,28,30,34-35
+  s_ce4ea925c91cf3::t_a7cd2fe5b5e316 36-41,45-48
+CHANGELOG.internal.md
+  s_ce4ea925c91cf3::t_bdacc0c68b4c33 46
+ROADMAP.md
+  s_ce4ea925c91cf3::t_51c6434a257fec 29,31
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "eabcfa2c5c20d0cb385fdc1ee91bee6552260249",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    },
+    "s_ce4ea925c91cf3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2dfebb5c-5f29-4fe5-afc8-63ef4c11e9de",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
