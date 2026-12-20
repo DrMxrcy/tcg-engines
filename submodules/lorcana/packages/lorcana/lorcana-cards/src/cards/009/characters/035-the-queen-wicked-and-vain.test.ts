@@ -72,3 +72,25 @@ describe.skip("The Queen - Wicked and Vain", () => {
     });
   });
 });
+
+describe("The Queen - Wicked and Vain — official rulings (CHORE-121)", () => {
+  it("ruling: if another effect exerts The Queen, I Summon Thee's cost was not paid, so no card is drawn and it can't be used until she readies", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      play: [{ card: theQueenWickedAndVain, isDrying: false }],
+      deck: [drawnCard],
+    });
+
+    testEngine.asServer().manualExertCard(theQueenWickedAndVain);
+    expect(testEngine.asPlayerOne().isExerted(theQueenWickedAndVain)).toBe(true);
+
+    expect(testEngine.asPlayerOne().getBagCount()).toBe(0);
+    expect(testEngine.asPlayerOne().getCardZone(drawnCard)).toBe("deck");
+
+    expect(
+      testEngine.asPlayerOne().activateAbility(theQueenWickedAndVain, {
+        ability: "I SUMMON THEE",
+      }),
+    ).not.toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().getCardZone(drawnCard)).toBe("deck");
+  });
+});

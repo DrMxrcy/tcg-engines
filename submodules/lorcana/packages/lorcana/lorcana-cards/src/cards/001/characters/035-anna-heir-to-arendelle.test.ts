@@ -2,6 +2,7 @@ import { describe, expect, it } from "bun:test";
 import { LorcanaMultiplayerTestEngine, createMockCharacter } from "@tcg/lorcana-engine/testing";
 import { annaHeirToArendelle } from "./035-anna-heir-to-arendelle";
 import { elsaQueenRegent } from "./040-elsa-queen-regent";
+import { freeze } from "../actions/063-freeze";
 
 const opponentCharacter = createMockCharacter({
   id: "opp-char",
@@ -75,5 +76,35 @@ describe("Anna - Heir to Arendelle", () => {
       expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
       expect(testEngine.isExerted(opponentCharacter)).toBe(true);
     });
+  });
+  it("ruling: a ready character chosen by Loving Heart and exerted later that turn stays exerted at the start of its next turn", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        hand: [annaHeirToArendelle, freeze],
+        inkwell: annaHeirToArendelle.cost + freeze.cost,
+        play: [elsaQueenRegent],
+        deck: 2,
+      },
+      {
+        play: [opponentCharacter],
+        deck: 2,
+      },
+    );
+
+    expect(testEngine.asPlayerOne().playCard(annaHeirToArendelle)).toBeSuccessfulCommand();
+    expect(
+      testEngine
+        .asPlayerOne()
+        .resolvePendingByCard(annaHeirToArendelle, { targets: [opponentCharacter] }),
+    ).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerTwo().isExerted(opponentCharacter)).toBe(false);
+
+    expect(
+      testEngine.asPlayerOne().playCard(freeze, { targets: [opponentCharacter] }),
+    ).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerTwo().isExerted(opponentCharacter)).toBe(true);
+
+    expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerTwo().isExerted(opponentCharacter)).toBe(true);
   });
 });

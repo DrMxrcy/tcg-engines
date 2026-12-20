@@ -4,6 +4,8 @@ import { drFacilierAgentProvocateur } from "./037-dr-facilier-agent-provocateur"
 import { heiheiBoatSnack } from "./007-heihei-boat-snack";
 import { mickeyMouseTrueFriend } from "./012-mickey-mouse-true-friend";
 import { mauiHeroToAll } from "./114-maui-hero-to-all";
+import { stitchRockStar } from "./023-stitch-rock-star";
+import { stitchNewDog } from "./022-stitch-new-dog";
 
 describe("Dr. Facilier - Agent Provocateur", () => {
   describe("INTO THE SHADOWS: Whenever one of your other characters is banished in a challenge, you may return that card to your hand.", () => {
@@ -166,5 +168,34 @@ describe("Dr. Facilier - Agent Provocateur", () => {
       expect(testEngine.asPlayerOne().getBagCount()).toBe(0);
       expect(testEngine.asPlayerOne().getCardZone(heiheiBoatSnack)).toBe("discard");
     });
+  });
+  it("ruling: a shifted character banished in a challenge returns only its top card to hand", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        play: [
+          { card: stitchRockStar, isDrying: false, cardsUnder: [stitchNewDog] },
+          drFacilierAgentProvocateur,
+        ],
+        deck: 1,
+      },
+      {
+        play: [{ card: mauiHeroToAll, exerted: true }],
+        deck: 1,
+      },
+    );
+
+    // Maui (6 str) banishes Stitch - Rock Star (5 willpower).
+    expect(
+      testEngine.asPlayerOne().challenge(stitchRockStar, mauiHeroToAll),
+    ).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().getBagCount()).toBe(1);
+    expect(
+      testEngine
+        .asPlayerOne()
+        .resolvePendingByCard(drFacilierAgentProvocateur, { resolveOptional: true }),
+    ).toBeSuccessfulCommand();
+
+    expect(testEngine.asPlayerOne().getCardZone(stitchRockStar)).toBe("hand");
+    expect(testEngine.asPlayerOne().getCardZone(stitchNewDog)).toBe("discard");
   });
 });

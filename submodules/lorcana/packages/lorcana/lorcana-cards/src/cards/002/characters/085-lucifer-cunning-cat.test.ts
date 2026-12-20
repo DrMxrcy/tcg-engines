@@ -61,4 +61,34 @@ describe("Lucifer - Cunning Cat", () => {
     expect(testEngine.asPlayerTwo().getCardZone(holdStill)).toBe("discard");
     expect(testEngine.asPlayerTwo().getCardZone(belleBookworm)).toBe("hand");
   });
+
+  // RULING FAILS (CHORE-121, BUG-167): choosing "discard 2 cards" with only 1 card in hand discards nothing; the card stays in hand
+  it.skip("ruling: with only 1 character card in hand and no action, the opponent must discard it", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        hand: [luciferCunningCat],
+        inkwell: luciferCunningCat.cost,
+        deck: 1,
+      },
+      {
+        hand: [belleBookworm],
+        deck: 1,
+      },
+    );
+    const characterId = testEngine.findCardInstanceId(belleBookworm, "hand", "player_two");
+
+    expect(testEngine.asPlayerOne().playCard(luciferCunningCat)).toBeSuccessfulCommand();
+    // Choose "discard 2 cards" and discard as many as possible (the only card).
+    expect(
+      testEngine.asPlayerTwo().resolveNextPending({ choiceIndex: 0, targets: [characterId] }),
+    ).toBeSuccessfulCommand();
+    if (testEngine.asPlayerTwo().getPendingEffects().length > 0) {
+      expect(
+        testEngine.asPlayerTwo().resolveNextPending({ targets: [characterId] }),
+      ).toBeSuccessfulCommand();
+    }
+
+    expect(testEngine.asPlayerTwo().getCardZone(belleBookworm)).toBe("discard");
+    expect(testEngine.getCardInstanceIdsInZone("hand", "player_two")).toHaveLength(0);
+  });
 });

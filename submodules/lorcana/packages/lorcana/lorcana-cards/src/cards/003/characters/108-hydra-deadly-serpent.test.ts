@@ -2,6 +2,8 @@ import { describe, expect, it } from "bun:test";
 import { LorcanaMultiplayerTestEngine, createMockCharacter } from "@tcg/lorcana-engine/testing";
 import { smash } from "../../001/actions/200-smash";
 import { hydraDeadlySerpent } from "./108-hydra-deadly-serpent";
+import { mouseArmor } from "../../002/items/203-mouse-armor";
+import { minnieMouseAlwaysClassy } from "../../001/characters/116-minnie-mouse-always-classy";
 
 const opposingTarget = createMockCharacter({
   id: "hydra-opposing-target",
@@ -83,5 +85,31 @@ describe("Hydra - Deadly Serpent", () => {
     expect(testEngine.asPlayerOne().getCard(hydraChallenger).damage).toBe(
       combatDamageToAttacker + watchTheTeethDamage,
     );
+  });
+
+  it("ruling: with Resist +1 from Mouse Armor, Minnie Mouse - Always Classy deals Hydra no damage, so Watch the Teeth does not trigger", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        play: [{ card: hydraDeadlySerpent, isDrying: false }, mouseArmor],
+        deck: 1,
+      },
+      {
+        play: [{ card: minnieMouseAlwaysClassy, exerted: true }],
+        deck: 1,
+      },
+    );
+
+    expect(
+      testEngine.asPlayerOne().activateAbility(mouseArmor, {
+        ability: "PROTECTION",
+        targets: [hydraDeadlySerpent],
+      }),
+    ).toBeSuccessfulCommand();
+    expect(
+      testEngine.asPlayerOne().challenge(hydraDeadlySerpent, minnieMouseAlwaysClassy),
+    ).toBeSuccessfulCommand();
+
+    expect(testEngine.asPlayerOne().getDamage(hydraDeadlySerpent)).toBe(0);
+    expect(testEngine.asPlayerOne().getBagCount()).toBe(0);
   });
 });

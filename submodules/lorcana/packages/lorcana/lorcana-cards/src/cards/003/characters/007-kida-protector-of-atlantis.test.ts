@@ -1,6 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { LorcanaMultiplayerTestEngine, createMockCharacter } from "@tcg/lorcana-engine/testing";
 import { kidaProtectorOfAtlantis } from "./007-kida-protector-of-atlantis";
+import { mauiHeroToAll } from "../../001/characters/114-maui-hero-to-all";
 
 const allyCharacter = createMockCharacter({
   id: "kida-poa-ally",
@@ -92,6 +93,27 @@ describe("Kida - Protector of Atlantis", () => {
       expect(testEngine.asPlayerTwo().getCardStrength(opposingCharacter)).toBe(
         opposingStrengthBefore,
       );
+    });
+
+    it("ruling: a character played after Kida (Maui - Hero to All on the opponent's next turn) does not get -3 {S}", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          hand: [kidaProtectorOfAtlantis],
+          inkwell: kidaProtectorOfAtlantis.cost,
+          deck: 5,
+        },
+        {
+          hand: [mauiHeroToAll],
+          inkwell: mauiHeroToAll.cost,
+          deck: 5,
+        },
+      );
+
+      expect(testEngine.asPlayerOne().playCard(kidaProtectorOfAtlantis)).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerTwo().playCard(mauiHeroToAll)).toBeSuccessfulCommand();
+
+      expect(testEngine.asPlayerTwo().getCardStrength(mauiHeroToAll)).toBe(mauiHeroToAll.strength);
     });
   });
 });

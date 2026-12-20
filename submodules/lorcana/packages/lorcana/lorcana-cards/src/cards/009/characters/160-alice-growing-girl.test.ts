@@ -1,5 +1,10 @@
 import { describe, expect, it } from "bun:test";
-import { LorcanaMultiplayerTestEngine, createMockCharacter } from "@tcg/lorcana-engine/testing";
+import {
+  LorcanaMultiplayerTestEngine,
+  PLAYER_ONE,
+  createMockCharacter,
+} from "@tcg/lorcana-engine/testing";
+import { dragonGem } from "../../002/items/033-dragon-gem";
 import { aliceGrowingGirl } from "./160-alice-growing-girl";
 
 const ally = createMockCharacter({
@@ -127,5 +132,31 @@ describe("Alice - Growing Girl (Set 9)", () => {
       expect(testEngine.asPlayerOne().getCardStrength(aliceGrowingGirl)).toBe(10);
       expect(testEngine.asPlayerOne().getCardLore(aliceGrowingGirl)).toBe(5);
     });
+  });
+});
+
+describe("Alice - Growing Girl — official rulings (CHORE-121)", () => {
+  it("ruling: Dragon Gem can't return Alice from discard (she doesn't have Support herself); 2 Alices in play give each other Support", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      discard: [aliceGrowingGirl],
+      inkwell: 3,
+      play: [dragonGem],
+    });
+
+    expect(
+      testEngine.asPlayerOne().activateAbility(dragonGem, { targets: [aliceGrowingGirl] }).success,
+    ).toBe(false);
+    expect(testEngine.asPlayerOne().getCardZone(aliceGrowingGirl)).toBe("discard");
+
+    const twoAlices = LorcanaMultiplayerTestEngine.createWithFixture({
+      play: [aliceGrowingGirl, aliceGrowingGirl],
+    });
+    const aliceIds = twoAlices
+      .getCardInstanceIdsInZone("play", PLAYER_ONE)
+      .filter((cardId) => twoAlices.getCardDefinitionId(cardId) === aliceGrowingGirl.id);
+    expect(aliceIds).toHaveLength(2);
+    for (const aliceId of aliceIds) {
+      expect(twoAlices.hasKeyword(aliceId, "Support")).toBe(true);
+    }
   });
 });

@@ -6,6 +6,9 @@ import {
 } from "@tcg/lorcana-engine/testing";
 import { friendsOnTheOtherSide } from "../../001";
 import { maleficentMistressOfAllEvil } from "./051-maleficent-mistress-of-all-evil";
+import { aWholeNewWorld } from "../../001/actions/195-a-whole-new-world";
+import { beastTragicHero } from "../../002/characters/173-beast-tragic-hero";
+import { flounderVoiceOfReason } from "../../001/characters/145-flounder-voice-of-reason";
 
 const damagedAlly = createMockCharacter({
   id: "maleficent-test-damaged-ally",
@@ -192,6 +195,39 @@ describe("Maleficent - Mistress of All Evil", () => {
       expect(testEngine.asPlayerOne().getBagCount()).toBe(0);
       expect(testEngine.asPlayerOne().getDamage(damagedAlly)).toBe(2);
       expect(testEngine.asPlayerTwo().getDamage(opposingCharacter)).toBe(0);
+    });
+
+    it("ruling: drawing 7 at once gives 7 Divination chances, but only 2 damage moves before Flounder is banished", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          play: [maleficentMistressOfAllEvil, { card: beastTragicHero, damage: 4 }],
+          hand: [aWholeNewWorld],
+          inkwell: aWholeNewWorld.cost,
+          deck: 10,
+        },
+        {
+          play: [flounderVoiceOfReason],
+          deck: 10,
+        },
+      );
+
+      expect(testEngine.asPlayerOne().playCard(aWholeNewWorld)).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerOne().getBagCount()).toBe(7);
+
+      const bagIds = testEngine
+        .asPlayerOne()
+        .getBagEffects()
+        .map((bagEffect) => bagEffect.id);
+      for (const bagId of bagIds) {
+        testEngine.asPlayerOne().resolveBag(bagId, {
+          resolveOptional: true,
+          targets: [beastTragicHero, flounderVoiceOfReason],
+        });
+      }
+      testEngine.asPlayerOne().resolveAllBagEffects({ resolveOptional: false });
+
+      expect(testEngine.asPlayerOne().getDamage(beastTragicHero)).toBe(2);
+      expect(testEngine.asPlayerTwo().getCardZone(flounderVoiceOfReason)).toBe("discard");
     });
   });
 });

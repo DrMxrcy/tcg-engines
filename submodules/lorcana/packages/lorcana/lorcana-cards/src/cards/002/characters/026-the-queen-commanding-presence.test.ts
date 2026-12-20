@@ -1,6 +1,11 @@
 import { describe, expect, it } from "bun:test";
 import { LorcanaMultiplayerTestEngine, createMockCharacter } from "@tcg/lorcana-engine/testing";
 import { theQueenCommandingPresence } from "./026-the-queen-commanding-presence";
+import {
+  flounderVoiceOfReason,
+  maleficentSorceress,
+  mickeyMouseTrueFriend,
+} from "../../001/characters";
 
 const friendlyTarget = createMockCharacter({
   id: "queen-friendly-target",
@@ -70,6 +75,44 @@ describe("The Queen - Commanding Presence", () => {
     );
     expect(testEngine.asPlayerOne().getCard(friendlyTarget)?.strength).toBe(
       friendlyTarget.strength + 4,
+    );
+  });
+
+  it("ruling: -4 must go to an opposing character, +4 may go to any character", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        play: [{ card: theQueenCommandingPresence, isDrying: false }, flounderVoiceOfReason],
+        deck: 1,
+      },
+      {
+        play: [mickeyMouseTrueFriend, maleficentSorceress],
+        deck: 1,
+      },
+    );
+
+    expect(testEngine.asPlayerOne().quest(theQueenCommandingPresence)).toBeSuccessfulCommand();
+    expect(
+      testEngine.asPlayerOne().resolvePendingByCard(theQueenCommandingPresence),
+    ).toBeSuccessfulCommand();
+
+    // Your own character cannot receive the -4.
+    expect(
+      testEngine.asPlayerOne().resolveNextPending({ targets: [flounderVoiceOfReason] }),
+    ).not.toBeSuccessfulCommand();
+    expect(
+      testEngine.asPlayerOne().resolveNextPending({ targets: [mickeyMouseTrueFriend] }),
+    ).toBeSuccessfulCommand();
+
+    // Any character, including an opposing one, can receive the +4.
+    expect(
+      testEngine.asPlayerOne().resolveNextPending({ targets: [maleficentSorceress] }),
+    ).toBeSuccessfulCommand();
+
+    expect(testEngine.asPlayerTwo().getCardStrength(maleficentSorceress)).toBe(
+      maleficentSorceress.strength + 4,
+    );
+    expect(testEngine.asPlayerOne().getCardStrength(flounderVoiceOfReason)).toBe(
+      flounderVoiceOfReason.strength,
     );
   });
 });

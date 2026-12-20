@@ -76,3 +76,35 @@ describe("Moana - Of Motunui (set 9)", () => {
     });
   });
 });
+
+describe("Moana - Of Motunui — official rulings (CHORE-121)", () => {
+  it("ruling: We Can Fix It readies all of your other exerted Princess characters, not a chosen subset", () => {
+    const secondExertedPrincess = createMockCharacter({
+      id: "moana-test-second-exerted-princess",
+      name: "Second Exerted Princess",
+      cost: 2,
+      willpower: 3,
+      lore: 1,
+      classifications: ["Storyborn", "Princess"],
+    });
+
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      deck: 2,
+      play: [
+        { card: moanaOfMotunui, isDrying: false },
+        { card: exertedPrincess, isDrying: false, exerted: true },
+        { card: secondExertedPrincess, isDrying: false, exerted: true },
+      ],
+    });
+
+    expect(testEngine.asPlayerOne().quest(moanaOfMotunui)).toBeSuccessfulCommand();
+    expect(
+      testEngine.asPlayerOne().resolvePendingByCard(moanaOfMotunui, { resolveOptional: true }),
+    ).toBeSuccessfulCommand();
+
+    expect(testEngine.asPlayerOne().isExerted(exertedPrincess)).toBe(false);
+    expect(testEngine.asPlayerOne().isExerted(secondExertedPrincess)).toBe(false);
+    expect(testEngine.hasRestriction(exertedPrincess, "cant-quest")).toBe(true);
+    expect(testEngine.hasRestriction(secondExertedPrincess, "cant-quest")).toBe(true);
+  });
+});

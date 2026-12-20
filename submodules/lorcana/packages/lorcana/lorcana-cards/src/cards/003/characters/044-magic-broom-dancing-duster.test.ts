@@ -201,5 +201,34 @@ describe("Magic Broom - Dancing Duster", () => {
       // No Sorcerer in play — no effect applied
       expect(testEngine.isExerted(opponentCharacter)).toBe(false);
     });
+
+    it("ruling: an exerted opposing character can be chosen, and it still can't ready at the start of its next turn", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          hand: [magicBroomDancingDuster],
+          inkwell: magicBroomDancingDuster.cost,
+          play: [mickeyMouseWaywardSorcerer],
+          deck: 2,
+        },
+        {
+          play: [{ card: opponentCharacter, exerted: true }],
+          deck: 2,
+        },
+      );
+
+      expect(testEngine.asPlayerOne().playCard(magicBroomDancingDuster)).toBeSuccessfulCommand();
+      expect(
+        testEngine.asPlayerOne().resolvePendingByCard(magicBroomDancingDuster, {
+          resolveOptional: true,
+          targets: [opponentCharacter],
+        }),
+      ).toBeSuccessfulCommand();
+
+      expect(testEngine.isExerted(opponentCharacter)).toBe(true);
+      expect(testEngine.hasRestriction(opponentCharacter, "cant-ready")).toBe(true);
+
+      expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+      expect(testEngine.isExerted(opponentCharacter)).toBe(true);
+    });
   });
 });

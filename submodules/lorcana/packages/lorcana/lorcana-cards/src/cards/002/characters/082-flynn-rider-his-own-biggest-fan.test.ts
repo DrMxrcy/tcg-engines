@@ -102,4 +102,19 @@ describe("Flynn Rider - His Own Biggest Fan", () => {
       expect(testEngine.asServer().getCardLore(flynnRiderHisOwnBiggestFan)).toBe(0);
     });
   });
+
+  it("ruling: in a 4 player game, loses 1 lore per card across all opponents' hands", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      { play: [flynnRiderHisOwnBiggestFan], deck: 2 },
+      { hand: [opponentHandCard1, opponentHandCard2], deck: 2 },
+      {
+        additionalPlayers: {
+          player_three: { hand: [opponentHandCard3], deck: 2 },
+          player_four: { hand: [], deck: 2 },
+        },
+      },
+    );
+
+    expect(testEngine.asServer().getCardLore(flynnRiderHisOwnBiggestFan)).toBe(1);
+  });
 });

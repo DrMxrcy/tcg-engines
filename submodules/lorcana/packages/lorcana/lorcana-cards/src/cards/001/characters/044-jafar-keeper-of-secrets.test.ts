@@ -1,6 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { LorcanaMultiplayerTestEngine, createMockCharacter } from "@tcg/lorcana-engine/testing";
 import { jafarKeeperOfSecrets } from "./044-jafar-keeper-of-secrets";
+import { flynnRiderCharmingRogue } from "./074-flynn-rider-charming-rogue";
 
 const handCard1 = createMockCharacter({
   id: "jafar-kos-hand-1",
@@ -86,5 +87,37 @@ describe("Jafar - Keeper of Secrets", () => {
 
       expect(testEngine.asServer().getCardStrength(jafarKeeperOfSecrets)).toBe(0);
     });
+  });
+  it("ruling: Here Comes the Smolder discard happens before challenge damage, so Jafar deals damage with the reduced hand", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        play: [{ card: jafarKeeperOfSecrets, isDrying: false }],
+        hand: [handCard1, handCard2],
+        deck: 1,
+      },
+      {
+        play: [{ card: flynnRiderCharmingRogue, exerted: true }],
+        deck: 1,
+      },
+    );
+
+    expect(testEngine.asPlayerOne().getCardStrength(jafarKeeperOfSecrets)).toBe(2);
+    expect(
+      testEngine.asPlayerOne().challenge(jafarKeeperOfSecrets, flynnRiderCharmingRogue),
+    ).toBeSuccessfulCommand();
+    expect(
+      testEngine.asPlayerTwo().resolvePendingByCard(flynnRiderCharmingRogue),
+    ).toBeSuccessfulCommand();
+    expect(
+      testEngine
+        .asPlayerOne()
+        .respondWith(testEngine.findCardInstanceId(handCard1, "hand", "player_one")),
+    ).toBeSuccessfulCommand();
+
+    expect(testEngine.asPlayerOne().getCardZone(handCard1)).toBe("discard");
+    expect(testEngine.asPlayerOne().getCardStrength(jafarKeeperOfSecrets)).toBe(1);
+    // Flynn (2 willpower) takes 1 damage and survives.
+    expect(testEngine.asPlayerTwo().getCardZone(flynnRiderCharmingRogue)).toBe("play");
+    expect(testEngine.asPlayerTwo().getDamage(flynnRiderCharmingRogue)).toBe(1);
   });
 });

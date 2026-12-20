@@ -23,4 +23,21 @@ describe("Go the Distance", () => {
     });
     expect(testEngine.asPlayerOne().getCardsInZone("hand", PLAYER_ONE).count).toBe(1);
   });
+
+  it("ruling: can be played without a damaged character and only draws a card", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      hand: [goTheDistance],
+      inkwell: goTheDistance.cost,
+      deck: 5,
+      play: [{ card: simbaProtectiveCub, exerted: true }],
+    });
+
+    expect(
+      testEngine.asPlayerOne().playCard(goTheDistance, { targets: [] }),
+    ).toBeSuccessfulCommand();
+
+    expect(testEngine.asPlayerOne().getCardZone(goTheDistance)).toBe("discard");
+    expect(testEngine.asPlayerOne().isExerted(simbaProtectiveCub)).toBe(true);
+    expect(testEngine.asPlayerOne().getCardsInZone("hand", PLAYER_ONE).count).toBe(1);
+  });
 });

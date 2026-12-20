@@ -84,4 +84,25 @@ describe("Christopher Robin - Adventurer", () => {
       expect(testEngine.asPlayerTwo().getLore(PLAYER_TWO)).toBe(initialLore + 2);
     });
   });
+
+  it("ruling: We'll Always Be Together can trigger more than once in a turn", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      play: [
+        { card: christopherRobinAdventurer, isDrying: false },
+        { card: winnieThePoohHunnyWizard },
+        { card: tiggerOneOfAKind },
+      ],
+    });
+
+    const initialLore = testEngine.getLore(PLAYER_ONE);
+    const christopherId = testEngine.findCardInstanceId(christopherRobinAdventurer, "play");
+
+    testEngine.asServer().manualExertCard(christopherId);
+    testEngine.asServer().manualReadyCard(christopherId);
+    expect(testEngine.getLore(PLAYER_ONE)).toBe(initialLore + 2);
+
+    testEngine.asServer().manualExertCard(christopherId);
+    testEngine.asServer().manualReadyCard(christopherId);
+    expect(testEngine.getLore(PLAYER_ONE)).toBe(initialLore + 4);
+  });
 });

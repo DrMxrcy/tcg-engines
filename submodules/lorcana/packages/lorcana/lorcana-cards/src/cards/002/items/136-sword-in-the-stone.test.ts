@@ -22,4 +22,19 @@ describe("Sword in the Stone", () => {
     expect(result).toBeSuccessfulCommand();
     expect(testEngine.asPlayerOne().getCard(goofyKnightForADay).strength).toBe(baseStrength! + 5);
   });
+
+  it("ruling: can choose a character with no damage, which gains no strength", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      inkwell: 2,
+      play: [swordInTheStone, goofyKnightForADay],
+    });
+
+    expect(
+      testEngine.asPlayerOne().activateAbility(swordInTheStone, { targets: [goofyKnightForADay] }),
+    ).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().isExerted(swordInTheStone)).toBe(true);
+    expect(testEngine.asPlayerOne().getCardStrength(goofyKnightForADay)).toBe(
+      goofyKnightForADay.strength,
+    );
+  });
 });

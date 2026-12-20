@@ -77,5 +77,21 @@ describe("Prince John - Phony King", () => {
       // P2 had 5 lore, more than P1's 1, so loses 2 (5 - 2 = 3)
       expect(testEngine.asPlayerOne().getLore(PLAYER_TWO)).toBe(3);
     });
+
+    it("ruling: quest lore is gained first, so an opponent at 12 loses nothing when you go from 10 to 12", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          play: [princeJohnPhonyKing],
+          lore: 10,
+        },
+        {
+          lore: 12,
+        },
+      );
+
+      expect(testEngine.asPlayerOne().quest(princeJohnPhonyKing)).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerOne().getLore(PLAYER_ONE)).toBe(12);
+      expect(testEngine.asPlayerOne().getLore(PLAYER_TWO)).toBe(12);
+    });
   });
 });

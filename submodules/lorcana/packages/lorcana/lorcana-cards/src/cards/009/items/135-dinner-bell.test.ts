@@ -25,3 +25,25 @@ describe("Dinner Bell", () => {
     expect(testEngine.asPlayerOne().getCardZone(dinnerBell)).toBe("play");
   });
 });
+
+describe("Dinner Bell — official rulings (CHORE-121)", () => {
+  it("ruling: you may choose an undamaged character of yours; you draw nothing but still banish it", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      deck: 5,
+      inkwell: 2,
+      play: [dinnerBell, jetsamUrsulasSpy],
+    });
+
+    expect(testEngine.asPlayerOne().getDamage(jetsamUrsulasSpy)).toBe(0);
+
+    expect(
+      testEngine.asPlayerOne().activateAbility(dinnerBell, {
+        targets: [jetsamUrsulasSpy],
+      }),
+    ).toBeSuccessfulCommand();
+
+    expect(testEngine.asPlayerOne().getZonesCardCount().hand).toBe(0);
+    expect(testEngine.asPlayerOne().getZonesCardCount().deck).toBe(5);
+    expect(testEngine.asPlayerOne().getCardZone(jetsamUrsulasSpy)).toBe("discard");
+  });
+});

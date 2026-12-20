@@ -42,4 +42,32 @@ describe("Sisu - Divine Water Dragon", () => {
       ]);
     });
   });
+
+  it("ruling: I Trust You is mandatory; looked-at cards not taken go to the bottom", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      deck: [fillerA, fillerB, fillerC],
+      play: [{ card: sisuDivineWaterDragon, isDrying: false }],
+    });
+
+    expect(testEngine.asPlayerOne().quest(sisuDivineWaterDragon)).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().getBagCount()).toBe(1);
+    expect(
+      testEngine.asPlayerOne().resolvePendingByCard(sisuDivineWaterDragon),
+    ).toBeSuccessfulCommand();
+
+    // Take nothing: both looked-at cards still go to the bottom.
+    expect(
+      testEngine.asPlayerOne().resolveNextPending({
+        destinations: [
+          { zone: "hand", cards: [] },
+          { zone: "deck-bottom", cards: [fillerC, fillerB] },
+        ],
+      }),
+    ).toBeSuccessfulCommand();
+
+    expect(testEngine.asPlayerOne()).toHaveZoneCounts({ hand: 0, deck: 3 });
+    const deck = testEngine.getCardDefinitionIdsInZone("deck", PLAYER_ONE);
+    // Filler A, previously third from the top, is now the top card.
+    expect(deck[deck.length - 1]).toBe(fillerA.id);
+  });
 });

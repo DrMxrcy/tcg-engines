@@ -253,4 +253,28 @@ describe("Lucky - The 15th Puppy", () => {
       expect(testEngine.asPlayerOne().getCardLore(otherCharacter1)).toBe(otherCharacter1.lore);
     });
   });
+
+  // RULING FAILS (CHORE-121, BUG-169): engine accepts putting only 1 of 2 revealed cost-2-or-less characters into hand (hand destination is min 0 / max 3)
+  it.skip("ruling: Good As New must put either all revealed cost-2-or-less characters into your hand or none of them", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      play: [{ card: luckyThe15thPuppy, isDrying: false }],
+      deck: [cheapCharacter1, cheapCharacter2, nonCharacterCard],
+    });
+
+    expect(
+      testEngine.asPlayerOne().activateAbility(luckyThe15thPuppy, {
+        ability: "GOOD AS NEW",
+      }),
+    ).toBeSuccessfulCommand();
+
+    expect(
+      testEngine.asPlayerOne().resolveNextPending({
+        destinations: [
+          { zone: "hand", cards: [cheapCharacter1] },
+          { zone: "deck-bottom", cards: [cheapCharacter2, nonCharacterCard] },
+        ],
+      }),
+    ).not.toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().getCardZone(cheapCharacter1)).not.toBe("hand");
+  });
 });

@@ -5,6 +5,7 @@ import {
   createMockCharacter,
 } from "@tcg/lorcana-engine/testing";
 import { merlinSquirrel } from "./054-merlin-squirrel";
+import { letItGo } from "../../001/actions/163-let-it-go";
 
 const topCard = createMockCharacter({ id: "merlin-top-card", name: "Top Card", cost: 1 });
 const secondCard = createMockCharacter({ id: "merlin-second-card", name: "Second Card", cost: 2 });
@@ -114,5 +115,23 @@ describe("Merlin - Squirrel", () => {
     // Verify order: topCard on top, secondCard on bottom
     const deckIds = testEngine.getCardDefinitionIdsInZone("deck", PLAYER_ONE);
     expect(deckIds).toEqual([secondCard.id, topCard.id]);
+  });
+
+  it("ruling: LOOK BEFORE YOU LEAP triggers when Let It Go puts Merlin into the inkwell", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      hand: [letItGo],
+      inkwell: letItGo.cost,
+      play: [merlinSquirrel],
+      deck: [topCard, secondCard],
+    });
+
+    expect(
+      testEngine.asPlayerOne().playCard(letItGo, { targets: [merlinSquirrel] }),
+    ).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().getCardZone(merlinSquirrel)).toBe("inkwell");
+
+    // Being put into the inkwell is leaving play, so the leave-play trigger fires.
+    expect(testEngine.asPlayerOne().getBagCount()).toBe(1);
+    expect(testEngine.asPlayerOne().resolvePendingByCard(merlinSquirrel)).toBeSuccessfulCommand();
   });
 });

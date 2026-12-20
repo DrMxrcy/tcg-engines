@@ -1,8 +1,26 @@
 import { describe, expect, it } from "bun:test";
-import { LorcanaMultiplayerTestEngine, PLAYER_ONE } from "@tcg/lorcana-engine/testing";
+import {
+  LorcanaMultiplayerTestEngine,
+  PLAYER_ONE,
+  createMockCharacter,
+} from "@tcg/lorcana-engine/testing";
 import { holdStill } from "../actions/028-hold-still";
 import { grandPabbieOldestAndWisest } from "./148-grand-pabbie-oldest-and-wisest";
 import { healingGlow } from "../../001/actions/028-healing-glow";
+import { hakunaMatata } from "../../001/actions/027-hakuna-matata";
+
+const holdStillDamagedOne = createMockCharacter({
+  id: "grand-pabbie-damaged-1",
+  name: "Damaged One",
+  cost: 2,
+  willpower: 5,
+});
+const holdStillDamagedTwo = createMockCharacter({
+  id: "grand-pabbie-damaged-2",
+  name: "Damaged Two",
+  cost: 2,
+  willpower: 5,
+});
 
 describe("Grand Pabbie - Oldest and Wisest", () => {
   it("is no longer marked as missing executable coverage", () => {
@@ -61,5 +79,29 @@ describe("Grand Pabbie - Oldest and Wisest", () => {
 
     expect(testEngine.asPlayerOne().getDamage(grandPabbieOldestAndWisest)).toBe(0);
     expect(testEngine.getLore(PLAYER_ONE)).toBe(loreBefore + 2);
+  });
+
+  it("ruling: Hakuna Matata healing 3 characters including Grand Pabbie gains 6 lore", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        play: [
+          { card: grandPabbieOldestAndWisest, damage: 2 },
+          { card: holdStillDamagedOne, damage: 2 },
+          { card: holdStillDamagedTwo, damage: 2 },
+        ],
+        hand: [hakunaMatata],
+        inkwell: hakunaMatata.cost,
+        deck: 3,
+      },
+      { deck: 2 },
+    );
+
+    const loreBefore = testEngine.getLore(PLAYER_ONE);
+    expect(testEngine.asPlayerOne().playCard(hakunaMatata)).toBeSuccessfulCommand();
+    for (const bagEffect of testEngine.asPlayerOne().getBagEffects()) {
+      expect(testEngine.asPlayerOne().resolveBag(bagEffect.id)).toBeSuccessfulCommand();
+    }
+
+    expect(testEngine.getLore(PLAYER_ONE)).toBe(loreBefore + 6);
   });
 });

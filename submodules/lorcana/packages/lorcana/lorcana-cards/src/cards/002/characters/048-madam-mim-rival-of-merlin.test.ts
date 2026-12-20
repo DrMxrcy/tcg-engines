@@ -1,6 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { LorcanaMultiplayerTestEngine, createMockCharacter } from "@tcg/lorcana-engine/testing";
 import { madamMimRivalOfMerlin } from "./048-madam-mim-rival-of-merlin";
+import { arthurWizardsApprentice } from "./035-arthur-wizards-apprentice";
 
 const summonedCharacter = createMockCharacter({
   id: "madam-mim-summoned-character",
@@ -79,5 +80,36 @@ describe("Madam Mim - Rival of Merlin", () => {
 
     expect(result.success).toBe(false);
     expect(testEngine.asPlayerOne().getCardZone(oversizedCharacter)).toBe("hand");
+  });
+
+  // RULING FAILS (CHORE-121, BUG-166): engine still banishes the character at end of turn after it returned to hand (moves hand -> discard)
+  it.skip("ruling: a character returned to hand by Arthur - Wizard's Apprentice is not banished at end of turn", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        hand: [summonedCharacter],
+        play: [madamMimRivalOfMerlin, { card: arthurWizardsApprentice, isDrying: false }],
+        deck: 2,
+      },
+      { deck: 2 },
+    );
+
+    expect(
+      testEngine.asPlayerOne().activateAbility(madamMimRivalOfMerlin, {
+        targets: [testEngine.findCardInstanceId(summonedCharacter, "hand", "p1")],
+      }),
+    ).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().getCardZone(summonedCharacter)).toBe("play");
+
+    expect(testEngine.asPlayerOne().quest(arthurWizardsApprentice)).toBeSuccessfulCommand();
+    expect(
+      testEngine.asPlayerOne().resolvePendingByCard(arthurWizardsApprentice, {
+        resolveOptional: true,
+        targets: [summonedCharacter],
+      }),
+    ).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().getCardZone(summonedCharacter)).toBe("hand");
+
+    expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().getCardZone(summonedCharacter)).toBe("hand");
   });
 });

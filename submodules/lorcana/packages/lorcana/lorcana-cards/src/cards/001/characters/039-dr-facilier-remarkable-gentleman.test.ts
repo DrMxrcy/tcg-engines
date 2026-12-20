@@ -6,6 +6,12 @@ import {
   createMockSong,
 } from "@tcg/lorcana-engine/testing";
 import { drFacilierRemarkableGentleman } from "./039-dr-facilier-remarkable-gentleman";
+import { friendsOnTheOtherSide } from "../actions/064-friends-on-the-other-side";
+const fourthDeckCard = createMockCharacter({
+  id: "facilier-fourth-deck",
+  name: "Fourth Deck Card",
+  cost: 4,
+});
 
 const testSong = createMockSong({
   id: "facilier-test-song",
@@ -65,5 +71,39 @@ describe("Dr. Facilier - Remarkable Gentleman", () => {
         secondDeckCard.id,
       ]);
     });
+  });
+  it("ruling: Friends on the Other Side fully resolves (draws 2) before Dreams Made Real", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      hand: [friendsOnTheOtherSide],
+      inkwell: friendsOnTheOtherSide.cost,
+      play: [drFacilierRemarkableGentleman],
+      // Bottom-first: fourthDeckCard is on top.
+      deck: [bottomDeckCard, secondDeckCard, topDeckCard, fourthDeckCard],
+    });
+
+    expect(testEngine.asPlayerOne().playCard(friendsOnTheOtherSide)).toBeSuccessfulCommand();
+
+    // The song's draw is already done while Dr. Facilier's trigger waits.
+    expect(testEngine.asPlayerOne().getCardZone(fourthDeckCard)).toBe("hand");
+    expect(testEngine.asPlayerOne().getCardZone(topDeckCard)).toBe("hand");
+    expect(testEngine.asPlayerOne().getBagCount()).toBe(1);
+
+    expect(
+      testEngine.asPlayerOne().resolvePendingByCard(drFacilierRemarkableGentleman),
+    ).toBeSuccessfulCommand();
+    // The look-at-2 sees the cards below the drawn ones.
+    expect(
+      testEngine.asPlayerOne().resolveNextPending({
+        destinations: [
+          { zone: "deck-top", cards: [bottomDeckCard] },
+          { zone: "deck-bottom", cards: [secondDeckCard] },
+        ],
+      }),
+    ).toBeSuccessfulCommand();
+
+    expect(testEngine.getCardDefinitionIdsInZone("deck", PLAYER_ONE)).toEqual([
+      secondDeckCard.id,
+      bottomDeckCard.id,
+    ]);
   });
 });

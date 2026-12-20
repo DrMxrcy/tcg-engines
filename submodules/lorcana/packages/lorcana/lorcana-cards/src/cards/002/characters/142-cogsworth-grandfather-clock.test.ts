@@ -1,5 +1,9 @@
 import { describe, expect, it } from "bun:test";
-import { LorcanaMultiplayerTestEngine, createMockCharacter } from "@tcg/lorcana-engine/testing";
+import {
+  LorcanaMultiplayerTestEngine,
+  PLAYER_ONE,
+  createMockCharacter,
+} from "@tcg/lorcana-engine/testing";
 import { cogsworthGrandfatherClock } from "./142-cogsworth-grandfather-clock";
 
 const ally = createMockCharacter({
@@ -57,5 +61,18 @@ describe("Cogsworth - Grandfather Clock", () => {
       });
       expect(testEngine.hasKeyword(cogsworthGrandfatherClock, "Resist")).toBe(true);
     });
+  });
+
+  it("ruling: Resist is additive, two copies give other characters Resist 2 and each other Resist 1", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      play: [cogsworthGrandfatherClock, cogsworthGrandfatherClock, ally],
+    });
+
+    expect(testEngine.getKeywordValue(ally, "Resist")).toBe(2);
+    for (const cogsworthId of testEngine
+      .getCardInstanceIdsInZone("play", PLAYER_ONE)
+      .filter((id) => testEngine.getCardDefinitionId(id) === cogsworthGrandfatherClock.id)) {
+      expect(testEngine.getKeywordValue(cogsworthId, "Resist")).toBe(1);
+    }
   });
 });

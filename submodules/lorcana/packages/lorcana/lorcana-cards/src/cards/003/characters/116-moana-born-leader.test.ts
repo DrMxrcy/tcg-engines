@@ -5,6 +5,7 @@ import {
   createMockLocation,
 } from "@tcg/lorcana-engine/testing";
 import { moanaBornLeader } from "./116-moana-born-leader";
+import { aliceGrowingGirl } from "../../002/characters/137-alice-growing-girl";
 
 const testLocation = createMockLocation({
   id: "moana-test-location",
@@ -126,6 +127,23 @@ describe("Moana - Born Leader", () => {
 
       // Moana should remain exerted from questing
       expect(testEngine.asPlayerOne().isExerted(moanaBornLeader)).toBe(true);
+    });
+
+    it("ruling: a character that was already ready at the location (Alice - Growing Girl) can't quest after Moana quests", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+        play: [
+          { card: moanaBornLeader, atLocation: testLocation, isDrying: false },
+          testLocation,
+          { card: aliceGrowingGirl, atLocation: testLocation, isDrying: false },
+        ],
+        deck: 2,
+      });
+
+      expect(testEngine.asPlayerOne().isExerted(aliceGrowingGirl)).toBe(false);
+      expect(testEngine.asPlayerOne().quest(moanaBornLeader)).toBeSuccessfulCommand();
+
+      expect(testEngine.asPlayerOne().isExerted(aliceGrowingGirl)).toBe(false);
+      expect(testEngine.asPlayerOne().quest(aliceGrowingGirl)).not.toBeSuccessfulCommand();
     });
   });
 });

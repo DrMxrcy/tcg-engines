@@ -56,4 +56,24 @@ describe("Painting the Roses Red", () => {
       eudoraAccomplishedSeamstress.strength,
     );
   });
+
+  it("ruling: cannot choose the same character twice for the -1 strength", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      hand: [paintingTheRosesRed],
+      inkwell: paintingTheRosesRed.cost,
+      deck: [simbaProtectiveCub],
+      play: [dopeyAlwaysPlayful],
+    });
+
+    const dopeyId = testEngine.findCardInstanceId(dopeyAlwaysPlayful, "play", PLAYER_ONE);
+
+    expect(
+      testEngine.asPlayerOne().playCard(paintingTheRosesRed, {
+        targets: [dopeyId, dopeyId],
+      }),
+    ).not.toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().getCardStrength(dopeyAlwaysPlayful)).toBe(
+      dopeyAlwaysPlayful.strength,
+    );
+  });
 });

@@ -42,4 +42,15 @@ describe("The Queen - Disguised Peddler", () => {
     expect(testEngine.asPlayerOne().getCardZone(bashfulHopelessRomantic)).toBe("discard");
     expect(testEngine.asPlayerOne().getLore("player_one")).toBe(bashfulHopelessRomantic.lore);
   });
+
+  it("ruling: can quest with 0 lore and gains no lore", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      play: [{ card: theQueenDisguisedPeddler, isDrying: false }],
+      deck: 1,
+    });
+
+    expect(testEngine.asPlayerOne().quest(theQueenDisguisedPeddler)).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().isExerted(theQueenDisguisedPeddler)).toBe(true);
+    expect(testEngine.asPlayerOne().getLore("player_one")).toBe(0);
+  });
 });

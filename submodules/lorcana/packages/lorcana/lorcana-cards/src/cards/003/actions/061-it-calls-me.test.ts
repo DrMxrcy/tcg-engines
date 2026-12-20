@@ -48,4 +48,28 @@ describe("It Calls Me", () => {
     expect(testEngine.asPlayerOne().playCard(itCallsMe)).toBeSuccessfulCommand();
     expect(testEngine.asPlayerOne().getCardZone(aladdinPrinceAli)).toBe("hand");
   });
+
+  it("ruling: you may choose 0 cards from the opponent's discard to shuffle into their deck", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        hand: [itCallsMe],
+        inkwell: itCallsMe.cost,
+        deck: [aladdinPrinceAli],
+      },
+      {
+        discard: [arielOnHumanLegs, healingGlow, simbaProtectiveCub],
+      },
+    );
+
+    expect(
+      testEngine.asPlayerOne().playCard(itCallsMe, {
+        playerTargets: PLAYER_TWO,
+        targets: [],
+      }),
+    ).toBeSuccessfulCommand();
+
+    expect(testEngine.asPlayerOne()).toHavePendingEffectCount(0);
+    expect(testEngine.getCardInstanceIdsInZone("discard", PLAYER_TWO)).toHaveLength(3);
+    expect(testEngine.asPlayerOne().getCardZone(aladdinPrinceAli)).toBe("hand");
+  });
 });

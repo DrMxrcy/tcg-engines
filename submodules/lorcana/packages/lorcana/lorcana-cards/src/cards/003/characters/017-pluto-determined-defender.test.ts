@@ -1,6 +1,7 @@
 import { describe, expect, it } from "bun:test";
-import { LorcanaMultiplayerTestEngine } from "@tcg/lorcana-engine/testing";
+import { LorcanaMultiplayerTestEngine, PLAYER_ONE } from "@tcg/lorcana-engine/testing";
 import { plutoDeterminedDefender } from "./017-pluto-determined-defender";
+import { plutoFriendlyPooch } from "./018-pluto-friendly-pooch";
 
 describe("Pluto - Determined Defender", () => {
   describe("Shift 5", () => {
@@ -72,6 +73,42 @@ describe("Pluto - Determined Defender", () => {
 
       // At the start of player two's turn, Pluto's ability should NOT trigger
       expect(testEngine.asPlayerOne().getDamage(plutoDeterminedDefender)).toBe(3);
+    });
+
+    it("ruling: Guard Dog may remove 0 damage", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        { play: [{ card: plutoDeterminedDefender, damage: 3, isDrying: false }], deck: 2 },
+        { deck: 2 },
+      );
+
+      expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerTwo().passTurn()).toBeSuccessfulCommand();
+
+      expect(
+        testEngine.asPlayerOne().resolvePendingByCard(plutoDeterminedDefender, { amount: 0 }),
+      ).toBeSuccessfulCommand();
+
+      expect(testEngine.asPlayerOne().getDamage(plutoDeterminedDefender)).toBe(3);
+    });
+
+    it("ruling: played with Shift, Pluto can use Bodyguard to enter play exerted", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+        hand: [plutoDeterminedDefender],
+        play: [{ card: plutoFriendlyPooch, isDrying: false }],
+        inkwell: 5,
+        deck: 2,
+      });
+      const shiftTarget = testEngine.findCardInstanceId(plutoFriendlyPooch, "play", PLAYER_ONE);
+
+      expect(
+        testEngine.asPlayerOne().playCard(plutoDeterminedDefender, {
+          cost: { cost: "shift", shiftTarget },
+          enterPlayExerted: true,
+        }),
+      ).toBeSuccessfulCommand();
+
+      expect(testEngine.asPlayerOne().getCardZone(plutoDeterminedDefender)).toBe("play");
+      expect(testEngine.asPlayerOne().isExerted(plutoDeterminedDefender)).toBe(true);
     });
   });
 });

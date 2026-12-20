@@ -1,7 +1,12 @@
 import { describe, expect, it } from "bun:test";
-import { LorcanaMultiplayerTestEngine, PLAYER_ONE } from "@tcg/lorcana-engine/testing";
+import {
+  LorcanaMultiplayerTestEngine,
+  PLAYER_ONE,
+  createMockCharacter,
+} from "@tcg/lorcana-engine/testing";
 import { healingGlow, simbaProtectiveCub, stitchNewDog } from "../../001";
 import { chernabogEvildoer } from "./003-chernabog-evildoer";
+import { perditaDevotedMother } from "./015-perdita-devoted-mother";
 
 describe("Chernabog - Evildoer", () => {
   it("reduces his play cost by the number of character cards in your discard", () => {
@@ -34,5 +39,26 @@ describe("Chernabog - Evildoer", () => {
     );
     expect(testEngine.asPlayerOne().getCardZone(healingGlow)).toBe("discard");
     expect(testEngine.getCardInstanceIdsInZone("discard", PLAYER_ONE)).toEqual([healingGlowId]);
+  });
+
+  it("ruling: Perdita - Devoted Mother can't play Chernabog from discard even with 10 character cards there (his cost is still 10)", () => {
+    const discardFillers = Array.from({ length: 10 }, (_, index) =>
+      createMockCharacter({
+        id: `chernabog-ruling-filler-${index}`,
+        name: `Chernabog Ruling Filler ${index}`,
+        cost: 3,
+      }),
+    );
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      play: [{ card: perditaDevotedMother, isDrying: false }],
+      discard: [chernabogEvildoer, ...discardFillers],
+      deck: 2,
+    });
+
+    expect(testEngine.asPlayerOne().quest(perditaDevotedMother)).toBeSuccessfulCommand();
+
+    // The Power of Evil changes what you pay, not Chernabog's cost: no cost-2-or-less target.
+    expect(testEngine.asPlayerOne().getBagCount()).toBe(0);
+    expect(testEngine.asPlayerOne().getCardZone(chernabogEvildoer)).toBe("discard");
   });
 });

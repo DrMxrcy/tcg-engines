@@ -6,6 +6,7 @@ import {
   createMockCharacter,
 } from "@tcg/lorcana-engine/testing";
 import { magicBroomBucketBrigade } from "./047-magic-broom-bucket-brigade";
+import { mickeyMouseWaywardSorcerer } from "./051-mickey-mouse-wayward-sorcerer";
 
 const discardFodder = createMockCharacter({
   id: "broom-discard-fodder",
@@ -140,5 +141,16 @@ describe("Magic Broom - Bucket Brigade", () => {
         initialPlayerTwoDiscardCount,
       );
     });
+  });
+  it("ruling: with 2 Mickey Mouse - Wayward Sorcerer in play, Magic Broom costs 2 less", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      hand: [magicBroomBucketBrigade],
+      inkwell: magicBroomBucketBrigade.cost - 2,
+      play: [mickeyMouseWaywardSorcerer, mickeyMouseWaywardSorcerer],
+      deck: 2,
+    });
+
+    expect(testEngine.asPlayerOne().playCard(magicBroomBucketBrigade)).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().getCardZone(magicBroomBucketBrigade)).toBe("play");
   });
 });

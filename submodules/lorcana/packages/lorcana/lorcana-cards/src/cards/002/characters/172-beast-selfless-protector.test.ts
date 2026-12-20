@@ -1,6 +1,9 @@
 import { describe, expect, it } from "bun:test";
 import { createMockCharacter, LorcanaMultiplayerTestEngine } from "@tcg/lorcana-engine/testing";
 import { beastSelflessProtector } from "./172-beast-selfless-protector";
+import { flounderVoiceOfReason } from "../../001/characters/145-flounder-voice-of-reason";
+import { teethAndAmbitions } from "../actions/130-teeth-and-ambitions";
+import { thePrinceNeverGivesUp } from "./195-the-prince-never-gives-up";
 
 const allyCharacter = createMockCharacter({
   id: "beast-shield-ally",
@@ -112,5 +115,28 @@ describe("Beast - Selfless Protector", () => {
       // Opponent's character takes normal damage from the attacker
       expect(testEngine.asPlayerTwo().getDamage(opponentCharacter)).toBe(playerAttacker.strength);
     });
+  });
+
+  // RULING FAILS (CHORE-121, BUG-168): puts 2 damage on Beast (The Prince's Resist +1 is not applied before the redirect); Flounder still takes 2
+  it.skip("ruling: Teeth and Ambitions on The Prince puts 1 damage on Beast and 2 on Flounder", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        hand: [teethAndAmbitions],
+        inkwell: teethAndAmbitions.cost,
+        play: [beastSelflessProtector, thePrinceNeverGivesUp],
+      },
+      {
+        play: [flounderVoiceOfReason],
+      },
+    );
+
+    expect(
+      testEngine.asPlayerOne().playCard(teethAndAmbitions, {
+        targets: [thePrinceNeverGivesUp, flounderVoiceOfReason],
+      }),
+    ).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().getDamage(beastSelflessProtector)).toBe(1);
+    expect(testEngine.asPlayerOne().getDamage(thePrinceNeverGivesUp)).toBe(0);
+    expect(testEngine.asPlayerTwo().getCardZone(flounderVoiceOfReason)).toBe("discard");
   });
 });

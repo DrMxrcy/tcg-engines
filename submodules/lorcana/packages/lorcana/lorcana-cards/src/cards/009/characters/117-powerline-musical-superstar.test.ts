@@ -48,3 +48,19 @@ describe("Powerline - Musical Superstar", () => {
     });
   });
 });
+
+describe("Powerline - Musical Superstar — official rulings (CHORE-121)", () => {
+  it("ruling: Powerline played after a song this turn still gains Rush (static ability, order doesn't matter)", () => {
+    const engine = LorcanaMultiplayerTestEngine.createWithFixture({
+      hand: [friendsOnTheOtherSide, powerlineMusicalSuperstar],
+      inkwell: friendsOnTheOtherSide.cost + powerlineMusicalSuperstar.cost,
+      deck: 3,
+    });
+
+    expect(engine.asPlayerOne().playCard(friendsOnTheOtherSide)).toBeSuccessfulCommand();
+    expect(engine.asPlayerOne().playCard(powerlineMusicalSuperstar)).toBeSuccessfulCommand();
+
+    expect(engine.asPlayerOne().getCardZone(powerlineMusicalSuperstar)).toBe("play");
+    expect(engine.asPlayerOne().hasKeyword(powerlineMusicalSuperstar, "Rush")).toBe(true);
+  });
+});

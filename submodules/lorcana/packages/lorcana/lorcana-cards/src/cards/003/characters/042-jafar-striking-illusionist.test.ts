@@ -61,5 +61,37 @@ describe("Jafar - Striking Illusionist", () => {
       expect(testEngine.asPlayerOne().getBagCount()).toBe(0);
       expect(testEngine.getLore(PLAYER_ONE)).toBe(0);
     });
+
+    it("ruling: Jafar singing Friends on the Other Side is already exerted when it draws, so you gain 2 lore", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+        play: [{ card: jafarStrikingIllusionist, isDrying: false }],
+        hand: [friendsOnTheOtherSide],
+        deck: 5,
+      });
+
+      expect(
+        testEngine.asPlayerOne().singSong(friendsOnTheOtherSide, jafarStrikingIllusionist),
+      ).toBeSuccessfulCommand();
+
+      expect(testEngine.asPlayerOne().isExerted(jafarStrikingIllusionist)).toBe(true);
+      expect(testEngine.getLore(PLAYER_ONE)).toBe(2);
+    });
+
+    it("ruling: Jafar readies before the start-of-turn draw, so that draw gains no lore", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          play: [{ card: jafarStrikingIllusionist, exerted: true, isDrying: false }],
+          deck: 5,
+        },
+        { deck: 5 },
+      );
+
+      expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerTwo().passTurn()).toBeSuccessfulCommand();
+
+      expect(testEngine.asPlayerOne().isExerted(jafarStrikingIllusionist)).toBe(false);
+      expect(testEngine.asPlayerOne()).toHaveZoneCounts({ hand: 1 });
+      expect(testEngine.getLore(PLAYER_ONE)).toBe(0);
+    });
   });
 });

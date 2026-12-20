@@ -5,6 +5,8 @@ import {
   createMockCharacter,
 } from "@tcg/lorcana-engine/testing";
 import { simbaRightfulHeir } from "./190-simba-rightful-heir";
+import { stitchRockStar } from "./023-stitch-rock-star";
+import { stitchNewDog } from "./022-stitch-new-dog";
 
 const weakDefender = createMockCharacter({
   id: "simba-rightful-heir-weak",
@@ -74,5 +76,22 @@ describe("Simba - Rightful Heir", () => {
       expect(testEngine.asPlayerOne().getBagCount()).toBe(0);
       expect(testEngine.getLore(PLAYER_ONE)).toBe(0);
     });
+  });
+  it("ruling: banishing a shifted character counts as one character — gains only 1 lore", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      { play: [{ card: simbaRightfulHeir, isDrying: false }], deck: 2 },
+      {
+        play: [{ card: stitchRockStar, exerted: true, damage: 2, cardsUnder: [stitchNewDog] }],
+        deck: 2,
+      },
+    );
+
+    expect(
+      testEngine.asPlayerOne().challenge(simbaRightfulHeir, stitchRockStar),
+    ).toBeSuccessfulCommand();
+
+    expect(testEngine.asPlayerTwo().getCardZone(stitchRockStar)).toBe("discard");
+    expect(testEngine.asPlayerTwo().getCardZone(stitchNewDog)).toBe("discard");
+    expect(testEngine.getLore(PLAYER_ONE)).toBe(1);
   });
 });
