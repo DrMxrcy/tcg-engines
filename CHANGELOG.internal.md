@@ -47,7 +47,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 - (pending) Lorcana: the bot ignores the match lore goal (Pack Rush, multiplayer presets) and plans for 20
 - (pending) Lorcana multiplayer: an "opponents" player restriction reaches only one opponent in a 3-player game (Toulouse - Rough and Tumble)
 - (pending) Lorcana: damage redirected to Beast - Selfless Protector checks damage restrictions on different cards in challenges and effects
-- (pending) Lorcana: zonesAtTrigger is recorded when the trigger is enqueued, so a lethal Shift entrant's own this-card/trigger-source effect still finds it in the discard
+- Lorcana: zonesAtTrigger is recorded when the trigger is enqueued, so a lethal Shift entrant's own this-card/trigger-source effect still finds it in the discard
 - (pending) Lorcana: scry "play" destination emits the play event without triggerCandidates, so a lethal entrant loses its own play trigger (same class as BUG-136)
 - (pending) Lorcana: filterMatchView (core/runtime/view-filter.ts, used by playerView) returns G unfiltered, including the bag, pending effects and hidden card data, for every role
 
