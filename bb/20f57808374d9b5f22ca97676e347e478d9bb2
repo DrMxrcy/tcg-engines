@@ -1,0 +1,20 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/002/characters/012-king-louie-jungle-vip.test.ts
+  s_9c509ad8502305::t_842475aebf2611 60-63
+  s_9c509ad8502305::t_eab4273962da88 38,57-59,65
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "bb20f57808374d9b5f22ca97676e347e478d9bb2",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
