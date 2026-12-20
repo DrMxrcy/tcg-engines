@@ -1522,6 +1522,18 @@ export function evaluateCondition(
       if (!targetId) {
         return false;
       }
+      // CR 6.7.6: a self play trigger whose card left play before it resolved (e.g. banished
+      // first by another bag effect or by the game state check, CR 1.8) reads the card's state
+      // as it entered play ("This character may enter play exerted to ...").
+      const eventSnapshot = ctx.resolutionInput?.eventSnapshot;
+      const stateAtPlay =
+        eventSnapshot?.subjectCardId === targetId &&
+        ctx.framework.zones.getCardZone?.(targetId)?.split(":")[0] !== "play"
+          ? eventSnapshot.subjectStateAtPlay
+          : undefined;
+      if (stateAtPlay) {
+        return stateAtPlay.exerted;
+      }
       return ctx.cards.require(targetId).meta?.state === "exerted";
     }
 
