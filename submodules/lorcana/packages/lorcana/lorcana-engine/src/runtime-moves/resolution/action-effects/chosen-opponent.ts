@@ -52,3 +52,34 @@ export function getSelectedChosenOpponent(
   const picked = [...new Set(raw.map(String))].filter((id) => candidates.includes(id as PlayerId));
   return picked.length === 1 ? (picked[0] as PlayerId) : undefined;
 }
+
+const strippedCache = new WeakMap<object, unknown>();
+
+/**
+ * The same value with every unresolved "chosen opponent" wrapper replaced by its
+ * child (the two-seat reading, as printed). Unchanged values keep their reference.
+ */
+export function stripChosenOpponentWrappers<T>(value: T): T {
+  if (!value || typeof value !== "object") return value;
+  const cached = strippedCache.get(value);
+  if (cached !== undefined) return cached as T;
+  let result: unknown = value;
+  if (isUnresolvedChosenOpponentEffect(value)) {
+    result = stripChosenOpponentWrappers(value.effect);
+  } else if (Array.isArray(value)) {
+    const items = value.map((item) => stripChosenOpponentWrappers(item));
+    if (items.some((item, index) => item !== value[index])) result = items;
+  } else {
+    let copy: Record<string, unknown> | undefined;
+    for (const [key, entry] of Object.entries(value)) {
+      const next = stripChosenOpponentWrappers(entry);
+      if (next !== entry) {
+        copy ??= { ...(value as Record<string, unknown>) };
+        copy[key] = next;
+      }
+    }
+    if (copy) result = copy;
+  }
+  strippedCache.set(value, result);
+  return result as T;
+}
