@@ -1,0 +1,26 @@
+.roadmap/config.json
+  s_9c509ad8502305::t_ce3ba59d6e816e 1561
+.roadmap/plans/128-bot-information-set-mcts-with-determinization-as-an-optional-stronger-policy-for-headless-games-and-hints.md
+  s_9c509ad8502305::t_db0dbbee376612 38-39
+  s_9c509ad8502305::t_ce3ba59d6e816e 6,34-35
+  s_9c509ad8502305::t_89f64511eec276 36-37
+  s_9c509ad8502305::t_8aa0b9b49af59d 40-41
+ROADMAP.md
+  s_9c509ad8502305::t_8aa0b9b49af59d 29,35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "af9ac9ac11607341d81ce2b2f23e52e8e51184d2",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
