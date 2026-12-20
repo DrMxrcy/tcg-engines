@@ -1,0 +1,25 @@
+ROADMAP.md
+  s_9c509ad8502305::t_786b918a3ef61f 29,32
+.roadmap/plans/119-lorcana-optional-mulligan-callback-for-headless-games-and-export-the-opening-plan.md
+  s_9c509ad8502305::t_786b918a3ef61f 6,38-39
+  s_9c509ad8502305::t_f40c4d00ae986a 30
+  s_9c509ad8502305::t_fa9a5f5946608a 24,26,28,34-37
+CHANGELOG.internal.md
+  s_9c509ad8502305::t_786b918a3ef61f 47
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5ad3168cf32b2915945a24d71d4322e0f597ef06",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
