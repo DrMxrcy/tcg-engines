@@ -1,0 +1,22 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/rules/static-effect-registry.ts
+  s_9c509ad8502305::t_e0c9a566d6aaa7 1078-1101
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/001/characters/005-hades-king-of-olympus.test.ts
+  s_9c509ad8502305::t_8923990f8aeae1 46-72
+  s_9c509ad8502305::t_74f53657f7ce59 2-6,8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d8d5795a77345900c9837157e5648aa64cb5a0c8",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
