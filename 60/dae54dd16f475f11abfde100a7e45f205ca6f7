@@ -1,0 +1,37 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/debug/manual-moves.ts
+  s_9c509ad8502305::t_dd2ff547966cd1 32-37,40
+submodules/lorcana/packages/lorcana/lorcana-engine/src/flow/runtime-flow-config.ts
+  s_9c509ad8502305::t_9505d93006f43d 98
+submodules/lorcana/packages/lorcana/lorcana-engine/src/lorcana-server.ts
+  s_9c509ad8502305::t_895e4715de0b44 408-413
+  s_9c509ad8502305::t_3767d5bcac76a6 403
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/011/characters/051-kristoff-icy-explorer.test.ts
+  s_9c509ad8502305::t_2a2191b3e241da 236
+  s_9c509ad8502305::t_5d64004bcf335c 304
+  s_9c509ad8502305::t_1d15a35f75c2b7 249
+  s_9c509ad8502305::t_cc19cdc19c9431 279
+submodules/lorcana/packages/lorcana/lorcana-engine/src/lorcana-engine-base.ts
+  s_9c509ad8502305::t_59f912e8eb1315 26
+  s_9c509ad8502305::t_e05b5354464825 1337,1347
+  s_9c509ad8502305::t_dac4a236bc6eed 2432-2453
+  s_9c509ad8502305::t_68e4c46d38bac5 2471
+  s_9c509ad8502305::t_959c39db0fdc14 906
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/debug/manual-moves.server-only.test.ts
+  s_9c509ad8502305::t_b62976525ad725 1-141
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "60dae54dd16f475f11abfde100a7e45f205ca6f7",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
