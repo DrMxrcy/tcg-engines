@@ -1,0 +1,24 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/013/characters/100-rapunzel-flynn-rider-unlikely-pair.test.ts
+  s_9c509ad8502305::t_2b79156422f551 51-80,152-187
+  s_9c509ad8502305::t_b71886a4795d66 188
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/013/characters/100-rapunzel-flynn-rider-unlikely-pair.ts
+  s_9c509ad8502305::t_e016e5fa5ecfc8 92
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/013/characters/239-rapunzel-flynn-rider-unlikely-pair-enchanted.ts
+  s_9c509ad8502305::t_b80a327113fc06 93
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7670db62838fe2aeb25c37a22b15b529ea7fba79",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
