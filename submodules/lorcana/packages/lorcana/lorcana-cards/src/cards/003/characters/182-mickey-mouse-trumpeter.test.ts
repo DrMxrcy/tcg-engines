@@ -1,5 +1,9 @@
 import { describe, expect, it } from "bun:test";
-import { LorcanaMultiplayerTestEngine, createMockCharacter } from "@tcg/lorcana-engine/testing";
+import {
+  LorcanaMultiplayerTestEngine,
+  PLAYER_ONE,
+  createMockCharacter,
+} from "@tcg/lorcana-engine/testing";
 import { mickeyMouseTrumpeter } from "./182-mickey-mouse-trumpeter";
 import { plutoDeterminedDefender } from "./017-pluto-determined-defender";
 import { plutoFriendlyPooch } from "./018-pluto-friendly-pooch";
@@ -147,8 +151,31 @@ describe("Mickey Mouse - Trumpeter (set 003)", () => {
       expect(result.success).toBe(false);
     });
 
-    // RULING FAILS (CHORE-121, BUG-164): engine rejects the shift base as a target ("Target ... is not a legal target"); the play-card effect has no Shift route, so it only plays the character normally
-    it.skip("ruling: Sound the Call can Shift a character for free", () => {
+    it("ruling: Sound the Call can Shift a character for free", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          play: [{ card: mickeyMouseTrumpeter, isDrying: false }, plutoFriendlyPooch],
+          hand: [plutoDeterminedDefender],
+          inkwell: 2,
+          deck: 1,
+        },
+        {
+          deck: 1,
+        },
+      );
+      const shiftBase = testEngine.findCardInstanceId(plutoFriendlyPooch, "play", PLAYER_ONE);
+
+      expect(
+        testEngine.asPlayerOne().activateAbility(mickeyMouseTrumpeter, {
+          targets: [plutoDeterminedDefender, shiftBase],
+        }),
+      ).toBeSuccessfulCommand();
+
+      expect(testEngine.asPlayerOne().getCardZone(plutoDeterminedDefender)).toBe("play");
+      expect(testEngine.getCardsUnder(plutoDeterminedDefender)).toEqual([shiftBase]);
+    });
+
+    it("still plays a Shift character normally when no Shift base is chosen", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
         {
           play: [{ card: mickeyMouseTrumpeter, isDrying: false }, plutoFriendlyPooch],
@@ -163,14 +190,13 @@ describe("Mickey Mouse - Trumpeter (set 003)", () => {
 
       expect(
         testEngine.asPlayerOne().activateAbility(mickeyMouseTrumpeter, {
-          targets: [plutoDeterminedDefender, plutoFriendlyPooch],
+          targets: [plutoDeterminedDefender],
         }),
       ).toBeSuccessfulCommand();
 
       expect(testEngine.asPlayerOne().getCardZone(plutoDeterminedDefender)).toBe("play");
-      expect(
-        testEngine.asPlayerOne().isCardUnder(plutoDeterminedDefender, plutoFriendlyPooch),
-      ).toBe(true);
+      expect(testEngine.asPlayerOne().getCardZone(plutoFriendlyPooch)).toBe("play");
+      expect(testEngine.getCardsUnder(plutoDeterminedDefender)).toEqual([]);
     });
   });
 });

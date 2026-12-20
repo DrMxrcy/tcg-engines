@@ -76,8 +76,7 @@ describe("Mickey Mouse - Trumpeter", () => {
 });
 
 describe("Mickey Mouse - Trumpeter — official rulings (CHORE-121)", () => {
-  // RULING FAILS (CHORE-121, BUG-164): Sound the Call rejects the Shift base as a target (INVALID_ACTION_TARGET); its play-card effect only does a standard free play, never Shift
-  it.skip("ruling: Sound the Call can play a character with an ink-only Shift cost using Shift for free", () => {
+  it("ruling: Sound the Call can play a character with an ink-only Shift cost using Shift for free", () => {
     // Pluto - Determined Defender: Shift 5 {I}, an ink-only Shift cost.
     const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
       {
