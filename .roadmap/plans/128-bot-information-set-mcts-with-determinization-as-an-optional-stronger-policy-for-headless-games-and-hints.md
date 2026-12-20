@@ -23,11 +23,17 @@ created: 2026-12-19
 
 ## ✅ Acceptance
 - **Passes when:** with no policy option, seeded games are byte-identical to before (same moves, same telemetry) on a fixed seed set.
+  > accepted: 2026-12-20 ismcts-policy.test.ts pins rollout + state + telemetry fingerprints recorded at c41c61cc9 for random/first x pin-128-a/b; 10 pass on fivem; engine suite 1676/1 (baseline)
 - **Passes when:** the same seed and the same iteration budget give the same move sequence twice; no `Math.random` or clock reads.
+  > accepted: 2026-12-20 ismcts-policy.test.ts: same seed+budget -> same choice/stats and whole-game rollout twice, incl. a chess-clock match (copies untimed); source check: no Math.random/Date.now/new Date/performance.now in ismcts-policy.ts; 10 pass
 - **Passes when:** determinization never reads hidden cards: a test swaps the opponent's hidden cards between two runs with the same seen state and the same seed, and the first decision is the same.
+  > accepted: 2026-12-20 peek test relabels hidden cards across opponent hand/inkwell/deck and actor inkwell/deck (5 zones) with equal actor views -> identical samples and decision; mutants (no re-deal, real meta, slot-order pool, no G relabel) each fail; pool never taken from slot contents (1bdeac5bc)
 - **Passes when:** a paired-seed gauntlet (same seeds, same decks, ISMCTS vs greedy, both seats) reports the win rate with a confidence interval and the per-game wall time at two iteration budgets; results are recorded in a note.
+  > accepted: 2026-12-20 notes/2026-12-20-feat-128-ismcts-gauntlet.md: 120 games, paired seeds, both seats; ISMCTS 44% [31-58] at it=2, 48% [34-62] at it=8; median wall 20 s / 78 s per game
 - **Passes when:** focused tests and `check-types` are green on the test box, and the card and engine suites show no new failure against the baseline.
+  > accepted: 2026-12-20 fivem at ink/app 1bdeac5bc: engine 1676 pass / 1 fail (normal match admission, baseline); cards 11529 pass / 8 fail = 7 generate-legacy-card-map baseline + 1 from an untracked BUG-135 lane test file (228-colors-of-the-wind-enchanted.test.ts) absent from ink/app; check-types 0 errors
 - **Passes when:** the gauntlet includes the amber-emerald "Dogs" (Lady/Tramp) list the app names as undervalued by greedy (app research checks 2026-12-19, item 3), and the note reports its win rate under both policies.
+  > failed: 2026-12-20 gauntlet used an engine-built approximation of the amber-emerald Dogs list (Lady/Tramp first); the real cluster b0612306 list is not available here (local dev DB has no MetaCluster rows). Dogs win rate reported under both policies for the approximation only. Needs the list from the app, then a rerun with notes/feat-128/gauntlet-harness.test.ts.txt
 - **Fails if:** the default policy changes behaviour, any public name is renamed or removed, or the policy is not deterministic under a seed.
 
 ## 🚶 Step-by-Step Checklist
@@ -39,8 +45,13 @@ created: 2026-12-19
   > evidence: chooseIsmctsMove: per-iteration fresh determinized copy (own matchID), UCB1 C=1.4 at root incl. pass, seeded runFastRollout playouts, reward win/loss or lore heuristic, most visits; iterations validated; fivem: ismcts-policy + fast-rollout + mulligan + headless-match 38 pass / 0 fail; check-types 0 errors; vp fmt/lint clean; executor (opus) implemented, verifier (sonnet) PARTIAL -> 5 fixes, mutation checks fail as expected; ink/app adc57a656 (2026-12-20)
 - [x] Step 4: Wire it in as an opt-in headless policy option and export it -> target: headless options, src/index.ts
   > evidence: FastRolloutPolicy {kind:"ismcts"} handled in LorcanaServer.fastRollout; index.ts exports chooseIsmctsMove + Ismcts* types + FastRolloutIsmctsPolicy (additive); fivem: ismcts-policy + fast-rollout + mulligan + headless-match 38 pass / 0 fail; check-types 0 errors; vp fmt/lint clean; executor (opus) implemented, verifier (sonnet) PARTIAL -> 5 fixes, mutation checks fail as expected; ink/app adc57a656 (2026-12-20)
-- [ ] Step 5: Paired-seed gauntlet against greedy at two budgets; record the results in a note -> target: .roadmap/notes/
+- [x] Step 5: Paired-seed gauntlet against greedy at two budgets; record the results in a note -> target: .roadmap/notes/
+  > evidence: gauntlet 120 games (3 matchups x 8 paired seeds, both seats, budgets 2 and 8): ISMCTS 21/48 (44%, Wilson 31-58%) at it=2, 23/48 (48%, 34-62%) at it=8; median wall 20 s / 78 s per game vs 1.1 s greedy; notes/2026-12-20-feat-128-ismcts-gauntlet.md (2026-12-20)
 - [ ] Step 6: Suites against the baseline; hand the SHA to the app -> target: test box
 
 ## 📚 Sources
 - App handoff 2 (2026-12-19): /Users/jp/Desktop/Dev/handoff-2026-12-12-v115/ai-audit-2026-12-19/engine-handoff-2.md, ask 1.
+
+## ⚖️ Rulings
+
+- **Ruling (2026-12-20, engine):** 2026-12-20: steps 1-5 done (ink/app 1bdeac5bc). Step 6 stays open: acceptance 6 needs the real Dogs (cluster b0612306) list from the app; rerun the harness with it, then check step 6. ISMCTS shows no strength gain over greedy at 2 and 8 iterations (see the gauntlet note).

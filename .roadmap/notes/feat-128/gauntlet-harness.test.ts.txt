@@ -1,0 +1,65 @@
+import { it } from "bun:test";
+import { chooseIsmctsMove, createLorcanaMatchTemplate } from "@tcg/lorcana-engine";
+import { PLAYER_ONE, PLAYER_TWO } from "@tcg/lorcana-engine/testing";
+import { allCards } from "./catalog-data";
+import { getLorcanaCardCatalogSync } from "./sync";
+
+// FEAT-128 gauntlet harness (scratch, not committed). Env: G_SEEDS, G_ITERS (comma list), G_PAIRS.
+const INKS = ["amber", "amethyst", "emerald", "ruby", "sapphire", "steel"];
+const POOL = (allCards as any[]).filter((c) => c.name != null && !c.missingImplementation);
+function rnd(seed: number) { let s = seed >>> 0 || 1; return () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; }
+function inPair(c: any, a: string, b: string) { const ik: string[] = c.inkType ?? []; return ik.length > 0 && ik.every((i) => i === a || i === b); }
+function uniqueByName(cards: any[]) { const m = new Map<string, any>(); for (const c of cards) { const k = c.name + "-" + (c.version ?? ""); if (!m.has(k)) m.set(k, c); } return [...m.values()]; }
+function randomDeck(r: () => number, a: string, b: string) {
+  const ids = uniqueByName(POOL.filter((c) => inPair(c, a, b))).map((c) => c.id);
+  const d: string[] = []; while (d.length < 60 && ids.length) { const [id] = ids.splice(Math.floor(r() * ids.length), 1); d.push(id!, id!, id!, id!); } return d;
+}
+const DOG = /^(Lady|Tramp|Jock|Trusty|Pongo|Perdita|Lucky|Patch|Rolly|Pluto|Bolt|Max|Percy|Dug)$/;
+function dogsDeck() {
+  // Approximation of the app's amber-emerald "Dogs" (Lady/Tramp) cluster: every implemented
+  // amber/emerald dog character (Lady and Tramp first, cheapest first), 4 copies, then the
+  // cheapest inkable amber/emerald characters to 60. Not the cluster's real list.
+  const dogs = uniqueByName(POOL.filter((c) => c.cardType === "character" && DOG.test(c.name) && inPair(c, "amber", "emerald")))
+    .sort((x, y) => Number(!/^(Lady|Tramp)$/.test(x.name)) - Number(!/^(Lady|Tramp)$/.test(y.name)) || x.cost - y.cost || String(x.id).localeCompare(String(y.id)));
+  const fill = uniqueByName(POOL.filter((c) => c.cardType === "character" && !DOG.test(c.name) && c.inkable && inPair(c, "amber", "emerald")))
+    .sort((x, y) => x.cost - y.cost || String(x.id).localeCompare(String(y.id)));
+  const d: string[] = [];
+  for (const c of [...dogs, ...fill]) { if (d.length >= 60) break; d.push(c.id, c.id, c.id, c.id); }
+  return { cards: d.slice(0, 60), names: [...dogs, ...fill].slice(0, 15).map((c) => c.name + " - " + c.version) };
+}
+type Pol = "greedy" | number;
+function play(t: any, seed: string, p1: Pol, p2: Pol) {
+  const server = t.createServer({ seed });
+  if (!server.chooseFirstPlayer(PLAYER_ONE, PLAYER_ONE).success) throw new Error("first player");
+  const pol: Record<string, Pol> = { [PLAYER_ONE]: p1, [PLAYER_TWO]: p2 };
+  let decisions = 0;
+  const t0 = performance.now();
+  const rollout = server.fastRollout({ seed, maxSteps: 800, policy: { kind: "custom", choose(ctx: any) {
+    const p = pol[ctx.actorId];
+    if (p === "greedy") { const c = server.enumerateAutomatedActionsForCurrentActor({ ordering: "strategy" }).candidates[0]; return c ?? "pass"; }
+    decisions += 1;
+    return chooseIsmctsMove(server, { iterations: p, seed: seed + "|" + ctx.actorId, candidates: ctx.candidates }).choice;
+  } } });
+  return { winner: rollout.winner ?? null, stop: rollout.stopReason, lore: rollout.lore, endTurn: rollout.endTurn, ms: Math.round(performance.now() - t0), decisions };
+}
+it("gauntlet", () => {
+  const seeds = Number(process.env.G_SEEDS ?? 2);
+  const iters = String(process.env.G_ITERS ?? "4").split(",").map(Number);
+  const r = rnd(128128);
+  const dogs = dogsDeck();
+  console.log("DOGS " + JSON.stringify(dogs.names));
+  const pairs: { name: string; a: string[]; b: string[] }[] = [];
+  const opps = [["amber", "sapphire"], ["emerald", "steel"], ["amethyst", "steel"]];
+  for (const [x, y] of opps) pairs.push({ name: "dogs-vs-" + x + "-" + y, a: dogs.cards, b: randomDeck(r, x!, y!) });
+  for (const p of (process.env.G_PAIR !== undefined ? [pairs[Number(process.env.G_PAIR)]!] : pairs.slice(0, Number(process.env.G_PAIRS ?? pairs.length)))) {
+    const t = createLorcanaMatchTemplate({ cardCatalog: getLorcanaCardCatalogSync(), decks: [{ playerId: PLAYER_ONE, cards: p.a }, { playerId: PLAYER_TWO, cards: p.b }] });
+    for (let s = 0; s < seeds; s++) {
+      const seed = "g128-" + p.name + "-" + s;
+      console.log("G " + JSON.stringify({ pair: p.name, s, it: 0, mode: "greedy-greedy", ...play(t, seed, "greedy", "greedy") }));
+      for (const it of iters) {
+        console.log("G " + JSON.stringify({ pair: p.name, s, it, mode: "ismcts-p1", ...play(t, seed, it, "greedy") }));
+        console.log("G " + JSON.stringify({ pair: p.name, s, it, mode: "ismcts-p2", ...play(t, seed, "greedy", it) }));
+      }
+    }
+  }
+}, 7200000);
