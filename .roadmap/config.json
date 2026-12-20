@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "0.5.0",
-  "nextId": 197,
+  "nextId": 198,
   "items": [
     {
       "id": 1,
@@ -1759,6 +1759,14 @@
       "type": "bug",
       "version": "0.5.0",
       "file": "plans/196-lorcana-eeyore-in-the-way-and-ursula-s-plan-encode-their-next-turn-as-until-start-of-next-turn-so-in-3-players-every.md"
+    },
+    {
+      "id": 197,
+      "slug": "lorcana-multiplayer-a-card-id-passed-to-the-chosen-opponent-prompt-is-accepted-without-progress-so-bots-loop-on-do-you",
+      "title": "Lorcana multiplayer: a card id passed to the chosen-opponent prompt is accepted without progress, so bots loop on Do You Want to Build A Snowman? until the action limit",
+      "type": "bug",
+      "version": "0.5.0",
+      "file": "plans/197-lorcana-multiplayer-a-card-id-passed-to-the-chosen-opponent-prompt-is-accepted-without-progress-so-bots-loop-on-do-you.md"
     }
   ],
   "settings": {
@@ -1766,7 +1774,7 @@
     "gitTagOnRelease": false,
     "requireAcceptance": true
   },
-  "last_seen_sha": "f8c99872f1b4dcdf80674b94ff13afccf0189146",
+  "last_seen_sha": "2c5a44a343c5f0afa5b2aa863eead8a7bd841055",
   "versionDates": {
     "0.1.1": "2026-12-12",
     "0.1.0": "2026-12-12",

@@ -3,7 +3,7 @@ id: 148
 title: Lorcana multiplayer: 3/4-seat bot fuzz in the gates, and a 3-player test for every corrected card
 type: chore
 version: 0.5.0
-status: planned
+status: active
 created: 2026-12-19
 ---
 
@@ -22,11 +22,14 @@ created: 2026-12-19
 
 ## ✅ Acceptance
 - **Passes when:** ./run.sh fuzz with 3 and 4 seats: every game ends with a winner, 0 action-limit, 0 stalls over at least 300 games each
+  > accepted: 2026-12-20 3 seats 300/300 winners, 4 seats 300/300 winners, 0 action-limit, 0 stalls
 - **Passes when:** list of corrected cards with their 3-player test files
+  > accepted: 2026-12-20 .roadmap/notes/2026-12-20-multiplayer-coverage.md
 - **Fails if:** 2-player gate changes.
 
 ## 🚶 Step-by-Step Checklist
-- [ ] Step 1: Multi-seat fuzz mode -> target: test box harness
+- [x] Step 1: Multi-seat fuzz mode -> target: test box harness
+  > evidence: ink/audit-suite 0cc8936c5 (pushed ok): FUZZ_SEATS=2|3|4 in harness/fuzz.test.ts + report.ts seats mode + run.sh; 2-player records identical 200/200 (seeds 2000-2199); first run found BUG-197 (5 action-limit games), fixed; after: fuzz-seats 300 games seats 3: winner 300, action-limit 0, stalls 0; seats 4: winner 300, action-limit 0, stalls 0 (GATE: PASS); ink/app 100beea40 (2026-12-20)
 - [ ] Step 2: Coverage list and missing tests -> target: submodules/lorcana/packages/lorcana/lorcana-cards/src/cards
 
 ## 📚 Sources
