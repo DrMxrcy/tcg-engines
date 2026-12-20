@@ -1275,12 +1275,13 @@
     "gitTagOnRelease": false,
     "requireAcceptance": true
   },
-  "last_seen_sha": "cfa09cd0d38f3384c0d37a45ab365b51ca13c70d",
+  "last_seen_sha": "650ff8bac8e7391069d05ca3ef50bc3b8d83b332",
   "versionDates": {
     "0.1.1": "2026-12-12",
     "0.1.0": "2026-12-12",
     "0.1.3": "2026-12-18",
     "0.1.2": "2026-12-18",
-    "0.2.0": "2026-12-19"
+    "0.2.0": "2026-12-19",
+    "0.3.0": "2026-12-19"
   }
 }

@@ -30,7 +30,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 - (pending) Each official card clarification in LorcanaJSON is checked against the engine; mismatches become bugs.
 - (pending) App handoff 2 ask 3. Input: the app's ranked list (pending). Per card verdict: verified / inconclusive / no model; every fix ships with a card test.
 
-## v0.3.0 — (in progress)
+## v0.3.0 — 2026-12-19
 
 ### ✨ New
 - Oswald - Unpredictable Rabbit (D23 #0, January 2027) gets an engine definition and a test.
@@ -56,7 +56,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 - Lorcana: Scar - Heartless Hunter and Kanga - Nurturing Mother may target themselves where the card says "another chosen character" (rules check)
 
 ### ⚡ Improved
-- (pending) More of the engine and card catalog is covered by automated tests.
+- More of the engine and card catalog is covered by automated tests.
 - Pins the October 2026 Hyperia City release-note rulings the engine has no test for.
 - Engine comments cite CR 2.3.0 numbering (6.7.6 active-first, 6.7.8.1 played-during-resolution).
 - Every engine card is compared with two card-data sources; text, name and stat mismatches are listed and routed.
