@@ -55,6 +55,15 @@ export const bromBonesBurlyBully: CharacterCard = {
         event: "challenge",
         on: "SELF",
         timing: "whenever",
+        defender: {
+          filters: [
+            {
+              type: "strength-comparison",
+              comparison: "less-or-equal",
+              value: 2,
+            },
+          ],
+        },
       },
       type: "triggered",
     },

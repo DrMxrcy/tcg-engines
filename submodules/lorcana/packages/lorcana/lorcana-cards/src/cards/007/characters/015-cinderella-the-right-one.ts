@@ -46,8 +46,31 @@ export const cinderellaTheRightOne: CharacterCard = {
       effect: {
         chooser: "CONTROLLER",
         effect: {
-          amount: 3,
-          type: "gain-lore",
+          type: "sequence",
+          steps: [
+            {
+              type: "put-on-bottom",
+              target: {
+                selector: "chosen",
+                count: 1,
+                owner: "you",
+                zones: ["discard"],
+                cardTypes: ["item"],
+                filters: [{ type: "has-name", name: "The Glass Slipper" }],
+              },
+            },
+            {
+              type: "for-each",
+              counter: {
+                type: "last-effect-target-count",
+              },
+              effect: {
+                type: "gain-lore",
+                amount: 3,
+                target: "CONTROLLER",
+              },
+            },
+          ],
         },
         type: "optional",
       },
