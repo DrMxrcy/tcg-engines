@@ -26,9 +26,9 @@
 
 ### [x] v0.3.0 — 100% · 25 items · shipped 2026-12-19 ([history](CHANGELOG.internal.md))
 
-### [ ] v0.4.0 — 12%
+### [ ] v0.4.0 — 18%
 - [x] **#117 Lorcana: game telemetry records lore and ink after each own turn and the turn lore reaches 20** `feature` — 100% ([plan](.roadmap/plans/117-lorcana-game-telemetry-records-lore-and-ink-after-each-own-turn-and-the-turn-lore-reaches-20.md))
-- [ ] **#118 Lorcana: game telemetry records which card removed which (banish, challenge, forced discard)** `feature` — 0% ([plan](.roadmap/plans/118-lorcana-game-telemetry-records-which-card-removed-which-banish-challenge-forced-discard.md))
+- [x] **#118 Lorcana: game telemetry records which card removed which (banish, challenge, forced discard)** `feature` — 100% ([plan](.roadmap/plans/118-lorcana-game-telemetry-records-which-card-removed-which-banish-challenge-forced-discard.md))
 - [ ] **#119 Lorcana: optional mulligan callback for headless games, and export the opening plan** `feature` — 0% ([plan](.roadmap/plans/119-lorcana-optional-mulligan-callback-for-headless-games-and-export-the-opening-plan.md))
 - [ ] **#120 Lorcana: export the bot's per-card role tags** `feature` — 0% ([plan](.roadmap/plans/120-lorcana-export-the-bot-s-per-card-role-tags.md))
 - [ ] **#121 Lorcana: check engine behavior against LorcanaJSON card clarifications** `chore` — 0% ([plan](.roadmap/plans/121-lorcana-check-engine-behavior-against-lorcanajson-card-clarifications.md))
