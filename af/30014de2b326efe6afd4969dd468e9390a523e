@@ -1,0 +1,24 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/002/characters/048-madam-mim-rival-of-merlin.test.ts
+  s_9c509ad8502305::t_6f0624a7898737 114-146
+  s_9c509ad8502305::t_fc29581a0ecb37 85
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/state/shift-stack.ts
+  s_9c509ad8502305::t_0617efb12ac74e 45
+  s_9c509ad8502305::t_836113ccef3994 356-358
+  s_9c509ad8502305::t_047e43df719f56 33-44,46-109
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "af30014de2b326efe6afd4969dd468e9390a523e",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
