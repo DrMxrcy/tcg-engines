@@ -1,0 +1,29 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/002/items/167-gumbo-pot.test.ts
+  s_9c509ad8502305::t_5960584498f30c 31-46
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/013/items/171-hanas-inkcaster.test.ts
+  s_9c509ad8502305::t_2be23c0c2b89cc 199-235
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/013/actions/033-im-never-not-by-your-side.test.ts
+  s_9c509ad8502305::t_b74b2cc3ecf874 72-117
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/remove-damage-effect.ts
+  s_9c509ad8502305::t_13773b0814673b 42-43,45,56,58-62
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/moves/abilities/activate-ability.ts
+  s_9c509ad8502305::t_00840ca7b1d9af 917
+  s_9c509ad8502305::t_4681285220a2cc 914
+  s_9c509ad8502305::t_428b9428edeb1c 918-920
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2c776612963c91baced5c36e4901c15f06c75e67",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
