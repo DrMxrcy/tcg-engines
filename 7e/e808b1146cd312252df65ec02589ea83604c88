@@ -1,0 +1,23 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/002/actions/130-teeth-and-ambitions.ts
+  s_9c509ad8502305::t_76595f04ae61f0 37-39,41-54,56,68-69
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/002/actions/130-teeth-and-ambitions.test.ts
+  s_9c509ad8502305::t_09d18285883cef 31-32
+  s_9c509ad8502305::t_f0f279dd022f86 54-95
+  s_9c509ad8502305::t_54891f874507f3 53
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7ee808b1146cd312252df65ec02589ea83604c88",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
