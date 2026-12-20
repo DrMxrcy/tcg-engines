@@ -3,6 +3,7 @@
 #   run.sh repro <pin-checkout>                         repro tests vs known-failures.json
 #   run.sh fuzz  <pin-checkout> [START] [COUNT] [SHARDS]  seeded bot games vs the fuzz baseline
 #   FUZZ_SEATS=3|4 run.sh fuzz ...                         3- or 4-seat bot games; gate: every game has a winner, no hard issue
+#   FUZZ_PRESET=pod FUZZ_SEATS=3|4 run.sh fuzz ...         same, as pod games: seeded random starting player (plan 151)
 # The pin checkout needs its pnpm install done (node_modules) and bun at $TOOLS inside the container.
 set -euo pipefail
 SUITE="$(cd "$(dirname "$0")" && pwd)"
@@ -39,6 +40,7 @@ case "$MODE" in
   fuzz)
     START="${3:-2000}"; COUNT="${4:-1200}"; SHARDS="${5:-4}"; SEATS="${FUZZ_SEATS:-2}"
     case "$SEATS" in 2) SEATS_ENV="" ;; 3|4) SEATS_ENV="FUZZ_SEATS=$SEATS " ;; *) echo "FUZZ_SEATS must be 2, 3 or 4" >&2; exit 2 ;; esac
+    case "${FUZZ_PRESET:-}" in "") ;; pod) [[ "$SEATS" != 2 ]] || { echo "FUZZ_PRESET=pod needs FUZZ_SEATS 3 or 4" >&2; exit 2; }; SEATS_ENV="${SEATS_ENV}FUZZ_PRESET=pod " ;; *) echo "FUZZ_PRESET must be pod" >&2; exit 2 ;; esac
     cp "$SUITE/harness/fuzz.test.ts" "$SIM_FILE"
     PER=$(( (COUNT + SHARDS - 1) / SHARDS ))
     pids=()
