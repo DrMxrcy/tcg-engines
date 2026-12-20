@@ -233,7 +233,7 @@ describe("Kristoff - Icy Explorer", () => {
 
       // Move first card from discard - should trigger STROKE OF LUCK
       expect(
-        testEngine.asPlayerOne().manualMoveCard(firstDiscardId, "deck:player_one" as ZoneId),
+        testEngine.asServer().manualMoveCard(firstDiscardId, "deck:player_one" as ZoneId),
       ).toBeSuccessfulCommand();
 
       // STROKE OF LUCK should have auto-resolved (drawn 1 card)
@@ -246,7 +246,7 @@ describe("Kristoff - Icy Explorer", () => {
 
       // Move second card from discard - should NOT trigger STROKE OF LUCK (once per turn)
       expect(
-        testEngine.asPlayerOne().manualMoveCard(secondDiscardId, "deck:player_one" as ZoneId),
+        testEngine.asServer().manualMoveCard(secondDiscardId, "deck:player_one" as ZoneId),
       ).toBeSuccessfulCommand();
 
       // Hand should NOT have increased again (STROKE OF LUCK already used this turn)
@@ -276,7 +276,7 @@ describe("Kristoff - Icy Explorer", () => {
       // Opponent moves player one's discard card (simulated via server)
       // During opponent's turn, STROKE OF LUCK should NOT trigger
       expect(
-        testEngine.asPlayerTwo().manualMoveCard(discardId, "deck:player_one" as ZoneId),
+        testEngine.asServer().manualMoveCard(discardId, "deck:player_one" as ZoneId),
       ).toBeSuccessfulCommand();
 
       // Hand count should not have changed (no draw triggered)
@@ -301,7 +301,7 @@ describe("Kristoff - Icy Explorer", () => {
 
     // Simulate Pull the Lever putting a card from discard on bottom of deck
     expect(
-      testEngine.asPlayerOne().manualMoveCard(discardId, "deck:player_one" as ZoneId),
+      testEngine.asServer().manualMoveCard(discardId, "deck:player_one" as ZoneId),
     ).toBeSuccessfulCommand();
 
     // STROKE OF LUCK should trigger because a card left the discard
