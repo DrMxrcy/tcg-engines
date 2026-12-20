@@ -39,17 +39,20 @@ _Full work log — every item, including internal/dev work. The curated public c
 - (pending) Lorcana multiplayer: "each opponent" effects reach every opponent, and "chosen by an opponent" prompts ask each opponent
 - (pending) Lorcana multiplayer: "chosen opponent" offers a real choice of opponent (about 34 cards)
 - (pending) Lorcana multiplayer: opponent conditions and amounts (any / each / sum), "that player" and "their next turn" with N players
-- (pending) Lorcana server adapter: N seats, forwarded match rules and N-player clocks (changes what the app imports; needs owner OK)
+- Lorcana server adapter: N seats, forwarded match rules and N-player clocks (changes what the app imports; needs owner OK)
 - (pending) Lorcana: Pod preset (Core/Infinity decks, 20 lore, 3-4 seats, random first player) and a 4-player bot gate
 
 ### 🐛 Fixed
-- (pending) Lorcana: an EACH_OPPONENT any-number discard never prompts the second opponent in a 3-player game
+- Lorcana: an EACH_OPPONENT any-number discard never prompts the second opponent in a 3-player game
 - (pending) Lorcana: the bot ignores the match lore goal (Pack Rush, multiplayer presets) and plans for 20
-- (pending) Lorcana multiplayer: an "opponents" player restriction reaches only one opponent in a 3-player game (Toulouse - Rough and Tumble)
-- (pending) Lorcana: damage redirected to Beast - Selfless Protector checks damage restrictions on different cards in challenges and effects
+- Lorcana multiplayer: an "opponents" player restriction reaches only one opponent in a 3-player game (Toulouse - Rough and Tumble)
+- Lorcana: damage redirected to Beast - Selfless Protector checks damage restrictions on different cards in challenges and effects
 - Lorcana: zonesAtTrigger is recorded when the trigger is enqueued, so a lethal Shift entrant's own this-card/trigger-source effect still finds it in the discard
 - (pending) Lorcana: scry "play" destination emits the play event without triggerCandidates, so a lethal entrant loses its own play trigger (same class as BUG-136)
 - (pending) Lorcana: filterMatchView (core/runtime/view-filter.ts, used by playerView) returns G unfiltered, including the bag, pending effects and hidden card data, for every role
+- (pending) Lorcana: characters played through a scry "play" destination skip enters-with-damage (printed, and from other cards such as Lady Tremaine - Scornful Snob HARSH CRITIQUE)
+- (pending) Lorcana: characters put into play by search-deck or return-from-discard "play" destinations skip entry damage, the lethal-damage check and the play event
+- (pending) Lorcana: concede trusts the playerId argument, so a player can concede on another player's behalf (wins a 2-player game; removes a player in 3-4 seats)
 
 ### ⚡ Improved
 - (pending) Lorcana multiplayer: 3/4-seat bot fuzz in the gates, and a 3-player test for every corrected card
