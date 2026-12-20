@@ -1261,13 +1261,15 @@ export function computeChallengeDamageResult(
     | CharacterCard
     | undefined;
 
+  // Redirected damage keeps the original target's Resist; the new target takes put counters
+  // (CR 8.8.3). Matches resolveChallengeDamage in moves/core/challenge.ts.
   const attackerToDefenderDamage =
     finalDefenderTargetDef &&
     (isCharacterCard(finalDefenderTargetDef) || isLocationCard(finalDefenderTargetDef))
       ? finalizeChallengeDamageAmount(
           ctx,
-          finalDefenderTargetId,
-          finalDefenderTargetDef,
+          defenderId,
+          defenderDef,
           defenderPreviewEvent.amount,
           attackerId,
           registry,
@@ -1279,8 +1281,8 @@ export function computeChallengeDamageResult(
     isCharacterCard(finalAttackerTargetDef)
       ? finalizeChallengeDamageAmount(
           ctx,
-          finalAttackerTargetId,
-          finalAttackerTargetDef,
+          attackerId,
+          attackerDef,
           attackerPreviewEvent.amount,
           defenderId,
           registry,
