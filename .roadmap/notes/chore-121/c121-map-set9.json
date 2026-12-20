@@ -1,0 +1,252 @@
+[
+ {
+  "set": "9",
+  "number": 2,
+  "name": "Pongo - Determined Father",
+  "clarificationIndex": 0,
+  "question": "If I have 3 copies of Pongo - Determined Father in play, how many times can I use his Twilight Bark ability per turn? A:",
+  "status": "untested",
+  "testPath": null,
+  "reason": "no multi-copy or leave-and-replay test"
+ },
+ {
+  "set": "9",
+  "number": 3,
+  "name": "Stitch - Rock Star",
+  "clarificationIndex": 0,
+  "question": "Say I have Stitch - Rock Star in play and a cost 3 character in my hand. If I use Lantern so I can pay 1 ⬡ less to play ",
+  "status": "untested",
+  "testPath": null,
+  "reason": "no Lantern + Stitch cost 3 test"
+ },
+ {
+  "set": "9",
+  "number": 14,
+  "name": "Pluto - Determined Defender",
+  "clarificationIndex": 0,
+  "question": "Can I choose not to remove any damage from Pluto - Determined Defender at the start of my turn? A: Yes. The Guard Dog ab",
+  "status": "untested",
+  "testPath": "submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/003/characters/017-pluto-determined-defender.test.ts:27",
+  "reason": "tests removing 3 of 3/5 damage only; choosing 0-2 not tested"
+ },
+ {
+  "set": "9",
+  "number": 14,
+  "name": "Pluto - Determined Defender",
+  "clarificationIndex": 1,
+  "question": "If I play Pluto - Determined Defender using his Shift ability, can I also use his Bodyguard ability to have him enter pl",
+  "status": "untested",
+  "testPath": null,
+  "reason": "no Shift + Bodyguard enter-exerted test"
+ },
+ {
+  "set": "9",
+  "number": 20,
+  "name": "Moana - Of Motunui",
+  "clarificationIndex": 0,
+  "question": "If I quest with Moana - Of Motunui and use her We Can Fix It ability, can I choose which Princess characters I ready? If",
+  "status": "untested",
+  "testPath": "submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/009/characters/020-moana-of-motunui.test.ts:46",
+  "reason": "test has one exerted Princess; all-Princess-ready rule not asserted"
+ },
+ {
+  "set": "9",
+  "number": 21,
+  "name": "Pluto - Friendly Pooch",
+  "clarificationIndex": 0,
+  "question": "Can I use Pluto - Friendly Pooch's Good Dog ability to reduce the ink I need to pay for the Shift cost of a character? A",
+  "status": "untested",
+  "testPath": null,
+  "reason": "009 test is commented out; 003 Pooch test has no Shift case"
+ },
+ {
+  "set": "9",
+  "number": 32,
+  "name": "Lantern",
+  "clarificationIndex": 0,
+  "question": "Say I have Stitch - Rock Star in play and a cost 3 character in my hand. If I use Lantern so I can pay 1 ⬡ less to play ",
+  "status": "untested",
+  "testPath": "submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/009/items/032-lantern.test.ts:7",
+  "reason": "only asserts cost reduction, not Stitch non-trigger"
+ },
+ {
+  "set": "9",
+  "number": 33,
+  "name": "Ursula's Shell Necklace",
+  "clarificationIndex": 0,
+  "question": "If I have Ursula's Shell Necklace in play and exert a cost 3 character to sing a cost 2 song, can I use the difference o",
+  "status": "untested",
+  "testPath": "submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/009/items/033-ursulas-shell-necklace.test.ts:43",
+  "reason": "tests cannot-pay case, not singing with higher-cost character"
+ },
+ {
+  "set": "9",
+  "number": 35,
+  "name": "The Queen - Wicked and Vain",
+  "clarificationIndex": 0,
+  "question": "If I have The Queen - Wicked and Vain in play and an effect makes me exert her, do I get to draw a card with her I Summo",
+  "status": "untested",
+  "testPath": "submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/moves/abilities/activate-ability.test.ts:402",
+  "reason": "only self-activation exerts; no external exert case"
+ },
+ {
+  "set": "9",
+  "number": 37,
+  "name": "Ursula - Sea Witch",
+  "clarificationIndex": 0,
+  "question": "When I use Ursula - Sea Witch's ability You're Too Late, can I choose a ready character? A: Yes. Note, however, that You",
+  "status": "tested",
+  "testPath": "submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/009/characters/037-ursula-sea-witch.test.ts:49",
+  "reason": "ready target stays ready"
+ },
+ {
+  "set": "9",
+  "number": 38,
+  "name": "Jafar - Keeper of Secrets",
+  "clarificationIndex": 0,
+  "question": "I have a Queen of Hearts - Sensing Weakness and a Jafar - Keeper of Secrets in play and 1 card in my hand. If I challeng",
+  "status": "untested",
+  "testPath": "submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/009/characters/038-jafar-keeper-of-secrets.test.ts:10",
+  "reason": "test commented out; no Queen of Hearts combo"
+ },
+ {
+  "set": "9",
+  "number": 38,
+  "name": "Jafar - Keeper of Secrets",
+  "clarificationIndex": 1,
+  "question": "I have 2 cards in my hand plus a Jafar - Keeper of Secrets in play, and my Jafar challenges Flynn Rider - Charming Rogue",
+  "status": "untested",
+  "testPath": "submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/001/characters/074-flynn-rider-charming-rogue.test.ts:37",
+  "reason": "discard asserted; no Jafar Strength after discard"
+ },
+ {
+  "set": "9",
+  "number": 43,
+  "name": "Elsa - Spirit of Winter",
+  "clarificationIndex": 0,
+  "question": "If I use Elsa - Spirit of Winter's ability Deep Freeze to exert 2 characters, can they be readied with Fan the Flames on",
+  "status": "untested",
+  "testPath": null,
+  "reason": "no Deep Freeze then Fan the Flames test"
+ },
+ {
+  "set": "9",
+  "number": 44,
+  "name": "Ursula - Voice Stealer",
+  "clarificationIndex": 0,
+  "question": "If my opponent doesn't have a ready character, can I still play a song with Ursula - Voice Stealer's Sing for Me ability",
+  "status": "untested",
+  "testPath": "submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/009/characters/044-ursula-voice-stealer.test.ts:32",
+  "reason": "no no-ready-opposing-character case"
+ },
+ {
+  "set": "9",
+  "number": 62,
+  "name": "Last-Ditch Effort",
+  "clarificationIndex": 0,
+  "question": "The only character my opponent has in play has Ward. Can I still play Last-Ditch Effort and give my character Challenger",
+  "status": "untested",
+  "testPath": "submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/009/actions/062-last-ditch-effort.test.ts:7",
+  "reason": "no Ward-only-target case"
+ },
+ {
+  "set": "9",
+  "number": 85,
+  "name": "Donald Duck - Perfect Gentleman",
+  "clarificationIndex": 0,
+  "question": "If I choose not to draw a card for Donald Duck - Perfect Gentleman's Allow Me ability, can my opponent still draw a card",
+  "status": "tested",
+  "testPath": "submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/009/characters/085-donald-duck-perfect-gentleman.test.ts:67",
+  "reason": "controller declines, opponent still draws"
+ },
+ {
+  "set": "9",
+  "number": 103,
+  "name": "LeFou - Instigator",
+  "clarificationIndex": 0,
+  "question": "If I use Elsa - Spirit of Winter's ability Deep Freeze to exert 2 characters, can they be readied with Fan the Flames on",
+  "status": "untested",
+  "testPath": null,
+  "reason": "009 LeFou test commented out; same Elsa/Fan the Flames question"
+ },
+ {
+  "set": "9",
+  "number": 117,
+  "name": "Powerline - Musical Superstar",
+  "clarificationIndex": 0,
+  "question": "During my turn, if I play Powerline - Musical Superstar after I played a song, does he still gain Rush? A: Yes. Powerlin",
+  "status": "untested",
+  "testPath": "submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/009/characters/117-powerline-musical-superstar.test.ts:19",
+  "reason": "Powerline already in play before song; reverse order not tested"
+ },
+ {
+  "set": "9",
+  "number": 120,
+  "name": "Queen of Hearts - Sensing Weakness",
+  "clarificationIndex": 0,
+  "question": "I have a Queen of Hearts - Sensing Weakness and a Jafar - Keeper of Secrets in play and 1 card in my hand. If I challeng",
+  "status": "untested",
+  "testPath": null,
+  "reason": "no Queen of Hearts + Jafar challenge damage test"
+ },
+ {
+  "set": "9",
+  "number": 130,
+  "name": "I2I",
+  "clarificationIndex": 0,
+  "question": "If I sing I2I with only 1 character and then ready that character later in the turn, can I quest with them? A: Yes. The ",
+  "status": "untested",
+  "testPath": null,
+  "reason": "only 2-singer cases tested; no single singer re-ready quest"
+ },
+ {
+  "set": "9",
+  "number": 135,
+  "name": "Dinner Bell",
+  "clarificationIndex": 0,
+  "question": "If I use Dinner Bell's You Know What Happens ability, can I choose one of my characters that doesn't have any damage? A:",
+  "status": "untested",
+  "testPath": "submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/009/items/135-dinner-bell.test.ts:7",
+  "reason": "only damaged target; no zero-damage target"
+ },
+ {
+  "set": "9",
+  "number": 143,
+  "name": "Cruella De Vil - Style Icon",
+  "clarificationIndex": 0,
+  "question": "Does Cruella De Vil - Style Icon's ability Out of Season trigger when an opponent's character with cost 2 or less is ban",
+  "status": "tested",
+  "testPath": "submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/009/characters/143-cruella-de-vil-style-icon.test.ts:113",
+  "reason": "opposing low-cost characters banished trigger inkwell"
+ },
+ {
+  "set": "9",
+  "number": 150,
+  "name": "Grand Pabbie - Oldest and Wisest",
+  "clarificationIndex": 0,
+  "question": "If I have 3 damaged characters in play, including Grand Pabbie - Oldest and Wisest, and I play a card that removes damag",
+  "status": "untested",
+  "testPath": "submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/009/characters/150-grand-pabbie-oldest-and-wisest.test.ts:19",
+  "reason": "single heal only; no simultaneous multi-character heal"
+ },
+ {
+  "set": "9",
+  "number": 160,
+  "name": "Alice - Growing Girl",
+  "clarificationIndex": 0,
+  "question": "Can I use a Dragon Gem to return Alice - Growing Girl from my discard to my hand? A: No. Even though Alice's ability Goo",
+  "status": "untested",
+  "testPath": "submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/002/items/033-dragon-gem.test.ts:39",
+  "reason": "it.todo only; Alice no-Support asserted at 009/160:34 but not Dragon Gem"
+ },
+ {
+  "set": "9",
+  "number": 172,
+  "name": "Mickey Mouse - Trumpeter",
+  "clarificationIndex": 0,
+  "question": "If I use Mickey Mouse - Trumpeter's Sound the Call ability, can I play a character using their Shift ability for free? A",
+  "status": "untested",
+  "testPath": "submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/009/characters/172-mickey-mouse-trumpeter.test.ts:39",
+  "reason": "free cost 8 played; no Shift case"
+ }
+]

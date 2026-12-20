@@ -1,0 +1,372 @@
+[
+ {
+  "set": "3",
+  "number": 2,
+  "name": "Bernard - Brand-New Agent",
+  "clarificationIndex": 0,
+  "question": "At the end of my turn I have 2 Bernard - Brand New Agents in play and both are exerted. If I use the first Bernard to re",
+  "status": "tested",
+  "testPath": "submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/003/characters/002-bernard-brand-new-agent.test.ts:42",
+  "reason": "condition checked at resolution"
+ },
+ {
+  "set": "3",
+  "number": 3,
+  "name": "Chernabog - Evildoer",
+  "clarificationIndex": 0,
+  "question": "If I have 10 character cards in my discard, can I use Perdita - Devoted Mother's ability Come Along, Children to play Ch",
+  "status": "untested",
+  "testPath": null,
+  "reason": "cost vs payment not asserted via Perdita"
+ },
+ {
+  "set": "3",
+  "number": 7,
+  "name": "Kida - Protector of Atlantis",
+  "clarificationIndex": 0,
+  "question": "During my turn I play Kida - Protector of Atlantis. During my opponent's next turn, if they play Maui - Hero to All, doe",
+  "status": "untested",
+  "testPath": null,
+  "reason": "later-played chars not asserted"
+ },
+ {
+  "set": "3",
+  "number": 8,
+  "name": "Lucky - The 15th Puppy",
+  "clarificationIndex": 0,
+  "question": "I use Lucky - The 15th Puppy's ability Good As New and reveal 2 characters with cost 2 or less. Can I choose to add only",
+  "status": "untested",
+  "testPath": null,
+  "reason": "all-or-none selection not asserted"
+ },
+ {
+  "set": "3",
+  "number": 15,
+  "name": "Perdita - Devoted Mother",
+  "clarificationIndex": 0,
+  "question": "If I use Perdita - Devoted Mother's ability Come Along, Children and play Madam Mim - Snake from my discard pile, do I s",
+  "status": "untested",
+  "testPath": null,
+  "reason": "Madam Mim play trigger not asserted"
+ },
+ {
+  "set": "3",
+  "number": 17,
+  "name": "Pluto - Determined Defender",
+  "clarificationIndex": 0,
+  "question": "Can I choose not to remove any damage from Pluto - Determined Defender at the start of my turn?\nA: Yes. Although you can",
+  "status": "untested",
+  "testPath": null,
+  "reason": "choosing 0 removal not asserted"
+ },
+ {
+  "set": "3",
+  "number": 17,
+  "name": "Pluto - Determined Defender",
+  "clarificationIndex": 1,
+  "question": "If I play Pluto - Determined Defender using his Shift ability, can I use his Bodyguard ability to have him enter play ex",
+  "status": "untested",
+  "testPath": null,
+  "reason": "bodyguard on shift enter exerted not asserted"
+ },
+ {
+  "set": "3",
+  "number": 18,
+  "name": "Pluto - Friendly Pooch",
+  "clarificationIndex": 0,
+  "question": "Can I use Pluto - Friendly Pooch's Good Dog ability to reduce the Shift cost of a character?\nA: Yes. Note that if you sh",
+  "status": "untested",
+  "testPath": null,
+  "reason": "shift cost reduction/exerted target not asserted"
+ },
+ {
+  "set": "3",
+  "number": 19,
+  "name": "Pongo - Determined Father",
+  "clarificationIndex": 0,
+  "question": "If I have 3 copies of Pongo - Determined Father in play, how many times can I use his Twilight Bark ability?\nA: 3 times.",
+  "status": "untested",
+  "testPath": null,
+  "reason": "multiple copies not asserted"
+ },
+ {
+  "set": "3",
+  "number": 34,
+  "name": "Tiana's Palace - Jazz Restaurant",
+  "clarificationIndex": 0,
+  "question": "If my only character with Bodyguard is at Tiana's Palace - Jazz Restaurant, can my opponent challenge any of my characte",
+  "status": "untested",
+  "testPath": null,
+  "reason": "bodyguard + unchallengeable not asserted"
+ },
+ {
+  "set": "3",
+  "number": 42,
+  "name": "Jafar - Striking Illusionist",
+  "clarificationIndex": 0,
+  "question": "If my Jafar - Striking Illusionist sings Friends on the Other Side, do I gain 2 lore due to his Power Beyond Measure abi",
+  "status": "untested",
+  "testPath": null,
+  "reason": "song sing exert + draw 2 not asserted"
+ },
+ {
+  "set": "3",
+  "number": 42,
+  "name": "Jafar - Striking Illusionist",
+  "clarificationIndex": 1,
+  "question": "During my turn, I exerted my Jafar - Striking Illusionist to quest with him. When I draw a card at the beginning of my n",
+  "status": "untested",
+  "testPath": null,
+  "reason": "ready at turn start before draw not asserted"
+ },
+ {
+  "set": "3",
+  "number": 44,
+  "name": "Magic Broom - Dancing Duster",
+  "clarificationIndex": 0,
+  "question": "Can I choose an exerted character for the Power Clean ability of Magic Broom - Dancing Duster?\nA: Yes. Note that the cho",
+  "status": "untested",
+  "testPath": null,
+  "reason": "exerted target not asserted"
+ },
+ {
+  "set": "3",
+  "number": 45,
+  "name": "Magic Broom - Swift Cleaner",
+  "clarificationIndex": 0,
+  "question": "What cards are shuffled back into the deck by the Clean This, Clean That ability of Magic Broom - Swift Cleaner?\nA: A Br",
+  "status": "tested",
+  "testPath": "submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/003/characters/045-magic-broom-swift-cleaner.test.ts:32",
+  "reason": "shuffles Broom cards"
+ },
+ {
+  "set": "3",
+  "number": 47,
+  "name": "Magic Carpet - Flying Rug",
+  "clarificationIndex": 0,
+  "question": "Can I use Magic Carpet - Flying Rug's Find the Way ability to move a character of mine to an opposing location?\nA: No.",
+  "status": "untested",
+  "testPath": null,
+  "reason": "opposing location not asserted"
+ },
+ {
+  "set": "3",
+  "number": 49,
+  "name": "Magica De Spell - The Midas Touch",
+  "clarificationIndex": 0,
+  "question": "I have a Lucky Dime and a Pawpsicle in play. When I quest with Magica De Spell - The Midas Touch, how much lore do I gai",
+  "status": "tested",
+  "testPath": "submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/003/characters/049-magica-de-spell-the-midas-touch.test.ts:40",
+  "reason": "lore from chosen item among multiple"
+ },
+ {
+  "set": "3",
+  "number": 51,
+  "name": "Maleficent - Mistress of All Evil",
+  "clarificationIndex": 0,
+  "question": "I have a Beast - Tragic Hero with 4 damage and a Maleficent - Mistress of All Evil in play, and my opponent only has a F",
+  "status": "untested",
+  "testPath": null,
+  "reason": "multi-draw repeated trigger not asserted"
+ },
+ {
+  "set": "3",
+  "number": 59,
+  "name": "Ursula - Sea Witch",
+  "clarificationIndex": 0,
+  "question": "When I use Ursula - Sea Witch's ability You're Too Late, can I choose a ready character?\nA: Yes. Note that Ursula's abil",
+  "status": "tested",
+  "testPath": "submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/003/characters/059-ursula-sea-witch.test.ts:50",
+  "reason": "ready target allowed"
+ },
+ {
+  "set": "3",
+  "number": 61,
+  "name": "It Calls Me",
+  "clarificationIndex": 0,
+  "question": "If my opponent has cards in their discard, do I have to shuffle at least 1 of them into their deck when I play It Calls ",
+  "status": "untested",
+  "testPath": null,
+  "reason": "choosing 0 not asserted"
+ },
+ {
+  "set": "3",
+  "number": 62,
+  "name": "Last-Ditch Effort",
+  "clarificationIndex": 0,
+  "question": "My opponent has only a Cogsworth - Grandfather Clock in play, who has Ward. Can I still play Last-Ditch Effort and give ",
+  "status": "untested",
+  "testPath": null,
+  "reason": "no eligible target still gives Challenger not asserted"
+ },
+ {
+  "set": "3",
+  "number": 64,
+  "name": "The Lamp",
+  "clarificationIndex": 0,
+  "question": "I have 2 copies of Jafar - Lamp Thief and 1 Genie - Supportive Friend in play. If I use the Good or Evil ability of The ",
+  "status": "tested",
+  "testPath": "submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/003/items/064-the-lamp.test.ts:42",
+  "reason": "both effects mandatory; multi-Jafar single draw not asserted"
+ },
+ {
+  "set": "3",
+  "number": 65,
+  "name": "The Sorcerer's Hat",
+  "clarificationIndex": 0,
+  "question": "When naming a card for the Incredible Energy ability of The Sorcerer's Hat, what information do I need to say about the ",
+  "status": "untestable",
+  "testPath": null,
+  "reason": "naming wording/UI; version name not an engine concern"
+ },
+ {
+  "set": "3",
+  "number": 73,
+  "name": "Friar Tuck - Priest of Nottingham",
+  "clarificationIndex": 0,
+  "question": "I'm playing a 2-player game and have 4 cards in my hand. My opponent has 3 cards in their hand. If I play Friar Tuck - P",
+  "status": "tested",
+  "testPath": "submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/003/characters/073-friar-tuck-priest-of-nottingham.test.ts:7",
+  "reason": "tied hand sizes both discard"
+ },
+ {
+  "set": "3",
+  "number": 82,
+  "name": "Peter Pan - Lost Boy Leader",
+  "clarificationIndex": 0,
+  "question": "I have a Peter Pan - Lost Boy Leader at The Queen's Castle - Mirror Chamber, which has 2 ◊. If I move Peter Pan to De Vi",
+  "status": "tested",
+  "testPath": "submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/003/characters/082-peter-pan-lost-boy-leader.test.ts:29",
+  "reason": "once per turn"
+ },
+ {
+  "set": "3",
+  "number": 83,
+  "name": "Prince John - Phony King",
+  "clarificationIndex": 0,
+  "question": "I have 10 lore and my opponent has 12 lore. If I quest with my Prince John - Phony King, who has 2 ◊, can I use his Coll",
+  "status": "untested",
+  "testPath": null,
+  "reason": "lore gained before comparison not asserted"
+ },
+ {
+  "set": "3",
+  "number": 91,
+  "name": "Ursula - Deceiver of All",
+  "clarificationIndex": 0,
+  "question": "When can I play the additional song using Ursula - Deceiver of All's ability What a Deal?\nA: When using the What a Deal ",
+  "status": "untested",
+  "testPath": null,
+  "reason": "immediate replay timing not asserted"
+ },
+ {
+  "set": "3",
+  "number": 91,
+  "name": "Ursula - Deceiver of All",
+  "clarificationIndex": 1,
+  "question": "The only character in play is my Ursula - Deceiver of All, who currently has 1 damage. If I have Ursula sing Let the Sto",
+  "status": "untested",
+  "testPath": null,
+  "reason": "banished singer replay not asserted"
+ },
+ {
+  "set": "3",
+  "number": 91,
+  "name": "Ursula - Deceiver of All",
+  "clarificationIndex": 2,
+  "question": "My Ursula - Deceiver of All sings The Boss is On a Roll. I choose to place 4 cards on top of my deck and 1 card on the b",
+  "status": "untested",
+  "testPath": null,
+  "reason": "bottom-most ordering not asserted"
+ },
+ {
+  "set": "3",
+  "number": 108,
+  "name": "Hydra - Deadly Serpent",
+  "clarificationIndex": 0,
+  "question": "If I use Mouse Armor's Protection ability to give my Hydra - Deadly Serpent Resist +1 and then challenge Minnie Mouse - ",
+  "status": "untested",
+  "testPath": null,
+  "reason": "Resist prevents Watch the Teeth not asserted"
+ },
+ {
+  "set": "3",
+  "number": 109,
+  "name": "Jim Hawkins - Space Traveler",
+  "clarificationIndex": 0,
+  "question": "If I play a location using Jim Hawkins - Space Traveler's ability This Is It!, can I move him to that location using his",
+  "status": "tested",
+  "testPath": "submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/003/characters/109-jim-hawkins-space-traveler.test.ts:150",
+  "reason": "move to location played by This Is It"
+ },
+ {
+  "set": "3",
+  "number": 116,
+  "name": "Moana - Born Leader",
+  "clarificationIndex": 0,
+  "question": "I have a ready Alice - Growing Girl and Moana - Born Leader at the same location. If Moana quests while Alice is ready, ",
+  "status": "untested",
+  "testPath": null,
+  "reason": "ready quester case not asserted"
+ },
+ {
+  "set": "3",
+  "number": 128,
+  "name": "Divebomb",
+  "clarificationIndex": 0,
+  "question": "I used the Support ability of one of my questing characters to increase the Strength of my Felicia - Always Hungry to 6 ",
+  "status": "untested",
+  "testPath": null,
+  "reason": "modified strength not asserted"
+ },
+ {
+  "set": "3",
+  "number": 130,
+  "name": "On Your Feet! Now!",
+  "clarificationIndex": 0,
+  "question": "If I have a character with Resist+1 in play when I play On Your Feet! Now! will that character be able to quest after I ",
+  "status": "untested",
+  "testPath": null,
+  "reason": "Resist+1 still cant-quest not asserted"
+ },
+ {
+  "set": "3",
+  "number": 143,
+  "name": "Gramma Tala - Spirit of the Ocean",
+  "clarificationIndex": 0,
+  "question": "My opponent plays Let It Go and chooses my Gramma Tala - Spirit of the Ocean to put into my inkwell. Do I gain lore from",
+  "status": "tested",
+  "testPath": "submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/003/characters/143-gramma-tala-spirit-of-the-ocean.test.ts:64",
+  "reason": "no lore when herself inked"
+ },
+ {
+  "set": "3",
+  "number": 168,
+  "name": "Belle's House - Maurice's Workshop",
+  "clarificationIndex": 0,
+  "question": "If I have 2 characters at Belle's House - Maurice's Workshop, do I pay 2 ⬡ less for items?\nA: No. No matter how many cha",
+  "status": "untested",
+  "testPath": null,
+  "reason": "multiple characters/copies not asserted"
+ },
+ {
+  "set": "3",
+  "number": 182,
+  "name": "Mickey Mouse - Trumpeter",
+  "clarificationIndex": 0,
+  "question": "If I use my Mickey Mouse Trumpeter's \"Sound the Call\" ability, can I shapeshift a character for free?\nA: Yes, you can.",
+  "status": "untested",
+  "testPath": null,
+  "reason": "shift via Sound the Call not asserted"
+ },
+ {
+  "set": "3",
+  "number": 191,
+  "name": "Sheriff of Nottingham - Corrupt Official",
+  "clarificationIndex": 0,
+  "question": "I have 7 cards in my hand and Sheriff of Nottingham - Corrupt Official in play. I play A Whole New World, which makes me",
+  "status": "untested",
+  "testPath": null,
+  "reason": "multi-card discard not asserted"
+ }
+]

@@ -1,0 +1,252 @@
+[
+ {
+  "set": "1",
+  "number": 14,
+  "name": "Moana - Of Motunui",
+  "clarificationIndex": 0,
+  "question": "If Moana - Of Motunui quests, can I choose which princesses I ready? If I had Princesses already readied or I ready them",
+  "status": "tested",
+  "testPath": "/Users/jp/Desktop/Dev/tcg-engines-work/ink-app/submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/001/characters/014-moana-of-motunui.test.ts:82",
+  "reason": "readied princesses cannot quest; line 34 readies all"
+ },
+ {
+  "set": "1",
+  "number": 23,
+  "name": "Stitch - Rock Star",
+  "clarificationIndex": 0,
+  "question": "Q: Say I have Stitch - Rock Star in play and a cost 3 character in my hand. If I use Lantern so I can pay 1 ⬡ less to pl",
+  "status": "tested",
+  "testPath": "/Users/jp/Desktop/Dev/tcg-engines-work/ink-app/submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/001/items/033-lantern.test.ts:99",
+  "reason": "Lantern test: printed cost unchanged for Stitch"
+ },
+ {
+  "set": "1",
+  "number": 33,
+  "name": "Lantern",
+  "clarificationIndex": 0,
+  "question": "Q: Say I have Stitch - Rock Star in play and a cost 3 character in my hand. If I use Lantern so I can pay 1 ⬡ less to pl",
+  "status": "tested",
+  "testPath": "/Users/jp/Desktop/Dev/tcg-engines-work/ink-app/submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/001/items/033-lantern.test.ts:99",
+  "reason": "printed cost unchanged for Stitch - Rock Star"
+ },
+ {
+  "set": "1",
+  "number": 34,
+  "name": "Ursula's Shell Necklace",
+  "clarificationIndex": 0,
+  "question": "Q: If one of my characters with a cost higher than 2 sings Be Our Guest while I have Ursula's Shell Necklace in play, ca",
+  "status": "untested",
+  "testPath": null,
+  "reason": "no test that ability ink cost is separate from song cost"
+ },
+ {
+  "set": "1",
+  "number": 35,
+  "name": "Anna - Heir to Arendelle",
+  "clarificationIndex": 0,
+  "question": "Q: Say I have an Elsa in play and I choose a ready character for Anna - Heir to Arendelle's ability Loving Heart. If tha",
+  "status": "untested",
+  "testPath": null,
+  "reason": "test checks cant-ready only, not stay-exerted after later exert"
+ },
+ {
+  "set": "1",
+  "number": 37,
+  "name": "Dr. Facilier - Agent Provocateur",
+  "clarificationIndex": 0,
+  "question": "Q. If I control Dr. Facilier - Agent Provocateur and one of my Floodborn characters who used their Shift ability to be p",
+  "status": "untested",
+  "testPath": null,
+  "reason": "no shifted-stack top-card-only test"
+ },
+ {
+  "set": "1",
+  "number": 39,
+  "name": "Dr. Facilier - Remarkable Gentleman",
+  "clarificationIndex": 0,
+  "question": "Q: If I play the action Friends on the Other Side while I have Dr. Facilier - Remarkable Gentleman in play, will I draw ",
+  "status": "untested",
+  "testPath": null,
+  "reason": "no ordering test vs Friends on the Other Side"
+ },
+ {
+  "set": "1",
+  "number": 42,
+  "name": "Elsa - Spirit of Winter",
+  "clarificationIndex": 0,
+  "question": "Q: If I use Elsa - Spirit of Winter's ability Deep Freeze to exert 2 characters, can those characters be readied with an",
+  "status": "untested",
+  "testPath": null,
+  "reason": "no Deep Freeze + ready-effect test"
+ },
+ {
+  "set": "1",
+  "number": 44,
+  "name": "Jafar - Keeper of Secrets",
+  "clarificationIndex": 0,
+  "question": "Q: I have 2 cards in my hand. My Jafar - Keeper of Secrets challenges an opposing Flynn Rider - Charming Rogue. When do ",
+  "status": "untested",
+  "testPath": null,
+  "reason": "no Jafar vs Flynn challenge damage ordering test"
+ },
+ {
+  "set": "1",
+  "number": 47,
+  "name": "Magic Broom - Bucket Brigade",
+  "clarificationIndex": 0,
+  "question": "Q: If I have 2 copies of Mickey Mouse - Wayward Sorcerer in play, will my Magic Broom - Bucket Brigade cost 1 ⬡ less or ",
+  "status": "untested",
+  "testPath": null,
+  "reason": "no 2x Mickey cost reduction test"
+ },
+ {
+  "set": "1",
+  "number": 50,
+  "name": "Marshmallow - Persistent Guardian",
+  "clarificationIndex": 0,
+  "question": "Q: Are abilities on characters that occur when they're banished in a challenge considered to happen during the challenge",
+  "status": "untested",
+  "testPath": null,
+  "reason": "no during-challenge timing test with Cheshire Cat"
+ },
+ {
+  "set": "1",
+  "number": 51,
+  "name": "Mickey Mouse - Wayward Sorcerer",
+  "clarificationIndex": 0,
+  "question": "Q: If I have 2 copies of Mickey Mouse - Wayward Sorcerer in play, will my Magic Broom - Bucket Brigade cost 1 ⬡ less or ",
+  "status": "untested",
+  "testPath": null,
+  "reason": "no 2x Mickey cost reduction test"
+ },
+ {
+  "set": "1",
+  "number": 56,
+  "name": "The Queen - Wicked and Vain",
+  "clarificationIndex": 0,
+  "question": "Q: If I use Freeze and choose to exert my opponent's The Queen - Wicked and Vain, will The Queen's exert ability I Summo",
+  "status": "untested",
+  "testPath": null,
+  "reason": "no test of forced exert not triggering draw"
+ },
+ {
+  "set": "1",
+  "number": 58,
+  "name": "Tinker Bell - Peter Pan's Ally",
+  "clarificationIndex": 0,
+  "question": "Challenger is additive, meaning you add up all numerical instances of it for a combined +N ¤ gain. Example: If you have ",
+  "status": "untested",
+  "testPath": null,
+  "reason": "no two-Tinker Bell additive Challenger test"
+ },
+ {
+  "set": "1",
+  "number": 63,
+  "name": "Freeze",
+  "clarificationIndex": 0,
+  "question": "Q: If I use Freeze and choose to exert my opponent's The Queen - Wicked and Vain, will The Queen's exert ability I Summo",
+  "status": "untested",
+  "testPath": null,
+  "reason": "Freeze test only exerts target"
+ },
+ {
+  "set": "1",
+  "number": 71,
+  "name": "Cheshire Cat - Not All There",
+  "clarificationIndex": 0,
+  "question": "Q: Are abilities on characters that occur when they're banished in a challenge considered to happen during the challenge",
+  "status": "untested",
+  "testPath": null,
+  "reason": "no Marshmallow-challenges-Cheshire test"
+ },
+ {
+  "set": "1",
+  "number": 74,
+  "name": "Flynn Rider - Charming Rogue",
+  "clarificationIndex": 0,
+  "question": "Q: I have 2 cards in my hand. My Jafar - Keeper of Secrets challenges an opposing Flynn Rider - Charming Rogue. When do ",
+  "status": "untested",
+  "testPath": null,
+  "reason": "no discard-before-damage ordering test"
+ },
+ {
+  "set": "1",
+  "number": 131,
+  "name": "Fan the Flames",
+  "clarificationIndex": 0,
+  "question": "Q: If I use Elsa - Spirit of Winter's ability Deep Freeze to exert 2 characters, can those characters be readied with an",
+  "status": "untested",
+  "testPath": null,
+  "reason": "Fan the Flames test has no Deep Freeze interaction"
+ },
+ {
+  "set": "1",
+  "number": 142,
+  "name": "Belle - Strange but Special",
+  "clarificationIndex": 0,
+  "question": "Q: When I use Belle - Strange but Special's Read a Book ability, can I place any card into my inkwell or does it need to",
+  "status": "untested",
+  "testPath": null,
+  "reason": "no test that non-inkwell card cannot be inked via Belle"
+ },
+ {
+  "set": "1",
+  "number": 146,
+  "name": "Gramma Tala - Storyteller",
+  "clarificationIndex": 0,
+  "question": "Q. When more than one effect happens at the same time, what order do they resolve in? A. If multiple effects of yours ha",
+  "status": "untested",
+  "testPath": null,
+  "reason": "no simultaneous-effect ordering choice test"
+ },
+ {
+  "set": "1",
+  "number": 154,
+  "name": "Mickey Mouse - Detective",
+  "clarificationIndex": 0,
+  "question": "Q: If a card from the top of the deck is put into my inkwell by an effect like Mickey Mouse - Detective's ability Got a ",
+  "status": "untestable",
+  "testPath": null,
+  "reason": "hidden-information visibility (looking at card), not engine behavior"
+ },
+ {
+  "set": "1",
+  "number": 161,
+  "name": "Develop Your Brain",
+  "clarificationIndex": 0,
+  "question": "Q: What happens if a card tells me to perform an action and I can't do everything it tells me to do? A: If a card says t",
+  "status": "untested",
+  "testPath": null,
+  "reason": "no one-card-left deck test"
+ },
+ {
+  "set": "1",
+  "number": 168,
+  "name": "Fishbone Quill",
+  "clarificationIndex": 0,
+  "question": "Q: If I use the ability of Fishbone Quill to put a card from my hand into my inkwell, should I show my opponent the card",
+  "status": "untestable",
+  "testPath": null,
+  "reason": "showing card to opponents; hidden-info/UI disclosure"
+ },
+ {
+  "set": "1",
+  "number": 190,
+  "name": "Simba - Rightful Heir",
+  "clarificationIndex": 0,
+  "question": "Q: If I banish a shifted Floodborn card in a challenge while I have a card that lets me gain 1 lore when I banish a char",
+  "status": "untested",
+  "testPath": null,
+  "reason": "no shifted-stack banish lore test"
+ },
+ {
+  "set": "1",
+  "number": 195,
+  "name": "A Whole New World",
+  "clarificationIndex": 0,
+  "question": "Q: What happens if someone plays A Whole New World when all players have fewer than 7 cards left in their deck? A: The a",
+  "status": "untested",
+  "testPath": null,
+  "reason": "no both-players-low-deck active-player-loses test"
+ }
+]
