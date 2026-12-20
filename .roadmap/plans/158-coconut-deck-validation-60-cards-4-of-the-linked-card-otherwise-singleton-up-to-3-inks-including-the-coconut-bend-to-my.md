@@ -1,0 +1,32 @@
+---
+id: 158
+title: Coconut deck validation: 60+ cards, 4 of the linked card, otherwise singleton, up to 3 inks including the Coconut, Bend to My Will banned
+type: feature
+version: 0.6.0
+status: planned
+created: 2026-12-19
+---
+
+# Plan 158: Coconut deck validation: 60+ cards, 4 of the linked card, otherwise singleton, up to 3 inks including the Coconut, Bend to My Will banned
+> Type: feature · Target: v0.6.0
+
+## 🎯 Target Scope & Boundaries
+- **Core objective:** A Coconut format in deck validation: at least 60 cards, up to 4 copies of the Coconut's linked card (e.g. Pawpsicle, Black Cauldron), every other card singleton, up to 3 inks counting the Coconut's, all sets legal, Bend to My Will banned.
+- **Out of scope:** none
+
+## 🏗️ Architectural Blueprint
+- **Files to create:** tests
+- **Files to modify:** submodules/lorcana/packages/lorcana/lorcana-types/src/decks/validate-deck.ts.
+- **Schema/interface changes:** new format id (additive).
+- **Downstream impact:** app deck builder can validate Coconut decks.
+
+## ✅ Acceptance
+- **Passes when:** valid and invalid deck tests per rule
+- **Fails if:** other formats change.
+
+## 🚶 Step-by-Step Checklist
+- [ ] Step 1: Tests -> target: submodules/lorcana/packages/lorcana/lorcana-types/src/decks
+- [ ] Step 2: Format -> target: submodules/lorcana/packages/lorcana/lorcana-types/src/decks
+
+## 📚 Sources
+- Research: .roadmap/notes/coconut-2026-12-19/ (official CR 2.3.0, staff Discord rulings, community findings, card audit, probes); CHORE-126 cross-check note.
