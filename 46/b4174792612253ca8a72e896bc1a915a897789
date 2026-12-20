@@ -1,0 +1,29 @@
+.roadmap/plans/117-lorcana-game-telemetry-records-lore-and-ink-after-each-own-turn-and-the-turn-lore-reaches-20.md
+  s_9c509ad8502305::t_8b9bbdc2ccdd24 26,28
+  s_9c509ad8502305::t_bf29a9e6ca079f 32
+  s_9c509ad8502305::t_91aea033b9ac34 6,40-41
+  s_9c509ad8502305::t_3bbc397cfed391 24
+  s_9c509ad8502305::t_88074ec38b61f7 30
+  s_9c509ad8502305::t_badc11f5509aab 38-39
+  s_9c509ad8502305::t_d5c5e10001f8c0 36-37
+ROADMAP.md
+  s_9c509ad8502305::t_91aea033b9ac34 29-30
+CHANGELOG.internal.md
+  s_9c509ad8502305::t_91aea033b9ac34 45
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "46b4174792612253ca8a72e896bc1a915a897789",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
