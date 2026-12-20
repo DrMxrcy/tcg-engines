@@ -122,13 +122,15 @@ export type LoreWinTurnOrder = {
  * if no player has won yet.
  */
 export function checkLoreWinCondition(
-  G: Pick<LorcanaG, "lore" | "loreToWin" | "matchRules">,
+  G: Pick<LorcanaG, "lore" | "loreToWin" | "matchRules" | "removedPlayers">,
   turnOrder: LoreWinTurnOrder = {},
 ): { winner: PlayerId; loreToWin: number } | undefined {
   const baseLoreToWin = G.matchRules?.loreToWin ?? DEFAULT_LORE_TO_WIN;
   for (const playerId of playersInTurnOrder(G, turnOrder)) {
     const lore = G.lore[playerId];
     if (lore === undefined) continue;
+    // CR 9.2.3: a player who left the game can no longer win it.
+    if (G.removedPlayers?.includes(playerId)) continue;
     const loreToWin = G.loreToWin?.[playerId] ?? baseLoreToWin;
     if (lore >= loreToWin) {
       return { winner: playerId, loreToWin };

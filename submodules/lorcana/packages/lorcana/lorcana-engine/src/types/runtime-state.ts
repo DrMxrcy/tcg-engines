@@ -674,6 +674,13 @@ export interface LorcanaG {
   /** Pass-turn pipeline continuation when delayed triggers suspend mid-transition */
   pendingTurnTransition?: PendingTurnTransitionState;
 
+  /**
+   * Players who left a multiplayer game (CR 9.2.3), in the order they left.
+   * Absent until a player leaves a game that goes on; a two-player game ends
+   * instead (CR 1.8.1.3), so it never has this field.
+   */
+  removedPlayers?: PlayerId[];
+
   /** Completed turns per player (persistent across turns) */
   turnsCompletedByPlayer: Record<PlayerId, number>;
 

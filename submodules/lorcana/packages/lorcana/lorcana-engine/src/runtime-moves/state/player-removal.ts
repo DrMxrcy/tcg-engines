@@ -1,0 +1,99 @@
+// .agents/skills/lorcana-rules/references/disney-lorcana-comprehensive-rules/Disney-Lorcana-Comprehensive-Rules.md
+// CR 9.2.3: a player who loses a multiplayer game leaves it immediately. All of
+// their cards and effects are removed from the game, including triggered
+// abilities they added to the bag that haven't resolved; generated static
+// effects with a stated duration continue until that duration is finished.
+// CR 1.8.1.3: the last player remaining in a multiplayer game wins.
+// CR 2.3.3.4: a player who concedes loses the game.
+
+import type { MoveExecutionContext, PlayerId } from "#core";
+import { cleanupDanglingTargetEffects } from "../effects/continuous-effects";
+import { invalidateStaticEffects } from "../rules/static-effects-invalidation";
+
+type PlayerRemovalContext = Pick<
+  MoveExecutionContext,
+  "G" | "playerId" | "query" | "framework" | "cards"
+>;
+
+type PlayersInGameState = {
+  readonly lore: Readonly<Record<PlayerId, number>>;
+  readonly removedPlayers?: readonly PlayerId[];
+};
+
+/** Zones whose cards leave the game with their owner (CR 9.2.3). */
+const REMOVED_PLAYER_ZONES = ["play", "inkwell", "hand", "discard", "deck"] as const;
+
+/** True when the player has left the game (CR 9.2.3). */
+export function isPlayerRemovedFromGame(
+  G: { readonly removedPlayers?: readonly PlayerId[] },
+  playerId: PlayerId,
+): boolean {
+  return G.removedPlayers?.includes(playerId) ?? false;
+}
+
+/** Players still in the game, in seat order. */
+export function getPlayersInGame(G: PlayersInGameState): PlayerId[] {
+  const players = Object.keys(G.lore) as PlayerId[];
+  const removed = G.removedPlayers;
+  return removed?.length ? players.filter((playerId) => !removed.includes(playerId)) : players;
+}
+
+/** Players who would remain in the game if `playerId` left it, in seat order. */
+export function getPlayersRemainingAfter(G: PlayersInGameState, playerId: PlayerId): PlayerId[] {
+  return getPlayersInGame(G).filter((candidate) => candidate !== playerId);
+}
+
+/**
+ * Remove a player who lost from a game that goes on (CR 9.2.3). Callers end the
+ * game instead when this would leave a single player (CR 1.8.1.3), so a
+ * two-player game never reaches here.
+ *
+ * Their cards go to their limbo zone (out of the game, hidden from projections),
+ * their unresolved bag entries, delayed triggers and pending choices are
+ * dropped, and modifiers placed on their cards end. Effects they generated on
+ * other players' cards or on players keep their stated duration. Passing the
+ * turn when the removed player was the active player is up to the caller.
+ */
+export function removePlayerFromGame(ctx: PlayerRemovalContext, playerId: PlayerId): void {
+  const G = ctx.G;
+  G.removedPlayers = [...(G.removedPlayers ?? []), playerId];
+
+  for (const zone of REMOVED_PLAYER_ZONES) {
+    const cards = [...ctx.framework.zones.getCards({ zone, playerId })];
+    if (cards.length > 0) {
+      ctx.framework.zones.moveCards(cards, { zone: "limbo", playerId });
+    }
+  }
+
+  const triggered = G.triggeredAbilities;
+  triggered.bag.items = triggered.bag.items.filter((entry) => entry.controllerId !== playerId);
+  if (triggered.bag.lastResolvedPlayerId === playerId) {
+    triggered.bag.lastResolvedPlayerId = undefined;
+  }
+  triggered.registrations = triggered.registrations.filter(
+    (registration) => registration.controllerId !== playerId,
+  );
+
+  G.pendingEffects = G.pendingEffects.filter(
+    (effect) => effect.controllerId !== playerId && effect.chooserId !== playerId,
+  );
+  const priority = ctx.framework.state.priority as {
+    holder?: string;
+    pendingChoice?: { type: string; playerID: string; requestID: string };
+  };
+  const pendingChoice = priority.pendingChoice;
+  if (
+    pendingChoice &&
+    (pendingChoice.playerID === playerId ||
+      (pendingChoice.type === "action-effect" &&
+        !G.pendingEffects.some((effect) => effect.id === pendingChoice.requestID)))
+  ) {
+    const next = G.pendingEffects[0];
+    priority.pendingChoice = next
+      ? { type: "action-effect", playerID: next.chooserId, requestID: next.id }
+      : undefined;
+  }
+
+  cleanupDanglingTargetEffects(ctx);
+  invalidateStaticEffects(ctx);
+}

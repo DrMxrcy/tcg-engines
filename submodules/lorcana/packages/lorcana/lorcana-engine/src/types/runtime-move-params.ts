@@ -150,7 +150,8 @@ export interface LorcanaRuntimeMoveParams {
   concede: { playerId: PlayerId };
 
   // ===== Server-Only Moves =====
-  forfeitGame: { winnerId: PlayerId; reason: string };
+  /** `loserId`: only that player loses (multiplayer: they leave, CR 9.2.3). */
+  forfeitGame: { winnerId: PlayerId; reason: string; loserId?: PlayerId };
 
   // ===== Debug/Manual Moves =====
   manualMoveCard: {

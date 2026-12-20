@@ -58,6 +58,7 @@ import { detachTemporaryShiftTopCard } from "../../state/shift-stack";
 import { resolveTurnOwnerId } from "../../../core/runtime/turn-owner";
 import { sweepLethalDamageInPlay } from "../../state/lethal-damage-sweep";
 import { checkDeckEmptyForPlayer, checkLoreWinCondition } from "../../state/game-state-check";
+import { getPlayersRemainingAfter, removePlayerFromGame } from "../../state/player-removal";
 import { gainLore, isCardInPlayZone } from "../../../operations";
 import {
   createPendingActionEffect,
@@ -476,10 +477,6 @@ function gainLoreFromLocations(ctx: PassTurnExecutionContext, playerId: PlayerId
   gainLore(ctx, playerId, loreGain);
 }
 
-function getOpponents(ctx: PassTurnExecutionContext, playerId: PlayerId): PlayerId[] {
-  return (Object.keys(ctx.G.lore) as PlayerId[]).filter((candidate) => candidate !== playerId);
-}
-
 export function advanceTurnToNextPlayer(ctx: PassTurnExecutionContext): AdvanceTurnResult {
   const players = Object.keys(ctx.G.lore) as PlayerId[];
   // Use pendingTurnTransition.previousPlayer when available — finalizeResolutionBoundary
@@ -489,8 +486,18 @@ export function advanceTurnToNextPlayer(ctx: PassTurnExecutionContext): AdvanceT
   const previousPlayer = (ctx.G.pendingTurnTransition?.previousPlayer ??
     resolveTurnOwnerId(ctx.framework.state, ctx.G)) as PlayerId;
   const currentIndex = players.indexOf(previousPlayer as PlayerId);
-  const nextIndex = (currentIndex + 1) % players.length;
-  const nextPlayer = players[nextIndex];
+  // CR 9.2.3: play skips the seats of players who left the game. Each skipped
+  // seat still uses its turn number, so durations counted in turns ("until the
+  // start of your next turn") end when that player's turn would have begun.
+  const removedPlayers = ctx.G.removedPlayers;
+  let seatsAdvanced = 1;
+  while (
+    removedPlayers?.includes(players[(currentIndex + seatsAdvanced) % players.length]!) &&
+    seatsAdvanced < players.length
+  ) {
+    seatsAdvanced += 1;
+  }
+  const nextPlayer = players[(currentIndex + seatsAdvanced) % players.length]!;
 
   // Update turn and priority
   ctx.framework.status.patch({ turnOwnerId: nextPlayer });
@@ -499,7 +506,10 @@ export function advanceTurnToNextPlayer(ctx: PassTurnExecutionContext): AdvanceT
   // bump it here or the previous player's turn-conditional keywords will bleed into the next turn.
   invalidateStaticEffects(ctx);
   ctx.framework.priority.setHolder(nextPlayer);
-  const turnNumber = ctx.framework.status.incrementTurn();
+  const turnNumber =
+    seatsAdvanced > 1
+      ? ctx.framework.status.incrementTurn(seatsAdvanced)
+      : ctx.framework.status.incrementTurn();
 
   // Reset phase to beginning
   ctx.framework.status.setPhase("beginning");
@@ -655,12 +665,18 @@ export function continuePendingTurnTransition(ctx: PassTurnExecutionContext): vo
           refillDeckFromDiscard(ctx, transitionState.previousPlayer);
         } else if (checkDeckEmptyForPlayer(ctx, transitionState.previousPlayer)) {
           const losingPlayer = transitionState.previousPlayer;
-          ctx.G.pendingTurnTransition = undefined;
-          ctx.framework.events.endGame({
-            winner: getOpponents(ctx, losingPlayer)[0],
-            reason: `${losingPlayer} ended their turn with no cards in their deck`,
-          });
-          return;
+          const remainingPlayers = getPlayersRemainingAfter(ctx.G, losingPlayer);
+          // CR 1.8.1.3: the last player remaining wins (always so with two players).
+          if (remainingPlayers.length <= 1) {
+            ctx.G.pendingTurnTransition = undefined;
+            ctx.framework.events.endGame({
+              winner: remainingPlayers[0],
+              reason: `${losingPlayer} ended their turn with no cards in their deck`,
+            });
+            return;
+          }
+          // CR 9.2.3: in a multiplayer game they leave, and play passes on.
+          removePlayerFromGame(ctx, losingPlayer);
         }
 
         transitionState = createPendingTurnTransitionState(

@@ -344,12 +344,24 @@ export class LorcanaServer extends LorcanaEngineBase {
 
   /**
    * End the game in favour of `winnerId` with a server-issued reason.
+   * With `options.loserId` only that player loses (e.g. on time): in a
+   * multiplayer game they leave and the game goes on until one player remains
+   * (CR 9.2.3, 1.8.1.3); with two players this is the same as ending the game.
    *
    * Uses `actorRole = "judge"` so the serverOnly forfeitGame move is accepted.
    * Callers must persist the resulting state via the normal commitMoveState path.
    */
-  forfeitGame(winnerId: PlayerId, reason: string): import("#core").CommandResult {
-    const input: LorcanaRuntimeMoveInputs["forfeitGame"] = { args: { winnerId, reason } };
+  forfeitGame(
+    winnerId: PlayerId,
+    reason: string,
+    options: { loserId?: PlayerId } = {},
+  ): import("#core").CommandResult {
+    const input: LorcanaRuntimeMoveInputs["forfeitGame"] = {
+      args:
+        options.loserId === undefined
+          ? { winnerId, reason }
+          : { winnerId, reason, loserId: options.loserId },
+    };
     const runtime = this.engine.getRuntime();
     const { gameEvents: previousGameEventCount, moveLogs: previousLogCount } =
       this.#publishedCounts(runtime);
