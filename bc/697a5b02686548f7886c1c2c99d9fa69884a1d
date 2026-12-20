@@ -1,0 +1,86 @@
+ROADMAP.md
+  s_9c509ad8502305::t_6ffce94b225104 61
+  s_9c509ad8502305::t_1dfe4e862e38f2 47
+  s_9c509ad8502305::t_af01d01c3a31b4 50
+  s_9c509ad8502305::t_2242a4a9154574 29,59
+  s_9c509ad8502305::t_eea49b40359fdb 54-55
+.roadmap/config.json
+  s_9c509ad8502305::t_6ffce94b225104 4,1586-1593
+  s_9c509ad8502305::t_7cc0e27961cf0a 1601
+CHANGELOG.internal.md
+  s_9c509ad8502305::t_1dfe4e862e38f2 61
+  s_9c509ad8502305::t_6ffce94b225104 75
+  s_9c509ad8502305::t_1099eaa6326d91 68-69,73
+.roadmap/plans/165-lorcana-king-louie-jungle-vip-triggers-for-itself-when-banished-in-the-same-challenge-set2-012-ruling.md
+  s_9c509ad8502305::t_c3342c69591ee1 16
+  s_9c509ad8502305::t_5646d660beec9b 20
+  s_9c509ad8502305::t_2ddda16520456f 27
+  s_9c509ad8502305::t_feda44272bcb0f 19
+  s_9c509ad8502305::t_3622deb3bd6f10 15
+  s_9c509ad8502305::t_3d55f1ec650e1e 30-31,34
+.roadmap/plans/170-lorcana-sheriff-of-nottingham-corrupt-official-triggers-once-for-several-simultaneous-discards-set3-191-ruling.md
+  s_9c509ad8502305::t_8c0193adea9a46 15
+  s_9c509ad8502305::t_4b8e2570c82d4a 20
+  s_9c509ad8502305::t_efc3573b17761a 32-33
+  s_9c509ad8502305::t_48a0a05b120ad7 27
+  s_9c509ad8502305::t_3d0dd14bc2d3cb 19
+  s_9c509ad8502305::t_d3ea34f7c1c115 16
+  s_9c509ad8502305::t_fd31ae97448ae9 6,30-31,34-35
+.roadmap/plans/174-lorcana-rapunzel-flynn-rider-unlikely-pair-fresh-start-triggers-once-for-several-character-cards-discarded-at-the-same.md
+  s_9c509ad8502305::t_c8f63959741918 15
+  s_9c509ad8502305::t_e2c6ae1d4aedac 32-33
+  s_9c509ad8502305::t_0c4b5771dd2892 16
+  s_9c509ad8502305::t_eea24c6189b7f5 20
+  s_9c509ad8502305::t_8e99623d05dbe8 19
+  s_9c509ad8502305::t_8e997a772e7d84 27
+  s_9c509ad8502305::t_2242a4a9154574 6,34-35
+  s_9c509ad8502305::t_eb293effae741c 30-31
+.roadmap/plans/137-lorcana-under-the-sea-in-any-order-never-lets-the-card-s-owner-order-the-cards-put-on-the-bottom-cr-7-2-3.md
+  s_9c509ad8502305::t_6ffce94b225104 9
+  s_9c509ad8502305::t_a033fc4c17b96f 34
+  s_9c509ad8502305::t_8cad95165c35b9 39
+  s_9c509ad8502305::t_79105d4eb3d289 36
+.roadmap/plans/161-lorcana-metamorphosis-can-shift-anna-soothing-sister-from-the-discard-even-when-no-card-left-a-discard-this-turn-her.md
+  s_9c509ad8502305::t_c755ede35f1b5b 20
+  s_9c509ad8502305::t_7cc0e27961cf0a 30-31
+  s_9c509ad8502305::t_c6517046bdad7f 32-33
+  s_9c509ad8502305::t_1dfe4e862e38f2 6,34-35
+  s_9c509ad8502305::t_ee824741dfbce5 19
+  s_9c509ad8502305::t_a09600b2c572f9 15
+  s_9c509ad8502305::t_0cbcd02db1e9da 27
+  s_9c509ad8502305::t_c1e75003878851 16
+.roadmap/plans/169-lorcana-lucky-the-15th-puppy-lets-the-player-keep-fewer-revealed-cost-2-or-less-characters-than-the-card-requires-set3.md
+  s_9c509ad8502305::t_8f072a0bd7d8c5 19
+  s_9c509ad8502305::t_7fe8e043105d5c 16
+  s_9c509ad8502305::t_9192ef8fc06a3d 20
+  s_9c509ad8502305::t_3c557bb1353cfe 15
+  s_9c509ad8502305::t_de11265f0e92f0 27
+  s_9c509ad8502305::t_af01d01c3a31b4 30-31
+  s_6f7bd06b52aab6::t_b26ed6096ae6bd 6,32-35
+.roadmap/plans/176-lorcana-the-caster-can-skip-the-owner-s-ordering-prompt-for-under-the-sea-by-passing-a-full-ordering-when-playing-the.md
+  s_9c509ad8502305::t_6ffce94b225104 1-31
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "bc697a5b02686548f7886c1c2c99d9fa69884a1d",
+  "prompts": {},
+  "sessions": {
+    "s_6f7bd06b52aab6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "69acb8af-7ab9-4e97-9216-c6ab9679ed6f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    },
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
