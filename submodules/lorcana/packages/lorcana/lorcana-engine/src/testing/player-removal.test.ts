@@ -103,6 +103,36 @@ const deal = createMockAction({
   ],
 });
 
+// Each opponent must choose: draw a card or lose 1 lore; then the controller
+// gains 3 lore. A mandatory choice the leaving player was making is skipped.
+const ultimatum = createMockAction({
+  id: "removal-ultimatum",
+  name: "Ultimatum",
+  cost: 0,
+  abilities: [
+    {
+      type: "action",
+      effect: {
+        type: "sequence",
+        steps: [
+          {
+            type: "for-each-opponent",
+            effect: {
+              type: "choice",
+              chooser: "OPPONENT",
+              options: [
+                { type: "draw", amount: 1, target: "OPPONENT" },
+                { type: "lose-lore", amount: 1, target: "OPPONENT" },
+              ],
+            },
+          },
+          { type: "gain-lore", amount: 3, target: "CONTROLLER" },
+        ],
+      },
+    },
+  ],
+});
+
 const selfDrawWatcher = createMockCharacter({
   id: "removal-self-draw-watcher",
   name: "Self Draw Watcher",
@@ -267,6 +297,24 @@ describe("CR 9.2.3: what a leaving player takes with them, and what stays", () =
     expect(g.getInkDrops(PLAYER_ONE)).toBe(2);
     expect(g.getLore(PLAYER_ONE)).toBe(3);
     expect(g.getCardInstanceIdsInZone("hand", third)).toHaveLength(1);
+  });
+
+  it("a mandatory choice the leaving player was making for another player's effect is skipped", () => {
+    const g = LorcanaMultiplayerTestEngine.createWithFixture(
+      { hand: [ultimatum], deck: 6 },
+      { hand: [filler], deck: 6 },
+      { additionalPlayers: { [third]: { hand: [filler], deck: 6 } } },
+    );
+    expect(g.asPlayerOne().playCard(ultimatum)).toBeSuccessfulCommand();
+    expect(g.asPlayerTwo().getPendingEffects()).toHaveLength(1);
+
+    expect(g.asPlayerTwo().concede(PLAYER_TWO)).toBeSuccessfulCommand();
+    // Player one's effect goes on: player three still chooses, then player one gains 3.
+    expect(g.asLorcanaPlayer(third).getPendingEffects()).toHaveLength(1);
+    expect(g.asLorcanaPlayer(third).resolveNextPending({ choiceIndex: 0 })).toBeSuccessfulCommand();
+    expect(g.asPlayerOne().getPendingEffects()).toHaveLength(0);
+    expect(g.getCardInstanceIdsInZone("hand", third)).toHaveLength(2);
+    expect(g.getLore(PLAYER_ONE)).toBe(3);
   });
 
   it("conceding on your own turn still runs the End-of-Turn Phase for the other players", () => {
