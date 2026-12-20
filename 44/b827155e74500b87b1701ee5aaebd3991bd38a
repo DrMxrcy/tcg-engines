@@ -1,0 +1,20 @@
+.roadmap/config.json
+  h_d6b80c4f15405d 1278,1284-1285
+.roadmap/plans/075-test-the-engine-paths-the-app-depends-on-that-no-suite-runs-save-restore-2-replay-5-view-filter-0-and-the-678-card.md
+  h_d6b80c4f15405d 6,28,36-37
+CHANGELOG.internal.md
+  h_d6b80c4f15405d 33,59
+ROADMAP.md
+  h_d6b80c4f15405d 26,28
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "44b827155e74500b87b1701ee5aaebd3991bd38a",
+  "prompts": {},
+  "humans": {
+    "h_d6b80c4f15405d": {
+      "author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
