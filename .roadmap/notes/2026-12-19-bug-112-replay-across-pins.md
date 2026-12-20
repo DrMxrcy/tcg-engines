@@ -10,7 +10,7 @@ Engine-side finding for the illumineer.ink app. Read-only investigation of /User
 - Safe: the replay viewer applies stored patches (`replay-steps.ts:24-31`); reopening a finished game (`finished-join.ts:318`) has an empty tail when a game-over checkpoint exists (unverified for forfeit/timeout endings).
 
 ## Engine evidence
-Test `lorcana-engine/src/testing/each-player-replay-compat.test.ts` (branch `fix/lorcana-each-player-replay-compat`, also on ink/app): a move log recorded on upstream 6de59de1c with EACH_PLAYER return-random-from-inkwell and shuffle-into-deck replays identically when player one is active, but when player two is active every move is accepted and hands, inkwells and decks silently diverge. The old order cannot come back (CR 6.7.5 active-player-first is the rule), so the engine will not version this.
+Test `lorcana-engine/src/testing/each-player-replay-compat.test.ts` (branch `fix/lorcana-each-player-replay-compat`, also on ink/app): a move log recorded on upstream 6de59de1c with EACH_PLAYER return-random-from-inkwell and shuffle-into-deck replays identically when player one is active, but when player two is active every move is accepted and hands, inkwells and decks silently diverge. The old order cannot come back (CR 6.7.6 active-player-first is the rule), so the engine will not version this.
 
 ## Suggested app follow-up (the app's call)
 Stamp the engine pin (ink/app SHA) on each checkpoint and treat a tail replay under a different pin like the existing `cards-changed` refusal, at least for retry and counterfactual; optionally write a fresh checkpoint before shutdown so restarts replay nothing.

@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "0.3.0",
-  "nextId": 142,
+  "nextId": 144,
   "items": [
     {
       "id": 1,
@@ -1268,6 +1268,22 @@
       "type": "bug",
       "version": "0.4.0",
       "file": "plans/141-lorcana-vine-pod-accepts-a-different-name-card-for-its-same-name-choice-and-silently-does-nothing-resolve-returns.md"
+    },
+    {
+      "id": 142,
+      "slug": "lorcana-an-any-number-discard-where-the-actor-is-also-the-chooser-may-skip-the-controller-s-own-prompt-when-played-with",
+      "title": "Lorcana: an any-number discard where the actor is also the chooser may skip the controller's own prompt when played with targets: [] (targetSelectionResolved still counts as an answer)",
+      "type": "bug",
+      "version": "0.4.0",
+      "file": "plans/142-lorcana-an-any-number-discard-where-the-actor-is-also-the-chooser-may-skip-the-controller-s-own-prompt-when-played-with.md"
+    },
+    {
+      "id": 143,
+      "slug": "lorcana-spanish-text-of-scar-heartless-hunter-and-kanga-nurturing-mother-still-has-the-old-wording-five-alert-cards",
+      "title": "Lorcana: Spanish text of Scar - Heartless Hunter and Kanga - Nurturing Mother still has the old wording; five Alert cards keep missingTests: true",
+      "type": "bug",
+      "version": "0.4.0",
+      "file": "plans/143-lorcana-spanish-text-of-scar-heartless-hunter-and-kanga-nurturing-mother-still-has-the-old-wording-five-alert-cards.md"
     }
   ],
   "settings": {
