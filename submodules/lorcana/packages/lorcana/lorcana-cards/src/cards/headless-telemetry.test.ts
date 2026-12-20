@@ -117,11 +117,22 @@ function referenceTelemetry(
         stalls: 0,
         inkedThisTurn: false,
         turn4Lore: undefined as number | undefined,
+        lorePerOwnTurn: [] as number[],
+        inkPerOwnTurn: [] as number[],
+        loreGoalTurn: null as number | null,
       },
     ]),
   );
   const ownerOf = (state: LorcanaMatchState) =>
     state.ctx.status.gameSegment === "mainGame" ? state.ctx.status.turnOwnerId : undefined;
+  const loreOf = (state: LorcanaMatchState, playerId: string) =>
+    (state.G.lore as Record<string, number> | undefined)?.[playerId] ?? 0;
+  const goalOf = (state: LorcanaMatchState, playerId: string) =>
+    (state.G.loreToWin as Record<string, number> | undefined)?.[playerId] ??
+    state.G.matchRules?.loreToWin ??
+    20;
+  /** Every player's lore after each ended game turn. */
+  const turnEnds: { turn: number; lore: Record<string, number> }[] = [];
   let previous = initial;
   let owner = ownerOf(initial);
   let turn = initial.ctx.status.turn ?? 0;
@@ -147,14 +158,25 @@ function referenceTelemetry(
         }
       }
     }
+    for (const playerId of playerIds) {
+      const entry = per.get(playerId)!;
+      if (entry.loreGoalTurn === null && loreOf(next, playerId) >= goalOf(next, playerId)) {
+        entry.loreGoalTurn = next.ctx.status.turn ?? 0;
+      }
+    }
     const nextOwner = ownerOf(next);
     const nextTurn = next.ctx.status.turn ?? 0;
     if (nextOwner !== owner || nextTurn !== turn) {
       if (owner) {
         const ended = per.get(owner)!;
         ended.ended += 1;
-        if (ended.ended === 4)
-          ended.turn4Lore = (next.G.lore as Record<string, number> | undefined)?.[owner] ?? 0;
+        if (ended.ended === 4) ended.turn4Lore = loreOf(next, owner);
+        ended.lorePerOwnTurn.push(loreOf(next, owner));
+        ended.inkPerOwnTurn.push(zone(next, `inkwell:${owner}`).length);
+        turnEnds.push({
+          turn,
+          lore: Object.fromEntries(playerIds.map((p) => [p, loreOf(next, p)])),
+        });
         if (!ended.inkedThisTurn && zone(next, `hand:${owner}`).some(isInkable)) ended.stalls += 1;
       }
       if (nextOwner) {
@@ -185,10 +207,38 @@ function referenceTelemetry(
       finalLore: (previous.G.lore as Record<string, number> | undefined)?.[playerId] ?? 0,
       inkStallTurns: entry.stalls,
       ownTurns: entry.ownTurns,
+      lorePerOwnTurn: entry.lorePerOwnTurn,
+      inkPerOwnTurn: entry.inkPerOwnTurn,
+      loreGoalTurn: entry.loreGoalTurn,
       cards,
     };
   }
-  return players;
+  return { players, turnEnds, final: previous };
+}
+
+/**
+ * Reference decided turn: the last ended turn (or the final state, for the turn
+ * the game ended in) where a non-winner had at least the winner's lore.
+ */
+function referenceDecidedTurn(
+  winner: string | undefined,
+  turnEnds: readonly { turn: number; lore: Record<string, number> }[],
+  final: LorcanaMatchState,
+): number | null {
+  if (!winner) return null;
+  const finalTurn = final.ctx.status.turn ?? 0;
+  const all =
+    turnEnds.at(-1)?.turn === finalTurn
+      ? turnEnds
+      : [...turnEnds, { turn: finalTurn, lore: { ...(final.G.lore as Record<string, number>) } }];
+  let decided: number | null = null;
+  for (const { turn, lore } of all) {
+    const winnerLore = lore[winner] ?? 0;
+    if (Object.entries(lore).some(([p, value]) => p !== winner && value >= winnerLore)) {
+      decided = turn;
+    }
+  }
+  return decided;
 }
 
 /** State fingerprint without the match/game ids and the ruleset hash (creation time). */
@@ -251,13 +301,10 @@ function playObservedGame(
   bagResolutions += records.filter((record) => record.move === "resolveBag").length;
 
   const telemetry = collector.summarize(rollout.stopReason);
-  expect(telemetry.players).toEqual(
-    referenceTelemetry(
-      initial,
-      records,
-      definitionOf,
-      isInkable,
-    ) as HeadlessGameTelemetry["players"],
+  const reference = referenceTelemetry(initial, records, definitionOf, isInkable);
+  expect(telemetry.players).toEqual(reference.players as HeadlessGameTelemetry["players"]);
+  expect(telemetry.decidedTurn).toBe(
+    referenceDecidedTurn(telemetry.winner, reference.turnEnds, reference.final),
   );
   expect(telemetry.winner).toBe(rollout.winner);
   expect(telemetry.totalTurns).toBe(rollout.endTurn);
