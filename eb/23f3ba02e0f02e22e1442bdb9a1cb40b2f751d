@@ -1,0 +1,22 @@
+submodules/lorcana/packages/shared/src/game-engine/types.ts
+  s_9c509ad8502305::t_dc5fefcc2d2c56 188-199
+submodules/lorcana/packages/lorcana/lorcana-server-adapter/src/lorcana-server-engine.forfeit-seats.test.ts
+  s_9c509ad8502305::t_4e99d0def43ce8 90-91,94,98-133
+  s_9c509ad8502305::t_55fd14bd56e0ae 92-93,95-97
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "eb23f3ba02e0f02e22e1442bdb9a1cb40b2f751d",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
