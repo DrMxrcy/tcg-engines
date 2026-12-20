@@ -8,6 +8,7 @@ import type {
 import {
   canActorReachLoreGoalByQuesting,
   getPlayerLore,
+  getPlayerLoreGoal,
   getPrintedLore,
   getProjectedCard,
   getQuestPotentialForPlayer,
@@ -84,6 +85,10 @@ function shouldPrioritizeChallenge(
 
   const actorLore = getPlayerLore(context, context.actorId);
   const opponentLore = getPlayerLore(context, opponentId);
+  // Pressure thresholds scale with the opponent's lore goal (15 and 10 of 20).
+  const opponentLoreGoal = getPlayerLoreGoal(context, opponentId);
+  const endGameLore = opponentLoreGoal - 5;
+  const pressureLore = opponentLoreGoal / 2;
   const attackerLore = getPrintedLore(context, candidate.attackerId);
   const defenderLore = getPrintedLore(context, candidate.defenderId);
   const attackerSurvives = candidate.preview?.attackerWouldBeBanished !== true;
@@ -111,8 +116,8 @@ function shouldPrioritizeChallenge(
     !attackerSurvives &&
     loreSwing <= 0 &&
     attackerLore > 0 &&
-    opponentLore < 15 &&
-    !(attackerLore >= 2 && opponentLore >= 10)
+    opponentLore < endGameLore &&
+    !(attackerLore >= 2 && opponentLore >= pressureLore)
   ) {
     return false;
   }
@@ -130,7 +135,7 @@ function shouldPrioritizeChallenge(
       attackerLore > 0 &&
       loreSwing < attackerLore &&
       defenderLore < attackerLore &&
-      opponentLore < 15
+      opponentLore < endGameLore
     ) {
       return false;
     }
@@ -164,16 +169,16 @@ function shouldPrioritizeChallenge(
       candidate.attackerId,
     );
 
-    if (remainingQuestPotential <= 0 && opponentLore < 15) {
+    if (remainingQuestPotential <= 0 && opponentLore < endGameLore) {
       return false;
     }
   }
 
   return (
-    opponentLore >= 15 ||
+    opponentLore >= endGameLore ||
     (opponentLore > actorLore && defenderLore >= 2) ||
     (opponentLore - actorLore >= 4 && loreSwing >= 1) ||
-    (attackerSurvives && opponentLore >= 10 && defenderLore >= 2)
+    (attackerSurvives && opponentLore >= pressureLore && defenderLore >= 2)
   );
 }
 

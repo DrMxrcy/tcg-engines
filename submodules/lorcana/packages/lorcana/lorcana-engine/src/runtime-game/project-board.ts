@@ -42,6 +42,8 @@ import {
   createLorcanaRuntimeCardDeriver,
 } from "../runtime-moves/state/runtime-card-derived";
 import { getOrBuildDerivedLorcanaCardProjection } from "../runtime-moves/state/derived-card-cache";
+import { DEFAULT_LORE_TO_WIN } from "../runtime-moves/state/game-state-check";
+import { getBaseLoreToWin } from "../runtime-moves/state/match-rules";
 import type { StateScopedValueCache } from "../core/runtime/state-scoped-value-cache";
 import type { buildStaticEffectRegistry } from "../rules/static-effect-registry";
 import { getOrBuildCommittedStateRegistry } from "../rules/static-effect-registry-cache";
@@ -823,8 +825,12 @@ function projectPlayerBoard(args: {
     }
   }
 
+  // Same threshold the lore win check uses; omitted at the default 20.
+  const loreToWin = state.G.loreToWin?.[playerId] ?? getBaseLoreToWin(state.G);
+
   return {
     lore: state.G.lore[playerId] ?? 0,
+    ...(loreToWin !== DEFAULT_LORE_TO_WIN ? { loreToWin } : {}),
     inkDrops: state.G.inkDrops?.[playerId] ?? 0,
     canAddCardToInkwell:
       actorPlayerId === playerId

@@ -82,6 +82,11 @@ export type LorcanaProjectedCardId = CardInstanceId | string;
 
 export type LorcanaProjectedPlayerBoard = {
   lore: number;
+  /**
+   * Lore this player needs to win (CR 1.8.1.1): the match goal (e.g. 15 in
+   * Pack Rush, CR 10.2.4) or a card-raised threshold. Absent when it is 20.
+   */
+  loreToWin?: number;
   /** Hyperia City ink drops held by this player (public counter). */
   inkDrops: number;
   canAddCardToInkwell: boolean;
