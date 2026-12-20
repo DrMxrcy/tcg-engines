@@ -1,0 +1,23 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/testing/discard-each-opponent-three-player.test.ts
+  s_9c509ad8502305::t_c5a51159a5a628 1-102
+  s_9c509ad8502305::t_1a3818f8e100dd 103-104
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/discard-effect.ts
+  s_9c509ad8502305::t_ffac04692104c7 182-183
+  s_9c509ad8502305::t_72dc80a2258c5d 184-186
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "02f3baec467d733e78d2787a8203d9cc15910472",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
