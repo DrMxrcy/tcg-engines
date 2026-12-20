@@ -21,9 +21,10 @@ import type {
   ScryResolutionSelectionContext,
   TargetResolutionSelectionContext,
 } from "../../../types";
-import type { SearchDeckEffect } from "@tcg/lorcana-types";
+import type { DiscardEffect, SearchDeckEffect } from "@tcg/lorcana-types";
 import { matchesSearchFilter } from "./search-deck-effect";
 import { matchesCardFilterArray } from "./card-filter-match-utils";
+import { hasDiscardOptionCandidates } from "./discard-option-legality";
 import { analyzeEffectTargets, isChosenPlayerTarget } from "../../../targeting/runtime";
 import {
   analyzeTargetSelectionAvailabilityFromAnalysis,
@@ -626,21 +627,13 @@ function deriveLegalChoiceIndices(
         sourceCardId: args.sourceCardId,
         eventSnapshot: args.resolutionInput.eventSnapshot,
       });
-      const sourceZone = getRecordString(optionRecord, "from") ?? "hand";
-      const amount =
-        typeof optionRecord.amount === "number" && Number.isFinite(optionRecord.amount)
-          ? Math.max(0, Math.floor(optionRecord.amount))
-          : 1;
-      const canDiscard =
-        amount > 0 &&
-        targetPlayerIds.length > 0 &&
-        targetPlayerIds.every(
-          (playerId) =>
-            args.ctx.framework.zones.getCards({
-              zone: sourceZone,
-              playerId,
-            }).length >= amount,
-        );
+      const canDiscard = hasDiscardOptionCandidates(
+        args.ctx,
+        args.cardPlayed,
+        optionRecord as unknown as DiscardEffect,
+        targetPlayerIds,
+        { allowPartialDiscard: allowNoEffectModes },
+      );
       return canDiscard ? [index] : [];
     }
 

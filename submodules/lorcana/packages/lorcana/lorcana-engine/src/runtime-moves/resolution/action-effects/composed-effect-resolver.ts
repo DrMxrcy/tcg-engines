@@ -11,7 +11,6 @@ import type { CardRuntimeReadAPI, DeepReadonly, FrameworkReadAPI } from "../../.
 import type {
   AdditionalInkwellEffect,
   BanishEffect,
-  CardSelectionFilter,
   ChoiceEffect,
   CountEffect,
   ConditionalEffect,
@@ -65,7 +64,7 @@ import type {
   SupportEffect,
   PropertyModificationEffect,
 } from "@tcg/lorcana-types";
-import { isCardType, isClassification } from "@tcg/lorcana-types";
+import { isCardType } from "@tcg/lorcana-types";
 import type { MillEffect } from "@tcg/lorcana-types/abilities";
 import {
   createLorcanaGameLogEntry,
@@ -223,6 +222,10 @@ import {
 import { buildResolutionSelectionContext } from "./selection-context";
 import { recordVanishChosenTargets } from "./vanish";
 import { resolveTargetPlayerIds } from "./player-target-resolver";
+import {
+  type DiscardOptionLegalityOptions,
+  hasDiscardOptionCandidates,
+} from "./discard-option-legality";
 import { applyReplacementEffects } from "../../effects/replacement-effects";
 import {
   analyzeEffectTargets,
@@ -235,7 +238,6 @@ import {
   resolveSelectedPlayerIds,
   resolveTargetBounds,
 } from "../../../targeting/runtime";
-import { passesFilter } from "../../../targeting/runtime/target-resolver";
 import {
   clearCurrentSelectionTargets,
   getEffectTargetSelectionInput,
@@ -264,12 +266,6 @@ type ChoiceLikeEffect = ChoiceEffect & {
 type OrLikeEffect = OrEffect & {
   options?: unknown[];
   choices?: unknown[];
-};
-
-type CardDefinitionLike = {
-  cardType?: string;
-  classifications?: string[];
-  cost?: number;
 };
 
 type OptionalLikeEffect = OptionalEffect & {
@@ -3921,6 +3917,7 @@ function isEffectCurrentlyLegal(
   cardPlayed: CardPlayedPayload,
   effect: unknown,
   resolutionInput: ActionResolutionInput,
+  legalityOptions: DiscardOptionLegalityOptions = {},
 ): boolean {
   if (!effect || typeof effect !== "object") {
     return false;
@@ -3930,7 +3927,7 @@ function isEffectCurrentlyLegal(
     const nestedEffects = effect.steps ?? effect.effects ?? [];
     const firstNestedEffect = nestedEffects[0];
     return firstNestedEffect
-      ? isEffectCurrentlyLegal(ctx, cardPlayed, firstNestedEffect, resolutionInput)
+      ? isEffectCurrentlyLegal(ctx, cardPlayed, firstNestedEffect, resolutionInput, legalityOptions)
       : false;
   }
 
@@ -3945,7 +3942,7 @@ function isEffectCurrentlyLegal(
       ? (effect.then ?? effect.effect ?? effect.ifTrue)
       : (effect.else ?? effect.ifFalse);
     return nextEffect
-      ? isEffectCurrentlyLegal(ctx, cardPlayed, nextEffect, resolutionInput)
+      ? isEffectCurrentlyLegal(ctx, cardPlayed, nextEffect, resolutionInput, legalityOptions)
       : false;
   }
 
@@ -3979,102 +3976,7 @@ function isEffectCurrentlyLegal(
       effect.target,
       resolutionInput.targets,
     );
-    if (targetPlayerIds.length === 0) {
-      return false;
-    }
-
-    const sourceZone = effect.from ?? "hand";
-    const rawFilter = effect.filter;
-    const filter =
-      rawFilter &&
-      !Array.isArray(rawFilter) &&
-      !("type" in rawFilter && typeof rawFilter.type === "string")
-        ? (rawFilter as CardSelectionFilter)
-        : undefined;
-    const rawAmount =
-      typeof effect.amount === "number" && Number.isFinite(effect.amount)
-        ? Math.max(0, Math.floor(effect.amount))
-        : 1;
-    const discardAll = effect.amount === "all";
-    const requiredAmount = discardAll ? 0 : rawAmount;
-    if (discardAll) {
-      return true;
-    }
-    if (requiredAmount <= 0) {
-      return false;
-    }
-
-    return targetPlayerIds.every((targetPlayerId) => {
-      const candidates = (
-        ctx.framework.zones.getCards({
-          zone: sourceZone,
-          playerId: targetPlayerId,
-        }) as CardInstanceId[]
-      ).filter((cardId) => {
-        if (
-          sourceZone === "hand" &&
-          cardId === cardPlayed.cardId &&
-          targetPlayerId === cardPlayed.playerId
-        ) {
-          return false;
-        }
-
-        const definition = ctx.cards.getDefinition(cardId) as CardDefinitionLike | undefined;
-        if (!definition) {
-          return false;
-        }
-
-        if (
-          Array.isArray(effect.filters) &&
-          !effect.filters.every((entry) =>
-            passesFilter(
-              ctx,
-              cardId,
-              entry as unknown as Record<string, unknown>,
-              cardPlayed.playerId,
-            ),
-          )
-        ) {
-          return false;
-        }
-
-        if (
-          filter &&
-          typeof filter.cardType === "string" &&
-          isCardType(filter.cardType) &&
-          definition.cardType !== filter.cardType
-        ) {
-          return false;
-        }
-        if (
-          filter &&
-          typeof filter.notCardType === "string" &&
-          isCardType(filter.notCardType) &&
-          definition.cardType === filter.notCardType
-        ) {
-          return false;
-        }
-        if (
-          filter &&
-          typeof filter.maxCost === "number" &&
-          typeof definition.cost === "number" &&
-          definition.cost > filter.maxCost
-        ) {
-          return false;
-        }
-        if (
-          filter &&
-          typeof filter.classification === "string" &&
-          isClassification(filter.classification) &&
-          !(definition.classifications ?? []).includes(filter.classification)
-        ) {
-          return false;
-        }
-        return true;
-      });
-
-      return candidates.length >= requiredAmount;
-    });
+    return hasDiscardOptionCandidates(ctx, cardPlayed, effect, targetPlayerIds, legalityOptions);
   }
 
   if (isReturnToHandEffect(effect) || isPutOnBottomEffect(effect)) {
@@ -4176,7 +4078,11 @@ export function getLegalChoiceOptionIndices(
 ): number[] {
   const options = effect.options ?? effect.choices ?? [];
   return options.flatMap((option, index) =>
-    isEffectCurrentlyLegal(ctx, cardPlayed, option, resolutionInput) ? [index] : [],
+    isEffectCurrentlyLegal(ctx, cardPlayed, option, resolutionInput, {
+      allowPartialDiscard: true,
+    })
+      ? [index]
+      : [],
   );
 }
 
