@@ -30,6 +30,83 @@ function zoneFromZoneKey(zoneKey: string | undefined): string {
   return zoneKey.includes(":") ? (zoneKey.split(":", 1)[0] ?? zoneKey) : zoneKey;
 }
 
+type SelectionTargetsField = CardInstanceId | PlayerId | readonly (CardInstanceId | PlayerId)[];
+
+function toTargetIds(value: SelectionTargetsField | undefined): string[] {
+  if (typeof value === "string") {
+    return value.length > 0 ? [value] : [];
+  }
+  return Array.isArray(value) ? value.map(String) : [];
+}
+
+function withoutTargetIds(
+  value: SelectionTargetsField | undefined,
+  leftIds: ReadonlySet<string>,
+): CardInstanceId | PlayerId | (CardInstanceId | PlayerId)[] | undefined {
+  const remaining = toTargetIds(value).filter((id) => !leftIds.has(id)) as (
+    | CardInstanceId
+    | PlayerId
+  )[];
+  if (remaining.length === 0) {
+    return undefined;
+  }
+  return remaining.length === 1 ? remaining[0] : remaining;
+}
+
+function effectTargetsPreviousTarget(effect: unknown): boolean {
+  const target = (effect as { target?: unknown } | undefined)?.target;
+  if (target === "previous-target") {
+    return true;
+  }
+  return (
+    typeof target === "object" &&
+    target !== null &&
+    (target as { ref?: unknown }).ref === "previous-target"
+  );
+}
+
+/**
+ * CR 7.1.6: a card that leaves play becomes a new card. A delayed triggered
+ * ability bound to it ("At the end of the turn, banish them") no longer refers
+ * to it, even if it is played again (set2-048 Madam Mim ruling).
+ */
+export function releaseDelayedTriggersBoundTo(
+  ctx: ShiftStackRuntimeContext,
+  cardIds: readonly CardInstanceId[],
+): void {
+  const state = ctx.G.triggeredAbilities;
+  if (!state?.registrations?.length) {
+    return;
+  }
+
+  const leftIds = new Set(cardIds.map(String));
+  state.registrations = state.registrations.filter((registration) => {
+    if (
+      registration.lifecycle.kind !== "delayed" ||
+      !effectTargetsPreviousTarget(registration.ability.effect)
+    ) {
+      return true;
+    }
+
+    const input = registration.resolutionInput;
+    const referenced = [
+      ...toTargetIds(input.contextTargets),
+      ...toTargetIds(input.currentTargets ?? input.targets),
+    ];
+    if (!referenced.some((id) => leftIds.has(id))) {
+      return true;
+    }
+    if (referenced.every((id) => leftIds.has(id))) {
+      return false;
+    }
+
+    input.targets = withoutTargetIds(input.targets, leftIds);
+    input.currentTargets = withoutTargetIds(input.currentTargets, leftIds);
+    input.contextTargets = withoutTargetIds(input.contextTargets, leftIds);
+    return true;
+  });
+}
+
 export function getStackedCardIds(
   ctx: Pick<ShiftStackRuntimeContext, "cards">,
   cardId: CardInstanceId,
@@ -276,6 +353,9 @@ export function moveCardOutOfPlayWithStack(
 
   // CR 7.1.6: gained stats end on leaving play, even if the instance is replayed.
   cleanupDanglingTargetEffects(ctx);
+  if (zoneFromZoneKey(topSourceZoneKey) === "play") {
+    releaseDelayedTriggersBoundTo(ctx, movedCardIds);
+  }
 
   // A card leaving play may remove a win-condition-modification effect.
   recomputeLoreToWin(ctx);

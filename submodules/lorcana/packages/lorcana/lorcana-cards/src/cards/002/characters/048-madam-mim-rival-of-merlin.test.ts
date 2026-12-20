@@ -82,8 +82,7 @@ describe("Madam Mim - Rival of Merlin", () => {
     expect(testEngine.asPlayerOne().getCardZone(oversizedCharacter)).toBe("hand");
   });
 
-  // RULING FAILS (CHORE-121, BUG-166): engine still banishes the character at end of turn after it returned to hand (moves hand -> discard)
-  it.skip("ruling: a character returned to hand by Arthur - Wizard's Apprentice is not banished at end of turn", () => {
+  it("ruling: a character returned to hand by Arthur - Wizard's Apprentice is not banished at end of turn", () => {
     const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
       {
         hand: [summonedCharacter],
@@ -111,5 +110,38 @@ describe("Madam Mim - Rival of Merlin", () => {
 
     expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
     expect(testEngine.asPlayerOne().getCardZone(summonedCharacter)).toBe("hand");
+  });
+
+  it("ruling: a character returned to hand and played again is a new card and is not banished at end of turn", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        hand: [summonedCharacter],
+        inkwell: summonedCharacter.cost,
+        play: [madamMimRivalOfMerlin, { card: arthurWizardsApprentice, isDrying: false }],
+        deck: 2,
+      },
+      { deck: 2 },
+    );
+
+    expect(
+      testEngine.asPlayerOne().activateAbility(madamMimRivalOfMerlin, {
+        targets: [testEngine.findCardInstanceId(summonedCharacter, "hand", "p1")],
+      }),
+    ).toBeSuccessfulCommand();
+
+    expect(testEngine.asPlayerOne().quest(arthurWizardsApprentice)).toBeSuccessfulCommand();
+    expect(
+      testEngine.asPlayerOne().resolvePendingByCard(arthurWizardsApprentice, {
+        resolveOptional: true,
+        targets: [summonedCharacter],
+      }),
+    ).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().getCardZone(summonedCharacter)).toBe("hand");
+
+    expect(testEngine.asPlayerOne().playCard(summonedCharacter)).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().getCardZone(summonedCharacter)).toBe("play");
+
+    expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().getCardZone(summonedCharacter)).toBe("play");
   });
 });

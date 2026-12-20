@@ -6,6 +6,7 @@ import type { ActionResolutionInput, PlayCardExecutionContext } from "./types";
 import { resolveEffectTargets } from "../../../targeting/runtime";
 import { markLastEffectPerformed } from "./event-snapshot-utils";
 import { emitTriggeredLorcanaEvent } from "../../effects/triggered-abilities";
+import { releaseDelayedTriggersBoundTo } from "../../state/shift-stack";
 import { recordCardPutUnderThisTurn, recordDiscardExitThisTurn } from "../../state/turn-metrics";
 import { getEffectTargetSelectionInput } from "./selection-state";
 
@@ -143,6 +144,8 @@ function moveThisCardUnderTarget(
     zone: "limbo",
     playerId: ctx.framework.zones.getCardOwner(cardId) as PlayerId,
   });
+  // CR 7.1.6: leaving play for under another card makes it a new card too.
+  releaseDelayedTriggersBoundTo(ctx, [cardId]);
   appendCardUnderParent(ctx, targetId, cardId);
   ctx.cards.patchMeta(cardId, {
     stackParentId: targetId,
