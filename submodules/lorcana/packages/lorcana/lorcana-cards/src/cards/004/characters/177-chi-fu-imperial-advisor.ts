@@ -42,6 +42,9 @@ export const chifuImperialAdvisor: CharacterCard = {
   classifications: ["Storyborn", "Ally"],
   abilities: [
     {
+      condition: {
+        type: "no-damage",
+      },
       effect: {
         modifier: 2,
         stat: "lore",

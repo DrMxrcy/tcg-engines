@@ -44,8 +44,20 @@ export const rayaFierceProtector: CharacterCard = {
   abilities: [
     {
       effect: {
-        amount: 1,
         type: "gain-lore",
+        amount: {
+          type: "filtered-count",
+          owner: "you",
+          zones: ["play"],
+          cardType: "character",
+          excludeSelf: true,
+          filters: [
+            {
+              type: "status",
+              status: "damaged",
+            },
+          ],
+        },
       },
       id: "arj-1",
       name: "DON'T CROSS ME",
