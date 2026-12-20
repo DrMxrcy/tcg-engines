@@ -1,0 +1,36 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/event-snapshot-utils.ts
+  s_9c509ad8502305::t_480efd0f0d545c 22-29,31,43-44
+  s_9c509ad8502305::t_6db65e65f98b5d 30,32-42
+  s_9c509ad8502305::t_f87fc545544fbc 1,3
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/001/characters/146-gramma-tala-storyteller.test.ts
+  s_9c509ad8502305::t_8ad3c645e12dea 74-132
+submodules/lorcana/packages/lorcana/lorcana-engine/src/triggered-abilities/index.ts
+  s_9c509ad8502305::t_8bf9a1bd614e7e 1957,1960-1961,1966,1968-1974,1990
+  s_9c509ad8502305::t_bc6840a2a3602b 1958-1959,1962-1965,1967,1975-1976
+submodules/lorcana/packages/lorcana/lorcana-engine/src/types/domain-events.ts
+  s_9c509ad8502305::t_45dbd7d9031bea 70
+  s_9c509ad8502305::t_03224521951a00 66-69
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/return-to-hand-effect.ts
+  s_9c509ad8502305::t_e077041369f836 93-98,105-109
+  s_9c509ad8502305::t_f42cb18fc3886c 12
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/put-into-inkwell-effect.ts
+  s_9c509ad8502305::t_99ae7ced921823 11
+  s_9c509ad8502305::t_e74ef39b83c657 216-221
+  s_9c509ad8502305::t_961ae0c2d333dc 222-223
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "292da1aae07796059860754ff5e343b6e8d96e98",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
