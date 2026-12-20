@@ -3,7 +3,7 @@ import type { I18nProperties, Languages } from "@tcg/lorcana-types";
 export const trustInMeI18n: Record<Languages, I18nProperties> = {
   en: {
     name: "Trust In Me",
-    text: "Choose one:\n- Each opposing character gets -1 until the start of your next turn.\n- Each opponent chooses and discards 2 cards.",
+    text: "Choose one:\n- Each opposing character gets -1 {L} until the start of your next turn.\n- Each opponent chooses and discards 2 cards.",
   },
   de: {
     name: "Hör auf mich",

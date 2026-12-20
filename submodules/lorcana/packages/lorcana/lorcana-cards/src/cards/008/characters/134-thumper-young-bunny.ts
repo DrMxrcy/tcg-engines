@@ -36,7 +36,7 @@ export const thumperYoungBunny: CharacterCard = {
   text: [
     {
       title: "YOU CAN DO IT!",
-      description: "{E} — Chosen character gets +3 this turn.",
+      description: "{E} — Chosen character gets +3 {S} this turn.",
     },
   ],
   classifications: ["Storyborn", "Ally"],
@@ -60,7 +60,7 @@ export const thumperYoungBunny: CharacterCard = {
       },
       id: "tI0-1",
       name: "YOU CAN DO IT!",
-      text: "YOU CAN DO IT! {E} — Chosen character gets +3 this turn.",
+      text: "YOU CAN DO IT! {E} — Chosen character gets +3 {S} this turn.",
       type: "activated",
     },
   ],

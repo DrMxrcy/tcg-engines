@@ -42,7 +42,7 @@ export const mulanReadyForBattle: CharacterCard = {
     {
       title: "FIGHTING SPIRIT",
       description:
-        "If you have a character in play with 5 or more, you pay 1 {I} less to play this character.",
+        "If you have a character in play with 5 {S} or more, you pay 1 {I} less to play this character.",
     },
   ],
   classifications: ["Storyborn", "Hero", "Princess"],

@@ -6,9 +6,9 @@ export const gazelleAngelWithHornsI18n: Record<Languages, I18nProperties> = {
     version: "Angel with Horns",
     text: [
       {
-        title: "YOU ARE",
+        title: "YOU CAN REALLY MOVE",
         description:
-          "A REALLY HOT DANCER When you play this character, chosen character gains Evasive until the start of your next turn.",
+          "When you play this character, chosen character gains Evasive until the start of your next turn.",
       },
     ],
   },

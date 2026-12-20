@@ -143,3 +143,15 @@ describe("Mulan - Ready for Battle", () => {
     });
   });
 });
+
+describe("card text (plan 135)", () => {
+  it("matches the official English wording", () => {
+    const printed = JSON.stringify({
+      text: mulanReadyForBattle.text,
+      abilities: mulanReadyForBattle.abilities,
+      en: mulanReadyForBattle.i18n?.en,
+    });
+    expect(printed).toContain("with 5 {S} or more");
+    expect(printed).not.toContain("5 or more");
+  });
+});

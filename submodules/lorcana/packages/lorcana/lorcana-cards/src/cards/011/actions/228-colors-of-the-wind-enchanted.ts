@@ -30,13 +30,13 @@ export const colorsOfTheWindEnchanted: ActionCard = {
     lorcast: "crd_8ef1d474eb68402e8d35e2aa3bce689a",
     tcgPlayer: "677161",
   },
-  text: "Each player reveals the top card of their deck. Draw a card for each different ink type of cards revealed this way.",
+  text: "Each player reveals the top card of their deck. Draw a card for each different ink symbol on cards revealed this way.",
   actionSubtype: "song",
   abilities: [
     {
       id: "arw-1",
       type: "action",
-      text: "Each player reveals the top card of their deck. Draw a card for each different ink type of cards revealed this way.",
+      text: "Each player reveals the top card of their deck. Draw a card for each different ink symbol on cards revealed this way.",
       effect: {
         type: "sequence",
         steps: [

@@ -7,7 +7,7 @@ export const thumperYoungBunnyI18n: Record<Languages, I18nProperties> = {
     text: [
       {
         title: "YOU CAN DO IT!",
-        description: "{E} — Chosen character gets +3 this turn.",
+        description: "{E} — Chosen character gets +3 {S} this turn.",
       },
     ],
   },

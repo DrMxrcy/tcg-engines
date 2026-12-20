@@ -58,3 +58,15 @@ describe("Ming Lee - Proud Parent", () => {
     expect(testEngine.asPlayerOne().getCardZone(mingLeeProudParent)).toBe("play");
   });
 });
+
+describe("card text (plan 135)", () => {
+  it("matches the official English wording", () => {
+    const printed = JSON.stringify({
+      text: mingLeeProudParent.text,
+      abilities: mingLeeProudParent.abilities,
+      en: mingLeeProudParent.i18n?.en,
+    });
+    expect(printed).toContain("named Meilin Lee in play");
+    expect(printed).not.toContain("Mei Lee");
+  });
+});

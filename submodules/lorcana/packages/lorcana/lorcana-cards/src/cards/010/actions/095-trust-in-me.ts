@@ -29,7 +29,7 @@ export const trustInMe: ActionCard = {
     lorcast: "crd_a8554e2076074a8599f09e171436ac14",
     tcgPlayer: "658461",
   },
-  text: "Choose one:\n- Each opposing character gets -1 until the start of your next turn.\n- Each opponent chooses and discards 2 cards.",
+  text: "Choose one:\n- Each opposing character gets -1 {L} until the start of your next turn.\n- Each opponent chooses and discards 2 cards.",
   actionSubtype: "song",
   abilities: [
     {

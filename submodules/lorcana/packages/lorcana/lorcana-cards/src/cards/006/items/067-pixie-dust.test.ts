@@ -34,3 +34,15 @@ describe("Pixie Dust", () => {
     expect(testEngine.asPlayerOne().hasKeyword(fairyTarget, "Evasive")).toBe(false);
   });
 });
+
+describe("card text (plan 135)", () => {
+  it("matches the official English wording", () => {
+    const printed = JSON.stringify({
+      text: pixieDust.text,
+      abilities: pixieDust.abilities,
+      en: pixieDust.i18n?.en,
+    });
+    expect(printed).toContain("they get +2 {S}.");
+    expect(printed).not.toContain("{1}");
+  });
+});

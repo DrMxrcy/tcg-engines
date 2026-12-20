@@ -81,3 +81,15 @@ describe("Eeyore - Hunny Scholar", () => {
     });
   });
 });
+
+describe("card text (plan 135)", () => {
+  it("matches the official English wording", () => {
+    const printed = JSON.stringify({
+      text: eeyoreHunnyScholar.text,
+      abilities: eeyoreHunnyScholar.abilities,
+      en: eeyoreHunnyScholar.i18n?.en,
+    });
+    expect(printed).toContain("HUNNY TACTICS");
+    expect(printed).not.toContain("HUNNYTACTICS");
+  });
+});
