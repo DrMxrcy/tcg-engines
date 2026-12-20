@@ -56,8 +56,8 @@ _Full work log — every item, including internal/dev work. The curated public c
 
 ### ⚡ Improved
 - (pending) More of the engine and card catalog is covered by automated tests.
-- (pending) Pins the October 2026 Hyperia City release-note rulings the engine has no test for.
-- (pending) Engine comments cite CR 2.3.0 numbering (6.7.6 active-first, 6.7.8.1 played-during-resolution).
+- Pins the October 2026 Hyperia City release-note rulings the engine has no test for.
+- Engine comments cite CR 2.3.0 numbering (6.7.6 active-first, 6.7.8.1 played-during-resolution).
 - Every engine card is compared with two card-data sources; text, name and stat mismatches are listed and routed.
 - App handoff 2 ask 6 confirms this target (funkmetalbass/lorcana-deck_design, run.py manifest, Sets 1-14). The repo has no licence: read it for ideas only, copy no code or text.
 - Hades sits in placeholder folder 015 with set id set15; the real Set 15 needs both. Move it to a promo folder and set id, keep its three printing ids, aux kv, printing metadata and identity-registry entries, and keep it illegal in every format.

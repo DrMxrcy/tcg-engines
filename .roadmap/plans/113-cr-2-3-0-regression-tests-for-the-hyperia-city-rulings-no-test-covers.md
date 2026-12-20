@@ -3,14 +3,8 @@ id: 113
 title: CR 2.3.0: regression tests for the Hyperia City rulings no test covers
 type: chore
 version: 0.3.0
-status: active
+status: done
 created: 2026-12-19
-claim_stage: fixing
-claim_updated: 2026-12-19
-claim_owner: DrMxrcy
-claim_refreshed: 2026-12-19T23:11:08Z
-claim_token: d5a474d31a3ba4b2
-claim_rev: 6de59de1c203827edc1bc6faa1bc6184cd126a5f
 ---
 
 # Plan 113: CR 2.3.0: regression tests for the Hyperia City rulings no test covers
@@ -45,6 +39,7 @@ claim_rev: 6de59de1c203827edc1bc6faa1bc6184cd126a5f
 - **Passes when:** each ruling listed above has a named test that asserts the ruled outcome, citing the release note or CR rule number in its name or comment.
   > accepted: 2026-12-19 each listed ruling maps to a named test citing the release note / CR (verifier mapping table); 3 failing rulings fixed on routed branches f1-f3
 - **Passes when:** focused `bun test` on every touched file is green on the test box, `check-types` is clean, and the card and engine suites show no new failure against the baseline.
+  > accepted: 2026-12-19 focused tests green on every touched file; check-types clean; card + engine suites 0 new on clean branches (vs upstream 2/35 unique) and on ink/app 8d4f1903e
 - **Fails if:** a test is weakened or skipped to pass, or a failing ruling is fixed inside this item instead of a routed bug.
 
 ## 🚶 Step-by-Step Checklist
@@ -66,7 +61,8 @@ claim_rev: 6de59de1c203827edc1bc6faa1bc6184cd126a5f
   > evidence: fix/lorcana-merlins-wand-named-hunny-mages a56ccd284: reveal-cost name groups via getCardNameVariants, that-name from the revealed card with fewest names; 15 pass 4 fail -> 19 pass; verifier CONFIRMED (2026-12-19)
 - [x] Step 9: Fix: Lorcana: Thomas O'Malley - Savvy Vagabond Lucky Break resolves players in seat order, not active player first (CR 6.7.6.1) -> target: TBD
   > evidence: fix/lorcana-thomas-omalley-active-first 0bcc9dcaf: resolvePlayersActiveFirst (byte-identical to stack BUG-95 helper); 9 pass 1 fail -> 10 pass; verifier CONFIRMED (2026-12-19)
-- [ ] Step 10: Fix: Lorcana: scry and reveal-top "play" destinations skip self-play conditions (Clawhauser - Friendly Face from Mufasa - Betrayed Leader) -> target: TBD
+- [x] Step 10: Fix: Lorcana: scry and reveal-top "play" destinations skip self-play conditions (Clawhauser - Friendly Face from Mufasa - Betrayed Leader) -> target: TBD
+  > evidence: fix/lorcana-scry-play-self-play-condition 0adb6e023 (on b441a9ea5): passesScryFilter rejects play picks whose self-play condition is unmet (deck owner), planner skips them; Clawhauser + Mufasa 18 pass 2 fail -> 20 pass; Sonnet verifier CONFIRMED; stack d87382cde in ink/app 8d4f1903e: check-types 3 pkgs 0; engine 1645 pass 1 fail, cards 11402 pass 7 fail, 0 new vs baseline; repro 0 regression, 0 issues; fuzz 1200/1200 winners (2026-12-19)
 
 ## 📚 Sources
 - Sources: CR 2.3.0, effective 2026-10-16 (https://files.disneylorcana.com/CRUpdate_EN_Oct-2026.pdf, text in .claude/skills/lorcana-research/references/comprehensive-rules-2.3.0.txt); Hyperia City Set Release Notes, 2026-10-19 (https://disneylorcana.com/en/news/2026/10/disney-lorcana-tcg-set-release-notes-hyperia-city/). Research of 2026-12-19 read ink/app at 5b8b5bed3 (read-only scouts, no suites run).
