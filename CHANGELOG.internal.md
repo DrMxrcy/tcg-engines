@@ -50,12 +50,12 @@ _Full work log — every item, including internal/dev work. The curated public c
 
 ### 🐛 Fixed
 - Lorcana: card text glitches with correct effects (Q3Y, dzp, tI0, c7R, rjK, lTK, QI3, wWW)
-- (pending) Lorcana: a lethal Shift through a play-card effect loses its own play trigger, and damaged/exerted play observers miss a lethal entrant
+- Lorcana: a lethal Shift through a play-card effect loses its own play trigger, and damaged/exerted play observers miss a lethal entrant
 - Lorcana: Under the Sea "in any order" never lets the card's owner order the cards put on the bottom (CR 7.2.3)
 - Lorcana: four card definitions drop a printed cost, count or condition (Cinderella - The Right One, Raya - Fierce Protector, Chi-Fu - Imperial Advisor, Brom Bones - Burly Bully)
 - Lorcana: a classification gained from a static ability is ignored by other static abilities (Chief Bogo - Calling the Shots DEPUTIZE + Judy Hopps - Lead Detective)
 - Lorcana: Hana's Inkcaster uses a flat amount 2 where the card prints "up to 2"
-- (pending) Lorcana: Vine Pod accepts a different-name card for its same-name choice and silently does nothing (resolve returns success)
+- Lorcana: Vine Pod accepts a different-name card for its same-name choice and silently does nothing (resolve returns success)
 - Lorcana: an any-number discard where the actor is also the chooser may skip the controller's own prompt when played with targets: [] (targetSelectionResolved still counts as an answer)
 - Lorcana: Spanish text of Scar - Heartless Hunter and Kanga - Nurturing Mother still has the old wording; five Alert cards keep missingTests: true
 - Lorcana: Metamorphosis can shift Anna - Soothing Sister from the discard even when no card left a discard this turn (her Shift 0 condition is skipped)
@@ -68,14 +68,14 @@ _Full work log — every item, including internal/dev work. The curated public c
 - Lorcana: Lucky - The 15th Puppy lets the player keep fewer revealed cost-2-or-less characters than the card requires (set3-008 ruling)
 - Lorcana: Sheriff of Nottingham - Corrupt Official triggers once for several simultaneous discards (set3-191 ruling)
 - Lorcana: Teeth and Ambitions skips the second damage when the first is fully prevented; the ruling says it is still dealt (set2-130)
-- (pending) Lorcana: activateAbility with targets given cannot pass an amount, so "up to N" activated effects always use N (Hana's Inkcaster, Rapunzel - Sunshine, Miracle Candle)
-- (pending) Lorcana: a name-restricted play-card choice (same name as chosen card) builds no picker, so with two different same-name cards one is picked automatically
+- Lorcana: activateAbility with targets given cannot pass an amount, so "up to N" activated effects always use N (Hana's Inkcaster, Rapunzel - Sunshine, Miracle Candle)
+- Lorcana: a name-restricted play-card choice (same name as chosen card) builds no picker, so with two different same-name cards one is picked automatically
 - Lorcana: Rapunzel & Flynn Rider - Unlikely Pair (FRESH START) triggers once for several character cards discarded at the same time
 - Lorcana: "deal damage to your character to ..." costs on Scar - Heartless Hunter and Hades - Fast Talker skip the second part when Resist prevents the first damage
 - Lorcana: the caster can skip the owner's ordering prompt for Under the Sea by passing a full ordering when playing the card
 - Lorcana: classifications granted by activated or temporary effects (Detective's Badge, Magical Hunny Staff) are not seen by static abilities that filter on a classification
 - Lorcana: challenge damage redirected to Beast - Selfless Protector uses Beast's Resist instead of the original defender's
-- (pending) Lorcana: static-effect registry Pass 1 stat and count logic does not see classifications granted by Pass 1.9 (Hades - King of Olympus misses Villains from The Thunderquack)
+- Lorcana: static-effect registry Pass 1 stat and count logic does not see classifications granted by Pass 1.9 (Hades - King of Olympus misses Villains from The Thunderquack)
 - (pending) Lorcana: "whenever you play a damaged or exerted character" observers miss a character that enters with lethal damage and is banished before triggers are processed
 - Lorcana: play-card effects restricted by filter.name (e.g. Widow Tweed, "named Tod") auto-pick when two different versions of that name are playable
 
