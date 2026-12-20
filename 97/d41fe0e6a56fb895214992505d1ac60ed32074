@@ -1,0 +1,25 @@
+.roadmap/config.json
+  s_6f7bd06b52aab6::t_2b06b395159a09 1601
+.roadmap/plans/165-lorcana-king-louie-jungle-vip-triggers-for-itself-when-banished-in-the-same-challenge-set2-012-ruling.md
+  s_6f7bd06b52aab6::t_1d94429f6852b8 6,32-33
+CHANGELOG.internal.md
+  s_6f7bd06b52aab6::t_e87b46589ffc31 64
+ROADMAP.md
+  s_6f7bd06b52aab6::t_c89c4c0b9a2cc1 29,50
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "97d41fe0e6a56fb895214992505d1ac60ed32074",
+  "prompts": {},
+  "sessions": {
+    "s_6f7bd06b52aab6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "69acb8af-7ab9-4e97-9216-c6ab9679ed6f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
