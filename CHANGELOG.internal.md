@@ -76,8 +76,9 @@ _Full work log — every item, including internal/dev work. The curated public c
 - Lorcana: classifications granted by activated or temporary effects (Detective's Badge, Magical Hunny Staff) are not seen by static abilities that filter on a classification
 - Lorcana: challenge damage redirected to Beast - Selfless Protector uses Beast's Resist instead of the original defender's
 - Lorcana: static-effect registry Pass 1 stat and count logic does not see classifications granted by Pass 1.9 (Hades - King of Olympus misses Villains from The Thunderquack)
-- (pending) Lorcana: "whenever you play a damaged or exerted character" observers miss a character that enters with lethal damage and is banished before triggers are processed
+- Lorcana: "whenever you play a damaged or exerted character" observers miss a character that enters with lethal damage and is banished before triggers are processed
 - Lorcana: play-card effects restricted by filter.name (e.g. Widow Tweed, "named Tod") auto-pick when two different versions of that name are playable
+- (pending) Lorcana: self play triggers with an exerted or damaged condition read live state after a lethal entrant is banished (Merida - Wisp Conjurer FOCUSED ENERGY)
 
 ### ⚡ Improved
 - Each official card clarification in LorcanaJSON is checked against the engine; mismatches become bugs.

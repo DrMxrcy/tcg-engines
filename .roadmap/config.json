@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "0.4.0",
-  "nextId": 182,
+  "nextId": 183,
   "items": [
     {
       "id": 1,
@@ -1631,6 +1631,14 @@
       "type": "bug",
       "version": "0.4.0",
       "file": "plans/181-lorcana-play-card-effects-restricted-by-filter-name-e-g-widow-tweed-named-tod-auto-pick-when-two-different-versions-of.md"
+    },
+    {
+      "id": 182,
+      "slug": "lorcana-self-play-triggers-with-an-exerted-or-damaged-condition-read-live-state-after-a-lethal-entrant-is-banished",
+      "title": "Lorcana: self play triggers with an exerted or damaged condition read live state after a lethal entrant is banished (Merida - Wisp Conjurer FOCUSED ENERGY)",
+      "type": "bug",
+      "version": "0.4.0",
+      "file": "plans/182-lorcana-self-play-triggers-with-an-exerted-or-damaged-condition-read-live-state-after-a-lethal-entrant-is-banished.md"
     }
   ],
   "settings": {
@@ -1638,7 +1646,7 @@
     "gitTagOnRelease": false,
     "requireAcceptance": true
   },
-  "last_seen_sha": "c8e481c683afa41076236f262467d7b20d953759",
+  "last_seen_sha": "af742192b5640d4743a9ee827ea6f701927579e5",
   "versionDates": {
     "0.1.1": "2026-12-12",
     "0.1.0": "2026-12-12",
