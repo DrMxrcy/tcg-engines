@@ -49,6 +49,7 @@ export const henryJWaternooseIiiChiefExecutiveOfficerEpic: CharacterCard = {
       text: "THE BOTTOM LINE While you have more cards in your inkwell than each opposing player, this character gets +2 {L}.",
       condition: {
         type: "comparison",
+        opponents: "each",
         left: {
           type: "cards-in-inkwell",
           controller: "you",
@@ -72,6 +73,7 @@ export const henryJWaternooseIiiChiefExecutiveOfficerEpic: CharacterCard = {
       text: "THE BOTTOM LINE While you have more cards in your inkwell than each opposing player, this character gains Ward.",
       condition: {
         type: "comparison",
+        opponents: "each",
         left: {
           type: "cards-in-inkwell",
           controller: "you",

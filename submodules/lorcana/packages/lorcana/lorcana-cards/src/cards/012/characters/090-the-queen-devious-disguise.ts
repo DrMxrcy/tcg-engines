@@ -95,6 +95,7 @@ export const theQueenDeviousDisguise: CharacterCard = {
       },
       condition: {
         type: "comparison",
+        opponents: "any",
         left: {
           type: "lore",
           controller: "opponent",

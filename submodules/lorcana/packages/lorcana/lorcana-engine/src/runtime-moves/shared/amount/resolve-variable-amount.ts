@@ -236,8 +236,10 @@ function resolveOpponentScopedValue(
     return valueByPlayer(controllerId);
   }
 
+  // Players who left a multiplayer game are no longer opponents (CR 9.2.3).
+  const removedPlayers = context.ctx.G.removedPlayers;
   const opponents = context.ctx.framework.state.playerIds.filter(
-    (playerId) => playerId !== controllerId,
+    (playerId) => playerId !== controllerId && !removedPlayers?.includes(playerId),
   );
   if (controller === "opponent") {
     const firstOpponent = opponents[0];

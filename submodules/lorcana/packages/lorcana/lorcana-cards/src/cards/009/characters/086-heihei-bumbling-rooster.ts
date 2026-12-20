@@ -45,6 +45,7 @@ export const heiheiBumblingRooster: CharacterCard = {
     {
       condition: {
         type: "comparison",
+        opponents: "any",
         left: {
           type: "cards-in-inkwell",
           controller: "opponent",

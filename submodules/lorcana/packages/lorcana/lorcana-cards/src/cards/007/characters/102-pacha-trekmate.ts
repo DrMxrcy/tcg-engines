@@ -45,6 +45,7 @@ export const pachaTrekmate: CharacterCard = {
     {
       condition: {
         type: "comparison",
+        opponents: "each",
         left: {
           type: "cards-in-hand",
           controller: "you",

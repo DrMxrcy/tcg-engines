@@ -49,6 +49,7 @@ export const gastonSchemingSuitor: CharacterCard = {
       type: "static",
       condition: {
         type: "resource-count",
+        opponents: "any",
         what: "cards-in-hand",
         controller: "opponent",
         comparison: "equal",

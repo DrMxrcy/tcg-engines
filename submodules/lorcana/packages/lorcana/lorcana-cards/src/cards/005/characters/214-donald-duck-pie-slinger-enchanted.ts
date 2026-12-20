@@ -93,6 +93,7 @@ export const donaldDuckPieSlingerEnchanted: CharacterCard = {
           value: 10,
         },
         type: "comparison",
+        opponents: "any",
       },
     },
   ],

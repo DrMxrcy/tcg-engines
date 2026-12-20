@@ -59,6 +59,7 @@ export const mushuStealthyDragon: CharacterCard = {
       },
       condition: {
         type: "comparison",
+        opponents: "any",
         left: {
           type: "cards-in-hand",
           controller: "opponent",
