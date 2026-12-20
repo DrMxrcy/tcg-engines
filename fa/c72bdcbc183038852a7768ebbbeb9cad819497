@@ -1,0 +1,34 @@
+.roadmap/plans/176-lorcana-the-caster-can-skip-the-owner-s-ordering-prompt-for-under-the-sea-by-passing-a-full-ordering-when-playing-the.md
+  s_9c509ad8502305::t_492e4101dbec01 27
+  s_6f7bd06b52aab6::t_41c15217e465ae 6,25,31-40
+.roadmap/config.json
+  s_9c509ad8502305::t_a7a13bf35f9f21 1601
+CHANGELOG.internal.md
+  s_6f7bd06b52aab6::t_9b3ddc9e2d4df4 75
+ROADMAP.md
+  s_6f7bd06b52aab6::t_177776a624c03d 29,61
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "fac72bdcbc183038852a7768ebbbeb9cad819497",
+  "prompts": {},
+  "sessions": {
+    "s_6f7bd06b52aab6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "69acb8af-7ab9-4e97-9216-c6ab9679ed6f",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    },
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
