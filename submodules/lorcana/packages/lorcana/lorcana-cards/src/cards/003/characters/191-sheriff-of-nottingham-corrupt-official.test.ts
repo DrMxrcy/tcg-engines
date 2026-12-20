@@ -95,8 +95,7 @@ describe("Sheriff of Nottingham - Corrupt Official", () => {
       expect(testEngine.asPlayerOne().getDamage(opposingCharacter)).toBe(0);
     });
 
-    // RULING FAILS (CHORE-121, BUG-170): engine batches the 7 simultaneous discards into one Taxes Should Hurt trigger (triggerAmount 7), so only 1 damage is dealt
-    it.skip("ruling: discarding 7 cards at once with A Whole New World lets Taxes Should Hurt deal 7 damage", () => {
+    it("ruling: discarding 7 cards at once with A Whole New World lets Taxes Should Hurt deal 7 damage", () => {
       const sturdyOpponent = createMockCharacter({
         id: "sheriff-co-sturdy-opponent",
         name: "Sturdy Opponent",

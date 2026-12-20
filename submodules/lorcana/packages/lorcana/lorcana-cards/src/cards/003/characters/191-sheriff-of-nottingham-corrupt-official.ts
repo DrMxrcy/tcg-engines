@@ -57,7 +57,7 @@ export const sheriffOfNottinghamCorruptOfficial: CharacterCard = {
       text: "TAXES SHOULD HURT Whenever you discard a card, you may deal 1 damage to chosen opposing character.",
       trigger: {
         event: "discard",
-        on: "CONTROLLER",
+        on: { controller: "you" },
         timing: "whenever",
       },
       type: "triggered",
