@@ -1,0 +1,62 @@
+.roadmap/plans/145-lorcana-multiplayer-each-opponent-effects-reach-every-opponent-and-chosen-by-an-opponent-prompts-ask-each-opponent.md
+  s_9c509ad8502305::t_4869e416148e6f 29
+  s_9c509ad8502305::t_1c1fb193ae2fbe 33-34
+  s_9c509ad8502305::t_85f2dda4709764 35-36
+  s_9c509ad8502305::t_30b36ea48f39ec 6,37-38
+  s_9c509ad8502305::t_d1d7fa4e54851c 25
+  s_9c509ad8502305::t_822a985f1e10da 27
+.roadmap/plans/195-lorcana-manual-debug-moves-manualsetlore-manualsetinkdrops-manualshuffledeck-and-the-other-manual-moves-are-valid-in.md
+  s_9c509ad8502305::t_a52fc431e4e814 20
+  s_9c509ad8502305::t_d432b7a273cdb0 24
+  s_9c509ad8502305::t_e02ea08a8c089f 30-31
+  s_9c509ad8502305::t_7c4f04325a2081 32-33
+  s_9c509ad8502305::t_5f49ceb5c167fe 36-39
+  s_9c509ad8502305::t_5fd63121f268dc 19
+  s_9c509ad8502305::t_b4b59c59f8c73a 6,34-35
+  s_9c509ad8502305::t_c911919f1b6161 15
+  s_9c509ad8502305::t_fb013e1542ef48 26
+  s_9c509ad8502305::t_e5a5c44b1a2d54 27
+  s_9c509ad8502305::t_aaf614b72619bf 16
+.roadmap/plans/194-lorcana-multiplayer-when-a-leaving-player-was-making-a-mandatory-choice-for-another-player-s-effect-the-rest-of-that.md
+  s_9c509ad8502305::t_b0f19ce74df0d1 15
+  s_9c509ad8502305::t_43e972a136baaf 27
+  s_9c509ad8502305::t_a868baf3628899 19
+  s_9c509ad8502305::t_1cc132b7900e60 30-31
+  s_9c509ad8502305::t_b1e309ed34d76f 20
+  s_9c509ad8502305::t_3940e44eeea82f 6,34-35
+  s_9c509ad8502305::t_44c89622d0b4f0 16
+  s_9c509ad8502305::t_395376a5b36fa8 32-33
+  s_9c509ad8502305::t_b4d7641556c3fc 26
+  s_9c509ad8502305::t_5810421eac4ac1 24
+.roadmap/config.json
+  s_9c509ad8502305::t_a3f412613ddb06 4,1754-1761
+  s_9c509ad8502305::t_1cc132b7900e60 1769
+CHANGELOG.internal.md
+  s_9c509ad8502305::t_3940e44eeea82f 56
+  s_9c509ad8502305::t_30b36ea48f39ec 39
+  s_9c509ad8502305::t_a3f412613ddb06 58
+  s_9c509ad8502305::t_b4b59c59f8c73a 57
+.roadmap/plans/196-lorcana-eeyore-in-the-way-and-ursula-s-plan-encode-their-next-turn-as-until-start-of-next-turn-so-in-3-players-every.md
+  s_9c509ad8502305::t_a3f412613ddb06 1-30
+ROADMAP.md
+  s_9c509ad8502305::t_30b36ea48f39ec 34
+  s_9c509ad8502305::t_a3f412613ddb06 31,51
+  s_9c509ad8502305::t_3940e44eeea82f 49
+  s_9c509ad8502305::t_b4b59c59f8c73a 50
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e3d05b18139fbb75a86d2fea9ba67c130b913991",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
