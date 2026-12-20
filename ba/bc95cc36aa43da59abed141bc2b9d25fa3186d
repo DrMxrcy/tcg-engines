@@ -1,0 +1,31 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/lorcana-engine-base.ts
+  s_9c509ad8502305::t_c58fbe78de9174 4602
+  s_9c509ad8502305::t_e78d75761e7220 4754
+  s_9c509ad8502305::t_3755db8379cc16 354-355
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/013/items/171-hanas-inkcaster.test.ts
+  s_9c509ad8502305::t_0c5531261ef26f 128-198
+submodules/lorcana/packages/lorcana/lorcana-engine/src/types/runtime-move-params.ts
+  s_9c509ad8502305::t_a7edac8c5aa67a 125-126
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/moves/abilities/activate-ability.ts
+  s_9c509ad8502305::t_3ca4ccae02eec2 1432
+  s_9c509ad8502305::t_1750dac1caf14c 911-919
+  s_9c509ad8502305::t_ed972ba6e62855 1430-1431
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/002/characters/020-rapunzel-sunshine.test.ts
+  s_9c509ad8502305::t_9e3a3a2f0ca7d7 64-85
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "babc95cc36aa43da59abed141bc2b9d25fa3186d",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
