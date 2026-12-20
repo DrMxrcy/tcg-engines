@@ -1,0 +1,40 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/ismcts-policy.ts
+  s_9c509ad8502305::t_718b6de9b255c2 183,185
+  s_9c509ad8502305::t_fac42c826ce41e 354,469-473
+  s_9c509ad8502305::t_d49df9517c47c3 1-11,16,21,23-85,90-93,96-99,101,104-135,137-139,157-165,171-172,200,202-205,218-239,242-246,248-251,254-255,257,260,262,267,272-273,275-353,355-371,378-468,474-503
+  s_9c509ad8502305::t_a5f3db8e330990 12-15,17-20,22,86-89,94-95,100,102-103,136,140-156,166-170,173-182,184,186-199,201,206-217,240-241,247,252-253,256,258-259,261,263-266,268-271,274,372-377
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/ismcts-policy.test.ts
+  s_9c509ad8502305::t_fac42c826ce41e 150-159,164-173,178-187,192-201,214-215,391-395
+  s_9c509ad8502305::t_73eca7a0ca364b 1-7,9-49,54-56,58-60,76,84,142-146,148-149,161-163,175-177,189-191,203-213,216,220-260,264,274,279,281-284,294-295,300-304,373-390,396-401,410-428
+  s_9c509ad8502305::t_c5148c98087ae6 50-53,57,147,160,174,188,202,217-219
+  s_9c509ad8502305::t_6d10fb6fbba07d 8,61-75,78-83,85-88,90,93-110,123-141,261,275,277-278,280,285-293,296-299,305-372,402-409
+  s_9c509ad8502305::t_41ea77881fd667 262-263,265-273
+  s_9c509ad8502305::t_2d72181567293f 77,89,91-92,111-122,276
+  s_9c509ad8502305::t_6aa96440aa31c3 429
+submodules/lorcana/packages/lorcana/lorcana-engine/src/index.ts
+  s_9c509ad8502305::t_57258c4c948665 129
+  s_9c509ad8502305::t_986ffebc726f0d 99-105
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/fast-rollout.ts
+  s_9c509ad8502305::t_12b69b5ea3bd2d 36-37,48-67
+  s_9c509ad8502305::t_7dccc1e15c2bd6 197-200
+submodules/lorcana/packages/lorcana/lorcana-engine/src/lorcana-server.ts
+  s_9c509ad8502305::t_448925025eda9a 617
+  s_9c509ad8502305::t_1c9cc711ff4eb2 52
+  s_9c509ad8502305::t_441c8ccc5c01ba 572-573,576-586
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "adc57a65603ad187a07ab60bb8e414a37e884849",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
