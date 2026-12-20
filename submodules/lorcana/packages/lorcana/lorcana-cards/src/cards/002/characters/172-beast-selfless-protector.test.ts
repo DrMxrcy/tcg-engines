@@ -5,6 +5,7 @@ import { flounderVoiceOfReason } from "../../001/characters/145-flounder-voice-o
 import { teethAndAmbitions } from "../actions/130-teeth-and-ambitions";
 import { thePrinceNeverGivesUp } from "./195-the-prince-never-gives-up";
 import { resist } from "../../../helpers/abilities/resist";
+import { fireTheCannons } from "../../001/actions/197-fire-the-cannons";
 
 const allyCharacter = createMockCharacter({
   id: "beast-shield-ally",
@@ -31,6 +32,36 @@ const resistantBeast = createMockCharacter({
   strength: 2,
   willpower: 8,
   abilities: [...beastSelflessProtector.abilities!, resist(1)],
+});
+
+const cantBeDealtDamage = {
+  id: "beast-shield-cant-be-dealt-damage",
+  type: "static" as const,
+  effect: {
+    type: "restriction" as const,
+    restriction: "cant-be-dealt-damage" as const,
+    target: "SELF" as const,
+  },
+  text: "This character can't be dealt damage.",
+};
+
+// Same SHIELD ANOTHER ability, plus "this character can't be dealt damage".
+const protectedBeast = createMockCharacter({
+  id: "beast-shield-protected-beast",
+  name: "Protected Beast",
+  cost: 6,
+  strength: 2,
+  willpower: 8,
+  abilities: [...beastSelflessProtector.abilities!, cantBeDealtDamage],
+});
+
+const protectedAlly = createMockCharacter({
+  id: "beast-shield-protected-ally",
+  name: "Beast Shield Protected Ally",
+  cost: 2,
+  strength: 1,
+  willpower: 4,
+  abilities: [cantBeDealtDamage],
 });
 
 const opponentAttacker = createMockCharacter({
@@ -185,6 +216,94 @@ describe("Beast - Selfless Protector", () => {
         opponentAttacker.strength - 1,
       );
       expect(testEngine.asPlayerTwo().getDamage(opponentAttacker)).toBe(resistantBeast.strength);
+    });
+  });
+
+  // CR 6.5.3 / 1.9.1.2: only the original target "would be dealt damage". Its restriction stops
+  // the event (nothing to replace); Beast only gets damage counters put on it, which aren't
+  // dealt damage, so Beast's own "can't be dealt damage" doesn't stop them.
+  describe("can't be dealt damage with a redirect", () => {
+    it("challenge: Beast that can't be dealt damage still gets the counters", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        { play: [protectedBeast, { card: allyCharacter, exerted: true }] },
+        { play: [opponentAttacker] },
+      );
+      expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+
+      expect(
+        testEngine.asPlayerTwo().challenge(opponentAttacker, allyCharacter),
+      ).toBeSuccessfulCommand();
+
+      expect(testEngine.asPlayerOne().getDamage(protectedBeast)).toBe(opponentAttacker.strength);
+      expect(testEngine.asPlayerOne().getDamage(allyCharacter)).toBe(0);
+    });
+
+    it("challenge: an ally that can't be dealt damage puts nothing on Beast", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        { play: [beastSelflessProtector, { card: protectedAlly, exerted: true }] },
+        { play: [opponentAttacker] },
+      );
+      expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+
+      expect(
+        testEngine.asPlayerTwo().challenge(opponentAttacker, protectedAlly),
+      ).toBeSuccessfulCommand();
+
+      expect(testEngine.asPlayerOne().getDamage(beastSelflessProtector)).toBe(0);
+      expect(testEngine.asPlayerOne().getDamage(protectedAlly)).toBe(0);
+    });
+
+    it("effect: Beast that can't be dealt damage still gets the counters", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          hand: [fireTheCannons],
+          inkwell: fireTheCannons.cost,
+          play: [protectedBeast, allyCharacter],
+        },
+        {},
+      );
+
+      expect(
+        testEngine.asPlayerOne().playCard(fireTheCannons, { targets: [allyCharacter] }),
+      ).toBeSuccessfulCommand();
+
+      expect(testEngine.asPlayerOne().getDamage(protectedBeast)).toBe(2);
+      expect(testEngine.asPlayerOne().getDamage(allyCharacter)).toBe(0);
+    });
+
+    it("effect: Beast that can't be dealt damage takes no damage when chosen itself", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          hand: [fireTheCannons],
+          inkwell: fireTheCannons.cost,
+          play: [protectedBeast, allyCharacter],
+        },
+        {},
+      );
+
+      expect(
+        testEngine.asPlayerOne().playCard(fireTheCannons, { targets: [protectedBeast] }),
+      ).toBeSuccessfulCommand();
+
+      expect(testEngine.asPlayerOne().getDamage(protectedBeast)).toBe(0);
+    });
+
+    it("effect: an ally that can't be dealt damage puts nothing on Beast", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          hand: [fireTheCannons],
+          inkwell: fireTheCannons.cost,
+          play: [beastSelflessProtector, protectedAlly],
+        },
+        {},
+      );
+
+      expect(
+        testEngine.asPlayerOne().playCard(fireTheCannons, { targets: [protectedAlly] }),
+      ).toBeSuccessfulCommand();
+
+      expect(testEngine.asPlayerOne().getDamage(beastSelflessProtector)).toBe(0);
+      expect(testEngine.asPlayerOne().getDamage(protectedAlly)).toBe(0);
     });
   });
 

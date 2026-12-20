@@ -237,19 +237,24 @@ function resolveChallengeDamage(
         )
       : 0;
 
-  // Check for "cant-be-dealt-damage" static restriction on targets
-  const defenderHasDamageRestriction = hasStaticCardRestriction({
-    state: ctx.framework.state as Parameters<typeof hasStaticCardRestriction>[0]["state"],
-    cardId: finalDefenderTargetId,
-    restriction: "cant-be-dealt-damage",
-    registry,
-  });
-  const attackerHasDamageRestriction = hasStaticCardRestriction({
-    state: ctx.framework.state as Parameters<typeof hasStaticCardRestriction>[0]["state"],
-    cardId: finalAttackerTargetId,
-    restriction: "cant-be-dealt-damage",
-    registry,
-  });
+  // "Can't be dealt damage" applies to the card that would be dealt the damage (checked in
+  // finalizeChallengeDamageAmount); a redirect target only gets counters put on it (CR 1.9.1.2).
+  const defenderHasDamageRestriction =
+    finalDefenderTargetId === defenderId &&
+    hasStaticCardRestriction({
+      state: ctx.framework.state as Parameters<typeof hasStaticCardRestriction>[0]["state"],
+      cardId: finalDefenderTargetId,
+      restriction: "cant-be-dealt-damage",
+      registry,
+    });
+  const attackerHasDamageRestriction =
+    finalAttackerTargetId === attackerId &&
+    hasStaticCardRestriction({
+      state: ctx.framework.state as Parameters<typeof hasStaticCardRestriction>[0]["state"],
+      cardId: finalAttackerTargetId,
+      restriction: "cant-be-dealt-damage",
+      registry,
+    });
 
   const effectiveAttackerToDefenderDamage = defenderHasDamageRestriction
     ? 0
