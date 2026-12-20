@@ -28,13 +28,13 @@
 
 ### [x] v0.4.0 — 100% · 39 items · shipped 2026-12-20 ([history](CHANGELOG.internal.md))
 
-### [ ] v0.5.0 — 93%
+### [ ] v0.5.0 — 95%
 - [x] **#131 Lorcana: an EACH_OPPONENT any-number discard never prompts the second opponent in a 3-player game** `bug` — 100% ([plan](.roadmap/plans/131-lorcana-an-each-opponent-any-number-discard-never-prompts-the-second-opponent-in-a-3-player-game.md))
 - [x] **#144 Lorcana multiplayer: a player who leaves (concede, deck-out, forfeit, clock) is removed and the game goes on; last player wins** `feature` — 100% ([plan](.roadmap/plans/144-lorcana-multiplayer-a-player-who-leaves-concede-deck-out-forfeit-clock-is-removed-and-the-game-goes-on-last-player-wins.md))
 - [x] **#145 Lorcana multiplayer: "each opponent" effects reach every opponent, and "chosen by an opponent" prompts ask each opponent** `feature` — 100% ([plan](.roadmap/plans/145-lorcana-multiplayer-each-opponent-effects-reach-every-opponent-and-chosen-by-an-opponent-prompts-ask-each-opponent.md))
 - [x] **#146 Lorcana multiplayer: "chosen opponent" offers a real choice of opponent (about 34 cards)** `feature` — 100% ([plan](.roadmap/plans/146-lorcana-multiplayer-chosen-opponent-offers-a-real-choice-of-opponent-about-34-cards.md))
 - [x] **#147 Lorcana multiplayer: opponent conditions and amounts (any / each / sum), "that player" and "their next turn" with N players** `feature` — 100% ([plan](.roadmap/plans/147-lorcana-multiplayer-opponent-conditions-and-amounts-any-each-sum-that-player-and-their-next-turn-with-n-players.md))
-- [ ] **#148 Lorcana multiplayer: 3/4-seat bot fuzz in the gates, and a 3-player test for every corrected card** `chore` — 0% ([plan](.roadmap/plans/148-lorcana-multiplayer-3-4-seat-bot-fuzz-in-the-gates-and-a-3-player-test-for-every-corrected-card.md))
+- [ ] **#148 Lorcana multiplayer: 3/4-seat bot fuzz in the gates, and a 3-player test for every corrected card** `chore` — 50% ([plan](.roadmap/plans/148-lorcana-multiplayer-3-4-seat-bot-fuzz-in-the-gates-and-a-3-player-test-for-every-corrected-card.md))
 - [x] **#149 Lorcana: the bot ignores the match lore goal (Pack Rush, multiplayer presets) and plans for 20** `bug` — 100% ([plan](.roadmap/plans/149-lorcana-the-bot-ignores-the-match-lore-goal-pack-rush-multiplayer-presets-and-plans-for-20.md))
 - [x] **#150 Lorcana server adapter: N seats, forwarded match rules and N-player clocks (changes what the app imports; needs owner OK)** `feature` — 100% ([plan](.roadmap/plans/150-lorcana-server-adapter-n-seats-forwarded-match-rules-and-n-player-clocks-changes-what-the-app-imports-needs-owner-ok.md))
 - [ ] **#151 Lorcana: Pod preset (Core/Infinity decks, 20 lore, 3-4 seats, random first player) and a 4-player bot gate** `feature` — 0% ([plan](.roadmap/plans/151-lorcana-pod-preset-core-infinity-decks-20-lore-3-4-seats-random-first-player-and-a-4-player-bot-gate.md))
@@ -49,6 +49,7 @@
 - [x] **#194 Lorcana multiplayer: when a leaving player was making a mandatory choice for another player's effect, the rest of that effect is dropped** `bug` — 100% ([plan](.roadmap/plans/194-lorcana-multiplayer-when-a-leaving-player-was-making-a-mandatory-choice-for-another-player-s-effect-the-rest-of-that.md))
 - [x] **#195 Lorcana: manual debug moves (manualSetLore, manualSetInkDrops, manualShuffleDeck and the other manual* moves) are valid in main game for any player, with no server-only flag or actor check** `bug` — 100% ([plan](.roadmap/plans/195-lorcana-manual-debug-moves-manualsetlore-manualsetinkdrops-manualshuffledeck-and-the-other-manual-moves-are-valid-in.md))
 - [x] **#196 Lorcana: Eeyore - In the Way and Ursula's Plan encode "their next turn" as until-start-of-next-turn, so in 3+ players every opponent's restriction lasts until the controller's next turn** `bug` — 100% ([plan](.roadmap/plans/196-lorcana-eeyore-in-the-way-and-ursula-s-plan-encode-their-next-turn-as-until-start-of-next-turn-so-in-3-players-every.md))
+- [x] **#197 Lorcana multiplayer: a card id passed to the chosen-opponent prompt is accepted without progress, so bots loop on Do You Want to Build A Snowman? until the action limit** `bug` — 100% ([plan](.roadmap/plans/197-lorcana-multiplayer-a-card-id-passed-to-the-chosen-opponent-prompt-is-accepted-without-progress-so-bots-loop-on-do-you.md))
 
 ### [ ] v0.6.0 — 0%
 - [ ] **#152 Coconut: record the rulings for questions no official source answers** `chore` — 0% ([plan](.roadmap/plans/152-coconut-record-the-rulings-for-questions-no-official-source-answers.md))

@@ -56,6 +56,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 - Lorcana multiplayer: when a leaving player was making a mandatory choice for another player's effect, the rest of that effect is dropped
 - Lorcana: manual debug moves (manualSetLore, manualSetInkDrops, manualShuffleDeck and the other manual* moves) are valid in main game for any player, with no server-only flag or actor check
 - Lorcana: Eeyore - In the Way and Ursula's Plan encode "their next turn" as until-start-of-next-turn, so in 3+ players every opponent's restriction lasts until the controller's next turn
+- Lorcana multiplayer: a card id passed to the chosen-opponent prompt is accepted without progress, so bots loop on Do You Want to Build A Snowman? until the action limit
 
 ### ⚡ Improved
 - (pending) Lorcana multiplayer: 3/4-seat bot fuzz in the gates, and a 3-player test for every corrected card
