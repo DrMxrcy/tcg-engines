@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "0.3.0",
-  "nextId": 141,
+  "nextId": 142,
   "items": [
     {
       "id": 1,
@@ -1260,6 +1260,14 @@
       "type": "bug",
       "version": "0.4.0",
       "file": "plans/140-lorcana-hana-s-inkcaster-uses-a-flat-amount-2-where-the-card-prints-up-to-2.md"
+    },
+    {
+      "id": 141,
+      "slug": "lorcana-vine-pod-accepts-a-different-name-card-for-its-same-name-choice-and-silently-does-nothing-resolve-returns",
+      "title": "Lorcana: Vine Pod accepts a different-name card for its same-name choice and silently does nothing (resolve returns success)",
+      "type": "bug",
+      "version": "0.4.0",
+      "file": "plans/141-lorcana-vine-pod-accepts-a-different-name-card-for-its-same-name-choice-and-silently-does-nothing-resolve-returns.md"
     }
   ],
   "settings": {

@@ -24,6 +24,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 - (pending) Lorcana: four card definitions drop a printed cost, count or condition (Cinderella - The Right One, Raya - Fierce Protector, Chi-Fu - Imperial Advisor, Brom Bones - Burly Bully)
 - (pending) Lorcana: a classification gained from a static ability is ignored by other static abilities (Chief Bogo - Calling the Shots DEPUTIZE + Judy Hopps - Lead Detective)
 - (pending) Lorcana: Hana's Inkcaster uses a flat amount 2 where the card prints "up to 2"
+- (pending) Lorcana: Vine Pod accepts a different-name card for its same-name choice and silently does nothing (resolve returns success)
 
 ### ⚡ Improved
 - (pending) Each official card clarification in LorcanaJSON is checked against the engine; mismatches become bugs.
