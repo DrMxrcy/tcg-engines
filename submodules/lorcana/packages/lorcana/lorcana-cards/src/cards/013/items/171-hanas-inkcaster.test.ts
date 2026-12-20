@@ -70,6 +70,61 @@ describe("Hana's Inkcaster", () => {
       expect(testEngine.asPlayerOne().hasKeyword(stackedCharacter, "Resist")).toBe(false);
     });
 
+    it("lets the player choose to remove fewer than 2 damage (up to 2)", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+        play: [hanasInkcaster, { card: damagedCharacter, damage: 3 }],
+        deck: 2,
+      });
+
+      expect(
+        testEngine.asPlayerOne().activateAbility(hanasInkcaster, {
+          ability: "REJUVENATING FLOURISH",
+        }),
+      ).toBeSuccessfulCommand();
+      expect(
+        testEngine.asPlayerOne().resolveNextPending({ targets: [damagedCharacter], amount: 1 }),
+      ).toBeSuccessfulCommand();
+
+      expect(testEngine.asPlayerOne().getDamage(damagedCharacter)).toBe(2);
+    });
+
+    it("lets the player choose to remove 0 damage", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+        play: [hanasInkcaster, { card: damagedCharacter, damage: 3 }],
+        deck: 2,
+      });
+
+      expect(
+        testEngine.asPlayerOne().activateAbility(hanasInkcaster, {
+          ability: "REJUVENATING FLOURISH",
+        }),
+      ).toBeSuccessfulCommand();
+      expect(
+        testEngine.asPlayerOne().resolveNextPending({ targets: [damagedCharacter], amount: 0 }),
+      ).toBeSuccessfulCommand();
+
+      expect(testEngine.asPlayerOne().getDamage(damagedCharacter)).toBe(3);
+    });
+
+    it("still gives Resist +1 when fewer than 2 damage is removed from a character with a card under it", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+        play: [hanasInkcaster, { card: stackedCharacter, damage: 2, cardsUnder: [cardUnder] }],
+        deck: 2,
+      });
+
+      expect(
+        testEngine.asPlayerOne().activateAbility(hanasInkcaster, {
+          ability: "REJUVENATING FLOURISH",
+        }),
+      ).toBeSuccessfulCommand();
+      expect(
+        testEngine.asPlayerOne().resolveNextPending({ targets: [stackedCharacter], amount: 1 }),
+      ).toBeSuccessfulCommand();
+
+      expect(testEngine.asPlayerOne().getDamage(stackedCharacter)).toBe(1);
+      expect(testEngine.asPlayerOne().getKeywordValue(stackedCharacter, "Resist")).toBe(1);
+    });
+
     it("cannot be activated while exerted", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
         play: [
