@@ -3,7 +3,7 @@ id: 141
 title: Lorcana: Vine Pod accepts a different-name card for its same-name choice and silently does nothing (resolve returns success)
 type: bug
 version: 0.4.0
-status: planned
+status: done
 created: 2026-12-19
 ---
 
@@ -21,10 +21,15 @@ created: 2026-12-19
 
 ## ✅ Acceptance
 - **Passes when:** the repro steps above no longer reproduce the symptom
+  > accepted: 2026-12-20 different-name pick rejected, card stays in hand, then the same-name pick plays it free
 - **Passes when:** the regression test fails on the old code and passes on the fix
+  > accepted: 2026-12-20 before 2 fail, after 7 pass
 - **Fails if:** valid Vine Pod use changes.
 
 ## 🛠️ Checklist
-- [ ] Step 1: Write a reproduction test
-- [ ] Step 2: Apply the fix
-- [ ] Step 3: Verify suite is green
+- [x] Step 1: Write a reproduction test
+  > evidence: different-name tests before: "Expected command not to succeed, but received success" (5 pass 2 fail); ink/app 1f5dba50a (2026-12-20)
+- [x] Step 2: Apply the fix
+  > evidence: validatePlayCardEffectSelection (name-restricted filters, hand/discard/inkwell sources) called from validatePendingEffectParams for optional play-card selections; lane executor; verifier (sonnet) CONFIRMED (low: off-zone ids still left to the resolver; resolveBag path has no card exposed) (2026-12-20)
+- [x] Step 3: Verify suite is green
+  > evidence: fivem at ink/app d8d5795a7 (batch: 136,172,141,173,179): engine 1679 pass / 1 fail (baseline; LORCANA_STATIC_REGISTRY_VERIFY=1 also 1679/1); cards 11615 pass / 7 fail (generate-legacy-card-map, baseline); check-types types/engine/cards 0 errors (2026-12-20)

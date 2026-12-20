@@ -3,7 +3,7 @@ id: 136
 title: Lorcana: a lethal Shift through a play-card effect loses its own play trigger, and damaged/exerted play observers miss a lethal entrant
 type: bug
 version: 0.4.0
-status: planned
+status: done
 created: 2026-12-19
 foundIn: 115
 ---
@@ -22,10 +22,15 @@ foundIn: 115
 
 ## ✅ Acceptance
 - **Passes when:** the repro steps above no longer reproduce the symptom
+  > accepted: 2026-12-20 lethal Shift via Metamorphosis fires the own play trigger
 - **Passes when:** the regression test fails on the old code and passes on the fix
+  > accepted: 2026-12-20 before 1 fail, after 12 pass; enters-play-state + play-card-either 10 pass
 - **Fails if:** BUG-115 tests or non-lethal shifts change.
 
 ## 🛠️ Checklist
-- [ ] Step 1: Write a reproduction test
-- [ ] Step 2: Apply the fix
-- [ ] Step 3: Verify suite is green
+- [x] Step 1: Write a reproduction test
+  > evidence: lethal Shift test before: Expected 1 Received 0 (9 pass 1 fail); ink/app e4a3b593d (2026-12-20)
+- [x] Step 2: Apply the fix
+  > evidence: triggerCandidates snapshot on the effect shift route (+4 lines), same as the standard route and the playCard move; lane executor; verifier (sonnet) PARTIAL: symptom 2 split to BUG-180; low: effect-shift still omits the base card's own triggers (pre-existing, no card found) (2026-12-20)
+- [x] Step 3: Verify suite is green
+  > evidence: fivem at ink/app d8d5795a7 (batch: 136,172,141,173,179): engine 1679 pass / 1 fail (baseline; LORCANA_STATIC_REGISTRY_VERIFY=1 also 1679/1); cards 11615 pass / 7 fail (generate-legacy-card-map, baseline); check-types types/engine/cards 0 errors (2026-12-20)
