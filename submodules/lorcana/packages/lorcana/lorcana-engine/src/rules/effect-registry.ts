@@ -58,6 +58,33 @@ function countTurnsUntilControllerTurn(options?: {
   return (controllerIndex - turnIndex + playerIds.length) % playerIds.length;
 }
 
+/**
+ * "During their next turn" with more than two seats: the number of turns from
+ * the current turn until the target's owner next takes a turn (a full round
+ * when it is their turn now). Turn numbers advance one per seat, including the
+ * seats of players who left (pass-turn), so seat distance is turn distance.
+ * Undefined with two seats (the two-player windows below already match) or
+ * when the turn order is unknown in this context.
+ */
+function countTurnsUntilTargetOwnerTurn(options?: {
+  playerIds?: readonly PlayerId[];
+  targetOwnerId?: PlayerId;
+  turnPlayerId?: PlayerId;
+  currentPlayerId?: PlayerId;
+}): number | undefined {
+  const playerIds = options?.playerIds ?? [];
+  if (playerIds.length <= 2) {
+    return undefined;
+  }
+  const referencePlayerId = options?.turnPlayerId ?? options?.currentPlayerId;
+  const ownerIndex = options?.targetOwnerId ? playerIds.indexOf(options.targetOwnerId) : -1;
+  const turnIndex = referencePlayerId ? playerIds.indexOf(referencePlayerId) : -1;
+  if (ownerIndex < 0 || turnIndex < 0) {
+    return undefined;
+  }
+  return (ownerIndex - turnIndex + playerIds.length) % playerIds.length || playerIds.length;
+}
+
 export function resolveEffectWindow(
   currentTurn: number,
   duration: unknown,
@@ -87,7 +114,14 @@ export function resolveEffectWindow(
           startsAtTurn: turn + 1,
           expiresAtTurn: turn + 1,
         };
-      case "their-next-turn":
+      case "their-next-turn": {
+        const turnsUntilOwnerTurn = countTurnsUntilTargetOwnerTurn(options);
+        if (turnsUntilOwnerTurn !== undefined) {
+          return {
+            startsAtTurn: turn + turnsUntilOwnerTurn,
+            expiresAtTurn: turn + turnsUntilOwnerTurn,
+          };
+        }
         if (
           options?.currentPlayerId &&
           options?.targetOwnerId &&
@@ -102,6 +136,7 @@ export function resolveEffectWindow(
           startsAtTurn: turn + 2,
           expiresAtTurn: turn + 2,
         };
+      }
       case "until-start-of-next-turn":
         return {
           startsAtTurn: turn,
