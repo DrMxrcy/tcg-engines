@@ -1,0 +1,19 @@
+submodules/agnostic-simulator/packages/shared/src/game-engine/types.ts
+  s_9c509ad8502305::t_6862e813ceda70 316-327
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1ea417ef2cf5152257ab15bc91dc2b61f614ac39",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
