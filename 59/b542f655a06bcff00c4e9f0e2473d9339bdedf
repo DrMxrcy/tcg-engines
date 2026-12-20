@@ -1,0 +1,35 @@
+.roadmap/plans/182-lorcana-self-play-triggers-with-an-exerted-or-damaged-condition-read-live-state-after-a-lethal-entrant-is-banished.md
+  s_9c509ad8502305::t_e112ce76c930a8 6,34-35
+  s_9c509ad8502305::t_f38a66c858d111 15
+  s_9c509ad8502305::t_472b27de1c727e 16
+  s_9c509ad8502305::t_cf9042ffb342d9 26
+  s_9c509ad8502305::t_4b816b81de4ede 30-33
+  s_9c509ad8502305::t_704a72fc2be819 20
+  s_9c509ad8502305::t_b1900fd62cc76c 24
+  s_9c509ad8502305::t_dcce4c5160a6c4 27
+  s_9c509ad8502305::t_42f1a4a1043c26 19
+CHANGELOG.internal.md
+  s_9c509ad8502305::t_e112ce76c930a8 81
+ROADMAP.md
+  s_9c509ad8502305::t_e112ce76c930a8 29,67
+.roadmap/config.json
+  s_9c509ad8502305::t_754ba2c864e1dd 1649
+.roadmap/plans/089-follow-up-track-upstream-intake-of-236-237-and-238-so-the-app-can-return-its-pin-to-an-upstream-commit-remaining-steps.md
+  s_9c509ad8502305::t_36a1ee91137b2b 29
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "59b542f655a06bcff00c4e9f0e2473d9339bdedf",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
