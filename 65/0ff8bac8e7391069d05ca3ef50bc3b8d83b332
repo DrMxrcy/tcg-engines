@@ -1,0 +1,25 @@
+CHANGELOG.internal.md
+  s_af20639fe91756::t_ebe65bd167c58c 27
+.roadmap/plans/141-lorcana-vine-pod-accepts-a-different-name-card-for-its-same-name-choice-and-silently-does-nothing-resolve-returns.md
+  s_af20639fe91756::t_ebe65bd167c58c 1-30
+ROADMAP.md
+  s_af20639fe91756::t_ebe65bd167c58c 68
+.roadmap/config.json
+  s_af20639fe91756::t_ebe65bd167c58c 4,1263-1270
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "650ff8bac8e7391069d05ca3ef50bc3b8d83b332",
+  "prompts": {},
+  "sessions": {
+    "s_af20639fe91756": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6ccc00ca-dea3-4f96-81eb-732366b77a25",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
