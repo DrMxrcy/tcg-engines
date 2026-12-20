@@ -1,0 +1,23 @@
+.roadmap/plans/116-lorcana-refresh-cr-rule-citations-in-engine-comments-and-tests-to-2-3-0.md
+  s_60bb03ef8df76b::t_b26c08380e4d4e 6,28,30,36-37
+CHANGELOG.internal.md
+  s_60bb03ef8df76b::t_2c9fddea496a68 59-60
+ROADMAP.md
+  s_60bb03ef8df76b::t_c615547515a647 26,40,43
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "dba9b65d6c74c62456c1f8d39bcac01658a71558",
+  "prompts": {},
+  "sessions": {
+    "s_60bb03ef8df76b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0e141780-ee52-44cd-acd4-3396d9a72e79",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
