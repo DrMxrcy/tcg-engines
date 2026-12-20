@@ -32,7 +32,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 ### ⚡ Improved
 - (pending) Coconut: record the rulings for questions no official source answers
 
-## v0.5.0 — (in progress)
+## v0.5.0 — 2026-12-20
 
 ### ✨ New
 - Lorcana multiplayer: a player who leaves (concede, deck-out, forfeit, clock) is removed and the game goes on; last player wins
@@ -57,7 +57,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 - Lorcana: manual debug moves (manualSetLore, manualSetInkDrops, manualShuffleDeck and the other manual* moves) are valid in main game for any player, with no server-only flag or actor check
 - Lorcana: Eeyore - In the Way and Ursula's Plan encode "their next turn" as until-start-of-next-turn, so in 3+ players every opponent's restriction lasts until the controller's next turn
 - Lorcana multiplayer: a card id passed to the chosen-opponent prompt is accepted without progress, so bots loop on Do You Want to Build A Snowman? until the action limit
-- (pending) Lorcana multiplayer: mulligan order runs from seat 1 instead of clockwise from the chosen starting player with 3-4 seats
+- Lorcana multiplayer: mulligan order runs from seat 1 instead of clockwise from the chosen starting player with 3-4 seats
 
 ### ⚡ Improved
 - Lorcana multiplayer: 3/4-seat bot fuzz in the gates, and a 3-player test for every corrected card
