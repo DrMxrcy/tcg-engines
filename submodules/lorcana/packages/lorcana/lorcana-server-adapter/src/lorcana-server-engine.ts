@@ -111,10 +111,26 @@ export class LorcanaServerEngine implements ServerGameEngine {
     };
   }
 
-  forfeit(winnerId: string, reason: string, context: DispatchContext): DispatchResult {
+  /**
+   * Server-authoritative forfeit. Without `options.loserId` the game ends for
+   * `winnerId`. With it (a clock or disconnect loss) only that seat loses: in
+   * a 3-4 player game it leaves and play goes on until one player remains
+   * (CR 9.2.3, 1.8.1.3); with two players the game ends for `winnerId`.
+   */
+  forfeit(
+    winnerId: string,
+    reason: string,
+    context: DispatchContext,
+    options: { loserId?: string } = {},
+  ): DispatchResult {
     const moveHistoryStartIndex = this.engine.getMoveHistory().length;
     const moveLogStartIndex = this.engine.getMoveLogHistory().length;
-    const result = this.engine.forfeitGame(winnerId as PlayerId, reason);
+    const result =
+      options.loserId === undefined
+        ? this.engine.forfeitGame(winnerId as PlayerId, reason)
+        : this.engine.forfeitGame(winnerId as PlayerId, reason, {
+            loserId: options.loserId as PlayerId,
+          });
     return this.#toDispatchResult(result, context, {
       actorId: winnerId,
       moveHistoryStartIndex,
