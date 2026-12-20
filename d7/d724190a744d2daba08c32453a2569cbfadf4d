@@ -1,0 +1,19 @@
+.roadmap/notes/2026-12-20-app-pin-handoff-33a7de8c3.md
+  s_9c509ad8502305::t_a54c41d08d793e 1-147
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d7d724190a744d2daba08c32453a2569cbfadf4d",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
