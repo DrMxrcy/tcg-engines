@@ -4,6 +4,8 @@
 
 import { describe, expect, it } from "bun:test";
 import type { PlayerId } from "#core";
+import { checkLoreWinCondition } from "../runtime-moves/state/game-state-check";
+import type { LorcanaG } from "../types";
 import {
   LorcanaMultiplayerTestEngine,
   PLAYER_ONE,
@@ -50,6 +52,72 @@ const freeAction = createMockAction({
   name: "Free Action",
   cost: 0,
   abilities: [{ type: "action", effect: { type: "draw", amount: 1, target: "CONTROLLER" } }],
+});
+
+const endWatcher = createMockCharacter({
+  id: "removal-end-watcher",
+  name: "End Watcher",
+  cost: 0,
+  abilities: [
+    {
+      type: "triggered",
+      trigger: { event: "end-turn", on: "OPPONENT", timing: "at" },
+      effect: { type: "gain-lore", amount: 1, target: "CONTROLLER" },
+    },
+  ],
+});
+// Each opponent may discard a card; the controller gains an ink drop for each
+// one who doesn't. The controller's later steps must survive a chooser leaving.
+const deal = createMockAction({
+  id: "removal-deal",
+  name: "Deal",
+  cost: 0,
+  abilities: [
+    {
+      type: "action",
+      effect: {
+        type: "sequence",
+        steps: [
+          {
+            type: "for-each-opponent",
+            effect: {
+              type: "sequence",
+              steps: [
+                {
+                  type: "optional",
+                  chooser: "OPPONENT",
+                  effect: { type: "discard", target: "OPPONENT", chosen: true, amount: 1 },
+                },
+                {
+                  type: "conditional",
+                  condition: { type: "not", condition: { type: "if-you-do" } },
+                  then: { type: "gain-ink-drop", amount: 1, target: "CONTROLLER" },
+                },
+              ],
+            },
+          },
+          { type: "gain-lore", amount: 3, target: "CONTROLLER" },
+        ],
+      },
+    },
+  ],
+});
+
+const selfDrawWatcher = createMockCharacter({
+  id: "removal-self-draw-watcher",
+  name: "Self Draw Watcher",
+  cost: 0,
+  abilities: [
+    {
+      type: "triggered",
+      trigger: { event: "draw", on: "YOU", timing: "whenever" },
+      effect: {
+        type: "optional",
+        chooser: "CONTROLLER",
+        effect: { type: "gain-lore", amount: 1, target: "CONTROLLER" },
+      },
+    },
+  ],
 });
 
 function removedPlayers(g: LorcanaMultiplayerTestEngine): PlayerId[] {
@@ -176,6 +244,117 @@ describe("CR 9.2.3: a player who leaves a multiplayer game", () => {
     expect(g.getBoard("authoritative").turnPlayer).toBe(PLAYER_TWO);
     expect(g.asPlayerTwo().hasPlayerRestriction(PLAYER_TWO, "cant-play-actions")).toBe(false);
     expect(g.asPlayerTwo().playCard(freeAction)).toBeSuccessfulCommand();
+  });
+});
+
+describe("CR 9.2.3: what a leaving player takes with them, and what stays", () => {
+  it("a choice the leaving player was making for another player's effect resolves with no selection", () => {
+    const g = LorcanaMultiplayerTestEngine.createWithFixture(
+      { hand: [deal], deck: 6 },
+      { hand: [filler], deck: 6 },
+      { additionalPlayers: { [third]: { hand: [filler], deck: 6 } } },
+    );
+    expect(g.asPlayerOne().playCard(deal)).toBeSuccessfulCommand();
+    expect(g.asPlayerTwo().getPendingEffects()).toHaveLength(1);
+
+    expect(g.asPlayerTwo().concede(PLAYER_TWO)).toBeSuccessfulCommand();
+    expect(g.asServer().hasGameEnded()).toBe(false);
+    // Player one's effect goes on to player three, then to its last step.
+    expect(
+      g.asLorcanaPlayer(third).resolveNextPending({ resolveOptional: false }),
+    ).toBeSuccessfulCommand();
+    expect(g.asPlayerOne().getPendingEffects()).toHaveLength(0);
+    expect(g.getInkDrops(PLAYER_ONE)).toBe(2);
+    expect(g.getLore(PLAYER_ONE)).toBe(3);
+    expect(g.getCardInstanceIdsInZone("hand", third)).toHaveLength(1);
+  });
+
+  it("conceding on your own turn still runs the End-of-Turn Phase for the other players", () => {
+    const g = LorcanaMultiplayerTestEngine.createWithFixture(
+      { deck: 6 },
+      { deck: 6, play: [endWatcher] },
+      { additionalPlayers: { [third]: { deck: 6 } } },
+    );
+    expect(g.asPlayerOne().concede(PLAYER_ONE)).toBeSuccessfulCommand();
+    const bag = g.asPlayerTwo().getBagEffects();
+    expect(bag).toHaveLength(1);
+    expect(g.getBoard("authoritative").priorityPlayer).toBe(PLAYER_TWO);
+    expect(g.asPlayerTwo().resolveBag(bag[0]!.id)).toBeSuccessfulCommand();
+    expect(g.getLore(PLAYER_TWO)).toBe(1);
+    expect(g.getBoard("authoritative").turnPlayer).toBe(PLAYER_TWO);
+    expect(g.getCurrentPhase()).toBe("main");
+  });
+
+  it("conceding during your own end of turn keeps that turn change going", () => {
+    const g = LorcanaMultiplayerTestEngine.createWithFixture(
+      { deck: 6 },
+      { deck: 6, play: [endWatcher] },
+      { additionalPlayers: { [third]: { deck: 6 } } },
+    );
+    expect(g.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+    const bag = g.asPlayerTwo().getBagEffects();
+    expect(bag).toHaveLength(1);
+
+    expect(g.asPlayerOne().concede(PLAYER_ONE)).toBeSuccessfulCommand();
+    expect(g.asPlayerTwo().getBagEffects()).toHaveLength(1);
+    const G = g.asServer().getState().G as LorcanaG;
+    expect(G.pendingTurnTransition).toMatchObject({
+      previousPlayer: PLAYER_ONE,
+      stage: "end-of-turn",
+      triggerWindowQueued: true,
+    });
+    expect(g.asPlayerTwo().resolveBag(bag[0]!.id)).toBeSuccessfulCommand();
+    expect(g.getLore(PLAYER_TWO)).toBe(1);
+    expect(g.getBoard("authoritative").turnPlayer).toBe(PLAYER_TWO);
+    expect(g.getTurnNumber()).toBe(2);
+  });
+
+  it("when the active player leaves, other players' bag entries still resolve", () => {
+    const g = LorcanaMultiplayerTestEngine.createWithFixture(
+      { hand: [freeAction], deck: 6, play: [selfDrawWatcher] },
+      { deck: 6, play: [drawWatcher] },
+      { additionalPlayers: { [third]: { deck: 6 } } },
+    );
+    expect(g.asPlayerOne().playCard(freeAction)).toBeSuccessfulCommand();
+    // The active player resolves their own entry first and is asked about it.
+    expect(g.getBoard("authoritative").priorityPlayer).toBe(PLAYER_ONE);
+    const bag = g
+      .asPlayerTwo()
+      .getBagEffects()
+      .filter((entry) => entry.controllerId === PLAYER_TWO);
+    expect(bag).toHaveLength(1);
+
+    expect(g.asPlayerOne().concede(PLAYER_ONE)).toBeSuccessfulCommand();
+    expect(g.getBoard("authoritative").priorityPlayer).toBe(PLAYER_TWO);
+    expect(g.asPlayerTwo().resolveBag(bag[0]!.id)).toBeSuccessfulCommand();
+    expect(g.getLore(PLAYER_TWO)).toBe(1);
+    expect(g.getBoard("authoritative").turnPlayer).toBe(PLAYER_TWO);
+  });
+
+  it("play skips consecutive seats of players who left (4 players, two leave)", () => {
+    const g = LorcanaMultiplayerTestEngine.createWithFixture(
+      { deck: 6 },
+      { deck: 6 },
+      { additionalPlayers: { [third]: { deck: 6 }, [fourth]: { deck: 6 } } },
+    );
+    expect(g.asPlayerTwo().concede(PLAYER_TWO)).toBeSuccessfulCommand();
+    expect(g.asLorcanaPlayer(third).concede(third)).toBeSuccessfulCommand();
+    expect(removedPlayers(g)).toEqual([PLAYER_TWO, third]);
+    expect(g.getBoard("authoritative").turnPlayer).toBe(PLAYER_ONE);
+
+    expect(g.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+    expect(g.getBoard("authoritative").turnPlayer).toBe(fourth);
+    // Seats two and three keep their turn numbers (2 and 3).
+    expect(g.getTurnNumber()).toBe(4);
+    expect(g.asLorcanaPlayer(fourth).passTurn()).toBeSuccessfulCommand();
+    expect(g.getBoard("authoritative").turnPlayer).toBe(PLAYER_ONE);
+    expect(g.getTurnNumber()).toBe(5);
+  });
+
+  it("a player who left can't win on lore", () => {
+    const lore = { [PLAYER_ONE]: 25, [PLAYER_TWO]: 3, [third]: 20 } as Record<PlayerId, number>;
+    expect(checkLoreWinCondition({ lore, removedPlayers: [PLAYER_ONE] })?.winner).toBe(third);
+    expect(checkLoreWinCondition({ lore, removedPlayers: [PLAYER_ONE, third] })).toBeUndefined();
   });
 });
 
