@@ -1,0 +1,22 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-game/definition.test.ts
+  s_9c509ad8502305::t_5b1404ab0bf1bb 217-219
+  s_9c509ad8502305::t_5e35b69efaabba 2,228-330
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-game/project-board.ts
+  s_9c509ad8502305::t_133262a2c5a7fb 508-567,577-579,582-586,590,592,594-597
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c087ef525deb33b1e9771cb9c4d6aa5d41306ba7",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
