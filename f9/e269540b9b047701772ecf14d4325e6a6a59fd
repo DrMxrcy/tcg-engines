@@ -1,0 +1,125 @@
+.roadmap/plans/138-lorcana-four-card-definitions-drop-a-printed-cost-count-or-condition-cinderella-the-right-one-raya-fierce-protector-chi.md
+  s_af20639fe91756::t_b01c6d5c3dde7d 15-16,19-20,25
+.roadmap/plans/152-coconut-record-the-rulings-for-questions-no-official-source-answers.md
+  s_af20639fe91756::t_de76df5c9e7ede 14-32
+  s_60bb03ef8df76b::t_d0083411a8282a 1-13,33-36
+.roadmap/plans/144-lorcana-multiplayer-a-player-who-leaves-concede-deck-out-forfeit-clock-is-removed-and-the-game-goes-on-last-player-wins.md
+  s_af20639fe91756::t_a4638c61d8ef6d 14-35
+  s_af20639fe91756::t_49661bf74551f2 11-13
+  s_af20639fe91756::t_4237c3b6650db3 1-10
+.roadmap/plans/146-lorcana-multiplayer-chosen-opponent-offers-a-real-choice-of-opponent-about-34-cards.md
+  s_af20639fe91756::t_ae21ee81299650 14-35
+  s_a8d235fc0b07cb::t_f326a7297be08e 1-13
+.roadmap/plans/157-coconut-card-data-all-31-coconuts-at-their-current-version-with-a-test-each-and-an-update-checklist.md
+  s_af20639fe91756::t_fba22a690aa5d1 14-34
+  s_a8d235fc0b07cb::t_a11c2263f7731c 1-13
+.roadmap/plans/135-lorcana-card-text-glitches-with-correct-effects-q3y-dzp-ti0-c7r-rjk-ltk-qi3-www.md
+  s_af20639fe91756::t_42d9c98286d39a 16-17,20-21,26
+.roadmap/plans/145-lorcana-multiplayer-each-opponent-effects-reach-every-opponent-and-chosen-by-an-opponent-prompts-ask-each-opponent.md
+  s_af20639fe91756::t_0f208756037933 14-15,18-21,24-27,30-35
+  s_af20639fe91756::t_9350e2c2d1d8a0 1-13,16-17,22-23,28-29
+.roadmap/plans/147-lorcana-multiplayer-opponent-conditions-and-amounts-any-each-sum-that-player-and-their-next-turn-with-n-players.md
+  s_af20639fe91756::t_67bdd2e54f1886 14-15,18-21,24-27,30-35
+  s_af20639fe91756::t_4ba2276c61f166 1-13,16-17,22-23,28-29
+.roadmap/plans/136-lorcana-a-lethal-shift-through-a-play-card-effect-loses-its-own-play-trigger-and-damaged-exerted-play-observers-miss-a.md
+  s_af20639fe91756::t_2cf503970c559b 16-17,20-21,26
+CHANGELOG.internal.md
+  s_af20639fe91756::t_9350e2c2d1d8a0 28
+  s_af20639fe91756::t_e054f62964ba00 10-13,20-23,26,37
+  s_af20639fe91756::t_fbc3e08531b290 19
+  s_af20639fe91756::t_4ba2276c61f166 30
+  s_af20639fe91756::t_5d4d46d847f81c 14
+  s_af20639fe91756::t_a6df65f6d6edc3 31
+  s_af20639fe91756::t_6a21e4369239ae 34-36
+  s_a8d235fc0b07cb::t_1011f9b0631e46 15-18,24-25,27,29,32-33,38-40
+.roadmap/plans/141-lorcana-vine-pod-accepts-a-different-name-card-for-its-same-name-choice-and-silently-does-nothing-resolve-returns.md
+  s_af20639fe91756::t_72e06c519ce581 15-16,19-20,25
+.roadmap/plans/148-lorcana-multiplayer-3-4-seat-bot-fuzz-in-the-gates-and-a-3-player-test-for-every-corrected-card.md
+  s_af20639fe91756::t_64f2104ea68fd4 14-33
+  s_a8d235fc0b07cb::t_43bc089b471da4 1-13
+.roadmap/plans/149-lorcana-the-bot-ignores-the-match-lore-goal-pack-rush-multiplayer-presets-and-plans-for-20.md
+  s_af20639fe91756::t_6a21e4369239ae 1-14,17-18,21-24,26-30
+  s_af20639fe91756::t_e6c9a18fc7c254 15-16,19-20,25
+.roadmap/plans/153-lorcana-engine-pieces-for-coconut-once-per-game-lore-amounts-from-the-trigger-subject-other-abilities-trigger-sources.md
+  s_af20639fe91756::t_084f4cd80bbccd 14-15,18-21,24-26,29-33
+  s_af20639fe91756::t_e054f62964ba00 1-13,16-17,22-23,27-28
+.roadmap/plans/158-coconut-deck-validation-60-cards-4-of-the-linked-card-otherwise-singleton-up-to-3-inks-including-the-coconut-bend-to-my.md
+  s_af20639fe91756::t_18795f94b0bdc7 14-32
+  s_60bb03ef8df76b::t_a2f5fcc327f4a0 1-13
+.roadmap/plans/131-lorcana-an-each-opponent-any-number-discard-never-prompts-the-second-opponent-in-a-3-player-game.md
+  s_af20639fe91756::t_2fef2cb8363b5c 16-17,20-21,26
+  s_60bb03ef8df76b::t_b5d38b9e344296 5
+.roadmap/plans/156-lorcana-coconut-source-per-player-outside-the-game-untargetable-never-in-play-removed-when-its-player-leaves.md
+  s_af20639fe91756::t_110d5dee433ea6 14-35
+  s_a8d235fc0b07cb::t_e4294776b34a4c 1-13
+.roadmap/plans/150-lorcana-server-adapter-n-seats-forwarded-match-rules-and-n-player-clocks-changes-what-the-app-imports-needs-owner-ok.md
+  s_af20639fe91756::t_ab6bdda97dda77 14-15,18-21,24-27,30-35
+  s_af20639fe91756::t_a6df65f6d6edc3 1-13,16-17,22-23,28-29
+.roadmap/plans/154-lorcana-small-effects-for-coconut-ability-cost-reduction-e-on-drying-characters-without-an-ability-strength-vs-each.md
+  s_af20639fe91756::t_a65cfc89e4a91a 14-15,18-21,24-25,28-32
+  s_af20639fe91756::t_5d4d46d847f81c 1-13,16-17,22-23,26-27
+.roadmap/plans/143-lorcana-spanish-text-of-scar-heartless-hunter-and-kanga-nurturing-mother-still-has-the-old-wording-five-alert-cards.md
+  s_af20639fe91756::t_49b8741de999bd 15-16,19-20,25
+.roadmap/config.json
+  s_af20639fe91756::t_a6df65f6d6edc3 1293,1309,1325,1335-1342,1349
+  s_af20639fe91756::t_4ba2276c61f166 1311-1318
+  s_af20639fe91756::t_9350e2c2d1d8a0 1295-1302
+  s_af20639fe91756::t_fbc3e08531b290 4,1287-1288,1292,1304,1308,1320,1344,1348,1376,1380-1381,1383-1384,1388-1389,1391-1392,1396-1397,1399-1400,1404-1405,1407-1414
+  s_af20639fe91756::t_5d4d46d847f81c 1367-1374
+  s_af20639fe91756::t_e054f62964ba00 1324,1351-1366
+  s_af20639fe91756::t_6a21e4369239ae 1327-1334
+  s_a8d235fc0b07cb::t_40df9c6a045ccb 1189,1289-1291,1294,1303,1305-1307,1310,1319,1321-1323,1326,1343,1345-1347,1350,1375,1377-1379,1382,1385-1387,1390,1393-1395,1398,1401-1403,1406,1415-1456
+.roadmap/plans/142-lorcana-an-any-number-discard-where-the-actor-is-also-the-chooser-may-skip-the-controller-s-own-prompt-when-played-with.md
+  s_af20639fe91756::t_d07767abc3613f 15-16,19-20,25
+.roadmap/plans/137-lorcana-under-the-sea-in-any-order-never-lets-the-card-s-owner-order-the-cards-put-on-the-bottom-cr-7-2-3.md
+  s_af20639fe91756::t_c86119f15dfdf0 16-17,20-21,26
+.roadmap/plans/159-coconut-preset-25-lore-and-a-4-player-coconut-bot-gate.md
+  s_af20639fe91756::t_f1d1a50f5f0ebd 14-15,18-21,24-26,29-33
+  s_af20639fe91756::t_fbc3e08531b290 1-13,16-17,22-23,27-28
+.roadmap/plans/155-lorcana-grant-shift-to-cards-outside-play-mickey-coconut.md
+  s_af20639fe91756::t_53a59fc3f36331 14-33
+  s_a8d235fc0b07cb::t_1ea17b78cef27f 1-13
+.roadmap/plans/139-lorcana-a-classification-gained-from-a-static-ability-is-ignored-by-other-static-abilities-chief-bogo-calling-the-shots.md
+  s_af20639fe91756::t_8b148316d006e0 15-16,19-20,25
+.roadmap/plans/151-lorcana-pod-preset-core-infinity-decks-20-lore-3-4-seats-random-first-player-and-a-4-player-bot-gate.md
+  s_af20639fe91756::t_78b49dad65fdac 14-33
+  s_60bb03ef8df76b::t_5999269cd24eab 1-13
+.roadmap/plans/140-lorcana-hana-s-inkcaster-uses-a-flat-amount-2-where-the-card-prints-up-to-2.md
+  s_af20639fe91756::t_b2a707bd188cdc 15-16,19-20,25
+CHANGELOG.md
+  s_af20639fe91756::t_a1583d6eb11c67 6-13
+ROADMAP.md
+  s_a8d235fc0b07cb::t_40fd3dc1cee758 46-66
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f9e269540b9b047701772ecf14d4325e6a6a59fd",
+  "prompts": {},
+  "sessions": {
+    "s_60bb03ef8df76b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0e141780-ee52-44cd-acd4-3396d9a72e79",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    },
+    "s_a8d235fc0b07cb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9e6648bc-1e02-45aa-98b4-0f636550ea49",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    },
+    "s_af20639fe91756": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6ccc00ca-dea3-4f96-81eb-732366b77a25",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
