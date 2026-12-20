@@ -1,0 +1,64 @@
+.roadmap/plans/168-lorcana-beast-selfless-protector-redirected-damage-ignores-resist-of-the-original-target-set2-172-ruling.md
+  s_9c509ad8502305::t_4f9cff4ce25962 16
+  s_9c509ad8502305::t_12de605b2343a4 30-31
+  s_9c509ad8502305::t_9695eec2f95c12 32-33
+  s_9c509ad8502305::t_4d19e2d4233c3b 20
+  s_9c509ad8502305::t_3481d6d9ec44ae 24
+  s_9c509ad8502305::t_2b49f120039b8e 19
+  s_9c509ad8502305::t_2fb6e26e50bb22 15
+  s_9c509ad8502305::t_fa682962bfc24d 6,34-35
+  s_9c509ad8502305::t_c4b2413524259a 26
+  s_9c509ad8502305::t_e01d2a11186d7e 27
+.roadmap/plans/164-lorcana-mickey-mouse-trumpeter-s-sound-the-call-cannot-play-a-character-with-shift-set3-182-set9-172-ruling.md
+  s_9c509ad8502305::t_80cb0220a02e50 32-33
+  s_9c509ad8502305::t_6987acd4eb3222 30-31
+  s_9c509ad8502305::t_da0c15f326c9c8 6,26,34-35
+  s_9c509ad8502305::t_a3e0396d375fbb 15
+  s_9c509ad8502305::t_43e1582c6a979f 20
+  s_9c509ad8502305::t_8045a3a74c32ee 19
+  s_9c509ad8502305::t_be17fef587b246 16
+  s_9c509ad8502305::t_2e7495e721e60b 27
+  s_9c509ad8502305::t_0d5ea94856880a 24
+ROADMAP.md
+  s_9c509ad8502305::t_4bed76eab72409 63
+  s_9c509ad8502305::t_5ef889d6c8e2dd 29,49
+  s_9c509ad8502305::t_fa682962bfc24d 53
+  s_9c509ad8502305::t_c46e8009f3dc0f 60
+CHANGELOG.internal.md
+  s_9c509ad8502305::t_da0c15f326c9c8 63
+  s_9c509ad8502305::t_c46e8009f3dc0f 74
+  s_9c509ad8502305::t_fa682962bfc24d 67
+  s_9c509ad8502305::t_07de322a2e932e 77
+.roadmap/plans/178-lorcana-challenge-damage-redirected-to-beast-selfless-protector-uses-beast-s-resist-instead-of-the-original-defender-s.md
+  s_9c509ad8502305::t_4bed76eab72409 1-30
+.roadmap/plans/175-lorcana-deal-damage-to-your-character-to-costs-on-scar-heartless-hunter-and-hades-fast-talker-skip-the-second-part-when.md
+  s_9c509ad8502305::t_85883d42a3287c 27
+  s_9c509ad8502305::t_017b6447b38a84 15
+  s_9c509ad8502305::t_b8473cb7c547a7 32-33
+  s_9c509ad8502305::t_d70a1aeb528c02 19
+  s_9c509ad8502305::t_3a05ca0c2fc7a8 26
+  s_9c509ad8502305::t_4d78142dc1add4 24
+  s_9c509ad8502305::t_c46e8009f3dc0f 6,34-35
+  s_9c509ad8502305::t_0b65baaf5c8d0e 16
+  s_9c509ad8502305::t_ed2363c459f851 20
+  s_9c509ad8502305::t_a51e3956eac757 30-31
+.roadmap/config.json
+  s_9c509ad8502305::t_4bed76eab72409 4,1602-1609
+  s_9c509ad8502305::t_1868a41f0d5275 1617
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "33b845371391d3d1a5101b778f8e4ad8d8bf2a86",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
