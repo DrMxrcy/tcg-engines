@@ -1,0 +1,59 @@
+.roadmap/plans/189-lorcana-scry-play-destination-emits-the-play-event-without-triggercandidates-so-a-lethal-entrant-loses-its-own-play.md
+  s_9c509ad8502305::t_661d9e5086f41f 1-30
+.roadmap/config.json
+  s_9c509ad8502305::t_23c4b712f060b3 1674-1681
+  s_9c509ad8502305::t_44d889f1542b22 1666-1673
+  s_9c509ad8502305::t_661d9e5086f41f 1698-1705
+  s_9c509ad8502305::t_ef760048d0a502 4,1706-1713
+  s_9c509ad8502305::t_9abb958e2f8fc3 1682-1689
+  s_9c509ad8502305::t_34a46bca855997 1690-1697
+  s_9c509ad8502305::t_ebc246a96f64c2 1721
+.roadmap/plans/186-lorcana-damage-redirected-to-beast-selfless-protector-checks-damage-restrictions-on-different-cards-in-challenges-and.md
+  s_9c509ad8502305::t_23c4b712f060b3 1-30
+CHANGELOG.internal.md
+  s_9c509ad8502305::t_9abb958e2f8fc3 15-17
+  s_9c509ad8502305::t_34a46bca855997 50
+  s_9c509ad8502305::t_661d9e5086f41f 51
+  s_9c509ad8502305::t_23c4b712f060b3 49
+  s_9c509ad8502305::t_ef760048d0a502 52
+  s_9c509ad8502305::t_b4d70377a58ed0 97
+.roadmap/plans/187-lorcana-ismcts-determinization-leaves-a-stale-cardindex-entry-when-the-unseen-pool-is-larger-than-its-slots.md
+  s_9c509ad8502305::t_9abb958e2f8fc3 1-30
+.roadmap/plans/190-lorcana-filtermatchview-core-runtime-view-filter-ts-used-by-playerview-returns-g-unfiltered-including-the-bag-pending.md
+  s_9c509ad8502305::t_ef760048d0a502 1-30
+.roadmap/plans/185-lorcana-engine-internal-eventsnapshot-fields-zonesattrigger-subjectstateatplay-reach-every-viewer-through-projected.md
+  s_9c509ad8502305::t_44d889f1542b22 1-5,7-14,17-18,21-23,25,28-29
+  s_9c509ad8502305::t_32e927e9400221 19
+  s_9c509ad8502305::t_91df245f789fb9 20
+  s_9c509ad8502305::t_b4d70377a58ed0 6,34-35
+  s_9c509ad8502305::t_939b5f09c252ef 16
+  s_9c509ad8502305::t_83299c3771efe1 15
+  s_9c509ad8502305::t_768b35f00d9c95 26
+  s_9c509ad8502305::t_c8da12933fc27c 27
+  s_9c509ad8502305::t_e9e82db1d43686 24,30-33
+ROADMAP.md
+  s_9c509ad8502305::t_ef760048d0a502 70,84
+  s_9c509ad8502305::t_34a46bca855997 82
+  s_9c509ad8502305::t_23c4b712f060b3 81
+  s_9c509ad8502305::t_661d9e5086f41f 83
+  s_9c509ad8502305::t_b4d70377a58ed0 68
+  s_9c509ad8502305::t_9abb958e2f8fc3 99
+.roadmap/plans/188-lorcana-zonesattrigger-is-recorded-when-the-trigger-is-enqueued-so-a-lethal-shift-entrant-s-own-this-card-trigger.md
+  s_9c509ad8502305::t_34a46bca855997 1-30
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9a9a34296b15acaf42faefa35d69be7b36527e6b",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
