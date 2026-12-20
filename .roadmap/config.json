@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "0.4.0",
-  "nextId": 144,
+  "nextId": 160,
   "items": [
     {
       "id": 1,
@@ -1186,7 +1186,7 @@
       "slug": "lorcana-an-each-opponent-any-number-discard-never-prompts-the-second-opponent-in-a-3-player-game",
       "title": "Lorcana: an EACH_OPPONENT any-number discard never prompts the second opponent in a 3-player game",
       "type": "bug",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "file": "plans/131-lorcana-an-each-opponent-any-number-discard-never-prompts-the-second-opponent-in-a-3-player-game.md"
     },
     {
@@ -1284,6 +1284,176 @@
       "type": "bug",
       "version": "0.4.0",
       "file": "plans/143-lorcana-spanish-text-of-scar-heartless-hunter-and-kanga-nurturing-mother-still-has-the-old-wording-five-alert-cards.md"
+    },
+    {
+      "id": 144,
+      "slug": "lorcana-multiplayer-a-player-who-leaves-concede-deck-out-forfeit-clock-is-removed-and-the-game-goes-on-last-player-wins",
+      "title": "Lorcana multiplayer: a player who leaves (concede, deck-out, forfeit, clock) is removed and the game goes on; last player wins",
+      "type": "feature",
+      "version": "0.5.0",
+      "file": "plans/144-lorcana-multiplayer-a-player-who-leaves-concede-deck-out-forfeit-clock-is-removed-and-the-game-goes-on-last-player-wins.md"
+    },
+    {
+      "id": 145,
+      "slug": "lorcana-multiplayer-each-opponent-effects-reach-every-opponent-and-chosen-by-an-opponent-prompts-ask-each-opponent",
+      "title": "Lorcana multiplayer: \"each opponent\" effects reach every opponent, and \"chosen by an opponent\" prompts ask each opponent",
+      "type": "feature",
+      "version": "0.5.0",
+      "file": "plans/145-lorcana-multiplayer-each-opponent-effects-reach-every-opponent-and-chosen-by-an-opponent-prompts-ask-each-opponent.md",
+      "dependsOn": [
+        144,
+        131
+      ]
+    },
+    {
+      "id": 146,
+      "slug": "lorcana-multiplayer-chosen-opponent-offers-a-real-choice-of-opponent-about-34-cards",
+      "title": "Lorcana multiplayer: \"chosen opponent\" offers a real choice of opponent (about 34 cards)",
+      "type": "feature",
+      "version": "0.5.0",
+      "file": "plans/146-lorcana-multiplayer-chosen-opponent-offers-a-real-choice-of-opponent-about-34-cards.md",
+      "dependsOn": [
+        144
+      ]
+    },
+    {
+      "id": 147,
+      "slug": "lorcana-multiplayer-opponent-conditions-and-amounts-any-each-sum-that-player-and-their-next-turn-with-n-players",
+      "title": "Lorcana multiplayer: opponent conditions and amounts (any / each / sum), \"that player\" and \"their next turn\" with N players",
+      "type": "feature",
+      "version": "0.5.0",
+      "file": "plans/147-lorcana-multiplayer-opponent-conditions-and-amounts-any-each-sum-that-player-and-their-next-turn-with-n-players.md",
+      "dependsOn": [
+        144
+      ]
+    },
+    {
+      "id": 148,
+      "slug": "lorcana-multiplayer-3-4-seat-bot-fuzz-in-the-gates-and-a-3-player-test-for-every-corrected-card",
+      "title": "Lorcana multiplayer: 3/4-seat bot fuzz in the gates, and a 3-player test for every corrected card",
+      "type": "chore",
+      "version": "0.5.0",
+      "file": "plans/148-lorcana-multiplayer-3-4-seat-bot-fuzz-in-the-gates-and-a-3-player-test-for-every-corrected-card.md",
+      "dependsOn": [
+        145,
+        146,
+        147
+      ]
+    },
+    {
+      "id": 149,
+      "slug": "lorcana-the-bot-ignores-the-match-lore-goal-pack-rush-multiplayer-presets-and-plans-for-20",
+      "title": "Lorcana: the bot ignores the match lore goal (Pack Rush, multiplayer presets) and plans for 20",
+      "type": "bug",
+      "version": "0.5.0",
+      "file": "plans/149-lorcana-the-bot-ignores-the-match-lore-goal-pack-rush-multiplayer-presets-and-plans-for-20.md"
+    },
+    {
+      "id": 150,
+      "slug": "lorcana-server-adapter-n-seats-forwarded-match-rules-and-n-player-clocks-changes-what-the-app-imports-needs-owner-ok",
+      "title": "Lorcana server adapter: N seats, forwarded match rules and N-player clocks (changes what the app imports; needs owner OK)",
+      "type": "feature",
+      "version": "0.5.0",
+      "file": "plans/150-lorcana-server-adapter-n-seats-forwarded-match-rules-and-n-player-clocks-changes-what-the-app-imports-needs-owner-ok.md"
+    },
+    {
+      "id": 151,
+      "slug": "lorcana-pod-preset-core-infinity-decks-20-lore-3-4-seats-random-first-player-and-a-4-player-bot-gate",
+      "title": "Lorcana: Pod preset (Core/Infinity decks, 20 lore, 3-4 seats, random first player) and a 4-player bot gate",
+      "type": "feature",
+      "version": "0.5.0",
+      "file": "plans/151-lorcana-pod-preset-core-infinity-decks-20-lore-3-4-seats-random-first-player-and-a-4-player-bot-gate.md",
+      "dependsOn": [
+        144,
+        148,
+        149,
+        150
+      ]
+    },
+    {
+      "id": 152,
+      "slug": "coconut-record-the-rulings-for-questions-no-official-source-answers",
+      "title": "Coconut: record the rulings for questions no official source answers",
+      "type": "chore",
+      "version": "0.6.0",
+      "file": "plans/152-coconut-record-the-rulings-for-questions-no-official-source-answers.md"
+    },
+    {
+      "id": 153,
+      "slug": "lorcana-engine-pieces-for-coconut-once-per-game-lore-amounts-from-the-trigger-subject-other-abilities-trigger-sources",
+      "title": "Lorcana engine pieces for Coconut: once-per-game, lore amounts from the trigger subject, \"other abilities\" trigger sources",
+      "type": "feature",
+      "version": "0.6.0",
+      "file": "plans/153-lorcana-engine-pieces-for-coconut-once-per-game-lore-amounts-from-the-trigger-subject-other-abilities-trigger-sources.md",
+      "dependsOn": [
+        152
+      ]
+    },
+    {
+      "id": 154,
+      "slug": "lorcana-small-effects-for-coconut-ability-cost-reduction-e-on-drying-characters-without-an-ability-strength-vs-each",
+      "title": "Lorcana small effects for Coconut: ability-cost reduction, {E} on drying characters, \"without an ability\", strength vs each opposing character, John Silver's new text",
+      "type": "feature",
+      "version": "0.6.0",
+      "file": "plans/154-lorcana-small-effects-for-coconut-ability-cost-reduction-e-on-drying-characters-without-an-ability-strength-vs-each.md"
+    },
+    {
+      "id": 155,
+      "slug": "lorcana-grant-shift-to-cards-outside-play-mickey-coconut",
+      "title": "Lorcana: grant Shift to cards outside play (Mickey Coconut)",
+      "type": "feature",
+      "version": "0.6.0",
+      "file": "plans/155-lorcana-grant-shift-to-cards-outside-play-mickey-coconut.md"
+    },
+    {
+      "id": 156,
+      "slug": "lorcana-coconut-source-per-player-outside-the-game-untargetable-never-in-play-removed-when-its-player-leaves",
+      "title": "Lorcana: Coconut source per player (outside the game, untargetable, never \"in play\", removed when its player leaves)",
+      "type": "feature",
+      "version": "0.6.0",
+      "file": "plans/156-lorcana-coconut-source-per-player-outside-the-game-untargetable-never-in-play-removed-when-its-player-leaves.md",
+      "dependsOn": [
+        144,
+        152
+      ]
+    },
+    {
+      "id": 157,
+      "slug": "coconut-card-data-all-31-coconuts-at-their-current-version-with-a-test-each-and-an-update-checklist",
+      "title": "Coconut card data: all 31 Coconuts at their current version, with a test each and an update checklist",
+      "type": "feature",
+      "version": "0.6.0",
+      "file": "plans/157-coconut-card-data-all-31-coconuts-at-their-current-version-with-a-test-each-and-an-update-checklist.md",
+      "dependsOn": [
+        153,
+        154,
+        155,
+        156
+      ]
+    },
+    {
+      "id": 158,
+      "slug": "coconut-deck-validation-60-cards-4-of-the-linked-card-otherwise-singleton-up-to-3-inks-including-the-coconut-bend-to-my",
+      "title": "Coconut deck validation: 60+ cards, 4 of the linked card, otherwise singleton, up to 3 inks including the Coconut, Bend to My Will banned",
+      "type": "feature",
+      "version": "0.6.0",
+      "file": "plans/158-coconut-deck-validation-60-cards-4-of-the-linked-card-otherwise-singleton-up-to-3-inks-including-the-coconut-bend-to-my.md",
+      "dependsOn": [
+        152
+      ]
+    },
+    {
+      "id": 159,
+      "slug": "coconut-preset-25-lore-and-a-4-player-coconut-bot-gate",
+      "title": "Coconut preset (25 lore) and a 4-player Coconut bot gate",
+      "type": "feature",
+      "version": "0.6.0",
+      "file": "plans/159-coconut-preset-25-lore-and-a-4-player-coconut-bot-gate.md",
+      "dependsOn": [
+        151,
+        157,
+        158
+      ]
     }
   ],
   "settings": {

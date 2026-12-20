@@ -7,6 +7,37 @@ _Full work log — every item, including internal/dev work. The curated public c
 ### ⚡ Improved
 - (pending) Follow-up: Track upstream intake of #236, #237 and #238 so the app can return its pin to an upstream commit — remaining steps
 
+## v0.6.0 — (in progress)
+
+### ✨ New
+- (pending) Lorcana engine pieces for Coconut: once-per-game, lore amounts from the trigger subject, "other abilities" trigger sources
+- (pending) Lorcana small effects for Coconut: ability-cost reduction, {E} on drying characters, "without an ability", strength vs each opposing character, John Silver's new text
+- (pending) Lorcana: grant Shift to cards outside play (Mickey Coconut)
+- (pending) Lorcana: Coconut source per player (outside the game, untargetable, never "in play", removed when its player leaves)
+- (pending) Coconut card data: all 31 Coconuts at their current version, with a test each and an update checklist
+- (pending) Coconut deck validation: 60+ cards, 4 of the linked card, otherwise singleton, up to 3 inks including the Coconut, Bend to My Will banned
+- (pending) Coconut preset (25 lore) and a 4-player Coconut bot gate
+
+### ⚡ Improved
+- (pending) Coconut: record the rulings for questions no official source answers
+
+## v0.5.0 — (in progress)
+
+### ✨ New
+- (pending) Lorcana multiplayer: a player who leaves (concede, deck-out, forfeit, clock) is removed and the game goes on; last player wins
+- (pending) Lorcana multiplayer: "each opponent" effects reach every opponent, and "chosen by an opponent" prompts ask each opponent
+- (pending) Lorcana multiplayer: "chosen opponent" offers a real choice of opponent (about 34 cards)
+- (pending) Lorcana multiplayer: opponent conditions and amounts (any / each / sum), "that player" and "their next turn" with N players
+- (pending) Lorcana server adapter: N seats, forwarded match rules and N-player clocks (changes what the app imports; needs owner OK)
+- (pending) Lorcana: Pod preset (Core/Infinity decks, 20 lore, 3-4 seats, random first player) and a 4-player bot gate
+
+### 🐛 Fixed
+- (pending) Lorcana: an EACH_OPPONENT any-number discard never prompts the second opponent in a 3-player game
+- (pending) Lorcana: the bot ignores the match lore goal (Pack Rush, multiplayer presets) and plans for 20
+
+### ⚡ Improved
+- (pending) Lorcana multiplayer: 3/4-seat bot fuzz in the gates, and a 3-player test for every corrected card
+
 ## v0.4.0 — (in progress)
 
 ### ✨ New
@@ -17,7 +48,6 @@ _Full work log — every item, including internal/dev work. The curated public c
 - (pending) Bot: information-set MCTS with determinization as an optional stronger policy for headless games and hints
 
 ### 🐛 Fixed
-- (pending) Lorcana: an EACH_OPPONENT any-number discard never prompts the second opponent in a 3-player game
 - (pending) Lorcana: card text glitches with correct effects (Q3Y, dzp, tI0, c7R, rjK, lTK, QI3, wWW)
 - (pending) Lorcana: a lethal Shift through a play-card effect loses its own play trigger, and damaged/exerted play observers miss a lethal entrant
 - (pending) Lorcana: Under the Sea "in any order" never lets the card's owner order the cards put on the bottom (CR 7.2.3)

@@ -13,17 +13,17 @@ foundIn: 125
 
 ## 🔍 Symptom & Reproduction
 - **Observed:** CHORE-125 diff: text-only differences vs official text (Ward claim on set8-139, missing "0" set6-160, missing symbols set8-134/set10-095/set11-108, "{1}" set6-067, "Mei Lee" set13-002, enchanted text set11-228). Effects already match; low priority.
-- **Expected:**
-- **Repro steps:**
+- **Expected:** Card text glitches on Q3y, dZp, ti0, c7r, rjk, ltk, qi3, www (CHORE-125 report) are corrected to the official wording; effects stay as they are. Also Eeyore "HUNNYTACTICS" misspelling.
+- **Repro steps:** Compare each card's text field with LorcanaJSON (CHORE-125 report).
 
 ## 🩺 Root Cause
-- **Culprit:**
-- **Why:**
+- **Culprit:** the listed card files' text/i18n fields.
+- **Why:** import typos from third-party data.
 
 ## ✅ Acceptance
 - **Passes when:** the repro steps above no longer reproduce the symptom
 - **Passes when:** the regression test fails on the old code and passes on the fix
-- **Fails if:** <previously green test or adjacent behavior breaks>
+- **Fails if:** any card behaviour changes.
 
 ## 🛠️ Checklist
 - [ ] Step 1: Write a reproduction test
