@@ -49,8 +49,10 @@ export function getPlayersRemainingAfter(G: PlayersInGameState, playerId: Player
  * two-player game never reaches here.
  *
  * Their cards go to their limbo zone (out of the game, hidden from projections),
- * their unresolved bag entries, delayed triggers and pending choices are
- * dropped, and modifiers placed on their cards end. Effects they generated on
+ * their unresolved bag entries, delayed triggers and the pending effects they
+ * control are dropped, and modifiers placed on their cards end. Choices they
+ * were making for another player's effect stay pending: the caller resolves
+ * them with no selection, then calls {@link dropPendingChoicesOf}. Effects they generated on
  * other players' cards or on players keep their stated duration. Passing the
  * turn when the removed player was the active player is up to the caller.
  */
@@ -74,26 +76,43 @@ export function removePlayerFromGame(ctx: PlayerRemovalContext, playerId: Player
     (registration) => registration.controllerId !== playerId,
   );
 
-  G.pendingEffects = G.pendingEffects.filter(
-    (effect) => effect.controllerId !== playerId && effect.chooserId !== playerId,
-  );
-  const priority = ctx.framework.state.priority as {
-    holder?: string;
-    pendingChoice?: { type: string; playerID: string; requestID: string };
-  };
-  const pendingChoice = priority.pendingChoice;
-  if (
-    pendingChoice &&
-    (pendingChoice.playerID === playerId ||
-      (pendingChoice.type === "action-effect" &&
-        !G.pendingEffects.some((effect) => effect.id === pendingChoice.requestID)))
-  ) {
-    const next = G.pendingEffects[0];
-    priority.pendingChoice = next
-      ? { type: "action-effect", playerID: next.chooserId, requestID: next.id }
-      : undefined;
-  }
+  G.pendingEffects = G.pendingEffects.filter((effect) => effect.controllerId !== playerId);
+  syncPendingChoice(ctx, playerId);
 
   cleanupDanglingTargetEffects(ctx);
   invalidateStaticEffects(ctx);
+}
+
+/**
+ * Last resort for choices a removed player was making that could not be
+ * resolved with no selection: drop them so the game does not wait on a player
+ * who left.
+ */
+export function dropPendingChoicesOf(ctx: PlayerRemovalContext, playerId: PlayerId): void {
+  ctx.G.pendingEffects = ctx.G.pendingEffects.filter((effect) => effect.chooserId !== playerId);
+  syncPendingChoice(ctx, playerId);
+}
+
+/** Point the pending choice at a pending effect that still exists, if any. */
+function syncPendingChoice(ctx: PlayerRemovalContext, removedPlayerId: PlayerId): void {
+  const priority = ctx.framework.state.priority as {
+    pendingChoice?: { type: string; playerID: string; requestID: string };
+  };
+  const pendingChoice = priority.pendingChoice;
+  if (!pendingChoice) {
+    return;
+  }
+  if (pendingChoice.type !== "action-effect") {
+    if (pendingChoice.playerID === removedPlayerId) {
+      priority.pendingChoice = undefined;
+    }
+    return;
+  }
+  if (ctx.G.pendingEffects.some((effect) => effect.id === pendingChoice.requestID)) {
+    return;
+  }
+  const next = ctx.G.pendingEffects[0];
+  priority.pendingChoice = next
+    ? { type: "action-effect", playerID: next.chooserId, requestID: next.id }
+    : undefined;
 }

@@ -58,7 +58,11 @@ import { detachTemporaryShiftTopCard } from "../../state/shift-stack";
 import { resolveTurnOwnerId } from "../../../core/runtime/turn-owner";
 import { sweepLethalDamageInPlay } from "../../state/lethal-damage-sweep";
 import { checkDeckEmptyForPlayer, checkLoreWinCondition } from "../../state/game-state-check";
-import { getPlayersRemainingAfter, removePlayerFromGame } from "../../state/player-removal";
+import {
+  getPlayersRemainingAfter,
+  isPlayerRemovedFromGame,
+  removePlayerFromGame,
+} from "../../state/player-removal";
 import { gainLore, isCardInPlayZone } from "../../../operations";
 import {
   createPendingActionEffect,
@@ -661,22 +665,25 @@ export function continuePendingTurnTransition(ctx: PassTurnExecutionContext): vo
         // CR 3.4.1.1–3.4.2: finish end-turn abilities and stat expiry before deck loss.
         // Pack Rush (CR 10.2.5): the player doesn't lose; their discard becomes
         // their new deck (with an empty discard the deck simply stays empty).
-        if (reshufflesDiscardOnEmptyDeck(ctx.G)) {
-          refillDeckFromDiscard(ctx, transitionState.previousPlayer);
-        } else if (checkDeckEmptyForPlayer(ctx, transitionState.previousPlayer)) {
-          const losingPlayer = transitionState.previousPlayer;
-          const remainingPlayers = getPlayersRemainingAfter(ctx.G, losingPlayer);
-          // CR 1.8.1.3: the last player remaining wins (always so with two players).
-          if (remainingPlayers.length <= 1) {
-            ctx.G.pendingTurnTransition = undefined;
-            ctx.framework.events.endGame({
-              winner: remainingPlayers[0],
-              reason: `${losingPlayer} ended their turn with no cards in their deck`,
-            });
-            return;
+        // A player who already left mid-turn (concede, forfeit) has no deck to check.
+        if (!isPlayerRemovedFromGame(ctx.G, transitionState.previousPlayer)) {
+          if (reshufflesDiscardOnEmptyDeck(ctx.G)) {
+            refillDeckFromDiscard(ctx, transitionState.previousPlayer);
+          } else if (checkDeckEmptyForPlayer(ctx, transitionState.previousPlayer)) {
+            const losingPlayer = transitionState.previousPlayer;
+            const remainingPlayers = getPlayersRemainingAfter(ctx.G, losingPlayer);
+            // CR 1.8.1.3: the last player remaining wins (always so with two players).
+            if (remainingPlayers.length <= 1) {
+              ctx.G.pendingTurnTransition = undefined;
+              ctx.framework.events.endGame({
+                winner: remainingPlayers[0],
+                reason: `${losingPlayer} ended their turn with no cards in their deck`,
+              });
+              return;
+            }
+            // CR 9.2.3: in a multiplayer game they leave, and play passes on.
+            removePlayerFromGame(ctx, losingPlayer);
           }
-          // CR 9.2.3: in a multiplayer game they leave, and play passes on.
-          removePlayerFromGame(ctx, losingPlayer);
         }
 
         transitionState = createPendingTurnTransitionState(

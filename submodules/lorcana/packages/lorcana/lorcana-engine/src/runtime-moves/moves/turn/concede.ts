@@ -44,5 +44,5 @@ export const concede: LorcanaMoveDefinition<"concede"> = {
     loseAndLeaveGame(ctx, playerId as PlayerId, `${playerId} conceded`);
   },
 
-  available: () => true,
+  available: (ctx) => !isPlayerRemovedFromGame(ctx.G, ctx.playerId),
 };

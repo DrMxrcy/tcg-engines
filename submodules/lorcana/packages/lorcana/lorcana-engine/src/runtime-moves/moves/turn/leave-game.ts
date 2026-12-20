@@ -1,11 +1,17 @@
 // .agents/skills/lorcana-rules/references/disney-lorcana-comprehensive-rules/Disney-Lorcana-Comprehensive-Rules.md
 // CR 2.3.3.4 (conceding loses), 9.2.3 (a player who loses leaves the game),
-// 1.8.1.3 (the last player remaining wins).
+// 1.8.1.3 (the last player remaining wins), 3.4 (End-of-Turn Phase).
 
 import type { MoveExecutionContext, PlayerId } from "#core";
 import { resolveTurnOwnerId } from "../../../core/runtime/turn-owner";
 import { getNextBagResolver, hasPendingBagItems } from "../../effects/triggered-abilities";
-import { getPlayersRemainingAfter, removePlayerFromGame } from "../../state/player-removal";
+import { resolveEffect } from "../../resolution/resolve-effect";
+import {
+  dropPendingChoicesOf,
+  getPlayersInGame,
+  getPlayersRemainingAfter,
+  removePlayerFromGame,
+} from "../../state/player-removal";
 import { continuePendingTurnTransition } from "./pass-turn";
 
 type LeaveGameContext = Pick<
@@ -13,12 +19,17 @@ type LeaveGameContext = Pick<
   "G" | "playerId" | "query" | "framework" | "cards"
 >;
 
+/** Bound on chained choices a removed player could still be asked to make. */
+const MAX_VOIDED_CHOICES = 20;
+
 /**
  * A player loses outside the turn structure (concede, forfeit, clock). With one
  * player left the game ends in that player's favour (CR 1.8.1.3), which is
  * always the case in a two-player game. Otherwise the player leaves (CR 9.2.3)
- * and the game goes on: if it was their turn, play passes to the next player
- * still in the game.
+ * and the game goes on. If it was their turn, that turn ends through the normal
+ * End-of-Turn Phase (CR 3.4; the rules don't skip it for a player who leaves),
+ * so the remaining players' end-of-turn abilities still happen, then play
+ * passes to the next player still in the game.
  */
 export function loseAndLeaveGame(ctx: LeaveGameContext, playerId: PlayerId, reason: string): void {
   const remainingPlayers = getPlayersRemainingAfter(ctx.G, playerId);
@@ -29,11 +40,22 @@ export function loseAndLeaveGame(ctx: LeaveGameContext, playerId: PlayerId, reas
 
   const turnOwner = resolveTurnOwnerId(ctx.framework.state, ctx.G);
   removePlayerFromGame(ctx, playerId);
+  voidPendingChoicesOf(ctx, playerId);
 
   if (turnOwner === playerId) {
-    ctx.G.pendingTurnTransition = { previousPlayer: playerId, stage: "advance-turn" };
-  } else if (ctx.framework.state.priority.holder === playerId) {
-    ctx.framework.priority.setHolder(getNextBagResolver(ctx) ?? turnOwner);
+    const transition = ctx.G.pendingTurnTransition;
+    // Keep a turn change already under way; one that was starting the removed
+    // player's turn ends that turn instead.
+    if (
+      !transition ||
+      (transition.stage === "start-of-turn" && transition.nextPlayer === playerId)
+    ) {
+      ctx.G.pendingTurnTransition = { previousPlayer: playerId, stage: "end-of-turn" };
+    }
+  }
+
+  if (ctx.framework.state.priority.holder === playerId) {
+    ctx.framework.priority.setHolder(nextPriorityHolder(ctx, playerId, turnOwner));
   }
 
   // A turn transition waiting only on the removed player's bag entries or
@@ -46,4 +68,59 @@ export function loseAndLeaveGame(ctx: LeaveGameContext, playerId: PlayerId, reas
   ) {
     continuePendingTurnTransition(ctx);
   }
+}
+
+/**
+ * CR 9.2.3 removes what the leaving player added, not other players' effects:
+ * a choice they were making for another player's effect is answered with no
+ * selection, so that effect's remaining steps still resolve.
+ */
+function voidPendingChoicesOf(ctx: LeaveGameContext, playerId: PlayerId): void {
+  const priority = ctx.framework.state.priority as {
+    pendingChoice?: { type: string; playerID: string; requestID: string };
+  };
+  for (let attempt = 0; attempt < MAX_VOIDED_CHOICES; attempt += 1) {
+    const pending = ctx.G.pendingEffects.find((effect) => effect.chooserId === playerId);
+    if (!pending) {
+      break;
+    }
+    priority.pendingChoice = { type: "action-effect", playerID: playerId, requestID: pending.id };
+    resolveEffect.execute({
+      ...ctx,
+      playerId,
+      args: { effectId: pending.id, params: { resolveOptional: false, targets: [] } },
+    } as unknown as Parameters<typeof resolveEffect.execute>[0]);
+  }
+  dropPendingChoicesOf(ctx, playerId);
+}
+
+function nextPriorityHolder(
+  ctx: LeaveGameContext,
+  removedPlayerId: PlayerId,
+  turnOwner: PlayerId | undefined,
+): PlayerId | undefined {
+  const pendingChooser = ctx.framework.state.priority.pendingChoice?.playerID as
+    | PlayerId
+    | undefined;
+  if (pendingChooser) {
+    return pendingChooser;
+  }
+  const bagResolver = getNextBagResolver(ctx);
+  if (bagResolver) {
+    return bagResolver;
+  }
+  if (turnOwner && turnOwner !== removedPlayerId) {
+    return turnOwner;
+  }
+  // The turn owner left: the next player still in the game, in seat order.
+  const seats = Object.keys(ctx.G.lore) as PlayerId[];
+  const inGame = getPlayersInGame(ctx.G);
+  const start = seats.indexOf(removedPlayerId);
+  for (let offset = 1; offset <= seats.length; offset += 1) {
+    const candidate = seats[(start + offset) % seats.length]!;
+    if (inGame.includes(candidate)) {
+      return candidate;
+    }
+  }
+  return undefined;
 }
