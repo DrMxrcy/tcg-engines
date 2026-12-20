@@ -419,8 +419,9 @@ function sanitizeProjectedBagPayload(
 
   const sanitized: Record<string, unknown> = {};
   for (const [key, child] of Object.entries(value)) {
-    // Engine-internal trigger bookkeeping (CR 7.1.6 zone check): never projected, judge included.
-    if (key === "zonesAtTrigger") {
+    // Engine-internal trigger bookkeeping (CR 7.1.6 zone check, CR 6.2.3 entrant state):
+    // never projected, judge included.
+    if (key === "zonesAtTrigger" || key === "subjectStateAtPlay") {
       continue;
     }
     if (

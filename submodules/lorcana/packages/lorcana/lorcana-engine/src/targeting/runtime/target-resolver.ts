@@ -587,7 +587,15 @@ export function passesFilter(
   const sourceCardId = options?.sourceCardId;
   const filterType = normalizeFilterType(filter);
   const cardMeta = ctx.cards.require(cardId).meta;
-  const damage = Number(cardMeta?.damage ?? 0);
+  // CR 6.2.3: a play trigger sees the entrant as it entered play, even when the game state
+  // check banished it (lethal damage) before the trigger was checked (CR 1.8).
+  const stateAtPlay =
+    options?.eventSnapshot?.subjectCardId === cardId &&
+    getCardZoneKey(ctx, cardId)?.split(":")[0] !== "play"
+      ? options.eventSnapshot.subjectStateAtPlay
+      : undefined;
+  const damage = stateAtPlay?.damage ?? Number(cardMeta?.damage ?? 0);
+  const isExerted = stateAtPlay ? stateAtPlay.exerted : cardMeta?.state === "exerted";
   const cardDefinition = getCardDefinition(ctx, cardId);
   const chosenCardId = options?.eventSnapshot?.chosenCardId as CardInstanceId | undefined;
   const chosenDefinition = chosenCardId ? getCardDefinition(ctx, chosenCardId) : undefined;
@@ -675,9 +683,9 @@ export function passesFilter(
     case "undamaged":
       return damage <= 0;
     case "exerted":
-      return cardMeta?.state === "exerted";
+      return isExerted;
     case "ready":
-      return cardMeta?.state !== "exerted";
+      return !isExerted;
 
     case "owner": {
       const owner = String(filter.owner ?? "any");

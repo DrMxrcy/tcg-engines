@@ -903,6 +903,13 @@ function queryMatchesSubject(
 
   if (Array.isArray(subject.filters) && subject.filters.length > 0) {
     const meta = ctx.cards.require(subjectCardId).meta ?? {};
+    // CR 6.2.3: a play trigger sees the entrant as it entered play, even when the game
+    // state check banished it (lethal damage) before the trigger was checked (CR 1.8).
+    const stateAtPlay =
+      subjectCardId === event.subjectCardId &&
+      ctx.framework.zones.getCardZone(subjectCardId)?.split(":")[0] !== "play"
+        ? event.eventSnapshot?.subjectStateAtPlay
+        : undefined;
     for (const filter of subject.filters) {
       if (!filter || typeof filter !== "object" || !("type" in filter)) {
         return false;
@@ -910,17 +917,17 @@ function queryMatchesSubject(
 
       switch (filter.type) {
         case "damaged":
-          if (Number(meta.damage ?? 0) <= 0) {
+          if ((stateAtPlay?.damage ?? Number(meta.damage ?? 0)) <= 0) {
             return false;
           }
           break;
         case "exerted":
-          if (meta.state !== "exerted") {
+          if (!(stateAtPlay ? stateAtPlay.exerted : meta.state === "exerted")) {
             return false;
           }
           break;
         case "ready":
-          if (meta.state === "exerted") {
+          if (stateAtPlay ? stateAtPlay.exerted : meta.state === "exerted") {
             return false;
           }
           break;
@@ -2168,8 +2175,23 @@ export function emitTriggeredLorcanaEvent<
     }
 
     const cardPlayed = data as CardPlayedPayload;
+    const subjectMeta =
+      entry.event === "play" && entry.subjectCardId
+        ? ctx.cards.getMeta(entry.subjectCardId)
+        : undefined;
     return {
       ...entry,
+      ...(subjectMeta
+        ? {
+            eventSnapshot: {
+              ...entry.eventSnapshot,
+              subjectStateAtPlay: {
+                exerted: subjectMeta.state === "exerted",
+                damage: Number(subjectMeta.damage ?? 0),
+              },
+            },
+          }
+        : {}),
       cardPlayed: {
         ...cardPlayed,
         singerIds: cardPlayed.singerIds ? [...cardPlayed.singerIds] : undefined,

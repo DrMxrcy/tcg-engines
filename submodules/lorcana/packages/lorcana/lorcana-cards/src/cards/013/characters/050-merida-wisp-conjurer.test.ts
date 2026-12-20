@@ -1,6 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { LorcanaMultiplayerTestEngine, createMockCharacter } from "@tcg/lorcana-engine/testing";
 import { bodyguard } from "../../../helpers/abilities/bodyguard";
+import { shift } from "../../../helpers/abilities/shift";
 import { meridaWispConjurer } from "./050-merida-wisp-conjurer";
 import { meridaWispConjurerEnchanted } from "./231-merida-wisp-conjurer-enchanted";
 
@@ -258,5 +259,73 @@ describe("Merida - Wisp Conjurer - BECKON during your turn gate", () => {
 
   it("the Enchanted printing carries the same abilities", () => {
     expect(meridaWispConjurerEnchanted.abilities).toEqual(meridaWispConjurer.abilities);
+  });
+});
+
+const lethalShiftBase = createMockCharacter({
+  id: "merida-wisp-conjurer-lethal-shift-base",
+  name: "Lethal Shift Hero",
+  cost: 2,
+  strength: 1,
+  willpower: 3,
+});
+
+const lethalShifter = createMockCharacter({
+  id: "merida-wisp-conjurer-lethal-shifter",
+  name: "Lethal Shift Hero",
+  version: "Fragile",
+  cost: 3,
+  strength: 1,
+  willpower: 2,
+  abilities: [shift(1)],
+});
+
+const lethalShiftDraw = createMockCharacter({
+  id: "merida-wisp-conjurer-lethal-shift-draw",
+  name: "Lethal Shift Draw",
+  cost: 1,
+});
+
+describe("Merida - Wisp Conjurer - BECKON sees an entrant banished by lethal damage", () => {
+  // CR 8.10.2: shifted onto an exerted character, the shifted character enters play exerted.
+  // CR 6.2.3 / 1.8: BECKON's trigger condition is met as the character enters play; the game
+  // state check that banishes it for lethal inherited damage doesn't undo that trigger.
+  it("triggers when a character shifted onto an exerted, damaged base enters exerted and is banished", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      play: [meridaWispConjurer, { card: lethalShiftBase, damage: 2, exerted: true }],
+      hand: [lethalShifter],
+      deck: [lethalShiftDraw],
+      inkwell: 1,
+    });
+
+    const shiftTarget = testEngine.findCardInstanceId(lethalShiftBase, "play");
+    expect(
+      testEngine.asPlayerOne().playCard(lethalShifter, { cost: { cost: "shift", shiftTarget } }),
+    ).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().getCardZone(lethalShifter)).toBe("discard");
+    expect(testEngine.asPlayerOne().getBagCount()).toBe(1);
+
+    expect(
+      testEngine.asPlayerOne().resolvePendingByCard(meridaWispConjurer, {
+        resolveOptional: true,
+      }),
+    ).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().getCardZone(lethalShiftDraw)).toBe("hand");
+  });
+
+  it("does not trigger when the lethal shift base was ready", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      play: [meridaWispConjurer, { card: lethalShiftBase, damage: 2 }],
+      hand: [lethalShifter],
+      deck: [lethalShiftDraw],
+      inkwell: 1,
+    });
+
+    const shiftTarget = testEngine.findCardInstanceId(lethalShiftBase, "play");
+    expect(
+      testEngine.asPlayerOne().playCard(lethalShifter, { cost: { cost: "shift", shiftTarget } }),
+    ).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().getCardZone(lethalShifter)).toBe("discard");
+    expect(testEngine.asPlayerOne().getBagCount()).toBe(0);
   });
 });
