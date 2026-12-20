@@ -1,0 +1,36 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/004/characters/121-raya-fierce-protector.ts
+  s_9c509ad8502305::t_2b564f8ad78390 48-60
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/004/characters/177-chi-fu-imperial-advisor.test.ts
+  s_9c509ad8502305::t_b306494ab8f40f 1-39
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/007/characters/015-cinderella-the-right-one.ts
+  s_9c509ad8502305::t_95b66111df6bdf 49-73
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/010/characters/127-brom-bones-burly-bully.ts
+  s_9c509ad8502305::t_32a8d9c64145ca 58-66
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/004/characters/121-raya-fierce-protector.test.ts
+  s_9c509ad8502305::t_ee8c594df2d416 1-53
+  s_9c509ad8502305::t_dfb4f81f69c7ae 54-68
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/010/characters/127-brom-bones-burly-bully.test.ts
+  s_9c509ad8502305::t_4113d7758c6203 1-42
+  s_9c509ad8502305::t_d476a36e9487e0 43-58
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/007/characters/015-cinderella-the-right-one.test.ts
+  s_9c509ad8502305::t_78b3f4b054f616 1-29,32-67
+  s_9c509ad8502305::t_1265871ba641b9 30-31
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/004/characters/177-chi-fu-imperial-advisor.ts
+  s_9c509ad8502305::t_aa925831b13588 45-47
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e0a83a9993c4a7db97cf89be4ca4e6df50e8d0e4",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
