@@ -65,6 +65,7 @@
 - [ ] **#138 Lorcana: four card definitions drop a printed cost, count or condition (Cinderella - The Right One, Raya - Fierce Protector, Chi-Fu - Imperial Advisor, Brom Bones - Burly Bully)** `bug` — 0% ([plan](.roadmap/plans/138-lorcana-four-card-definitions-drop-a-printed-cost-count-or-condition-cinderella-the-right-one-raya-fierce-protector-chi.md))
 - [ ] **#139 Lorcana: a classification gained from a static ability is ignored by other static abilities (Chief Bogo - Calling the Shots DEPUTIZE + Judy Hopps - Lead Detective)** `bug` — 0% ([plan](.roadmap/plans/139-lorcana-a-classification-gained-from-a-static-ability-is-ignored-by-other-static-abilities-chief-bogo-calling-the-shots.md))
 - [ ] **#140 Lorcana: Hana's Inkcaster uses a flat amount 2 where the card prints "up to 2"** `bug` — 0% ([plan](.roadmap/plans/140-lorcana-hana-s-inkcaster-uses-a-flat-amount-2-where-the-card-prints-up-to-2.md))
+- [ ] **#141 Lorcana: Vine Pod accepts a different-name card for its same-name choice and silently does nothing (resolve returns success)** `bug` — 0% ([plan](.roadmap/plans/141-lorcana-vine-pod-accepts-a-different-name-card-for-its-same-name-choice-and-silently-does-nothing-resolve-returns.md))
 
 ### [ ] v1.0.0 — 0%
 - [ ] **#89 Follow-up: Track upstream intake of #236, #237 and #238 so the app can return its pin to an upstream commit — remaining steps** `chore` — 0% (+1 waiting) ([plan](.roadmap/plans/089-follow-up-track-upstream-intake-of-236-237-and-238-so-the-app-can-return-its-pin-to-an-upstream-commit-remaining-steps.md))
