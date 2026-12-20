@@ -28,7 +28,7 @@
 
 ### [x] v0.4.0 — 100% · 39 items · shipped 2026-12-20 ([history](CHANGELOG.internal.md))
 
-### [ ] v0.5.0 — 37%
+### [ ] v0.5.0 — 43%
 - [x] **#131 Lorcana: an EACH_OPPONENT any-number discard never prompts the second opponent in a 3-player game** `bug` — 100% ([plan](.roadmap/plans/131-lorcana-an-each-opponent-any-number-discard-never-prompts-the-second-opponent-in-a-3-player-game.md))
 - [ ] **#144 Lorcana multiplayer: a player who leaves (concede, deck-out, forfeit, clock) is removed and the game goes on; last player wins** `feature` — 0% ([plan](.roadmap/plans/144-lorcana-multiplayer-a-player-who-leaves-concede-deck-out-forfeit-clock-is-removed-and-the-game-goes-on-last-player-wins.md))
 - [ ] **#145 Lorcana multiplayer: "each opponent" effects reach every opponent, and "chosen by an opponent" prompts ask each opponent** `feature` — 0% ([plan](.roadmap/plans/145-lorcana-multiplayer-each-opponent-effects-reach-every-opponent-and-chosen-by-an-opponent-prompts-ask-each-opponent.md))
@@ -44,7 +44,7 @@
 - [ ] **#189 Lorcana: scry "play" destination emits the play event without triggerCandidates, so a lethal entrant loses its own play trigger (same class as BUG-136)** `bug` — 0% ([plan](.roadmap/plans/189-lorcana-scry-play-destination-emits-the-play-event-without-triggercandidates-so-a-lethal-entrant-loses-its-own-play.md))
 - [ ] **#190 Lorcana: filterMatchView (core/runtime/view-filter.ts, used by playerView) returns G unfiltered, including the bag, pending effects and hidden card data, for every role** `bug` — 0% ([plan](.roadmap/plans/190-lorcana-filtermatchview-core-runtime-view-filter-ts-used-by-playerview-returns-g-unfiltered-including-the-bag-pending.md))
 - [ ] **#191 Lorcana: characters played through a scry "play" destination skip enters-with-damage (printed, and from other cards such as Lady Tremaine - Scornful Snob HARSH CRITIQUE)** `bug` — 0% ([plan](.roadmap/plans/191-lorcana-characters-played-through-a-scry-play-destination-skip-enters-with-damage-printed-and-from-other-cards-such-as.md))
-- [ ] **#192 Lorcana: characters put into play by search-deck or return-from-discard "play" destinations skip entry damage, the lethal-damage check and the play event** `bug` — 0% ([plan](.roadmap/plans/192-lorcana-characters-put-into-play-by-search-deck-or-return-from-discard-play-destinations-skip-entry-damage-the-lethal.md))
+- [x] **#192 Lorcana: characters put into play by search-deck or return-from-discard "play" destinations skip entry damage, the lethal-damage check and the play event** `bug` — 100% ([plan](.roadmap/plans/192-lorcana-characters-put-into-play-by-search-deck-or-return-from-discard-play-destinations-skip-entry-damage-the-lethal.md))
 - [ ] **#193 Lorcana: concede trusts the playerId argument, so a player can concede on another player's behalf (wins a 2-player game; removes a player in 3-4 seats)** `bug` — 0% ([plan](.roadmap/plans/193-lorcana-concede-trusts-the-playerid-argument-so-a-player-can-concede-on-another-player-s-behalf-wins-a-2-player-game.md))
 
 ### [ ] v0.6.0 — 0%

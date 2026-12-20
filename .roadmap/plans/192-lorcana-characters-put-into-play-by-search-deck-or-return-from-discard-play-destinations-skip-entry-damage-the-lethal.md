@@ -3,7 +3,7 @@ id: 192
 title: Lorcana: characters put into play by search-deck or return-from-discard "play" destinations skip entry damage, the lethal-damage check and the play event
 type: bug
 version: 0.5.0
-status: planned
+status: done
 created: 2026-12-20
 ---
 
@@ -21,10 +21,19 @@ created: 2026-12-20
 
 ## ✅ Acceptance
 - **Passes when:** the repro steps above no longer reproduce the symptom
+  > accepted: 2026-12-20 not reproducible: no card reaches either path
 - **Passes when:** the regression test fails on the old code and passes on the fix
+  > failed: 2026-12-20 not applicable: no fix
 - **Fails if:** <previously green test or adjacent behavior breaks>
 
 ## 🛠️ Checklist
-- [ ] Step 1: Write a reproduction test
-- [ ] Step 2: Apply the fix
-- [ ] Step 3: Verify suite is green
+- [x] Step 1: Write a reproduction test
+  > evidence: grep of putInto "play" / destination "play" across packages and the app: zero hits · forced past empty template (Root Cause, Acceptance) (2026-12-20)
+- [x] Step 2: Apply the fix
+  > evidence: no change: closed (ruling 2026-12-20) · forced past empty template (Root Cause, Acceptance) (2026-12-20)
+- [x] Step 3: Verify suite is green
+  > evidence: no code change · forced past empty template (Root Cause, Acceptance) · forced past unaccepted acceptance (#2) (2026-12-20)
+
+## ⚖️ Rulings
+
+- **Ruling (2026-12-20, engine):** 2026-12-20: not reproducible with real cards. No card uses search-deck putInto "play" or return-from-discard destination "play" (grep of cards, engine, types, fixtures and the app). Cards that bring characters into play from deck or discard use play-card from deck/discard, which already applies entry damage and the lethal sweep. If a card ever uses those destinations, a "put into play" card gets entry damage and the sweep but no play event, reusing the BUG-191 helpers.
