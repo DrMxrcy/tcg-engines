@@ -1,5 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { LorcanaMultiplayerTestEngine, createMockCharacter } from "@tcg/lorcana-engine/testing";
+import { owlHunnyRanger } from "../characters/185-owl-hunny-ranger";
 import { magicalHunnyStaff } from "./071-magical-hunny-staff";
 
 const hunnyGiftTarget = createMockCharacter({
@@ -99,5 +100,24 @@ describe("Magical Hunny Staff", () => {
     ).toBeSuccessfulCommand();
 
     expect(testEngine.asPlayerOne().hasKeyword(hunnyGiftTarget, "Evasive")).toBe(true);
+  });
+
+  it("the granted Hunny classification counts for other static abilities", () => {
+    // Owl - Hunny Ranger HUNNY ALLIANCE: while you have another Hunny character in play, gains Resist +2.
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      inkwell: 1,
+      play: [magicalHunnyStaff, owlHunnyRanger, hunnyGiftTarget],
+    });
+
+    expect(testEngine.asPlayerOne().hasKeyword(owlHunnyRanger, "Resist")).toBe(false);
+
+    expect(
+      testEngine.asPlayerOne().activateAbility(magicalHunnyStaff, {
+        ability: "GIFT OF THE HIVE",
+        targets: [hunnyGiftTarget],
+      }),
+    ).toBeSuccessfulCommand();
+
+    expect(testEngine.asPlayerOne().getKeywordValue(owlHunnyRanger, "Resist")).toBe(2);
   });
 });
