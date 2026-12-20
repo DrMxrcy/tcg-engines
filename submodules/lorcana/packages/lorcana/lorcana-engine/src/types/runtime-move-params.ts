@@ -122,6 +122,8 @@ export interface LorcanaRuntimeMoveParams {
     /** Pay part of the ability's ink cost with ink drops (Hyperia City). */
     inkDrops?: number;
     targets?: TargetInput;
+    /** Chosen amount for an "up to N" effect (remove up to 2 damage); capped at N on resolution. */
+    amount?: number;
     /**
      * Structured selections for effect resolution (not printed `costs.*`).
      * Merged into `targets` in canonical slot order; see `analyzeActivateAbilityEffectResolutionSlots`.

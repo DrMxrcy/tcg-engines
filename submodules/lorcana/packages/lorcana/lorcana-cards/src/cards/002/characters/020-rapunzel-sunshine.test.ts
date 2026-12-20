@@ -61,4 +61,26 @@ describe("Rapunzel - Sunshine", () => {
     const rapunzel = testEngine.asServer().getCard(rapunzelId);
     expect(rapunzel.exerted).toBe(true);
   });
+
+  it("MAGIC HAIR - removes only 1 damage when amount 1 is passed with the target at activation", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      play: [
+        { card: rapunzelSunshine, isDrying: false },
+        { card: gastonBaritoneBully, damage: 3 },
+      ],
+    });
+
+    const rapunzelId = testEngine.findCardInstanceId(rapunzelSunshine, "play");
+    const gastonId = testEngine.findCardInstanceId(gastonBaritoneBully, "play");
+
+    expect(
+      testEngine
+        .asPlayerOne()
+        .activateAbility(rapunzelId, { abilityIndex: 0, targets: [gastonId], amount: 1 }),
+    ).toBeSuccessfulCommand();
+    testEngine.asPlayerOne().resolveAllBagEffects();
+
+    expect(testEngine.asServer().getCard(gastonId).damage).toBe(2);
+    expect(testEngine.asServer().getCard(rapunzelId).exerted).toBe(true);
+  });
 });
