@@ -3088,6 +3088,11 @@ const actionEffectResolvers: Record<SupportedActionEffectType, ActionEffectResol
     const resolved = resolveEffectExecutionContext(ctx, cardPlayed, effect, resolutionInput);
     const replacedAmounts: Record<CardInstanceId, number> = {};
     const replacedTargetOrder: CardInstanceId[] = [];
+    const redirectedDamage: {
+      originalTargetId: CardInstanceId;
+      targetId: CardInstanceId;
+      amount: number;
+    }[] = [];
     const rawAmounts = resolvePerTargetFieldAmounts(
       resolved.resolvedDynamic.amount,
       resolved.resolvedTargets,
@@ -3110,7 +3115,17 @@ const actionEffectResolvers: Record<SupportedActionEffectType, ActionEffectResol
         },
       );
       const finalTargetId = replacedEvent.targetId;
-      replacedAmounts[finalTargetId] = (replacedAmounts[finalTargetId] ?? 0) + replacedEvent.amount;
+      if (finalTargetId === targetId) {
+        replacedAmounts[finalTargetId] =
+          (replacedAmounts[finalTargetId] ?? 0) + replacedEvent.amount;
+      } else {
+        // Redirect (Beast - Selfless Protector): the original target's Resist applies first.
+        redirectedDamage.push({
+          originalTargetId: targetId,
+          targetId: finalTargetId,
+          amount: replacedEvent.amount,
+        });
+      }
       if (!replacedTargetOrder.includes(finalTargetId)) {
         replacedTargetOrder.push(finalTargetId);
       }
@@ -3118,6 +3133,7 @@ const actionEffectResolvers: Record<SupportedActionEffectType, ActionEffectResol
     resolveDealDamageEffect(ctx, cardPlayed, effect as DealDamageEffect, {
       eventSnapshot: resolutionInput.eventSnapshot,
       amountByTarget: replacedAmounts,
+      redirectedDamage,
       targets: replacedTargetOrder,
     });
 

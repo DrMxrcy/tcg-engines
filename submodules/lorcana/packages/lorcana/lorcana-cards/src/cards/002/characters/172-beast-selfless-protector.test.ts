@@ -117,8 +117,8 @@ describe("Beast - Selfless Protector", () => {
     });
   });
 
-  // RULING FAILS (CHORE-121, BUG-168): puts 2 damage on Beast (The Prince's Resist +1 is not applied before the redirect); Flounder still takes 2
-  it.skip("ruling: Teeth and Ambitions on The Prince puts 1 damage on Beast and 2 on Flounder", () => {
+  // Ruling: The Prince's Resist +1 reduces the damage before Beast's replacement puts the counters on Beast.
+  it("ruling: Teeth and Ambitions on The Prince puts 1 damage on Beast and 2 on Flounder", () => {
     const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
       {
         hand: [teethAndAmbitions],
