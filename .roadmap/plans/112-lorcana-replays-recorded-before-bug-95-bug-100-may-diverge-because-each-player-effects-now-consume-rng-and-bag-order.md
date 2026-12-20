@@ -34,3 +34,7 @@ foundIn: 100
   > evidence: test 1e7b84b9c (stack c859c33ae): each-player-replay-compat.test.ts pins P1-active equality, P2-active divergence + exact new outcome; upstream engine 1 pass 1 fail, new 2 pass 0 fail; no engine source change (old order must not return, CR 6.7.5). App follow-up: .roadmap/notes/2026-12-19-bug-112-replay-across-pins.md (pin-stamp checkpoints) (2026-12-19)
 - [x] Step 3: Verify suite is green
   > evidence: stack 4cc74c68d (pre-amend): check-types 3 pkgs 0, engine 1573 pass 1 fail, cards 11027 pass 7 fail, 0 new; fuzz 60/60 GATE PASS; amended c859c33ae test-only: focused 9 pass 0 fail, engine check-types 0; amendment self-reviewed by parent (2026-12-19)
+
+## ⚖️ Rulings
+
+- **Ruling (2026-12-19, engine-coder):** v0.3.0 review: BUG-112 resolved as documented-and-handed-off, not versioned in the engine. The divergence of pre-BUG-95/BUG-100 replays with player two active is pinned by each-player-replay-compat.test.ts and the app is told (note 2026-12-19-bug-112-replay-across-pins.md: stamp the engine pin on checkpoints; retry/counterfactual unprotected). Engine-side replay versioning is left to the app's pin stamping.

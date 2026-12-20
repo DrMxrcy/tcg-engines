@@ -25,6 +25,8 @@ _Full work log — every item, including internal/dev work. The curated public c
 - (pending) Lorcana: a classification gained from a static ability is ignored by other static abilities (Chief Bogo - Calling the Shots DEPUTIZE + Judy Hopps - Lead Detective)
 - (pending) Lorcana: Hana's Inkcaster uses a flat amount 2 where the card prints "up to 2"
 - (pending) Lorcana: Vine Pod accepts a different-name card for its same-name choice and silently does nothing (resolve returns success)
+- (pending) Lorcana: an any-number discard where the actor is also the chooser may skip the controller's own prompt when played with targets: [] (targetSelectionResolved still counts as an answer)
+- (pending) Lorcana: Spanish text of Scar - Heartless Hunter and Kanga - Nurturing Mother still has the old wording; five Alert cards keep missingTests: true
 
 ### ⚡ Improved
 - (pending) Each official card clarification in LorcanaJSON is checked against the engine; mismatches become bugs.
