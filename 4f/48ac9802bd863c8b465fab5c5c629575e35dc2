@@ -1,0 +1,27 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/index.ts
+  s_9c509ad8502305::t_31ef93cfb3e65b 120
+  s_9c509ad8502305::t_5ebb274cb59dec 94
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/card-roles.test.ts
+  s_9c509ad8502305::t_965fb0322573b1 38-40,53-56
+  s_9c509ad8502305::t_d99e7c44615269 1-37,41-52,57-80
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/deck-profile.ts
+  s_9c509ad8502305::t_cf4c94b2362021 1137-1147
+  s_9c509ad8502305::t_2cedb53429a5ba 1061-1073
+  s_9c509ad8502305::t_d2d47653d1869d 1095
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4f48ac9802bd863c8b465fab5c5c629575e35dc2",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
