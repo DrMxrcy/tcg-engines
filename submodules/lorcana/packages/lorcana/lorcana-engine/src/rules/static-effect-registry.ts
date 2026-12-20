@@ -1075,12 +1075,30 @@ export function buildStaticEffectRegistry(
           continue;
 
         const existing = byTarget.get(targetId);
-        const alreadyAdded =
-          existing?.some(
-            (e) =>
-              e.sourceId === sourceId && e.abilityIndex === abilityIdx && e.kind === "modify-stat",
-          ) ?? false;
-        if (alreadyAdded) continue;
+        const alreadyAddedEntry = existing?.find(
+          (e) =>
+            e.sourceId === sourceId && e.abilityIndex === abilityIdx && e.kind === "modify-stat",
+        );
+        if (alreadyAddedEntry) {
+          // Pass 1 resolved variable amounts against printed classifications.
+          // Re-resolve them now that Pass 1.9 grants are known (Hades - King of
+          // Olympus SINISTER PLOT counts characters that are Villains only
+          // through The Thunderquack's VIGILANTE JUSTICE).
+          if (hasClassificationGrants && typeof modifyStatEffect.modifier !== "number") {
+            alreadyAddedEntry.payload = {
+              ...alreadyAddedEntry.payload,
+              modifier: resolveStaticStatModifierAmount({
+                state,
+                effect: modifyStatEffect,
+                sourceId,
+                targetId,
+                controllerId,
+                getDefinitionByInstanceId: getDefinitionWithGrantedClassifications,
+              }),
+            };
+          }
+          continue;
+        }
 
         const amount = resolveStaticStatModifierAmount({
           state,
