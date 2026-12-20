@@ -1,0 +1,25 @@
+audit-suite/run.sh
+  s_9c509ad8502305::t_4785d1efbdf858 43
+  s_9c509ad8502305::t_3db36d49201adc 6
+audit-suite/harness/fuzz.test.ts
+  s_9c509ad8502305::t_40c9a23eac42cc 5-6
+  s_9c509ad8502305::t_266896170cdbbe 41-43
+  s_9c509ad8502305::t_4014e9e3c49eea 10
+  s_9c509ad8502305::t_d204fc0336b4db 79-87
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5bb52fe00954884af4d99a57cc1427bc82f1c2d9",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
