@@ -1,0 +1,36 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/moves/turn/leave-game.ts
+  s_9c509ad8502305::t_f34d8d198d3692 77-79,91,95,97-99,104-107,109-110,112
+  s_9c509ad8502305::t_780f24684f0d0e 96
+  s_9c509ad8502305::t_285e73208d48df 6
+  s_9c509ad8502305::t_47aaa42574799f 108,111,113-117
+  s_6f7bd06b52aab6::t_557f558d29289b 118-119
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/state/player-removal.ts
+  s_9c509ad8502305::t_23c89077182d3d 54-55
+submodules/lorcana/packages/lorcana/lorcana-engine/src/testing/player-removal.test.ts
+  s_9c509ad8502305::t_cbbe1054dd5628 302-319
+  s_9c509ad8502305::t_6180dceac27ed4 106-135
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "330953066db4bbd9e1340441f226640a89c8d170",
+  "prompts": {},
+  "sessions": {
+    "s_6f7bd06b52aab6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "69acb8af-7ab9-4e97-9216-c6ab9679ed6f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    },
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
