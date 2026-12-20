@@ -1,5 +1,6 @@
 import type { Condition, Effect, Trigger } from "@tcg/lorcana-types";
 import type { CardPlayedPayload } from "../../../types";
+import { resolveTurnOwnerId } from "../../../core/runtime/turn-owner";
 import { resolveTemporaryEffectWindow } from "../../effects/temporary-effects";
 import { registerAbility } from "../../effects/triggered-abilities";
 import { getCombinedSelectionTargets } from "./selection-state";
@@ -51,7 +52,9 @@ export function isCreateTriggeredAbilityEffect(
 
 function resolveLifecycle(
   ctx: PlayCardExecutionContext,
+  cardPlayed: CardPlayedPayload,
   effect: CreateTriggeredAbilityEffectLike,
+  resolutionInput: ActionResolutionInput,
 ): Parameters<typeof registerAbility>[1]["lifecycle"] {
   if (effect.lifecycle.kind === "delayed") {
     return {
@@ -64,6 +67,14 @@ function resolveLifecycle(
   const { startsAtTurn, expiresAtTurn } = resolveTemporaryEffectWindow(
     currentTurn,
     effect.lifecycle.duration,
+    {
+      currentPlayerId: ctx.framework.state.currentPlayer,
+      controllerId: cardPlayed.playerId,
+      turnPlayerId: resolveTurnOwnerId(ctx.framework.state, ctx.G),
+      // Inside for-each-opponent the seats are narrowed; windows count real seats.
+      playerIds:
+        resolutionInput.eventSnapshot?.opponentIterationPlayerIds ?? ctx.framework.state.playerIds,
+    },
   );
 
   return {
@@ -130,7 +141,7 @@ export function resolveCreateTriggeredAbilityEffect(
       effect: effect.ability.effect,
       ...(effect.ability.autoResolve === true ? { autoResolve: true } : {}),
     },
-    lifecycle: resolveLifecycle(ctx, effect),
+    lifecycle: resolveLifecycle(ctx, cardPlayed, effect, resolutionInput),
     resolutionInput,
   });
 }

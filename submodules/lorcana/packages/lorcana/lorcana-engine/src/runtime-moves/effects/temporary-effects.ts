@@ -307,6 +307,9 @@ export function resolveTemporaryEffectExpiryTurn(
   options?: {
     currentPlayerId?: PlayerId;
     targetOwnerId?: PlayerId;
+    playerIds?: readonly PlayerId[];
+    controllerId?: PlayerId;
+    turnPlayerId?: PlayerId;
   },
 ): number {
   return resolveTemporaryEffectWindow(currentTurn, duration, options).expiresAtTurn;

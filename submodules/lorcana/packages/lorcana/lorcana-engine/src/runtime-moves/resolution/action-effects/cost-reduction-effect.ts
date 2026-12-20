@@ -1,6 +1,7 @@
 import type { CostReductionEffect } from "@tcg/lorcana-types";
 import type { PlayerId } from "#core";
 import type { CardPlayedPayload } from "../../../types";
+import { resolveTurnOwnerId } from "../../../core/runtime/turn-owner";
 import { resolveTemporaryEffectExpiryTurn } from "../../effects/temporary-effects";
 import { resolveTargetPlayerIds } from "./player-target-resolver";
 import type { ActionResolutionInput, PlayCardExecutionContext } from "./types";
@@ -96,7 +97,10 @@ export function resolveCostReductionEffect(
   }
 
   const currentTurn = ctx.framework.state.status.turn ?? 1;
-  const expiresAtTurn = resolveTemporaryEffectExpiryTurn(currentTurn, effect.duration);
+  const turnPlayerId = resolveTurnOwnerId(ctx.framework.state, ctx.G);
+  // Inside for-each-opponent the seats are narrowed; windows count real seats.
+  const seatPlayerIds =
+    resolutionInput.eventSnapshot?.opponentIterationPlayerIds ?? ctx.framework.state.playerIds;
   const consumeOnUse = effect.duration === "next-play-this-turn";
   const normalizedCardType = normalizeCardType(effect.cardType);
   const normalizedClassification = effect.classification;
@@ -115,6 +119,13 @@ export function resolveCostReductionEffect(
   for (const recipientId of recipients) {
     const playerId = recipientId as PlayerId;
     const playerReductions = reductionsByPlayer[playerId] ?? [];
+    const expiresAtTurn = resolveTemporaryEffectExpiryTurn(currentTurn, effect.duration, {
+      currentPlayerId: ctx.framework.state.currentPlayer,
+      targetOwnerId: playerId,
+      controllerId: cardPlayed.playerId,
+      turnPlayerId,
+      playerIds: seatPlayerIds,
+    });
     playerReductions.push({
       amount,
       sourceId: cardPlayed.cardId,

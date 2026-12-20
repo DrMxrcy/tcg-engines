@@ -2,6 +2,7 @@ import type { CardInstanceId } from "#core";
 import type { EnablePlayFromDiscardEffect } from "@tcg/lorcana-types";
 import type { CardPlayedPayload } from "../../../types";
 import { addPlayFromDiscardPermission } from "../../effects/play-from-discard-permissions";
+import { resolveTurnOwnerId } from "../../../core/runtime/turn-owner";
 import { resolveTemporaryEffectExpiryTurn } from "../../effects/temporary-effects";
 import type { ActionResolutionInput, PlayCardExecutionContext } from "./types";
 
@@ -46,6 +47,15 @@ export function resolveEnablePlayFromDiscardEffect(
   const expiresAtTurn = resolveTemporaryEffectExpiryTurn(
     currentTurn,
     effect.duration ?? "this-turn",
+    {
+      currentPlayerId: ctx.framework.state.currentPlayer,
+      targetOwnerId: cardPlayed.playerId,
+      controllerId: cardPlayed.playerId,
+      turnPlayerId: resolveTurnOwnerId(ctx.framework.state, ctx.G),
+      // Inside for-each-opponent the seats are narrowed; windows count real seats.
+      playerIds:
+        resolutionInput.eventSnapshot?.opponentIterationPlayerIds ?? ctx.framework.state.playerIds,
+    },
   );
 
   const allCards = effect.scope === "all-cards";
