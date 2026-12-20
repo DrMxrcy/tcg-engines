@@ -1,0 +1,30 @@
+ROADMAP.md
+  s_9c509ad8502305::t_aa77098f448d9d 13,31
+.roadmap/config.json
+  s_9c509ad8502305::t_67e260f1c2b983 1699-1700
+  s_9c509ad8502305::t_740350dd7da683 1348-1349
+  s_9c509ad8502305::t_d9a9d7f85fe36f 1732-1733
+  s_9c509ad8502305::t_47f969ebdd79a8 1830-1831
+  s_9c509ad8502305::t_aa77098f448d9d 3
+  s_9c509ad8502305::t_69788f77ee1252 1365-1366
+  s_9c509ad8502305::t_a13a15081290b9 1757-1758
+  s_9c509ad8502305::t_abfd176a8fe8ab 1860-1861
+CHANGELOG.md
+  s_9c509ad8502305::t_abfd176a8fe8ab 17-25
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0ffc2d902c6d98c66c23bb226d71ed89428d7e0c",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
