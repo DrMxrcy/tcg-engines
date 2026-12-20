@@ -1,3 +1,4 @@
+import { DEFAULT_LORE_TO_WIN } from "../../runtime-moves/state/game-state-check";
 import type { LorcanaProjectedCard } from "../../types";
 import type { AutomatedActionCandidateHeuristic, AutomatedActionPlanningContext } from "../types";
 import type { DetailedCandidateSummary, LoreRaceHeuristicPreferences } from "./internal-types";
@@ -64,6 +65,18 @@ export function getPlayerLore(
   return context.board.players[playerId]?.lore ?? 0;
 }
 
+/** Lore the player needs to win: the match goal (e.g. Pack Rush 15) or a card-raised one. */
+export function getPlayerLoreGoal(
+  context: AutomatedActionPlanningContext,
+  playerId: string | undefined,
+): number {
+  if (!playerId) {
+    return DEFAULT_LORE_TO_WIN;
+  }
+
+  return context.board.players[playerId]?.loreToWin ?? DEFAULT_LORE_TO_WIN;
+}
+
 export function getQuestPotentialForPlayer(
   context: AutomatedActionPlanningContext,
   playerId: string,
@@ -119,7 +132,7 @@ export function canActorReachLoreGoalByQuesting(context: AutomatedActionPlanning
   const actorLore = getPlayerLore(context, context.actorId);
   const questPotential = getQuestPotentialForPlayer(context, context.actorId);
 
-  return actorLore + questPotential >= 20;
+  return actorLore + questPotential >= getPlayerLoreGoal(context, context.actorId);
 }
 
 export function countCopiesInHand(

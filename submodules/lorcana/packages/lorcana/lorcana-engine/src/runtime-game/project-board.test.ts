@@ -489,6 +489,27 @@ describe("projectLorcanaBoardView", () => {
     }
   });
 
+  it("projects each player's lore goal only when it differs from 20", () => {
+    const packRush = LorcanaMultiplayerTestEngine.createWithFixture(
+      { deck: 5 },
+      { deck: 5 },
+      { matchRules: { loreToWin: 15 } },
+    );
+    const standard = LorcanaMultiplayerTestEngine.createWithFixture({ deck: 5 }, { deck: 5 });
+
+    try {
+      const packRushBoard = packRush.asPlayerOne().getBoard();
+      expect(packRushBoard.players[CANONICAL_PLAYER_ONE]?.loreToWin).toBe(15);
+      expect(packRushBoard.players[CANONICAL_PLAYER_TWO]?.loreToWin).toBe(15);
+      const standardBoard = standard.asPlayerOne().getBoard();
+      expect(standardBoard.players[CANONICAL_PLAYER_ONE]).not.toHaveProperty("loreToWin");
+      expect(standardBoard.players[CANONICAL_PLAYER_TWO]).not.toHaveProperty("loreToWin");
+    } finally {
+      packRush.dispose();
+      standard.dispose();
+    }
+  });
+
   it("uses otp-based turn calculation when skip-pre-game fixtures set otp to player one", () => {
     const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({ deck: 10 }, { deck: 10 });
 

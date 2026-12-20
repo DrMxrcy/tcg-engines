@@ -2611,6 +2611,54 @@ describe("automated actions", () => {
     expect(engine.asPlayerOne().getLore(PLAYER_ONE)).toBe(20);
   });
 
+  it("prefers the quest that reaches the match lore goal (Pack Rush, 15)", () => {
+    // Same board shape that makes the bot challenge in a 20-lore game: behind
+    // on lore, an exerted 2-lore threat it can banish. In Pack Rush (CR 10.2.4)
+    // the 2-lore quest reaches the goal of 15, so questing wins the game.
+    const quester = createMockCharacter({
+      id: "pack-rush-quester",
+      name: "Pack Rush Quester",
+      cost: 3,
+      strength: 3,
+      willpower: 3,
+      lore: 2,
+    });
+    const defender = createMockCharacter({
+      id: "pack-rush-defender",
+      name: "Pack Rush Defender",
+      cost: 3,
+      strength: 2,
+      willpower: 2,
+      lore: 2,
+    });
+    const engine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        play: [{ card: quester, isDrying: false }],
+        deck: 1,
+        lore: 13,
+      },
+      {
+        play: [{ card: defender, exerted: true, isDrying: false }],
+        deck: 1,
+        lore: 14,
+      },
+      { matchRules: { loreToWin: 15 } },
+    );
+
+    loadMutatedState(engine, (state) => {
+      state.ctx.priority.holder = PLAYER_ONE;
+    });
+
+    const result = engine.asPlayerOne().takeAutomatedAction();
+
+    expect(result.selectedCandidate).toMatchObject({
+      family: "quest",
+      cardId: engine.asPlayerOne().getCard(quester).id,
+    });
+    expect(result.finalResult.success).toBe(true);
+    expect(engine.asPlayerOne().getLore(PLAYER_ONE)).toBe(15);
+  });
+
   it("plays a board enabler before questing with a conditionally-buffed character", () => {
     // Models the Piglet (Pooh Pirate Captain) pattern: Piglet has +2 lore
     // while you have 2+ other characters in play. With one other character
