@@ -1,0 +1,44 @@
+.roadmap/config.json
+  s_9c509ad8502305::t_35a32d877e1f7c 1769
+.roadmap/plans/146-lorcana-multiplayer-chosen-opponent-offers-a-real-choice-of-opponent-about-34-cards.md
+  s_9c509ad8502305::t_c4204270ae987e 29
+  s_9c509ad8502305::t_35a32d877e1f7c 33-34
+  s_9c509ad8502305::t_73ac25b5b49051 35-36
+  s_9c509ad8502305::t_47eb148c7a8974 25
+  s_9c509ad8502305::t_5c3fe67ec6c79c 6,37-38
+  s_9c509ad8502305::t_6d146e4fd764ef 27
+.roadmap/plans/196-lorcana-eeyore-in-the-way-and-ursula-s-plan-encode-their-next-turn-as-until-start-of-next-turn-so-in-3-players-every.md
+  s_9c509ad8502305::t_a4e56fdb193feb 20
+  s_9c509ad8502305::t_135aa98db9eada 6,34-35
+  s_9c509ad8502305::t_a88c4cc67c7b3b 27
+  s_9c509ad8502305::t_98026b49840254 15
+  s_9c509ad8502305::t_ca69e6b0fea985 36-39
+  s_9c509ad8502305::t_7d5be3331b0e07 16
+  s_9c509ad8502305::t_37eab9229066aa 30-31
+  s_9c509ad8502305::t_08808bab089ffc 24
+  s_9c509ad8502305::t_6349141964d008 32-33
+  s_9c509ad8502305::t_c16d36e92e9156 19
+  s_9c509ad8502305::t_f5c04c297f402f 26
+CHANGELOG.internal.md
+  s_9c509ad8502305::t_5c3fe67ec6c79c 40
+  s_9c509ad8502305::t_135aa98db9eada 58
+ROADMAP.md
+  s_9c509ad8502305::t_135aa98db9eada 31,51
+  s_9c509ad8502305::t_5c3fe67ec6c79c 35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f8c99872f1b4dcdf80674b94ff13afccf0189146",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
