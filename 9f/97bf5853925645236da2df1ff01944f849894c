@@ -1,0 +1,68 @@
+CHANGELOG.internal.md
+  s_9c509ad8502305::t_e6cf6639b78f7e 56
+  s_9c509ad8502305::t_35ea6b4e719c68 70
+  s_9c509ad8502305::t_4ded541332d5eb 76
+  s_9c509ad8502305::t_a720f071c87503 66
+.roadmap/config.json
+  s_9c509ad8502305::t_42412db4d077c9 1609
+  s_9c509ad8502305::t_4ded541332d5eb 4,1594-1601
+.roadmap/plans/177-lorcana-classifications-granted-by-activated-or-temporary-effects-detective-s-badge-magical-hunny-staff-are-not-seen-by.md
+  s_9c509ad8502305::t_4ded541332d5eb 1-30
+.roadmap/plans/167-lorcana-lucifer-cunning-cat-discard-2-cards-with-one-card-in-hand-discards-nothing-set2-085-ruling.md
+  s_9c509ad8502305::t_5452c5b3c9826b 15
+  s_9c509ad8502305::t_3c92b1eaffc452 24
+  s_9c509ad8502305::t_fe4554b1ea2ee0 27
+  s_9c509ad8502305::t_902d17f369b230 32-33
+  s_9c509ad8502305::t_5d9bf98c1dee00 26
+  s_9c509ad8502305::t_ab1c5818e06831 16
+  s_9c509ad8502305::t_e3660e30935cd9 19
+  s_9c509ad8502305::t_156f126b0a518e 30-31
+  s_9c509ad8502305::t_55e0aa35f7db11 20
+  s_6f7bd06b52aab6::t_3a1bc8d5d63428 6,34-35
+.roadmap/plans/171-lorcana-teeth-and-ambitions-skips-the-second-damage-when-the-first-is-fully-prevented-the-ruling-says-it-is-still-dealt.md
+  s_9c509ad8502305::t_35ea6b4e719c68 6,34-35
+  s_9c509ad8502305::t_4f65bb44a46a23 15
+  s_9c509ad8502305::t_8cb7cfb17eed61 20
+  s_9c509ad8502305::t_12442ec17422b7 30-31
+  s_9c509ad8502305::t_6ff9e8eaf72345 19
+  s_9c509ad8502305::t_6878161d8bbfd7 32-33
+  s_9c509ad8502305::t_65b3951614eae7 24
+  s_9c509ad8502305::t_cc6774d2ab7f03 26
+  s_9c509ad8502305::t_48ef1c2b51e30c 27
+  s_9c509ad8502305::t_89175fd5ae6829 16
+ROADMAP.md
+  s_9c509ad8502305::t_4ded541332d5eb 62
+  s_9c509ad8502305::t_e6cf6639b78f7e 41
+  s_9c509ad8502305::t_35ea6b4e719c68 29,56
+  s_9c509ad8502305::t_7ec7292b4db9b1 52
+.roadmap/plans/139-lorcana-a-classification-gained-from-a-static-ability-is-ignored-by-other-static-abilities-chief-bogo-calling-the-shots.md
+  s_9c509ad8502305::t_e6cf6639b78f7e 6,34-35
+  s_9c509ad8502305::t_42412db4d077c9 30-31
+  s_9c509ad8502305::t_c73dad06851ca4 32-33
+  s_9c509ad8502305::t_924b887261b7dd 24
+  s_9c509ad8502305::t_ae196b5ec14083 26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9f97bf5853925645236da2df1ff01944f849894c",
+  "prompts": {},
+  "sessions": {
+    "s_6f7bd06b52aab6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "69acb8af-7ab9-4e97-9216-c6ab9679ed6f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    },
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
