@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import type { CardInstanceId } from "#core";
+import type { CardInstanceId, CommandResult, PlayerId } from "#core";
 import type { Effect } from "@tcg/lorcana-types";
 import { LorcanaMultiplayerTestEngine, PLAYER_ONE, PLAYER_TWO } from "../../../testing";
 import type { LorcanaMatchState, PendingActionEffect } from "../../../types";
@@ -62,5 +62,66 @@ describe("concede", () => {
     expect(engine.asServer().concede(PLAYER_TWO).success).toBe(true);
     expect(engine.asServer().isGameOver()).toBe(true);
     expect(engine.asServer().getWinner()).toBe(PLAYER_ONE);
+  });
+
+  describe("a player can only concede for themselves (CR 2.3.3.4)", () => {
+    const third = "player_three" as PlayerId;
+
+    // What a connected client sends: the server takes the actor from the
+    // connection, the conceding player from the payload.
+    function sendConcedeAs(
+      engine: LorcanaMultiplayerTestEngine,
+      actorId: PlayerId,
+      playerId: PlayerId,
+    ): CommandResult {
+      const runtime = engine.getServerEngine().getRuntime();
+      return runtime.processCommand(
+        {
+          commandID: `concede-${actorId}-${playerId}`,
+          move: "concede",
+          input: { args: { playerId } },
+        },
+        actorId,
+        runtime.getCurrentStateID(),
+        Date.now(),
+        "player",
+      );
+    }
+
+    it("rejects a concede sent for the opponent in a two-player game", () => {
+      const engine = LorcanaMultiplayerTestEngine.createWithFixture({ deck: 1 }, { deck: 1 });
+
+      const result = sendConcedeAs(engine, PLAYER_ONE, PLAYER_TWO);
+
+      expect(result.success).toBe(false);
+      expect(result.success ? undefined : result.errorCode).toBe("NOT_OWN_CONCEDE");
+      expect(engine.asServer().isGameOver()).toBe(false);
+    });
+
+    it("rejects a concede sent for another player in a three-player game", () => {
+      const engine = LorcanaMultiplayerTestEngine.createWithFixture(
+        { deck: 2 },
+        { deck: 2 },
+        { additionalPlayers: { [third]: { deck: 2 } } },
+      );
+
+      expect(sendConcedeAs(engine, PLAYER_TWO, third).success).toBe(false);
+      expect(sendConcedeAs(engine, third, PLAYER_ONE).success).toBe(false);
+      expect(engine.asServer().isGameOver()).toBe(false);
+      expect(engine.getBoard("authoritative").removedPlayers ?? []).toEqual([]);
+
+      // The player's own concede still works: they leave and the game goes on.
+      expect(sendConcedeAs(engine, third, third).success).toBe(true);
+      expect(engine.getBoard("authoritative").removedPlayers).toEqual([third]);
+      expect(engine.asServer().isGameOver()).toBe(false);
+    });
+
+    it("own concede from the connection ends a two-player game for the opponent", () => {
+      const engine = LorcanaMultiplayerTestEngine.createWithFixture({ deck: 1 }, { deck: 1 });
+
+      expect(sendConcedeAs(engine, PLAYER_TWO, PLAYER_TWO).success).toBe(true);
+      expect(engine.asServer().isGameOver()).toBe(true);
+      expect(engine.asServer().getWinner()).toBe(PLAYER_ONE);
+    });
   });
 });
