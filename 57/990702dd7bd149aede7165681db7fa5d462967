@@ -1,0 +1,138 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/004/characters/024-ursula-erics-bride.ts
+  s_9c509ad8502305::t_0d4c121f6cf141 71-78,80-92
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/013/actions/135-red-alert.ts
+  s_9c509ad8502305::t_c0b91e5136b9ac 65-71
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/007/characters/108-daisy-duck-multitalented-pirate.ts
+  s_9c509ad8502305::t_3d571d0f036a10 63-77,79-80
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/composed-effect-resolver.ts
+  s_9c509ad8502305::t_c3af8184882724 213
+  s_9c509ad8502305::t_3fbd167958deb6 772-775,783-784
+  s_9c509ad8502305::t_0c982877fee839 1613-1616
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/006/characters/212-basil-disguised-detective-enchanted.ts
+  s_9c509ad8502305::t_9493601d1ec9bd 61,63-70
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/008/characters/086-basil-undercover-detective.ts
+  s_9c509ad8502305::t_6f386e746c01c3 79-86
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/008/characters/138-lefou-cake-thief.ts
+  s_9c509ad8502305::t_c85f699244014a 53-59
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/012/actions/097-the-family-scattered.ts
+  s_9c509ad8502305::t_74fc13e675f331 38-52,54-63,65-74,76-77
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/013/actions/032-if-i-didnt-have-you.ts
+  s_9c509ad8502305::t_4ed5c3073b1c38 47-53
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/006/actions/128-thievery.ts
+  s_9c509ad8502305::t_7463a41dc35c21 38-44
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/014/actions/027-shed-your-weary-load.ts
+  s_9c509ad8502305::t_83368852f29151 35-42,44-54
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/chosen-opponent-three-player.test.ts
+  s_9c509ad8502305::t_b8039aa8981811 500
+  s_9c509ad8502305::t_eb795b43034878 501
+  s_9c509ad8502305::t_c5f064c0030064 107,115,174
+  s_9c509ad8502305::t_c3020321297dc4 1,6-10,12,15-16,55-58,60,63,66,91-92,95,98-99,102-104,112-114,118-119,122-123,143-144,151,157,159,162-163,176-177,323-324,464-471,473-475,477,479,481-482,516-517
+  s_9c509ad8502305::t_b010745aa774ee 193,508
+  s_9c509ad8502305::t_85fe0a551ee466 2-5,11,13-14,17-54,59,64-65,67-90,93-94,96-97,100-101,105-106,108-111,116-117,120-121,124-142,145-149,152-156,158,160-161,164-167,169,178-183,185-192,194-195,197-198,200-253,255-322,325-338,340-357,359-463,472,476,478,480,483-484,506-507,509-515
+  s_9c509ad8502305::t_539d2f5c3c438f 61-62,168,184
+  s_9c509ad8502305::t_4b1d26ef4dd96a 170-173,175
+  s_9c509ad8502305::t_3cb131f4dc966f 196,199
+  s_9c509ad8502305::t_cecbe80ef16e09 485-499,502-505
+  s_9c509ad8502305::t_eb141ec3581aaf 150,254,339,358
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/012/characters/088-joshua-sweet-field-surgeon.ts
+  s_9c509ad8502305::t_8bed97b6489f75 47,49-55
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/013/characters/028-woody-buzz-lightyear-best-buddies.ts
+  s_9c509ad8502305::t_852a6077903898 73-88
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/013/characters/092-dr-bushroot-evil-botanist.ts
+  s_9c509ad8502305::t_72e0fec48101de 61-69
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/selection-context.ts
+  s_9c509ad8502305::t_9b80399863ef05 41-44
+  s_9c509ad8502305::t_37025f75290678 2000-2017
+  s_9c509ad8502305::t_6943a480901a3a 40,2018-2020
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/007/characters/074-the-queen-jealous-beauty.ts
+  s_9c509ad8502305::t_5bb1b78da016fe 56-66
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/010/characters/019-mowgli-man-cub.ts
+  s_9c509ad8502305::t_28b0ce1b1a4bd0 56-63,65-77
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/013/characters/228-woody-buzz-lightyear-best-buddies-enchanted.ts
+  s_9c509ad8502305::t_dd86b841361a39 74-89
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/013/items/172-laugh-canister.ts
+  s_9c509ad8502305::t_ada0681e37646c 58-59,61-69
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/014/characters/016-elisa-maza-hardworking-detective.ts
+  s_9c509ad8502305::t_dc84323595658b 67-86
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/008/actions/202-beyond-the-horizon.ts
+  s_9c509ad8502305::t_fdbd7fedaa1e70 84-100
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/008/characters/007-ludwig-von-drake-all-around-expert.ts
+  s_9c509ad8502305::t_51ac47f4cd8a80 60-78,80-81
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/011/actions/061-do-you-want-to-build-a-snowman.ts
+  s_9c509ad8502305::t_a9b6383015bd65 51-64,66-77
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/012/characters/009-dolores-madrigal-hears-everything.ts
+  s_9c509ad8502305::t_3fdfa6f367fd02 55-61
+submodules/lorcana/packages/lorcana/lorcana-types/src/abilities/effect-types/control-flow.ts
+  s_9c509ad8502305::t_fded34092f4b69 465-469
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/strategy/common.ts
+  s_9c509ad8502305::t_c4564938080293 54-57
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/007/characters/128-stabbington-brother-with-a-patch.ts
+  s_9c509ad8502305::t_dabdbc25329dd1 46-52
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/003/characters/090-ursula-deceiver.ts
+  s_9c509ad8502305::t_1b1c658e06aba5 47-54,56-68
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/003/actions/028-the-bare-necessities.ts
+  s_9c509ad8502305::t_aec2c07f37a7e9 39-46,48-60
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/012/actions/231-the-family-scattered-enchanted.ts
+  s_9c509ad8502305::t_7e9f2fb49cb0f3 39-53,55-64,66-75,77-78
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/003/characters/d23-003-ursula-deceiver.ts
+  s_9c509ad8502305::t_f639dfa8b3be8a 47-54,56-68
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/011/characters/p3-032-timon-snowball-swiper-challenge.ts
+  s_9c509ad8502305::t_f43e94a1e8d56b 57-64,66-78
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/007/characters/078-dolores-madrigal-within-earshot.ts
+  s_9c509ad8502305::t_87a02c92d6459a 56-61
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/003/actions/061-it-calls-me.ts
+  s_9c509ad8502305::t_1c613195787081 44-56
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/006/characters/091-basil-disguised-detective.ts
+  s_9c509ad8502305::t_1db8332129923c 60,62-69
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/for-each-opponent-effect.ts
+  s_9c509ad8502305::t_f3ab9563223ea1 13-19
+  s_9c509ad8502305::t_26b05e3f902672 74-76
+  s_9c509ad8502305::t_633e3feaa2e5b8 147-189
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/008/actions/117-undermine.ts
+  s_9c509ad8502305::t_5144e5db61028d 38,40-46
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/005/characters/211-clarabelle-light-on-her-hooves-enchanted.ts
+  s_9c509ad8502305::t_dc4d56a9c3eda4 77-92
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/005/actions/097-remember-who-you-are.ts
+  s_9c509ad8502305::t_bed0f4b1d5b0f7 38-53
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/resolve-bag.ts
+  s_9c509ad8502305::t_0ef26f4853dc50 1434-1437
+  s_9c509ad8502305::t_2ff19efd2fd2a2 1164-1169
+  s_9c509ad8502305::t_e8ce8a9962dddc 21
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/010/characters/087-goldie-ogilt-cunning-prospector.ts
+  s_9c509ad8502305::t_b05dfb0dc299e7 60-67,69-81
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/011/characters/016-timon-snowball-swiper.ts
+  s_9c509ad8502305::t_b19313370d8961 56-63,65-77
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/012/characters/079-lenny-toy-binoculars.ts
+  s_9c509ad8502305::t_c6eab7a9d94caf 61-68,70-82
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/014/characters/146-madam-mim-nosy-neighbor.ts
+  s_9c509ad8502305::t_cde131ea8c4a18 54-60
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/012/characters/p3-049-lenny-toy-binoculars-challenge.ts
+  s_9c509ad8502305::t_8f02f60ebba931 62-69,71-83
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/009/characters/090-ursula-deceiver.ts
+  s_9c509ad8502305::t_04c2781b38c602 47-54,56-68
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/005/characters/084-clarabelle-light-on-her-hooves.ts
+  s_9c509ad8502305::t_23f01f13fca7af 76-91
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/chosen-opponent.ts
+  s_9c509ad8502305::t_445b3c0572200b 1-50
+  s_9c509ad8502305::t_05ba747a37c16e 51-54
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/008/characters/097-chip-quick-thinker.ts
+  s_9c509ad8502305::t_da87c3f227bdeb 46,48-54
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/013/actions/p4-014-if-i-didnt-have-you-challenge.ts
+  s_9c509ad8502305::t_a55808f666d604 48-54
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "57990702dd7bd149aede7165681db7fa5d462967",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
