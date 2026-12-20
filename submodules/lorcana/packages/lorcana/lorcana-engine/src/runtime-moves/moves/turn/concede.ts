@@ -23,6 +23,16 @@ export const concede: LorcanaMoveDefinition<"concede"> = {
       return { valid: false, error: "Invalid player", errorCode: "INVALID_PLAYER" };
     }
 
+    // CR 2.3.3.4: a player who decides to concede loses. That decision is the
+    // acting player's own; server-side losses (clock, drop) use forfeitGame.
+    if (ctx.playerId !== playerId) {
+      return {
+        valid: false,
+        error: "A player can only concede for themselves",
+        errorCode: "NOT_OWN_CONCEDE",
+      };
+    }
+
     return { valid: true };
   },
 
