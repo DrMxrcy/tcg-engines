@@ -1,0 +1,31 @@
+CHANGELOG.internal.md
+  s_9c509ad8502305::t_a031a6b551078a 48
+.roadmap/config.json
+  s_9c509ad8502305::t_6acd1b13da5b04 1489
+.roadmap/notes/2026-12-19-feat-120-evasive-role-moves.md
+  s_9c509ad8502305::t_c944cdf90a2d96 1-121
+.roadmap/plans/120-lorcana-export-the-bot-s-per-card-role-tags.md
+  s_9c509ad8502305::t_46f48a997e1a04 30
+  s_9c509ad8502305::t_6acd1b13da5b04 34-35
+  s_9c509ad8502305::t_049ae2ee7e3535 43-46
+  s_9c509ad8502305::t_a031a6b551078a 6,38-39
+  s_9c509ad8502305::t_1258a9f8aae708 24,26,28,36-37
+ROADMAP.md
+  s_9c509ad8502305::t_a031a6b551078a 29,33
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c8a15e998628f7e9c4fdaef0c84a99d5e69505c7",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
