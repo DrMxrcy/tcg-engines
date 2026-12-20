@@ -390,6 +390,7 @@ export function resolveDiscardEffect(
         playerId: targetPlayerId as PlayerId,
         amount: cardsToDiscard.length,
         cardIds: cardsToDiscard,
+        sourceId: cardPlayed.cardId,
       });
       // Accumulate discarded card IDs for downstream count effects (e.g. "count action cards discarded")
       if (!resolutionInput.eventSnapshot) {
