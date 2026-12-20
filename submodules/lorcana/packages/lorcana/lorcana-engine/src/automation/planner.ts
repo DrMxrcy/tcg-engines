@@ -26,6 +26,7 @@ import {
   toStaticAbilityState,
 } from "../runtime-moves/rules/static-ability-utils";
 import { getOrBuildCommittedStateRegistry } from "../rules/static-effect-registry-cache";
+import { getEffectsForCard, withGrantedClassifications } from "../rules/static-effect-registry";
 import {
   getScryDestinationMin,
   scryDestinationAcceptsDefinition,
@@ -2927,11 +2928,22 @@ function isDefenderUnchallengeableForAttacker(
     return true;
   }
 
+  // Classifications granted by static abilities count for the restriction's
+  // target filter, as in challenge-rules (The Thunderquack + Diablo - Stone Servant).
+  const registry = getOrBuildCommittedStateRegistry({
+    state: adapter.state as LorcanaMatchState,
+    definitionsKey: adapter,
+    getDefinitionByInstanceId: (id) => adapter.getDefinitionByInstanceId(id),
+  });
   return hasStaticChallengerFilteredRestriction({
     state: toStaticAbilityState(adapter.state as LorcanaMatchState),
     cardId: defenderId,
     attackerId,
-    getDefinitionByInstanceId: (candidateId) => adapter.getDefinitionByInstanceId(candidateId),
+    getDefinitionByInstanceId: (candidateId) =>
+      withGrantedClassifications(
+        adapter.getDefinitionByInstanceId(candidateId),
+        getEffectsForCard(registry, candidateId, "grant-classification"),
+      ),
     // Projected strength includes temporary and static modifiers (CR 6.6.1.1).
     getAttackerStrength: (candidateId) => {
       const projectedStrength = getProjectedCard(adapter.board, candidateId)?.strength;
