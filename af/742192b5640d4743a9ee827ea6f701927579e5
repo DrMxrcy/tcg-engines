@@ -1,0 +1,72 @@
+ROADMAP.md
+  s_9c509ad8502305::t_dca1b8f8085ec6 38
+  s_9c509ad8502305::t_262e1834e80fca 58
+  s_9c509ad8502305::t_d61e730577f06a 29,64
+  s_9c509ad8502305::t_e78766d303830d 57
+  s_9c509ad8502305::t_85f362ce1585c6 43
+.roadmap/config.json
+  s_9c509ad8502305::t_91cb87dd050129 1641
+.roadmap/plans/179-lorcana-static-effect-registry-pass-1-stat-and-count-logic-does-not-see-classifications-granted-by-pass-1-9-hades-king.md
+  s_9c509ad8502305::t_d6c77b040a0b30 24
+  s_9c509ad8502305::t_6482a508da0ad6 15
+  s_9c509ad8502305::t_916e142119cfd5 27
+  s_9c509ad8502305::t_0cd0b0c9875327 16
+  s_9c509ad8502305::t_42088c7b9feecb 19
+  s_9c509ad8502305::t_eb4092f00ea4be 30-33
+  s_9c509ad8502305::t_4bdcf72e5df7e4 20
+  s_9c509ad8502305::t_806489f83317bd 26
+  s_9c509ad8502305::t_d61e730577f06a 6,34-35
+CHANGELOG.internal.md
+  s_9c509ad8502305::t_85f362ce1585c6 58
+  s_9c509ad8502305::t_d61e730577f06a 78
+  s_9c509ad8502305::t_262e1834e80fca 72
+  s_9c509ad8502305::t_3eb19ad967293d 53
+  s_9c509ad8502305::t_8d6e220f5e6efb 71
+.roadmap/plans/141-lorcana-vine-pod-accepts-a-different-name-card-for-its-same-name-choice-and-silently-does-nothing-resolve-returns.md
+  s_9c509ad8502305::t_074fae37a4b2f6 26
+  s_9c509ad8502305::t_b5adb2e1782475 32-33
+  s_9c509ad8502305::t_163e7b3c5008fc 30-31
+  s_9c509ad8502305::t_85f362ce1585c6 6,34-35
+  s_9c509ad8502305::t_8050e4a4b11e6e 24
+.roadmap/plans/136-lorcana-a-lethal-shift-through-a-play-card-effect-loses-its-own-play-trigger-and-damaged-exerted-play-observers-miss-a.md
+  s_9c509ad8502305::t_dca1b8f8085ec6 6,35-36
+  s_9c509ad8502305::t_6733f6f8e2dca0 25,33-34
+  s_9c509ad8502305::t_91cb87dd050129 31-32
+  s_9c509ad8502305::t_5012dd661aca56 27
+.roadmap/plans/173-lorcana-a-name-restricted-play-card-choice-same-name-as-chosen-card-builds-no-picker-so-with-two-different-same-name.md
+  s_9c509ad8502305::t_73002835212e3e 24
+  s_9c509ad8502305::t_9e34914f100013 30-33
+  s_9c509ad8502305::t_2efad635941144 15
+  s_9c509ad8502305::t_435e016aa5fedd 19
+  s_9c509ad8502305::t_dbe3222d2a8da5 20
+  s_9c509ad8502305::t_d47742f1a2d265 26
+  s_9c509ad8502305::t_262e1834e80fca 6,34-35
+  s_9c509ad8502305::t_74899ca551acf6 16
+  s_9c509ad8502305::t_0fd5aa7d223035 27
+.roadmap/plans/172-lorcana-activateability-with-targets-given-cannot-pass-an-amount-so-up-to-n-activated-effects-always-use-n-hana-s.md
+  s_9c509ad8502305::t_0b521b798264de 32-33
+  s_9c509ad8502305::t_e1d77b7df779dd 24
+  s_9c509ad8502305::t_282a24d764ac20 30-31
+  s_9c509ad8502305::t_67162ae3ebe1ef 27
+  s_9c509ad8502305::t_5359f86f3fa82b 16
+  s_9c509ad8502305::t_e78766d303830d 6,26,34-35
+  s_9c509ad8502305::t_d14de5a94a8db3 19
+  s_9c509ad8502305::t_d77eb7ebf33c0b 20
+  s_9c509ad8502305::t_95c787769d6176 15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "af742192b5640d4743a9ee827ea6f701927579e5",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
