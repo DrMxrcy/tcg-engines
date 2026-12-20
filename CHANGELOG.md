@@ -14,7 +14,15 @@ _Plus behind-the-scenes performance and reliability work._
 
 ## v0.5.0 — 2026-12-20
 
-_Plus behind-the-scenes performance and reliability work._
+Lorcana is ready for more than two players. Games can now seat three or four players, and the rules hold up at a crowded table:
+
+- "Each opponent" effects reach every opponent, and "chosen opponent" lets you really pick one.
+- "During their next turn" and "that player" follow the right seat all the way around the table.
+- A player who concedes, decks out or runs out of time leaves cleanly, and the game goes on until one player is left.
+- A new Pod preset for 3-4 player games: Core or Infinity decks, 20 lore and a random starting player.
+- Several two-player fixes too, including entry damage for characters played from the top of the deck and the computer opponent respecting custom lore goals.
+
+Thanks for playing, and enjoy the bigger games!
 
 ## v0.4.0 — 2026-12-20
 

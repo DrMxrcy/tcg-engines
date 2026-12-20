@@ -1,6 +1,6 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
-  "currentVersion": "0.5.0",
+  "currentVersion": "0.6.0",
   "nextId": 206,
   "items": [
     {
@@ -1345,7 +1345,8 @@
         146,
         147,
         162
-      ]
+      ],
+      "audience": "internal"
     },
     {
       "id": 149,
@@ -1361,7 +1362,8 @@
       "title": "Lorcana server adapter: N seats, forwarded match rules and N-player clocks (changes what the app imports; needs owner OK)",
       "type": "feature",
       "version": "0.5.0",
-      "file": "plans/150-lorcana-server-adapter-n-seats-forwarded-match-rules-and-n-player-clocks-changes-what-the-app-imports-needs-owner-ok.md"
+      "file": "plans/150-lorcana-server-adapter-n-seats-forwarded-match-rules-and-n-player-clocks-changes-what-the-app-imports-needs-owner-ok.md",
+      "audience": "internal"
     },
     {
       "id": 151,
@@ -1694,7 +1696,8 @@
       "title": "Lorcana: zonesAtTrigger is recorded when the trigger is enqueued, so a lethal Shift entrant's own this-card/trigger-source effect still finds it in the discard",
       "type": "bug",
       "version": "0.5.0",
-      "file": "plans/188-lorcana-zonesattrigger-is-recorded-when-the-trigger-is-enqueued-so-a-lethal-shift-entrant-s-own-this-card-trigger.md"
+      "file": "plans/188-lorcana-zonesattrigger-is-recorded-when-the-trigger-is-enqueued-so-a-lethal-shift-entrant-s-own-this-card-trigger.md",
+      "audience": "internal"
     },
     {
       "id": 189,
@@ -1726,7 +1729,8 @@
       "title": "Lorcana: characters put into play by search-deck or return-from-discard \"play\" destinations skip entry damage, the lethal-damage check and the play event",
       "type": "bug",
       "version": "0.5.0",
-      "file": "plans/192-lorcana-characters-put-into-play-by-search-deck-or-return-from-discard-play-destinations-skip-entry-damage-the-lethal.md"
+      "file": "plans/192-lorcana-characters-put-into-play-by-search-deck-or-return-from-discard-play-destinations-skip-entry-damage-the-lethal.md",
+      "audience": "internal"
     },
     {
       "id": 193,
@@ -1750,7 +1754,8 @@
       "title": "Lorcana: manual debug moves (manualSetLore, manualSetInkDrops, manualShuffleDeck and the other manual* moves) are valid in main game for any player, with no server-only flag or actor check",
       "type": "bug",
       "version": "0.5.0",
-      "file": "plans/195-lorcana-manual-debug-moves-manualsetlore-manualsetinkdrops-manualshuffledeck-and-the-other-manual-moves-are-valid-in.md"
+      "file": "plans/195-lorcana-manual-debug-moves-manualsetlore-manualsetinkdrops-manualshuffledeck-and-the-other-manual-moves-are-valid-in.md",
+      "audience": "internal"
     },
     {
       "id": 196,
@@ -1822,7 +1827,8 @@
       "title": "Lorcana multiplayer: the engine's own clock expiry (handleReserveExpiry / handleWindowExpiry) ends a 3-4 player match instead of removing the timed-out player",
       "type": "bug",
       "version": "0.5.0",
-      "file": "plans/204-lorcana-multiplayer-the-engine-s-own-clock-expiry-handlereserveexpiry-handlewindowexpiry-ends-a-3-4-player-match.md"
+      "file": "plans/204-lorcana-multiplayer-the-engine-s-own-clock-expiry-handlereserveexpiry-handlewindowexpiry-ends-a-3-4-player-match.md",
+      "audience": "internal"
     },
     {
       "id": 205,
@@ -1851,6 +1857,7 @@
   },
   "releaseNotes": {
     "0.3.0": "A big round of rules accuracy for Lorcana games. Several cards now match their printed text exactly, multi-player effects resolve in the right order, revealed cards stay hidden once they move, and the computer opponent no longer gets stuck shuffling characters between locations. Saved games now reload exactly as they were, the Hyperia City ban list and set rules are in place, and two new promo cards are playable. Thanks for playing!",
-    "0.4.0": "Another big round of rules accuracy for Lorcana. Dozens of cards now follow their official rulings: damage moved to Beast respects Resist, Gramma Tala and Madam Mim handle cards that leave play correctly, \"up to\" abilities let you choose a smaller amount, and you now pick which same-name character to play when more than one qualifies. Characters that enter play with lethal damage still trigger their abilities, granted classifications count everywhere they should, and a new optional search-based computer opponent is available to try. Thanks for playing!"
+    "0.4.0": "Another big round of rules accuracy for Lorcana. Dozens of cards now follow their official rulings: damage moved to Beast respects Resist, Gramma Tala and Madam Mim handle cards that leave play correctly, \"up to\" abilities let you choose a smaller amount, and you now pick which same-name character to play when more than one qualifies. Characters that enter play with lethal damage still trigger their abilities, granted classifications count everywhere they should, and a new optional search-based computer opponent is available to try. Thanks for playing!",
+    "0.5.0": "Lorcana is ready for more than two players. Games can now seat three or four players, and the rules hold up at a crowded table:\n\n- \"Each opponent\" effects reach every opponent, and \"chosen opponent\" lets you really pick one.\n- \"During their next turn\" and \"that player\" follow the right seat all the way around the table.\n- A player who concedes, decks out or runs out of time leaves cleanly, and the game goes on until one player is left.\n- A new Pod preset for 3-4 player games: Core or Infinity decks, 20 lore and a random starting player.\n- Several two-player fixes too, including entry damage for characters played from the top of the deck and the computer opponent respecting custom lore goals.\n\nThanks for playing, and enjoy the bigger games!"
   }
 }
