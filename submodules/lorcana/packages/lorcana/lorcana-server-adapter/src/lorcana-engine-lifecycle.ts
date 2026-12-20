@@ -2,7 +2,9 @@ import {
   createPlayerId,
   getLorcanaServerAuthoritativeSnapshot,
   loadLorcanaServerAuthoritativeSnapshot,
+  LORCANA_POD_PRESET,
   LorcanaServer,
+  pickLorcanaPodStartingPlayer,
   type LorcanaEngineInit,
   type LorcanaMatchRulesInput,
   type LorcanaServerAuthoritativeSnapshot,
@@ -37,6 +39,14 @@ export interface LorcanaServerEngineCreateInput extends ServerEngineCreateInput 
   playerIds?: readonly string[];
   /** Match-level rules (e.g. Pack Rush, CR 10.2) forwarded to the engine. Omitted: the normal game. */
   matchRules?: LorcanaMatchRulesInput;
+  /**
+   * A match preset. `"pod"` ({@link LORCANA_POD_PRESET}): 3-4 seats, the normal
+   * rules (20 lore, no `matchRules`), and a starting player picked at random
+   * from `seed` (CR 2.2.1.1), so the game opens at the mulligan with no
+   * first-player choice. Not combinable with `matchRules` or
+   * `firstPlayerChooserId`. Omitted: no preset.
+   */
+  preset?: typeof LORCANA_POD_PRESET.id;
 }
 
 /**
@@ -85,6 +95,7 @@ export async function lorcanaCreateServerEngine(
   input: LorcanaServerEngineCreateInput,
 ): Promise<ServerGameEngine> {
   const seats = resolveLorcanaSeatIds(input);
+  const podStartingPlayer = resolvePodStartingPlayer(input, seats);
   const players: Player[] = seats.map((id) => ({ id }));
   // Series rule: when the play module designates a chooser (loser of the
   // most recent decisive game in a best-of-N), that player gets the
@@ -102,7 +113,9 @@ export async function lorcanaCreateServerEngine(
     );
   }
   const goingFirst = createPlayerId(
-    input.firstPlayerChooserId ?? seats[Math.floor(Math.random() * seats.length)]!,
+    podStartingPlayer ??
+      input.firstPlayerChooserId ??
+      seats[Math.floor(Math.random() * seats.length)]!,
   );
   const init: LorcanaEngineInit = {
     seed: input.seed,
@@ -117,7 +130,39 @@ export async function lorcanaCreateServerEngine(
     ...(input.matchRules ? { matchRules: input.matchRules } : {}),
   };
   const engine = new LorcanaServer({ ...init, players });
+  if (podStartingPlayer !== undefined) {
+    // Pod: the randomly picked starting player is the first player; no one chooses.
+    const chosen = engine.chooseFirstPlayer(goingFirst, goingFirst);
+    if (!chosen.success) {
+      throw new Error(`lorcanaCreateServerEngine: pod starting player refused (${chosen.error})`);
+    }
+  }
   return new LorcanaServerEngine(engine);
+}
+
+/**
+ * The pod preset's starting player, or `undefined` without a preset. Throws on
+ * an unknown preset, a seat count outside 3-4, or options the preset replaces.
+ */
+function resolvePodStartingPlayer(
+  input: LorcanaServerEngineCreateInput,
+  seats: readonly string[],
+): string | undefined {
+  if (input.preset === undefined) {
+    return undefined;
+  }
+  if (input.preset !== LORCANA_POD_PRESET.id) {
+    throw new Error(`Lorcana adapter: unknown match preset "${String(input.preset)}"`);
+  }
+  if (input.matchRules !== undefined) {
+    throw new Error("Lorcana adapter: the pod preset plays the normal rules; omit matchRules");
+  }
+  if (input.firstPlayerChooserId !== undefined) {
+    throw new Error(
+      "Lorcana adapter: the pod preset picks the starting player at random; omit firstPlayerChooserId",
+    );
+  }
+  return pickLorcanaPodStartingPlayer(input.seed, seats);
 }
 
 /**
@@ -159,14 +204,16 @@ export async function lorcanaRestoreEngine(
   const undoStack = extractUndoStack(snapshot.metadata);
   const turnStartCheckpoint = extractUndoStack({
     undoStack:
-      snapshot.metadata && typeof snapshot.metadata === "object" &&
+      snapshot.metadata &&
+      typeof snapshot.metadata === "object" &&
       "turnStartCheckpoint" in snapshot.metadata &&
       snapshot.metadata.turnStartCheckpoint !== null
         ? [snapshot.metadata.turnStartCheckpoint]
         : [],
   })?.[0];
   const turnStartStateID =
-    snapshot.metadata && typeof snapshot.metadata === "object" &&
+    snapshot.metadata &&
+    typeof snapshot.metadata === "object" &&
     "turnStartStateID" in snapshot.metadata &&
     typeof snapshot.metadata.turnStartStateID === "number" &&
     Number.isInteger(snapshot.metadata.turnStartStateID)
