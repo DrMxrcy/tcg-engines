@@ -1,0 +1,43 @@
+ROADMAP.md
+  s_9c509ad8502305::t_3764fc0db18b7c 29
+  s_9c509ad8502305::t_f266a1cca574c2 51
+  s_9c509ad8502305::t_b0ffe116133dfd 44
+CHANGELOG.internal.md
+  s_9c509ad8502305::t_b0ffe116133dfd 59
+  s_9c509ad8502305::t_f266a1cca574c2 65
+.roadmap/plans/142-lorcana-an-any-number-discard-where-the-actor-is-also-the-chooser-may-skip-the-controller-s-own-prompt-when-played-with.md
+  s_9c509ad8502305::t_b0ffe116133dfd 6,34-35
+  s_9c509ad8502305::t_ec7d61c9e74d6b 26
+  s_9c509ad8502305::t_bf644df7c6e645 24
+  s_9c509ad8502305::t_606e46f999a83c 30-31
+  s_9c509ad8502305::t_3764fc0db18b7c 32-33
+  s_9c509ad8502305::t_d42c5739f0a6e5 36-39
+.roadmap/plans/166-lorcana-madam-mim-rival-of-merlin-banishes-a-character-at-end-of-turn-after-it-left-play-and-returned-to-hand-set2-048.md
+  s_9c509ad8502305::t_8994d2f5119bd0 20
+  s_9c509ad8502305::t_f266a1cca574c2 6,34-35
+  s_9c509ad8502305::t_5155605824264e 26
+  s_9c509ad8502305::t_fba4d01029ac71 15
+  s_9c509ad8502305::t_bd16c6b4e9fd06 27
+  s_9c509ad8502305::t_b341ecfc9edbb6 16
+  s_9c509ad8502305::t_31cfb9dcade16b 24
+  s_9c509ad8502305::t_3d7e48e6eb88bb 30-33
+  s_9c509ad8502305::t_1b519b1fd97b37 19
+.roadmap/config.json
+  s_9c509ad8502305::t_02837104bdab66 1609
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a1009626bc5308060c601427db952d69e4ab8143",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
