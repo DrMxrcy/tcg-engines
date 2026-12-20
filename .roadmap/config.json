@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "0.5.0",
-  "nextId": 198,
+  "nextId": 199,
   "items": [
     {
       "id": 1,
@@ -1767,6 +1767,14 @@
       "type": "bug",
       "version": "0.5.0",
       "file": "plans/197-lorcana-multiplayer-a-card-id-passed-to-the-chosen-opponent-prompt-is-accepted-without-progress-so-bots-loop-on-do-you.md"
+    },
+    {
+      "id": 198,
+      "slug": "lorcana-multiplayer-mulligan-order-runs-from-seat-1-instead-of-clockwise-from-the-chosen-starting-player-with-3-4-seats",
+      "title": "Lorcana multiplayer: mulligan order runs from seat 1 instead of clockwise from the chosen starting player with 3-4 seats",
+      "type": "bug",
+      "version": "0.5.0",
+      "file": "plans/198-lorcana-multiplayer-mulligan-order-runs-from-seat-1-instead-of-clockwise-from-the-chosen-starting-player-with-3-4-seats.md"
     }
   ],
   "settings": {
@@ -1774,7 +1782,7 @@
     "gitTagOnRelease": false,
     "requireAcceptance": true
   },
-  "last_seen_sha": "d28373f050626e95bb81bea3070832ed19b41f48",
+  "last_seen_sha": "45f6c5ee333207ee7d40af0722c1d7e69d1df83e",
   "versionDates": {
     "0.1.1": "2026-12-12",
     "0.1.0": "2026-12-12",
