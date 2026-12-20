@@ -23,7 +23,6 @@ import {
   type Player,
   type EngineMoveHistoryEntry,
   type EngineMoveValidationResult,
-  type RuntimeActorRole,
   asCardInstanceIds,
   type ZoneId,
   asPlayerIdOptional,
@@ -903,7 +902,7 @@ export abstract class LorcanaEngineBase {
   protected executeMoveViaEngine<K extends keyof LorcanaRuntimeMoveInputs & string>(
     _moveId: K,
     _input: LorcanaRuntimeMoveInputs[K],
-    _ctx: { playerId: string; prevStateID?: number; actorRole?: RuntimeActorRole },
+    _ctx: { playerId: string; prevStateID?: number },
   ): CommandResult | undefined {
     return undefined;
   }
@@ -1334,7 +1333,6 @@ export abstract class LorcanaEngineBase {
     options: {
       autoBagDrainResolverScope?: AutoBagDrainResolverScope;
       skipAutoBagDrain?: boolean;
-      actorRole?: RuntimeActorRole;
     } = {},
   ): CommandResult {
     logger.debug(
@@ -1344,7 +1342,6 @@ export abstract class LorcanaEngineBase {
     const engineResult = this.executeMoveViaEngine(moveId, input, {
       playerId,
       prevStateID,
-      actorRole: options.actorRole,
     });
     const skipAutoBagDrain =
       options.skipAutoBagDrain ||
@@ -2429,28 +2426,7 @@ export abstract class LorcanaEngineBase {
     options: { playerPreference?: ManualActingPlayerPreference } = {},
   ): CommandResult {
     return this.executeManualMoveWithResolvedActingPlayer(moveId, (playerId) =>
-      this.executeManualMoveAsJudge(moveId, playerId, params),
-    );
-  }
-
-  /**
-   * The manual* debug moves are `serverOnly` (plan 195): a player-role command
-   * (a client, or `dispatch`) is refused. These convenience methods are the
-   * server's own path (test harness, devtools, server-side board setup), so
-   * they run with `actorRole = "judge"`. A client still cannot reach them: its
-   * commands go through the transport, which the server processes as "player".
-   */
-  private executeManualMoveAsJudge<K extends keyof LorcanaRuntimeMoveParams & string>(
-    moveId: K,
-    playerId: string,
-    params: LorcanaRuntimeMoveParams[K],
-  ): CommandResult {
-    return this.executeMoveInputForPlayer(
-      moveId,
-      playerId,
-      this.composeMoveInput(moveId, playerId, params),
-      undefined,
-      { actorRole: "judge" },
+      this.executeMove(moveId, playerId, params),
     );
   }
 
@@ -2468,7 +2444,7 @@ export abstract class LorcanaEngineBase {
           return this.createCardResolutionError(moveId, "Could not resolve card input");
         }
 
-        return this.executeManualMoveAsJudge(moveId, playerId, createParams(resolvedCardId));
+        return this.executeMove(moveId, playerId, createParams(resolvedCardId));
       },
       options,
     );

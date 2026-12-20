@@ -495,6 +495,14 @@ export class ClientEngine implements GameEngine {
   }
 
   executeMove(moveId: string, input: MoveInput): EngineMoveExecutionResult {
+    if (this.runtimeConfig.moves[moveId]?.clientForbidden) {
+      return {
+        success: false,
+        reason: `Move '${moveId}' cannot be sent by a client`,
+        code: "SERVER_ONLY",
+      };
+    }
+
     if (!this.connected) {
       return { success: false, reason: "Not connected", code: "NOT_CONNECTED" };
     }

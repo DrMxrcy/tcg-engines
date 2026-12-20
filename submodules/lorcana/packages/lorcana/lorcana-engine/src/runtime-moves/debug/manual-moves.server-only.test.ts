@@ -1,5 +1,12 @@
 import { describe, expect, it } from "bun:test";
-import { createPlayerId, type CardInstanceId, type ZoneId } from "#core";
+import {
+  createInMemoryTransportPair,
+  createPlayerId,
+  PROTOCOL_VERSION,
+  type CardInstanceId,
+  type ServerMessage,
+  type ZoneId,
+} from "#core";
 import {
   CANONICAL_PLAYER_ONE,
   CANONICAL_PLAYER_TWO,
@@ -7,12 +14,10 @@ import {
 } from "../../testing/lorcana-multiplayer-test-engine";
 
 /**
- * Plan 195: the manual* debug moves bypass every game rule. A seated player
- * must never reach them (a client command is processed with
- * `actorRole = "player"`, as is `LorcanaServer.dispatch`, the path the
- * server adapter uses for client moves). The server's own convenience methods
- * (`asServer().manualSetLore(...)`, the test harness and devtools path) run them
- * with `actorRole = "judge"` and keep working.
+ * Plan 195: the manual* debug moves bypass every game rule, so no client may
+ * send them. A command from a connection (the server's transport) and a
+ * ClientEngine about to send one are refused. The server's own in-process
+ * calls (`dispatch`, `asServer().manualX`) are unchanged.
  */
 const PLAYER_ONE = createPlayerId(CANONICAL_PLAYER_ONE);
 const PLAYER_TWO = createPlayerId(CANONICAL_PLAYER_TWO);
@@ -33,11 +38,10 @@ function createEngine() {
   return LorcanaMultiplayerTestEngine.createWithFixture({ deck: 10 }, { deck: 10 });
 }
 
-function firstDeckCard(testEngine: LorcanaMultiplayerTestEngine): CardInstanceId {
+function firstCardIn(testEngine: LorcanaMultiplayerTestEngine, zone: string): CardInstanceId {
   const state = testEngine.asServer().getState();
-  const deck = state.ctx.zones.private.zoneCards[`deck:${PLAYER_ONE}`] ?? [];
-  const cardId = deck[0];
-  if (!cardId) throw new Error("fixture has no deck card");
+  const cardId = (state.ctx.zones.private.zoneCards[`${zone}:${PLAYER_ONE}`] ?? [])[0];
+  if (!cardId) throw new Error(`fixture has no ${zone} card`);
   return cardId as CardInstanceId;
 }
 
@@ -59,50 +63,50 @@ function argsFor(move: (typeof MANUAL_MOVES)[number], cardId: CardInstanceId) {
   }
 }
 
-describe("manual* debug moves are server-only (plan 195)", () => {
+describe("manual* debug moves are refused from a client (plan 195)", () => {
   for (const move of MANUAL_MOVES) {
-    it(`a player cannot send ${move}`, () => {
+    it(`a client connection cannot send ${move}`, () => {
       const testEngine = createEngine();
-      const runtime = testEngine.getServerEngine().getRuntime();
-      const cardId = firstDeckCard(testEngine);
-      const stateIdBefore = runtime.getCurrentStateID();
+      const server = testEngine.asServer();
+      const cardId = firstCardIn(testEngine, "deck");
+      const { client, server: serverSide } = createInMemoryTransportPair();
+      const received: ServerMessage[] = [];
+      client.onMessage((message) => received.push(message));
+      server.acceptConnection(PLAYER_ONE, serverSide);
+      const stateIdBefore = server.getStateID();
 
-      const result = runtime.processCommand(
-        { commandID: `forged-${move}`, move, input: { args: argsFor(move, cardId) } },
-        PLAYER_ONE,
-        stateIdBefore,
-        Date.now(),
-        "player",
-      );
+      client.send({
+        type: "UPDATE_ACTION",
+        prevStateID: stateIdBefore,
+        command: { commandID: `forged-${move}`, move, input: { args: argsFor(move, cardId) } },
+        protocolVersion: PROTOCOL_VERSION,
+        matchID: server.getState().ctx.matchID,
+      } as never);
 
-      expect(result.success).toBe(false);
-      expect(result.success ? undefined : result.errorCode).toBe("SERVER_ONLY");
-      expect(runtime.getCurrentStateID()).toBe(stateIdBefore);
+      expect(received.at(-1)).toMatchObject({ type: "ERROR", code: "FORBIDDEN" });
+      expect(server.getStateID()).toBe(stateIdBefore);
+      expect(server.getLore(PLAYER_ONE)).toBe(0);
+    });
+
+    it(`a player's ClientEngine refuses ${move} before sending it`, () => {
+      const testEngine = createEngine();
+      const cardId = firstCardIn(testEngine, "deck");
+      const stateIdBefore = testEngine.asServer().getStateID();
+
+      const result = testEngine
+        .asPlayerOne()
+        .engine.executeMove(move, { args: argsFor(move, cardId) } as never);
+
+      expect(result).toMatchObject({ success: false, code: "SERVER_ONLY" });
+      expect(testEngine.asServer().getStateID()).toBe(stateIdBefore);
     });
   }
 
-  it("LorcanaServer.dispatch (the client-move path) refuses manualSetLore", () => {
-    const testEngine = createEngine();
-    const server = testEngine.asServer();
-
-    const result = server.dispatch("manualSetLore", PLAYER_ONE, {
-      playerId: PLAYER_ONE,
-      amount: 20,
-    });
-
-    expect(result.success).toBe(false);
-    expect(result.success ? undefined : result.errorCode).toBe("SERVER_ONLY");
-    expect(server.getLore(PLAYER_ONE)).toBe(0);
-    expect(server.hasGameEnded()).toBe(false);
-  });
-
   it("a player's client cannot move a card with manualMoveCard", () => {
     const testEngine = createEngine();
-    const cardId = firstDeckCard(testEngine);
+    const cardId = firstCardIn(testEngine, "deck");
 
-    const result = testEngine
-      .asPlayerOne()
-      .manualMoveCard(cardId, `hand:${PLAYER_ONE}` as ZoneId);
+    const result = testEngine.asPlayerOne().manualMoveCard(cardId, `hand:${PLAYER_ONE}` as ZoneId);
 
     expect(result.success).toBe(false);
     expect(testEngine.asServer().getState().ctx.zones.private.cardIndex[cardId]?.zoneKey).toBe(
@@ -110,21 +114,30 @@ describe("manual* debug moves are server-only (plan 195)", () => {
     );
   });
 
-  it("a player's legal moves never list a manual* move", () => {
+  it("server-side dispatch still runs manual* moves", () => {
     const testEngine = createEngine();
-    const runtime = testEngine.getServerEngine().getRuntime();
+    const server = testEngine.asServer();
+    const cardId = firstCardIn(testEngine, "deck");
 
-    for (const playerId of [PLAYER_ONE, PLAYER_TWO]) {
-      const legal = runtime.enumerateMovesForPlayer(playerId, "player");
-      expect(legal.filter((move) => String(move).startsWith("manual"))).toEqual([]);
-    }
-    expect(runtime.enumerateMovesForPlayer(PLAYER_ONE, "judge")).toContain("manualSetLore");
+    expect(
+      server.dispatch("manualSetLore", PLAYER_ONE, { playerId: PLAYER_TWO, amount: 5 }),
+    ).toBeSuccessfulCommand();
+    expect(server.getLore(PLAYER_TWO)).toBe(5);
+    expect(
+      server.dispatch("manualMoveCard", PLAYER_ONE, {
+        cardId,
+        targetZoneId: `hand:${PLAYER_ONE}`,
+      }),
+    ).toBeSuccessfulCommand();
+    expect(server.getState().ctx.zones.private.cardIndex[cardId]?.zoneKey).toBe(
+      `hand:${PLAYER_ONE}`,
+    );
   });
 
   it("the server's own manual* methods (test harness, devtools) still work", () => {
     const testEngine = createEngine();
     const server = testEngine.asServer();
-    const cardId = firstDeckCard(testEngine);
+    const cardId = firstCardIn(testEngine, "deck");
 
     expect(server.manualSetLore(PLAYER_TWO, 5)).toBeSuccessfulCommand();
     expect(server.getLore(PLAYER_TWO)).toBe(5);

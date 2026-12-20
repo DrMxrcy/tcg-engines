@@ -207,6 +207,16 @@ export class ServerEngine implements GameEngine {
         return;
       }
 
+      if (this.runtime.getRuntimeConfig().moves[message.command.move]?.clientForbidden) {
+        this.sendError(
+          playerId,
+          "FORBIDDEN",
+          `Move '${message.command.move}' cannot be sent by a client`,
+          false,
+        );
+        return;
+      }
+
       if (this.debug) {
         logger.debug(
           `Received command from player ${playerId}: ${message.command.move} with input:`,

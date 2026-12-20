@@ -30,14 +30,14 @@ function parseZoneRef(zoneId: string): ZoneRefLike {
 }
 
 /**
- * The manual moves bypass every game rule, so no player may send them
- * (plan 195): `serverOnly` refuses a player-role command and keeps them out of
- * a player's legal moves. The server runs them as "judge" (LorcanaServer's
- * manual* methods: test harness, devtools, server-side board setup).
+ * The manual moves bypass every game rule, so no client may send them
+ * (plan 195): `clientForbidden` refuses them on the network path. The server's
+ * own in-process calls (dispatch, LorcanaServer's manual* methods: test
+ * harness, devtools, server-side board setup) are unchanged.
  */
 const manualMoveDefinitionDefaults = {
   ignorePriority: true,
-  serverOnly: true,
+  clientForbidden: true,
 };
 
 /**
