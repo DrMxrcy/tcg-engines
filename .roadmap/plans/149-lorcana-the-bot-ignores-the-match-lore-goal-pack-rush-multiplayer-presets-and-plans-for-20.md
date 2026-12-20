@@ -21,7 +21,9 @@ created: 2026-12-19
 
 ## ✅ Acceptance
 - **Passes when:** the repro steps above no longer reproduce the symptom
+  > accepted: 2026-12-20 bot quests to 15 and wins in Pack Rush
 - **Passes when:** the regression test fails on the old code and passes on the fix
+  > accepted: 2026-12-20 before 2 fail, after 2 pass; nearby 146 pass
 - **Fails if:** 2-player 20-lore outcomes change.
 
 ## 🛠️ Checklist
