@@ -1,0 +1,29 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/play-card-effect.ts
+  s_9c509ad8502305::t_5b44d86c0df8a1 4
+  s_9c509ad8502305::t_df9245faf95ade 566-586
+  s_9c509ad8502305::t_110629cfdd6fc0 598,606-612,614
+  s_9c509ad8502305::t_c5428bebc96050 587-597,599-605,613,615-628
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/resolve-effect.ts
+  s_9c509ad8502305::t_12f948227cb6dd 20
+  s_9c509ad8502305::t_b50c43ab13f8e5 1132-1133,1135,1137-1145
+  s_9c509ad8502305::t_6f2845bd0d750b 1134,1136
+  s_9c509ad8502305::t_061e3eae0d66a8 2
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/013/items/107-vine-pod.test.ts
+  s_9c509ad8502305::t_a688be7dcb04f3 97-112,115-127,129-139
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e1213f15d629b341f9230853f26542effa45ec26",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
