@@ -89,6 +89,11 @@ export {
 } from "./automation";
 export type { AutomatedActionCandidateSummary, AutomatedActionStrategyOption } from "./automation";
 export { createFastRolloutRandom } from "./automation";
+export {
+  DECK_AWARE_COLOR_PAIR_IDS,
+  getAutomatedActionOpeningPlan,
+} from "./automation/deck-profile";
+export type { DeckAwareOpeningFamilyBias, DeckAwareOpeningPlan } from "./automation/deck-profile";
 export { createLorcanaMatchTemplate } from "./automation/headless-match";
 export { createGameTelemetryCollector } from "./automation/game-telemetry";
 export type {
@@ -96,6 +101,8 @@ export type {
   HeadlessCardTelemetry,
   HeadlessGameTelemetry,
   HeadlessPlayerTelemetry,
+  HeadlessRemovalKind,
+  HeadlessRemovalRecord,
 } from "./automation/game-telemetry";
 export type {
   LorcanaMatchTemplate,
@@ -110,6 +117,9 @@ export type {
   AutomatedActionEnumerationOptions,
   AutomatedActionEnumerationResult,
   FastRolloutDecisionContext,
+  FastRolloutMulligan,
+  FastRolloutMulliganCard,
+  FastRolloutMulliganView,
   FastRolloutOptions,
   FastRolloutPolicy,
   FastRolloutResult,
