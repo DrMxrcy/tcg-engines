@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "0.4.0",
-  "nextId": 178,
+  "nextId": 179,
   "items": [
     {
       "id": 1,
@@ -1599,6 +1599,14 @@
       "type": "bug",
       "version": "0.4.0",
       "file": "plans/177-lorcana-classifications-granted-by-activated-or-temporary-effects-detective-s-badge-magical-hunny-staff-are-not-seen-by.md"
+    },
+    {
+      "id": 178,
+      "slug": "lorcana-challenge-damage-redirected-to-beast-selfless-protector-uses-beast-s-resist-instead-of-the-original-defender-s",
+      "title": "Lorcana: challenge damage redirected to Beast - Selfless Protector uses Beast's Resist instead of the original defender's",
+      "type": "bug",
+      "version": "0.4.0",
+      "file": "plans/178-lorcana-challenge-damage-redirected-to-beast-selfless-protector-uses-beast-s-resist-instead-of-the-original-defender-s.md"
     }
   ],
   "settings": {
@@ -1606,7 +1614,7 @@
     "gitTagOnRelease": false,
     "requireAcceptance": true
   },
-  "last_seen_sha": "9f97bf5853925645236da2df1ff01944f849894c",
+  "last_seen_sha": "a1009626bc5308060c601427db952d69e4ab8143",
   "versionDates": {
     "0.1.1": "2026-12-12",
     "0.1.0": "2026-12-12",
