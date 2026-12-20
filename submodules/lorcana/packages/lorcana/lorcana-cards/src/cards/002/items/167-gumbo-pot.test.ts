@@ -28,6 +28,22 @@ describe("Gumbo Pot", () => {
     expect(testEngine.asPlayerOne().getDamage(owlLogicalLecturer)).toBe(0);
   });
 
+  it("ignores an amount because its damage removal is not up to", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      play: [gumboPot, rabbitReluctantHost, owlLogicalLecturer],
+    });
+
+    testEngine.asServer().manualSetDamage(rabbitReluctantHost, 1);
+
+    const result = testEngine.asPlayerOne().activateAbility(gumboPot, {
+      targets: [rabbitReluctantHost],
+      amount: 0,
+    });
+
+    expect(result).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().getDamage(rabbitReluctantHost)).toBe(0);
+  });
+
   it("can remove 1 damage from only 1 chosen character", () => {
     const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
       play: [gumboPot, rabbitReluctantHost, owlLogicalLecturer],

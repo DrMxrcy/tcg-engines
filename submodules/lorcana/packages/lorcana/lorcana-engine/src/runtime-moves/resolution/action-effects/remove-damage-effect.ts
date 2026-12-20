@@ -39,10 +39,10 @@ export function resolveRemoveDamageEffect(
       : undefined;
 
   let healedAmount = 0;
-  let aggregateRemaining =
+  const allowsUpTo = isUpToAmount(effect.amount);
+  const aggregateMax =
     effect.distribution === "aggregate"
-      ? (selectedAmount ??
-        Math.max(
+      ? Math.max(
           0,
           Math.max(
             ...resolvedInput.targets.map((targetId) => {
@@ -53,8 +53,13 @@ export function resolveRemoveDamageEffect(
             }),
             0,
           ),
-        ))
+        )
       : undefined;
+  // A chosen amount only applies to "up to N" and never exceeds N in total.
+  let aggregateRemaining =
+    aggregateMax !== undefined && allowsUpTo && selectedAmount !== undefined
+      ? Math.min(selectedAmount, aggregateMax)
+      : aggregateMax;
 
   for (const targetId of resolvedInput.targets) {
     const meta = ctx.cards.require(targetId).meta ?? {};
@@ -65,7 +70,6 @@ export function resolveRemoveDamageEffect(
         ? Math.max(0, resolvedAmount)
         : 0;
     const maxByEffect = Math.max(0, Math.min(amountCap, currentDamage));
-    const allowsUpTo = isUpToAmount(effect.amount);
     const requestedAmount =
       aggregateRemaining !== undefined
         ? Math.min(aggregateRemaining, maxByEffect)

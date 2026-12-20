@@ -911,10 +911,13 @@ export const activateAbility: LorcanaMoveDefinition<"activateAbility"> = {
     if (
       ctx.args.amount !== undefined &&
       (typeof ctx.args.amount !== "number" ||
-        !Number.isFinite(ctx.args.amount) ||
+        !Number.isInteger(ctx.args.amount) ||
         ctx.args.amount < 0)
     ) {
-      return createFailure("Ability amount must be a non-negative number", "INVALID_ACTION_AMOUNT");
+      return createFailure(
+        "Ability amount must be a non-negative integer",
+        "INVALID_ACTION_AMOUNT",
+      );
     }
 
     const { cardId, abilityIndex } = ctx.args;

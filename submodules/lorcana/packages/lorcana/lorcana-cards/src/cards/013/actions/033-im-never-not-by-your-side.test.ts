@@ -69,4 +69,50 @@ describe("I'm Never Not by Your Side", () => {
     expect(testEngine.asServer().getCard(damagedAllyB).damage).toBe(2);
     expect(testEngine.asPlayerOne().getLore(PLAYER_ONE)).toBe(4);
   });
+
+  it("removes only the chosen total when an amount is passed with the targets", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      hand: [imNeverNotByYourSide],
+      inkwell: imNeverNotByYourSide.cost,
+      play: [damagedAllyA, damagedAllyB],
+    });
+
+    expect(testEngine.asServer().manualSetDamage(damagedAllyA, 3)).toBeSuccessfulCommand();
+    expect(testEngine.asServer().manualSetDamage(damagedAllyB, 3)).toBeSuccessfulCommand();
+
+    expect(
+      testEngine.asPlayerOne().playCard(imNeverNotByYourSide, {
+        targets: [damagedAllyA, damagedAllyB],
+        amount: 2,
+      }),
+    ).toBeSuccessfulCommand();
+    testEngine.asPlayerOne().resolveAllBagEffects();
+
+    expect(testEngine.asServer().getCard(damagedAllyA).damage).toBe(1);
+    expect(testEngine.asServer().getCard(damagedAllyB).damage).toBe(3);
+    expect(testEngine.asPlayerOne().getLore(PLAYER_ONE)).toBe(2);
+  });
+
+  it("never removes more than 4 damage total even when a larger amount is passed", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      hand: [imNeverNotByYourSide],
+      inkwell: imNeverNotByYourSide.cost,
+      play: [damagedAllyA, damagedAllyB],
+    });
+
+    expect(testEngine.asServer().manualSetDamage(damagedAllyA, 3)).toBeSuccessfulCommand();
+    expect(testEngine.asServer().manualSetDamage(damagedAllyB, 3)).toBeSuccessfulCommand();
+
+    expect(
+      testEngine.asPlayerOne().playCard(imNeverNotByYourSide, {
+        targets: [damagedAllyA, damagedAllyB],
+        amount: 10,
+      }),
+    ).toBeSuccessfulCommand();
+    testEngine.asPlayerOne().resolveAllBagEffects();
+
+    expect(testEngine.asServer().getCard(damagedAllyA).damage).toBe(0);
+    expect(testEngine.asServer().getCard(damagedAllyB).damage).toBe(2);
+    expect(testEngine.asPlayerOne().getLore(PLAYER_ONE)).toBe(4);
+  });
 });
