@@ -3,7 +3,7 @@ id: 138
 title: Lorcana: four card definitions drop a printed cost, count or condition (Cinderella - The Right One, Raya - Fierce Protector, Chi-Fu - Imperial Advisor, Brom Bones - Burly Bully)
 type: bug
 version: 0.4.0
-status: planned
+status: done
 created: 2026-12-19
 ---
 
@@ -21,10 +21,15 @@ created: 2026-12-19
 
 ## ✅ Acceptance
 - **Passes when:** the repro steps above no longer reproduce the symptom
+  > accepted: 2026-12-20 Cinderella put-on-bottom Glass Slipper then 3 lore per card; Raya lore per other damaged character; Chi-Fu +2 lore only while undamaged; Brom Bones only vs defender with 2 {S} or less; 11/11 pass
 - **Passes when:** the regression test fails on the old code and passes on the fix
+  > accepted: 2026-12-20 Cinderella 2 fail (Expected 0, Received 3), Raya 3 fail, Chi-Fu 2 fail, Brom Bones 1 fail on the old definitions; pass after on fivem
 - **Fails if:** other printings of these characters change.
 
 ## 🛠️ Checklist
-- [ ] Step 1: Write a reproduction test
-- [ ] Step 2: Apply the fix
-- [ ] Step 3: Verify suite is green
+- [x] Step 1: Write a reproduction test
+  > evidence: Cinderella 2 fail (Expected 0, Received 3), Raya 3 fail, Chi-Fu 2 fail, Brom Bones 1 fail on the old definitions; ink/app 157292aed (2026-12-20)
+- [x] Step 2: Apply the fix
+  > evidence: Cinderella put-on-bottom Glass Slipper then 3 lore per card; Raya lore per other damaged character; Chi-Fu +2 lore only while undamaged; Brom Bones only vs defender with 2 {S} or less; 11/11 pass; ink/app 157292aed (2026-12-20)
+- [x] Step 3: Verify suite is green
+  > evidence: fivem at ink/app 603293d04 (135+138+140+143 together): engine 1676 pass / 1 fail (baseline); cards 11563 pass / 7 fail (generate-legacy-card-map x7, baseline); lorcana-cards check-types 0 errors. Parallel executor lane in its own worktree; parent spot review of the diff (self-review, no independent verifier) (2026-12-20)

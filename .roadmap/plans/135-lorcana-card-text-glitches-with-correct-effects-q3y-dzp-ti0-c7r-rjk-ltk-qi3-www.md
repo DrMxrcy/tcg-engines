@@ -3,7 +3,7 @@ id: 135
 title: Lorcana: card text glitches with correct effects (Q3Y, dzp, tI0, c7R, rjK, lTK, QI3, wWW)
 type: bug
 version: 0.4.0
-status: planned
+status: done
 created: 2026-12-19
 foundIn: 125
 ---
@@ -22,13 +22,18 @@ foundIn: 125
 
 ## ✅ Acceptance
 - **Passes when:** the repro steps above no longer reproduce the symptom
+  > accepted: 2026-12-20 English text/name/i18n fixed for Q3Y dzp tI0 c7R rjK lTK QI3 wWW + Eeyore HUNNY TACTICS, Gazelle YOU CAN REALLY MOVE, Leviathan total {S} 10; text only. App note: its ability manifest keys EEYOREHUNNYSCHOLAR|HUNNYTACTICS and GAZELLEANGELWITHHORNS|YOUAREAREALLYHOTDANCER re-key at the pin move
 - **Passes when:** the regression test fails on the old code and passes on the fix
+  > accepted: 2026-12-20 per-card "card text (plan 135)" tests: each changed card file 1 fail before on old text (Leviathan 2); pass after on fivem
 - **Fails if:** any card behaviour changes.
 
 ## 🛠️ Checklist
-- [ ] Step 1: Write a reproduction test
-- [ ] Step 2: Apply the fix
-- [ ] Step 3: Verify suite is green
+- [x] Step 1: Write a reproduction test
+  > evidence: per-card "card text (plan 135)" tests: each changed card file 1 fail before on old text (Leviathan 2); ink/app a608ba3cd (2026-12-20)
+- [x] Step 2: Apply the fix
+  > evidence: English text/name/i18n fixed for Q3Y dzp tI0 c7R rjK lTK QI3 wWW + Eeyore HUNNY TACTICS, Gazelle YOU CAN REALLY MOVE, Leviathan total {S} 10; text only. App note: its ability manifest keys EEYOREHUNNYSCHOLAR|HUNNYTACTICS and GAZELLEANGELWITHHORNS|YOUAREAREALLYHOTDANCER re-key at the pin move; ink/app a608ba3cd (2026-12-20)
+- [x] Step 3: Verify suite is green
+  > evidence: fivem at ink/app 603293d04 (135+138+140+143 together): engine 1676 pass / 1 fail (baseline); cards 11563 pass / 7 fail (generate-legacy-card-map x7, baseline); lorcana-cards check-types 0 errors. Parallel executor lane in its own worktree; parent spot review of the diff (self-review, no independent verifier) (2026-12-20)
 
 ## ⚖️ Rulings
 
