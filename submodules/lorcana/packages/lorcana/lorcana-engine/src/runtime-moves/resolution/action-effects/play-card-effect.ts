@@ -1262,6 +1262,10 @@ export function resolvePlayCardEffect(
           playerId,
           subjectCardId: chosenCardId,
           triggerSourceCardId: chosenCardId,
+          // Snapshot while the shifted card is in play: a lethal shift is
+          // banished by the sweep before the flush, and its own "when you
+          // play this character" trigger must still fire (CR 4.3.3, 6.7.9).
+          triggerCandidates: snapshotBoardTriggerCandidates(ctx),
         },
       );
 
