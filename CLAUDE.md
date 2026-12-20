@@ -26,6 +26,13 @@ A standalone roadmap home for **Lorcana engine work** on the fork `DrMxrcy/tcg-e
 8. Keep Mac work light: no installs, suites or builds locally.
 9. One roadmap item at a time (the block below). Roadmap order is priority: promo items first.
 
+## Workspace layout (keep ~/Desktop/Dev clean)
+
+- The main clone stays at `/Users/jp/Desktop/Dev/tcg-engines` (`ink/roadmap`). Everything else for this repo lives in `/Users/jp/Desktop/Dev/tcg-engines-work/`: `ink-app/` (the `ink/app` worktree, where engine commits land), `audit-suite/` (`ink/audit-suite`), `worktrees/<slug>/` for any new fix branch, `patches/`, `archive/`. Never create `tcg-engines-*` folders or loose files in the Dev root.
+- Create a worktree only when a branch needs its own checkout: `git worktree add ../tcg-engines-work/worktrees/<slug> -b fix/lorcana-<slug> <base>`. Once its branch is pushed to origin (same commit) or contained in `ink/app`, remove the worktree (`git worktree remove`, then `git worktree prune`). The branch itself stays until rule 1 allows deleting it.
+- Delete a local branch once it is an ancestor of `origin/ink/app`; delete a remote branch under the same condition only when no open upstream or fork PR uses it as head. Never delete `main`, `ink/app`, `ink/roadmap`, `ink/audit-suite` or the PR heads named in rule 1.
+- Out of scope: the app (`project-ink`) and its worktrees, which manage themselves.
+
 ## Context links (read before working)
 
 - App plan #960 (verify every supported card ability): `/Users/jp/Desktop/Dev/project-ink/.roadmap/plans/960-verify-every-supported-card-ability-through-the-game-engine-and-app.md`
