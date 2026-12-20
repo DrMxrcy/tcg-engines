@@ -78,6 +78,7 @@ export type ResolutionSelectionDestinationRule = {
   ordering?: ScryCardOrdering;
   reveal?: boolean;
   exclusiveGroup?: string;
+  allOrNone?: boolean;
   cost?: "free" | "reduced";
   reducedBy?: AmountExpr;
   entersExerted?: boolean;

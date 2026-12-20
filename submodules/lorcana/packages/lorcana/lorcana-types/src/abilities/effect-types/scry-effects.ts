@@ -93,6 +93,11 @@ interface ScryBaseDestination {
   remainder?: boolean;
   /** Destinations in the same exclusiveGroup are mutually exclusive */
   exclusiveGroup?: string;
+  /**
+   * "You may put each ..." — the chooser takes either every looked-at card that
+   * passes this destination's filter (up to max) or none of them.
+   */
+  allOrNone?: boolean;
   /** Label for UI display (e.g., "up to 1 Madrigal character") */
   label?: string;
 }

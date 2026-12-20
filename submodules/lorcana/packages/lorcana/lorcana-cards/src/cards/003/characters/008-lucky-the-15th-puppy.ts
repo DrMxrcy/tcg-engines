@@ -61,6 +61,7 @@ export const luckyThe15thPuppy: CharacterCard = {
             min: 0,
             max: 3,
             reveal: true,
+            allOrNone: true,
             filter: {
               type: "and",
               filters: [

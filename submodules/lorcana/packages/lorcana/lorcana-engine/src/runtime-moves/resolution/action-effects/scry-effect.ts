@@ -411,6 +411,14 @@ export function validateScrySelection(
   for (const destination of destinations) {
     const queuedSelections = selectionsByZone.get(destination.zone) ?? [];
     const requestedSelection = queuedSelections.length > 0 ? queuedSelections.shift()! : [];
+    const eligibleCount =
+      destination.allOrNone === true
+        ? lookedAtCards.filter(
+            (cardId) =>
+              !assignedCards.has(cardId) &&
+              passesScryFilter(ctx, cardId, destination, scryDeckPlayerId),
+          ).length
+        : 0;
 
     for (const cardId of requestedSelection) {
       if (assignedCards.has(cardId)) {
@@ -462,6 +470,15 @@ export function validateScrySelection(
     if (cardsForDestination.length < getScryDestinationMin(destination, lookedAtCards.length)) {
       return createInvalidScrySelection(
         `Not enough cards were selected for scry destination ${destination.zone}.`,
+      );
+    }
+    if (
+      destination.allOrNone === true &&
+      cardsForDestination.length > 0 &&
+      cardsForDestination.length < Math.min(eligibleCount, maxCards)
+    ) {
+      return createInvalidScrySelection(
+        `Scry destination ${destination.zone} takes all matching cards or none of them.`,
       );
     }
   }

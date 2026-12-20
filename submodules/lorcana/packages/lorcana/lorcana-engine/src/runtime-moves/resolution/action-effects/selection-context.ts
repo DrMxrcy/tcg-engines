@@ -764,6 +764,7 @@ function buildScrySelectionContext(
       ordering: getOptionalString<ScryCardOrdering>(destination, "ordering"),
       reveal: destination.reveal === true,
       exclusiveGroup: getRecordString(destination, "exclusiveGroup"),
+      allOrNone: getOptionalBoolean(destination, "allOrNone"),
       cost: getOptionalString<"free" | "reduced">(destination, "cost"),
       reducedBy: getOptionalAmountExpr(destination, "reducedBy"),
       entersExerted: getOptionalBoolean(destination, "entersExerted"),
