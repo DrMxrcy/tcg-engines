@@ -251,7 +251,10 @@ import {
   withContextSelectionTargets,
   withCurrentSelectionTargets,
 } from "./selection-state";
-import { emitTriggeredLorcanaEvent } from "../../effects/triggered-abilities";
+import {
+  emitTriggeredLorcanaEvent,
+  snapshotBoardTriggerCandidates,
+} from "../../effects/triggered-abilities";
 
 type SequenceLikeEffect = SequenceEffect & {
   steps?: unknown[];
@@ -2968,6 +2971,9 @@ const actionEffectResolvers: Record<SupportedActionEffectType, ActionEffectResol
             event: "play",
             playerId: playedBy,
             subjectCardId: cardId as CardInstanceId,
+            // Snapshot while the card is in play: a lethal entrant is banished by the
+            // sweep below before the flush, and its own play trigger still fires (CR 1.8, 6.2.3).
+            triggerCandidates: snapshotBoardTriggerCandidates(ctx),
           },
         );
       }
