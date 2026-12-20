@@ -1,0 +1,41 @@
+.roadmap/plans/199-lorcana-multiplayer-a-clock-or-disconnect-forfeit-through-the-server-adapter-ends-the-whole-3-4-player-match-instead-of.md
+  s_9c509ad8502305::t_64c1511ffd8cf0 1-31
+CHANGELOG.internal.md
+  s_9c509ad8502305::t_369dd849d733fe 62
+  s_9c509ad8502305::t_64c1511ffd8cf0 35,61
+  s_9c509ad8502305::t_c46b5852f8fb5c 63
+CHANGELOG.md
+  s_9c509ad8502305::t_64c1511ffd8cf0 15
+ROADMAP.md
+  s_9c509ad8502305::t_64c1511ffd8cf0 54
+  s_9c509ad8502305::t_369dd849d733fe 55
+  s_9c509ad8502305::t_c46b5852f8fb5c 31,56
+.roadmap/plans/147-lorcana-multiplayer-opponent-conditions-and-amounts-any-each-sum-that-player-and-their-next-turn-with-n-players.md
+  s_9c509ad8502305::t_c46b5852f8fb5c 8
+.roadmap/plans/201-lorcana-multiplayer-their-next-turn-replacement-effects-use-two-player-turn-arithmetic-with-3-4-seats.md
+  s_9c509ad8502305::t_c46b5852f8fb5c 1-31
+.roadmap/plans/200-lorcana-multiplayer-after-a-player-leaves-single-opponent-and-chosen-player-targets-can-still-pick-the-removed-player.md
+  s_9c509ad8502305::t_369dd849d733fe 1-31
+.roadmap/config.json
+  s_9c509ad8502305::t_64c1511ffd8cf0 1778-1785,1817
+  s_9c509ad8502305::t_c46b5852f8fb5c 4,1794-1801
+  s_9c509ad8502305::t_369dd849d733fe 1786-1793
+.roadmap/plans/144-lorcana-multiplayer-a-player-who-leaves-concede-deck-out-forfeit-clock-is-removed-and-the-game-goes-on-last-player-wins.md
+  s_9c509ad8502305::t_369dd849d733fe 8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2bc0b923ed9afbd923b0b84e26815dc1af9ceeef",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
