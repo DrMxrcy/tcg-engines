@@ -185,8 +185,18 @@ export interface ServerGameEngine {
   /** Winner + reason for a terminated game, or undefined while in progress. */
   getGameEndResult(): { winnerId?: string; reason?: string } | undefined;
 
-  /** Server-authoritative forfeit. Optional: omit to disable forfeit for this game. */
-  forfeit?(winnerId: string, reason: string, context: DispatchContext): DispatchResult;
+  /**
+   * Server-authoritative forfeit. Optional: omit to disable forfeit for this game.
+   * Without `options.loserId` the game ends for `winnerId`. Hosts of 3-4 seat
+   * games must pass the losing seat as `options.loserId` (clock, disconnect) so
+   * only that seat leaves and play goes on; games that ignore it end as before.
+   */
+  forfeit?(
+    winnerId: string,
+    reason: string,
+    context: DispatchContext,
+    options?: { loserId?: string },
+  ): DispatchResult;
 
   /**
    * Run one bot action for the current actor. Optional: omit to disable
