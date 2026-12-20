@@ -92,6 +92,7 @@ export const donaldDuckPieSlinger: CharacterCard = {
           value: 10,
         },
         type: "comparison",
+        opponents: "any",
       },
     },
   ],

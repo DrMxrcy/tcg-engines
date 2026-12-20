@@ -57,6 +57,7 @@ export const webbyVanderquackJuniorProspectorEnchanted: CharacterCard = {
     {
       condition: {
         type: "comparison",
+        opponents: "any",
         left: {
           type: "cards-in-inkwell",
           controller: "opponent",

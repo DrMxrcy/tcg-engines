@@ -307,9 +307,51 @@ function playerIdForScope(
     return ctx.playerId;
   }
 
-  return (
-    ctx.framework.state.playerIds.find((playerId) => playerId !== ctx.playerId) ?? ctx.playerId
+  return getOpponentsInGame(ctx)[0] ?? ctx.playerId;
+}
+
+/**
+ * Opponents still in the game, in seat order (CR 1.3.5.2). Players who left a
+ * multiplayer game are no longer opponents (CR 9.2.3).
+ */
+function getOpponentsInGame(ctx: ConditionEvaluationContext): PlayerId[] {
+  const removedPlayers = ctx.G.removedPlayers;
+  return ctx.framework.state.playerIds.filter(
+    (playerId) => playerId !== ctx.playerId && !removedPlayers?.includes(playerId),
   );
+}
+
+/**
+ * CR 1.3.3: "an opponent" holds when it is true for at least one opponent;
+ * "each opponent" only when it is true for every opponent. The condition is
+ * checked once per opponent, scoped to that opponent the same way
+ * `for-each-opponent` scopes its effect, so "opponent" values, owners and
+ * selectors in it all mean that one opponent. With one opponent this is the
+ * same as checking the condition once.
+ */
+function evaluateForOpponents(
+  condition: Condition,
+  quantifier: "any" | "each",
+  ctx: ConditionEvaluationContext,
+): boolean {
+  const opponents = getOpponentsInGame(ctx);
+  if (ctx.framework.state.playerIds.length <= 2 || opponents.length === 0) {
+    return evaluateCondition(condition, ctx);
+  }
+  const holdsFor = (opponentId: PlayerId) =>
+    evaluateCondition(condition, {
+      ...ctx,
+      framework: {
+        ...ctx.framework,
+        state: { ...ctx.framework.state, playerIds: [ctx.playerId, opponentId] },
+      },
+    });
+  return quantifier === "each" ? opponents.every(holdsFor) : opponents.some(holdsFor);
+}
+
+function getOpponentQuantifier(condition: Condition): "any" | "each" | undefined {
+  const quantifier = (condition as { opponents?: unknown }).opponents;
+  return quantifier === "any" || quantifier === "each" ? quantifier : undefined;
 }
 
 function countCardsInZoneForScope(
@@ -1074,6 +1116,14 @@ export function evaluateCondition(
     return true;
   }
 
+  const opponentQuantifier = getOpponentQuantifier(condition);
+  if (opponentQuantifier) {
+    const { opponents: _opponents, ...perOpponentCondition } = condition as Condition & {
+      opponents?: unknown;
+    };
+    return evaluateForOpponents(perOpponentCondition as Condition, opponentQuantifier, ctx);
+  }
+
   switch (condition.type) {
     case "and":
       return condition.conditions.every((sub) => evaluateCondition(sub, ctx));
@@ -1402,9 +1452,7 @@ export function evaluateCondition(
     }
 
     case "opponent-count": {
-      const opponentCount = ctx.framework.state.playerIds.filter(
-        (playerId) => playerId !== ctx.playerId,
-      ).length;
+      const opponentCount = getOpponentsInGame(ctx).length;
       const comparison = (condition as { comparison?: string }).comparison ?? "greater-or-equal";
       const value = Number((condition as { value?: unknown }).value ?? 0);
       return compareOperator(opponentCount, comparison as never, value);

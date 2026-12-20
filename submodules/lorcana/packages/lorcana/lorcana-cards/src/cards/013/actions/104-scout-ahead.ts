@@ -37,6 +37,7 @@ export const scoutAhead: ActionCard = {
         type: "conditional",
         condition: {
           type: "comparison",
+          opponents: "any",
           left: {
             type: "lore",
             controller: "opponent",

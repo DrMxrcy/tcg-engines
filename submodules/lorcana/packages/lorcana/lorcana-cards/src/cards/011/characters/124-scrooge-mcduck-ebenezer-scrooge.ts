@@ -83,6 +83,7 @@ export const scroogeMcduckEbenezerScrooge: CharacterCard = {
       name: "FORECLOSURE",
       condition: {
         type: "target-query",
+        opponents: "any",
         query: {
           selector: "opponent",
           filters: [

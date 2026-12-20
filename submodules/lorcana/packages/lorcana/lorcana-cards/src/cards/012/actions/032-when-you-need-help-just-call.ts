@@ -36,6 +36,7 @@ export const whenYouNeedHelpJustCall: ActionCard = {
       type: "action",
       condition: {
         type: "comparison",
+        opponents: "any",
         left: {
           type: "character-count",
           controller: "opponent",

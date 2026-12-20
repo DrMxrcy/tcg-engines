@@ -51,6 +51,7 @@ export const arielTreasureCollector: CharacterCard = {
     {
       condition: {
         type: "comparison",
+        opponents: "each",
         left: {
           type: "item-count",
           controller: "you",

@@ -48,6 +48,7 @@ export const belleBookworm: CharacterCard = {
       type: "static",
       condition: {
         type: "target-query",
+        opponents: "any",
         query: {
           selector: "all",
           owner: "opponent",
