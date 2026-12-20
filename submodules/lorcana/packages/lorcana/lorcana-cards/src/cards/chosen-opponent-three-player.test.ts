@@ -515,3 +515,31 @@ describe("chosen opponent - seats", () => {
     expect(g.getLore(PLAYER_TWO)).toBe(3);
   });
 });
+
+describe("chosen opponent - two-seat bots plan the printed effect", () => {
+  // Plan 146: with two seats the wrapper resolves as its child, so the bots must
+  // read the child too (fuzz seed 2036: the wrapper changed The Bare Necessities'
+  // score and the bot challenged instead of singing).
+  const [ability] = theBareNecessities.abilities ?? [];
+  const printed = {
+    ...theBareNecessities,
+    abilities: [
+      {
+        ...ability,
+        effect: (ability as { effect: { effect: unknown } }).effect.effect,
+      },
+    ],
+  } as typeof theBareNecessities;
+
+  function botView(card: typeof theBareNecessities) {
+    const g = LorcanaMultiplayerTestEngine.createWithFixture(
+      { deck: 6, hand: [card], inkwell: card.cost, play: [singer, attacker] },
+      { deck: 6, hand: opponentHand, play: [{ card: filler, exerted: true }] },
+    );
+    return JSON.stringify(g.asPlayerOne().enumerateAutomatedActions());
+  }
+
+  it("The Bare Necessities: same bot candidates as the printed effect", () => {
+    expect(botView(theBareNecessities)).toEqual(botView(printed));
+  });
+});
