@@ -1,4 +1,5 @@
 import type { CardInstanceId, PlayerId, RuntimeValidationResult } from "#core";
+import type { PlayCardEffect } from "@tcg/lorcana-types";
 import {
   createLorcanaGameLogEntry,
   createLorcanaLogMessage,
@@ -16,6 +17,7 @@ import {
   resolveActionEffect,
 } from "./action-effects/composed-effect-resolver";
 import { isScryEffect, validateScrySelection } from "./action-effects/scry-effect";
+import { validatePlayCardEffectSelection } from "./action-effects/play-card-effect";
 import { scopeResolutionToOpponent } from "./action-effects/for-each-opponent-effect";
 import { buildResolutionSelectionContext } from "./action-effects/selection-context";
 import { resolveRecordedVanishTargets } from "./action-effects/vanish";
@@ -1126,6 +1128,20 @@ function validatePendingEffectParams(
           error: "Target has already been chosen for a prior step",
           errorCode: "INVALID_ACTION_TARGET" as const,
         };
+      }
+
+      if (innerRecord.type === "play-card") {
+        // Read-only use: the validator only inspects zones and card definitions.
+        const playCardValidation = validatePlayCardEffectSelection(
+          ctx as unknown as Parameters<typeof validatePlayCardEffectSelection>[0],
+          pendingEffect.cardPlayed,
+          innerEffect as PlayCardEffect,
+          { ...pendingEffect.resolutionInput, chooserPlayerId: pendingEffect.chooserId },
+          normalizedTargetList as CardInstanceId[],
+        );
+        if (!playCardValidation.valid) {
+          return playCardValidation;
+        }
       }
     }
   }

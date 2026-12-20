@@ -94,12 +94,49 @@ describe("Vine Pod", () => {
       ).toBeSuccessfulCommand();
       expect(testEngine.asPlayerOne().getCardZone(podCharacter)).toBe("discard");
 
-      testEngine.asPlayerOne().resolvePendingByCard(vinePod, {
-        resolveOptional: true,
-        targets: [otherNameInHand],
-      });
+      expect(
+        testEngine.asPlayerOne().resolvePendingByCard(vinePod, {
+          resolveOptional: true,
+          targets: [otherNameInHand],
+        }),
+      ).not.toBeSuccessfulCommand();
 
       expect(testEngine.asPlayerOne().getCardZone(otherNameInHand)).toBe("hand");
+    });
+
+    it("rejects a different-name choice and still lets you play the same-name character", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+        play: [vinePod, podCharacter],
+        hand: [otherNameInHand, sameNameInHand],
+        inkwell: 1,
+        deck: 2,
+      });
+
+      expect(
+        testEngine.asPlayerOne().activateAbility(vinePod, {
+          ability: "REGENERATE",
+          targets: [podCharacter],
+        }),
+      ).toBeSuccessfulCommand();
+
+      expect(
+        testEngine.asPlayerOne().resolvePendingByCard(vinePod, {
+          resolveOptional: true,
+          targets: [otherNameInHand],
+        }),
+      ).not.toBeSuccessfulCommand();
+      expect(testEngine.asPlayerOne().getCardZone(otherNameInHand)).toBe("hand");
+      expect(testEngine.asPlayerOne().getCardZone(sameNameInHand)).toBe("hand");
+
+      expect(
+        testEngine.asPlayerOne().resolvePendingByCard(vinePod, {
+          resolveOptional: true,
+          targets: [sameNameInHand],
+        }),
+      ).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerOne().getCardZone(sameNameInHand)).toBe("play");
+      expect(testEngine.asPlayerOne().getCardZone(otherNameInHand)).toBe("hand");
+      expect(testEngine.asServer().getAvailableInk(PLAYER_ONE)).toBe(0);
     });
 
     it("can decline to play the same-name character", () => {
