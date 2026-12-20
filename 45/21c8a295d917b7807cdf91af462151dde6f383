@@ -1,0 +1,26 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/planner.ts
+  s_9c509ad8502305::t_04ef1e27c66d1e 3496
+  s_9c509ad8502305::t_0a5a902facfdde 3511
+  s_9c509ad8502305::t_92f74a320df7da 11
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/two-seat-chosen-opponent.ts
+  s_9c509ad8502305::t_68c0d0d9e5caed 1-59
+  s_9c509ad8502305::t_8ad0b2e08384a6 60
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/chosen-opponent.ts
+  s_9c509ad8502305::t_b4767acd3ddc10 55-85
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4521c8a295d917b7807cdf91af462151dde6f383",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
