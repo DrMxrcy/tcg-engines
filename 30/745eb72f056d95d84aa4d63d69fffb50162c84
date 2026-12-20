@@ -1,0 +1,30 @@
+.roadmap/config.json
+  s_9c509ad8502305::t_77cc4d1251c234 1769
+.roadmap/plans/147-lorcana-multiplayer-opponent-conditions-and-amounts-any-each-sum-that-player-and-their-next-turn-with-n-players.md
+  s_9c509ad8502305::t_a4d7287303b389 35-36
+  s_9c509ad8502305::t_0c964030c0f279 27
+  s_9c509ad8502305::t_fa9124bae4a6a7 6,37-38
+  s_9c509ad8502305::t_91b8059b4f4c71 25
+  s_9c509ad8502305::t_d0efe5d235f6e9 29
+  s_9c509ad8502305::t_77cc4d1251c234 33-34
+ROADMAP.md
+  s_9c509ad8502305::t_fa9124bae4a6a7 31,36
+CHANGELOG.internal.md
+  s_9c509ad8502305::t_fa9124bae4a6a7 41
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "30745eb72f056d95d84aa4d63d69fffb50162c84",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
