@@ -29,3 +29,7 @@ foundIn: 203
 - [ ] Step 1: Write a reproduction test
 - [ ] Step 2: Apply the fix
 - [ ] Step 3: Verify suite is green
+
+## ⚖️ Rulings
+
+- **Ruling (2026-12-21, engine):** Concede during setup (CR 2.3.3.4): allowed in choose-first-player and mulligan; 2 players: the other player wins; 3-4 players: the player leaves through the BUG-203 setup path. getAvailableMoves now lists concede in setup.
