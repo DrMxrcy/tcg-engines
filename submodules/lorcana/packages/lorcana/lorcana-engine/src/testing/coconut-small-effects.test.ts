@@ -445,9 +445,8 @@ describe("John Silver: Once during your turn, whenever a character quests while 
     expect(game.getCardInstanceIdsInZone("discard", PLAYER_ONE)).toHaveLength(0);
   });
 
-  // The draw reads the trigger subject's {L}: lore amounts from the trigger
-  // subject are plan 153 (today the amount resolves to 0). Unskip when it lands.
-  it.skip("draws cards equal to the questing character's {L} (plan 153)", () => {
+  // The draw reads the trigger subject's {L} (trigger-subject amounts, plan 153).
+  it("draws cards equal to the questing character's {L}", () => {
     const game = silverGame();
     expect(game.asPlayerOne().quest(loreThree)).toBeSuccessfulCommand();
     expect(
