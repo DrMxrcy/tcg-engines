@@ -1,0 +1,83 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/testing/coconut-small-effects.test.ts
+  s_9c509ad8502305::t_21aa3a74877023 1-140,143,146-251,253,257-271,273-275,277-349,352-363,368-375,397-407
+  s_9c509ad8502305::t_5e8b6c9db3756c 252,254-256
+  s_9c509ad8502305::t_6af02d339571d8 350-351,364-367,376-388,391-396
+  s_9c509ad8502305::t_30df7947098429 389-390
+  s_9c509ad8502305::t_735bdfe7d254ed 272,276
+  s_9c509ad8502305::t_e7c4d8ee39a135 141-142,144-145
+  s_9c509ad8502305::t_331480835e3f80 408-415
+submodules/lorcana/packages/lorcana/lorcana-engine/src/rules/derived-state.ts
+  s_9c509ad8502305::t_46225c69fa8848 994
+  s_9c509ad8502305::t_80a34d044dceea 5-9
+  s_9c509ad8502305::t_6f800976d42716 969
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/rules/static-ability-utils.ts
+  s_9c509ad8502305::t_b1d5836194ed26 1674-1695,1697
+  s_9c509ad8502305::t_b26cb69c26c7ec 1720-1721
+  s_9c509ad8502305::t_4928141df99f74 1696,1722-1723,1731
+submodules/lorcana/packages/lorcana/lorcana-types/src/abilities/effect-types/index.ts
+  s_9c509ad8502305::t_51bad31f3fa9e6 94
+submodules/lorcana/packages/lorcana/lorcana-engine/src/rules/static-effect-registry.ts
+  s_9c509ad8502305::t_6ebe64d0872649 1300-1305
+  s_9c509ad8502305::t_0a75704be1715f 58
+  s_9c509ad8502305::t_64f9e1403829a1 1393,1399-1410
+  s_9c509ad8502305::t_98743b8416ccdd 1376
+  s_7c89db7029ab1c::t_485548f993accf 1411-1414
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/moves/core/quest.ts
+  s_9c509ad8502305::t_9863707b31c39b 78-90
+  s_9c509ad8502305::t_712c62d2c24b9f 136-137
+  s_9c509ad8502305::t_ec6211cc53b948 381-386
+submodules/lorcana/packages/lorcana/lorcana-types/src/abilities/effect-types/combined-types.ts
+  s_9c509ad8502305::t_d76379cdc132b2 260
+  s_9c509ad8502305::t_d97395139dfe9f 59
+submodules/lorcana/packages/lorcana/lorcana-engine/src/targeting/runtime/target-resolver.ts
+  s_9c509ad8502305::t_147e801fdda46d 710-755
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/planner.ts
+  s_9c509ad8502305::t_baa81440ce39f8 2846-2860
+  s_9c509ad8502305::t_da1054178db844 2833-2834
+submodules/lorcana/packages/lorcana/lorcana-engine/src/triggered-abilities/index.ts
+  s_9c509ad8502305::t_9689def7420f17 924
+  s_9c509ad8502305::t_e81ef5c63dec1e 918-923,925-931
+submodules/lorcana/packages/lorcana/lorcana-types/src/abilities/index.ts
+  s_9c509ad8502305::t_dff742958892f4 361-362
+  s_9c509ad8502305::t_c6254b6c0e1843 211
+submodules/lorcana/packages/lorcana/lorcana-types/src/abilities/target-types.ts
+  s_9c509ad8502305::t_4c7e6755911243 708-709,751-752
+  s_9c509ad8502305::t_45ac92d2c4d7be 473-484
+  s_9c509ad8502305::t_c069711e879e2c 386-395
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/rules/play-card-rules.ts
+  s_9c509ad8502305::t_e9212f450455fc 930-932
+  s_9c509ad8502305::t_27ea7771aff84b 831-832
+submodules/lorcana/packages/lorcana/lorcana-types/src/abilities/effect-types/modifier-effects.ts
+  s_9c509ad8502305::t_ff77e62598c12e 287-290
+  s_9c509ad8502305::t_2a753c6955f68a 169-170
+  s_9c509ad8502305::t_5a44a83bf94fb8 300-310
+  s_7c89db7029ab1c::t_7bad2452608900 286,299
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/moves/abilities/activate-ability.ts
+  s_9c509ad8502305::t_70667a9d7f3775 41
+  s_9c509ad8502305::t_c29622abddf0b5 774-787
+  s_9c509ad8502305::t_d481f8155a7b23 810-813
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "140b3b23e0721707c037427a695db99393449b99",
+  "prompts": {},
+  "sessions": {
+    "s_7c89db7029ab1c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3216e3cc-5525-4665-abfc-4d9a4adc0db2",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    },
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
