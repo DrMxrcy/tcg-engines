@@ -31,3 +31,8 @@ created: 2026-12-19
 
 ## 📚 Sources
 - Research: .roadmap/notes/coconut-2026-12-19/ (official CR 2.3.0, staff Discord rulings, community findings, card audit, probes); CHORE-126 cross-check note.
+
+## ⚖️ Rulings
+
+- **Ruling (2026-12-21, engine):** Once-per-game (engine, CR 6.1.13.2 reading): the use is counted when the ability is activated, and a later activation is refused (ABILITY_USES_EXHAUSTED) instead of resolving with no effect; same as once-per-turn in this engine. Equivalent for every Coconut (no costs lost); declining "you may reveal" still uses Snow White. Only activated abilities are tracked.
+- **Ruling (2026-12-21, engine):** otherAbilities source filter (engine): excludes any event whose source is the same card as the triggered ability, and challenge damage; exact for single-ability Coconuts (Tinker Bell).

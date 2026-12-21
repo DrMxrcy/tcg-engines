@@ -30,3 +30,8 @@ created: 2026-12-19
 
 ## 📚 Sources
 - Research: .roadmap/notes/coconut-2026-12-19/ (official CR 2.3.0, staff Discord rulings, community findings, card audit, probes); CHORE-126 cross-check note.
+
+## ⚖️ Rulings
+
+- **Ruling (2026-12-21, engine):** Sisu (engine reading of card text + Q6): a character is never compared with itself; with no opposing character the condition is true; opposing is measured from the Coconut owner.
+- **Ruling (2026-12-21, engine):** Winnie "without an ability" (engine reading): no printed ability or keyword and none gained from another card's static at play time. Dumbo: only the character's own {E} abilities while drying; "exert one of your characters" costs still need a dry character. Donald: two statics, Boost ability cost -1 and -1 to play cards with Boost.
