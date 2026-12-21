@@ -29,6 +29,18 @@ export type LorcanaStartingInkwellRule =
     };
 
 /**
+ * Coconut format: each player's Coconut, keyed by player id. The value is a
+ * card instance id from the match's cards maps, owned by that player. At setup
+ * the card is taken out of the deck into that player's `command` zone, outside
+ * the game: it is never in play, can't be chosen or counted by card effects, and
+ * its abilities are always on until its player leaves the game. A player with
+ * no entry plays without a Coconut.
+ */
+export type LorcanaCoconutRule = {
+  cardIds: Readonly<Record<string, string>>;
+};
+
+/**
  * Match-level rule options set when a match is created.
  *
  * Every option is optional and defaults to the normal game, so a match created
@@ -48,6 +60,8 @@ export type LorcanaMatchRulesInput = {
   emptyDeck?: LorcanaEmptyDeckRule;
   /** Default: no starting inkwell. */
   startingInkwell?: LorcanaStartingInkwellRule;
+  /** Default: no Coconuts. */
+  coconut?: LorcanaCoconutRule;
 };
 
 /**

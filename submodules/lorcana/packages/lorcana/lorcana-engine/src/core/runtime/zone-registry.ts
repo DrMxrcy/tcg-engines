@@ -39,7 +39,10 @@ export function initializeZoneStateFromRegistry(
   zoneCards: Record<string, unknown>,
   zoneRegistry: ZoneRegistry,
 ): void {
-  for (const zoneId of Object.keys(zoneRegistry)) {
+  for (const [zoneId, zoneDef] of Object.entries(zoneRegistry)) {
+    if (zoneDef.lazyInit) {
+      continue;
+    }
     zoneSummaries[zoneId] = { revision: 0, count: 0 };
     zoneCards[zoneId] = [];
   }

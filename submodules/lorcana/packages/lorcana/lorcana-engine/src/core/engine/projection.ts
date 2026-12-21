@@ -30,6 +30,7 @@ type ProjectionZoneDefs = Record<
     ownerScoped: boolean;
     faceDown?: boolean;
     maxSize?: number;
+    lazyInit?: boolean;
   }
 >;
 type ProjectionZoneSummaries = Record<string, { count: number }>;
@@ -224,7 +225,8 @@ export function buildEngineBoardProjection(
   const zoneDefs = zoneRegistry as ProjectionZoneDefs;
   const board: EngineBoardProjection = { cards: {}, zones: {} };
   const zoneIds = new Set<string>([
-    ...Object.keys(zoneDefs),
+    // A lazily created zone is projected once it has state.
+    ...Object.keys(zoneDefs).filter((zoneId) => !zoneDefs[zoneId]?.lazyInit),
     ...Object.keys(zoneSummaries),
     ...Object.keys(zoneCards),
   ]);

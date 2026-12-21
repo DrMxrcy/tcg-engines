@@ -33,6 +33,7 @@ import {
   refillEmptyDecksAfterMove,
   validateStartingInkwellRule,
 } from "../runtime-moves/state/match-rules";
+import { placeCoconuts, validateCoconutRule } from "../runtime-moves/state/coconut-source";
 import type { LorcanaMatchRulesInput } from "../types";
 
 const DECK_ZONE_ID = "deck" as const;
@@ -192,21 +193,28 @@ export function withLorcanaMatchRules(
   if (startingInkwell) {
     validateStartingInkwellRule(startingInkwell, playerIds, owners);
   }
+  const coconut = input.coconut;
+  if (coconut) {
+    validateCoconutRule(coconut, playerIds, owners);
+  }
 
   const baseSetup = config.setup;
   const baseBoardSetup = config.boardSetup;
   return {
     ...config,
     ...(rules ? { setup: (args) => applyMatchRulesToInitialG(baseSetup(args), rules) } : {}),
-    ...(startingInkwell
+    ...(startingInkwell || coconut
       ? {
           boardSetup: (draft, ctx) => {
             baseBoardSetup?.(draft, ctx);
-            placeStartingInkwell(
-              draft,
-              ctx.players.map((player) => player.id),
-              startingInkwell,
-            );
+            const ids = ctx.players.map((player) => player.id);
+            // Coconuts leave the deck first, so a deck-top starting inkwell never takes one.
+            if (coconut) {
+              placeCoconuts(draft, ids, coconut);
+            }
+            if (startingInkwell) {
+              placeStartingInkwell(draft, ids, startingInkwell);
+            }
           },
         }
       : {}),

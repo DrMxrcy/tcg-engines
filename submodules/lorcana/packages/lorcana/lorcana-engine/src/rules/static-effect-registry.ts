@@ -39,6 +39,7 @@ import {
   type DerivedStateContext,
 } from "./derived-state";
 import { getActiveStatModifierTotal } from "../runtime-moves/effects/continuous-effects";
+import { getCoconutSourceIds } from "../runtime-moves/state/coconut-source";
 
 // ============================================================================
 // Types
@@ -243,6 +244,11 @@ export function buildStaticEffectRegistry(
   const inPlayIds = (Object.keys(cardIndex) as CardInstanceId[]).filter((id) =>
     isCardInPlay(flatState, id),
   );
+  // Coconuts (Coconut format) are ability sources from outside the game, never
+  // targets: they are added to the sources only.
+  const coconutIds = getCoconutSourceIds(cardIndex as Record<CardInstanceId, { zoneKey: string }>);
+  const coconutIdSet = new Set(coconutIds);
+  const sourceIds = coconutIds.length > 0 ? [...inPlayIds, ...coconutIds] : inPlayIds;
 
   const byTarget = new Map<CardInstanceId, MaterializedStaticEffect[]>();
   const byPlayer = new Map<PlayerId, MaterializedStaticEffect[]>();
@@ -254,7 +260,7 @@ export function buildStaticEffectRegistry(
   // ------------------------------------------------------------------
   const suppressionIndex = new Map<CardInstanceId, Set<string>>();
 
-  for (const sourceId of inPlayIds) {
+  for (const sourceId of sourceIds) {
     const sourceDef = getDefinitionByInstanceId(sourceId);
     if (!sourceDef) continue;
     const controllerId = cardIndex[sourceId]?.controllerID as PlayerId | undefined;
@@ -315,7 +321,7 @@ export function buildStaticEffectRegistry(
       : 0;
   };
 
-  for (const sourceId of inPlayIds) {
+  for (const sourceId of sourceIds) {
     const sourceDef = getDefinitionByInstanceId(sourceId);
     if (!sourceDef) continue;
     const controllerId = cardIndex[sourceId]?.controllerID as PlayerId | undefined;
@@ -569,7 +575,7 @@ export function buildStaticEffectRegistry(
     return Math.max(0, base + staticMod + activeStatMod);
   };
 
-  for (const sourceId of inPlayIds) {
+  for (const sourceId of sourceIds) {
     const sourceDef = getDefinitionByInstanceId(sourceId);
     if (!sourceDef) continue;
     const controllerId = cardIndex[sourceId]?.controllerID as PlayerId | undefined;
@@ -730,7 +736,7 @@ export function buildStaticEffectRegistry(
   // classification-augmented definition getter below.
   // ------------------------------------------------------------------
   let hasClassificationGrants = false;
-  for (const sourceId of inPlayIds) {
+  for (const sourceId of sourceIds) {
     const sourceDef = getDefinitionByInstanceId(sourceId);
     if (!sourceDef) continue;
     const controllerId = cardIndex[sourceId]?.controllerID as PlayerId | undefined;
@@ -804,7 +810,7 @@ export function buildStaticEffectRegistry(
   // ------------------------------------------------------------------
   const allPlayerIds = getProjectionPlayerIds(state);
 
-  for (const sourceId of inPlayIds) {
+  for (const sourceId of sourceIds) {
     const sourceDef = getDefinitionByInstanceId(sourceId);
     if (!sourceDef) continue;
     const controllerId = cardIndex[sourceId]?.controllerID as PlayerId | undefined;
@@ -1009,7 +1015,7 @@ export function buildStaticEffectRegistry(
   // granted by Ranger Plane's AIR SUPPORT). Pass 1 only saw base-keyword
   // definitions; this pass uses the keyword-augmented def getter.
   // ------------------------------------------------------------------
-  for (const sourceId of inPlayIds) {
+  for (const sourceId of sourceIds) {
     const sourceDef = getDefinitionByInstanceId(sourceId);
     if (!sourceDef) continue;
     const controllerId = cardIndex[sourceId]?.controllerID as PlayerId | undefined;
@@ -1129,7 +1135,7 @@ export function buildStaticEffectRegistry(
   // modifiers, granted abilities). Uses keyword-augmented definitions
   // so that grant targets depending on keywords work correctly.
   // ------------------------------------------------------------------
-  for (const sourceId of inPlayIds) {
+  for (const sourceId of sourceIds) {
     const sourceDef = getDefinitionByInstanceId(sourceId);
     if (!sourceDef) continue;
     const controllerId = cardIndex[sourceId]?.controllerID as PlayerId | undefined;
@@ -1385,7 +1391,7 @@ export function buildStaticEffectRegistry(
           | "discard"
           | "inkwell"
         )[];
-        if (!activeSourceZones.includes("play")) continue;
+        if (!activeSourceZones.includes("play") && !coconutIdSet.has(sourceId)) continue;
 
         const costEffect = effect as {
           type: "cost-reduction";
@@ -1444,7 +1450,7 @@ export function buildStaticEffectRegistry(
           | "discard"
           | "inkwell"
         )[];
-        if (!activeSourceZones.includes("play")) continue;
+        if (!activeSourceZones.includes("play") && !coconutIdSet.has(sourceId)) continue;
 
         global.push({
           sourceId,

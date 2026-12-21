@@ -20,8 +20,12 @@ type PlayersInGameState = {
   readonly removedPlayers?: readonly PlayerId[];
 };
 
-/** Zones whose cards leave the game with their owner (CR 9.2.3). */
-const REMOVED_PLAYER_ZONES = ["play", "inkwell", "hand", "discard", "deck"] as const;
+/**
+ * Zones whose cards leave the game with their owner (CR 9.2.3). `command` holds
+ * the player's Coconut, whose abilities end when the player leaves (Coconut
+ * ruling Q2).
+ */
+const REMOVED_PLAYER_ZONES = ["play", "inkwell", "hand", "discard", "deck", "command"] as const;
 
 /** True when the player has left the game (CR 9.2.3). */
 export function isPlayerRemovedFromGame(

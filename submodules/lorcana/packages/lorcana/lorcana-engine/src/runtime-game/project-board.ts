@@ -705,6 +705,7 @@ function projectPlayerBoard(args: {
   const discardZone = rawBoard.zones[`discard:${playerId}`];
   const deckZone = rawBoard.zones[`deck:${playerId}`];
   const limboZone = rawBoard.zones[`limbo:${playerId}`];
+  const commandZone = rawBoard.zones[`command:${playerId}`];
   const authoritativeDeckCards = state.ctx.zones.private.zoneCards[`deck:${playerId}`] as
     | string[]
     | undefined;
@@ -806,6 +807,18 @@ function projectPlayerBoard(args: {
       buildVisibleCard({
         cardId,
         zone: "discard",
+        rawBoard,
+        rawCards,
+      }),
+    ),
+  );
+
+  // Coconut format: the player's Coconut is outside the game and public to every viewer.
+  const command = (commandZone?.cards ?? []).map((cardId) =>
+    registerCard(
+      buildVisibleCard({
+        cardId,
+        zone: "command",
         rawBoard,
         rawCards,
       }),
@@ -949,6 +962,7 @@ function projectPlayerBoard(args: {
     play,
     discard,
     playableFromUnderCardIds,
+    ...(command.length > 0 ? { command } : {}),
   };
 }
 

@@ -5347,7 +5347,8 @@ export abstract class LorcanaEngineBase {
       if (moveId === "activateAbility") {
         const activatableCardIds: CardInstanceId[] = [];
         const activateRegistry = this.getCurrentStaticEffectRegistry();
-        for (const cardId of playerBoard.play) {
+        // A Coconut's activated abilities are used from outside play (Coconut format).
+        for (const cardId of [...playerBoard.play, ...(playerBoard.command ?? [])]) {
           const id = cardId as CardInstanceId;
           const definition = this.getCardDefinitionByInstanceId(id);
           const abilityEntryCount = (definition.abilities ?? []).filter(

@@ -10,7 +10,7 @@ import type { ZoneConfig } from "#core";
 /**
  * Lorcana Zone IDs
  */
-export type LorcanaZoneId = "deck" | "hand" | "play" | "discard" | "inkwell" | "limbo";
+export type LorcanaZoneId = "deck" | "hand" | "play" | "discard" | "inkwell" | "limbo" | "command";
 
 /**
  * Zone configurations for Lorcana using new runtime format
@@ -99,6 +99,23 @@ export const lorcanaRuntimeZones: Record<LorcanaZoneId, ZoneConfig> = {
     ownerScoped: true,
     faceDown: false,
   },
+
+  /**
+   * Command Zone (Coconut format)
+   * - Holds each player's Coconut, which is outside the game: never in play,
+   *   never a card any effect can choose or count, its abilities always on.
+   * - Public: every player sees each Coconut.
+   * - Created when a Coconut is placed, so matches without one are unchanged.
+   */
+  command: {
+    id: "command",
+    name: "Command",
+    visibility: "public",
+    ordered: false,
+    ownerScoped: true,
+    faceDown: false,
+    lazyInit: true,
+  },
 };
 
 /**
@@ -106,7 +123,7 @@ export const lorcanaRuntimeZones: Record<LorcanaZoneId, ZoneConfig> = {
  */
 export const isLorcanaZoneId = (value: unknown): value is LorcanaZoneId =>
   typeof value === "string" &&
-  ["deck", "hand", "play", "discard", "inkwell", "limbo"].includes(value);
+  ["deck", "hand", "play", "discard", "inkwell", "limbo", "command"].includes(value);
 
 /**
  * Get zone configuration by ID

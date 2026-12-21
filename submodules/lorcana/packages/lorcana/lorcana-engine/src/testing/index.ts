@@ -107,6 +107,8 @@ export interface TestInitialState {
   lore?: number;
   /** Hyperia City ink drop counters for this player. */
   inkDrops?: number;
+  /** Coconut format: this player's Coconut, placed in their `command` zone. */
+  coconut?: LorcanaCard;
 }
 
 export {
