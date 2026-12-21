@@ -36,6 +36,7 @@ import type {
   LorcanaMatchState,
 } from "../types";
 import { resolveTurnOwnerId } from "../core/runtime/turn-owner";
+import { isCoconutZoneKey } from "../runtime-moves/state/coconut-source";
 
 export type DerivedStateContext = {
   readonly ctx: {
@@ -604,11 +605,12 @@ export function deriveCanBePutInInkwell(args: {
     return false;
   }
 
-  // Check if any active static ability in play grants inkability for this zone
+  // Check if any active static ability in play (or the player's Coconut, whose
+  // abilities apply from outside the game) grants inkability for this zone
   const allPlayCards = Object.entries(state.ctx.zones?.private?.cardIndex ?? {}).filter(
     ([, entry]) => {
       const zone = entry?.zoneKey?.split(":")[0];
-      return zone === "play" && entry?.controllerID === actorPlayerId;
+      return (zone === "play" || zone === "command") && entry?.controllerID === actorPlayerId;
     },
   );
 
@@ -618,7 +620,7 @@ export function deriveCanBePutInInkwell(args: {
     if (!definition.inkable) {
       return false;
     }
-    for (const [sourceId] of allPlayCards) {
+    for (const [sourceId, sourceEntry] of allPlayCards) {
       const sourceDef = getDefinitionByInstanceId?.(sourceId as CardInstanceId);
       if (!sourceDef) continue;
       for (const ability of sourceDef.abilities ?? []) {
@@ -629,7 +631,7 @@ export function deriveCanBePutInInkwell(args: {
           continue;
         }
         const activeSourceZones = ability.sourceZones ?? ["play"];
-        if (!activeSourceZones.includes("play")) {
+        if (!activeSourceZones.includes("play") && !isCoconutZoneKey(sourceEntry?.zoneKey)) {
           continue;
         }
         if (
@@ -654,7 +656,7 @@ export function deriveCanBePutInInkwell(args: {
     return true;
   }
 
-  for (const [sourceId] of allPlayCards) {
+  for (const [sourceId, sourceEntry] of allPlayCards) {
     const sourceDef = getDefinitionByInstanceId?.(sourceId as CardInstanceId);
     if (!sourceDef) continue;
     for (const ability of sourceDef.abilities ?? []) {
@@ -665,7 +667,7 @@ export function deriveCanBePutInInkwell(args: {
         continue;
       }
       const activeSourceZones = ability.sourceZones ?? ["play"];
-      if (!activeSourceZones.includes("play")) {
+      if (!activeSourceZones.includes("play") && !isCoconutZoneKey(sourceEntry?.zoneKey)) {
         continue;
       }
       if (

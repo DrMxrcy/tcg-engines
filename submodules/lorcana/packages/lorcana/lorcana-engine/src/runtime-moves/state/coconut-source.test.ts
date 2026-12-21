@@ -18,6 +18,13 @@ import {
   createMockCharacter,
 } from "../../testing";
 import type { LorcanaMatchRulesInput, LorcanaMatchState } from "../../types";
+import { buildEngineBoardProjection } from "../../core/engine/projection";
+import { compactCoreNetworkView, normalizeNetworkView } from "../../core/runtime/network-state";
+import { buildZoneRegistry } from "../../core/runtime/zone-registry";
+import type { MatchStaticResources, MatchState } from "#core";
+import { lorcanaRuntimeConfig } from "../../runtime-game/definition";
+import { lorcanaRuntimeZones } from "../../zones";
+import { placeCoconuts, validateCoconutRule } from "./coconut-source";
 
 const third = "player_three" as PlayerId;
 const COCONUT_ZONE = "command";
@@ -127,36 +134,36 @@ function strengthOf(g: LorcanaMultiplayerTestEngine, cardId: CardInstanceId): nu
   return g.getCardByInstance(cardId).strength ?? 0;
 }
 
-describe("Coconut source: setup (matchRules.coconut)", () => {
-  const filler = createMockCharacter({ id: "coconut-setup-filler", name: "Filler", cost: 1 });
+const filler = createMockCharacter({ id: "coconut-setup-filler", name: "Filler", cost: 1 });
 
-  function createServer(matchRules?: LorcanaMatchRulesInput) {
-    const cardInstances: Record<string, string> = {};
-    const owners: Record<string, string[]> = { [PLAYER_ONE]: [], [PLAYER_TWO]: [] };
-    for (const playerId of [PLAYER_ONE, PLAYER_TWO]) {
-      for (let index = 0; index < 20; index++) {
-        const instanceId = `${playerId}-card-${index}`;
-        cardInstances[instanceId] = filler.id;
-        owners[playerId]!.push(instanceId);
-      }
-      cardInstances[`${playerId}-coconut`] = mockCoconut.id;
-      owners[playerId]!.push(`${playerId}-coconut`);
+function createServer(matchRules?: LorcanaMatchRulesInput) {
+  const cardInstances: Record<string, string> = {};
+  const owners: Record<string, string[]> = { [PLAYER_ONE]: [], [PLAYER_TWO]: [] };
+  for (const playerId of [PLAYER_ONE, PLAYER_TWO]) {
+    for (let index = 0; index < 20; index++) {
+      const instanceId = `${playerId}-card-${index}`;
+      cardInstances[instanceId] = filler.id;
+      owners[playerId]!.push(instanceId);
     }
-    return new LorcanaServer({
-      seed: "coconut-setup",
-      matchID: "coconut-setup-match",
-      gameID: "coconut-setup-game",
-      goingFirst: PLAYER_ONE as PlayerId,
-      cardCatalog: createRecordCardCatalog("coconut-setup-cards", {
-        [filler.id]: filler,
-        [mockCoconut.id]: mockCoconut,
-      }),
-      players: [{ id: PLAYER_ONE }, { id: PLAYER_TWO }],
-      cardsMaps: { cardInstances, owners },
-      ...(matchRules ? { matchRules } : {}),
-    });
+    cardInstances[`${playerId}-coconut`] = mockCoconut.id;
+    owners[playerId]!.push(`${playerId}-coconut`);
   }
+  return new LorcanaServer({
+    seed: "coconut-setup",
+    matchID: "coconut-setup-match",
+    gameID: "coconut-setup-game",
+    goingFirst: PLAYER_ONE as PlayerId,
+    cardCatalog: createRecordCardCatalog("coconut-setup-cards", {
+      [filler.id]: filler,
+      [mockCoconut.id]: mockCoconut,
+    }),
+    players: [{ id: PLAYER_ONE }, { id: PLAYER_TWO }],
+    cardsMaps: { cardInstances, owners },
+    ...(matchRules ? { matchRules } : {}),
+  });
+}
 
+describe("Coconut source: setup (matchRules.coconut)", () => {
   const BOTH = {
     coconut: {
       cardIds: { [PLAYER_ONE]: `${PLAYER_ONE}-coconut`, [PLAYER_TWO]: `${PLAYER_TWO}-coconut` },
@@ -225,6 +232,104 @@ describe("Coconut source: setup (matchRules.coconut)", () => {
     expect(() =>
       createServer({ coconut: { cardIds: { [PLAYER_ONE]: 7 as unknown as string } } }),
     ).toThrow("matchRules.coconut");
+  });
+});
+
+describe("Coconut source: setup checks", () => {
+  it("rejects a Coconut also named as starting ink", () => {
+    expect(() =>
+      createServer({
+        coconut: { cardIds: { [PLAYER_ONE]: `${PLAYER_ONE}-coconut` } },
+        startingInkwell: {
+          source: "card-ids",
+          cardIds: { [PLAYER_ONE]: [`${PLAYER_ONE}-coconut`] },
+        },
+      }),
+    ).toThrow("startingInkwell");
+  });
+
+  it("rejects one card given as the Coconut of two players", () => {
+    const owners = { [PLAYER_ONE]: ["shared"], [PLAYER_TWO]: ["shared"] };
+    expect(() =>
+      validateCoconutRule(
+        { cardIds: { [PLAYER_ONE]: "shared", [PLAYER_TWO]: "shared" } },
+        [PLAYER_ONE, PLAYER_TWO],
+        owners,
+      ),
+    ).toThrow("twice");
+  });
+
+  it("throws when the Coconut is not in its player's deck at setup", () => {
+    const draft = {
+      ctx: {
+        zones: {
+          private: {
+            zoneCards: { [`deck:${PLAYER_ONE}`]: ["other"] },
+            cardIndex: {},
+            cardMeta: {},
+          },
+          public: { zoneSummaries: {} },
+        },
+      },
+    } as unknown as Parameters<typeof placeCoconuts>[0];
+    expect(() =>
+      placeCoconuts(draft, [PLAYER_ONE], { cardIds: { [PLAYER_ONE]: "missing" } }),
+    ).toThrow("not in the deck");
+  });
+});
+
+describe("Coconut source: matches without Coconuts are unchanged", () => {
+  function normalizedFor(server: LorcanaServer, viewer: string) {
+    const state = server.getState() as unknown as MatchState;
+    const roleCtx = { role: "player", playerID: viewer } as const;
+    const registry = buildZoneRegistry(lorcanaRuntimeZones, state.ctx.playerIds);
+    const view = lorcanaRuntimeConfig.playerView!(state, roleCtx as never);
+    const staticResources = (
+      server as unknown as { getResolvedStaticResources(): MatchStaticResources }
+    ).getResolvedStaticResources();
+    return normalizeNetworkView(
+      compactCoreNetworkView(view as never, registry, staticResources),
+      { stateID: state.ctx._stateID, matchID: state.ctx.matchID, protocolVersion: 1 },
+      lorcanaRuntimeConfig,
+      staticResources,
+      roleCtx as never,
+      {
+        gameID: state.ctx.gameID,
+        rulesetHash: state.ctx.rulesetHash,
+        playerIds: [...state.ctx.playerIds],
+      },
+    );
+  }
+
+  function commandKeys(record: Record<string, unknown>): string[] {
+    return Object.keys(record).filter((key) => key.startsWith("command"));
+  }
+
+  it("the normalized network state and the board projection have no Coconut zone", () => {
+    const server = createServer();
+    const state = server.getState() as unknown as MatchState;
+    for (const viewer of [PLAYER_ONE, PLAYER_TWO]) {
+      const normalized = normalizedFor(server, viewer);
+      expect(commandKeys(normalized.ctx.zones.public.zoneSummaries)).toEqual([]);
+      expect(commandKeys(normalized.ctx.zones.private?.zoneCards ?? {})).toEqual([]);
+    }
+    const projection = buildEngineBoardProjection(
+      state as never,
+      buildZoneRegistry(lorcanaRuntimeZones, state.ctx.playerIds),
+    );
+    expect(commandKeys(projection.zones)).toEqual([]);
+  });
+
+  it("with Coconuts, every viewer's normalized state shows each Coconut", () => {
+    const server = createServer({
+      coconut: { cardIds: { [PLAYER_ONE]: `${PLAYER_ONE}-coconut` } },
+    });
+    for (const viewer of [PLAYER_ONE, PLAYER_TWO]) {
+      const normalized = normalizedFor(server, viewer);
+      expect(normalized.ctx.zones.private?.zoneCards[`command:${PLAYER_ONE}`]).toEqual([
+        `${PLAYER_ONE}-coconut`,
+      ]);
+    }
   });
 });
 
@@ -379,5 +484,154 @@ describe("Coconut source: its player leaves the game (ruling Q2, CR 9.2.3)", () 
     expect(g.getBoard("authoritative").players[PLAYER_TWO]?.command).toBeUndefined();
     expect(strengthOf(g, mine!)).toBe(2);
     expect(strengthOf(g, thirds!)).toBe(2);
+  });
+});
+
+describe("Coconut source: more ability kinds and effects (157 needs data only)", () => {
+  const timedCoconut = createMockCharacter({
+    id: "mock-coconut-timed",
+    name: "Timed Coconut",
+    cost: 0,
+    abilities: [
+      {
+        id: "mock-coconut-start",
+        name: "COCO DAWN",
+        text: "COCO DAWN At the start of your turn, gain 1 lore.",
+        type: "triggered",
+        trigger: { event: "start-turn", on: "CONTROLLER", timing: "at" },
+        effect: { type: "gain-lore", amount: 1, target: "CONTROLLER" },
+      },
+      {
+        id: "mock-coconut-end",
+        name: "COCO DUSK",
+        text: "COCO DUSK At the end of your turn, gain 2 lore.",
+        type: "triggered",
+        trigger: { event: "end-turn", on: "CONTROLLER", timing: "at" },
+        effect: { type: "gain-lore", amount: 2, target: "CONTROLLER" },
+      },
+    ],
+  });
+  const inkCoconut = createMockCharacter({
+    id: "mock-coconut-ink",
+    name: "Ink Coconut",
+    cost: 0,
+    abilities: [
+      {
+        id: "mock-coconut-ink-static",
+        name: "COCO INK",
+        text: "COCO INK You may put an additional card into your inkwell each turn.",
+        type: "static",
+        effect: { type: "additional-inkwell", amount: 1 },
+      } as never,
+    ],
+  });
+  const plainCoconut = createMockCharacter({ id: "mock-coconut-plain", name: "Plain", cost: 0 });
+
+  function resolveBag(g: LorcanaMultiplayerTestEngine) {
+    for (let index = 0; index < 5; index += 1) {
+      const [bagEffect] = g.asServer().getBagEffects();
+      if (!bagEffect) return;
+      const client = g.asLorcanaPlayer(bagEffect.controllerId);
+      expect(client.resolveBag(bagEffect.id)).toBeSuccessfulCommand();
+    }
+  }
+
+  it("its end-of-turn and start-of-turn triggered abilities fire", () => {
+    const g = LorcanaMultiplayerTestEngine.createWithFixture(
+      { coconut: timedCoconut, deck: 5 },
+      { coconut: timedCoconut, deck: 5 },
+    );
+    expect(g.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+    resolveBag(g);
+    expect(g.getBoard("authoritative").turnPlayer).toBe(PLAYER_TWO);
+    expect(g.getLore(PLAYER_ONE)).toBe(2);
+    expect(g.getLore(PLAYER_TWO)).toBe(1);
+  });
+
+  it("its additional-inkwell static lets its player ink twice a turn", () => {
+    const withCoconut = LorcanaMultiplayerTestEngine.createWithFixture(
+      { coconut: inkCoconut, hand: [hero, hero], deck: 5 },
+      { deck: 5 },
+    );
+    const [first, second] = withCoconut.getCardInstanceIdsInZone("hand", PLAYER_ONE);
+    expect(withCoconut.asPlayerOne().ink(first!)).toBeSuccessfulCommand();
+    expect(withCoconut.asPlayerOne().ink(second!)).toBeSuccessfulCommand();
+    expect(withCoconut.getCardInstanceIdsInZone("inkwell", PLAYER_ONE)).toHaveLength(2);
+
+    const without = LorcanaMultiplayerTestEngine.createWithFixture(
+      { hand: [hero, hero], deck: 5 },
+      { coconut: inkCoconut, deck: 5 },
+    );
+    const [a, b] = without.getCardInstanceIdsInZone("hand", PLAYER_ONE);
+    expect(without.asPlayerOne().ink(a!)).toBeSuccessfulCommand();
+    expect(without.asPlayerOne().ink(b!).success).toBe(false);
+  });
+
+  it("is not counted as a character in play", () => {
+    const pump = createMockAction({
+      id: "coconut-pump",
+      name: "Pump",
+      cost: 0,
+      abilities: [
+        {
+          type: "action",
+          effect: {
+            type: "modify-stat",
+            stat: "strength",
+            duration: "this-turn",
+            modifier: { type: "characters-in-play", controller: "you" },
+            target: {
+              selector: "chosen",
+              count: 1,
+              owner: "any",
+              zones: ["play"],
+              cardTypes: ["character"],
+            },
+          },
+        } as never,
+      ],
+    });
+    const g = LorcanaMultiplayerTestEngine.createWithFixture(
+      { coconut: plainCoconut, hand: [pump], play: [hero], deck: 5 },
+      { deck: 5 },
+    );
+    const [mine] = g.getCardInstanceIdsInZone("play", PLAYER_ONE);
+    expect(g.asPlayerOne().playCard(pump, { targets: [mine!] })).toBeSuccessfulCommand();
+    expect(strengthOf(g, mine!)).toBe(3);
+  });
+
+  it("can't be returned to hand or shuffled into a deck", () => {
+    const bounce = createMockAction({
+      id: "coconut-bounce",
+      name: "Bounce",
+      cost: 0,
+      abilities: [
+        { type: "action", effect: { type: "return-to-hand", target: "CHOSEN_CHARACTER" } },
+      ],
+    });
+    const shuffle = createMockAction({
+      id: "coconut-shuffle",
+      name: "Shuffle",
+      cost: 0,
+      abilities: [
+        {
+          type: "action",
+          effect: {
+            type: "shuffle-into-deck",
+            intoDeck: "owner",
+            target: { selector: "chosen", count: 1, owner: "any", cardTypes: ["character"] },
+          },
+        } as never,
+      ],
+    });
+    const g = LorcanaMultiplayerTestEngine.createWithFixture(
+      { hand: [bounce, shuffle], deck: 5 },
+      { coconut: plainCoconut, deck: 5 },
+    );
+    const theirs = coconutOf(g, PLAYER_TWO);
+    expect(g.asPlayerOne().playCard(bounce, { targets: [theirs] }).success).toBe(false);
+    expect(g.asPlayerOne().playCard(shuffle, { targets: [theirs] }).success).toBe(false);
+    expect(commandZone(g, PLAYER_TWO)).toEqual([theirs]);
+    expect(g.getCardInstanceIdsInZone("hand", PLAYER_TWO)).toEqual([]);
   });
 });

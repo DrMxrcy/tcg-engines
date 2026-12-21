@@ -52,7 +52,7 @@ import type { LorcanaCardDerived } from "../types/projected-board";
 import { projectLorcanaCardDerived } from "../projection/card-derived";
 import { createProjectionState } from "../rules/derived-state";
 import { getOrBuildMoveRegistry } from "../runtime-moves/rules/move-registry-cache";
-import { isCoconutZoneKey } from "../runtime-moves/state/coconut-source";
+import { getPlayerCoconutIds, isCoconutZoneKey } from "../runtime-moves/state/coconut-source";
 
 export type TriggerWindow =
   | "challenge-declaration"
@@ -1930,7 +1930,10 @@ function collectPrintedTriggerCandidates(
     const visitedCardIds = new Set<string>();
 
     for (const zone of zoneBuckets) {
-      const cardsInZone = ctx.framework.zones.getCards({ zone, playerId });
+      const cardsInZone =
+        zone === "command"
+          ? getPlayerCoconutIds(ctx.framework.state, playerId)
+          : ctx.framework.zones.getCards({ zone, playerId });
       for (const cardId of cardsInZone) {
         if (visitedCardIds.has(cardId)) {
           continue;

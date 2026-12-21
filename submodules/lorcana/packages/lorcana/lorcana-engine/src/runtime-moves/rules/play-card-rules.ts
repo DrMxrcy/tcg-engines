@@ -8,6 +8,7 @@ import { isShiftKeywordAbility, isValueKeywordAbility } from "@tcg/lorcana-types
 import type { LorcanaCardMeta } from "../../types";
 import { cardHasName, hasAdvancedMimicry, hasMimicry } from "../../card-utils";
 import { getActiveStatModifierTotal } from "../effects/continuous-effects";
+import { isCoconutZoneKey } from "../state/coconut-source";
 import { getInkDropCount, removeInkDrops, resolveInkDropStore } from "./ink-drops";
 import {
   evaluateStaticCondition,
@@ -600,7 +601,11 @@ export function getSingerThresholdForInstance(args: {
   for (const [cardId, entry] of Object.entries(rawState._zonesPrivate?.cardIndex ?? {}) as Array<
     [CardInstanceId, { zoneKey?: string; controllerID?: PlayerId }]
   >) {
-    if (typeof entry.zoneKey !== "string" || !entry.zoneKey.startsWith("play")) {
+    // Cards in play and Coconuts (Coconut format) grant Singer.
+    if (
+      typeof entry.zoneKey !== "string" ||
+      (!entry.zoneKey.startsWith("play") && !isCoconutZoneKey(entry.zoneKey))
+    ) {
       continue;
     }
 

@@ -44,6 +44,7 @@ import {
 import { getOrBuildDerivedLorcanaCardProjection } from "../runtime-moves/state/derived-card-cache";
 import { DEFAULT_LORE_TO_WIN } from "../runtime-moves/state/game-state-check";
 import { getBaseLoreToWin } from "../runtime-moves/state/match-rules";
+import { isCoconutZoneKey } from "../runtime-moves/state/coconut-source";
 import type { StateScopedValueCache } from "../core/runtime/state-scoped-value-cache";
 import type { buildStaticEffectRegistry } from "../rules/static-effect-registry";
 import { getOrBuildCommittedStateRegistry } from "../rules/static-effect-registry-cache";
@@ -373,7 +374,8 @@ function isPublicProjectionZone(zoneKey: string | undefined): boolean {
     zoneKey === "play" ||
     zoneKey?.startsWith("play:") === true ||
     zoneKey === "discard" ||
-    zoneKey?.startsWith("discard:") === true
+    zoneKey?.startsWith("discard:") === true ||
+    isCoconutZoneKey(zoneKey)
   );
 }
 
@@ -629,7 +631,11 @@ function isTopDeckCardVisibleViaStaticEffect(args: {
 
   for (const [sourceId, entry] of Object.entries(state.ctx.zones.private.cardIndex)) {
     const zoneKey = entry?.zoneKey;
-    if (typeof zoneKey !== "string" || (zoneKey !== "play" && !zoneKey.startsWith("play:"))) {
+    // Cards in play and Coconuts (Coconut format) are static ability sources.
+    if (
+      typeof zoneKey !== "string" ||
+      (zoneKey !== "play" && !zoneKey.startsWith("play:") && !isCoconutZoneKey(zoneKey))
+    ) {
       continue;
     }
 
