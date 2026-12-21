@@ -365,6 +365,14 @@ export interface BaseTrigger {
     cardType?: TriggerCardType[];
     /** Filter by who controls the source card (the chooser). "opponent" means only opponent's actions/abilities trigger this. */
     sourceController?: "you" | "opponent";
+    /**
+     * "Whenever one of your other abilities or actions ..." (Tinker Bell Coconut):
+     * the event must come from an ability or action other than this one. Events
+     * whose source is this ability's own source card (so its own effect never
+     * retriggers it) and challenge damage are ignored. Every source of such an
+     * ability today has that one ability, so the source card stands for it.
+     */
+    otherAbilities?: boolean;
   };
 }
 
