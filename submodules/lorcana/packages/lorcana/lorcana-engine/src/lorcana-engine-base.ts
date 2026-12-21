@@ -1,4 +1,9 @@
 import { getRevealCardCostCandidateGroups } from "./runtime-moves/moves/abilities/reveal-card-cost-candidates";
+import {
+  getGrantedShiftInkCost,
+  hasGrantedShiftEffects,
+  withGrantedShift,
+} from "./runtime-moves/rules/granted-shift";
 /**
  * Lorcana Engine Base Abstract Class
  *
@@ -787,8 +792,15 @@ export abstract class LorcanaEngineBase {
     shiftTarget: CardInstanceId,
     selectableCosts: readonly MoveOptionSelectableCost[] = [],
     inkDrops?: number,
+    grantedShift?: boolean,
   ): boolean {
-    return this.canDiscoverShiftPlayGroup(cardId, [shiftTarget], selectableCosts, inkDrops);
+    return this.canDiscoverShiftPlayGroup(
+      cardId,
+      [shiftTarget],
+      selectableCosts,
+      inkDrops,
+      grantedShift,
+    );
   }
 
   private canDiscoverShiftPlayGroup(
@@ -796,6 +808,7 @@ export abstract class LorcanaEngineBase {
     shiftTargets: readonly CardInstanceId[],
     selectableCosts: readonly MoveOptionSelectableCost[] = [],
     inkDrops?: number,
+    grantedShift?: boolean,
   ): boolean {
     const [shiftTarget, ...additionalShiftTargets] = shiftTargets;
     if (!shiftTarget) {
@@ -811,6 +824,7 @@ export abstract class LorcanaEngineBase {
         ...(inkDrops !== undefined ? { inkDrops } : {}),
         ...(additionalShiftTargets.length > 0 ? { additionalShiftTargets } : {}),
         ...(usesDeckBottomShiftCost ? { deckBottomTargets: [] } : {}),
+        ...(grantedShift === true ? { grantedShift: true } : {}),
       },
     });
 
@@ -827,10 +841,11 @@ export abstract class LorcanaEngineBase {
     shiftTargets: readonly CardInstanceId[],
     selectableCosts: readonly MoveOptionSelectableCost[] = [],
     inkDrops?: number,
+    grantedShift?: boolean,
   ): CardInstanceId[] | null {
     if (!shiftRules.multiShift) {
       const target = shiftTargets.find((targetId) =>
-        this.canDiscoverShiftPlay(cardId, targetId, selectableCosts, inkDrops),
+        this.canDiscoverShiftPlay(cardId, targetId, selectableCosts, inkDrops, grantedShift),
       );
       return target ? [target] : null;
     }
@@ -844,7 +859,13 @@ export abstract class LorcanaEngineBase {
     const selected: CardInstanceId[] = [];
     const findGroup = (startIndex: number, targetSize: number): CardInstanceId[] | null => {
       if (selected.length === targetSize) {
-        return this.canDiscoverShiftPlayGroup(cardId, selected, selectableCosts, inkDrops)
+        return this.canDiscoverShiftPlayGroup(
+          cardId,
+          selected,
+          selectableCosts,
+          inkDrops,
+          grantedShift,
+        )
           ? [...selected]
           : null;
       }
@@ -4984,6 +5005,16 @@ export abstract class LorcanaEngineBase {
         const playCardIds: CardInstanceId[] = [];
         const singCardIds: CardInstanceId[] = [];
         const shiftCardIds: CardInstanceId[] = [];
+        // A Shift granted by gain-shift (Mickey Mouse Coconut) is an extra option.
+        const addGrantedShiftCard = (id: CardInstanceId): boolean => {
+          if (
+            this.getGrantedShiftMoveOptions(id, clientPlayerId, board, options?.inkDrops).length > 0
+          ) {
+            shiftCardIds.push(id);
+            return true;
+          }
+          return false;
+        };
         const addDiscoverableShiftCard = (id: CardInstanceId): boolean => {
           if (shiftCardIds.includes(id)) {
             return true;
@@ -4991,13 +5022,13 @@ export abstract class LorcanaEngineBase {
 
           const definition = this.getCardDefinitionByInstanceId(id);
           if (!hasShift(definition)) {
-            return false;
+            return addGrantedShiftCard(id);
           }
 
           const card = definition as LorcanaCard;
           const shiftRules = getShiftRules(card);
           if (!shiftRules || shiftRules.unsupportedReason) {
-            return false;
+            return addGrantedShiftCard(id);
           }
 
           const selectableCosts = this.getSelectableCostsForShift(clientPlayerId, card);
@@ -5024,7 +5055,7 @@ export abstract class LorcanaEngineBase {
             return true;
           }
 
-          return false;
+          return addGrantedShiftCard(id);
         };
 
         for (const cardId of playerBoard.hand) {
@@ -5501,7 +5532,14 @@ export abstract class LorcanaEngineBase {
         const options: MoveOption[] = [];
         const definition = this.getCardDefinitionByInstanceId(cardId);
         const shiftRules = getShiftRules(definition as LorcanaCard);
-        if (!shiftRules) return [];
+        if (!shiftRules) {
+          return this.getGrantedShiftMoveOptions(
+            cardId,
+            clientPlayerId,
+            board,
+            paymentOptions?.inkDrops,
+          );
+        }
         const selectableCosts = this.getSelectableCostsForShift(
           clientPlayerId,
           definition as LorcanaCard,
@@ -5573,12 +5611,61 @@ export abstract class LorcanaEngineBase {
             });
           }
         }
-        return options;
+        // A Shift granted by gain-shift is an extra option beside the printed one.
+        return [
+          ...options,
+          ...this.getGrantedShiftMoveOptions(
+            cardId,
+            clientPlayerId,
+            board,
+            paymentOptions?.inkDrops,
+          ),
+        ];
       }
 
       default:
         return [];
     }
+  }
+
+  /**
+   * shiftCard options for the Shift granted by a gain-shift effect (Mickey
+   * Mouse Coconut): ink cost onto a character with the same name.
+   */
+  private getGrantedShiftMoveOptions(
+    cardId: CardInstanceId,
+    clientPlayerId: string,
+    board: ReturnType<LorcanaEngineBase["getBoard"]>,
+    inkDrops: number | undefined,
+  ): MoveOption[] {
+    const registry = this.getCurrentStaticEffectRegistry();
+    if (!hasGrantedShiftEffects(registry, clientPlayerId as PlayerId)) {
+      return [];
+    }
+    const cardDef = this.getCardDefinitionByInstanceId(cardId);
+    const grantedInk = getGrantedShiftInkCost({
+      registry,
+      playerId: clientPlayerId as PlayerId,
+      cardDef,
+      zone: this.getCardZone(cardId),
+    });
+    const shiftRules =
+      grantedInk === undefined ? null : getShiftRules(withGrantedShift(cardDef, grantedInk));
+    const playerBoard = board.players[clientPlayerId];
+    if (!(shiftRules && playerBoard)) {
+      return [];
+    }
+    return resolveShiftTargetCandidates(
+      shiftRules,
+      playerBoard.play.map((id) => id as CardInstanceId),
+      (id) => this.getCardDefinitionByInstanceId(id) as LorcanaCard,
+    )
+      .filter((targetId) => this.canDiscoverShiftPlay(cardId, targetId, [], inkDrops, true))
+      .map((targetId) => ({
+        kind: "card" as const,
+        cardId: targetId,
+        grantedShift: true as const,
+      }));
   }
 
   /**

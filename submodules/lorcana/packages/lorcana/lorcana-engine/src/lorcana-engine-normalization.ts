@@ -15,6 +15,8 @@ type PlayCardCostObject =
       additionalShiftTargets?: CardInstanceId[];
       discardCards?: CardInstanceId[];
       deckBottomTargets?: CardInstanceId[];
+      /** Use the Shift granted by a `gain-shift` effect instead of the printed Shift. */
+      grantedShift?: boolean;
       amount?: number;
       targets?: PlayCardMoveParams["targets"];
     }
@@ -170,6 +172,7 @@ export function normalizePlayCardCost(
           : {}),
         ...(cost.discardCards ? { discardCards: cost.discardCards } : {}),
         ...(cost.deckBottomTargets ? { deckBottomTargets: cost.deckBottomTargets } : {}),
+        ...(cost.grantedShift === true ? { grantedShift: true } : {}),
         ...actionResolutionFields,
       };
     case "sing":

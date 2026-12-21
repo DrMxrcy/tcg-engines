@@ -50,6 +50,8 @@ export type MoveOptionTarget = {
   kind: "card";
   cardId: CardInstanceId;
   selectableCosts?: MoveOptionSelectableCost[];
+  /** shiftCard only: this option uses the granted Shift (play with `grantedShift: true`). */
+  grantedShift?: true;
 };
 
 export type MoveOptionSingTogetherSinger = {

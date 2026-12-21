@@ -494,6 +494,26 @@ export interface GrantHandInkabilityEffect {
 }
 
 /**
+ * Gives the controller's matching cards outside play an extra Shift option.
+ * Shift onto one of your characters with the same name (CR 8.10.1). A card
+ * that already has Shift keeps its printed Shift as well (staff ruling,
+ * Rav_Kyle 2026-08-12, Mickey Mouse Coconut).
+ *
+ * @example "Mickey Mouse character cards in your hand, deck, and discard gain Shift 2 {I}."
+ */
+export interface GainShiftEffect {
+  type: "gain-shift";
+  /** The granted Shift cost, e.g. `{ ink: 2 }` for Shift 2 {I}. */
+  cost: { ink: number };
+  /** Zones of the controller's cards that gain Shift. */
+  zones: ("hand" | "deck" | "discard")[];
+  /** Only cards of this type. */
+  cardType?: "character";
+  /** Only cards with this name. */
+  name?: string;
+}
+
+/**
  * Grants the ability to ink cards from the discard pile
  *
  * @example "You can ink cards from your discard."
