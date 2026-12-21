@@ -30,8 +30,8 @@
 
 ### [x] v0.5.0 — 100% · 28 items · shipped 2026-12-20 ([history](CHANGELOG.internal.md))
 
-### [ ] v0.6.0 — 0%
-- [ ] **#152 Coconut: record the rulings for questions no official source answers** `chore` — 0% ([plan](.roadmap/plans/152-coconut-record-the-rulings-for-questions-no-official-source-answers.md))
+### [ ] v0.6.0 — 5%
+- [ ] **#152 Coconut: record the rulings for questions no official source answers** `chore` — 50% ([plan](.roadmap/plans/152-coconut-record-the-rulings-for-questions-no-official-source-answers.md))
 - [ ] **#153 Lorcana engine pieces for Coconut: once-per-game, lore amounts from the trigger subject, "other abilities" trigger sources** `feature` — 0% ([plan](.roadmap/plans/153-lorcana-engine-pieces-for-coconut-once-per-game-lore-amounts-from-the-trigger-subject-other-abilities-trigger-sources.md))
 - [ ] **#154 Lorcana small effects for Coconut: ability-cost reduction, {E} on drying characters, "without an ability", strength vs each opposing character, John Silver's new text** `feature` — 0% ([plan](.roadmap/plans/154-lorcana-small-effects-for-coconut-ability-cost-reduction-e-on-drying-characters-without-an-ability-strength-vs-each.md))
 - [ ] **#155 Lorcana: grant Shift to cards outside play (Mickey Coconut)** `feature` — 0% ([plan](.roadmap/plans/155-lorcana-grant-shift-to-cards-outside-play-mickey-coconut.md))
