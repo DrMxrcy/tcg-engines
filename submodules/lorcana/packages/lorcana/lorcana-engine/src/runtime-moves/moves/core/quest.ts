@@ -75,6 +75,19 @@ type QuestReadableContext =
   | QuestEnumerationReadContext
   | PlayCardExecutionContext;
 
+/**
+ * "Can quest the turn they're played" given by a static ability, the card's own
+ * or another card's (Sisu - Emboldened Warrior Coconut).
+ */
+function hasGrantedCanQuestTurnPlayed(
+  registry: Parameters<typeof getEffectsForCard>[0],
+  cardId: CardInstanceId,
+): boolean {
+  return getEffectsForCard(registry, cardId, "restriction").some(
+    (e) => e.payload.restriction === "can-quest-turn-played",
+  );
+}
+
 function validateQuestCard(
   ctx: QuestReadableContext,
   cardId: CardInstanceId,
@@ -120,7 +133,8 @@ function validateQuestCard(
           restriction: "can-quest-turn-played",
           getDefinitionByInstanceId: (instanceId) =>
             getCardDefinition(ctx, instanceId) as LorcanaCard | undefined,
-        }))
+        }) ||
+        hasGrantedCanQuestTurnPlayed(registry, cardId))
     ) {
       // Card has an ability granting quest-while-drying (e.g. RECORD TIME) — allow it
     } else {
@@ -364,7 +378,12 @@ export const quest: LorcanaMoveDefinition<"quest"> = {
             getDefinitionByInstanceId: (instanceId) =>
               getCardDefinition(ctx, instanceId) as LorcanaCard | undefined,
           });
-          if (!hasQuestWhileDrying && !hasCanQuestTurnPlayed) return false;
+          if (
+            !hasQuestWhileDrying &&
+            !hasCanQuestTurnPlayed &&
+            !hasGrantedCanQuestTurnPlayed(registry, cardId as CardInstanceId)
+          )
+            return false;
         }
         const currentTurn = ctx.framework.state.status.turn ?? 1;
         const hasTemporaryRecklessLoss = hasTemporaryLostKeyword(meta, currentTurn, "Reckless");

@@ -915,6 +915,20 @@ function queryMatchesSubject(
             return false;
           }
           break;
+        case "without-ability":
+          // "Whenever you play a character without an ability" (Winnie the Pooh Coconut).
+          if (
+            !passesFilter(
+              ctx as Parameters<typeof passesFilter>[0],
+              subjectCardId,
+              { type: filter.type },
+              candidate.controllerId,
+              { strictUnknownFilters: true },
+            )
+          ) {
+            return false;
+          }
+          break;
         case "ink-type": {
           const inkType = filter.inkType;
           const cardInkTypes = definition.inkType ?? [];

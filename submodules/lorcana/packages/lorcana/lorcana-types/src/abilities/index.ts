@@ -208,6 +208,7 @@ export type {
   CountEffect,
   ConditionalEffect,
   CostReductionEffect,
+  AbilityCostReductionEffect,
   CreateReplacementEffect,
   // Damage effects
   DealDamageEffect,
@@ -357,6 +358,8 @@ export type {
   CardTargetEnum,
   ChallengeRoleFilter,
   NamedCardFilter,
+  WithoutAbilityFilter,
+  StrengthVersusEachOpposingFilter,
   CharacterFilter,
   CharacterQueryBase,
   // Character targeting

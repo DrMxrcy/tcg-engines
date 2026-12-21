@@ -383,6 +383,16 @@ export interface NamedCardFilter {
   type: "named-card";
 }
 
+/**
+ * The card has no ability: no printed ability (keywords included) and none
+ * gained from another card.
+ *
+ * @example "Whenever you play a character without an ability" (Winnie the Pooh Coconut)
+ */
+export interface WithoutAbilityFilter {
+  type: "without-ability";
+}
+
 // Numeric comparison filters
 export type CostComparisonFilter =
   | {
@@ -459,6 +469,18 @@ export type LoreComparisonFilter =
       value: "target";
       compareWithParentsTarget: true;
     };
+
+/**
+ * Compares the character's current {S} with each opposing character in play,
+ * other than itself. "Opposing" is measured from the player whose ability uses
+ * the filter. With no opposing character the comparison holds.
+ *
+ * @example "All characters with more {S} than each opposing character" (Sisu Coconut)
+ */
+export interface StrengthVersusEachOpposingFilter {
+  type: "strength-vs-each-opposing";
+  comparison: ComparisonOperator;
+}
 
 export interface MoveCostComparisonFilter {
   type: "move-cost-comparison";
@@ -683,6 +705,8 @@ export type CardFilter =
   | ChallengedThisTurnFilter
   | PlayedThisTurnFilter
   | NamedCardFilter
+  | WithoutAbilityFilter
+  | StrengthVersusEachOpposingFilter
   | UnderParentFilter
   | AtLocationFilter
   | SameLocationAsSourceFilter
@@ -724,6 +748,8 @@ export type CharacterFilter =
   | OwnerFilter
   | ChallengedThisTurnFilter
   | NamedCardFilter
+  | WithoutAbilityFilter
+  | StrengthVersusEachOpposingFilter
   | UnderParentFilter
   | CardsUnderFilter
   | AtLocationFilter
