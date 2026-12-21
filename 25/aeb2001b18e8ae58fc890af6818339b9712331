@@ -1,0 +1,30 @@
+submodules/lorcana/packages/lorcana/lorcana-types/src/abilities/effect-types/movement-effects.ts
+  s_9c509ad8502305::t_bcc5177b017b5a 131-137
+submodules/lorcana/packages/lorcana/lorcana-engine/src/testing/trigger-subject-strength-filter.test.ts
+  s_9c509ad8502305::t_509906d27c6566 36-53
+  s_9c509ad8502305::t_ed6238d27d8959 1-35,54-96
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/put-under-effect.ts
+  s_9c509ad8502305::t_d1fda2b372e0b5 261-277
+submodules/lorcana/packages/lorcana/lorcana-engine/src/testing/put-under-trigger-subject.test.ts
+  s_9c509ad8502305::t_e61e2aec2b13c0 1-81
+submodules/lorcana/packages/lorcana/lorcana-engine/src/targeting/runtime/target-resolver.ts
+  s_9c509ad8502305::t_04646c649257b2 921-934
+submodules/lorcana/packages/lorcana/lorcana-types/src/abilities/target-types.ts
+  s_9c509ad8502305::t_51f7ed19e4f654 443-449
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "25aeb2001b18e8ae58fc890af6818339b9712331",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
