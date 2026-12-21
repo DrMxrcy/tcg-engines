@@ -195,7 +195,7 @@ export function withLorcanaMatchRules(
   }
   const coconut = input.coconut;
   if (coconut) {
-    validateCoconutRule(coconut, playerIds, owners);
+    validateCoconutRule(coconut, playerIds, owners, startingInkwell);
   }
 
   const baseSetup = config.setup;

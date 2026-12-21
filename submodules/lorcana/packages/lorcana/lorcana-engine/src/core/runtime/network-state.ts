@@ -142,8 +142,11 @@ function getNormalizationBaseline(
     defaultGame: buildDefaultGameState(runtimeConfig, staticResources, matchData.playerIds),
     zoneDefs,
     visibleZoneCards: buildVisibleZoneDefaults(zoneDefs, roleCtx),
+    // A lazily created zone has no baseline entry, like in the authoritative state.
     zoneSummaries: Object.fromEntries(
-      Object.keys(zoneDefs).map((zoneId) => [zoneId, { revision: 0, count: 0 }]),
+      Object.entries(zoneDefs)
+        .filter(([, zoneDef]) => !zoneDef.lazyInit)
+        .map(([zoneId]) => [zoneId, { revision: 0, count: 0 }]),
     ),
   };
 
@@ -279,7 +282,11 @@ function buildVisibleZoneDefaults(
   roleCtx: ViewRoleContext,
 ): Record<string, string[]> {
   if (roleCtx.role === "judge") {
-    return Object.fromEntries(Object.keys(zoneDefs).map((zoneId) => [zoneId, []]));
+    return Object.fromEntries(
+      Object.entries(zoneDefs)
+        .filter(([, zoneDef]) => !zoneDef.lazyInit)
+        .map(([zoneId]) => [zoneId, []]),
+    );
   }
 
   if (roleCtx.role !== "player" || !roleCtx.playerID) {
@@ -288,6 +295,10 @@ function buildVisibleZoneDefaults(
 
   const zoneCards: Record<string, string[]> = {};
   for (const [zoneId, zoneDef] of Object.entries(zoneDefs)) {
+    // A lazily created zone has no baseline entry, like in the authoritative state.
+    if (zoneDef.lazyInit) {
+      continue;
+    }
     if (zoneDef.visibility === "public") {
       zoneCards[zoneId] = [];
       continue;

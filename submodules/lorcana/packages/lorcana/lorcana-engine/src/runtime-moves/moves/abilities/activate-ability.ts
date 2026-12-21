@@ -37,7 +37,7 @@ import {
 } from "../../effects/triggered-abilities";
 import { emitBeChosenEvents } from "../../effects/be-chosen";
 import { recordBanishedCharacterThisTurn } from "../../state/turn-metrics";
-import { COCONUT_ZONE } from "../../state/coconut-source";
+import { getPlayerCoconutIds } from "../../state/coconut-source";
 import { getGrantedActivatedAbilities } from "../../rules/static-ability-utils";
 import { getOrBuildMoveRegistry } from "../../rules/move-registry-cache";
 import { getEffectsForCard } from "../../../rules/static-effect-registry";
@@ -93,7 +93,7 @@ function getControlledCoconuts(
   ctx: ActivatedAbilityReadableContext,
   playerId: PlayerId,
 ): readonly string[] {
-  return ctx.framework.zones.getCards({ zone: COCONUT_ZONE, playerId });
+  return getPlayerCoconutIds(ctx.framework.state, playerId);
 }
 
 function getActivatedAbilitiesForCard(

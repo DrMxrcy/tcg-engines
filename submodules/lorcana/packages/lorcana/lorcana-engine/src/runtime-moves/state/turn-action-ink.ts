@@ -1,5 +1,6 @@
 import type { CardInstanceId, DeepReadonly } from "#core";
 import type { LorcanaCardDefinition, LorcanaG } from "../../types";
+import { isCoconutZoneKey } from "./coconut-source";
 
 type AdditionalInkwellAbility = {
   type?: string;
@@ -75,7 +76,12 @@ export function getStaticAdditionalTurnActionInkAllowance({
   let allowance = 0;
 
   for (const [instanceId, indexEntry] of Object.entries(state.ctx.zones.private.cardIndex)) {
-    if (!indexEntry || indexEntry.controllerID !== playerId || !isCardInPlay(indexEntry.zoneKey)) {
+    // A Coconut's static abilities apply from outside the game (Coconut format).
+    if (
+      !indexEntry ||
+      indexEntry.controllerID !== playerId ||
+      (!isCardInPlay(indexEntry.zoneKey) && !isCoconutZoneKey(indexEntry.zoneKey))
+    ) {
       continue;
     }
 

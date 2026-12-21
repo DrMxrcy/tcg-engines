@@ -9,6 +9,7 @@
 import type { MoveExecutionContext, PlayerId } from "#core";
 import { cleanupDanglingTargetEffects } from "../effects/continuous-effects";
 import { invalidateStaticEffects } from "../rules/static-effects-invalidation";
+import { getPlayerCoconutIds } from "./coconut-source";
 
 type PlayerRemovalContext = Pick<
   MoveExecutionContext,
@@ -20,12 +21,8 @@ type PlayersInGameState = {
   readonly removedPlayers?: readonly PlayerId[];
 };
 
-/**
- * Zones whose cards leave the game with their owner (CR 9.2.3). `command` holds
- * the player's Coconut, whose abilities end when the player leaves (Coconut
- * ruling Q2).
- */
-const REMOVED_PLAYER_ZONES = ["play", "inkwell", "hand", "discard", "deck", "command"] as const;
+/** Zones whose cards leave the game with their owner (CR 9.2.3). */
+const REMOVED_PLAYER_ZONES = ["play", "inkwell", "hand", "discard", "deck"] as const;
 
 /** True when the player has left the game (CR 9.2.3). */
 export function isPlayerRemovedFromGame(
@@ -80,6 +77,11 @@ export function removePlayerFromGame(ctx: PlayerRemovalContext, playerId: Player
     if (cards.length > 0) {
       ctx.framework.zones.moveCards(cards, { zone: "limbo", playerId });
     }
+  }
+  // The player's Coconut leaves with them, which ends its abilities (Coconut ruling Q2).
+  const coconuts = [...getPlayerCoconutIds(ctx.framework.state, playerId)];
+  if (coconuts.length > 0) {
+    ctx.framework.zones.moveCards(coconuts, { zone: "limbo", playerId });
   }
 
   const triggered = G.triggeredAbilities;

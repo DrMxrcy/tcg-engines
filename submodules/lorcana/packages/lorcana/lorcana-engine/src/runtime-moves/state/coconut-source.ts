@@ -26,7 +26,7 @@
 
 import type { Draft } from "mutative";
 import type { MatchState, PlayerId } from "#core";
-import type { LorcanaCoconutRule } from "../../types";
+import type { LorcanaCoconutRule, LorcanaStartingInkwellRule } from "../../types";
 
 /** Zone holding each player's Coconut (owner-scoped: `command:<playerId>`). */
 export const COCONUT_ZONE = "command" as const;
@@ -34,6 +34,24 @@ export const COCONUT_ZONE = "command" as const;
 /** Whether a zone key (`command` or `command:<playerId>`) is the Coconut zone. */
 export function isCoconutZoneKey(zoneKey: string | undefined): boolean {
   return zoneKey === COCONUT_ZONE || (zoneKey?.startsWith(`${COCONUT_ZONE}:`) ?? false);
+}
+
+/**
+ * The player's Coconut card ids, read straight from zone state. Empty without
+ * a Coconut. Reads no zone registry, so it never scans the card index for a
+ * zone that was never created and works with configs that have no `command` zone.
+ */
+export function getPlayerCoconutIds(
+  state:
+    | {
+        readonly _zonesPrivate?: {
+          readonly zoneCards?: Readonly<Record<string, readonly string[]>>;
+        };
+      }
+    | undefined,
+  playerId: string,
+): readonly string[] {
+  return state?._zonesPrivate?.zoneCards?.[`${COCONUT_ZONE}:${playerId}`] ?? [];
 }
 
 /** Card instances in a Coconut zone, in card-index order. Empty in a match without Coconuts. */
@@ -55,16 +73,32 @@ export function validateCoconutRule(
   rule: LorcanaCoconutRule,
   playerIds: readonly string[],
   owners: Readonly<Record<string, readonly string[]>>,
+  startingInkwell?: LorcanaStartingInkwellRule,
 ): void {
   if (!rule || typeof rule !== "object" || !rule.cardIds || typeof rule.cardIds !== "object") {
     throw new Error("matchRules.coconut.cardIds must map player ids to card ids");
   }
+  const inkwellCardIds = new Set(
+    startingInkwell?.source === "card-ids"
+      ? Object.values(startingInkwell.cardIds ?? {}).flat()
+      : [],
+  );
+  const seen = new Set<string>();
   for (const [playerId, cardId] of Object.entries(rule.cardIds)) {
     if (!playerIds.includes(playerId)) {
       throw new Error(`matchRules.coconut.cardIds names unknown player ${playerId}`);
     }
     if (typeof cardId !== "string" || !(owners[playerId] ?? []).includes(cardId)) {
       throw new Error(`matchRules.coconut.cardIds: ${String(cardId)} is not a card of ${playerId}`);
+    }
+    if (seen.has(cardId)) {
+      throw new Error(`matchRules.coconut.cardIds lists ${cardId} twice`);
+    }
+    seen.add(cardId);
+    if (inkwellCardIds.has(cardId)) {
+      throw new Error(
+        `matchRules.coconut.cardIds: ${cardId} is also in matchRules.startingInkwell.cardIds`,
+      );
     }
   }
 }
@@ -103,7 +137,7 @@ export function placeCoconuts(
     const commandKey = `${COCONUT_ZONE}:${playerId}`;
     const deck = draft.ctx.zones.private.zoneCards[deckKey] ?? [];
     if (!deck.includes(cardId)) {
-      continue;
+      throw new Error(`matchRules.coconut.cardIds: ${cardId} is not in the deck of ${playerId}`);
     }
 
     draft.ctx.zones.private.zoneCards[deckKey] = deck.filter((id) => id !== cardId);

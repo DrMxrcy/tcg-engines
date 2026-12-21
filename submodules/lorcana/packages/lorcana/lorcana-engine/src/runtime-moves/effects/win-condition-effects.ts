@@ -21,6 +21,7 @@ import type { LorcanaCard } from "@tcg/lorcana-types";
 import type { LorcanaG, LorcanaMatchState } from "../../types";
 import { DEFAULT_LORE_TO_WIN } from "../state/game-state-check";
 import { getBaseLoreToWin } from "../state/match-rules";
+import { isCoconutZoneKey } from "../state/coconut-source";
 
 type WinConditionCtx = {
   G: Draft<LorcanaG>;
@@ -58,8 +59,9 @@ export function recomputeLoreToWin(ctx: WinConditionCtx): void {
     if (!entry) continue;
 
     const zoneKey = entry.zoneKey ?? "";
-    // Only consider cards in a play zone (e.g. "play:player_one")
-    if (zoneKey !== "play" && !zoneKey.startsWith("play:")) continue;
+    // Only consider cards in a play zone (e.g. "play:player_one") and Coconuts,
+    // whose abilities apply from outside the game (Coconut format).
+    if (zoneKey !== "play" && !zoneKey.startsWith("play:") && !isCoconutZoneKey(zoneKey)) continue;
 
     const controllerId = (entry.controllerID ?? entry.ownerID) as PlayerId | undefined;
     if (!controllerId) continue;

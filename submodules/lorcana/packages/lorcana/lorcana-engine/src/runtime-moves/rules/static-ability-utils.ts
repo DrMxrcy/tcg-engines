@@ -304,6 +304,11 @@ export function isCardInPlay(state: StaticAbilityState, cardId: CardInstanceId):
   return zoneKey !== undefined && (zoneKey === "play" || zoneKey.startsWith("play:"));
 }
 
+/** A card whose static abilities apply: in play, or a Coconut (Coconut format). */
+function isStaticAbilitySource(state: StaticAbilityState, cardId: CardInstanceId): boolean {
+  return isCardInPlay(state, cardId) || isCoconutZoneKey(getCardZoneKey(state, cardId));
+}
+
 function restrictionMatches(
   effectRestriction: string | undefined,
   queriedRestriction: string,
@@ -750,6 +755,7 @@ import {
   type ConditionEvaluationContext,
 } from "../../rules/condition-evaluator";
 import { buildConditionContextFromMatchState } from "../../rules/condition-context";
+import { isCoconutZoneKey } from "../state/coconut-source";
 
 export function evaluateStaticCondition(args: {
   condition: Condition | undefined;
@@ -1015,7 +1021,7 @@ function isAbilitySuppressed(args: {
   for (const suppressorId of Object.keys(
     state._zonesPrivate?.cardIndex ?? {},
   ) as CardInstanceId[]) {
-    if (!isCardInPlay(state, suppressorId)) {
+    if (!isStaticAbilitySource(state, suppressorId)) {
       continue;
     }
 
@@ -1117,7 +1123,7 @@ export function hasStaticChallengerFilteredRestriction(args: {
       : 0;
 
   for (const sourceId of Object.keys(state._zonesPrivate?.cardIndex ?? {}) as CardInstanceId[]) {
-    if (!isCardInPlay(state, sourceId)) {
+    if (!isStaticAbilitySource(state, sourceId)) {
       continue;
     }
 
