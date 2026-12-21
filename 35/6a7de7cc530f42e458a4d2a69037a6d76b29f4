@@ -1,0 +1,83 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/moves/abilities/activate-ability.ts
+  s_9c509ad8502305::t_5b700a9150851e 994-997
+  s_9c509ad8502305::t_b5be14798c15f4 91-98
+  s_9c509ad8502305::t_eef6611f89eac0 40
+  s_9c509ad8502305::t_a1088d9014ed7f 1019-1026
+submodules/lorcana/packages/lorcana/lorcana-engine/src/core/runtime/match-runtime.types.ts
+  s_9c509ad8502305::t_e8a7f805f557b3 400-405
+submodules/lorcana/packages/lorcana/lorcana-engine/src/lorcana-engine-base.ts
+  s_9c509ad8502305::t_fde670c892a8e1 5350-5351
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-game/definition.ts
+  s_9c509ad8502305::t_9f4106452bb21f 36
+  s_9c509ad8502305::t_5b7276cc849b3d 196-199,206,210-217
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-game/project-board.ts
+  s_9c509ad8502305::t_a8bdc9274ec047 816-827
+  s_9c509ad8502305::t_20c815fe5225b0 708
+  s_9c509ad8502305::t_5d951cc4573523 965
+submodules/lorcana/packages/lorcana/lorcana-engine/src/testing/lorcana-multiplayer-test-engine-helpers.ts
+  s_9c509ad8502305::t_26f8dd7f7b7f58 139-141
+  s_9c509ad8502305::t_a9fabce4b97d18 20
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/state/coconut-source.ts
+  s_9c509ad8502305::t_90725bbc0cbf6d 1-122
+submodules/lorcana/packages/lorcana/lorcana-engine/src/triggered-abilities/index.ts
+  s_9c509ad8502305::t_f8e442fc2070f2 55
+  s_9c509ad8502305::t_b4ba699d3b3088 1926-1927
+  s_9c509ad8502305::t_111f987cbee8c6 100
+  s_9c509ad8502305::t_d0ee51c914150a 655
+  s_9c509ad8502305::t_e41d533560295d 470-472
+  s_9c509ad8502305::t_fc61c6fc320ffd 549-550
+  s_9c509ad8502305::t_8a1835926dc1ba 576
+  s_9c509ad8502305::t_3b7d2f5c671635 1906,1908,1910
+submodules/lorcana/packages/lorcana/lorcana-engine/src/core/runtime/types.ts
+  s_9c509ad8502305::t_56b5a1df96051f 122-123
+submodules/lorcana/packages/lorcana/lorcana-engine/src/types/index.ts
+  s_9c509ad8502305::t_f450c8622113cb 117
+submodules/lorcana/packages/lorcana/lorcana-engine/src/core/runtime/zone-registry.ts
+  s_9c509ad8502305::t_4f9b14a70e16d5 42-45
+submodules/lorcana/packages/lorcana/lorcana-engine/src/types/match-rules.ts
+  s_9c509ad8502305::t_146aa63a24b3c9 32-42
+  s_9c509ad8502305::t_2e10ccfb5939ca 63-64
+  s_9c509ad8502305::t_a3891c8ad73294 31
+submodules/lorcana/packages/lorcana/lorcana-engine/src/testing/index.ts
+  s_9c509ad8502305::t_6835d48a09d1bb 110-111
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/state/player-removal.ts
+  s_9c509ad8502305::t_c51c85c2a66171 23-28
+submodules/lorcana/packages/lorcana/lorcana-engine/src/core/engine/projection.ts
+  s_9c509ad8502305::t_7b554a4721bafc 228-229
+  s_9c509ad8502305::t_9550ec0f7bf256 33
+submodules/lorcana/packages/lorcana/lorcana-engine/src/zones/runtime-zone-config.ts
+  s_9c509ad8502305::t_96886cb2598d83 102-118
+  s_9c509ad8502305::t_1558a4fbcae3f4 126
+  s_9c509ad8502305::t_34689dbb87b272 13
+submodules/lorcana/packages/lorcana/lorcana-engine/src/rules/static-effect-registry.ts
+  s_9c509ad8502305::t_f8aa068f6f09a7 247-251,263,324,578,739,813,1018,1138,1394,1453
+  s_9c509ad8502305::t_683ece9cfce476 42
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/planner.ts
+  s_9c509ad8502305::t_df93d4fde8554d 182,196-198
+  s_9c509ad8502305::t_53cb3fdebadfc3 2791-2792
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/state/coconut-source.test.ts
+  s_9c509ad8502305::t_e4e19294785b54 129,133-134,136,165,196,206,213,217-218,221,224,230-231,242,255,264,280,290,299-300,306,315-316,331,346,361-362
+  s_9c509ad8502305::t_c3b8fc5ecf584e 23
+  s_9c509ad8502305::t_06784308f75fd6 334,338-342
+  s_9c509ad8502305::t_3eb460da3f5d18 1-22,24-128,130-132,135,137-164,166-195,197-205,207-212,214-216,219-220,222-223,225-229,232-241,243-254,256-263,265-279,281-289,291-298,301-305,307-314,317-330,332-333,335-337,343-345,347-360,363-380
+  s_9c509ad8502305::t_fd042c264a6760 381-383
+submodules/lorcana/packages/lorcana/lorcana-engine/src/types/projected-board.ts
+  s_9c509ad8502305::t_ed297722fafa78 63-70
+  s_9c509ad8502305::t_faae86b4a1215e 110-114
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "356a7de7cc530f42e458a4d2a69037a6d76b29f4",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
