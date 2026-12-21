@@ -1,0 +1,25 @@
+.roadmap/config.json
+  s_7c89db7029ab1c::t_a49db1128e5bd7 1847
+.roadmap/plans/152-coconut-record-the-rulings-for-questions-no-official-source-answers.md
+  s_7c89db7029ab1c::t_2d28815af8e978 6,25,31-32
+CHANGELOG.internal.md
+  s_7c89db7029ab1c::t_da95bfcb1083f4 36
+ROADMAP.md
+  s_7c89db7029ab1c::t_75e0c6e3240265 33-34
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "97239129abe67e93faf0a3a25a2ae7ee91fdc785",
+  "prompts": {},
+  "sessions": {
+    "s_7c89db7029ab1c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3216e3cc-5525-4665-abfc-4d9a4adc0db2",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
