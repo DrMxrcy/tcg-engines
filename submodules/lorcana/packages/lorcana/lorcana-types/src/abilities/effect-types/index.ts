@@ -91,6 +91,7 @@ export type {
 
 // Modifier effects
 export type {
+  AbilityCostReductionEffect,
   CostIncreaseEffect,
   CostReductionEffect,
   DamageSourceStatOverrideEffect,

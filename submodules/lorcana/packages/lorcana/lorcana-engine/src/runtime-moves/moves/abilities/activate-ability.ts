@@ -39,6 +39,7 @@ import { emitBeChosenEvents } from "../../effects/be-chosen";
 import { recordBanishedCharacterThisTurn } from "../../state/turn-metrics";
 import { getGrantedActivatedAbilities } from "../../rules/static-ability-utils";
 import { getOrBuildMoveRegistry } from "../../rules/move-registry-cache";
+import { getEffectsForCard } from "../../../rules/static-effect-registry";
 import { evaluateCondition } from "../../../rules/condition-evaluator";
 import { buildConditionContext } from "../../../rules/condition-context";
 import { getEffectiveStrength } from "../../../rules/derived-state";
@@ -806,6 +807,20 @@ function validateDiscardCardCostSelections(
   return { valid: true };
 }
 
+/**
+ * "You may use the {E} abilities of your characters the turn they're played"
+ * (Dumbo - Ninth Wonder of the Universe Coconut): only the {E} of the
+ * character's own ability, never other exert costs.
+ */
+function canUseExertAbilitiesWhileDrying(
+  ctx: ActivatedAbilityReadableContext,
+  cardId: CardInstanceId,
+): boolean {
+  return getEffectsForCard(getOrBuildMoveRegistry(ctx), cardId, "restriction").some(
+    (e) => e.payload.restriction === "can-use-exert-abilities-turn-played",
+  );
+}
+
 function buildExertCostCards(
   ctx: ActivatedAbilityReadableContext,
   sourceCardId: CardInstanceId,
@@ -828,6 +843,10 @@ function buildExertCostCards(
       cardId: sourceCardId,
       cardType: sourceCardDef.cardType,
       subject: "Source card",
+      ...(sourceCardDef.cardType === "character" &&
+      canUseExertAbilitiesWhileDrying(ctx, sourceCardId)
+        ? { allowDrying: true }
+        : {}),
     });
   }
 

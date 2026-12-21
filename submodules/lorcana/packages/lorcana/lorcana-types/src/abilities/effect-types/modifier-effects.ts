@@ -166,7 +166,8 @@ export interface RestrictionEffect {
     | "doesnt-ready" // Character doesn't ready (alias for cant-ready)
     | "ready-only-one-character" // Can't ready more than 1 character at start of turn
     | "challenge-limit" // Limits the number of challenges per turn (e.g. only one character can challenge)
-    | "can-quest-turn-played"; // Character may quest the turn it is played (questing equivalent of Rush)
+    | "can-quest-turn-played" // Character may quest the turn it is played (questing equivalent of Rush)
+    | "can-use-exert-abilities-turn-played"; // Character may pay the {E} cost of its own abilities while drying (Dumbo - Ninth Wonder of the Universe Coconut)
   /**
    * For "challenge-limit" restrictions: the maximum number of challenges allowed per turn.
    * When omitted, defaults to 1.
@@ -283,11 +284,28 @@ export interface CostReductionEffect {
   /** When set, the reduction only applies to cards with this exact name */
   cardName?: string;
   /**
+   * When set, the reduction only applies to cards with this printed keyword
+   * (e.g. "Boost": "to play characters or locations with Boost").
+   */
+  keyword?: string;
+  /**
    * Resolve the restricted card name dynamically from the resolution snapshot.
    * - "chosen-card": the name of the first selected target (e.g. Merlin's Wand
    *   reveals same-name hand cards and discounts the next play of that name).
    */
   cardNameFrom?: "chosen-card";
+}
+
+/**
+ * Reduce the ink cost of the controller's activated keyword abilities.
+ *
+ * @example "You pay 1 {I} less to use Boost abilities." (Donald Duck Coconut)
+ */
+export interface AbilityCostReductionEffect {
+  type: "ability-cost-reduction";
+  amount: number;
+  /** The keyword whose ability gets cheaper. */
+  keyword: "Boost";
 }
 
 /**

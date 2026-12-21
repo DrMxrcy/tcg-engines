@@ -828,6 +828,8 @@ export interface ExertCostCard {
   subject?: string;
   exhaustedErrorCode?: string;
   dryingErrorCode?: string;
+  /** The card may pay this {E} cost while drying (Dumbo - Ninth Wonder of the Universe Coconut). */
+  allowDrying?: boolean;
 }
 
 export interface BasicCost {
@@ -925,6 +927,9 @@ function validateExertCardCost(
   }
 
   if (validation.errorCode === "CARD_DRYING") {
+    if (exertCard.allowDrying === true) {
+      return { valid: true };
+    }
     return createBasicCostFailure(
       `${subject} is drying`,
       exertCard.dryingErrorCode ?? validation.errorCode,

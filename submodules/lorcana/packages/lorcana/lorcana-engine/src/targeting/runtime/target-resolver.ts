@@ -707,6 +707,52 @@ export function passesFilter(
       return (ctx.G?.turnMetadata?.cardsPlayedThisTurn ?? []).includes(cardId);
     }
 
+    case "without-ability": {
+      // Keywords are abilities; so are abilities gained from another card.
+      if (!cardDefinition || (cardDefinition.abilities ?? []).length > 0) {
+        return false;
+      }
+      const filterReg = getFilterRegistry();
+      return !(
+        filterReg &&
+        getEffectsForCard(filterReg, cardId).some(
+          (e) =>
+            e.kind === "gain-keyword" ||
+            e.kind === "grant-ability" ||
+            e.kind === "grant-abilities-while-here",
+        )
+      );
+    }
+
+    case "strength-vs-each-opposing": {
+      // "Opposing" is measured from the player using the filter (CR 1.3.5.2); the
+      // character is never compared with itself.
+      const operator = normalizeFilterOperator(filter);
+      const strengthOf = (id: CardInstanceId): number =>
+        disableFilterRegistry && getStrengthByInstanceId
+          ? getStrengthByInstanceId(id)
+          : getEffectiveStrength(
+              ctx.cards.getDefinition(id) as any,
+              getDerivedState(ctx),
+              id,
+              (innerId) => ctx.cards.getDefinition(innerId) as any,
+              disableFilterRegistry ? undefined : getFilterRegistry(),
+            );
+      const strength = strengthOf(cardId);
+      return resolvePlayersInGame(ctx)
+        .filter((playerId) => playerId !== controllerId)
+        .every((playerId) =>
+          ctx.framework.zones
+            .getCards({ zone: "play", playerId })
+            .every(
+              (otherId) =>
+                otherId === cardId ||
+                getCardDefinition(ctx, otherId as CardInstanceId)?.cardType !== "character" ||
+                compareOperator(strength, operator, strengthOf(otherId as CardInstanceId)),
+            ),
+        );
+    }
+
     case "challenged-this-turn": {
       const challengedCharacters = ctx.G?.turnMetadata?.challengedCharactersThisTurn ?? [];
       return challengedCharacters.includes(cardId);

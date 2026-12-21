@@ -2830,7 +2830,8 @@ function enumerateQuestCandidates(args: {
       const keywords = projected.keywords ?? [];
       const allowed =
         keywords.includes("QuestWhileDrying") ||
-        definitionHasSelfStaticCanQuestTurnPlayed(adapter.getDefinitionByInstanceId(cardId));
+        definitionHasSelfStaticCanQuestTurnPlayed(adapter.getDefinitionByInstanceId(cardId)) ||
+        hasGrantedCanQuestTurnPlayed(adapter, cardId);
       if (!allowed) {
         continue;
       }
@@ -2840,6 +2841,21 @@ function enumerateQuestCandidates(args: {
       cardId,
     });
   }
+}
+
+/** "Can quest the turn they're played" given by another card (Sisu - Emboldened Warrior Coconut). */
+function hasGrantedCanQuestTurnPlayed(
+  adapter: AutomatedActionPlannerAdapter,
+  cardId: CardInstanceId,
+): boolean {
+  const registry = getOrBuildCommittedStateRegistry({
+    state: adapter.state as LorcanaMatchState,
+    definitionsKey: adapter,
+    getDefinitionByInstanceId: (id) => adapter.getDefinitionByInstanceId(id),
+  });
+  return getEffectsForCard(registry, cardId, "restriction").some(
+    (e) => e.payload.restriction === "can-quest-turn-played",
+  );
 }
 
 function definitionHasSelfStaticCanQuestTurnPlayed(

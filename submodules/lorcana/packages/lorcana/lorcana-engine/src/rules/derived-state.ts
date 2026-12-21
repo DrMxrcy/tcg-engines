@@ -2,7 +2,11 @@ import type { CardInstanceId, DeepReadonly, PlayerId, FrameworkStateSnapshot } f
 import { createPlayerId } from "#core";
 import type { ModifyStatEffect, StatFloorEffect } from "@tcg/lorcana-types";
 import type { MaterializedStaticEffect, StaticEffectRegistry } from "./static-effect-registry";
-import { cardHasName, getKeywordValue as getBaseKeywordValue } from "../card-utils";
+import {
+  cardHasName,
+  getKeywordValue as getBaseKeywordValue,
+  hasKeyword as hasPrintedKeyword,
+} from "../card-utils";
 export { cardHasName };
 import type { PlayCardExecutionContext } from "../runtime-moves/resolution/action-effects/types";
 import { getActiveStatModifierTotal } from "../runtime-moves/effects/continuous-effects";
@@ -962,6 +966,7 @@ function getStaticCostReductionAmount(args: {
       cardName?: string;
       playMethod?: string;
       target?: unknown;
+      keyword?: string;
     };
     const effectPlayMethod = payload.playMethod;
     // "either" on the cost-reduction effect itself is a wildcard that matches both shift and standard.
@@ -986,6 +991,7 @@ function getStaticCostReductionAmount(args: {
     )
       continue;
     if (payload.cardName && !matchesCostReductionName(definition, payload.cardName)) continue;
+    if (payload.keyword && !hasPrintedKeyword(definition, payload.keyword)) continue;
     if (
       payload.target !== undefined &&
       !isPlayerTarget(payload.target) &&

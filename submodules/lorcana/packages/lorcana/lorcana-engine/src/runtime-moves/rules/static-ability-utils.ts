@@ -1671,6 +1671,30 @@ export function getStaticPropertyModifierTotal(args: {
     .reduce((sum, e) => sum + (e.payload.value as number), 0);
 }
 
+/**
+ * Total ink discount the controller of `cardId` gets on its keyword abilities
+ * (e.g. "You pay 1 {I} less to use Boost abilities", Donald Duck Coconut).
+ */
+function getAbilityCostReduction(args: {
+  state: StaticAbilityState;
+  cardId: CardInstanceId;
+  registry: StaticEffectRegistry;
+  keyword: string;
+}): number {
+  const controllerId = args.state._zonesPrivate?.cardIndex?.[args.cardId]?.controllerID as
+    | PlayerId
+    | undefined;
+  if (!controllerId) return 0;
+  return registryEffectsForPlayer(args.registry, controllerId, "ability-cost-reduction")
+    .filter((e) => e.payload.keyword === args.keyword)
+    .reduce((sum, e) => {
+      const amount = e.payload.amount;
+      return (
+        sum + (typeof amount === "number" && Number.isFinite(amount) ? Math.max(0, amount) : 0)
+      );
+    }, 0);
+}
+
 export function getGrantedActivatedAbilities(args: {
   state: StaticAbilityState;
   cardId: CardInstanceId;
@@ -1693,6 +1717,10 @@ export function getGrantedActivatedAbilities(args: {
       typeof ability.value === "number" &&
       Number.isFinite(ability.value)
     ) {
+      const boostCost = Math.max(
+        0,
+        ability.value - getAbilityCostReduction({ state, cardId, registry, keyword: "Boost" }),
+      );
       granted.push({
         ability: {
           id: ability.id ?? `${cardId}-boost`,
@@ -1700,7 +1728,7 @@ export function getGrantedActivatedAbilities(args: {
           type: "activated",
           text: ability.text ?? `Boost ${ability.value} {I}`,
           usesPerTurn: 1,
-          cost: { ink: ability.value },
+          cost: { ink: boostCost },
           effect: { type: "put-under", source: "top-of-deck", under: "self", faceup: false },
         },
         sourceId: cardId,

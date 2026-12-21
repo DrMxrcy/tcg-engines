@@ -55,6 +55,7 @@ export type MaterializedEffectKind =
   | "grant-abilities-while-here"
   | "restriction"
   | "cost-reduction"
+  | "ability-cost-reduction"
   | "cost-increase"
   | "property-modification";
 
@@ -1296,6 +1297,12 @@ export function buildStaticEffectRegistry(
                   targetCardId: targetId,
                   controllerId,
                   getDefinitionByInstanceId: getDefinitionWithGrantedClassifications,
+                  // Current {S} for "more {S} than each opposing character" (Sisu
+                  // Coconut). Scoped to this restriction so the strength filters of
+                  // other restrictions keep their reading.
+                  ...(restriction === "can-quest-turn-played"
+                    ? { getCardStrengthByInstanceId: getRegistryStrength }
+                    : {}),
                 }) &&
                 !matchesLegacyStaticTarget({
                   state: flatState,
@@ -1366,6 +1373,7 @@ export function buildStaticEffectRegistry(
           name?: unknown;
           playMethod?: "shift" | "standard" | "either";
           target?: unknown;
+          keyword?: unknown;
         };
 
         addToPlayer(byPlayer, controllerId, {
@@ -1382,7 +1390,24 @@ export function buildStaticEffectRegistry(
             cardName: costEffect.cardName ?? costEffect.name,
             playMethod: costEffect.playMethod,
             target: costEffect.target,
+            ...(costEffect.keyword !== undefined ? { keyword: costEffect.keyword } : {}),
           },
+        });
+        continue;
+      }
+
+      // ----- ability-cost-reduction -----
+      if (effectType === "ability-cost-reduction") {
+        if (!controllerId) continue;
+        const activeSourceZones = (ability.sourceZones ?? ["play"]) as string[];
+        if (!activeSourceZones.includes("play")) continue;
+        addToPlayer(byPlayer, controllerId, {
+          sourceId,
+          sourceControllerId: controllerId,
+          abilityIndex: abilityIdx,
+          abilityName: ability.name,
+          kind: "ability-cost-reduction",
+          payload: { amount: effect.amount, keyword: effect.keyword },
         });
         continue;
       }
