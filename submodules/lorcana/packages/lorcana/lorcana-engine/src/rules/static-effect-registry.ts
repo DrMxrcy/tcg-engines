@@ -1404,6 +1404,7 @@ export function buildStaticEffectRegistry(
           playMethod?: "shift" | "standard" | "either";
           target?: unknown;
           keyword?: unknown;
+          minCost?: unknown;
         };
 
         addToPlayer(byPlayer, controllerId, {
@@ -1421,6 +1422,7 @@ export function buildStaticEffectRegistry(
             playMethod: costEffect.playMethod,
             target: costEffect.target,
             ...(costEffect.keyword !== undefined ? { keyword: costEffect.keyword } : {}),
+            ...(costEffect.minCost !== undefined ? { minCost: costEffect.minCost } : {}),
           },
         });
         continue;

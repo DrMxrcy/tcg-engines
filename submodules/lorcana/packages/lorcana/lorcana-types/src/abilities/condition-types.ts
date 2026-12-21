@@ -1027,6 +1027,12 @@ export interface TurnMetricCondition {
    * was banished this turn …").
    */
   name?: string;
+  /**
+   * Optional printed-cost floor. When set, the `played-actions` metric only
+   * counts actions whose printed cost is this value or more ("the first action
+   * with cost 4 or more you play", Maui - Half-Shark Coconut).
+   */
+  minCost?: number;
   comparison?: ConditionComparison;
   excludeSource?: boolean;
 }
