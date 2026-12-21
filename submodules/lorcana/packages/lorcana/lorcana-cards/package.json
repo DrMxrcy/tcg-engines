@@ -97,6 +97,10 @@
     "./cards/promo": {
       "types": "./src/cards/promo/index.ts",
       "default": "./src/cards/promo/index.ts"
+    },
+    "./cards/coconut": {
+      "types": "./src/cards/coconut/index.ts",
+      "default": "./src/cards/coconut/index.ts"
     }
   },
   "scripts": {
