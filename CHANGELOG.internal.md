@@ -21,16 +21,16 @@ _Full work log — every item, including internal/dev work. The curated public c
 ## v0.6.0 — (in progress)
 
 ### ✨ New
-- (pending) Lorcana engine pieces for Coconut: once-per-game, lore amounts from the trigger subject, "other abilities" trigger sources
-- (pending) Lorcana small effects for Coconut: ability-cost reduction, {E} on drying characters, "without an ability", strength vs each opposing character, John Silver's new text
-- (pending) Lorcana: grant Shift to cards outside play (Mickey Coconut)
-- (pending) Lorcana: Coconut source per player (outside the game, untargetable, never "in play", removed when its player leaves)
+- Lorcana engine pieces for Coconut: once-per-game, lore amounts from the trigger subject, "other abilities" trigger sources
+- Lorcana small effects for Coconut: ability-cost reduction, {E} on drying characters, "without an ability", strength vs each opposing character, John Silver's new text
+- Lorcana: grant Shift to cards outside play (Mickey Coconut)
+- Lorcana: Coconut source per player (outside the game, untargetable, never "in play", removed when its player leaves)
 - (pending) Coconut card data: all 31 Coconuts at their current version, with a test each and an update checklist
-- (pending) Coconut deck validation: 60+ cards, 4 of the linked card, otherwise singleton, up to 3 inks including the Coconut, Bend to My Will banned
+- Coconut deck validation: 60+ cards, 4 of the linked card, otherwise singleton, up to 3 inks including the Coconut, Bend to My Will banned
 - (pending) Coconut preset (25 lore) and a 4-player Coconut bot gate
 
 ### 🐛 Fixed
-- (pending) Lorcana: concede is refused during the setup stages (choose first player, mulligan), although CR 2.3.3.4 allows conceding at any point including Setup
+- Lorcana: concede is refused during the setup stages (choose first player, mulligan), although CR 2.3.3.4 allows conceding at any point including Setup
 
 ### ⚡ Improved
 - Coconut: record the rulings for questions no official source answers
