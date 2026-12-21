@@ -1,0 +1,37 @@
+.roadmap/plans/152-coconut-record-the-rulings-for-questions-no-official-source-answers.md
+  s_9c509ad8502305::t_7d5bd152603a1b 41
+  s_9c509ad8502305::t_9918016c316205 44
+  s_9c509ad8502305::t_9c1c32902ca83d 40
+  s_9c509ad8502305::t_97e2e611168fdb 46-47
+  s_9c509ad8502305::t_b93ab50a36585d 38
+  s_9c509ad8502305::t_703fffc0c9700d 39
+  s_7c89db7029ab1c::t_fcb6fde1765f9b 6,28-29,42-43,45,48-53
+.roadmap/config.json
+  s_7c89db7029ab1c::t_5772d3b8543d01 1847
+ROADMAP.md
+  s_7c89db7029ab1c::t_44f78b6f218523 33-34
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b341b81280fbe82af9543082292f9185fab4b3cc",
+  "prompts": {},
+  "sessions": {
+    "s_7c89db7029ab1c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3216e3cc-5525-4665-abfc-4d9a4adc0db2",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    },
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
