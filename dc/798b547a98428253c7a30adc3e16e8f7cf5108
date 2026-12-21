@@ -1,0 +1,26 @@
+submodules/lorcana/packages/lorcana/lorcana-types/src/decks/validate-deck.ts
+  s_9c509ad8502305::t_0c8b880c9b21a6 839
+  s_9c509ad8502305::t_0e027dd3a26c5a 477-489,652
+  s_9c509ad8502305::t_ef5c37e6f5c068 696-838
+submodules/lorcana/packages/lorcana/lorcana-types/src/decks/validate-coconut-deck.test.ts
+  s_9c509ad8502305::t_515c7d13e5f0fb 132-135
+  s_9c509ad8502305::t_226776102506de 258
+  s_9c509ad8502305::t_15de8cb93fdd11 197
+  s_9c509ad8502305::t_21f69da0a09ceb 1-131,136-196,198-257
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "dc798b547a98428253c7a30adc3e16e8f7cf5108",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
