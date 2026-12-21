@@ -1,0 +1,44 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/coconut/coconut-card.test.ts
+  s_9c509ad8502305::t_2c0ad6f42a3dec 1-99
+  s_9c509ad8502305::t_9ca09974fdb16f 100-106
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/coconut/001-scar-finally-king.ts
+  s_9c509ad8502305::t_243deb0ea5da37 1-40
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/coconut/002-ariel-spectacular-singer.test.ts
+  s_9c509ad8502305::t_3a994a0f332c0c 1-82
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/coconut/002-ariel-spectacular-singer.ts
+  s_9c509ad8502305::t_0acca252b54365 1-32
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/coconut/types.ts
+  s_9c509ad8502305::t_f224f1670638d6 1-50
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/coconut/index.ts
+  s_9c509ad8502305::t_d0aa06d9747185 1-24
+  s_9c509ad8502305::t_c48ed212ac9425 25-33
+submodules/lorcana/packages/lorcana/lorcana-cards/package.json
+  s_9c509ad8502305::t_4d0837d5ea60ff 100-103
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/coconut/001-scar-finally-king.test.ts
+  s_9c509ad8502305::t_7eeec6f10ce07a 1-71
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/coconut/README.md
+  s_9c509ad8502305::t_12e66f7d24e7a4 1-48
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/coconut/coconut-card.ts
+  s_9c509ad8502305::t_b3ee45d2fb45d9 1-108
+  s_9c509ad8502305::t_9b73dc7959f5fb 109
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/coconut/018-dumbo-ninth-wonder-of-the-universe.ts
+  s_9c509ad8502305::t_0eb46995dcb278 1-28
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/coconut/018-dumbo-ninth-wonder-of-the-universe.test.ts
+  s_9c509ad8502305::t_e6b0298fb55683 1-62
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f59df55d2d290e5d715401e34a4ff0abfcd56a6c",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
