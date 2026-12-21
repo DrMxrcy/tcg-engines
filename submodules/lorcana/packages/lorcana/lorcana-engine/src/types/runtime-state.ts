@@ -681,6 +681,14 @@ export interface LorcanaG {
    */
   removedPlayers?: PlayerId[];
 
+  /**
+   * "Once per game" activated abilities already used (CR 6.1.13.2), per player,
+   * keyed by `<source card id>:<ability id>`, with the turn of the use. Never
+   * reset during the game; each copy of an ability has its own key. Absent until
+   * the first such use, so games without these abilities never have it.
+   */
+  oncePerGameAbilityUses?: Record<PlayerId, Record<string, number>>;
+
   /** Completed turns per player (persistent across turns) */
   turnsCompletedByPlayer: Record<PlayerId, number>;
 
