@@ -76,8 +76,8 @@ describe("lorcanaCreateServerEngine pod preset", () => {
       "3 to 4 seats, got 2",
     );
     await expect(
-      lorcanaCreateServerEngine(podInput(SEATS, { preset: "coconut" as "pod" })),
-    ).rejects.toThrow('unknown match preset "coconut"');
+      lorcanaCreateServerEngine(podInput(SEATS, { preset: "draft" as "pod" })),
+    ).rejects.toThrow('unknown match preset "draft"');
     await expect(
       lorcanaCreateServerEngine(podInput(SEATS, { matchRules: { loreToWin: 15 } })),
     ).rejects.toThrow("omit matchRules");

@@ -2,8 +2,11 @@ import {
   createPlayerId,
   getLorcanaServerAuthoritativeSnapshot,
   loadLorcanaServerAuthoritativeSnapshot,
+  buildLorcanaCoconutMatchRules,
+  LORCANA_COCONUT_PRESET,
   LORCANA_POD_PRESET,
   LorcanaServer,
+  pickLorcanaCoconutStartingPlayer,
   pickLorcanaPodStartingPlayer,
   type LorcanaEngineInit,
   type LorcanaMatchRulesInput,
@@ -44,9 +47,14 @@ export interface LorcanaServerEngineCreateInput extends ServerEngineCreateInput 
    * rules (20 lore, no `matchRules`), and a starting player picked at random
    * from `seed` (CR 2.2.1.1), so the game opens at the mulligan with no
    * first-player choice. Not combinable with `matchRules` or
-   * `firstPlayerChooserId`. Omitted: no preset.
+   * `firstPlayerChooserId`.
+   *
+   * `"coconut"` ({@link LORCANA_COCONUT_PRESET}): as the pod, but 25 lore to win
+   * and each seat's Coconut. `matchRules` must be exactly
+   * `{ coconut: { cardIds } }` naming a Coconut for every seat; the preset adds
+   * the lore goal. Not combinable with `firstPlayerChooserId`. Omitted: no preset.
    */
-  preset?: typeof LORCANA_POD_PRESET.id;
+  preset?: typeof LORCANA_POD_PRESET.id | typeof LORCANA_COCONUT_PRESET.id;
 }
 
 /**
@@ -95,7 +103,9 @@ export async function lorcanaCreateServerEngine(
   input: LorcanaServerEngineCreateInput,
 ): Promise<ServerGameEngine> {
   const seats = resolveLorcanaSeatIds(input);
-  const podStartingPlayer = resolvePodStartingPlayer(input, seats);
+  const preset = resolvePreset(input, seats);
+  const podStartingPlayer = preset?.startingPlayer;
+  const matchRules = preset ? preset.matchRules : input.matchRules;
   const players: Player[] = seats.map((id) => ({ id }));
   // Series rule: when the play module designates a chooser (loser of the
   // most recent decisive game in a best-of-N), that player gets the
@@ -127,11 +137,11 @@ export async function lorcanaCreateServerEngine(
     goingFirst,
     capturePatches: true,
     timeControl: toLorcanaTimeControl(input.timeControl),
-    ...(input.matchRules ? { matchRules: input.matchRules } : {}),
+    ...(matchRules ? { matchRules } : {}),
   };
   const engine = new LorcanaServer({ ...init, players });
   if (podStartingPlayer !== undefined) {
-    // Pod: the randomly picked starting player is the first player; no one chooses.
+    // Pod or Coconut: the randomly picked starting player is the first player; no one chooses.
     const chosen = engine.chooseFirstPlayer(goingFirst, goingFirst);
     if (!chosen.success) {
       throw new Error(`lorcanaCreateServerEngine: pod starting player refused (${chosen.error})`);
@@ -141,15 +151,19 @@ export async function lorcanaCreateServerEngine(
 }
 
 /**
- * The pod preset's starting player, or `undefined` without a preset. Throws on
- * an unknown preset, a seat count outside 3-4, or options the preset replaces.
+ * The preset's starting player and match rules, or `undefined` without a
+ * preset. Throws on an unknown preset, a seat count outside 3-4, or options the
+ * preset replaces.
  */
-function resolvePodStartingPlayer(
+function resolvePreset(
   input: LorcanaServerEngineCreateInput,
   seats: readonly string[],
-): string | undefined {
+): { startingPlayer: string; matchRules: LorcanaMatchRulesInput | undefined } | undefined {
   if (input.preset === undefined) {
     return undefined;
+  }
+  if (input.preset === LORCANA_COCONUT_PRESET.id) {
+    return resolveCoconutPreset(input, seats);
   }
   if (input.preset !== LORCANA_POD_PRESET.id) {
     throw new Error(`Lorcana adapter: unknown match preset "${String(input.preset)}"`);
@@ -162,7 +176,29 @@ function resolvePodStartingPlayer(
       "Lorcana adapter: the pod preset picks the starting player at random; omit firstPlayerChooserId",
     );
   }
-  return pickLorcanaPodStartingPlayer(input.seed, seats);
+  return { startingPlayer: pickLorcanaPodStartingPlayer(input.seed, seats), matchRules: undefined };
+}
+
+/** The Coconut preset: 25 lore, each seat's Coconut from `matchRules.coconut`, random starting player. */
+function resolveCoconutPreset(
+  input: LorcanaServerEngineCreateInput,
+  seats: readonly string[],
+): { startingPlayer: string; matchRules: LorcanaMatchRulesInput } {
+  const extra = Object.keys(input.matchRules ?? {}).filter((key) => key !== "coconut");
+  if (!input.matchRules?.coconut || extra.length > 0) {
+    throw new Error(
+      "Lorcana adapter: the coconut preset takes matchRules { coconut: { cardIds } } only",
+    );
+  }
+  if (input.firstPlayerChooserId !== undefined) {
+    throw new Error(
+      "Lorcana adapter: the coconut preset picks the starting player at random; omit firstPlayerChooserId",
+    );
+  }
+  return {
+    startingPlayer: pickLorcanaCoconutStartingPlayer(input.seed, seats),
+    matchRules: buildLorcanaCoconutMatchRules(seats, input.matchRules.coconut.cardIds),
+  };
 }
 
 /**
