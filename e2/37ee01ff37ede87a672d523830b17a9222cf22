@@ -1,0 +1,65 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/triggered-abilities/index.ts
+  s_9c509ad8502305::t_9dbaeee3aea614 1911-1914
+  s_9c509ad8502305::t_9f1b51f44471e0 55
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/state/turn-action-ink.ts
+  s_9c509ad8502305::t_7d28a29c573c3f 3
+  s_9c509ad8502305::t_81527f6a244b28 79-84
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/moves/abilities/activate-ability.ts
+  s_9c509ad8502305::t_54c14b850e01b2 39
+  s_9c509ad8502305::t_720746d267748c 94
+submodules/lorcana/packages/lorcana/lorcana-engine/src/core/runtime/network-state.ts
+  s_9c509ad8502305::t_59296221cd6715 285-289,298-301
+  s_9c509ad8502305::t_ce1eac9ddc65f0 145,147-149
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/state/coconut-source.ts
+  s_9c509ad8502305::t_213bd62a684ec1 81-86,94-97
+  s_9c509ad8502305::t_aa413c515f985f 29
+  s_9c509ad8502305::t_db6277c304d89b 39-52,100
+  s_9c509ad8502305::t_14c0f5ad1f48b0 53-56,76,98-99,101-102,140
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/rules/static-ability-utils.ts
+  s_9c509ad8502305::t_01f694d6021c8f 1126
+  s_9c509ad8502305::t_966c0242c19258 1024
+  s_9c509ad8502305::t_83e5c33986e429 307-311
+  s_9c509ad8502305::t_8f2ba348eb8051 758
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/state/player-removal.ts
+  s_9c509ad8502305::t_259c7a5ddbbd18 12
+  s_9c509ad8502305::t_5f111cd41c2afe 24-25
+  s_9c509ad8502305::t_49893e712d2fe9 81-85
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/effects/win-condition-effects.ts
+  s_9c509ad8502305::t_f12d8e63170ca2 24
+  s_9c509ad8502305::t_04bc9084b51a81 62-64
+submodules/lorcana/packages/lorcana/lorcana-engine/src/rules/derived-state.ts
+  s_9c509ad8502305::t_2af78d020cb179 619,630
+  s_9c509ad8502305::t_e98911edd961e7 35
+  s_9c509ad8502305::t_d4e118589ada70 604-605,609
+  s_9c509ad8502305::t_840a3624be4b1a 655,666
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-game/definition.ts
+  s_9c509ad8502305::t_1b27ec75d40c62 198
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-game/project-board.ts
+  s_9c509ad8502305::t_c440a7b78abb14 47
+  s_9c509ad8502305::t_7606752dc8c8a5 377-378
+  s_9c509ad8502305::t_bdec5a937f7566 634-638
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/state/coconut-source.test.ts
+  s_9c509ad8502305::t_a0379f15199931 523,525,527,538
+  s_9c509ad8502305::t_852275c38b4bdd 21-27,137,139-146,148-149,151-164,166,238-306,308-321,323-335,489-522,524,526,528-537,539-622
+  s_9c509ad8502305::t_7c06d0c6caa176 307,322
+  s_9c509ad8502305::t_272a18fe430ca4 623-637
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/rules/play-card-rules.ts
+  s_9c509ad8502305::t_d304c8853b4149 604-608
+  s_9c509ad8502305::t_42f9522cc9d654 11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e237ee01ff37ede87a672d523830b17a9222cf22",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
