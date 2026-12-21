@@ -61,6 +61,11 @@ import {
 } from "../../rules/play-card-rules";
 import { getAvailableInkDrops } from "../../rules/play-card-rules";
 import { executeShiftPlay } from "../../shared/execute-shift-play";
+import {
+  getGrantedShiftInkCost,
+  resolveShiftPlayDefinition,
+  withGrantedShift,
+} from "../../rules/granted-shift";
 import { recomputeLoreToWin } from "../../effects/win-condition-effects";
 import { recordDiscardExitThisTurn } from "../../state/turn-metrics";
 import { resolveActionCardEffects } from "../../resolution/action-effect-resolver";
@@ -1498,11 +1503,18 @@ export const playCard: LorcanaMoveDefinition<"playCard"> = {
         const shiftDiscardCards = "discardCards" in params ? params.discardCards : undefined;
         const shiftDeckBottomTargets =
           "deckBottomTargets" in params ? params.deckBottomTargets : undefined;
-        const shiftRules = getShiftRules(cardDef);
-        if (!shiftRules) {
+        const shiftCardDef = resolveShiftPlayDefinition({
+          registry,
+          playerId: currentPlayer as PlayerId,
+          cardDef,
+          zone: getZoneFromZoneKey(ctx.framework.zones.getCardZone(cardId)),
+          grantedShift: "grantedShift" in params && params.grantedShift === true,
+        }) as LorcanaCard | undefined;
+        const shiftRules = shiftCardDef ? getShiftRules(shiftCardDef) : null;
+        if (!(shiftRules && shiftCardDef)) {
           return fail("Card does not have Shift", "NO_SHIFT_ABILITY", cardDef);
         }
-        if (!canUseShiftAbility(ctx, cardId, cardDef, currentPlayer as PlayerId)) {
+        if (!canUseShiftAbility(ctx, cardId, shiftCardDef, currentPlayer as PlayerId)) {
           return fail("Shift condition is not met", "NO_SHIFT_ABILITY", cardDef);
         }
         if (shiftRules.unsupportedReason) {
@@ -1566,7 +1578,7 @@ export const playCard: LorcanaMoveDefinition<"playCard"> = {
               playerId: currentPlayer as PlayerId,
               G: ctx.G as { inkDrops?: Record<string, number> },
             },
-            getShiftPlayCardBasicCost(cardDef, shiftCostReduction),
+            getShiftPlayCardBasicCost(shiftCardDef, shiftCostReduction),
             { inkDrops: params.inkDrops },
           );
           if (!costValidation.valid) {
@@ -2353,8 +2365,15 @@ export const playCard: LorcanaMoveDefinition<"playCard"> = {
           "additionalShiftTargets" in params && Array.isArray(params.additionalShiftTargets)
             ? [...params.additionalShiftTargets]
             : undefined;
-        const shiftRules = getShiftRules(cardDef);
-        if (!shiftRules || shiftRules.unsupportedReason) {
+        const shiftCardDef = resolveShiftPlayDefinition({
+          registry: executeRegistry,
+          playerId: currentPlayer as PlayerId,
+          cardDef,
+          zone: getZoneFromZoneKey(ctx.framework.zones.getCardZone(cardId)),
+          grantedShift: "grantedShift" in params && params.grantedShift === true,
+        }) as LorcanaCard | undefined;
+        const shiftRules = shiftCardDef ? getShiftRules(shiftCardDef) : null;
+        if (!shiftCardDef || !shiftRules || shiftRules.unsupportedReason) {
           throw new Error(
             shiftRules?.unsupportedReason ?? "Shift execution requires a supported Shift cost",
           );
@@ -2450,7 +2469,7 @@ export const playCard: LorcanaMoveDefinition<"playCard"> = {
               playerId: currentPlayer,
               G: ctx.G as { inkDrops?: Record<string, number> },
             },
-            getShiftPlayCardBasicCost(cardDef, shiftCostReduction),
+            getShiftPlayCardBasicCost(shiftCardDef, shiftCostReduction),
             { inkDrops: params.inkDrops },
           );
           if (!payResult.success) {
@@ -3088,6 +3107,32 @@ export const playCard: LorcanaMoveDefinition<"playCard"> = {
         availableRegistry,
         "shift",
       );
+      // Shift granted while in hand (gain-shift, e.g. Mickey Mouse Coconut).
+      const grantedShiftInk = getGrantedShiftInkCost({
+        registry: availableRegistry,
+        playerId: ctx.playerId as PlayerId,
+        cardDef,
+        zone: "hand",
+      });
+      const grantedShiftRules =
+        grantedShiftInk === undefined
+          ? null
+          : getShiftRules(withGrantedShift(cardDef, grantedShiftInk));
+      if (
+        grantedShiftRules &&
+        typeof grantedShiftRules.inkCost === "number" &&
+        availableInk >=
+          Math.max(0, grantedShiftRules.inkCost - shiftCostReduction.reductionAmount) &&
+        resolveShiftTargetCandidates(
+          grantedShiftRules,
+          getControlledShiftTargetsInPlay(playCards, grantedShiftRules, (candidateId) =>
+            getCardDefinitionForEnumeration(candidateId, ctx),
+          ),
+          (candidateId) => getCardDefinitionForEnumeration(candidateId, ctx),
+        ).length > 0
+      ) {
+        return true;
+      }
       const shiftRules = getShiftRules(cardDef);
       if (shiftRules && !shiftRules.unsupportedReason) {
         const shiftInkPlayable =

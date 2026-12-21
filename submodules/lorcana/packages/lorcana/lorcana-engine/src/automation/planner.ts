@@ -28,6 +28,7 @@ import {
   toStaticAbilityState,
 } from "../runtime-moves/rules/static-ability-utils";
 import { getOrBuildCommittedStateRegistry } from "../rules/static-effect-registry-cache";
+import { getGrantedShiftInkCost, withGrantedShift } from "../runtime-moves/rules/granted-shift";
 import { getEffectsForCard, withGrantedClassifications } from "../rules/static-effect-registry";
 import {
   getScryDestinationMin,
@@ -2348,6 +2349,32 @@ function enumeratePlayCostModes(args: {
     );
     for (const shiftTarget of stableSortIds(adapter.board, shiftCandidates)) {
       costModes.push({ cost: "shift", shiftTarget });
+    }
+  }
+
+  // Shift granted in hand by gain-shift (Mickey Mouse Coconut): an extra option.
+  const grantedShiftInk = getGrantedShiftInkCost({
+    registry: getOrBuildCommittedStateRegistry({
+      state: adapter.state as LorcanaMatchState,
+      definitionsKey: adapter,
+      getDefinitionByInstanceId: (id) => adapter.getDefinitionByInstanceId(id),
+    }),
+    playerId: actorId,
+    cardDef,
+    zone: "hand",
+  });
+  const grantedShiftRules =
+    grantedShiftInk === undefined
+      ? null
+      : getShiftRules(withGrantedShift(cardDef, grantedShiftInk));
+  if (grantedShiftRules) {
+    const grantedShiftCandidates = resolveShiftTargetCandidates(
+      grantedShiftRules,
+      readyCharacters,
+      (candidateId) => adapter.getDefinitionByInstanceId(candidateId),
+    );
+    for (const shiftTarget of stableSortIds(adapter.board, grantedShiftCandidates)) {
+      costModes.push({ cost: "shift", shiftTarget, grantedShift: true });
     }
   }
 

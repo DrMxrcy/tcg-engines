@@ -57,7 +57,8 @@ export type MaterializedEffectKind =
   | "cost-reduction"
   | "ability-cost-reduction"
   | "cost-increase"
-  | "property-modification";
+  | "property-modification"
+  | "gain-shift";
 
 export interface MaterializedStaticEffect {
   sourceId: CardInstanceId;
@@ -1348,6 +1349,29 @@ export function buildStaticEffectRegistry(
             }
           }
         }
+        continue;
+      }
+
+      // ----- gain-shift (controller's cards outside play, e.g. Mickey Coconut) -----
+      if (effectType === "gain-shift") {
+        if (!controllerId) continue;
+        const activeSourceZones = (ability.sourceZones ?? ["play"]) as string[];
+        if (!activeSourceZones.includes("play")) continue;
+
+        addToPlayer(byPlayer, controllerId, {
+          sourceId,
+          sourceControllerId: controllerId,
+          abilityIndex: abilityIdx,
+          abilityName: ability.name,
+          sourceDefinitionId: sourceDef.id,
+          kind: "gain-shift",
+          payload: {
+            cost: effect.cost,
+            zones: effect.zones,
+            cardType: effect.cardType,
+            name: effect.name,
+          },
+        });
         continue;
       }
 

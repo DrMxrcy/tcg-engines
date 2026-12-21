@@ -100,6 +100,7 @@ export type {
   GainKeywordEffect,
   GrantAbilityEffect,
   LoseKeywordEffect,
+  GainShiftEffect,
   GrantHandInkabilityEffect,
   GrantDiscardInkabilityEffect,
   ModifyStatEffect,

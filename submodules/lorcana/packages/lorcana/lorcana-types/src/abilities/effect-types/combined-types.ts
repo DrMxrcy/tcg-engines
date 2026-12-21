@@ -64,6 +64,7 @@ import type {
   EntersPlayEffect,
   GainKeywordEffect,
   GrantAbilityEffect,
+  GainShiftEffect,
   GrantHandInkabilityEffect,
   GrantDiscardInkabilityEffect,
   LoseKeywordEffect,
@@ -285,6 +286,7 @@ export type StaticEffect =
   | ModalEffect
   | PropertyModificationEffect
   | GrantHandInkabilityEffect
+  | GainShiftEffect
   | GrantDiscardInkabilityEffect
   | PlayFromDiscardEffect
   // Self play conditions

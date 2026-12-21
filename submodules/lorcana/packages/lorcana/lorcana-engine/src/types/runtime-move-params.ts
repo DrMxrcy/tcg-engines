@@ -73,6 +73,8 @@ export type PlayCardCost =
       additionalShiftTargets?: CardInstanceId[];
       discardCards?: CardInstanceId[];
       deckBottomTargets?: CardInstanceId[];
+      /** Use the Shift granted by a `gain-shift` effect instead of the printed Shift. */
+      grantedShift?: boolean;
     }
   | { cost: "sing"; singer: CardInstanceId }
   | { cost: "singTogether"; singers: CardInstanceId[] }
