@@ -474,6 +474,19 @@ export function validateDeckForFormat(
   lookup: (id: string) => CardFormatData | undefined,
   format: LorcanaFormat,
 ): DeckFormatResult {
+  const rules = buildFormatRules(cards, lookup, format);
+  return {
+    formatId: format.id,
+    valid: rules.every((r) => r.passed),
+    rules,
+  };
+}
+
+function buildFormatRules(
+  cards: DeckCard[],
+  lookup: (id: string) => CardFormatData | undefined,
+  format: Omit<LorcanaFormat, "id">,
+): FormatRuleResult[] {
   const rules: FormatRuleResult[] = [];
   const minSize = format.minDeckSize ?? 60;
   const maxInkTypes = format.maxInkTypes ?? 2;
@@ -636,11 +649,7 @@ export function validateDeckForFormat(
     });
   }
 
-  return {
-    formatId: format.id,
-    valid: rules.every((r) => r.passed),
-    rules,
-  };
+  return rules;
 }
 
 // ---------------------------------------------------------------------------
@@ -683,4 +692,148 @@ export function getDeckFormats(
   return validateDeck(cards, lookup, formats)
     .filter((result) => result.valid)
     .map((result) => result.formatId);
+}
+
+// ---------------------------------------------------------------------------
+// Format Coconut (multiplayer, one Coconut per player)
+// ---------------------------------------------------------------------------
+
+/** Bend to My Will (set6-093) — the only Coconut ban. */
+const BEND_TO_MY_WILL = "7l9";
+
+/** Format id of Coconut decks. Kept apart from {@link LorcanaFormatId}: a Coconut deck needs its Coconut. */
+export type CoconutFormatId = "coconut";
+
+/**
+ * Format Coconut legality: every set legal, no rotation, at least 60 cards,
+ * up to 3 inks counting the Coconut's, singleton except the cards the Coconut
+ * allows at 4 copies. Hiram Flaversham is legal; Bend to My Will is banned.
+ */
+export const COCONUT_FORMAT: Omit<LorcanaFormat, "id"> & {
+  id: CoconutFormatId;
+  /** Copies of a card the Coconut does not name. */
+  defaultCopyLimit: number;
+  /** Copies of each card the Coconut names (its linked card and any extra it grants). */
+  coconutCardCopyLimit: number;
+} = {
+  id: "coconut",
+  label: "Coconut",
+  description:
+    "Multiplayer format. All sets legal; 60+ cards, up to 3 inks including the Coconut's, singleton except the Coconut's 4-copy cards.",
+  allowedSets: [...LORCANA_FORMATS.infinity.allowedSets],
+  bannedCardIds: [BEND_TO_MY_WILL],
+  minDeckSize: 60,
+  maxInkTypes: 3,
+  defaultCopyLimit: 1,
+  coconutCardCopyLimit: 4,
+};
+
+/**
+ * The Coconut a deck is built around. A Coconut is not a card and is not part
+ * of the deck; it only shapes deck building.
+ */
+export interface CoconutDeckInput {
+  /** The Coconut's ink types; both inks of a dual-ink Coconut count toward the cap. */
+  inkTypes: string[];
+  /**
+   * Full names of the cards this Coconut allows at up to 4 copies: its linked
+   * card (e.g. `"Stitch - Rock Star"`, `"The Black Cauldron"`) plus any extra
+   * card its text grants (Nick Wilde - Wily Fox: `"Pawpsicle"`).
+   * Matched against {@link CardFormatData.fullName}.
+   */
+  fourCopyCardNames: string[];
+}
+
+export interface CoconutDeckFormatResult extends Omit<DeckFormatResult, "formatId"> {
+  formatId: CoconutFormatId;
+}
+
+/**
+ * Copy limit for one card in a Coconut deck. A card's own text wins over the
+ * singleton rule in both directions: a permission above 4 (Dalmatian Puppy,
+ * Microbots) lifts it, a lower limit (The Glass Slipper, 2) still caps it.
+ */
+function resolveCoconutMaxCopies(data: CardFormatData, coconutNamed: boolean): number {
+  const base = coconutNamed ? COCONUT_FORMAT.coconutCardCopyLimit : COCONUT_FORMAT.defaultCopyLimit;
+  if (data.cardCopyLimit == null) return base;
+  const cardLimit = resolveMaxCopies(data.cardCopyLimit);
+  return cardLimit > 4 ? cardLimit : Math.min(base, cardLimit);
+}
+
+/**
+ * Validate a deck for Format Coconut against the player's Coconut.
+ *
+ * Copy limits count cards by full name (CR 1.10.1.1), so every printing of a
+ * card counts together. Cards from outside the deck (e.g. the Bow a Coconut
+ * brings in) are not part of `cards` and are not counted.
+ */
+export function validateCoconutDeck(
+  cards: DeckCard[],
+  lookup: (id: string) => CardFormatData | undefined,
+  coconut: CoconutDeckInput,
+): CoconutDeckFormatResult {
+  const rules = buildFormatRules(cards, lookup, COCONUT_FORMAT);
+  const maxInkTypes = COCONUT_FORMAT.maxInkTypes ?? 3;
+
+  // INK_TYPES — the deck's inks plus the Coconut's.
+  const inkTypes = [...new Set([...coconut.inkTypes, ...getEffectiveDeckInkTypes(cards, lookup)])];
+  const inkCount = inkTypes.length;
+  const inkRule: FormatRuleResult = {
+    kind: "INK_TYPES",
+    passed: inkCount <= maxInkTypes,
+    message:
+      inkCount <= maxInkTypes
+        ? `Deck and Coconut use ${inkCount} ink type(s) (maximum ${maxInkTypes}).`
+        : `Deck and Coconut use ${inkCount} ink types (${inkTypes.join(", ")}), but at most ${maxInkTypes} are allowed.`,
+    details: { type: "INK_TYPES", inkTypes, maximum: maxInkTypes },
+  };
+
+  // CARD_QUANTITY — singleton by full name, 4 of each card the Coconut names.
+  const named = new Set(coconut.fourCopyCardNames);
+  const byName = new Map<string, { data: CardFormatData; totalQty: number; publicIds: string[] }>();
+  for (const card of cards) {
+    const data = lookup(card.cardId);
+    if (!data) continue;
+    const existing = byName.get(data.fullName);
+    if (existing) {
+      existing.totalQty += card.quantity;
+      existing.publicIds.push(card.cardId);
+    } else {
+      byName.set(data.fullName, { data, totalQty: card.quantity, publicIds: [card.cardId] });
+    }
+  }
+  const quantityFailures: string[] = [];
+  const quantityFailureDetails: FormatValidationCardDetail[] = [];
+  for (const { data, totalQty, publicIds } of byName.values()) {
+    const max = resolveCoconutMaxCopies(data, named.has(data.fullName));
+    if (totalQty > max) {
+      const renderedMax = max === Infinity ? "unlimited" : max;
+      quantityFailures.push(`${data.fullName}: ${totalQty} copies (maximum ${renderedMax})`);
+      quantityFailureDetails.push({
+        publicId: publicIds[0] ?? data.canonicalId,
+        fullName: data.fullName,
+        sets: data.sets,
+        quantity: totalQty,
+        maximum: renderedMax,
+      });
+    }
+  }
+  const quantityRule: FormatRuleResult = {
+    kind: "CARD_QUANTITY",
+    passed: quantityFailures.length === 0,
+    message:
+      quantityFailures.length === 0
+        ? "All card quantities are within the allowed limits."
+        : `Too many copies: ${quantityFailures.join("; ")}.`,
+    details: { type: "CARD_QUANTITY", cards: quantityFailureDetails },
+  };
+
+  const coconutRules = rules.map((rule) =>
+    rule.kind === "INK_TYPES" ? inkRule : rule.kind === "CARD_QUANTITY" ? quantityRule : rule,
+  );
+  return {
+    formatId: COCONUT_FORMAT.id,
+    valid: coconutRules.every((r) => r.passed),
+    rules: coconutRules,
+  };
 }
