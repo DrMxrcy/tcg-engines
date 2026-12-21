@@ -574,9 +574,13 @@ export function deriveCanBePutInInkwell(args: {
         priority: {
           holder: state.ctx.priority?.holder,
         },
+        status: state.ctx.status,
+        playerIds: state.ctx.playerIds,
         zones: {
           private: {
             cardIndex,
+            zoneCards: state.ctx.zones?.private?.zoneCards,
+            cardMeta: state.ctx.zones?.private?.cardMeta,
           },
         },
       },
@@ -969,6 +973,7 @@ function getStaticCostReductionAmount(args: {
       playMethod?: string;
       target?: unknown;
       keyword?: string;
+      minCost?: unknown;
     };
     const effectPlayMethod = payload.playMethod;
     // "either" on the cost-reduction effect itself is a wildcard that matches both shift and standard.
@@ -994,6 +999,7 @@ function getStaticCostReductionAmount(args: {
       continue;
     if (payload.cardName && !matchesCostReductionName(definition, payload.cardName)) continue;
     if (payload.keyword && !hasPrintedKeyword(definition, payload.keyword)) continue;
+    if (typeof payload.minCost === "number" && baseCost < payload.minCost) continue;
     if (
       payload.target !== undefined &&
       !isPlayerTarget(payload.target) &&

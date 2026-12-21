@@ -630,7 +630,10 @@ function evaluateTurnMetricCondition(
     case "played-actions":
       value = countCardsPlayedThisTurnMatching(
         ctx,
-        (definition) => definition?.cardType === "action",
+        (definition) =>
+          definition?.cardType === "action" &&
+          (typeof condition.minCost !== "number" ||
+            Number(definition.cost ?? 0) >= condition.minCost),
       );
       break;
 

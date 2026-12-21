@@ -289,6 +289,13 @@ export interface CostReductionEffect {
    */
   keyword?: string;
   /**
+   * When set, the reduction only applies to cards whose printed cost is this
+   * value or more (static cost reductions only).
+   *
+   * @example "the first action with cost 4 or more you play" (Maui - Half-Shark Coconut)
+   */
+  minCost?: number;
+  /**
    * Resolve the restricted card name dynamically from the resolution snapshot.
    * - "chosen-card": the name of the first selected target (e.g. Merlin's Wand
    *   reveals same-name hand cards and discounts the next play of that name).

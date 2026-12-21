@@ -1,9 +1,13 @@
-import type { CardInstanceId, DeepReadonly } from "#core";
+import type { Condition } from "@tcg/lorcana-types";
+import type { CardInstanceId, DeepReadonly, PlayerId } from "#core";
 import type { LorcanaCardDefinition, LorcanaG } from "../../types";
+import { evaluateStaticCondition, toStaticAbilityState } from "../rules/static-ability-utils";
 import { isCoconutZoneKey } from "./coconut-source";
 
 type AdditionalInkwellAbility = {
   type?: string;
+  /** "During your turn, if you have a Moana ... in play" (Moana - Curious Explorer Coconut). */
+  condition?: Condition;
   effect?: {
     type?: string;
     amount?: unknown;
@@ -23,8 +27,18 @@ export type TurnActionInkState = {
     readonly priority?: {
       readonly holder?: string;
     };
+    /** Read only by a conditional additional-inkwell ability. */
+    readonly status?: {
+      readonly turn?: number;
+      readonly turnOwnerId?: string;
+      readonly otp?: string;
+    };
+    readonly playerIds?: readonly string[];
     readonly zones: {
       readonly private: {
+        /** Read only by a conditional additional-inkwell ability. */
+        readonly zoneCards?: Record<string, readonly string[] | undefined>;
+        readonly cardMeta?: Record<string, unknown>;
         readonly cardIndex: Record<
           string,
           | {
@@ -93,6 +107,18 @@ export function getStaticAdditionalTurnActionInkAllowance({
     for (const ability of definition.abilities ?? []) {
       const staticAbility = ability as AdditionalInkwellAbility;
       if (staticAbility.type === "static" && staticAbility.effect?.type === "additional-inkwell") {
+        if (
+          staticAbility.condition !== undefined &&
+          !evaluateStaticCondition({
+            condition: staticAbility.condition,
+            state: toStaticAbilityState(state as Parameters<typeof toStaticAbilityState>[0]),
+            controllerId: playerId as PlayerId,
+            sourceId: instanceId as CardInstanceId,
+            getDefinitionByInstanceId,
+          })
+        ) {
+          continue;
+        }
         allowance += normalizeAllowance(staticAbility.effect.amount ?? 1);
       }
     }
