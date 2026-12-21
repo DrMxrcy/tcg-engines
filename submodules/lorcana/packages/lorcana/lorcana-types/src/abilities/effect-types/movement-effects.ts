@@ -128,8 +128,13 @@ export interface PutIntoInkwellEffect {
  */
 export interface PutUnderEffect {
   type: "put-under";
-  source: "top-of-deck" | "hand" | "discard" | "this-card";
-  under: CharacterTarget | LocationTarget | "self";
+  /**
+   * "trigger-subject": the card that triggered the ability, while it is in its
+   * owner's discard ("put that card from your discard under ...", The Black
+   * Cauldron Coconut).
+   */
+  source: "top-of-deck" | "hand" | "discard" | "this-card" | "trigger-subject";
+  under: CharacterTarget | LocationTarget | ItemTarget | "self";
   cardType?: CardType;
   faceup?: boolean;
 }

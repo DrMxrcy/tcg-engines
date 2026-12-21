@@ -918,6 +918,20 @@ export function passesFilter(
             value = Number(sourceDef?.strength ?? 0);
           }
         }
+      } else if (filter.value === "trigger-subject") {
+        // "with less {S} than them": the {S} of the card that triggered the ability.
+        const subjectId = options?.eventSnapshot?.subjectCardId as CardInstanceId | undefined;
+        if (subjectId) {
+          value = isCardStillInPlay(ctx, subjectId)
+            ? getEffectiveStrength(
+                ctx.cards.getDefinition(subjectId) as any,
+                getDerivedState(ctx),
+                subjectId,
+                (id) => ctx.cards.getDefinition(id) as any,
+                getFilterRegistry(),
+              )
+            : Number(getCardDefinition(ctx, subjectId)?.strength ?? 0);
+        }
       } else {
         value =
           filter.compareWithParentsTarget === true && filter.value === "target"

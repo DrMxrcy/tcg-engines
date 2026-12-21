@@ -258,6 +258,23 @@ export function resolvePutUnderEffect(
         recordDiscardExitThisTurn(ctx);
       }
     }
+  } else if (effect.source === "trigger-subject") {
+    // "put that card from your discard under ...": the card that triggered the
+    // ability, only while it is still in its owner's discard.
+    const subjectCardId = resolutionInput.eventSnapshot?.subjectCardId as
+      | CardInstanceId
+      | undefined;
+    const subjectOwnerId = subjectCardId
+      ? (ctx.framework.zones.getCardOwner(subjectCardId) as PlayerId | undefined)
+      : undefined;
+    if (
+      subjectCardId &&
+      subjectOwnerId &&
+      moveDiscardCardUnderTarget(ctx, subjectCardId, subjectOwnerId, targetId, effect.faceup)
+    ) {
+      movedCardId = subjectCardId;
+      recordDiscardExitThisTurn(ctx);
+    }
   }
 
   if (movedCardId) {
