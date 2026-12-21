@@ -226,6 +226,76 @@ describe("granted Shift on cards outside play (gain-shift)", () => {
     expect(engine.getCardInstanceIdsInZone("hand", PLAYER_TWO)).toHaveLength(1);
   });
 
+  it("does not grant Shift to the same player's cards with another name", () => {
+    const engine = LorcanaMultiplayerTestEngine.createWithFixture({
+      hand: [mickeyWithoutShift, minnieWithShift],
+      play: [
+        { card: mickeyBase, isDrying: false },
+        { card: minnieBase, isDrying: false },
+        mickeyGrantSource,
+      ],
+      inkwell: 2,
+      deck: 2,
+    });
+    const player = engine.asPlayerOne();
+    const mickeyId = engine.findCardInstanceId(mickeyWithoutShift, "hand", PLAYER_ONE);
+    const minnieId = engine.findCardInstanceId(minnieWithShift, "hand", PLAYER_ONE);
+    const mickeyBaseId = engine.findCardInstanceId(mickeyBase, "play", PLAYER_ONE);
+    const minnieBaseId = engine.findCardInstanceId(minnieBase, "play", PLAYER_ONE);
+
+    expect(player.getMoveOptions("shiftCard", mickeyId)).toEqual([
+      { kind: "card", cardId: mickeyBaseId, grantedShift: true },
+    ]);
+    expect(player.getMoveOptions("shiftCard", minnieId)).toEqual([]);
+    expect(
+      player.playCard(minnieWithShift, {
+        cost: { cost: "shift", shiftTarget: minnieBaseId, grantedShift: true },
+      }),
+    ).not.toBeSuccessfulCommand();
+    expect(player.getCardZone(minnieWithShift)).toBe("hand");
+  });
+
+  it("applies Shift cost reductions to the granted Shift", () => {
+    const shiftReducer = createMockItem({
+      id: "granted-shift-reducer",
+      name: "Shift Reducer",
+      cost: 1,
+      abilities: [
+        {
+          id: "granted-shift-reducer-1",
+          type: "static",
+          text: "Your characters cost 1 ink less to shift.",
+          effect: {
+            type: "cost-reduction",
+            amount: 1,
+            cardType: "character",
+            playMethod: "shift",
+          },
+        },
+      ],
+    });
+    const engine = LorcanaMultiplayerTestEngine.createWithFixture({
+      hand: [mickeyWithShift],
+      play: [{ card: mickeyBase, isDrying: false }, mickeyGrantSource, shiftReducer],
+      inkwell: 1,
+      deck: 2,
+    });
+    const player = engine.asPlayerOne();
+    const cardId = engine.findCardInstanceId(mickeyWithShift, "hand", PLAYER_ONE);
+    const baseId = engine.findCardInstanceId(mickeyBase, "play", PLAYER_ONE);
+
+    expect(player.getMoveOptions("shiftCard", cardId)).toEqual([
+      { kind: "card", cardId: baseId, grantedShift: true },
+    ]);
+    expect(
+      player.playCard(mickeyWithShift, {
+        cost: { cost: "shift", shiftTarget: baseId, grantedShift: true },
+      }),
+    ).toBeSuccessfulCommand();
+    expect(engine.getCardsUnder(mickeyWithShift)).toContain(baseId);
+    expect(exertedInkCount(engine)).toBe(1);
+  });
+
   it("lets the bot find and play the granted Shift without stalling", () => {
     const engine = LorcanaMultiplayerTestEngine.createWithFixture({
       hand: [mickeyWithoutShift],
