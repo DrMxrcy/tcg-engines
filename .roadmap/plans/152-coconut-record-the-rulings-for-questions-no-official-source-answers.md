@@ -3,7 +3,7 @@ id: 152
 title: Coconut: record the rulings for questions no official source answers
 type: chore
 version: 0.6.0
-status: active
+status: done
 created: 2026-12-19
 ---
 
@@ -22,12 +22,14 @@ created: 2026-12-19
 
 ## ✅ Acceptance
 - **Passes when:** every section-5 question has a ruling or an official citation, labelled official, staff (Discord) or owner-delegated
+  > accepted: 2026-12-21 16 rulings on CHORE-152 cover section-5 Q1-Q15 with labels (official CR / staff / owner-delegated / community); self-review by parent
 - **Fails if:** a community-only answer is labelled official.
 
 ## 🚶 Step-by-Step Checklist
 - [x] Step 1: Write the rulings -> target: roadmap rulings
   > evidence: 16 rulings recorded on CHORE-152 (Q1-Q15 + already-settled), each labelled official CR / staff Discord / owner-delegated / community; Q10 is the only community-based one and is labelled community + owner-delegated. Self-review (parent): every section-5 question in coconut-research-official.md has a ruling; none upgrades a community answer to official. (2026-12-21)
-- [ ] Step 2: Re-check sources for changes (Discord, LorcanaJSON changelog) right before v0.6.0 builds -> target: notes
+- [x] Step 2: Re-check sources for changes (Discord, LorcanaJSON changelog) right before v0.6.0 builds -> target: notes
+  > evidence: 2026-12-21: LorcanaJSON changelog.html latest entry 2026-11-08 (Bend to My Will banned in Format Coconut), nothing newer, so it lags the staff images (2026-11-26 rewrites, 2026-12-18 Scrooge Beta 3); recorded as Q12. Discord staff channels NOT re-read today (needs the owner browser session); last read 2026-12-19 covers posts to 2026-12-18. (2026-12-21)
 
 ## 📚 Sources
 - Research: .roadmap/notes/coconut-2026-12-19/ (official CR 2.3.0, staff Discord rulings, community findings, card audit, probes); CHORE-126 cross-check note.

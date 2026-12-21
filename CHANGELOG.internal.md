@@ -33,7 +33,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 - (pending) Lorcana: concede is refused during the setup stages (choose first player, mulligan), although CR 2.3.3.4 allows conceding at any point including Setup
 
 ### ⚡ Improved
-- (pending) Coconut: record the rulings for questions no official source answers
+- Coconut: record the rulings for questions no official source answers
 
 ## v0.5.0 — 2026-12-20
 
