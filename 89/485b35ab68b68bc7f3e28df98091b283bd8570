@@ -1,0 +1,38 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/state/turn-action-ink.ts
+  s_9c509ad8502305::t_003dfa3f161707 1-2,4,9-10
+  s_9c509ad8502305::t_8f1d60b231121f 30-36,39-41
+  s_9c509ad8502305::t_1ba51041776bf4 110-121
+submodules/lorcana/packages/lorcana/lorcana-engine/src/rules/derived-state.ts
+  s_9c509ad8502305::t_07481d3a373118 577-578,582-583
+  s_9c509ad8502305::t_5f82a4220b177f 1002
+  s_9c509ad8502305::t_2ea7ee93b97efb 976
+submodules/lorcana/packages/lorcana/lorcana-types/src/abilities/effect-types/modifier-effects.ts
+  s_9c509ad8502305::t_c9a2cefed6dbe5 292-297
+  s_9c509ad8502305::t_13fd6ee1476267 291
+submodules/lorcana/packages/lorcana/lorcana-engine/src/rules/condition-evaluator.ts
+  s_9c509ad8502305::t_b45e9155b2ad2b 633-636
+submodules/lorcana/packages/lorcana/lorcana-engine/src/testing/coconut-card-pieces.test.ts
+  s_9c509ad8502305::t_f860b0543aa5af 1-107
+  s_9c509ad8502305::t_a23cfaa7ce1d8c 108-109
+submodules/lorcana/packages/lorcana/lorcana-types/src/abilities/condition-types.ts
+  s_9c509ad8502305::t_e5183e4353457f 1030-1035
+submodules/lorcana/packages/lorcana/lorcana-engine/src/rules/static-effect-registry.ts
+  s_9c509ad8502305::t_0accdb3e7df21a 1407
+  s_9c509ad8502305::t_5591bcb3c79a16 1425
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "89485b35ab68b68bc7f3e28df98091b283bd8570",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
