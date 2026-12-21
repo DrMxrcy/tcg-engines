@@ -440,6 +440,13 @@ export type StrengthComparisonFilter =
       comparison: ComparisonOperator;
       value: "source";
       compareWithParentsTarget?: never;
+    }
+  | {
+      type: "strength-comparison";
+      comparison: ComparisonOperator;
+      /** The trigger subject's {S} ("with less {S} than them", Mr. Incredible Coconut). */
+      value: "trigger-subject";
+      compareWithParentsTarget?: never;
     };
 
 export type WillpowerComparisonFilter =
