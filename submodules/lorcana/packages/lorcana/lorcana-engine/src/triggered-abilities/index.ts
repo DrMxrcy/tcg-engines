@@ -52,6 +52,7 @@ import type { LorcanaCardDerived } from "../types/projected-board";
 import { projectLorcanaCardDerived } from "../projection/card-derived";
 import { createProjectionState } from "../rules/derived-state";
 import { getOrBuildMoveRegistry } from "../runtime-moves/rules/move-registry-cache";
+import { isCoconutZoneKey } from "../runtime-moves/state/coconut-source";
 
 export type TriggerWindow =
   | "challenge-declaration"
@@ -96,7 +97,7 @@ type TriggerMatchCandidate = {
   resolutionInput: PendingActionResolutionInput;
 };
 
-type TriggerSourceZone = "play" | "hand" | "discard" | "inkwell";
+type TriggerSourceZone = "play" | "hand" | "discard" | "inkwell" | "command";
 type PrintedTriggerScanZones = readonly TriggerSourceZone[] | null;
 type DerivedRuntimeCard = import("#core").RuntimeCardWithDefinition & LorcanaCardDerived;
 
@@ -466,6 +467,9 @@ function normalizeTriggerSourceZone(zoneKey: string | undefined): TriggerSourceZ
   if (zoneKey === "inkwell" || zoneKey.startsWith("inkwell:")) {
     return "inkwell";
   }
+  if (isCoconutZoneKey(zoneKey)) {
+    return "command";
+  }
 
   return undefined;
 }
@@ -542,7 +546,8 @@ function collectTriggeredCandidatesFromCard(args: {
 
   triggerAbilities.forEach(({ ability, index: abilityIndex }) => {
     const sourceZones = ability.sourceZones ?? ["play"];
-    if (!sourceZones.includes(zone)) {
+    // A Coconut's printed abilities are always on (Coconut ruling Q1).
+    if (zone !== "command" && !sourceZones.includes(zone)) {
       return;
     }
 
@@ -568,7 +573,7 @@ function collectTriggeredCandidatesFromCard(args: {
   grantedTriggerAbilities.forEach(
     ({ ability, grantingSourceId, grantingAbilityIndex }, grantedIndex) => {
       const sourceZones = ability.sourceZones ?? ["play"];
-      if (!sourceZones.includes(zone)) {
+      if (zone === "command" || !sourceZones.includes(zone)) {
         return;
       }
 
@@ -647,7 +652,7 @@ function collectTriggeredCandidatesFromCard(args: {
     }
 
     const sourceZones = payload.sourceZones ?? ["play"];
-    if (!sourceZones.includes(zone)) {
+    if (zone === "command" || !sourceZones.includes(zone)) {
       continue;
     }
 
@@ -1898,11 +1903,11 @@ function enqueueBagEffect(
 function getPrintedTriggerScanZones(window?: TriggerWindow): PrintedTriggerScanZones {
   switch (window) {
     case "after-challenge":
-      return ["play"];
+      return ["play", "command"];
     case "start-of-turn":
-      return ["play", "discard"];
+      return ["play", "discard", "command"];
     case "end-of-turn":
-      return ["play"];
+      return ["play", "command"];
     default:
       return null;
   }
@@ -1918,7 +1923,8 @@ function collectPrintedTriggerCandidates(
 ): TriggerMatchCandidate[] {
   const candidates: TriggerMatchCandidate[] = [];
   const zoneBuckets =
-    getPrintedTriggerScanZones(params?.window) ?? (["play", "hand", "discard", "inkwell"] as const);
+    getPrintedTriggerScanZones(params?.window) ??
+    (["play", "hand", "discard", "inkwell", "command"] as const);
 
   for (const playerId of ctx.framework.state.playerIds) {
     const visitedCardIds = new Set<string>();

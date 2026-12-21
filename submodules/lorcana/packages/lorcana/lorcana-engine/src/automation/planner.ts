@@ -179,7 +179,7 @@ function isMoveAvailable(
 function getPlayerZoneCardIds(
   board: LorcanaProjectedBoardView,
   playerId: PlayerId,
-  zone: "hand" | "play" | "inkwell" | "discard",
+  zone: "hand" | "play" | "inkwell" | "discard" | "command",
 ): CardInstanceId[] {
   const playerBoard = board.players[playerId];
   if (!playerBoard) {
@@ -193,7 +193,9 @@ function getPlayerZoneCardIds(
         ? playerBoard.play
         : zone === "inkwell"
           ? playerBoard.inkwell
-          : playerBoard.discard;
+          : zone === "command"
+            ? (playerBoard.command ?? [])
+            : playerBoard.discard;
 
   return rawCards.map((cardId) => String(cardId) as CardInstanceId);
 }
@@ -2786,6 +2788,8 @@ function enumerateActivateAbilityCandidates(args: {
         return definition?.cardType === "item" || definition?.cardType === "location";
       }),
     ),
+    // A Coconut's activated abilities are used from outside play (Coconut format).
+    getPlayerZoneCardIds(adapter.board, actorId, "command"),
   )) {
     for (const { ability, abilityIndex } of getActivatedAbilitiesForCard(adapter, cardId)) {
       const costSelections = buildAbilityCostSelectionGroups({

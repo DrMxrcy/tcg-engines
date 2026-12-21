@@ -119,6 +119,8 @@ export type ZoneRuntimeDef = {
   ownerScoped: boolean;
   faceDown?: boolean;
   maxSize?: number;
+  /** See `ZoneConfig.lazyInit`. */
+  lazyInit?: boolean;
 };
 
 export type PublicZoneSummary = {

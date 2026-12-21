@@ -397,6 +397,12 @@ export interface ZoneConfig {
   ownerScoped: boolean;
   faceDown?: boolean;
   maxSize?: number;
+  /**
+   * The zone's state entry is created when a card first enters it, not when the
+   * match is created, so a match that never uses the zone stores exactly what it
+   * stored before the zone existed.
+   */
+  lazyInit?: boolean;
 }
 
 // Re-export ZoneOperationsAPI from zone-operations for convenience

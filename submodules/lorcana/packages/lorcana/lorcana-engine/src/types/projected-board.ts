@@ -60,7 +60,14 @@ export type LorcanaCardDerived = {
 // Network-optimized projection: undefined = use definition default, saves bandwidth
 export type ProjectedLorcanaCardDerived = Partial<LorcanaCardDerived>;
 
-export type LorcanaBoardZoneId = "deck" | "hand" | "play" | "inkwell" | "discard" | "limbo";
+export type LorcanaBoardZoneId =
+  | "deck"
+  | "hand"
+  | "play"
+  | "inkwell"
+  | "discard"
+  | "limbo"
+  | "command";
 
 export type LorcanaProjectedCard = {
   id: CardInstanceId | string;
@@ -100,6 +107,11 @@ export type LorcanaProjectedPlayerBoard = {
   discard: LorcanaProjectedCardId[];
   /** Limbo card IDs that have active play-from-under permissions this turn */
   playableFromUnderCardIds?: LorcanaProjectedCardId[];
+  /**
+   * Coconut format: this player's Coconut, outside the game and shown to every
+   * viewer (zone `command`). Absent when the player has no Coconut.
+   */
+  command?: LorcanaProjectedCardId[];
 };
 
 export type LorcanaProjectedTimerView = {

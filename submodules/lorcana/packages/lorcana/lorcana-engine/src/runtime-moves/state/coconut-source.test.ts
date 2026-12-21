@@ -1,0 +1,383 @@
+// Coconut format: each player may have one Coconut, a card outside the game
+// whose abilities are always on. Rulings (roadmap plan 152): Q1 a Coconut is not
+// a card in any zone of the game, is never in play and can't be chosen, targeted
+// or removed by card effects; its abilities are always on. Q2 (CR 9.2.3) it
+// stops working when its player leaves the game. Q15 a "once during your turn"
+// ability with no printed cost is used whenever an activated ability could be.
+// .agents/skills/lorcana-rules/references/disney-lorcana-comprehensive-rules/Disney-Lorcana-Comprehensive-Rules.md
+// CR 9.2.3: a player who leaves the game takes all of their cards and effects with them.
+
+import { describe, expect, it } from "bun:test";
+import { createRecordCardCatalog, type CardInstanceId, type PlayerId } from "#core";
+import { LorcanaServer } from "../../lorcana-server";
+import {
+  LorcanaMultiplayerTestEngine,
+  PLAYER_ONE,
+  PLAYER_TWO,
+  createMockAction,
+  createMockCharacter,
+} from "../../testing";
+import type { LorcanaMatchRulesInput, LorcanaMatchState } from "../../types";
+
+const third = "player_three" as PlayerId;
+const COCONUT_ZONE = "command";
+
+/** A mock Coconut with one static, one triggered and one activated ability. */
+const mockCoconut = createMockCharacter({
+  id: "mock-coconut",
+  name: "Mock Coconut",
+  cost: 0,
+  abilities: [
+    {
+      id: "mock-coconut-static",
+      name: "COCO STRENGTH",
+      text: "COCO STRENGTH Your characters get +1 {S}.",
+      type: "static",
+      effect: { type: "modify-stat", stat: "strength", modifier: 1, target: "YOUR_CHARACTERS" },
+    },
+    {
+      id: "mock-coconut-trigger",
+      name: "COCO LORE",
+      text: "COCO LORE Whenever you play a character, gain 1 lore.",
+      type: "triggered",
+      trigger: {
+        event: "play",
+        on: { cardType: "character", controller: "you" },
+        timing: "whenever",
+      },
+      effect: { type: "gain-lore", amount: 1, target: "CONTROLLER" },
+    },
+    {
+      id: "mock-coconut-activated",
+      name: "COCO DRAW",
+      text: "COCO DRAW Once during your turn, draw a card.",
+      type: "activated",
+      cost: {},
+      restrictions: [{ type: "once-per-turn" }],
+      effect: { type: "draw", amount: 1, target: "CONTROLLER" },
+    },
+  ],
+});
+
+/** A Coconut whose static ability weakens the other players' characters. */
+const weakeningCoconut = createMockCharacter({
+  id: "mock-coconut-weakening",
+  name: "Weakening Coconut",
+  cost: 0,
+  abilities: [
+    {
+      id: "mock-coconut-weakening-static",
+      name: "COCO WEAKEN",
+      text: "COCO WEAKEN Opposing characters get -1 {S}.",
+      type: "static",
+      effect: {
+        type: "modify-stat",
+        stat: "strength",
+        modifier: -1,
+        target: "ALL_OPPOSING_CHARACTERS",
+      },
+    },
+  ],
+});
+
+/** A Coconut whose ability needs the Coconut itself to be exerted. */
+const exertingCoconut = createMockCharacter({
+  id: "mock-coconut-exerting",
+  name: "Exerting Coconut",
+  cost: 0,
+  abilities: [
+    {
+      id: "mock-coconut-exerting-activated",
+      name: "COCO EXERT",
+      text: "COCO EXERT {E} - Draw a card.",
+      type: "activated",
+      cost: { exert: true },
+      effect: { type: "draw", amount: 1, target: "CONTROLLER" },
+    },
+  ],
+});
+
+const hero = createMockCharacter({ id: "coconut-hero", name: "Hero", cost: 1, strength: 2 });
+const banishChosen = createMockAction({
+  id: "coconut-banish-chosen",
+  name: "Banish Chosen",
+  cost: 0,
+  abilities: [{ type: "action", effect: { type: "banish", target: "CHOSEN_CHARACTER" } }],
+});
+const banishAll = createMockAction({
+  id: "coconut-banish-all",
+  name: "Banish All",
+  cost: 0,
+  abilities: [{ type: "action", effect: { type: "banish", target: "ALL_CHARACTERS" } }],
+});
+
+function commandZone(g: LorcanaMultiplayerTestEngine, playerId: string): CardInstanceId[] {
+  const state = g.getAuthoritativeState() as unknown as LorcanaMatchState;
+  return (state.ctx.zones.private.zoneCards[`${COCONUT_ZONE}:${playerId}`] ??
+    []) as CardInstanceId[];
+}
+
+function coconutOf(g: LorcanaMultiplayerTestEngine, playerId: string): CardInstanceId {
+  const [coconutId] = commandZone(g, playerId);
+  expect(coconutId).toBeDefined();
+  return coconutId!;
+}
+
+function strengthOf(g: LorcanaMultiplayerTestEngine, cardId: CardInstanceId): number {
+  return g.getCardByInstance(cardId).strength ?? 0;
+}
+
+describe("Coconut source: setup (matchRules.coconut)", () => {
+  const filler = createMockCharacter({ id: "coconut-setup-filler", name: "Filler", cost: 1 });
+
+  function createServer(matchRules?: LorcanaMatchRulesInput) {
+    const cardInstances: Record<string, string> = {};
+    const owners: Record<string, string[]> = { [PLAYER_ONE]: [], [PLAYER_TWO]: [] };
+    for (const playerId of [PLAYER_ONE, PLAYER_TWO]) {
+      for (let index = 0; index < 20; index++) {
+        const instanceId = `${playerId}-card-${index}`;
+        cardInstances[instanceId] = filler.id;
+        owners[playerId]!.push(instanceId);
+      }
+      cardInstances[`${playerId}-coconut`] = mockCoconut.id;
+      owners[playerId]!.push(`${playerId}-coconut`);
+    }
+    return new LorcanaServer({
+      seed: "coconut-setup",
+      matchID: "coconut-setup-match",
+      gameID: "coconut-setup-game",
+      goingFirst: PLAYER_ONE as PlayerId,
+      cardCatalog: createRecordCardCatalog("coconut-setup-cards", {
+        [filler.id]: filler,
+        [mockCoconut.id]: mockCoconut,
+      }),
+      players: [{ id: PLAYER_ONE }, { id: PLAYER_TWO }],
+      cardsMaps: { cardInstances, owners },
+      ...(matchRules ? { matchRules } : {}),
+    });
+  }
+
+  const BOTH = {
+    coconut: {
+      cardIds: { [PLAYER_ONE]: `${PLAYER_ONE}-coconut`, [PLAYER_TWO]: `${PLAYER_TWO}-coconut` },
+    },
+  } satisfies LorcanaMatchRulesInput;
+
+  it("puts each player's Coconut outside the deck before opening hands are drawn", () => {
+    const server = createServer(BOTH);
+    const created = server.getState() as LorcanaMatchState;
+    for (const playerId of [PLAYER_ONE, PLAYER_TWO]) {
+      const coconutId = `${playerId}-coconut`;
+      const zones = created.ctx.zones;
+      expect(zones.private.zoneCards[`command:${playerId}`]).toEqual([coconutId]);
+      expect(zones.private.cardIndex[coconutId]).toMatchObject({
+        zoneKey: `command:${playerId}`,
+        ownerID: playerId,
+        controllerID: playerId,
+      });
+      expect(zones.private.zoneCards[`deck:${playerId}`]).toHaveLength(20);
+      expect(zones.private.zoneCards[`deck:${playerId}`]).not.toContain(coconutId);
+      expect(zones.public.zoneSummaries[`deck:${playerId}`]?.count).toBe(20);
+      expect(zones.public.zoneSummaries[`command:${playerId}`]?.count).toBe(1);
+    }
+    // The Coconut's id is not written into G.
+    expect(JSON.stringify(created.G)).not.toContain("-coconut");
+
+    expect(server.chooseFirstPlayer(PLAYER_ONE, PLAYER_ONE)).toBeSuccessfulCommand();
+    const dealt = server.getState() as LorcanaMatchState;
+    for (const playerId of [PLAYER_ONE, PLAYER_TWO]) {
+      expect(dealt.ctx.zones.private.zoneCards[`hand:${playerId}`]).toHaveLength(7);
+      expect(dealt.ctx.zones.private.zoneCards[`deck:${playerId}`]).toHaveLength(13);
+      expect(dealt.ctx.zones.private.zoneCards[`command:${playerId}`]).toEqual([
+        `${playerId}-coconut`,
+      ]);
+    }
+  });
+
+  it("a player may play without a Coconut", () => {
+    const server = createServer({
+      coconut: { cardIds: { [PLAYER_ONE]: `${PLAYER_ONE}-coconut` } },
+    });
+    const state = server.getState() as LorcanaMatchState;
+    expect(state.ctx.zones.private.zoneCards[`command:${PLAYER_ONE}`]).toHaveLength(1);
+    expect(state.ctx.zones.private.zoneCards[`command:${PLAYER_TWO}`] ?? []).toHaveLength(0);
+    expect(state.ctx.zones.private.zoneCards[`deck:${PLAYER_TWO}`]).toHaveLength(21);
+  });
+
+  it("a match without Coconuts has no Coconut zone in its state", () => {
+    for (const server of [createServer(), createServer({})]) {
+      const state = server.getState() as LorcanaMatchState;
+      const zoneKeys = [
+        ...Object.keys(state.ctx.zones.private.zoneCards),
+        ...Object.keys(state.ctx.zones.public.zoneSummaries),
+      ];
+      expect(zoneKeys.filter((key) => key.startsWith("command"))).toEqual([]);
+    }
+  });
+
+  it("rejects a Coconut that is not a card of that player", () => {
+    expect(() =>
+      createServer({ coconut: { cardIds: { [PLAYER_ONE]: `${PLAYER_TWO}-coconut` } } }),
+    ).toThrow("matchRules.coconut");
+    expect(() =>
+      createServer({ coconut: { cardIds: { player_nine: `${PLAYER_ONE}-coconut` } } }),
+    ).toThrow("unknown player");
+    expect(() =>
+      createServer({ coconut: { cardIds: { [PLAYER_ONE]: 7 as unknown as string } } }),
+    ).toThrow("matchRules.coconut");
+  });
+});
+
+describe("Coconut source: abilities (rulings Q1, Q15)", () => {
+  it("its static ability applies to its player's characters only", () => {
+    const g = LorcanaMultiplayerTestEngine.createWithFixture(
+      { coconut: mockCoconut, play: [hero], deck: 5 },
+      { play: [hero], deck: 5 },
+    );
+    const [mine] = g.getCardInstanceIdsInZone("play", PLAYER_ONE);
+    const [theirs] = g.getCardInstanceIdsInZone("play", PLAYER_TWO);
+    expect(strengthOf(g, mine!)).toBe(3);
+    expect(strengthOf(g, theirs!)).toBe(2);
+  });
+
+  it("its triggered ability fires when its player plays a character", () => {
+    const g = LorcanaMultiplayerTestEngine.createWithFixture(
+      { coconut: mockCoconut, hand: [hero], inkwell: 1, deck: 5 },
+      { deck: 5 },
+    );
+    expect(g.asPlayerOne().playCard(hero)).toBeSuccessfulCommand();
+    for (const bagEffect of g.asPlayerOne().getBagEffects()) {
+      expect(g.asPlayerOne().resolveBag(bagEffect.id)).toBeSuccessfulCommand();
+    }
+    expect(g.getLore(PLAYER_ONE)).toBe(1);
+    expect(g.getLore(PLAYER_TWO)).toBe(0);
+  });
+
+  it("its activated ability is used from outside play, once per turn, by its player only", () => {
+    const g = LorcanaMultiplayerTestEngine.createWithFixture(
+      { coconut: mockCoconut, hand: [], deck: 5 },
+      { coconut: mockCoconut, deck: 5 },
+    );
+    const mine = coconutOf(g, PLAYER_ONE);
+    const theirs = coconutOf(g, PLAYER_TWO);
+
+    const moves = g.asPlayerOne().getAvailableMoves();
+    expect(moves.find((move) => move.moveId === "activateAbility")?.selectableCardIds).toEqual([
+      mine,
+    ]);
+
+    expect(g.asPlayerOne().activateAbility(mine, "COCO DRAW")).toBeSuccessfulCommand();
+    expect(g.getCardInstanceIdsInZone("hand", PLAYER_ONE)).toHaveLength(1);
+    expect(commandZone(g, PLAYER_ONE)).toEqual([mine]);
+
+    const again = g.asPlayerOne().activateAbility(mine, "COCO DRAW");
+    expect(again.success).toBe(false);
+    expect(g.getCardInstanceIdsInZone("hand", PLAYER_ONE)).toHaveLength(1);
+
+    expect(g.asPlayerOne().activateAbility(theirs, "COCO DRAW").success).toBe(false);
+    expect(g.getCardInstanceIdsInZone("hand", PLAYER_ONE)).toHaveLength(1);
+  });
+
+  it("an ability that would exert the Coconut can't be used", () => {
+    const g = LorcanaMultiplayerTestEngine.createWithFixture(
+      { coconut: exertingCoconut, deck: 5 },
+      { deck: 5 },
+    );
+    const result = g.asPlayerOne().activateAbility(coconutOf(g, PLAYER_ONE), "COCO EXERT");
+    expect(result.success).toBe(false);
+    expect(g.getCardInstanceIdsInZone("hand", PLAYER_ONE)).toHaveLength(0);
+  });
+
+  it("the bot uses the Coconut's activated ability once and then passes", () => {
+    const g = LorcanaMultiplayerTestEngine.createWithFixture(
+      { coconut: mockCoconut, deck: 5 },
+      { deck: 5 },
+    );
+    const mine = coconutOf(g, PLAYER_ONE);
+    const candidates = g.asPlayerOne().enumerateAutomatedActions().candidates;
+    expect(
+      candidates.some(
+        (candidate) =>
+          candidate.family === "activateAbility" &&
+          (candidate as { cardId?: string }).cardId === mine,
+      ),
+    ).toBe(true);
+
+    let steps = 0;
+    while (g.getBoard("authoritative").turnPlayer === PLAYER_ONE && steps < 10) {
+      expect(g.asServer().takeAutomatedActionForCurrentActor().finalResult.success).toBe(true);
+      steps += 1;
+    }
+    expect(g.getBoard("authoritative").turnPlayer).toBe(PLAYER_TWO);
+    expect(commandZone(g, PLAYER_ONE)).toEqual([mine]);
+  });
+});
+
+describe("Coconut source: never in play, never a target (ruling Q1)", () => {
+  it("is shown publicly to every viewer in its player's Coconut zone, not in play", () => {
+    const g = LorcanaMultiplayerTestEngine.createWithFixture(
+      { coconut: mockCoconut, deck: 5 },
+      { deck: 5 },
+    );
+    const mine = coconutOf(g, PLAYER_ONE);
+    for (const view of ["authoritative", "playerOne", "playerTwo", "spectator"] as const) {
+      const board = g.getBoard(view);
+      expect(board.players[PLAYER_ONE]?.command).toEqual([mine]);
+      expect(board.players[PLAYER_ONE]?.play).toEqual([]);
+      expect(board.players[PLAYER_TWO]?.command).toBeUndefined();
+      expect(board.cards[mine]).toMatchObject({ zone: "command", definitionId: mockCoconut.id });
+    }
+  });
+
+  it("can't be chosen by an opponent's effect", () => {
+    const g = LorcanaMultiplayerTestEngine.createWithFixture(
+      { hand: [banishChosen], deck: 5 },
+      { coconut: mockCoconut, play: [hero], deck: 5 },
+    );
+    const theirs = coconutOf(g, PLAYER_TWO);
+    expect(g.asPlayerOne().playCard(banishChosen, { targets: [theirs] }).success).toBe(false);
+    expect(commandZone(g, PLAYER_TWO)).toEqual([theirs]);
+    // The same effect can choose their character in play.
+    const [character] = g.getCardInstanceIdsInZone("play", PLAYER_TWO);
+    expect(
+      g.asPlayerOne().playCard(banishChosen, { targets: [character!] }),
+    ).toBeSuccessfulCommand();
+    expect(g.getCardInstanceIdsInZone("play", PLAYER_TWO)).toEqual([]);
+    expect(commandZone(g, PLAYER_TWO)).toEqual([theirs]);
+  });
+
+  it("is not a character in play for an effect on all characters", () => {
+    const g = LorcanaMultiplayerTestEngine.createWithFixture(
+      { hand: [banishAll], coconut: mockCoconut, play: [hero], deck: 5 },
+      { coconut: mockCoconut, play: [hero], deck: 5 },
+    );
+    const mine = coconutOf(g, PLAYER_ONE);
+    const theirs = coconutOf(g, PLAYER_TWO);
+    expect(g.asPlayerOne().playCard(banishAll)).toBeSuccessfulCommand();
+    expect(g.getCardInstanceIdsInZone("play", PLAYER_ONE)).toEqual([]);
+    expect(g.getCardInstanceIdsInZone("play", PLAYER_TWO)).toEqual([]);
+    expect(commandZone(g, PLAYER_ONE)).toEqual([mine]);
+    expect(commandZone(g, PLAYER_TWO)).toEqual([theirs]);
+  });
+});
+
+describe("Coconut source: its player leaves the game (ruling Q2, CR 9.2.3)", () => {
+  it("its abilities stop when its player concedes in a 3-player game", () => {
+    const g = LorcanaMultiplayerTestEngine.createWithFixture(
+      { play: [hero], deck: 5 },
+      { coconut: weakeningCoconut, deck: 5 },
+      { additionalPlayers: { [third]: { play: [hero], deck: 5 } } },
+    );
+    const [mine] = g.getCardInstanceIdsInZone("play", PLAYER_ONE);
+    const [thirds] = g.getCardInstanceIdsInZone("play", third);
+    expect(strengthOf(g, mine!)).toBe(1);
+    expect(strengthOf(g, thirds!)).toBe(1);
+
+    expect(g.asPlayerTwo().concede(PLAYER_TWO)).toBeSuccessfulCommand();
+    expect(g.getBoard("authoritative").removedPlayers).toEqual([PLAYER_TWO]);
+    expect(commandZone(g, PLAYER_TWO)).toEqual([]);
+    expect(g.getBoard("authoritative").players[PLAYER_TWO]?.command).toBeUndefined();
+    expect(strengthOf(g, mine!)).toBe(2);
+    expect(strengthOf(g, thirds!)).toBe(2);
+  });
+});

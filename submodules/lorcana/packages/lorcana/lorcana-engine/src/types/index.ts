@@ -114,6 +114,7 @@ export type {
 export { createDefaultCardMeta, createInitialLorcanaG } from "./runtime-state";
 
 export type {
+  LorcanaCoconutRule,
   LorcanaEmptyDeckRule,
   LorcanaMatchRules,
   LorcanaMatchRulesInput,

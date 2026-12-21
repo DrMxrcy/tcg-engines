@@ -37,6 +37,7 @@ import {
 } from "../../effects/triggered-abilities";
 import { emitBeChosenEvents } from "../../effects/be-chosen";
 import { recordBanishedCharacterThisTurn } from "../../state/turn-metrics";
+import { COCONUT_ZONE } from "../../state/coconut-source";
 import { getGrantedActivatedAbilities } from "../../rules/static-ability-utils";
 import { getOrBuildMoveRegistry } from "../../rules/move-registry-cache";
 import { getEffectsForCard } from "../../../rules/static-effect-registry";
@@ -85,6 +86,14 @@ function getControlledCardsInPlay(
   playerId: PlayerId,
 ): readonly string[] {
   return ctx.framework.zones.getCards({ zone: "play", playerId });
+}
+
+/** The player's Coconut (Coconut format), whose activated abilities are used from outside play. */
+function getControlledCoconuts(
+  ctx: ActivatedAbilityReadableContext,
+  playerId: PlayerId,
+): readonly string[] {
+  return ctx.framework.zones.getCards({ zone: COCONUT_ZONE, playerId });
 }
 
 function getActivatedAbilitiesForCard(
@@ -982,7 +991,10 @@ export const activateAbility: LorcanaMoveDefinition<"activateAbility"> = {
     }
 
     const controlledCardsInPlay = getControlledCardsInPlay(ctx, currentPlayer);
-    if (!controlledCardsInPlay.includes(cardId)) {
+    const isCoconut =
+      !controlledCardsInPlay.includes(cardId) &&
+      getControlledCoconuts(ctx, currentPlayer).includes(cardId);
+    if (!controlledCardsInPlay.includes(cardId) && !isCoconut) {
       return createFailure(
         "Card is not in your play zone",
         "ABILITY_CARD_NOT_CONTROLLED_OR_NOT_IN_PLAY",
@@ -1002,6 +1014,14 @@ export const activateAbility: LorcanaMoveDefinition<"activateAbility"> = {
     );
     if (!ability) {
       return createFailure("Activated ability not found", "ABILITY_NOT_FOUND");
+    }
+
+    // A Coconut is outside the game: it can't be exerted or banished to pay a cost.
+    if (isCoconut && (ability.cost?.exert || ability.cost?.banishSelf)) {
+      return createFailure(
+        "A Coconut can't be exerted or banished to pay a cost",
+        "ABILITY_COST_UNAVAILABLE",
+      );
     }
 
     if (ability.condition !== undefined) {
