@@ -110,6 +110,7 @@ const BENEFICIAL_TYPES: ReadonlySet<string> = new Set([
   "put-in-hand",
   "play-card",
   "cost-reduction",
+  "ability-cost-reduction",
   "grant-hand-inkability",
   "grant-discard-inkability",
   "enable-play-from-under",

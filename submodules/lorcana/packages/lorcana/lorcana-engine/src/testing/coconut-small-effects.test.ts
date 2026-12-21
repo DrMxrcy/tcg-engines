@@ -93,6 +93,30 @@ describe("Donald Duck: You pay 1 {I} less to use Boost abilities and to play cha
     );
     expect(plain.asPlayerOne().playCard(plainThree)).not.toBeSuccessfulCommand();
   });
+
+  it("a location with Boost costs 1 {I} less to play; one without Boost does not", () => {
+    const boostLocation = createMockLocation({
+      id: "coco-boost-location",
+      name: "Boost Location",
+      cost: 3,
+      abilities: [{ type: "keyword", keyword: "Boost", value: 2 }],
+    });
+    const plainLocation = createMockLocation({
+      id: "coco-plain-location",
+      name: "Plain Location",
+      cost: 3,
+    });
+    const boosted = LorcanaMultiplayerTestEngine.createWithFixture(
+      { play: [playDiscount], hand: [boostLocation], inkwell: 2, deck: 5 },
+      { deck: 5 },
+    );
+    expect(boosted.asPlayerOne().playCard(boostLocation)).toBeSuccessfulCommand();
+    const plain = LorcanaMultiplayerTestEngine.createWithFixture(
+      { play: [playDiscount], hand: [plainLocation], inkwell: 2, deck: 5 },
+      { deck: 5 },
+    );
+    expect(plain.asPlayerOne().playCard(plainLocation)).not.toBeSuccessfulCommand();
+  });
 });
 
 describe("Dumbo: You may use the {E} abilities of your characters the turn they're played", () => {
@@ -320,6 +344,34 @@ describe("Sisu: All characters with more {S} than each opposing character can qu
     const game = threePlayers({ play: [four] }, {}, { hand: [five], inkwell: 1 });
     expect(game.asPlayerOne().playCard(five)).toBeSuccessfulCommand();
     expect(game.asPlayerOne().quest(five)).not.toBeSuccessfulCommand();
+  });
+
+  it("the bot quests with the drying character it allows, and not without it", () => {
+    // The stand-in is exerted so the only quest candidate is the played character.
+    for (const withSisu of [true, false]) {
+      const game = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          play: withSisu ? [{ card: sisu, exerted: true }] : [],
+          hand: [five],
+          inkwell: 1,
+          deck: 5,
+        },
+        { play: [four], deck: 5 },
+      );
+      expect(game.asPlayerOne().playCard(five)).toBeSuccessfulCommand();
+      const result = game.asPlayerOne().takeAutomatedAction();
+      expect(result.finalResult.success).toBe(true);
+      if (withSisu) {
+        expect(result.selectedCandidate).toMatchObject({
+          family: "quest",
+          cardId: game.asPlayerOne().getCard(five).id,
+        });
+        expect(game.getLore(PLAYER_ONE)).toBe(2);
+      } else {
+        expect(result.selectedCandidate?.family).not.toBe("quest");
+        expect(game.getLore(PLAYER_ONE)).toBe(0);
+      }
+    }
   });
 });
 
