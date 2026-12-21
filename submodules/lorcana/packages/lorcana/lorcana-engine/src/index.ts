@@ -187,6 +187,16 @@ export {
   validateLorcanaPodSeats,
 } from "./runtime-moves/state/pod-preset";
 export type { LorcanaPodDeckFormatId } from "./runtime-moves/state/pod-preset";
+// The Coconut preset (3-4 players, 25 lore, a Coconut per seat, random starting player).
+export {
+  COCONUT_LORE_TO_WIN,
+  LORCANA_COCONUT_PRESET,
+  buildLorcanaCoconutMatchRules,
+  pickLorcanaCoconutStartingPlayer,
+  validateLorcanaCoconutDecks,
+  validateLorcanaCoconutSeats,
+} from "./runtime-moves/state/coconut-preset";
+export type { LorcanaCoconutDeckEntry } from "./runtime-moves/state/coconut-preset";
 
 // ============================================================================
 // Production Serialization Helpers
