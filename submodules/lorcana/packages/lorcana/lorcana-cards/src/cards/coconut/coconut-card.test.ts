@@ -19,7 +19,9 @@ describe("Coconut definitions", () => {
       expect(ids.has(coconut.id)).toBe(false);
       ids.add(coconut.id);
       expect(coconut.id).toBe(`coconut-${String(coconut.catalogNumber).padStart(3, "0")}`);
-      expect(coconut.fullName).toBe(`${coconut.name} - ${coconut.version}`);
+      expect(coconut.fullName).toBe(
+        coconut.version === undefined ? coconut.name : `${coconut.name} - ${coconut.version}`,
+      );
       expect(coconut.fourCopyCardNames).toContain(coconut.fullName);
       expect(coconut.reminderText).toContain(coconut.fullName);
       expect(coconut.versionLabel).toMatch(/^Beta( \d+(\.\d+)?)?$/);
