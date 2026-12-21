@@ -284,6 +284,9 @@ function resolveDslTargets(
   const candidates = resolveCandidateTargets(context.ctx, cardPlayed, descriptor, {
     selectedTargets: context.targets,
     sourceCardId,
+    // Trigger refs ("trigger-subject", ...) read the event that fired the
+    // ability, e.g. "gain lore equal to her {L}" for the singing character.
+    eventSnapshot: context.eventSnapshot,
   });
   return selectTargets(candidates, descriptor, context.targets, { sourceCardId });
 }

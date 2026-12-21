@@ -1644,6 +1644,14 @@ function triggerMatchesEvent(
     return false;
   }
 
+  // "Your other abilities or actions": not this ability's own effect, not challenge damage.
+  if (
+    trigger.sourceFilter?.otherAbilities === true &&
+    (event.happenedInChallenge === true || event.triggerSourceCardId === candidate.sourceId)
+  ) {
+    return false;
+  }
+
   // Check sourceController filter (e.g., "opponent" means only opponent's actions trigger)
   if (trigger.sourceFilter?.sourceController && event.triggerSourceCardId) {
     const sourceOwner = ctx.framework.zones.getCardOwner(event.triggerSourceCardId) as
