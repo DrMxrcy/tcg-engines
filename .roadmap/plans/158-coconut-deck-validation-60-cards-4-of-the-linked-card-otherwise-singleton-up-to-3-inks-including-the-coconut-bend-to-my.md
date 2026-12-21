@@ -3,7 +3,7 @@ id: 158
 title: Coconut deck validation: 60+ cards, 4 of the linked card, otherwise singleton, up to 3 inks including the Coconut, Bend to My Will banned
 type: feature
 version: 0.6.0
-status: planned
+status: done
 created: 2026-12-19
 ---
 
@@ -22,11 +22,14 @@ created: 2026-12-19
 
 ## ✅ Acceptance
 - **Passes when:** valid and invalid deck tests per rule
+  > accepted: 2026-12-21 validate-coconut-deck.test.ts 18 tests (size, linked/extra 4-copy names incl. Pawpsicle and Black Cauldron, singleton, 3 inks incl. dual-ink Coconut, Bend to My Will banned, Hiram legal): before export missing, after 65/65 in src/decks; self-review by parent (lane report and diff of validate-deck.ts); no independent verifier (types-only, no engine path)
 - **Fails if:** other formats change.
 
 ## 🚶 Step-by-Step Checklist
-- [ ] Step 1: Tests -> target: submodules/lorcana/packages/lorcana/lorcana-types/src/decks
-- [ ] Step 2: Format -> target: submodules/lorcana/packages/lorcana/lorcana-types/src/decks
+- [x] Step 1: Tests -> target: submodules/lorcana/packages/lorcana/lorcana-types/src/decks
+  > evidence: validate-coconut-deck.test.ts written first: before SyntaxError COCONUT_FORMAT not found (47 pass / 1 fail) (2026-12-21)
+- [x] Step 2: Format -> target: submodules/lorcana/packages/lorcana/lorcana-types/src/decks
+  > evidence: be6f3f6a7 (ink/app dc798b547): COCONUT_FORMAT, CoconutDeckInput {inkTypes, fourCopyCardNames}, validateCoconutDeck; LORCANA_FORMATS unchanged (test); self-review by parent (lane report and diff of validate-deck.ts); no independent verifier (types-only, no engine path); ink/app 2808ffe24 (batch c11, pushed), fivem: engine 1834 pass / 1 fail (baseline admission test), cards 11820 pass / 7 fail (all generate-legacy-card-map), check-types 0/0/0; 2-player fuzz seeds 2000-2199 0/200 differ from 33a7de8c3; 4-seat pod 200/200 winners and 3-seat 300/300 winners, GATE: PASS (2026-12-21)
 
 ## 📚 Sources
 - Research: .roadmap/notes/coconut-2026-12-19/ (official CR 2.3.0, staff Discord rulings, community findings, card audit, probes); CHORE-126 cross-check note.
