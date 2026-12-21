@@ -1,0 +1,88 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/coconut/022-the-madrigal-family-every-generation.test.ts
+  s_9c509ad8502305::t_347e54134e69ad 29-31
+  s_9c509ad8502305::t_1cac27af221e46 1-28,32-101
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/coconut/029-judy-hopps-uncovering-clues.test.ts
+  s_9c509ad8502305::t_bf24683292198a 1-27,31-97
+  s_9c509ad8502305::t_e9b36fdca1aca8 28-30
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/coconut/coconut-card.test.ts
+  s_9c509ad8502305::t_3841cc57330e94 22-24
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/coconut/023-aladdin-and-genie-mischievous-pals.ts
+  s_9c509ad8502305::t_2cfb15ba24db02 15
+  s_9c509ad8502305::t_24a7642cfa524a 1-11,13,18-49
+  s_9c509ad8502305::t_5d1c813fb4d207 12,14,16-17
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/coconut/015-tinker-bell-giant-fairy.test.ts
+  s_9c509ad8502305::t_bc61a2d73cb50c 1-27,31-78,86-137
+  s_9c509ad8502305::t_425cd3cb8bdae5 28-30,79-85
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/coconut/011-mr-incredible-super-strong.test.ts
+  s_9c509ad8502305::t_1a8a0e75228d92 28-30,66-71,88-92,106-110,121-125
+  s_9c509ad8502305::t_7fdcadec984072 1-27,31-65,72-87,93-94,99-105,111-112,117-120,126-141
+  s_9c509ad8502305::t_3ecd19e3ff7a19 95-98,113-116
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/coconut/020-belle-and-beast-certain-as-the-sun.test.ts
+  s_9c509ad8502305::t_604ceac0de1a6e 1-28,32-108
+  s_9c509ad8502305::t_56164482a99612 29-31
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/coconut/coconut-card.ts
+  s_9c509ad8502305::t_7506e47ebab8dd 45
+  s_9c509ad8502305::t_c718a47fe4ff24 19-26
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/coconut/027-the-black-cauldron.test.ts
+  s_9c509ad8502305::t_3e2845d8ecbf23 1-28,32-66,70,72-82,86-95,99-107,111-117
+  s_9c509ad8502305::t_9e107aa7266081 67-69,71
+  s_9c509ad8502305::t_7e027eef0ceb4c 29-31,83-85,96-98,108-110
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/coconut/index.ts
+  s_9c509ad8502305::t_3e43efd1ce491f 3-4,6-12,23-24,26-32,43-44,46-52
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/coconut/020-belle-and-beast-certain-as-the-sun.ts
+  s_9c509ad8502305::t_9858430855c516 1-11,13-32
+  s_9c509ad8502305::t_e142292ae9a307 12
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/coconut/025-darkwing-duck-and-launchpad-st-canards-finest.ts
+  s_9c509ad8502305::t_5890a1da0e4100 1-42
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/coconut/029-judy-hopps-uncovering-clues.ts
+  s_9c509ad8502305::t_dbda61deaaf211 12,14,16-17
+  s_9c509ad8502305::t_e854c179998ae9 15
+  s_9c509ad8502305::t_31625e29ad367d 1-11,13,18-43
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/coconut/011-mr-incredible-super-strong.ts
+  s_9c509ad8502305::t_fd1ef00636c6ba 12
+  s_9c509ad8502305::t_31890db8905e66 1-11,13-55
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/coconut/015-tinker-bell-giant-fairy.ts
+  s_9c509ad8502305::t_954470285a1c72 12
+  s_9c509ad8502305::t_10086fcaf22bf1 1-11,13-29
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/coconut/023-aladdin-and-genie-mischievous-pals.test.ts
+  s_9c509ad8502305::t_a2b8c5b0a46c62 1-28,32-89,91-93
+  s_9c509ad8502305::t_23b3283e9691b9 90
+  s_9c509ad8502305::t_0c03d528a1d9fc 29-31
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/coconut/025-darkwing-duck-and-launchpad-st-canards-finest.test.ts
+  s_9c509ad8502305::t_295cbee7745986 11,83-89,126-133,137-138
+  s_9c509ad8502305::t_5ed971cead57f7 29-31,134-136
+  s_9c509ad8502305::t_9640162d5a85c5 1-10,12-28,32-82,90-125,139-141
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/coconut/026-pete-bad-guy.test.ts
+  s_9c509ad8502305::t_e874aad1a446ed 29-31,62-73,78-83
+  s_9c509ad8502305::t_93369ce4ff12a3 1-28,32-61,74-77,84-115
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/coconut/026-pete-bad-guy.ts
+  s_9c509ad8502305::t_955978adaba1fe 1-11,13,15-23,29-56
+  s_9c509ad8502305::t_518647a8812428 14
+  s_9c509ad8502305::t_7cbdcaf294a43e 24-28
+  s_9c509ad8502305::t_a6407409202bf9 12
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/coconut/027-the-black-cauldron.ts
+  s_9c509ad8502305::t_11f70a57900cdf 13
+  s_9c509ad8502305::t_881b73709a55f3 1-10,12,14-39
+  s_9c509ad8502305::t_3caf100bbee525 11
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/coconut/types.ts
+  s_9c509ad8502305::t_74fd6695d08dfe 30-31
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/coconut/022-the-madrigal-family-every-generation.ts
+  s_9c509ad8502305::t_db1466558728a8 15-18
+  s_9c509ad8502305::t_b1a9d28d38c95d 1-14,19-52
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6752ac736e433e4a40d3e0c4583f42a36c0fba7d",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
