@@ -27,7 +27,8 @@ export type CoconutDefinition = {
   /** Number in the official app catalog (001-030); the Beta 3 Coconuts after it. */
   catalogNumber: number;
   name: string;
-  version: string;
+  /** Absent when the Coconut has no version name (The Black Cauldron). */
+  version?: string;
   /** "Ariel - Spectacular Singer" */
   fullName: string;
   /** Version footer of the text this definition carries. */

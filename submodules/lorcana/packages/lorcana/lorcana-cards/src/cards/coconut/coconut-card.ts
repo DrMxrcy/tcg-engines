@@ -16,7 +16,14 @@ import type { CoconutDefinition } from "./types";
 export function coconutEngineCard(coconut: CoconutDefinition): CharacterCard {
   const text = `${coconut.reminderText} ${coconut.text}`;
   const i18n = Object.fromEntries(
-    LANGUAGES.map((language) => [language, { name: coconut.name, version: coconut.version, text }]),
+    LANGUAGES.map((language) => [
+      language,
+      {
+        name: coconut.name,
+        ...(coconut.version === undefined ? {} : { version: coconut.version }),
+        text,
+      },
+    ]),
   ) as Record<Languages, I18nProperties>;
   const collectorNumber = String(coconut.catalogNumber).padStart(3, "0");
   return {
@@ -35,7 +42,7 @@ export function coconutEngineCard(coconut: CoconutDefinition): CharacterCard {
     ],
     cardType: "character",
     name: coconut.name,
-    version: coconut.version,
+    ...(coconut.version === undefined ? {} : { version: coconut.version }),
     fullName: coconut.fullName,
     inkType: [...coconut.inkType],
     cost: 0,
