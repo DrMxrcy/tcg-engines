@@ -1,0 +1,22 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/moves/setup/concede-during-setup.test.ts
+  s_9c509ad8502305::t_445a23bedfe793 1-131
+submodules/lorcana/packages/lorcana/lorcana-engine/src/flow/runtime-flow-config.ts
+  s_9c509ad8502305::t_c6712e006e6b51 43-44
+  s_9c509ad8502305::t_283b2fbc4a464c 65
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5b5a0c767cb432fe85738211261db6e837bd0428",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
