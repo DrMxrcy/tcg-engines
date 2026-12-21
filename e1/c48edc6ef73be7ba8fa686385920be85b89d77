@@ -1,0 +1,28 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/moves/abilities/activate-ability.ts
+  s_9c509ad8502305::t_52157ea91e167e 11
+  s_9c509ad8502305::t_eecfa062e60738 144-146
+  s_9c509ad8502305::t_077e3410bfb3bf 1008-1019
+  s_9c509ad8502305::t_83757d296b61ce 1309-1311
+  s_9c509ad8502305::t_8cf5650ca4ddb9 133-143,147-150,152,154-167
+  s_9c509ad8502305::t_097865cdad3f6e 151,153
+submodules/lorcana/packages/lorcana/lorcana-engine/src/types/runtime-state.ts
+  s_9c509ad8502305::t_a14694f8dbeb69 684-691
+submodules/lorcana/packages/lorcana/lorcana-engine/src/testing/once-per-game.test.ts
+  s_9c509ad8502305::t_3d898b18498c99 1-120
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e1c48edc6ef73be7ba8fa686385920be85b89d77",
+  "prompts": {},
+  "sessions": {
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
