@@ -8,6 +8,7 @@ import type {
   ActivatedAbilityDefinition,
   LorcanaCard,
   LorcanaCardMeta,
+  LorcanaG,
   LorcanaMoveDefinition,
 } from "../../../types";
 import { createLorcanaLogProjection } from "../../../types";
@@ -127,6 +128,41 @@ function getUsesPerTurn(ability: ActivatedAbilityDefinition): number | undefined
     return 1;
   }
   return undefined;
+}
+
+function isOncePerGame(ability: ActivatedAbilityDefinition): boolean {
+  const restrictions = (ability as { restrictions?: readonly { type: string }[] }).restrictions;
+  return restrictions?.some((r) => r.type === "once-per-game") === true;
+}
+
+function getOncePerGameUsageKey(cardId: string, abilityId: string): string {
+  return `${cardId}:${abilityId}`;
+}
+
+/** CR 6.1.13.2: tracked per player and per ability copy for the whole game. */
+function hasUsedOncePerGameAbility(
+  G: {
+    readonly oncePerGameAbilityUses?: Readonly<Record<string, Readonly<Record<string, number>>>>;
+  },
+  playerId: PlayerId,
+  cardId: string,
+  abilityId: string,
+): boolean {
+  return (
+    G.oncePerGameAbilityUses?.[playerId]?.[getOncePerGameUsageKey(cardId, abilityId)] !== undefined
+  );
+}
+
+function recordOncePerGameAbilityUse(
+  G: LorcanaG,
+  playerId: PlayerId,
+  cardId: string,
+  abilityId: string,
+  turn: number,
+): void {
+  const uses = (G.oncePerGameAbilityUses ??= {});
+  const playerUses = (uses[playerId] ??= {});
+  playerUses[getOncePerGameUsageKey(cardId, abilityId)] = turn;
 }
 
 function getAbilityUsageCount(
@@ -969,6 +1005,18 @@ export const activateAbility: LorcanaMoveDefinition<"activateAbility"> = {
     const cardMeta = (ctx.cards.require(cardId).meta ?? {}) as LorcanaCardMeta;
     const cost = ability.cost ?? {};
 
+    if (
+      isOncePerGame(ability) &&
+      hasUsedOncePerGameAbility(
+        ctx.G,
+        currentPlayer,
+        cardId,
+        ability.id ?? `ability-${abilityIndex}`,
+      )
+    ) {
+      return createFailure("Ability has already been used this game", "ABILITY_USES_EXHAUSTED");
+    }
+
     const usesPerTurn = getUsesPerTurn(ability);
     if (usesPerTurn !== undefined) {
       const currentTurn = ctx.framework.state.status.turn ?? 1;
@@ -1258,6 +1306,9 @@ export const activateAbility: LorcanaMoveDefinition<"activateAbility"> = {
     const currentTurn = ctx.framework.state.status.turn ?? 1;
     const abilityId = ability.id ?? `ability-${abilityIndex}`;
     const usageCount = getAbilityUsageCount(currentMeta, abilityId, currentTurn) + 1;
+    if (isOncePerGame(ability)) {
+      recordOncePerGameAbilityUse(ctx.G, currentPlayer, cardId, abilityId, currentTurn);
+    }
 
     // Pay banish self cost
     if (cost.banishSelf) {
