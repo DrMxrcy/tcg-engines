@@ -1,0 +1,74 @@
+.roadmap/plans/154-lorcana-small-effects-for-coconut-ability-cost-reduction-e-on-drying-characters-without-an-ability-strength-vs-each.md
+  s_9c509ad8502305::t_6decab546eb2a0 25
+  s_9c509ad8502305::t_ed81aedfb38495 6,31-32
+  s_9c509ad8502305::t_a07a441840ca3f 29-30
+.roadmap/plans/155-lorcana-grant-shift-to-cards-outside-play-mickey-coconut.md
+  s_9c509ad8502305::t_52343be46b8875 6,33-34
+  s_9c509ad8502305::t_e6fb13fe3299f9 31-32
+  s_9c509ad8502305::t_ccbb6c52dffe11 25,27
+.roadmap/plans/156-lorcana-coconut-source-per-player-outside-the-game-untargetable-never-in-play-removed-when-its-player-leaves.md
+  s_9c509ad8502305::t_7e5f9cf7e9a44b 29
+  s_9c509ad8502305::t_0748da85529441 27
+  s_9c509ad8502305::t_7cd868ed4005a7 25
+  s_9c509ad8502305::t_fcf2f7a5812333 35-36
+  s_9c509ad8502305::t_bc5ccc0d8df291 33-34
+  s_9c509ad8502305::t_fddc9736306c12 37-38
+ROADMAP.md
+  s_9c509ad8502305::t_aaad9e771fcd0a 33,40
+  s_9c509ad8502305::t_52343be46b8875 37
+  s_9c509ad8502305::t_c3f81bda57e292 42
+  s_9c509ad8502305::t_ed81aedfb38495 36
+  s_9c509ad8502305::t_0ba10b5dfdc385 35,38
+.roadmap/plans/158-coconut-deck-validation-60-cards-4-of-the-linked-card-otherwise-singleton-up-to-3-inks-including-the-coconut-bend-to-my.md
+  s_9c509ad8502305::t_aaad9e771fcd0a 6,31-32
+  s_9c509ad8502305::t_66f6d4f49d154d 29-30
+  s_9c509ad8502305::t_8f218dbd71ec53 25
+.roadmap/plans/205-lorcana-concede-is-refused-during-the-setup-stages-choose-first-player-mulligan-although-cr-2-3-3-4-allows-conceding-at.md
+  s_9c509ad8502305::t_4965be654d55a9 20
+  s_9c509ad8502305::t_5e54492442e7af 27
+  s_9c509ad8502305::t_35980a1df787a6 16
+  s_9c509ad8502305::t_9f37f9c36cca92 31-32
+  s_9c509ad8502305::t_99fd0b0378727e 17
+  s_9c509ad8502305::t_181361b9c007cb 28
+  s_9c509ad8502305::t_c3f81bda57e292 6,35-36
+  s_9c509ad8502305::t_c76790e1072f24 25
+  s_9c509ad8502305::t_b21d60696e1b3a 21
+  s_9c509ad8502305::t_717c6e4a6458c1 33-34
+.roadmap/config.json
+  s_9c509ad8502305::t_9f37f9c36cca92 1847
+.roadmap/plans/153-lorcana-engine-pieces-for-coconut-once-per-game-lore-amounts-from-the-trigger-subject-other-abilities-trigger-sources.md
+  s_9c509ad8502305::t_759194c4164a64 25
+  s_9c509ad8502305::t_9be4a8bde3f80a 31-32
+  s_9c509ad8502305::t_2a8a9057e703f1 27
+  s_7c89db7029ab1c::t_c5a7adb9408ca4 6,33-34
+CHANGELOG.internal.md
+  s_9c509ad8502305::t_c3f81bda57e292 33
+  s_9c509ad8502305::t_ed81aedfb38495 25
+  s_9c509ad8502305::t_aaad9e771fcd0a 29
+  s_9c509ad8502305::t_52343be46b8875 26
+  s_9c509ad8502305::t_94b6c396850c19 24,27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b49ff7a0efe17a26c2e5c51a62eaeb5bf90dff67",
+  "prompts": {},
+  "sessions": {
+    "s_7c89db7029ab1c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3216e3cc-5525-4665-abfc-4d9a4adc0db2",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    },
+    "s_9c509ad8502305": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "579388e4-eff0-454c-bf46-d7194498ef5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
