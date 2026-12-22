@@ -4,6 +4,8 @@
 // random decks drawn after the first two, so a 2-seat game is unchanged. Multi-seat games scale the action and turn limits by seats.
 // FUZZ_PRESET (optional; needs FUZZ_SEATS 3 or 4): "pod" (plan 151) opens each game with the engine's seeded random starting player
 // (pickLorcanaPodStartingPlayer, seed "fuzz-<seed>") instead of the bots' first-player choice; decks, rules and 20 lore are unchanged.
+// "coconut" (plan 159): the same start, 25 lore, and a Coconut per seat. Coconuts are dealt round-robin by seed and seat, so 31 games
+// cover each of them once per seat; a deck gets 4 copies of up to 3 cards named after its Coconut in place of its last picks.
 import { appendFileSync, mkdirSync } from "node:fs";
 import { describe, expect, it } from "bun:test";
 import { computeAutomatedActionStateFingerprint, createRecordCardCatalog, getLorcanaServerAuthoritativeSnapshot, loadLorcanaServerAuthoritativeState, type LorcanaCard } from "@tcg/lorcana-engine";
@@ -24,10 +26,13 @@ import { all011Cards } from "@tcg/lorcana-cards/cards/011";
 import { all012Cards } from "@tcg/lorcana-cards/cards/012";
 import { all013Cards } from "@tcg/lorcana-cards/cards/013";
 import { all014Cards } from "@tcg/lorcana-cards/cards/014";
+// A variable path: checkouts from before the Coconut cards have no such export, and only the coconut preset needs it.
+const COCONUT_MODULE = "@tcg/lorcana-cards/cards/coconut";
+const COCO: any = process.env.FUZZ_PRESET === "coconut" ? await import(COCONUT_MODULE) : null;
 
 const POOL = [...all001Cards, ...all002Cards, ...all003Cards, ...all004Cards, ...all005Cards, ...all006Cards, ...all007Cards, ...all008Cards, ...all009Cards, ...all010Cards, ...all011Cards, ...all012Cards, ...all013Cards, ...all014Cards]
   .filter((c: any) => c?.name != null && !c.missingImplementation) as LorcanaCard[];
-const CATALOG = createRecordCardCatalog("fuzz", Object.fromEntries((POOL as any[]).map((c) => [c.id, c])) as any);
+const CATALOG = createRecordCardCatalog("fuzz", Object.fromEntries([...(POOL as any[]), ...((COCO?.allCoconuts ?? []) as any[]).map((c) => COCO.coconutEngineCard(c))].map((c) => [c.id, c])) as any);
 const INKS = ["amber", "amethyst", "emerald", "ruby", "sapphire", "steel"];
 const OUT = process.env.FUZZ_OUT ?? "/w/.runs/fuzz";
 const START = Number(process.env.FUZZ_START ?? 0);
@@ -39,8 +44,8 @@ const EXTRA_IDS = ["player_three", "player_four"].slice(0, SEATS - 2);
 const PLAYERS = ["player_one", "player_two", ...EXTRA_IDS];
 const ACTION_LIMIT = MULTI ? 1250 * SEATS : 2500;
 const PRESET = process.env.FUZZ_PRESET ?? "";
-if (PRESET !== "" && PRESET !== "pod") throw new Error("FUZZ_PRESET must be pod, got " + PRESET);
-if (PRESET === "pod" && !MULTI) throw new Error("FUZZ_PRESET=pod needs FUZZ_SEATS 3 or 4");
+if (!["", "pod", "coconut"].includes(PRESET)) throw new Error("FUZZ_PRESET must be pod or coconut, got " + PRESET);
+if (PRESET !== "" && !MULTI) throw new Error("FUZZ_PRESET=" + PRESET + " needs FUZZ_SEATS 3 or 4");
 import { readFileSync as __rf } from "node:fs";
 const EXERCISED = new Set<string>((() => { try { return JSON.parse(__rf(process.env.FUZZ_EXERCISED ?? "/suite/harness/exercised.json", "utf8")); } catch { return []; } })());
 const SETS = [all001Cards, all002Cards, all003Cards, all004Cards, all005Cards, all006Cards, all007Cards, all008Cards, all009Cards, all010Cards, all011Cards, all012Cards, all013Cards, all014Cards].map((s) => new Set((s as any[]).map((c) => c?.id)));
@@ -60,8 +65,20 @@ function buildDeck(r: () => number, mode: number): { deck: LorcanaCard[]; names:
   return { deck, names: picked, inks: [a, b] };
 }
 const ZONES = ["deck", "hand", "play", "discard", "inkwell", "limbo"];
-function countCards(engine: LorcanaMultiplayerTestEngine, p: string) {
+type SeatDeck = ReturnType<typeof buildDeck> & { coconut?: any };
+function giveCoconut(d: SeatDeck, index: number): SeatDeck {
+  const coconut = COCO.allCoconuts[index % COCO.allCoconuts.length];
+  const names = String(coconut.name).split(" & ");
+  const own = [...new Map((POOL as any[]).filter((c) => names.some((n) => c.name === n || c.name.startsWith(n + " &"))).map((c) => [c.name + " - " + c.version, c])).entries()].slice(0, 3);
+  const deck = [...d.deck]; const picked = [...d.names];
+  own.forEach(([name, card], i) => { const at = picked.length - 1 - i; picked[at] = name; for (let n = 0; n < 4; n++) deck[at * 4 + n] = card; });
+  return { ...d, deck, names: picked, coconut };
+}
+/** Fixture fields of a seat beyond its deck: the Coconut and the cards it brings from outside the game. */
+function coconutSeat(d: SeatDeck) { return d.coconut ? { coconut: COCO.coconutEngineCard(d.coconut), collection: d.coconut.collection ?? [] } : {}; }
+function countCards(engine: LorcanaMultiplayerTestEngine, p: string, outside: Set<string>) {
   const s = new Set<string>(); for (const z of ZONES) { const ids = engine.getCardInstanceIdsInZone(z, p); for (const id of ids) s.add(id); if (z === "play") for (const id of ids) for (const u of engine.getCardsUnder(id as any)) s.add(u); }
+  for (const id of outside) s.delete(id);
   return s.size;
 }
 function norm(v: any): any { if (Array.isArray(v)) return v.map(norm); if (v && typeof v === "object") { const o: any = {}; for (const k of Object.keys(v).sort()) { if (/^(timestamp|time|now|createdAt|updatedAt|startedAt|lastUpdated|gameID|matchID|rulesetHash)$/i.test(k)) continue; o[k] = norm(v[k]); } return o; } return v; }
@@ -69,21 +86,23 @@ function normJson(s: any) { return JSON.stringify(norm(s)); }
 function diffPaths(a: any, b: any, p = "", out: string[] = []): string[] { if (out.length > 12) return out; if (typeof a !== typeof b || Array.isArray(a) !== Array.isArray(b)) { out.push(p + " type"); return out; } if (a && typeof a === "object") { const ks = new Set([...Object.keys(a), ...Object.keys(b ?? {})]); for (const k of ks) diffPaths(a[k], b?.[k], p + "." + k, out); return out; } if (a !== b) out.push(p + " " + JSON.stringify(a)?.slice(0, 60) + " != " + JSON.stringify(b)?.slice(0, 60)); return out; }
 function playGame(seedNum: number, captureAll = false) {
   const r = rng(seedNum * 2654435761);
-  const mode = seedNum % 4; const d1 = buildDeck(r, mode), d2 = buildDeck(r, mode); const dx = EXTRA_IDS.map(() => buildDeck(r, mode));
+  const mode = seedNum % 4; let d1: SeatDeck = buildDeck(r, mode), d2: SeatDeck = buildDeck(r, mode); let dx: SeatDeck[] = EXTRA_IDS.map(() => buildDeck(r, mode));
+  if (PRESET === "coconut") { d1 = giveCoconut(d1, seedNum); d2 = giveCoconut(d2, seedNum + 8); dx = dx.map((d, i) => giveCoconut(d, seedNum + 16 + 8 * i)); }
   const fixture = createFixture({ description: "fuzz", id: "fuzz-" + seedNum, name: "fuzz", playerOne: { deck: d1.deck }, playerTwo: { deck: d2.deck }, seed: "fuzz-" + seedNum, skipPreGame: false } as any);
-  const engine = LorcanaMultiplayerTestEngine.createWithFixture(fixture.playerOne, fixture.playerTwo, MULTI ? { seed: "fuzz-" + seedNum, skipPreGame: false, additionalPlayers: Object.fromEntries(EXTRA_IDS.map((id, i) => [id, { deck: dx[i]!.deck }])) } : { seed: "fuzz-" + seedNum, skipPreGame: false });
-  const rec: any = { mode, seed: seedNum, decks: [d1, d2, ...dx].map((d) => ({ inks: d.inks, names: d.names })), issues: [] as any[], fallbacks: {}, blocked: {}, failedExec: 0, moves: {} };
+  const engine = LorcanaMultiplayerTestEngine.createWithFixture({ ...fixture.playerOne, ...coconutSeat(d1) }, { ...fixture.playerTwo, ...coconutSeat(d2) }, MULTI ? { ...(PRESET === "coconut" ? { matchRules: { loreToWin: 25 } } : {}), seed: "fuzz-" + seedNum, skipPreGame: false, additionalPlayers: Object.fromEntries(EXTRA_IDS.map((id, i) => [id, { deck: dx[i]!.deck, ...coconutSeat(dx[i]!) }])) } : { seed: "fuzz-" + seedNum, skipPreGame: false });
+  const rec: any = { mode, seed: seedNum, decks: [d1, d2, ...dx].map((d) => ({ inks: d.inks, names: d.names, ...((d as SeatDeck).coconut ? { coconut: (d as SeatDeck).coconut.id } : {}) })), issues: [] as any[], fallbacks: {}, blocked: {}, failedExec: 0, moves: {} };
+  const outside = new Set<string>(PLAYERS.flatMap((p) => ["collection", "command"].flatMap((z) => ((engine.asServer().getState() as any).ctx.zones.private.zoneCards[z + ":" + p] ?? []) as string[]))); // not part of the 60, also once they left with their player
   const fps: string[] = []; const snaps: string[] = [];
   let actions = 0; let conservationFlagged = false; let lastFp = ""; let repeat = 0;
   try {
-    if (PRESET === "pod") {
-      const pick = (LorcanaEngine as any).pickLorcanaPodStartingPlayer as ((seed: string, seats: readonly string[]) => string) | undefined;
-      if (!pick) throw new Error("FUZZ_PRESET=pod: this engine has no pickLorcanaPodStartingPlayer (plan 151)");
+    if (PRESET !== "") {
+      const pick = (LorcanaEngine as any)[PRESET === "pod" ? "pickLorcanaPodStartingPlayer" : "pickLorcanaCoconutStartingPlayer"] as ((seed: string, seats: readonly string[]) => string) | undefined;
+      if (!pick) throw new Error("FUZZ_PRESET=" + PRESET + ": this engine has no seeded starting player for it (plans 151, 159)");
       const server = engine.asServer(); const first = pick("fuzz-" + seedNum, PLAYERS);
       const chooser = (server.getState() as any).ctx.status.choosingFirstPlayer;
       const chosen = server.chooseFirstPlayer(chooser, first);
-      if (!chosen.success) throw new Error("FUZZ_PRESET=pod: starting player refused: " + (chosen as any).error);
-      rec.preset = "pod"; rec.startingPlayer = first;
+      if (!chosen.success) throw new Error("FUZZ_PRESET=" + PRESET + ": starting player refused: " + (chosen as any).error);
+      rec.preset = PRESET; rec.startingPlayer = first;
     }
     for (; actions < ACTION_LIMIT; actions++) {
       const server = engine.asServer();
@@ -134,7 +153,7 @@ function playGame(seedNum: number, captureAll = false) {
           }
         }
       }
-      if (!conservationFlagged) for (const p of PLAYERS) { const n = countCards(engine, p); if (n !== 60) { conservationFlagged = true; rec.issues.push({ kind: "card-count", player: p, count: n, turn: server.getTurnNumber(), actions, lastMoves: engine.getMoveHistory(4).map((m: any) => m.moveId + ":" + JSON.stringify(m.args ?? m.input ?? {}).slice(0, 200)) }); } }
+      if (!conservationFlagged) for (const p of PLAYERS) { const n = countCards(engine, p, outside); if (n !== 60) { conservationFlagged = true; rec.issues.push({ kind: "card-count", player: p, count: n, turn: server.getTurnNumber(), actions, lastMoves: engine.getMoveHistory(4).map((m: any) => m.moveId + ":" + JSON.stringify(m.args ?? m.input ?? {}).slice(0, 200)) }); } }
       const lore = (server.getState() as any).G.lore ?? {};
       for (const [p, v] of Object.entries(lore)) if ((v as number) < 0) rec.issues.push({ kind: "negative-lore", p, v });
     }
@@ -144,6 +163,7 @@ function playGame(seedNum: number, captureAll = false) {
   }
   rec.exercised = {}; try { for (const m of engine.getMoveHistory() as any[]) { rec.moves[m.moveId] = (rec.moves[m.moveId] ?? 0) + 1; const seen = new Set<string>(); const walk = (v: any) => { if (typeof v === "string") { if (seen.has(v)) return; seen.add(v); try { const d = engine.getCardDefinitionId(v); if (d) rec.exercised[m.moveId + "|" + d] = (rec.exercised[m.moveId + "|" + d] ?? 0) + 1; } catch {} } else if (v && typeof v === "object") for (const x of Object.values(v)) walk(x); }; walk(m.input); } } catch {}
   rec.actions = actions; rec.turns = engine.asServer().getTurnNumber(); rec.winner = engine.asServer().getWinner(); rec.lore = (engine.asServer().getState() as any).G.lore;
+  rec.stateHash = String(Bun.hash(normJson(engine.asServer().getState()))); // final state without ids, times and rulesetHash (which changes with the zone table)
   rec.fpHash = fps.length + ":" + fps[fps.length - 1]; if (captureAll) rec.snaps = snaps;
   if (MULTI) { rec.seats = SEATS; rec.removed = (engine.asServer().getState() as any).G.removedPlayers ?? []; }
   return rec;
