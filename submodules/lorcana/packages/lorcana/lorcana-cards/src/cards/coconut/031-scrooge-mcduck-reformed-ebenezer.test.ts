@@ -242,6 +242,97 @@ describe("Coconut: Scrooge McDuck - Reformed Ebenezer", () => {
     expect(game.getCardsUnder(mineId!)).toEqual([two!]);
   });
 
+  it("a banish at the end of the turn: the choice comes before the next turn starts", () => {
+    const ability = (effect: object) => [{ type: "action", effect } as never];
+    const chosen = {
+      selector: "chosen",
+      count: 1,
+      owner: "any",
+      zones: ["play"],
+      cardTypes: ["character"],
+    };
+    const bless = createMockAction({
+      id: "coco-scrooge-bless",
+      name: "Bless",
+      cost: 0,
+      abilities: ability({
+        type: "modify-stat",
+        stat: "willpower",
+        modifier: 2,
+        duration: "this-turn",
+        target: chosen,
+      }),
+    });
+    const hurt = createMockAction({
+      id: "coco-scrooge-hurt",
+      name: "Hurt",
+      cost: 0,
+      abilities: ability({ type: "deal-damage", amount: 2, target: chosen }),
+    });
+    const game = threePlayers({
+      coconut: scrooge,
+      hand: [bless, hurt],
+      play: [hostWith(down(1))],
+    });
+    const [hostId] = game.getCardInstanceIdsInZone("play", PLAYER_ONE);
+    const [under] = game.getCardsUnder(hostId!);
+    expect(game.asPlayerOne().playCard(bless, { targets: [hostId!] })).toBeSuccessfulCommand();
+    expect(game.asPlayerOne().playCard(hurt, { targets: [hostId!] })).toBeSuccessfulCommand();
+    expect(game.getCardInstanceIdsInZone("play", PLAYER_ONE)).toEqual([hostId!]);
+
+    expect(game.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+    expect(pendingChooser(game)).toBe(PLAYER_ONE);
+    expect(game.getBoard("authoritative").turnPlayer).toBe(PLAYER_ONE);
+    expect(cards(game, "hand", PLAYER_TWO)).toHaveLength(0);
+    expect(game.asPlayerOne().resolveNextPending({ targets: [under!] })).toBeSuccessfulCommand();
+    expect(cards(game, "hand", PLAYER_ONE)).toEqual([under!]);
+    expect(game.getBoard("authoritative").turnPlayer).toBe(PLAYER_TWO);
+    expect(cards(game, "hand", PLAYER_TWO)).toHaveLength(1);
+    expect(discardedThisTurn(game, PLAYER_ONE)).toBe(0);
+  });
+
+  it("a banish while a challenge is declared: the choice comes before the damage", () => {
+    const bully = createMockCharacter({
+      id: "coco-scrooge-bully",
+      name: "Bully",
+      cost: 3,
+      strength: 3,
+      willpower: 9,
+      abilities: [
+        {
+          id: "coco-scrooge-bully-1",
+          type: "triggered",
+          trigger: { event: "challenge", on: "SELF", timing: "whenever" },
+          effect: {
+            type: "banish",
+            target: {
+              selector: "chosen",
+              count: 1,
+              owner: "you",
+              zones: ["play"],
+              cardTypes: ["character"],
+            },
+          },
+        } as never,
+      ],
+    });
+    const game = threePlayers(
+      { coconut: scrooge, play: [{ card: bully, isDrying: false }, hostWith(down(1))] },
+      { play: [{ card: wall, isDrying: false, exerted: true }] },
+    );
+    const [bullyId, hostId] = game.getCardInstanceIdsInZone("play", PLAYER_ONE);
+    const [wallId] = game.getCardInstanceIdsInZone("play", PLAYER_TWO);
+    const [under] = game.getCardsUnder(hostId!);
+    expect(game.asPlayerOne().challenge(bullyId!, wallId!)).toBeSuccessfulCommand();
+    expect(game.asPlayerOne().resolveNextBag({ targets: [hostId!] })).toBeSuccessfulCommand();
+    expect(pendingChooser(game)).toBe(PLAYER_ONE);
+    expect(game.asServer().getDamage(wallId!)).toBe(0);
+    expect(game.asPlayerOne().resolveNextPending({ targets: [under!] })).toBeSuccessfulCommand();
+    expect(cards(game, "hand", PLAYER_ONE)).toEqual([under!]);
+    expect(game.asServer().getDamage(wallId!)).toBe(3);
+    expect(game.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+  });
+
   it("without the Coconut, or after its player left, nobody is asked", () => {
     const without = threePlayers({ hand: [banishAll], play: [hostWith(down(1))] });
     expect(without.asPlayerOne().playCard(banishAll)).toBeSuccessfulCommand();

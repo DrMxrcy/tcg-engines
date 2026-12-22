@@ -53,6 +53,7 @@ import {
 import { getOrBuildMoveRegistry } from "../../rules/move-registry-cache";
 import { isPlayerBlockedFromGainingLore } from "../../rules/lore-gain-restriction";
 import { invalidateStaticEffects } from "../../rules/static-effects-invalidation";
+import { offerFacedownUnderCards } from "../../state/facedown-under-cards";
 import { recordCardDrawnThisTurn } from "../../state/turn-metrics";
 import { detachTemporaryShiftTopCard } from "../../state/shift-stack";
 import { resolveTurnOwnerId } from "../../../core/runtime/turn-owner";
@@ -612,6 +613,7 @@ export function continuePendingTurnTransition(ctx: PassTurnExecutionContext): vo
   for (let step = 0; transitionState && step < maxTransitionSteps; step += 1) {
     // An end-turn ability can win the game before the turn itself ends.
     if (stopTurnTransitionForGameEnd(ctx)) return;
+    if (offerFacedownUnderCards(ctx)) return;
     switch (transitionState.stage) {
       case "end-of-turn": {
         ctx.framework.status.setPhase("end");
@@ -652,6 +654,7 @@ export function continuePendingTurnTransition(ctx: PassTurnExecutionContext): vo
             playerId: transitionState.previousPlayer,
             window: "end-of-turn",
           });
+          offerFacedownUnderCards(ctx);
         }
         if (
           hasPendingBagItems(ctx) ||

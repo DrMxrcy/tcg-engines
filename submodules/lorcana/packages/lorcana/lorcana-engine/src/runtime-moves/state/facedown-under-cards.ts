@@ -7,11 +7,13 @@
  * their own cards.
  *
  * A banish runs in the middle of effects, challenges and costs that cannot stop
- * for a choice. So the cards first go to the discard, and when the move is done
- * each owner, in turn order from the active player, picks which of them go to
- * hand. A pending choice blocks the bag, so nothing resolves in between. A card
- * taken this way counts as never having been in the discard: no "leaves your
- * discard" event, and the turn's discard counts are corrected.
+ * for a choice. So the cards first go to the discard, and as soon as the move
+ * ends, or before the turn or the challenge it is part of goes on, each owner, in
+ * turn order from the active player, picks which of them go to hand. A pending
+ * choice blocks the bag, so nothing resolves in between. A card taken this way
+ * counts as never having been in the discard: no "leaves your discard" event,
+ * and the turn's discard counts are corrected. A card noted while the Coconut was
+ * in the game stays on offer if the Coconut's player then leaves.
  */
 
 import type { CardInstanceId, MoveExecutionContext, PlayerId } from "#core";
@@ -124,22 +126,25 @@ function isInDiscard(ctx: Pick<MoveExecutionContext, "framework">, cardId: CardI
 
 /**
  * Ask the next owner which of their noted cards go to hand. Runs after every
- * move; does nothing while another choice is waiting (that answer's move runs
- * it again) or when nothing was noted.
+ * move, and before a turn transition or a challenge continues; does nothing while
+ * another choice is waiting (that answer's move runs it again) or when nothing
+ * was noted. Returns whether a choice now waits, so the caller must stop.
  */
-export function offerFacedownUnderCards(moveCtx: MoveExecutionContext): void {
-  const ctx = moveCtx as unknown as PlayCardExecutionContext;
+export function offerFacedownUnderCards(
+  baseCtx: Pick<MoveExecutionContext, "cards" | "framework"> & { G: object },
+): boolean {
+  const ctx = baseCtx as unknown as PlayCardExecutionContext;
   const G = ctx.G;
   if (!G.facedownUnderCardChoices?.length) {
-    return;
+    return false;
   }
   const { state } = ctx.framework;
   if (state.status.gameEnded) {
     G.facedownUnderCardChoices = undefined;
-    return;
+    return false;
   }
   if (state.priority.pendingChoice || (G.pendingEffects?.length ?? 0) > 0) {
-    return;
+    return false;
   }
 
   const waiting = G.facedownUnderCardChoices.filter(
@@ -152,7 +157,7 @@ export function offerFacedownUnderCards(moveCtx: MoveExecutionContext): void {
   );
   if (!ownerId) {
     G.facedownUnderCardChoices = undefined;
-    return;
+    return false;
   }
 
   const mine = waiting.filter((choice) => choice.ownerId === ownerId);
@@ -202,6 +207,7 @@ export function offerFacedownUnderCards(moveCtx: MoveExecutionContext): void {
       selectionContext,
     }),
   );
+  return true;
 }
 
 /** Put the picked cards into their owner's hand; the others stay in the discard. */
