@@ -1,0 +1,45 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/play-card-effect.ts
+  s_7a62eee6e81567::t_8546ad6e1da612 613,617
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/003/characters/109-jim-hawkins-space-traveler.test.ts
+  s_7a62eee6e81567::t_8ecf150cd6208d 93-96
+  s_7c89db7029ab1c::t_ca976bcd08eb91 97-98
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/013/characters/012-pocahontas-guiding-the-tribe.test.ts
+  s_7a62eee6e81567::t_eb9272614fc161 88-89
+  s_7a62eee6e81567::t_231d8eb992a51e 64-67
+  s_7c89db7029ab1c::t_6f1f0aeeb81e25 68-69,90-93
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/007/characters/197-aladdin-research-assistant.test.ts
+  s_7a62eee6e81567::t_8aa4b30639674d 94-104
+  s_7c89db7029ab1c::t_f60b2fd0cca625 105-106
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/012/characters/194-fergus-outpost-builder.test.ts
+  s_7a62eee6e81567::t_dda594ebb2154b 160-165,168-177
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/resolve-bag.ts
+  s_7a62eee6e81567::t_10dabca90f6ca5 736-742,748-749,753-757
+  s_7a62eee6e81567::t_cfe0f5a06cc647 743-747
+  s_7a62eee6e81567::t_b9736430d35d63 2
+  s_7a62eee6e81567::t_7eca9dbee5a9fe 15
+  s_7a62eee6e81567::t_a4eb49ba44ffea 750-752
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "bf9b6e0c5fc260caa31a33198938b697f0ec3ace",
+  "prompts": {},
+  "sessions": {
+    "s_7a62eee6e81567": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ff39acee-b241-406c-9f9b-974ada6c29cc",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    },
+    "s_7c89db7029ab1c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3216e3cc-5525-4665-abfc-4d9a4adc0db2",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
