@@ -164,7 +164,8 @@ function readHiddenInformation(
   }
 
   // The pool is a set the actor can work out: all of an owner's cards minus
-  // the ones it sees. Sorting it by instance id drops where each card is and
+  // the ones it sees. For the opponent that is its full unseen deck list, so
+  // the search assumes an open deck list; only where each card is stays hidden. Sorting it by instance id drops where each card is and
   // any dependence on deck-list order. It is never taken from the slots
   // themselves: that set would tell the search which cards are hidden. When
   // the pool is larger than the slots (an unseen card sits outside every
@@ -255,8 +256,11 @@ function sampleDeterminization(
     }
     return { slot, previousId, dealtId };
   });
+  // A slot's previous card may stay undealt (the pool can be larger than the
+  // slots), so its zone entry goes too; dealt cards get theirs back below.
   for (const { previousId } of placements) {
     delete zones.cardMeta[previousId];
+    delete zones.cardIndex[previousId];
   }
   const relabel = new Map<string, string>();
   for (const { slot, previousId, dealtId } of placements) {
