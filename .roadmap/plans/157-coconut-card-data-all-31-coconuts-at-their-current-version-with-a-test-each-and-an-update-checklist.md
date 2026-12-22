@@ -3,7 +3,7 @@ id: 157
 title: Coconut card data: all 31 Coconuts at their current version, with a test each and an update checklist
 type: feature
 version: 0.6.0
-status: planned
+status: done
 created: 2026-12-19
 ---
 
@@ -22,13 +22,23 @@ created: 2026-12-19
 
 ## ✅ Acceptance
 - **Passes when:** 31 definitions with version tags; each test passes against printed text
+  > accepted: 2026-12-21 31 definitions and 31 test files in lorcana-cards/src/cards/coconut, each with versionLabel (Beta 11, 1.1 5, 2 9, 2.1 5, 3 1). fivem, ink/app 28060f67d: card suite 11936 pass / 7 fail (all generate-legacy-card-map, baseline), engine suite 1859 pass / 1 fail (match admission, baseline), adapter 49/49, check-types clean for lorcana-types, lorcana-engine, lorcana-cards
 - **Passes when:** checklist note exists
+  > accepted: 2026-12-21 .roadmap/notes/2026-12-21-coconut-update-checklist.md; working copy in cards/coconut/README.md on ink/app
 - **Fails if:** a text not checked against an official image.
 
 ## 🚶 Step-by-Step Checklist
-- [ ] Step 1: Data and versions -> target: submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/coconut
-- [ ] Step 2: Tests -> target: submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/coconut
-- [ ] Step 3: Checklist note -> target: .roadmap/notes
+- [x] Step 1: Data and versions -> target: submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/coconut
+  > evidence: Robin Hood (014) and Scrooge McDuck (031) complete the 31; commits fad8b296f to 28060f67d. fivem, ink/app 28060f67d: card suite 11936 pass / 7 fail (all generate-legacy-card-map, baseline), engine suite 1859 pass / 1 fail (match admission, baseline), adapter 49/49, check-types clean for lorcana-types, lorcana-engine, lorcana-cards. 2-player fuzz against 2808ffe24, 200 seeds: identical play; 12 final states differ only by the new underFacedown card mark (2026-12-21)
+- [x] Step 2: Tests -> target: submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/coconut
+  > evidence: One test file per Coconut, all green in the card suite. Self-review for spec and quality, plus one independent verifier (sonnet) on dd12f916d: no blockers; its finding that the Scrooge choice came after the turn or challenge had moved on is fixed with two tests in 28060f67d (2026-12-21)
+- [x] Step 3: Checklist note -> target: .roadmap/notes
+  > evidence: Note written: .roadmap/notes/2026-12-21-coconut-update-checklist.md (2026-12-21)
 
 ## 📚 Sources
 - Research: .roadmap/notes/coconut-2026-12-19/ (official CR 2.3.0, staff Discord rulings, community findings, card audit, probes); CHORE-126 cross-check note.
+
+## ⚖️ Rulings
+
+- **Ruling (2026-12-21, agent):** Engine reading, open to owner correction: Scrooge McDuck covers every player, cards already noted stay on offer if the Coconut's player then leaves, and cards moved under another card by Mickey Mouse - Bob Cratchit count as facedown even if they were faceup before.
+- **Ruling (2026-12-21, agent):** App handover for ink/app 28060f67d: new public zone "collection" (classify it in hidden-info.ts and zone-classification.test.ts), withCoconuts returns matchRules.coconut.collectionCardIds, and rulesetHash changes with the zone table, so drain live games before the deploy.

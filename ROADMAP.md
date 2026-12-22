@@ -30,15 +30,15 @@
 
 ### [x] v0.5.0 — 100% · 28 items · shipped 2026-12-20 ([history](CHANGELOG.internal.md))
 
-### [ ] v0.6.0 — 76%
+### [x] v0.6.0 — 100%
 - [x] **#152 Coconut: record the rulings for questions no official source answers** `chore` — 100% ([plan](.roadmap/plans/152-coconut-record-the-rulings-for-questions-no-official-source-answers.md))
 - [x] **#153 Lorcana engine pieces for Coconut: once-per-game, lore amounts from the trigger subject, "other abilities" trigger sources** `feature` — 100% ([plan](.roadmap/plans/153-lorcana-engine-pieces-for-coconut-once-per-game-lore-amounts-from-the-trigger-subject-other-abilities-trigger-sources.md))
 - [x] **#154 Lorcana small effects for Coconut: ability-cost reduction, {E} on drying characters, "without an ability", strength vs each opposing character, John Silver's new text** `feature` — 100% ([plan](.roadmap/plans/154-lorcana-small-effects-for-coconut-ability-cost-reduction-e-on-drying-characters-without-an-ability-strength-vs-each.md))
 - [x] **#155 Lorcana: grant Shift to cards outside play (Mickey Coconut)** `feature` — 100% ([plan](.roadmap/plans/155-lorcana-grant-shift-to-cards-outside-play-mickey-coconut.md))
 - [x] **#156 Lorcana: Coconut source per player (outside the game, untargetable, never "in play", removed when its player leaves)** `feature` — 100% ([plan](.roadmap/plans/156-lorcana-coconut-source-per-player-outside-the-game-untargetable-never-in-play-removed-when-its-player-leaves.md))
-- [ ] **#157 Coconut card data: all 31 Coconuts at their current version, with a test each and an update checklist** `feature` — 0% ([plan](.roadmap/plans/157-coconut-card-data-all-31-coconuts-at-their-current-version-with-a-test-each-and-an-update-checklist.md))
+- [x] **#157 Coconut card data: all 31 Coconuts at their current version, with a test each and an update checklist** `feature` — 100% ([plan](.roadmap/plans/157-coconut-card-data-all-31-coconuts-at-their-current-version-with-a-test-each-and-an-update-checklist.md))
 - [x] **#158 Coconut deck validation: 60+ cards, 4 of the linked card, otherwise singleton, up to 3 inks including the Coconut, Bend to My Will banned** `feature` — 100% ([plan](.roadmap/plans/158-coconut-deck-validation-60-cards-4-of-the-linked-card-otherwise-singleton-up-to-3-inks-including-the-coconut-bend-to-my.md))
-- [ ] **#159 Coconut preset (25 lore) and a 4-player Coconut bot gate** `feature` — 0% ([plan](.roadmap/plans/159-coconut-preset-25-lore-and-a-4-player-coconut-bot-gate.md))
+- [x] **#159 Coconut preset (25 lore) and a 4-player Coconut bot gate** `feature` — 100% ([plan](.roadmap/plans/159-coconut-preset-25-lore-and-a-4-player-coconut-bot-gate.md))
 - [x] **#205 Lorcana: concede is refused during the setup stages (choose first player, mulligan), although CR 2.3.3.4 allows conceding at any point including Setup** `bug` — 100% ([plan](.roadmap/plans/205-lorcana-concede-is-refused-during-the-setup-stages-choose-first-player-mulligan-although-cr-2-3-3-4-allows-conceding-at.md))
 
 ### [ ] v0.7.0 — 0%
