@@ -1,33 +1,39 @@
 import { describe, expect, it } from "bun:test";
 import { pickLorcanaCoconutStartingPlayer, type MatchState } from "@tcg/lorcana-engine";
+import { allCoconuts, allCoconutsById, withCoconuts } from "@tcg/lorcana-cards/cards/coconut";
 import type { CardsMaps } from "@tcg/shared/game-adapter";
 import { lorcanaServerAdapter } from "./adapter";
 import {
   lorcanaCreateServerEngine,
+  lorcanaRestoreEngine,
+  lorcanaSerializeEngine,
   type LorcanaServerEngineCreateInput,
 } from "./lorcana-engine-lifecycle";
 import { LorcanaServerEngine } from "./lorcana-server-engine";
 
 const SEATS = ["p1", "p2", "p3", "p4"];
 
-function cardsMapsFor(seats: readonly string[]): CardsMaps {
-  // Bashful - Hopeless Romantic (set 002, short id "0Tb"): 60 cards plus one instance
-  // standing in for each seat's Coconut (Coconut card data comes later, plan 157).
+/** 60 copies of Bashful - Hopeless Romantic (set 002, short id "0Tb") per seat. */
+function decksFor(seats: readonly string[]): CardsMaps {
   return lorcanaServerAdapter.buildCardInstances(
-    seats.map((owner) => ({ owner, deck: [{ cardId: "0Tb", qty: 61 }] })),
+    seats.map((owner) => ({ owner, deck: [{ cardId: "0Tb", qty: 60 }] })),
   );
 }
 
-/** Each seat's Coconut: the first card instance it owns. */
-function coconutsOf(cardsMaps: CardsMaps, seats: readonly string[]): Record<string, string> {
-  return Object.fromEntries(seats.map((seat) => [seat, cardsMaps.owners[seat]![0]!]));
+/** The decks plus a Coconut per seat; Robin Hood brings Robin's Bow from outside the game. */
+function coconutMatch(seats: readonly string[]) {
+  const ids = ["coconut-014", "coconut-001", "coconut-004", "coconut-031"];
+  return withCoconuts({
+    cardsMaps: decksFor(seats),
+    coconuts: Object.fromEntries(seats.map((seat, i) => [seat, allCoconutsById[ids[i]!]!])),
+  });
 }
 
 function coconutInput(
   seats: readonly string[],
   extra: Partial<LorcanaServerEngineCreateInput> = {},
 ): LorcanaServerEngineCreateInput {
-  const cardsMaps = cardsMapsFor(seats);
+  const { cardsMaps, matchRules } = coconutMatch(seats);
   return {
     gameSlug: "lorcana",
     seed: "coconut-seed",
@@ -36,7 +42,7 @@ function coconutInput(
     playerIds: seats,
     cardsMaps,
     preset: "coconut",
-    matchRules: { coconut: { cardIds: coconutsOf(cardsMaps, seats) } },
+    matchRules,
     ...extra,
   } as LorcanaServerEngineCreateInput;
 }
@@ -74,18 +80,47 @@ describe("lorcanaCreateServerEngine coconut preset", () => {
 
   it("passes on the cards a Coconut brings from outside the game (Robin's Bow)", async () => {
     const input = coconutInput(SEATS);
-    const bow = input.cardsMaps.owners.p1![1]!;
-    const { cardIds } = input.matchRules!.coconut!;
-    const state = stateOf(
-      await lorcanaCreateServerEngine({
-        ...input,
-        matchRules: { coconut: { cardIds, collectionCardIds: { p1: [bow] } } },
-      }),
-    );
+    const [bow] = input.matchRules!.coconut!.collectionCardIds!.p1!;
+    expect(bow).toBeDefined();
+    const state = stateOf(await lorcanaCreateServerEngine(input));
     const zones = (
       state.ctx as unknown as { zones: { private: { zoneCards: Record<string, string[]> } } }
     ).zones.private.zoneCards;
-    expect(zones["collection:p1"]).toEqual([bow]);
+    expect(zones["collection:p1"]).toEqual([bow!]);
+  });
+
+  it("seats every Coconut", async () => {
+    for (const coconut of allCoconuts) {
+      const seats = SEATS.slice(0, 3);
+      const { cardsMaps, matchRules } = withCoconuts({
+        cardsMaps: decksFor(seats),
+        coconuts: Object.fromEntries(seats.map((seat) => [seat, coconut])),
+      });
+      const input = { ...coconutInput(seats), cardsMaps, matchRules };
+      expect(stateOf(await lorcanaCreateServerEngine(input)).ctx.status.phase).toBe("mulligan");
+    }
+  });
+
+  it("restores a saved Coconut game", async () => {
+    const input = coconutInput(SEATS);
+    const engine = await lorcanaCreateServerEngine(input);
+    const snapshot = lorcanaSerializeEngine(engine, input.cardsMaps);
+    const restored = await lorcanaRestoreEngine(snapshot, {
+      player1Id: "p1",
+      player2Id: "p2",
+      playerIds: SEATS,
+    } as Parameters<typeof lorcanaRestoreEngine>[1]);
+    expect(stateOf(restored)).toEqual(stateOf(engine));
+    const board = (restored as LorcanaServerEngine).engine.getBoard();
+    expect(JSON.stringify(board)).toContain("coconut-014");
+  });
+
+  it("rejects a normal card named as a Coconut", async () => {
+    const input = coconutInput(SEATS);
+    const cardIds = { ...input.matchRules!.coconut!.cardIds, p2: input.cardsMaps.owners.p2![0]! };
+    await expect(
+      lorcanaCreateServerEngine({ ...input, matchRules: { coconut: { cardIds } } }),
+    ).rejects.toThrow("is not a Coconut");
   });
 
   it("rejects 2 seats, a seat without a Coconut, other match rules and a first-player chooser", async () => {

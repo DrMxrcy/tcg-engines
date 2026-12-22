@@ -101,6 +101,10 @@
     "./cards/coconut": {
       "types": "./src/cards/coconut/index.ts",
       "default": "./src/cards/coconut/index.ts"
+    },
+    "./cards/coconut/catalog": {
+      "types": "./src/cards/coconut/catalog.ts",
+      "default": "./src/cards/coconut/catalog.ts"
     }
   },
   "scripts": {
