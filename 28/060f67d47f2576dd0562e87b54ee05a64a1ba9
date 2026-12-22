@@ -1,0 +1,28 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/coconut/031-scrooge-mcduck-reformed-ebenezer.test.ts
+  s_7a62eee6e81567::t_905539ad49de5c 245-335
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/moves/core/challenge.ts
+  s_7a62eee6e81567::t_d1f7eae3e09d79 15
+  s_7a62eee6e81567::t_0e485ed04b5aa7 499-504
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/state/facedown-under-cards.ts
+  s_7a62eee6e81567::t_371d4ba5dafab6 10-16,129-131,133-136,139,144,147,160,210
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/moves/turn/pass-turn.ts
+  s_7a62eee6e81567::t_5cb21fd85af068 56
+  s_7a62eee6e81567::t_765ee51af5d799 657
+  s_7a62eee6e81567::t_86a3646cbe450d 616
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "28060f67d47f2576dd0562e87b54ee05a64a1ba9",
+  "prompts": {},
+  "sessions": {
+    "s_7a62eee6e81567": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ff39acee-b241-406c-9f9b-974ada6c29cc",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
