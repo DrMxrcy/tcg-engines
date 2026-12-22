@@ -1,0 +1,22 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/effects/triggered-ability-skip-log.test.ts
+  s_7a62eee6e81567::t_16531b86695c82 47,63-65,152-186
+  s_7a62eee6e81567::t_4cf9d4e421be9f 187-190
+submodules/lorcana/packages/lorcana/lorcana-engine/src/triggered-abilities/index.ts
+  s_7a62eee6e81567::t_ee2d52f79b08a3 2007-2023,2026,2509-2511
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ebc3b88396a56b060b3e76c8f247d697dff81b22",
+  "prompts": {},
+  "sessions": {
+    "s_7a62eee6e81567": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ff39acee-b241-406c-9f9b-974ada6c29cc",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
