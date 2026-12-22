@@ -106,10 +106,12 @@ describe("lorcanaCreateServerEngine coconut preset", () => {
     const engine = await lorcanaCreateServerEngine(input);
     const snapshot = lorcanaSerializeEngine(engine, input.cardsMaps);
     const restored = await lorcanaRestoreEngine(snapshot, {
+      gameSlug: "lorcana",
+      seed: "coconut-seed",
       player1Id: "p1",
       player2Id: "p2",
       playerIds: SEATS,
-    } as Parameters<typeof lorcanaRestoreEngine>[1]);
+    });
     expect(stateOf(restored)).toEqual(stateOf(engine));
     const board = (restored as LorcanaServerEngine).engine.getBoard();
     expect(JSON.stringify(board)).toContain("coconut-014");
