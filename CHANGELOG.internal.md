@@ -18,16 +18,16 @@ _Full work log — every item, including internal/dev work. The curated public c
 ### ⚡ Improved
 - (pending) Follow-up: Lorcana: verify the most-played current-format cards with unverified abilities, top 25 then next 25, in play-rate order — remaining steps
 
-## v0.6.0 — (in progress)
+## v0.6.0 — 2026-12-21
 
 ### ✨ New
 - Lorcana engine pieces for Coconut: once-per-game, lore amounts from the trigger subject, "other abilities" trigger sources
 - Lorcana small effects for Coconut: ability-cost reduction, {E} on drying characters, "without an ability", strength vs each opposing character, John Silver's new text
 - Lorcana: grant Shift to cards outside play (Mickey Coconut)
 - Lorcana: Coconut source per player (outside the game, untargetable, never "in play", removed when its player leaves)
-- (pending) Coconut card data: all 31 Coconuts at their current version, with a test each and an update checklist
+- Coconut card data: all 31 Coconuts at their current version, with a test each and an update checklist
 - Coconut deck validation: 60+ cards, 4 of the linked card, otherwise singleton, up to 3 inks including the Coconut, Bend to My Will banned
-- (pending) Coconut preset (25 lore) and a 4-player Coconut bot gate
+- Coconut preset (25 lore) and a 4-player Coconut bot gate
 
 ### 🐛 Fixed
 - Lorcana: concede is refused during the setup stages (choose first player, mulligan), although CR 2.3.3.4 allows conceding at any point including Setup
