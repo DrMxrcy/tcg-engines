@@ -18,6 +18,7 @@ const TEST_INITIAL_STATE_KEYS = new Set<keyof TestInitialState>([
   "lore",
   "inkDrops",
   "coconut",
+  "collection",
 ]);
 
 export type CanonicalPlayerId = typeof CANONICAL_PLAYER_ONE | typeof CANONICAL_PLAYER_TWO;
@@ -138,6 +139,9 @@ export function buildFixtureSeedBundle(
   const ingestPlayer = (playerId: string, state: TestInitialState) => {
     if (state.coconut) {
       registerCard(playerId, `command:${playerId}`, state.coconut);
+    }
+    for (const card of state.collection ?? []) {
+      registerCard(playerId, `collection:${playerId}`, card);
     }
     const zones: Record<FixtureZoneName, number | unknown[] | undefined> = {
       deck: state.deck,

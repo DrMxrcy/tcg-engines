@@ -568,6 +568,11 @@ export interface LorcanaCardMeta extends Record<string, unknown> {
   atLocationId?: CardInstanceId;
   /** IDs of cards stacked under this top card (Shift stack) */
   cardsUnder?: CardInstanceId[];
+  /**
+   * This card was put facedown under another card (Boost and similar), unlike
+   * the characters under a shifted character. Only on cards under a card.
+   */
+  underFacedown?: true;
   /** ID of the card currently on top of this card in a Shift stack */
   stackParentId?: CardInstanceId;
   /** Whether this card entered play using Shift */
@@ -688,6 +693,18 @@ export interface LorcanaG {
    * the first such use, so games without these abilities never have it.
    */
   oncePerGameAbilityUses?: Record<PlayerId, Record<string, number>>;
+
+  /**
+   * Facedown cards that went from under a character or location to their
+   * owner's discard while a replacement lets the owner put them into their hand
+   * instead (Scrooge McDuck Coconut). Offered as soon as the current move is
+   * done, before any bag ability resolves. Absent when nothing waits.
+   */
+  facedownUnderCardChoices?: {
+    cardId: CardInstanceId;
+    ownerId: PlayerId;
+    sourceId: CardInstanceId;
+  }[];
 
   /** Completed turns per player (persistent across turns) */
   turnsCompletedByPlayer: Record<PlayerId, number>;

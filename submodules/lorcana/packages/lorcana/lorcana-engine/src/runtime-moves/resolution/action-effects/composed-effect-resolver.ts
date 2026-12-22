@@ -191,6 +191,10 @@ import {
   resolveReturnFromDiscardEffect,
 } from "./return-from-discard-effect";
 import { isReturnToHandEffect, resolveReturnToHandEffect } from "./return-to-hand-effect";
+import {
+  isTakeFacedownUnderCardsEffect,
+  resolveTakeFacedownUnderCards,
+} from "../../state/facedown-under-cards";
 import { isRevealTopCardEffect, resolveRevealTopCardEffect } from "./reveal-top-card-effect";
 import { isRevealAndRouteEffect, resolveRevealAndRouteEffect } from "./reveal-and-route-effect";
 import { revealWindowExpiry } from "./reveal-window-expiry";
@@ -1547,6 +1551,7 @@ export const ACTION_EFFECT_RESOLVER_TYPES = [
   "reveal-and-route",
   "exert-inkwell",
   "win-game",
+  "take-facedown-under-cards",
 ] as const;
 
 type SupportedActionEffectType = (typeof ACTION_EFFECT_RESOLVER_TYPES)[number];
@@ -3256,6 +3261,13 @@ const actionEffectResolvers: Record<SupportedActionEffectType, ActionEffectResol
     }
 
     resolveReturnToHandEffect(ctx, cardPlayed, effect as ReturnToHandEffect, resolutionInput);
+    return RESOLVED_ACTION_EFFECT;
+  },
+
+  "take-facedown-under-cards": (ctx, cardPlayed, effect, resolutionInput) => {
+    if (isTakeFacedownUnderCardsEffect(effect)) {
+      resolveTakeFacedownUnderCards(ctx, cardPlayed, effect, resolutionInput);
+    }
     return RESOLVED_ACTION_EFFECT;
   },
 

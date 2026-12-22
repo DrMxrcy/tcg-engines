@@ -3,6 +3,7 @@ import type { LorcanaCard, LorcanaCardMeta, LorcanaG, LorcanaRuntimeCard } from 
 import type { LorcanaCardDerived } from "../../types/projected-board";
 import { cleanupDanglingTargetEffects } from "../effects/continuous-effects";
 import { recomputeLoreToWin } from "../effects/win-condition-effects";
+import { getFacedownCardsUnder, noteFacedownCardsDiscarded } from "./facedown-under-cards";
 import { applyReplacementEffects } from "../effects/replacement-effects";
 import type { ReplacementEvent } from "../effects/replacement-effects";
 
@@ -152,8 +153,10 @@ export function attachShiftStack(
   });
 
   for (const underCardId of cardsUnder) {
+    const underMeta = ctx.cards.getMeta(String(underCardId)) as LorcanaCardMeta | undefined;
     ctx.cards.setMeta(String(underCardId), {
       stackParentId: newTopId,
+      ...(underMeta?.underFacedown ? { underFacedown: true } : {}),
       cardsUnder: undefined,
       state: undefined,
       damage: undefined,
@@ -188,8 +191,10 @@ export function attachAdditionalShiftTarget(
   });
 
   for (const underCardId of additionalCardsUnder) {
+    const underMeta = ctx.cards.getMeta(String(underCardId)) as LorcanaCardMeta | undefined;
     ctx.cards.setMeta(String(underCardId), {
       stackParentId: newTopId,
+      ...(underMeta?.underFacedown ? { underFacedown: true } : {}),
       cardsUnder: undefined,
       state: undefined,
       damage: undefined,
@@ -307,6 +312,11 @@ export function moveCardOutOfPlayWithStack(
     replacedStackEvent = applyReplacementEffects(ctx, zoneChangeEvent);
   }
 
+  const facedownUnder =
+    (replacedStackEvent?.toZone ?? destinationZoneRef.zone) === "discard"
+      ? getFacedownCardsUnder(ctx, cardId)
+      : [];
+
   // Before moving, check if any card in the stack is a location.
   // Characters at that location need their association cleared.
   for (const movedCardId of movedCardIds) {
@@ -350,6 +360,8 @@ export function moveCardOutOfPlayWithStack(
       ctx.cards.patchMeta(String(movedCardId), metaPatch);
     }
   }
+
+  noteFacedownCardsDiscarded(ctx, facedownUnder);
 
   // CR 7.1.6: gained stats end on leaving play, even if the instance is replayed.
   cleanupDanglingTargetEffects(ctx);

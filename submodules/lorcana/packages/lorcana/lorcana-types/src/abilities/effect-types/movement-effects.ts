@@ -189,6 +189,8 @@ export interface PlayCardEffect {
     | "inkwell"
     | "under-self"
     | "revealed"
+    /** From outside the game: the cards a Coconut brings (Robin Hood Coconut). */
+    | "collection"
     | readonly ("hand" | "discard" | "deck")[];
   cardType?: CardType | "song" | "floodborn";
   costRestriction?: { comparison: "less-or-equal" | "equal"; value: number };

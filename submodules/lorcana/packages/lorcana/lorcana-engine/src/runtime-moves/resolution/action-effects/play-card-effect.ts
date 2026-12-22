@@ -64,6 +64,7 @@ import {
   getEffectTargetSelectionInput,
 } from "./selection-state";
 import { isLockedInkwellCard } from "../../state/locked-inkwell";
+import { getPlayerCollectionIds } from "../../state/coconut-source";
 
 type CardDefinitionLike = {
   actionSubtype?: string | null;
@@ -220,6 +221,16 @@ function resolveSourceCards(
     }
 
     return underCards;
+  }
+
+  if (from === "collection") {
+    // The zone holds only the few cards a Coconut names: never a hand picker.
+    const collection = [
+      ...getPlayerCollectionIds(ctx.framework.state, sourcePlayerId),
+    ] as CardInstanceId[];
+    return hasExplicitTargetSelection
+      ? selectedTargets.filter((cardId) => collection.includes(cardId))
+      : collection;
   }
 
   if (from === "discard" || from === "inkwell") {

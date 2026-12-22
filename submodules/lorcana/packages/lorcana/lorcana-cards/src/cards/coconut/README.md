@@ -27,7 +27,8 @@ join the card catalog (`catalog-data.ts`), the deck lookups or the legacy card m
 2. Copy `002-ariel-spectacular-singer.ts` to `NNN-name-version.ts`. Set `id`
    (`coconut-NNN`), `catalogNumber`, `name`, `version`, `fullName`
    (`Name - Version`), `versionLabel` (the image footer: "Beta", "Beta 1.1", ...),
-   `inkType` (both inks of a dual-ink Coconut), `fourCopyCardNames` (the linked card,
+   `inkType` (both inks of a dual-ink Coconut), `collection` (cards the text brings from
+   outside the game, Robin's Bow only so far), `fourCopyCardNames` (the linked card,
    plus any card the text allows at 4 copies), `reminderText` and `text` exactly as
    printed, `source` (which image, date checked), and `abilities` in the normal
    ability DSL with ids `coconut-NNN-1`, `coconut-NNN-2`, ...

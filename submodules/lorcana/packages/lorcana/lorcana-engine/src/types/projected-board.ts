@@ -67,7 +67,8 @@ export type LorcanaBoardZoneId =
   | "inkwell"
   | "discard"
   | "limbo"
-  | "command";
+  | "command"
+  | "collection";
 
 export type LorcanaProjectedCard = {
   id: CardInstanceId | string;
@@ -112,6 +113,11 @@ export type LorcanaProjectedPlayerBoard = {
    * viewer (zone `command`). Absent when the player has no Coconut.
    */
   command?: LorcanaProjectedCardId[];
+  /**
+   * Coconut format: cards this player's Coconut can bring from outside the game
+   * (zone `collection`), shown to every viewer. Absent when there are none.
+   */
+  collection?: LorcanaProjectedCardId[];
 };
 
 export type LorcanaProjectedTimerView = {

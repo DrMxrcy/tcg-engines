@@ -38,6 +38,13 @@ export type LorcanaStartingInkwellRule =
  */
 export type LorcanaCoconutRule = {
   cardIds: Readonly<Record<string, string>>;
+  /**
+   * Cards a player's Coconut brings from outside the game ("from your
+   * collection", Robin Hood's Robin's Bow), keyed by player id. Like the
+   * Coconut they are card instances of that player, taken out of the deck at
+   * setup, into the player's `collection` zone.
+   */
+  collectionCardIds?: Readonly<Record<string, readonly string[]>>;
 };
 
 /**

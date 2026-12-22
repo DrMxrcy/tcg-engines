@@ -44,7 +44,7 @@ import {
 import { getOrBuildDerivedLorcanaCardProjection } from "../runtime-moves/state/derived-card-cache";
 import { DEFAULT_LORE_TO_WIN } from "../runtime-moves/state/game-state-check";
 import { getBaseLoreToWin } from "../runtime-moves/state/match-rules";
-import { isCoconutZoneKey } from "../runtime-moves/state/coconut-source";
+import { isCoconutZoneKey, isCollectionZoneKey } from "../runtime-moves/state/coconut-source";
 import type { StateScopedValueCache } from "../core/runtime/state-scoped-value-cache";
 import type { buildStaticEffectRegistry } from "../rules/static-effect-registry";
 import { getOrBuildCommittedStateRegistry } from "../rules/static-effect-registry-cache";
@@ -375,7 +375,8 @@ function isPublicProjectionZone(zoneKey: string | undefined): boolean {
     zoneKey?.startsWith("play:") === true ||
     zoneKey === "discard" ||
     zoneKey?.startsWith("discard:") === true ||
-    isCoconutZoneKey(zoneKey)
+    isCoconutZoneKey(zoneKey) ||
+    isCollectionZoneKey(zoneKey)
   );
 }
 
@@ -712,6 +713,7 @@ function projectPlayerBoard(args: {
   const deckZone = rawBoard.zones[`deck:${playerId}`];
   const limboZone = rawBoard.zones[`limbo:${playerId}`];
   const commandZone = rawBoard.zones[`command:${playerId}`];
+  const collectionZone = rawBoard.zones[`collection:${playerId}`];
   const authoritativeDeckCards = state.ctx.zones.private.zoneCards[`deck:${playerId}`] as
     | string[]
     | undefined;
@@ -825,6 +827,18 @@ function projectPlayerBoard(args: {
       buildVisibleCard({
         cardId,
         zone: "command",
+        rawBoard,
+        rawCards,
+      }),
+    ),
+  );
+
+  // Cards the Coconut can bring from outside the game, public like the Coconut.
+  const collection = (collectionZone?.cards ?? []).map((cardId) =>
+    registerCard(
+      buildVisibleCard({
+        cardId,
+        zone: "collection",
         rawBoard,
         rawCards,
       }),
@@ -969,6 +983,7 @@ function projectPlayerBoard(args: {
     discard,
     playableFromUnderCardIds,
     ...(command.length > 0 ? { command } : {}),
+    ...(collection.length > 0 ? { collection } : {}),
   };
 }
 

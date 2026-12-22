@@ -521,6 +521,18 @@ export interface GainShiftEffect {
 }
 
 /**
+ * Replacement for every player: a facedown card that would go from under a
+ * character or location to its owner's discard may go to their hand instead.
+ *
+ * @example "If a player would put a facedown card from under a character or
+ * location into their discard, they may put it into their hand instead."
+ * (Scrooge McDuck - Reformed Ebenezer Coconut)
+ */
+export interface FacedownUnderCardsToHandEffect {
+  type: "facedown-under-cards-to-hand";
+}
+
+/**
  * Grants the ability to ink cards from the discard pile
  *
  * @example "You can ink cards from your discard."

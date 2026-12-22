@@ -1575,6 +1575,7 @@ function evaluateTriggeredAbilityCondition(args: {
     case "played-card-name":
     case "put-card-under-self-this-turn":
     case "at-location":
+    case "first-turn":
     case "stat-threshold": {
       // Trigger-defining board-state filters are checked when the event occurs.
       // Secondary "if" conditions (CR 6.2.4) on ability.condition skip this check

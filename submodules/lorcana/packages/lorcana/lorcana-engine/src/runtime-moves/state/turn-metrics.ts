@@ -183,6 +183,17 @@ export function recordCardPutIntoDiscardThisTurn(
   incrementRecord(record, ownerId, amount);
 }
 
+/** A card that turned out to go to hand instead was never put into its owner's discard. */
+export function unrecordCardPutIntoDiscardThisTurn(
+  ctx: Pick<TurnMetricContext, "G">,
+  ownerId: PlayerId,
+): void {
+  const record = ensureTurnMetadata(ctx).cardsPutIntoDiscardThisTurnByOwner;
+  if (record && (record[ownerId] ?? 0) > 0) {
+    record[ownerId] -= 1;
+  }
+}
+
 export function recordCardPutIntoInkwellThisTurn(
   ctx: Pick<TurnMetricContext, "G">,
   cardId: CardInstanceId,

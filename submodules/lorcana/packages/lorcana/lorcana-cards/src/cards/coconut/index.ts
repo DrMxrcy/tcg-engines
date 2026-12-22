@@ -11,6 +11,7 @@ import { donaldDuckFredHoneywellCoconut } from "./010-donald-duck-fred-honeywell
 import { mrIncredibleSuperStrongCoconut } from "./011-mr-incredible-super-strong";
 import { moanaCuriousExplorerCoconut } from "./012-moana-curious-explorer";
 import { johnSilverGreedyTreasureSeekerCoconut } from "./013-john-silver-greedy-treasure-seeker";
+import { robinHoodSneakySleuthCoconut } from "./014-robin-hood-sneaky-sleuth";
 import { tinkerBellGiantFairyCoconut } from "./015-tinker-bell-giant-fairy";
 import { sisuEmboldenedWarriorCoconut } from "./016-sisu-emboldened-warrior";
 import { pocahontasPeacekeeperCoconut } from "./017-pocahontas-peacekeeper";
@@ -27,6 +28,7 @@ import { theBlackCauldronCoconut } from "./027-the-black-cauldron";
 import { meridaWispConjurerCoconut } from "./028-merida-wisp-conjurer";
 import { judyHoppsUncoveringCluesCoconut } from "./029-judy-hopps-uncovering-clues";
 import { mauiHalfSharkCoconut } from "./030-maui-half-shark";
+import { scroogeMcduckReformedEbenezerCoconut } from "./031-scrooge-mcduck-reformed-ebenezer";
 import type { CoconutDefinition } from "./types";
 
 // Format Coconut cards (see README.md). A Coconut is not a card of the game
@@ -48,6 +50,7 @@ export const allCoconuts: CoconutDefinition[] = [
   mrIncredibleSuperStrongCoconut,
   moanaCuriousExplorerCoconut,
   johnSilverGreedyTreasureSeekerCoconut,
+  robinHoodSneakySleuthCoconut,
   tinkerBellGiantFairyCoconut,
   sisuEmboldenedWarriorCoconut,
   pocahontasPeacekeeperCoconut,
@@ -64,6 +67,7 @@ export const allCoconuts: CoconutDefinition[] = [
   meridaWispConjurerCoconut,
   judyHoppsUncoveringCluesCoconut,
   mauiHalfSharkCoconut,
+  scroogeMcduckReformedEbenezerCoconut,
 ];
 
 export const allCoconutsById: Record<string, CoconutDefinition> = {};
@@ -85,6 +89,7 @@ export {
   mrIncredibleSuperStrongCoconut,
   moanaCuriousExplorerCoconut,
   johnSilverGreedyTreasureSeekerCoconut,
+  robinHoodSneakySleuthCoconut,
   tinkerBellGiantFairyCoconut,
   sisuEmboldenedWarriorCoconut,
   pocahontasPeacekeeperCoconut,
@@ -101,8 +106,10 @@ export {
   meridaWispConjurerCoconut,
   judyHoppsUncoveringCluesCoconut,
   mauiHalfSharkCoconut,
+  scroogeMcduckReformedEbenezerCoconut,
 };
 export {
+  coconutCollectionInstanceId,
   coconutDeckInput,
   coconutEngineCard,
   coconutInstanceId,

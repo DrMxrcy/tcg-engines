@@ -82,6 +82,7 @@ export type {
   CountCondition,
   DamageComparisonCondition,
   FirstTurnNonOtpCondition,
+  FirstTurnCondition,
   FirstThisTurnCondition,
   HasAnyDamageCondition,
   HasCardUnderCondition,

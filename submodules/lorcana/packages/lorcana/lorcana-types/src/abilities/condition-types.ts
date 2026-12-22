@@ -1053,6 +1053,15 @@ export interface FirstTurnNonOtpCondition {
 }
 
 /**
+ * The controller has not completed a turn yet, whoever went first.
+ *
+ * @example "At the start of your first turn" (Robin Hood Coconut)
+ */
+export interface FirstTurnCondition {
+  type: "first-turn";
+}
+
+/**
  * Compare the number of opponents the controller has (multiplayer support).
  *
  * @example "if you have 2 or more opponents"
@@ -1295,6 +1304,7 @@ export type Condition =
   | OpponentCountCondition
   | PlayedCardNameCondition
   | FirstTurnNonOtpCondition
+  | FirstTurnCondition
   // Parser catch-all
   | IfCondition
   // Legacy Resolution (deprecated)

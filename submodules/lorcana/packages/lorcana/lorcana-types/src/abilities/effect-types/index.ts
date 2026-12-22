@@ -101,6 +101,7 @@ export type {
   GrantAbilityEffect,
   LoseKeywordEffect,
   GainShiftEffect,
+  FacedownUnderCardsToHandEffect,
   GrantHandInkabilityEffect,
   GrantDiscardInkabilityEffect,
   ModifyStatEffect,

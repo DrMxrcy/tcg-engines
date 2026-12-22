@@ -35,6 +35,7 @@ export const CONDITION_VARIANT_TYPES = [
   "discarded-card-has-classification",
   "during-turn",
   "exerted",
+  "first-turn",
   "first-turn-non-otp",
   "opponent-count",
   "played-card-name",
@@ -114,6 +115,7 @@ export const EVALUATED_CONDITION_TYPES: readonly string[] = [
   "discarded-card-is-card-type",
   "during-turn",
   "exerted",
+  "first-turn",
   "first-turn-non-otp",
   "has-another-character",
   "has-any-damage",
@@ -1344,6 +1346,9 @@ export function evaluateCondition(
         return true;
       });
     }
+
+    case "first-turn":
+      return (ctx.G.turnsCompletedByPlayer?.[ctx.playerId] ?? 0) === 0;
 
     case "first-turn-non-otp": {
       const otp = ctx.framework.state.status.otp as PlayerId | undefined;

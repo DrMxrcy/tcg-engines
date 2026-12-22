@@ -1,4 +1,4 @@
-import type { AbilityDefinition, InkType } from "@tcg/lorcana-types";
+import type { AbilityDefinition, InkType, LorcanaCard } from "@tcg/lorcana-types";
 
 /**
  * Version footer printed on a Coconut's official image ("[Format Coconut] • Beta 2.1").
@@ -46,6 +46,11 @@ export type CoconutDefinition = {
   /** The ability text on the image, word for word ({I}, {L}, {S}, {E} for the icons). */
   text: string;
   source: CoconutTextSource;
+  /**
+   * Cards the text brings from outside the game ("from your collection"), one
+   * copy of each. They are not part of the deck or its copy limits (ruling Q4).
+   */
+  collection?: LorcanaCard[];
   /** The abilities in the normal ability DSL, as if printed on a card. */
   abilities: AbilityDefinition[];
 };
