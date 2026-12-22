@@ -61,7 +61,15 @@ export const stitchRockStarCoconut: CoconutDefinition = {
               stat: "lore",
               modifier: 1,
               duration: "this-turn",
-              target: "CHOSEN_CHARACTER",
+              // A target object, not "CHOSEN_CHARACTER": the string would reuse
+              // the card picked for the play step instead of asking.
+              target: {
+                selector: "chosen",
+                count: 1,
+                owner: "any",
+                zones: ["play"],
+                cardTypes: ["character"],
+              },
             },
           },
         ],
