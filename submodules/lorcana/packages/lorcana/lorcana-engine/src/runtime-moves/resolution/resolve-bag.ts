@@ -746,7 +746,9 @@ export const resolveBag: LorcanaMoveDefinition<"resolveBag"> = {
           cardId: bagEffect.sourceId as CardInstanceId,
         },
         playCardEffect as PlayCardEffect,
-        validationResolutionInput,
+        // The stored input only: the move's own params must not supply the
+        // event data or the chooser this check reads.
+        (bagEffect.resolutionInput ?? {}) as ActionResolutionInput,
         (isSlottedTargetInput(explicitTargets)
           ? [...flattenSlottedTargets(explicitTargets)]
           : [explicitTargets].flat()) as CardInstanceId[],
