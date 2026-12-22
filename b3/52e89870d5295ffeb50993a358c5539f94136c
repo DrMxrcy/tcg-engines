@@ -1,0 +1,31 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/013/characters/127-boo-energetic-child.test.ts
+  s_7a62eee6e81567::t_3f9b920dbb55df 2-6,42-86
+  s_7a62eee6e81567::t_4898a4f26d1b57 87
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/011/items/100-retro-evolution-device.ts
+  s_7a62eee6e81567::t_bf8330fd619720 44-50
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/effects/replacement-effects.ts
+  s_7a62eee6e81567::t_3d6d6a0b8cefc2 774-794
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/moves/core/challenge.ts
+  s_7a62eee6e81567::t_1519bf5276162b 108
+  s_7a62eee6e81567::t_bb445d6ed2b4d4 22-25
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/003/characters/054-rafiki-mystical-fighter.test.ts
+  s_7a62eee6e81567::t_f80ae304ada77b 2-6,94-177
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/011/items/100-retro-evolution-device.test.ts
+  s_7a62eee6e81567::t_f333e1aea5475d 5,85-158
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b352e89870d5295ffeb50993a358c5539f94136c",
+  "prompts": {},
+  "sessions": {
+    "s_7a62eee6e81567": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ff39acee-b241-406c-9f9b-974ada6c29cc",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
