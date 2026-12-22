@@ -1,0 +1,168 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/coconut/031-scrooge-mcduck-reformed-ebenezer.test.ts
+  s_7a62eee6e81567::t_8e73b3db42d46e 255
+  s_7a62eee6e81567::t_f57cdfad31ef21 1-133,135-208,210-217,224-254,256-259
+  s_7a62eee6e81567::t_40b3413a929356 134,209,218-223
+submodules/lorcana/packages/lorcana/lorcana-types/src/abilities/effect-types/index.ts
+  s_7a62eee6e81567::t_4d868e7e38c903 104
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/put-under-effect.ts
+  s_7a62eee6e81567::t_96b05f0b0f6c91 87,124,159
+submodules/lorcana/packages/lorcana/lorcana-types/src/abilities/condition-types.ts
+  s_7a62eee6e81567::t_b7dda6b1f07b66 1056-1063
+  s_7a62eee6e81567::t_55bd84d9b97474 1307
+  s_7a62eee6e81567::t_b32fdf52724616 1055
+submodules/lorcana/packages/lorcana/lorcana-engine/src/triggered-abilities/index.ts
+  s_7a62eee6e81567::t_4bab4872f34f87 1578
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/state/coconut-source.ts
+  s_7a62eee6e81567::t_8ad7dcf1b415bc 34-58
+  s_7a62eee6e81567::t_c4903091e80fdc 123-147
+  s_7a62eee6e81567::t_a15ae27f9e89cd 70
+  s_7a62eee6e81567::t_0d7f1cb6b693ff 165-197,199-202,214-218
+submodules/lorcana/packages/lorcana/lorcana-engine/src/rules/condition-evaluator.ts
+  s_7a62eee6e81567::t_42fc02cb226062 1350-1352
+  s_7a62eee6e81567::t_4e3cfa43418281 38,118
+submodules/lorcana/packages/lorcana/lorcana-engine/src/types/projected-board.ts
+  s_7a62eee6e81567::t_24b2770b80847e 70-71
+  s_7a62eee6e81567::t_531739a1b5caef 116-120
+submodules/lorcana/packages/lorcana/lorcana-engine/src/zones/runtime-zone-config.ts
+  s_7a62eee6e81567::t_40b3413a929356 13-21,151
+  s_7a62eee6e81567::t_d045e05152b397 127-143
+submodules/lorcana/packages/lorcana/lorcana-engine/src/types/match-rules.ts
+  s_7a62eee6e81567::t_42329c44497d64 41-47
+submodules/lorcana/packages/lorcana/lorcana-engine/src/rules/conditions/__tests__/first-turn.test.ts
+  s_7a62eee6e81567::t_06d3725affeb96 1-30
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/__tests__/take-facedown-under-cards.test.ts
+  s_7a62eee6e81567::t_954fac1a682572 1-48
+submodules/lorcana/packages/lorcana/lorcana-engine/src/flow/runtime-flow-config.ts
+  s_7a62eee6e81567::t_32cad70e63c5ae 196-210
+  s_7a62eee6e81567::t_00244c7f38aa23 8-9
+submodules/lorcana/packages/lorcana/lorcana-types/src/abilities/effect-types/modifier-effects.ts
+  s_7a62eee6e81567::t_fb507c347b4980 524-534
+  s_7a62eee6e81567::t_ca1d5a37a692b0 523
+submodules/lorcana/packages/lorcana/lorcana-types/src/abilities/effect-types/movement-effects.ts
+  s_7a62eee6e81567::t_79fedb8963f969 192-193
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/coconut/031-scrooge-mcduck-reformed-ebenezer.ts
+  s_7a62eee6e81567::t_40b3413a929356 15-16
+  s_7a62eee6e81567::t_212576782ab3af 1-14,17-27
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/state/shift-stack.ts
+  s_7a62eee6e81567::t_85eca7ea12181d 364-365
+  s_7a62eee6e81567::t_cbd73acb23a5a0 6
+  s_7a62eee6e81567::t_6f321e3361c60c 315-319
+  s_7a62eee6e81567::t_01d364e41195b7 156,159,194,197
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/coconut/index.ts
+  s_7a62eee6e81567::t_312d56bb2330d9 112
+  s_7a62eee6e81567::t_19a7cff104115e 14
+  s_7a62eee6e81567::t_c3b88aa4cb8201 53,92
+  s_7a62eee6e81567::t_6aac6524606c02 70,109
+  s_7a62eee6e81567::t_d3eff91b512615 31
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/state/coconut-source.test.ts
+  s_7a62eee6e81567::t_f45d20c0e7daa8 282-285
+  s_7a62eee6e81567::t_61878779c1605a 281,286-307,309-335,337,339-340
+  s_7a62eee6e81567::t_c592ba6c6ae68d 308
+  s_7a62eee6e81567::t_fc8176ba290ed2 336,338
+  s_7c89db7029ab1c::t_413392fb8deab9 280
+submodules/lorcana/packages/lorcana/lorcana-engine/src/types/runtime-state.ts
+  s_7a62eee6e81567::t_40b3413a929356 703-707
+  s_7a62eee6e81567::t_6995b4743a6946 697-702,708
+  s_7a62eee6e81567::t_c0ca201c0a73de 571-575
+submodules/lorcana/packages/lorcana/lorcana-types/src/abilities/index.ts
+  s_7a62eee6e81567::t_d8b9c578923452 85
+submodules/lorcana/packages/lorcana/lorcana-server-adapter/src/lorcana-engine-lifecycle.coconut.test.ts
+  s_7a62eee6e81567::t_f5f09509d1f23a 75-89
+  s_7a62eee6e81567::t_4181b2d2b87a65 74
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/state/facedown-under-cards.ts
+  s_7a62eee6e81567::t_5e88943f73c940 1-222
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/coconut/README.md
+  s_7a62eee6e81567::t_4d7d4524e7d0b1 30-31
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-game/project-board.ts
+  s_7a62eee6e81567::t_0559c5e2761460 47
+  s_7a62eee6e81567::t_4aeb511dda5ed3 836-847
+  s_7a62eee6e81567::t_8444a24477e607 986
+  s_7a62eee6e81567::t_32e3ff42d47aea 378-379
+  s_7a62eee6e81567::t_6fe73b6f13575e 716
+submodules/lorcana/packages/lorcana/lorcana-engine/src/testing/lorcana-multiplayer-test-engine-helpers.ts
+  s_7a62eee6e81567::t_a266a35dcd91c4 21
+  s_7a62eee6e81567::t_e7446c524df742 143-145
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-game/definition.ts
+  s_7a62eee6e81567::t_8a53f18896cca1 53-57,59
+  s_7a62eee6e81567::t_3d6979f0f41a94 37
+  s_7a62eee6e81567::t_9aad00cdf97f3c 130
+  s_7a62eee6e81567::t_d0f34d6748b3ba 67
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/coconut/coconut-card.ts
+  s_7a62eee6e81567::t_9fecd43ea4135a 5
+  s_7a62eee6e81567::t_c6238ecadcca8b 131-136
+  s_7a62eee6e81567::t_576073ebab7a78 98-101
+  s_7a62eee6e81567::t_27ce9373e9ba45 86-87
+  s_7a62eee6e81567::t_259d06563b935b 109-111,115,117-118
+  s_7a62eee6e81567::t_cd66f53b3d00c6 68-72
+  s_7a62eee6e81567::t_2ed8594f0fd179 121,123-127
+  s_7a62eee6e81567::t_8255a9d8407b1f 119-120
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/state/player-removal.ts
+  s_7a62eee6e81567::t_f6837f2566fc9d 82-85
+  s_7a62eee6e81567::t_07e707f6ad8f0f 12
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/composed-effect-resolver.ts
+  s_7a62eee6e81567::t_21697488101599 3267-3273
+  s_7a62eee6e81567::t_18cee6f4ef9bfe 1554
+  s_7a62eee6e81567::t_b40d1d0090a764 194-197
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/coconut/014-robin-hood-sneaky-sleuth.test.ts
+  s_7a62eee6e81567::t_1646169075680a 117
+  s_7a62eee6e81567::t_e3de0d2bb5bc35 143-144
+  s_7a62eee6e81567::t_40b3413a929356 47-52,64,75,121
+  s_7a62eee6e81567::t_bf93378fddf904 1-46,53-63,65-74,76-116,119-120,122-142,145-158
+  s_7a62eee6e81567::t_b4f79995926905 118
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/move-cards-from-under-effect.ts
+  s_7a62eee6e81567::t_45ce323771a770 245-251
+  s_7a62eee6e81567::t_dddf9e8fbd4977 182
+  s_7a62eee6e81567::t_10fb23dc05debb 97
+  s_7a62eee6e81567::t_99a2ec38d36bd3 68-72
+  s_7a62eee6e81567::t_8e6fee7b5b0812 128
+  s_7a62eee6e81567::t_950c9864f7b34a 145
+submodules/lorcana/packages/lorcana/lorcana-types/src/abilities/effect-types/combined-types.ts
+  s_7a62eee6e81567::t_b880865cde659b 291
+  s_7a62eee6e81567::t_3a7dc13b22691b 68
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/state/turn-metrics.ts
+  s_7a62eee6e81567::t_3f19cf71f2700b 186-196
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/coconut/types.ts
+  s_7a62eee6e81567::t_e1f2e4ceae4cb5 1
+  s_7a62eee6e81567::t_b86e9e958b3064 49-53
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/coconut/014-robin-hood-sneaky-sleuth.ts
+  s_7a62eee6e81567::t_40b3413a929356 15-18
+  s_7a62eee6e81567::t_161aa410f41f87 1-14,19-62
+submodules/lorcana/packages/lorcana/lorcana-engine/src/testing/index.ts
+  s_7a62eee6e81567::t_4720c3a5a7782e 112-113
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/state/coconut-preset.ts
+  s_7a62eee6e81567::t_44d161fca3d640 113
+  s_7a62eee6e81567::t_a64dc04973a327 86-87
+  s_7a62eee6e81567::t_92335f9f12125f 95
+submodules/lorcana/packages/lorcana/lorcana-server-adapter/src/lorcana-engine-lifecycle.ts
+  s_7a62eee6e81567::t_dc157e166d86b6 200-204
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/play-card-effect.ts
+  s_7a62eee6e81567::t_b714b033906f96 67
+  s_7a62eee6e81567::t_4fff36255876ee 226-235
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/selection-context.ts
+  s_7a62eee6e81567::t_7051005e632b71 1748-1749
+  s_7a62eee6e81567::t_85854a9b1dbbf9 1152
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "dd12f916de0bd950bd2ce9f34b2d5dd00e5cbbed",
+  "prompts": {},
+  "sessions": {
+    "s_7a62eee6e81567": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ff39acee-b241-406c-9f9b-974ada6c29cc",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    },
+    "s_7c89db7029ab1c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3216e3cc-5525-4665-abfc-4d9a4adc0db2",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
