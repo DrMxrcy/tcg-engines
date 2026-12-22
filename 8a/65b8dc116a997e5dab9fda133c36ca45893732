@@ -1,0 +1,40 @@
+ROADMAP.md
+  s_7a62eee6e81567::t_77d19030df8924 33,41
+  s_7a62eee6e81567::t_801be2317b67b4 39
+CHANGELOG.internal.md
+  s_7a62eee6e81567::t_77d19030df8924 21,28,30
+.roadmap/plans/157-coconut-card-data-all-31-coconuts-at-their-current-version-with-a-test-each-and-an-update-checklist.md
+  s_7a62eee6e81567::t_666f3a9287d4d3 33-34
+  s_7a62eee6e81567::t_2258fce63f3c12 6,35-36,40-43
+  s_7a62eee6e81567::t_b0ff8f48236db7 27
+  s_7a62eee6e81567::t_d7708c64ecbb45 44
+  s_7a62eee6e81567::t_4c76e7b5545f22 25
+  s_7a62eee6e81567::t_e698d86162d83b 31-32
+.roadmap/plans/159-coconut-preset-25-lore-and-a-4-player-coconut-bot-gate.md
+  s_7a62eee6e81567::t_6ec40b33b1afec 25
+  s_7a62eee6e81567::t_77d19030df8924 6,33-34
+  s_7a62eee6e81567::t_801be2317b67b4 27,31-32
+.roadmap/notes/2026-12-21-coconut-update-checklist.md
+  s_7a62eee6e81567::t_b26a40a8c35204 1-38
+CHANGELOG.md
+  s_7a62eee6e81567::t_77d19030df8924 11
+.roadmap/config.json
+  s_7a62eee6e81567::t_77d19030df8924 1856-1857
+  s_7a62eee6e81567::t_bba53b1c048797 1847
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8a65b8dc116a997e5dab9fda133c36ca45893732",
+  "prompts": {},
+  "sessions": {
+    "s_7a62eee6e81567": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ff39acee-b241-406c-9f9b-974ada6c29cc",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
