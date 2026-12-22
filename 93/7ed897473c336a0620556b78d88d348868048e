@@ -1,0 +1,57 @@
+ROADMAP.md
+  s_7a62eee6e81567::t_35a7cf8264bc7c 17,43
+.roadmap/notes/2026-12-22-app-pin-handoff-ebc3b8839.md
+  s_7a62eee6e81567::t_bc5cec4258af16 3-4
+.roadmap/notes/2026-12-22-app-pin-handoff-5b6497aa5.md
+  s_7a62eee6e81567::t_15031e0f8ecaf8 1-24
+.roadmap/config.json
+  s_7a62eee6e81567::t_35a7cf8264bc7c 3
+  s_7a62eee6e81567::t_564413b020ac4d 1965
+  s_7a62eee6e81567::t_9bf3a950b100fe 1956
+  s_7a62eee6e81567::t_83bad9d1ded0ed 1986-1987
+  s_7a62eee6e81567::t_ffb3ccd6342645 1977-1978
+CHANGELOG.md
+  s_7a62eee6e81567::t_83bad9d1ded0ed 9-11
+  s_7a62eee6e81567::t_47ae1cbd926cdc 7
+.roadmap/plans/220-lorcana-multiplayer-a-challenging-player-who-picked-discard-a-card-for-flynn-rider-and-leaves-before-choosing-the-card.md
+  s_7a62eee6e81567::t_8717d316b03105 15
+  s_7a62eee6e81567::t_27672d1fc60b60 21
+  s_7a62eee6e81567::t_16fcd7e1e0e525 25
+  s_7a62eee6e81567::t_e63bfaf8d20389 27
+  s_7a62eee6e81567::t_1445715654c93f 16
+  s_7a62eee6e81567::t_564413b020ac4d 31-32
+  s_7a62eee6e81567::t_c4cf1d95569603 12
+  s_7a62eee6e81567::t_776234f46d1dc7 28
+  s_7a62eee6e81567::t_9bf3a950b100fe 5
+  s_7a62eee6e81567::t_197b91cd926afa 17
+  s_7a62eee6e81567::t_b8c04f49e38d58 20
+  s_7a62eee6e81567::t_7bba100ae46bd7 6
+  s_7a62eee6e81567::t_a2577f38bd968a 33-35
+  s_7a62eee6e81567::t_496f7597722f02 36
+CHANGELOG.internal.md
+  s_197d8f1a8ea386::t_0eae75860de610 10,13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "937ed897473c336a0620556b78d88d348868048e",
+  "prompts": {},
+  "sessions": {
+    "s_197d8f1a8ea386": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "059172d2-321f-48a8-8e64-e5a2d71dec98",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    },
+    "s_7a62eee6e81567": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ff39acee-b241-406c-9f9b-974ada6c29cc",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
