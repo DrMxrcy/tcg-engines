@@ -1,0 +1,29 @@
+.roadmap/config.json
+  s_7a62eee6e81567::t_7ebc1fe842425e 1656,1665,1914-1915
+CHANGELOG.internal.md
+  s_7a62eee6e81567::t_afbf017c72fd40 12-14,18-21
+CHANGELOG.md
+  s_7a62eee6e81567::t_4734c1a9b40694 11
+ROADMAP.md
+  s_7a62eee6e81567::t_6c82cd9651168c 36,43-44
+.roadmap/plans/183-follow-up-bot-information-set-mcts-with-determinization-as-an-optional-stronger-policy-for-headless-games-and-hints.md
+  s_7a62eee6e81567::t_b73c1ff725f6f9 5
+.roadmap/plans/184-follow-up-lorcana-verify-the-most-played-current-format-cards-with-unverified-abilities-top-25-then-next-25-in-play.md
+  s_7a62eee6e81567::t_9dfe730434b0bd 5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "aba076f7d79e0974167fbe255694e055050c26c1",
+  "prompts": {},
+  "sessions": {
+    "s_7a62eee6e81567": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ff39acee-b241-406c-9f9b-974ada6c29cc",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
