@@ -61,6 +61,12 @@ describe("Pocahontas - Guiding the Tribe", () => {
         resolveOptional: true,
         targets: [costTwoCharacter],
       }),
+    ).not.toBeSuccessfulCommand();
+    // The choice is refused, and the player can still decline.
+    expect(
+      testEngine
+        .asPlayerOne()
+        .resolvePendingByCard(pocahontasGuidingTheTribe, { resolveOptional: false }),
     ).toBeSuccessfulCommand();
 
     expect(testEngine.asPlayerOne().getCardZone(costTwoCharacter)).toBe("hand");
@@ -79,6 +85,12 @@ describe("Pocahontas - Guiding the Tribe", () => {
         resolveOptional: true,
         targets: [costZeroCharacter],
       }),
+    ).not.toBeSuccessfulCommand();
+    // The choice is refused, and the player can still decline.
+    expect(
+      testEngine
+        .asPlayerOne()
+        .resolvePendingByCard(pocahontasGuidingTheTribe, { resolveOptional: false }),
     ).toBeSuccessfulCommand();
 
     expect(testEngine.asPlayerOne().getCardZone(costZeroCharacter)).toBe("hand");

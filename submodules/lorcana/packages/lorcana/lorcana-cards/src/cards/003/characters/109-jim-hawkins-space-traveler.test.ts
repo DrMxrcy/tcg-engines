@@ -84,14 +84,18 @@ describe("Jim Hawkins - Space Traveler", () => {
       const locationId = testEngine.findCardInstanceId(expensiveLocation, "hand");
       expect(testEngine.asPlayerOne().playCard(jimHawkinsSpaceTraveler)).toBeSuccessfulCommand();
 
-      // The bag effect is present but resolving it with the expensive location does nothing
       expect(testEngine.asPlayerOne().getBagCount()).toBe(1);
-      const [bagEffect] = testEngine.asPlayerOne().getBagEffects();
       expect(
         testEngine.asPlayerOne().resolvePendingByCard(jimHawkinsSpaceTraveler, {
           resolveOptional: true,
           targets: [locationId],
         }),
+      ).not.toBeSuccessfulCommand();
+      // The choice is refused, and the player can still decline.
+      expect(
+        testEngine
+          .asPlayerOne()
+          .resolvePendingByCard(jimHawkinsSpaceTraveler, { resolveOptional: false }),
       ).toBeSuccessfulCommand();
 
       // The expensive location stays in hand because it was filtered out

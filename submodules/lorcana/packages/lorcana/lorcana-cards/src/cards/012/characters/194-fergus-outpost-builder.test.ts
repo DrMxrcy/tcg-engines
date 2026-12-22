@@ -157,12 +157,24 @@ describe("Fergus - Outpost Builder", () => {
         testEngine.asPlayerOne().challenge(fergusOutpostBuilder, attacker),
       ).toBeSuccessfulCommand();
 
-      // Attempt to play the too-expensive location should not put it in play.
-      testEngine.asPlayerOne().resolvePendingByCard(fergusOutpostBuilder, {
-        targets: [expensiveLocation],
-      });
+      // The too-expensive location is refused, and the trigger is not used up.
+      expect(
+        testEngine.asPlayerOne().resolvePendingByCard(fergusOutpostBuilder, {
+          targets: [expensiveLocation],
+        }),
+      ).not.toBeSuccessfulCommand();
 
       expect(testEngine.asPlayerOne().getCardZone(expensiveLocation)).toBe("hand");
+      expect(testEngine.asPlayerOne().getBagCount()).toBe(1);
+
+      // The bot is offered no answer that names it, and can still decline.
+      const locationId = testEngine.findCardInstanceId(expensiveLocation, "hand", PLAYER_ONE);
+      const answers = testEngine
+        .asServer()
+        .enumerateAutomatedActionsForCurrentActor()
+        .candidates.flatMap((candidate) => (candidate.family === "resolveBag" ? [candidate] : []));
+      expect(answers.filter((answer) => answer.targets?.includes(locationId))).toEqual([]);
+      expect(answers.some((answer) => answer.resolveOptional === false)).toBe(true);
     });
   });
 

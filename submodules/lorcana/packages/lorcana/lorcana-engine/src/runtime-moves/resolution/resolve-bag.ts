@@ -1,4 +1,5 @@
 import type { CardInstanceId, PlayerId, RuntimeValidationResult } from "#core";
+import type { PlayCardEffect } from "@tcg/lorcana-types";
 import type {
   BagEffectEntry,
   CardPlayedPayload,
@@ -11,6 +12,7 @@ import { continuePendingChallengeResolution } from "../moves/core/challenge";
 import { continuePendingTurnTransition } from "../moves/turn/pass-turn";
 import { isScryEffect, validateScrySelection } from "./action-effects/scry-effect";
 import { resolveActionEffect } from "./action-effects/composed-effect-resolver";
+import { validatePlayCardEffectSelection } from "./action-effects/play-card-effect";
 import type { ActionResolutionInput } from "./action-effects/types";
 import { evaluateActionCondition } from "./action-effects/action-condition-evaluator";
 import {
@@ -731,6 +733,28 @@ export const resolveBag: LorcanaMoveDefinition<"resolveBag"> = {
       (requirements.isOptional || effectContainsOptional(bagEffect.effect));
     const controllerId = bagEffect.controllerId as PlayerId;
     const effectRecord = bagEffect.effect as Record<string, unknown> | null;
+    const playCardEffect = (
+      effectRecord?.type === "optional" ? effectRecord.effect : effectRecord
+    ) as { type?: unknown } | null | undefined;
+    if (playCardEffect?.type === "play-card" && explicitTargetCount > 0 && !isDecliningOptional) {
+      // Read-only use: the validator only inspects zones and card definitions.
+      const playCardValidation = validatePlayCardEffectSelection(
+        ctx as unknown as Parameters<typeof validatePlayCardEffectSelection>[0],
+        {
+          ...(bagEffect.cardPlayed as CardPlayedPayload),
+          playerId: controllerId,
+          cardId: bagEffect.sourceId as CardInstanceId,
+        },
+        playCardEffect as PlayCardEffect,
+        validationResolutionInput,
+        (isSlottedTargetInput(explicitTargets)
+          ? [...flattenSlottedTargets(explicitTargets)]
+          : [explicitTargets].flat()) as CardInstanceId[],
+      );
+      if (!playCardValidation.valid) {
+        return playCardValidation;
+      }
+    }
     const resolutionInput = bagEffect.resolutionInput as PendingActionResolutionInput | undefined;
     const effectForTargetAnalysis =
       effectRecord?.type === "or" && typeof resolutionInput?.choiceIndex === "number"

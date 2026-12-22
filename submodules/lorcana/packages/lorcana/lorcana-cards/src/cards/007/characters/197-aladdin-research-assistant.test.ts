@@ -91,16 +91,19 @@ describe("Aladdin - Research Assistant", () => {
       expect(testEngine.asPlayerOne().quest(aladdinResearchAssistant)).toBeSuccessfulCommand();
 
       // HELPING HAND triggers but the Ally cost 4 does not match the cost restriction
-      const bagCount = testEngine.asPlayerOne().getBagCount();
-      if (bagCount > 0) {
-        const [bagEffect] = testEngine.asPlayerOne().getBagEffects();
-        expect(
-          testEngine.asPlayerOne().resolvePendingByCard(aladdinResearchAssistant, {
-            resolveOptional: true,
-            targets: [allyCharacterCost4],
-          }),
-        ).toBeSuccessfulCommand();
-      }
+      expect(testEngine.asPlayerOne().getBagCount()).toBe(1);
+      expect(
+        testEngine.asPlayerOne().resolvePendingByCard(aladdinResearchAssistant, {
+          resolveOptional: true,
+          targets: [allyCharacterCost4],
+        }),
+      ).not.toBeSuccessfulCommand();
+      // The choice is refused, and the player can still decline.
+      expect(
+        testEngine
+          .asPlayerOne()
+          .resolvePendingByCard(aladdinResearchAssistant, { resolveOptional: false }),
+      ).toBeSuccessfulCommand();
 
       // The expensive ally should still be in hand (not played for free)
       expect(testEngine.asPlayerOne().getCardZone(allyCharacterCost4)).toBe("hand");
