@@ -1378,16 +1378,33 @@ function appendDeckAwareHeuristics(
   };
 }
 
+/** The question a "you may" answer belongs to, and what it answers. */
+function readOptionalAnswer(
+  candidate: AutomatedActionCandidate,
+): { accepted: boolean; hasTargets: boolean; question: string } | undefined {
+  if (
+    (candidate.family !== "resolveBag" && candidate.family !== "resolveEffect") ||
+    typeof candidate.resolveOptional !== "boolean"
+  ) {
+    return undefined;
+  }
+  return {
+    accepted: candidate.resolveOptional,
+    hasTargets: (candidate.targets?.length ?? 0) > 0,
+    question: candidate.family === "resolveBag" ? candidate.bagId : candidate.effectId,
+  };
+}
+
 function compareDeckAwareCandidateRecords(
-  left: CandidateSummaryRecord,
-  right: CandidateSummaryRecord,
+  left: CandidateSummaryRecord & { rankingScore: number },
+  right: CandidateSummaryRecord & { rankingScore: number },
 ): number {
   const familyOrder = left.breakdown.effectiveFamilyOrder - right.breakdown.effectiveFamilyOrder;
   if (familyOrder !== 0) {
     return familyOrder;
   }
 
-  const scoreOrder = right.breakdown.totalScore - left.breakdown.totalScore;
+  const scoreOrder = right.rankingScore - left.rankingScore;
   if (scoreOrder !== 0) {
     return scoreOrder;
   }
@@ -1403,16 +1420,42 @@ function summarizeDeckAwareLoreRaceCandidatesWithConfig(
   const preferences = resolveStrategyPreferences(context);
   const baseSummaries = summarizeLoreRaceCandidates(context, candidates, preferences);
 
-  return baseSummaries
-    .map((summary, baseIndex) => {
-      const breakdown = buildDeckAwareBreakdown(context, summary, config);
+  const records = baseSummaries.map((summary, baseIndex) => {
+    const breakdown = buildDeckAwareBreakdown(context, summary, config);
 
+    return {
+      baseFamilyOrder: findNumericHeuristic(summary.heuristics, "familyOrder"),
+      baseIndex,
+      breakdown,
+      summary: appendDeckAwareHeuristics(context, summary, breakdown),
+    } satisfies CandidateSummaryRecord;
+  });
+
+  // A declined "you may" names no targets, so its target score of 0 says nothing
+  // about the question. Rank it level with the best accepted answer; the base
+  // order (card policy, then accept) decides between the two.
+  const bestAcceptedScore = new Map<string, number>();
+  for (const { breakdown, summary } of records) {
+    const answer = readOptionalAnswer(summary.candidate);
+    if (answer?.accepted) {
+      bestAcceptedScore.set(
+        answer.question,
+        Math.max(bestAcceptedScore.get(answer.question) ?? -Infinity, breakdown.totalScore),
+      );
+    }
+  }
+
+  return records
+    .map((record) => {
+      const answer = readOptionalAnswer(record.summary.candidate);
+      const acceptedScore =
+        answer && !answer.accepted && !answer.hasTargets
+          ? bestAcceptedScore.get(answer.question)
+          : undefined;
       return {
-        baseFamilyOrder: findNumericHeuristic(summary.heuristics, "familyOrder"),
-        baseIndex,
-        breakdown,
-        summary: appendDeckAwareHeuristics(context, summary, breakdown),
-      } satisfies CandidateSummaryRecord;
+        ...record,
+        rankingScore: acceptedScore ?? record.breakdown.totalScore,
+      };
     })
     .sort(compareDeckAwareCandidateRecords)
     .map((record) => record.summary);

@@ -34,4 +34,18 @@ describe("Sulley - The New Boss", () => {
 
     expect(testEngine.asPlayerOne().getCardZone(rehiredCharacter)).toBe("hand");
   });
+
+  it("is accepted by the deck-aware bot, whose decline names no target", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      hand: [sulleyTheNewBoss],
+      discard: [rehiredCharacter],
+      inkwell: sulleyTheNewBoss.cost,
+    });
+
+    expect(testEngine.asPlayerOne().playCard(sulleyTheNewBoss)).toBeSuccessfulCommand();
+    const [first] = testEngine
+      .asServer()
+      .enumerateAutomatedActionsForCurrentActor({ ordering: "strategy" }).candidates;
+    expect(first).toMatchObject({ family: "resolveBag", resolveOptional: true });
+  });
 });
