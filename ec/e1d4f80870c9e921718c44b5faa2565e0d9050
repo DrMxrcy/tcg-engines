@@ -1,0 +1,22 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/ismcts-policy.test.ts
+  s_7a62eee6e81567::t_40f60f0ff4e478 413-433
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/ismcts-policy.ts
+  s_7a62eee6e81567::t_ca9cd4e56febf3 259-260,263
+  s_7a62eee6e81567::t_81079b3335f034 167-168
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ece1d4f80870c9e921718c44b5faa2565e0d9050",
+  "prompts": {},
+  "sessions": {
+    "s_7a62eee6e81567": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ff39acee-b241-406c-9f9b-974ada6c29cc",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
