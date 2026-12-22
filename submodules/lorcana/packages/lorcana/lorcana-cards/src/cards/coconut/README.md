@@ -16,6 +16,9 @@ join the card catalog (`catalog-data.ts`), the deck lookups or the legacy card m
   - `withCoconuts({ cardsMaps, coconuts })`: `cardsMaps`, `matchRules.coconut` and the
     catalog definitions for a `LorcanaServer` match.
   - `coconutDeckInput(coconut)`: the input of `validateCoconutDeck` (lorcana-types).
+- `catalog.ts`: `getLorcanaCoconutCardCatalogSync()`, the normal catalog plus every
+  Coconut and the cards they bring, for a match that has Coconuts (exported as
+  `@tcg/lorcana-cards/cards/coconut/catalog`).
 - `index.ts`: `allCoconuts` (catalog order), `allCoconutsById`, every export.
 
 ## Add a Coconut

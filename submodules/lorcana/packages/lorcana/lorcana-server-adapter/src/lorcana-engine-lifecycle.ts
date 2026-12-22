@@ -14,6 +14,8 @@ import {
   type Player,
 } from "@tcg/lorcana-engine";
 import { fromDeckToCardInstances } from "@tcg/lorcana-cards";
+import { allCoconutsById } from "@tcg/lorcana-cards/cards/coconut";
+import { getLorcanaCoconutCardCatalogSync } from "@tcg/lorcana-cards/cards/coconut/catalog";
 import { getLorcanaCardCatalogSync } from "@tcg/lorcana-cards/cards/sync";
 import type { CardsMaps } from "@tcg/shared/game-adapter";
 import type {
@@ -51,8 +53,8 @@ export interface LorcanaServerEngineCreateInput extends ServerEngineCreateInput 
    *
    * `"coconut"` ({@link LORCANA_COCONUT_PRESET}): as the pod, but 25 lore to win
    * and each seat's Coconut. `matchRules` must be exactly
-   * `{ coconut: { cardIds } }` naming a Coconut for every seat; the preset adds
-   * the lore goal. Not combinable with `firstPlayerChooserId`. Omitted: no preset.
+   * `{ coconut: { cardIds, collectionCardIds? } }` naming a Coconut for every seat
+   * (`withCoconuts` builds it and the matching `cardsMaps`); the preset adds the lore goal. Not combinable with `firstPlayerChooserId`. Omitted: no preset.
    */
   preset?: typeof LORCANA_POD_PRESET.id | typeof LORCANA_COCONUT_PRESET.id;
 }
@@ -133,7 +135,7 @@ export async function lorcanaCreateServerEngine(
     matchID: input.matchID,
     gameID: input.gameID,
     players,
-    cardCatalog: getLorcanaCardCatalogSync(),
+    cardCatalog: catalogFor(input.cardsMaps),
     goingFirst,
     capturePatches: true,
     timeControl: toLorcanaTimeControl(input.timeControl),
@@ -148,6 +150,12 @@ export async function lorcanaCreateServerEngine(
     }
   }
   return new LorcanaServerEngine(engine);
+}
+
+/** The normal card catalog, or the one that also has the Coconuts when the match has one. */
+function catalogFor(cardsMaps: CardsMaps): LorcanaEngineInit["cardCatalog"] {
+  const hasCoconut = Object.values(cardsMaps.cardInstances).some((id) => id in allCoconutsById);
+  return hasCoconut ? getLorcanaCoconutCardCatalogSync() : getLorcanaCardCatalogSync();
 }
 
 /**
@@ -194,6 +202,12 @@ function resolveCoconutPreset(
     throw new Error(
       "Lorcana adapter: the coconut preset picks the starting player at random; omit firstPlayerChooserId",
     );
+  }
+  for (const [seat, cardId] of Object.entries(input.matchRules.coconut.cardIds)) {
+    const definitionId = input.cardsMaps.cardInstances[cardId];
+    if (definitionId === undefined || !(definitionId in allCoconutsById)) {
+      throw new Error(`Lorcana adapter: ${cardId} of ${seat} is not a Coconut`);
+    }
   }
   return {
     startingPlayer: pickLorcanaCoconutStartingPlayer(input.seed, seats),
@@ -259,7 +273,7 @@ export async function lorcanaRestoreEngine(
     Number.isInteger(snapshot.metadata.turnStartStateID)
       ? snapshot.metadata.turnStartStateID
       : null;
-  const cardCatalog = getLorcanaCardCatalogSync();
+  const cardCatalog = catalogFor(cardsMaps);
   const players = resolveLorcanaSeatIds(context).map((id) => ({ id: createPlayerId(id) }));
 
   const lorcanaServer = loadLorcanaServerAuthoritativeSnapshot(
