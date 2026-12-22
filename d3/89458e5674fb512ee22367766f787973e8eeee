@@ -1,0 +1,25 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/006/characters/016-tiana-restaurant-owner-three-player.test.ts
+  s_7a62eee6e81567::t_08a40a41964100 60-92
+submodules/lorcana/packages/lorcana/lorcana-engine/src/triggered-abilities/index.ts
+  s_7a62eee6e81567::t_31c4fc53676b75 2007-2041
+  s_7a62eee6e81567::t_2349503eee7f44 2501-2507
+  s_7a62eee6e81567::t_cee2c321ff3a9a 33
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/effects/triggered-ability-skip-log.test.ts
+  s_7a62eee6e81567::t_1c28d4cce33264 2,110,136,139,145,153
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d389458e5674fb512ee22367766f787973e8eeee",
+  "prompts": {},
+  "sessions": {
+    "s_7a62eee6e81567": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ff39acee-b241-406c-9f9b-974ada6c29cc",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
