@@ -1,5 +1,9 @@
 import { describe, expect, it } from "bun:test";
-import { LorcanaMultiplayerTestEngine, createMockCharacter } from "@tcg/lorcana-engine/testing";
+import {
+  LorcanaMultiplayerTestEngine,
+  PLAYER_ONE,
+  createMockCharacter,
+} from "@tcg/lorcana-engine/testing";
 import { cheshireCatInexplicable } from "./060-cheshire-cat-inexplicable";
 import { mickeyMouseAmberChampion } from "./023-mickey-mouse-amber-champion";
 import { theLibraryAGiftForBelle } from "../../005/locations/068-the-library-a-gift-for-belle";
@@ -364,5 +368,85 @@ describe("Cheshire Cat - Inexplicable", () => {
       expect(testEngine.asPlayerOne().getDamage(ally)).toBe(2);
       expect(testEngine.asPlayerOne().getDamage(opposingTarget)).toBe(0);
     });
+  });
+});
+
+describe("Cheshire Cat - Inexplicable - IT'S LOADS OF FUN limits", () => {
+  const woundedAlly = createMockCharacter({
+    id: "cheshire-wounded-ally",
+    name: "Wounded Ally",
+    cost: 3,
+    willpower: 6,
+  });
+
+  it.each([
+    { amount: undefined, moved: 2 },
+    { amount: 1, moved: 1 },
+  ])("moves up to 2 of 3 counters from your own character: %p", ({ amount, moved }) => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        play: [cheshireCatInexplicable, { card: woundedAlly, damage: 3 }],
+        inkwell: 2,
+        deck: [deckFiller],
+      },
+      { play: [opposingTarget] },
+    );
+
+    expect(
+      testEngine.asPlayerOne().activateAbility(cheshireCatInexplicable),
+    ).toBeSuccessfulCommand();
+    expect(
+      testEngine.asPlayerOne().resolvePendingByCard(cheshireCatInexplicable, {
+        resolveOptional: true,
+        targets: [woundedAlly, opposingTarget],
+        ...(amount === undefined ? {} : { amount }),
+      }),
+    ).toBeSuccessfulCommand();
+
+    expect(testEngine.asPlayerOne().getDamage(woundedAlly)).toBe(3 - moved);
+    expect(testEngine.asPlayerTwo().getDamage(opposingTarget)).toBe(moved);
+  });
+
+  it("does not move damage onto one of your own characters", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        play: [cheshireCatInexplicable, { card: woundedAlly, damage: 2 }, ally],
+        inkwell: 2,
+        deck: [deckFiller],
+      },
+      { play: [opposingTarget] },
+    );
+
+    expect(
+      testEngine.asPlayerOne().activateAbility(cheshireCatInexplicable),
+    ).toBeSuccessfulCommand();
+    testEngine.asPlayerOne().resolvePendingByCard(cheshireCatInexplicable, {
+      resolveOptional: true,
+      targets: [woundedAlly, ally],
+      amount: 2,
+    });
+
+    expect(testEngine.asPlayerOne().getDamage(woundedAlly)).toBe(2);
+    expect(testEngine.asPlayerOne().getDamage(ally)).toBe(0);
+  });
+
+  it("triggers only for the copy that the card is put under", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        play: [cheshireCatInexplicable, cheshireCatInexplicable, { card: woundedAlly, damage: 2 }],
+        inkwell: 2,
+        deck: [deckFiller],
+      },
+      { play: [opposingTarget] },
+    );
+    const boosted = testEngine
+      .getCardInstanceIdsInZone("play", PLAYER_ONE)
+      .find((id) => testEngine.getCardDefinitionId(id) === cheshireCatInexplicable.id)!;
+
+    expect(testEngine.asPlayerOne().activateAbility(boosted)).toBeSuccessfulCommand();
+
+    const bagEffects = testEngine.asPlayerOne().getBagEffects();
+    expect(bagEffects).toHaveLength(1);
+    expect(bagEffects[0]?.sourceId).toBe(boosted);
   });
 });

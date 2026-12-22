@@ -122,3 +122,28 @@ describe("Demona - Scourge of the Wyvern Clan", () => {
     expect(testEngine.asPlayerOne().isExerted(demonaScourgeOfTheWyvernClan)).toBe(false);
   });
 });
+
+describe("Demona - Scourge of the Wyvern Clan - AD SAXUM COMMUTATE limits", () => {
+  it("leaves your characters ready and draws only for players below 3 cards", () => {
+    const ownAlly = createMockCharacter({ id: "demona-own-ally", name: "Own Ally", cost: 2 });
+    const heldCard = createMockCharacter({ id: "demona-held-card", name: "Held Card", cost: 1 });
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        hand: [demonaScourgeOfTheWyvernClan, heldCard],
+        inkwell: demonaScourgeOfTheWyvernClan.cost,
+        play: [ownAlly],
+        deck: 5,
+      },
+      { play: [opposingCharacterA], hand: 4, deck: 5 },
+    );
+
+    expect(testEngine.asPlayerOne().playCard(demonaScourgeOfTheWyvernClan)).toBeSuccessfulCommand();
+
+    expect(testEngine.asPlayerTwo().isExerted(opposingCharacterA)).toBe(true);
+    expect(testEngine.asPlayerOne().isExerted(ownAlly)).toBe(false);
+    expect(testEngine.asPlayerOne().isExerted(demonaScourgeOfTheWyvernClan)).toBe(false);
+    // One card held: draws 2. Four cards held: draws and discards nothing.
+    expect(testEngine.asPlayerOne()).toHaveZoneCounts({ hand: 3, deck: 3 });
+    expect(testEngine.asPlayerTwo()).toHaveZoneCounts({ hand: 4, deck: 5, discard: 0 });
+  });
+});

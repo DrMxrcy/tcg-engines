@@ -1,5 +1,9 @@
 import { describe, expect, it } from "bun:test";
-import { LorcanaMultiplayerTestEngine, createMockCharacter } from "@tcg/lorcana-engine/testing";
+import {
+  LorcanaMultiplayerTestEngine,
+  createMockAction,
+  createMockCharacter,
+} from "@tcg/lorcana-engine/testing";
 import { challenger } from "../../../helpers/abilities/challenger";
 import { support } from "../../../helpers/abilities/support";
 import { rangerTeamup } from "../actions/028-ranger-team-up";
@@ -242,5 +246,76 @@ describe("Dale - Ready for His Shot", () => {
       // Without SPIKE SUIT, the attacker deals its printed {S}=1.
       expect(testEngine.asPlayerTwo().getDamage(exertedDefender)).toBe(1);
     });
+  });
+});
+
+describe("Dale - Ready for His Shot - SPIKE SUIT scope", () => {
+  it("does not change the damage dealt by opposing characters", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      { play: [daleReadyForHisShot, weakButResilientAttacker], deck: 5 },
+      { play: [{ card: exertedDefender, exerted: true }], deck: 5 },
+    );
+
+    expect(
+      testEngine.asPlayerOne().challenge(weakButResilientAttacker, exertedDefender),
+    ).toBeSuccessfulCommand();
+
+    // The opposing defender deals its {S} (2), not its {W} (5), which would banish the attacker.
+    expect(testEngine.asPlayerOne().getDamage(weakButResilientAttacker)).toBe(
+      exertedDefender.strength,
+    );
+    expect(testEngine.asPlayerOne().getCardZone(weakButResilientAttacker)).toBe("play");
+  });
+
+  it("applies to Dale himself", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      { play: [daleReadyForHisShot], deck: 5 },
+      { play: [{ card: exertedDefender, exerted: true }], deck: 5 },
+    );
+
+    expect(
+      testEngine.asPlayerOne().challenge(daleReadyForHisShot, exertedDefender),
+    ).toBeSuccessfulCommand();
+
+    expect(testEngine.asPlayerTwo().getDamage(exertedDefender)).toBe(daleReadyForHisShot.willpower);
+  });
+
+  it("release notes ruling: a willpower modifier DOES change challenge damage", () => {
+    const willpowerAction = createMockAction({
+      id: "dale-ready-willpower-action",
+      name: "Willpower Boost",
+      cost: 0,
+      abilities: [
+        {
+          type: "action",
+          effect: {
+            type: "modify-stat",
+            stat: "willpower",
+            modifier: 2,
+            target: "CHOSEN_CHARACTER",
+            duration: "this-turn",
+          },
+        },
+      ],
+    });
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        play: [daleReadyForHisShot, weakButResilientAttacker],
+        hand: [willpowerAction],
+        deck: 5,
+      },
+      { play: [{ card: sturdyExertedDefender, exerted: true }], deck: 5 },
+    );
+
+    expect(
+      testEngine.asPlayerOne().playCard(willpowerAction, { targets: [weakButResilientAttacker] }),
+    ).toBeSuccessfulCommand();
+    expect(
+      testEngine.asPlayerOne().challenge(weakButResilientAttacker, sturdyExertedDefender),
+    ).toBeSuccessfulCommand();
+
+    expect(testEngine.asPlayerTwo().getDamage(sturdyExertedDefender)).toBe(
+      weakButResilientAttacker.willpower + 2,
+    );
   });
 });

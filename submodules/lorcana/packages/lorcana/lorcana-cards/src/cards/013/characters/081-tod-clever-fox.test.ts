@@ -35,3 +35,28 @@ describe("Tod - Clever Fox", () => {
     });
   });
 });
+
+describe("Tod - Clever Fox - the discard", () => {
+  it("is mandatory and can take a card that was already in hand", () => {
+    const heldCard = createMockCharacter({ id: "tod-clever-fox-held", name: "Held", cost: 1 });
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      hand: [todCleverFox, heldCard],
+      inkwell: todCleverFox.cost,
+      deck: [drawOne, drawTwo],
+    });
+
+    expect(testEngine.asPlayerOne().playCard(todCleverFox)).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().resolvePendingByCard(todCleverFox)).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne()).toHaveZoneCounts({ hand: 3, deck: 0, discard: 0 });
+    // The turn cannot go on until a card is discarded.
+    expect(testEngine.asPlayerOne().passTurn()).not.toBeSuccessfulCommand();
+
+    expect(
+      testEngine.asPlayerOne().resolveNextPending({ targets: [heldCard] }),
+    ).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().getCardZone(heldCard)).toBe("discard");
+    expect(testEngine.asPlayerOne().getCardZone(drawOne)).toBe("hand");
+    expect(testEngine.asPlayerOne().getCardZone(drawTwo)).toBe("hand");
+    expect(testEngine.asPlayerOne().getPendingEffects()).toHaveLength(0);
+  });
+});

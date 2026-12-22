@@ -173,3 +173,56 @@ describe("Hades - Looking for a Deal", () => {
     );
   });
 });
+
+describe("Hades - Looking for a Deal - WHAT D'YA SAY? choices", () => {
+  it("does nothing when declined", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      { hand: [hadesLookingForADeal], inkwell: hadesLookingForADeal.cost, deck: 10 },
+      { play: [donaldDuckGhostHunter], deck: 5 },
+    );
+
+    expect(testEngine.asPlayerOne().playCard(hadesLookingForADeal)).toBeSuccessfulCommand();
+    expect(
+      testEngine.asPlayerOne().resolvePendingByCard(hadesLookingForADeal, {
+        resolveOptional: false,
+      }),
+    ).toBeSuccessfulCommand();
+
+    expect(testEngine.asPlayerTwo().getPendingEffects()).toHaveLength(0);
+    expect(testEngine.asPlayerTwo().getCardZone(donaldDuckGhostHunter)).toBe("play");
+    expect(testEngine.asPlayerOne()).toHaveZoneCounts({ hand: 0, deck: 10 });
+  });
+
+  it("rejects your own character and puts the opposing one below the rest of the deck", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        hand: [hadesLookingForADeal],
+        inkwell: hadesLookingForADeal.cost,
+        play: [mickeyMouseDetective],
+        deck: 10,
+      },
+      { play: [donaldDuckGhostHunter], deck: 5 },
+    );
+    const ownId = testEngine.findCardInstanceId(mickeyMouseDetective, "play", PLAYER_ONE);
+    const chosenId = testEngine.findCardInstanceId(donaldDuckGhostHunter, "play", PLAYER_TWO);
+
+    expect(testEngine.asPlayerOne().playCard(hadesLookingForADeal)).toBeSuccessfulCommand();
+    expect(
+      testEngine.asPlayerOne().resolvePendingByCard(hadesLookingForADeal, {
+        resolveOptional: true,
+        targets: [ownId],
+      }),
+    ).not.toBeSuccessfulCommand();
+    expect(
+      testEngine.asPlayerOne().resolvePendingByCard(hadesLookingForADeal, {
+        resolveOptional: true,
+        targets: [chosenId],
+      }),
+    ).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerTwo().respondWithChoice(0)).toBeSuccessfulCommand();
+
+    // Index 0 is the bottom of the deck.
+    expect(testEngine.getCardInstanceIdsInZone("deck", PLAYER_TWO)[0]).toBe(chosenId);
+    expect(testEngine.asPlayerOne().getCardZone(ownId)).toBe("play");
+  });
+});

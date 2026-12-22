@@ -1,5 +1,9 @@
 import { describe, expect, it } from "bun:test";
-import { LorcanaMultiplayerTestEngine } from "@tcg/lorcana-engine/testing";
+import {
+  LorcanaMultiplayerTestEngine,
+  PLAYER_TWO,
+  createMockCharacter,
+} from "@tcg/lorcana-engine/testing";
 import { angelSirenSinger } from "./025-angel-siren-singer";
 
 describe("Angel - Siren Singer", () => {
@@ -74,5 +78,25 @@ describe("Angel - Siren Singer", () => {
       const result = testEngine.asPlayerTwo().playCard(angelSirenSinger);
       expect(result.success).toBe(false);
     });
+  });
+});
+
+describe("Angel - Siren Singer - UNDERDOG amount", () => {
+  it("takes exactly 1 off this character and nothing off your other characters", () => {
+    const otherCharacter = createMockCharacter({
+      id: "angel-siren-other-character",
+      name: "Other Character",
+      cost: 2,
+    });
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      { deck: 5 },
+      { hand: [angelSirenSinger, otherCharacter], inkwell: angelSirenSinger.cost, deck: 5 },
+    );
+    expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+
+    expect(testEngine.asPlayerTwo().playCard(angelSirenSinger)).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerTwo().getAvailableInk(PLAYER_TWO)).toBe(1);
+    expect(testEngine.asPlayerTwo().playCard(otherCharacter)).not.toBeSuccessfulCommand();
+    expect(testEngine.asPlayerTwo().getCardZone(otherCharacter)).toBe("hand");
   });
 });

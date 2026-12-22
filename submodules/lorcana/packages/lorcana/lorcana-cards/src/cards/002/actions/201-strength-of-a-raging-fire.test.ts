@@ -1,5 +1,9 @@
 import { describe, expect, it } from "bun:test";
-import { LorcanaMultiplayerTestEngine } from "@tcg/lorcana-engine/testing";
+import {
+  LorcanaMultiplayerTestEngine,
+  createMockCharacter,
+  createMockItem,
+} from "@tcg/lorcana-engine/testing";
 import {
   arielOnHumanLegs,
   goofyMusketeer,
@@ -76,5 +80,33 @@ describe("Strength of a Raging Fire", () => {
     });
     expect(playResult).toBeSuccessfulCommand();
     expect(testEngine.asPlayerOne().getCardZone(stitchNewDog)).toBe("discard");
+  });
+});
+
+describe("Strength of a Raging Fire - what is counted", () => {
+  it("counts only your characters and can target an opposing character", () => {
+    const opposingTarget = createMockCharacter({
+      id: "raging-fire-opposing-target",
+      name: "Opposing Target",
+      cost: 5,
+      willpower: 10,
+    });
+    const ownItem = createMockItem({ id: "raging-fire-own-item", name: "Own Item", cost: 1 });
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        inkwell: strengthOfARagingFire.cost,
+        hand: [strengthOfARagingFire],
+        play: [goofyMusketeer, liloMakingAWish, ownItem],
+      },
+      { play: [opposingTarget, stitchNewDog, tiggerWonderfulThing] },
+    );
+
+    expect(
+      testEngine.asPlayerOne().playCardTo(strengthOfARagingFire, opposingTarget),
+    ).toBeSuccessfulCommand();
+
+    // Two characters of yours: neither the item nor the three opposing characters count.
+    expect(testEngine.asPlayerTwo().getDamage(opposingTarget)).toBe(2);
+    expect(testEngine.asPlayerOne().getDamage(goofyMusketeer)).toBe(0);
   });
 });

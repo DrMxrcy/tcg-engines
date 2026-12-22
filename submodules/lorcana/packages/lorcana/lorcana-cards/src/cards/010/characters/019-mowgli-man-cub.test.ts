@@ -4,6 +4,7 @@ import {
   PLAYER_TWO,
   createMockAction,
   createMockCharacter,
+  createMockItem,
 } from "@tcg/lorcana-engine/testing";
 import { mowgliManCub } from "./019-mowgli-man-cub";
 
@@ -117,5 +118,50 @@ describe("Mowgli - Man Cub", () => {
       // Character card stays in hand (no valid non-character targets)
       expect(testEngine.asPlayerTwo().getCardZone(opponentCharacter)).toBe("hand");
     });
+  });
+});
+
+describe("Mowgli - Man Cub - who chooses what", () => {
+  const opponentItem = createMockItem({ id: "mowgli-opp-item", name: "Opponent Item", cost: 1 });
+
+  it("only the opponent chooses, never a character card, and an item is a legal choice", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      { hand: [mowgliManCub], inkwell: mowgliManCub.cost },
+      { hand: [opponentAction1, opponentItem, opponentCharacter] },
+    );
+    const itemId = testEngine.findCardInstanceId(opponentItem, "hand", PLAYER_TWO);
+    const characterId = testEngine.findCardInstanceId(opponentCharacter, "hand", PLAYER_TWO);
+
+    expect(testEngine.asPlayerOne().playCard(mowgliManCub)).toBeSuccessfulCommand();
+    expect(
+      testEngine.asPlayerOne().resolveNextPending({ targets: [itemId] }),
+    ).not.toBeSuccessfulCommand();
+    expect(
+      testEngine.asPlayerTwo().resolveNextPending({ targets: [characterId] }),
+    ).not.toBeSuccessfulCommand();
+    expect(testEngine.asPlayerTwo().getZonesCardCount().hand).toBe(3);
+
+    expect(
+      testEngine.asPlayerTwo().resolveNextPending({ targets: [itemId] }),
+    ).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerTwo().getCardZone(itemId)).toBe("discard");
+    expect(testEngine.asPlayerTwo().getCardZone(characterId)).toBe("hand");
+    expect(testEngine.asPlayerTwo().getCardZone(opponentAction1)).toBe("hand");
+  });
+
+  it("still reveals a hand of only characters and leaves no choice pending", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      { hand: [mowgliManCub], inkwell: mowgliManCub.cost },
+      { hand: [opponentCharacter] },
+    );
+    const characterId = testEngine.findCardInstanceId(opponentCharacter, "hand", PLAYER_TWO);
+
+    expect(testEngine.asPlayerOne().playCard(mowgliManCub)).toBeSuccessfulCommand();
+
+    const cardMeta = testEngine.getAuthoritativeState().ctx.zones.private.cardMeta;
+    expect(cardMeta[characterId]?.revealed).toBe(true);
+    expect(testEngine.asPlayerTwo().getCardZone(characterId)).toBe("hand");
+    expect(testEngine.asPlayerOne().getBagCount()).toBe(0);
+    expect(testEngine.asPlayerTwo().getPendingEffects()).toHaveLength(0);
   });
 });
