@@ -41,6 +41,13 @@ export const retroEvolutionDevice: ItemCard = {
       id: "1bs-1",
       name: "TURN INTO DINOSAUR",
       type: "activated",
+      // The banish is part of the cost: without a character of yours it can't be paid.
+      condition: {
+        type: "has-character-count",
+        controller: "you",
+        comparison: "greater-or-equal",
+        count: 1,
+      },
       cost: {
         exert: true,
         ink: 1,

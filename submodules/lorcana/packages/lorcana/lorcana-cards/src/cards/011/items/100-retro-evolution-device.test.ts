@@ -2,6 +2,7 @@ import { describe, expect, it } from "bun:test";
 import {
   LorcanaMultiplayerTestEngine,
   PLAYER_ONE,
+  PLAYER_TWO,
   createMockCharacter,
 } from "@tcg/lorcana-engine/testing";
 import { retroEvolutionDevice } from "./100-retro-evolution-device";
@@ -79,5 +80,79 @@ describe("Retro Evolution Device", () => {
     expect(testEngine.asPlayerOne().getCardZone(sacrificialIntern)).toBe("discard");
     expect(testEngine.asPlayerOne().getCardZone(oversizedEvolution)).toBe("hand");
     expect(testEngine.asServer().getState().ctx.priority.pendingChoice).toBeUndefined();
+  });
+});
+
+describe("Retro Evolution Device - paying for TURN INTO DINOSAUR", () => {
+  const opposingCharacter = createMockCharacter({
+    id: "retro-evolution-device-opposing-character",
+    name: "Opposing Character",
+    cost: 1,
+  });
+
+  it("cannot banish an opposing character", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        play: [retroEvolutionDevice, sacrificialIntern],
+        hand: [evolvedChampion],
+        inkwell: [inkReserve],
+      },
+      { play: [opposingCharacter] },
+    );
+    const opposingId = testEngine.findCardInstanceId(opposingCharacter, "play", PLAYER_TWO);
+    const playId = testEngine.findCardInstanceId(evolvedChampion, "hand", PLAYER_ONE);
+
+    expect(
+      testEngine.asPlayerOne().activateAbility(retroEvolutionDevice, {
+        effectSelections: {
+          effectBanishCharacterIds: [opposingId],
+          effectPlayCardFromHandIds: [playId],
+        },
+      }),
+    ).not.toBeSuccessfulCommand();
+
+    expect(testEngine.asPlayerTwo().getCardZone(opposingCharacter)).toBe("play");
+    expect(testEngine.asPlayerOne().getCardZone(evolvedChampion)).toBe("hand");
+    expect(testEngine.asPlayerOne().getAvailableInk(PLAYER_ONE)).toBe(1);
+    expect(testEngine.asPlayerOne().isExerted(retroEvolutionDevice)).toBe(false);
+  });
+
+  it.each([
+    { name: "without 1 ink", inkwell: 0, exerted: false },
+    { name: "while already exerted", inkwell: 1, exerted: true },
+  ])("cannot be used $name", ({ inkwell, exerted }) => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      play: [{ card: retroEvolutionDevice, exerted }, sacrificialIntern],
+      hand: [evolvedChampion],
+      inkwell,
+    });
+    const banishId = testEngine.findCardInstanceId(sacrificialIntern, "play", PLAYER_ONE);
+    const playId = testEngine.findCardInstanceId(evolvedChampion, "hand", PLAYER_ONE);
+
+    expect(
+      testEngine.asPlayerOne().activateAbility(retroEvolutionDevice, {
+        effectSelections: {
+          effectBanishCharacterIds: [banishId],
+          effectPlayCardFromHandIds: [playId],
+        },
+      }),
+    ).not.toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().getCardZone(sacrificialIntern)).toBe("play");
+    expect(testEngine.asPlayerOne().getCardZone(evolvedChampion)).toBe("hand");
+  });
+
+  // The banish is printed before the dash, so it is a cost (CR 4.4.1), and a cost
+  // must be paid in full (CR 1.5.3, 4.4.3.4).
+  it("cannot be used with no character of yours to banish", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      { play: [retroEvolutionDevice], hand: [evolvedChampion], inkwell: 1 },
+      { play: [opposingCharacter] },
+    );
+
+    expect(
+      testEngine.asPlayerOne().activateAbility(retroEvolutionDevice),
+    ).not.toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().getAvailableInk(PLAYER_ONE)).toBe(1);
+    expect(testEngine.asPlayerOne().isExerted(retroEvolutionDevice)).toBe(false);
   });
 });
