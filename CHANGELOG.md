@@ -4,9 +4,21 @@
 
 _Plus behind-the-scenes performance and reliability work._
 
-## v0.8.0 — (in progress)
+## v0.9.0 — (in progress)
 
 _Plus behind-the-scenes performance and reliability work._
+
+## v0.8.0 — 2026-12-22
+
+Fairer card plays and steadier games for three and four players.
+
+- When a player leaves a three or four player game, cards that were waiting for their answer no longer hold up everyone else.
+- Prince John, Lady Tremaine, Woody and Buzz only accept cards they can really play, so you never lose an ability to the wrong pick.
+- "Takes no damage from the challenge" now lasts for that one challenge only.
+- Retro Evolution Device needs a character to banish before you can use it.
+- The computer opponent saves its free-play cards until it has something to play with them.
+
+Thanks for playing!
 
 ## v0.7.0 — 2026-12-22
 
