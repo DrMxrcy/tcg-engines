@@ -123,12 +123,14 @@ function voidPendingChoicesOf(ctx: LeaveGameContext, playerId: PlayerId): void {
  */
 function skipPendingStep(ctx: LeaveGameContext, pending: PendingActionEffect): void {
   // "Unless their player pays": they don't, as when the trigger was still waiting.
-  const option =
-    pending.kind === "choice-selection" ? getOptionWithoutChooser(ctx, pending) : undefined;
+  // The same goes for a player who said they would but hasn't done it yet.
+  const choice = pending.kind === "choice-selection" ? pending.effect : pending.pickedFrom;
+  const option = choice ? getOptionWithoutChooser(ctx, { ...pending, effect: choice }) : undefined;
   const steps = option ? [option] : [];
   pending.kind = "optional-selection";
   pending.effect = { type: "sequence", steps } as PendingActionEffect["effect"];
   delete pending.selectionContext;
+  delete pending.pickedFrom;
   const remainingEffects = pending.continuation?.remainingEffects;
   if (remainingEffects) {
     pending.continuation = { remainingEffects };

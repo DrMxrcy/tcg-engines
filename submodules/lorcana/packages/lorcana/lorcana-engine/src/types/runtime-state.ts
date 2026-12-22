@@ -540,6 +540,11 @@ export interface PendingActionEffect {
   chooserId: PlayerId;
   cardPlayed: CardPlayedPayload;
   effect: unknown;
+  /**
+   * The choice `effect` was picked from, while nothing of that option has been
+   * done yet. If the chooser leaves the game, the choice is decided without them.
+   */
+  pickedFrom?: unknown;
   continuation?: PendingActionEffectContinuation;
   resolutionInput: PendingActionResolutionInput;
   selectionContext?: ResolutionSelectionContext;

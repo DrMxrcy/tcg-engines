@@ -85,6 +85,15 @@ type ResolveEffectEnumerationContext = Parameters<
   NonNullable<LorcanaMoveDefinition<"resolveEffect">["available"]>
 >[0];
 
+/** Whether `next` is an option just picked from `choice` by the same player, not started yet. */
+function isPickedOption(choice: PendingActionEffect, next: PendingActionEffect): boolean {
+  if (choice.kind !== "choice-selection" || choice.chooserId !== next.chooserId) {
+    return false;
+  }
+  const { options, choices } = choice.effect as { options?: unknown[]; choices?: unknown[] };
+  return (options ?? choices ?? []).includes(next.effect);
+}
+
 function toLogTargetId(value: string): LogTargetId {
   return value as LogTargetId;
 }
@@ -1510,6 +1519,9 @@ export const resolveEffect: LorcanaMoveDefinition<"resolveEffect"> = {
 
     if (result.status === "suspended") {
       result.pendingEffect.bagUsage = pendingEffect.bagUsage;
+      if (isPickedOption(pendingEffect, result.pendingEffect)) {
+        result.pendingEffect.pickedFrom = pendingEffect.effect;
+      }
       traceLorcanaRuntimeStep({
         kind: "effect.resolution.suspended",
         moveId: "resolveEffect",
