@@ -1,5 +1,4 @@
 import type { CardInstanceId, PlayerId, RuntimeValidationResult } from "#core";
-import type { PlayCardEffect } from "@tcg/lorcana-types";
 import type {
   BagEffectEntry,
   CardPlayedPayload,
@@ -12,7 +11,10 @@ import { continuePendingChallengeResolution } from "../moves/core/challenge";
 import { continuePendingTurnTransition } from "../moves/turn/pass-turn";
 import { isScryEffect, validateScrySelection } from "./action-effects/scry-effect";
 import { resolveActionEffect } from "./action-effects/composed-effect-resolver";
-import { validatePlayCardEffectSelection } from "./action-effects/play-card-effect";
+import {
+  getTargetedPlayCardEffect,
+  validatePlayCardEffectSelection,
+} from "./action-effects/play-card-effect";
 import type { ActionResolutionInput } from "./action-effects/types";
 import { evaluateActionCondition } from "./action-effects/action-condition-evaluator";
 import {
@@ -451,6 +453,34 @@ function logResolveBagOptionalDecline(
   );
 }
 
+/** What a player may answer with. Everything else belongs to the stored trigger. */
+const PLAYER_RESOLUTION_PARAMS = [
+  "targets",
+  "playerTargets",
+  "amount",
+  "namedCard",
+  "resolveOptional",
+  "enterPlayExerted",
+  "choiceIndex",
+  "destinations",
+  "inkDrops",
+  "preventAutoResolveTriggeredEffects",
+] as const;
+
+/**
+ * The player's answers from the move's params. Event data and the chooser come
+ * only from the stored trigger, so a client can't replace them.
+ */
+function getPlayerResolutionParams(params: unknown): Partial<ActionResolutionInput> {
+  if (!params || typeof params !== "object") {
+    return {};
+  }
+  const record = params as Record<string, unknown>;
+  return Object.fromEntries(
+    PLAYER_RESOLUTION_PARAMS.filter((key) => key in record).map((key) => [key, record[key]]),
+  ) as Partial<ActionResolutionInput>;
+}
+
 function getBagEffect(
   ctx: ResolveBagValidationContext | ResolveBagExecutionContext,
   bagId: string,
@@ -582,7 +612,7 @@ export const resolveBag: LorcanaMoveDefinition<"resolveBag"> = {
 
     const validationResolutionInput: ActionResolutionInput = {
       ...cloneActionResolutionInput(bagEffect.resolutionInput as ActionResolutionInput),
-      ...ctx.args.params,
+      ...getPlayerResolutionParams(ctx.args.params),
     } as ActionResolutionInput;
     const validationEffect = resolveConditionalEffectBranch(
       bagEffect.effect,
@@ -733,10 +763,8 @@ export const resolveBag: LorcanaMoveDefinition<"resolveBag"> = {
       (requirements.isOptional || effectContainsOptional(bagEffect.effect));
     const controllerId = bagEffect.controllerId as PlayerId;
     const effectRecord = bagEffect.effect as Record<string, unknown> | null;
-    const playCardEffect = (
-      effectRecord?.type === "optional" ? effectRecord.effect : effectRecord
-    ) as { type?: unknown } | null | undefined;
-    if (playCardEffect?.type === "play-card" && explicitTargetCount > 0 && !isDecliningOptional) {
+    const playCardEffect = getTargetedPlayCardEffect(validationEffect, params?.choiceIndex);
+    if (playCardEffect && explicitTargetCount > 0 && !isDecliningOptional) {
       // Read-only use: the validator only inspects zones and card definitions.
       const playCardValidation = validatePlayCardEffectSelection(
         ctx as unknown as Parameters<typeof validatePlayCardEffectSelection>[0],
@@ -745,7 +773,7 @@ export const resolveBag: LorcanaMoveDefinition<"resolveBag"> = {
           playerId: controllerId,
           cardId: bagEffect.sourceId as CardInstanceId,
         },
-        playCardEffect as PlayCardEffect,
+        playCardEffect,
         // The stored input only: the move's own params must not supply the
         // event data or the chooser this check reads.
         (bagEffect.resolutionInput ?? {}) as ActionResolutionInput,
@@ -1170,7 +1198,7 @@ export const resolveBag: LorcanaMoveDefinition<"resolveBag"> = {
 
     const resolutionInput: ActionResolutionInput = {
       ...cloneActionResolutionInput(bagEffect.resolutionInput as ActionResolutionInput),
-      ...ctx.args.params,
+      ...getPlayerResolutionParams(ctx.args.params),
     } as ActionResolutionInput;
 
     // When executing a bag effect for an optional triggered ability, treat any

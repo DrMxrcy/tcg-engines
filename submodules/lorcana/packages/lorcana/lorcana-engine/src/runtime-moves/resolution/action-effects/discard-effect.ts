@@ -7,6 +7,7 @@ import {
   snapshotTriggeredCandidatesForCard,
 } from "../../effects/triggered-abilities";
 import { applyReplacementEffects } from "../../effects/replacement-effects";
+import { isPlayerRemovedFromGame } from "../../state/player-removal";
 import { resolveTargetPlayerIds } from "./player-target-resolver";
 import { createPendingActionEffect, enqueuePendingActionEffect } from "./pending-action-effects";
 import { markLastEffectPerformed } from "./event-snapshot-utils";
@@ -343,6 +344,10 @@ export function resolveDiscardEffect(
         ordered: false,
         autoRejected: false,
       };
+      // CR 9.2.3: a player who left the game can't be asked to choose.
+      if (isPlayerRemovedFromGame(ctx.G, chooserId as PlayerId)) {
+        continue;
+      }
       const pendingEffect = createPendingActionEffect(ctx, {
         kind: "discard-choice",
         sourceCardId: cardPlayed.cardId,

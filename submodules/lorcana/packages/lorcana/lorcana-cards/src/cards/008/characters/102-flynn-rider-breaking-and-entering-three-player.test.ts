@@ -69,4 +69,23 @@ describe("Flynn Rider - Breaking and Entering - three players", () => {
     expect(g.asLorcanaPlayer(third).getCardZone(discardCard)).toBe("hand");
     expect(g.getLore("player_one")).toBe(2);
   });
+
+  it("THIS IS A VERY BIG DAY: a challenging player who left can't discard, so Flynn's controller gains 2 lore", () => {
+    const g = LorcanaMultiplayerTestEngine.createWithFixture(
+      { play: [{ card: challenger, isDrying: false }], hand: [discardCard], deck: 5 },
+      { play: [{ card: flynnRiderBreakingAndEntering, exerted: true }], deck: 5 },
+      { additionalPlayers: { [third]: { deck: 5 } } },
+    );
+    expect(
+      g.asPlayerOne().challenge(challenger, flynnRiderBreakingAndEntering),
+    ).toBeSuccessfulCommand();
+    expect(g.asPlayerTwo().getBagCount()).toBe(1);
+    expect(g.asPlayerOne().concede("player_one")).toBeSuccessfulCommand();
+    expect(
+      g.asPlayerTwo().resolvePendingByCard(flynnRiderBreakingAndEntering),
+    ).toBeSuccessfulCommand();
+
+    expect(g.getLore("player_two")).toBe(2);
+    expect(g.asPlayerTwo().passTurn()).toBeSuccessfulCommand();
+  });
 });

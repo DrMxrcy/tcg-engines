@@ -27,6 +27,10 @@ import {
   validateNoPendingEffects,
 } from "../../../operations";
 import { resolveActionEffect } from "../../resolution/action-effects/composed-effect-resolver";
+import {
+  getTargetedPlayCardEffect,
+  validatePlayCardEffectSelection,
+} from "../../resolution/action-effects/play-card-effect";
 import type { ActionResolutionInput } from "../../resolution/action-effects/types";
 import { payBasicCost, validateBasicCost } from "../../rules/play-card-rules";
 import {
@@ -1160,7 +1164,34 @@ export const activateAbility: LorcanaMoveDefinition<"activateAbility"> = {
       }
     }
 
-    return validateAbilityTargeting(ctx, cardId as CardInstanceId, ability, effectiveTargets);
+    const targetingValidation = validateAbilityTargeting(
+      ctx,
+      cardId as CardInstanceId,
+      ability,
+      effectiveTargets,
+    );
+    const playCardEffect = getTargetedPlayCardEffect(ability.effect, ctx.args.choiceIndex);
+    // "The same name as that character" is known only once the cost is paid, so
+    // an ability with a chosen cost is checked by its resolution.
+    const hasChosenCost = Object.values(ctx.args.costs ?? {}).some(
+      (chosen) => (chosen?.length ?? 0) > 0,
+    );
+    if (!targetingValidation.valid || !playCardEffect || hasChosenCost) {
+      return targetingValidation;
+    }
+    // Read-only use: the validator only inspects zones and card definitions.
+    return validatePlayCardEffectSelection(
+      ctx as unknown as Parameters<typeof validatePlayCardEffectSelection>[0],
+      {
+        playerId: currentPlayer,
+        cardId: cardId as CardInstanceId,
+        cardType: cardDef.cardType,
+        costType: "free",
+      },
+      playCardEffect,
+      {},
+      effectiveTargets ?? [],
+    );
   },
 
   execute: (ctx) => {

@@ -98,6 +98,38 @@ describe("Lady Tremaine - Sinister Socialite", () => {
       expect(testEngine.asPlayerOne().getCardZone(actionInDiscard)).toBe("deck");
     });
 
+    it("refuses an action with cost 6 or more and keeps the ability waiting", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+        inkwell: 3,
+        deck: 3,
+        play: [{ card: ladyTremaineSinisterSocialite, isDrying: false }],
+        discard: [actionInDiscard, expensiveActionInDiscard],
+      });
+      expect(
+        testEngine
+          .asPlayerOne()
+          .activateAbility(ladyTremaineSinisterSocialite, { ability: "Boost" }),
+      ).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerOne().quest(ladyTremaineSinisterSocialite)).toBeSuccessfulCommand();
+
+      const tooExpensive = testEngine
+        .asPlayerOne()
+        .resolvePendingByCard(ladyTremaineSinisterSocialite, {
+          resolveOptional: true,
+          targets: [expensiveActionInDiscard],
+        });
+      expect(tooExpensive.success).toBe(false);
+
+      expect(
+        testEngine.asPlayerOne().resolvePendingByCard(ladyTremaineSinisterSocialite, {
+          resolveOptional: true,
+          targets: [actionInDiscard],
+        }),
+      ).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerOne().getCardZone(actionInDiscard)).toBe("deck");
+      expect(testEngine.asPlayerOne().getCardZone(expensiveActionInDiscard)).toBe("discard");
+    });
+
     it("can decline the optional effect when condition is met", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
         inkwell: 3,

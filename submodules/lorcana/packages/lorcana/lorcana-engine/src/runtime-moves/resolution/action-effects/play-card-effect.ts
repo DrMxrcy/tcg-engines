@@ -595,6 +595,50 @@ function hasOnlyLegalShiftBases(
 }
 
 /**
+ * The free play that a move's targets belong to: the effect itself, inside a
+ * "you may" or the chosen option, or the only step of a sequence that asks for
+ * a card. Undefined when the targets could belong to another step.
+ */
+export function getTargetedPlayCardEffect(
+  effect: unknown,
+  choiceIndex?: number,
+): PlayCardEffect | undefined {
+  if (!effect || typeof effect !== "object") {
+    return undefined;
+  }
+  const record = effect as {
+    type?: unknown;
+    effect?: unknown;
+    steps?: unknown;
+    options?: unknown;
+    choices?: unknown;
+  };
+  switch (record.type) {
+    case "play-card":
+      return effect as PlayCardEffect;
+    case "optional":
+      return getTargetedPlayCardEffect(record.effect, choiceIndex);
+    case "choice":
+    case "or": {
+      const options = record.options ?? record.choices;
+      return Array.isArray(options) && choiceIndex !== undefined
+        ? getTargetedPlayCardEffect(options[choiceIndex])
+        : undefined;
+    }
+    case "sequence": {
+      // A replacement for "that card" (put it on the bottom of your deck
+      // instead) asks for nothing itself.
+      const asking = (Array.isArray(record.steps) ? record.steps : []).filter(
+        (step) => (step as { type?: unknown } | null)?.type !== "create-replacement-effect",
+      );
+      return asking.length === 1 ? getTargetedPlayCardEffect(asking[0], choiceIndex) : undefined;
+    }
+    default:
+      return undefined;
+  }
+}
+
+/**
  * Checks an explicit choice for a play-card effect before it resolves. A chosen
  * card from the source zone that the effect cannot play (Vine Pod - "a character
  * with the same name as that character"; Syndrome - Out for Revenge - "a Robot

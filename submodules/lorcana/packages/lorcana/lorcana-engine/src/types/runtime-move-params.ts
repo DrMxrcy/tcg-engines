@@ -62,6 +62,7 @@ export interface PlayCardActionResolutionInput {
     zone: string;
     cards: CardInstanceId | CardInstanceId[];
   }[];
+  /** @deprecated Ignored: event data comes only from the engine, never from a move. */
   eventSnapshot?: DynamicAmountEventSnapshot;
 }
 

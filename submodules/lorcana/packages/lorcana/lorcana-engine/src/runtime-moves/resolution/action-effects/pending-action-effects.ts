@@ -120,6 +120,21 @@ function clonePendingActionEffectContinuation(
   };
 }
 
+/** The printed name of the ability an effect comes from, for the game log. */
+export function getSourceAbilityName(
+  ctx: Pick<PlayCardExecutionContext, "cards">,
+  sourceCardId: CardInstanceId,
+  abilityIndex: number | undefined,
+): string | undefined {
+  if (typeof abilityIndex !== "number") {
+    return undefined;
+  }
+  const abilityName = ctx.cards.getDefinition(sourceCardId)?.abilities?.[abilityIndex]?.name;
+  return typeof abilityName === "string" && abilityName.trim().length > 0
+    ? abilityName.trim()
+    : undefined;
+}
+
 function getPendingEffectId(
   ctx: PlayCardExecutionContext,
   sourceCardId: CardInstanceId,
