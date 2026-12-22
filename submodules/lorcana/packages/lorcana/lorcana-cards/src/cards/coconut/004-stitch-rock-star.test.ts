@@ -67,6 +67,38 @@ describe("Coconut: Stitch - Rock Star", () => {
     expect(game.asPlayerOne().activateAbility(coconut, { abilityIndex: 0 }).success).toBe(false);
   });
 
+  it("with several characters to play: first choose which one, then who gets +1 {L}", () => {
+    const setup = () =>
+      threePlayers({
+        coconut: stitch,
+        hand: [lilo, plain],
+        play: [{ card: quester, isDrying: false }],
+      });
+    const other = setup();
+    expect(
+      other.asPlayerOne().activateAbility(coconutOf(other, PLAYER_ONE), { abilityIndex: 0 }),
+    ).toBeSuccessfulCommand();
+    expect(other.asPlayerOne().resolveNextPending({ targets: [lilo] })).toBeSuccessfulCommand();
+    expect(other.asPlayerOne().getCardZone(lilo)).toBe("play");
+    expect(other.asPlayerOne().getPendingEffects()).toHaveLength(1);
+    expect(other.asPlayerOne().resolveNextPending({ targets: [quester] })).toBeSuccessfulCommand();
+    expect(other.asPlayerOne().getCardLore(quester)).toBe(3);
+    expect(other.asPlayerOne().getCardLore(lilo)).toBe(1);
+    expect(other.asPlayerOne().getCardZone(plain)).toBe("hand");
+
+    // The character just played is a legal choice too.
+    const same = setup();
+    expect(
+      same
+        .asPlayerOne()
+        .activateAbility(coconutOf(same, PLAYER_ONE), { abilityIndex: 0, targets: [lilo] }),
+    ).toBeSuccessfulCommand();
+    expect(same.asPlayerOne().getPendingEffects()).toHaveLength(1);
+    expect(same.asPlayerOne().resolveNextPending({ targets: [lilo] })).toBeSuccessfulCommand();
+    expect(same.asPlayerOne().getCardLore(lilo)).toBe(2);
+    expect(same.asPlayerOne().getCardLore(quester)).toBe(2);
+  });
+
   it("a character not named Lilo or Stitch is played for free with no lore bonus", () => {
     const game = threePlayers({
       coconut: stitch,
