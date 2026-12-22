@@ -410,6 +410,27 @@ describe("ISMCTS policy", () => {
     }
   });
 
+  it("leaves no zone entry for an unseen card that is not dealt", () => {
+    const base = midGame("ismcts-undealt", "ismcts-undealt-a");
+    const actorId = base.getCurrentActorId()!;
+    const opponentId = actorId === PLAYER_ONE ? PLAYER_TWO : PLAYER_ONE;
+    // One of the opponent's cards is outside every zone: its pool has one card
+    // more than its hidden slots.
+    const state = structuredClone(base.getState()) as LorcanaMatchState;
+    const zones = state.ctx.zones.private;
+    const outside = zones.zoneCards[`deck:${opponentId}`]!.pop()!;
+    delete zones.cardIndex[outside];
+    delete zones.cardMeta[outside];
+    const server = serverWithState(state, "ismcts-undealt-b");
+
+    for (const seed of ["undealt-1", "undealt-2", "undealt-3", "undealt-4", "undealt-5"]) {
+      const sampled = determinizeLorcanaStateForActor(server, actorId, seed).ctx.zones.private;
+      for (const [cardId, entry] of Object.entries(sampled.cardIndex)) {
+        expect(sampled.zoneCards[entry.zoneKey]).toContain(cardId);
+      }
+    }
+  });
+
   it("leaves the real server's state untouched", () => {
     const server = midGame("ismcts-pure", "ismcts-pure");
     const before = computeAutomatedActionStateFingerprint(server.getState());
