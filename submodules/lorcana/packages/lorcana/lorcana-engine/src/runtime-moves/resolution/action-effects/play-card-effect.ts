@@ -610,11 +610,11 @@ export function validatePlayCardEffectSelection(
   resolutionInput: ActionResolutionInput,
   selectedTargets: CardInstanceId[],
 ): RuntimeValidationResult {
-  const from = effect.from ?? "hand";
+  const sourceZones = [effect.from ?? "hand"].flat();
   if (
     selectedTargets.length === 0 ||
     isPlayerTargetLike(effect.target) ||
-    (from !== "hand" && from !== "discard" && from !== "inkwell")
+    !sourceZones.every((zone) => zone === "hand" || zone === "discard" || zone === "inkwell")
   ) {
     return { valid: true };
   }
