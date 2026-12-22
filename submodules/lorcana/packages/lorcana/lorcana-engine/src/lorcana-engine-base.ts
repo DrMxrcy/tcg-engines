@@ -44,6 +44,7 @@ import type {
 import type { CommandFailure } from "#core";
 import type { CardPlayedPayload } from "./types";
 import { cardHasName, getCardNameVariants, hasShift, isSong } from "./card-utils";
+import { resolveTurnOwnerId } from "./core/runtime/turn-owner";
 import {
   getShiftRules,
   getSingTogetherThreshold,
@@ -181,16 +182,20 @@ function isOrLikeEffectRecord(
  * `or`, and other composition wrappers so nested opponent-chooser effects are
  * detected.
  *
+ * A challenge always comes from an opponent, so `chooser: "CHALLENGING_PLAYER"` (Flynn
+ * Rider, Tiana) counts. `chooser: "CURRENT_TURN"` (Source of the Vine) counts only on an
+ * opponent's turn, which the caller passes in.
+ *
  * Intentionally excludes `chosenBy: "TARGET"` because TARGET may resolve to the
  * controller at runtime; only unambiguous opponent deferrals are considered.
  */
-function hasOpponentChosenEffect(effect: unknown): boolean {
+function hasOpponentChosenEffect(effect: unknown, isOpponentsTurn: boolean): boolean {
   if (!effect || typeof effect !== "object") {
     return false;
   }
 
   if (Array.isArray(effect)) {
-    return effect.some((entry) => hasOpponentChosenEffect(entry));
+    return effect.some((entry) => hasOpponentChosenEffect(entry, isOpponentsTurn));
   }
 
   const record = effect as Record<string, unknown>;
@@ -198,7 +203,9 @@ function hasOpponentChosenEffect(effect: unknown): boolean {
   if (
     record.chosenBy === "opponent" ||
     record.chooser === "OPPONENT" ||
-    record.chooser === "EACH_OPPONENT"
+    record.chooser === "EACH_OPPONENT" ||
+    record.chooser === "CHALLENGING_PLAYER" ||
+    (record.chooser === "CURRENT_TURN" && isOpponentsTurn)
   ) {
     return true;
   }
@@ -206,14 +213,17 @@ function hasOpponentChosenEffect(effect: unknown): boolean {
   // Recurse into nested effect fields — mirrors visitNestedEffects in
   // resolution-requirements.ts to cover all composition wrappers.
   for (const key of ["effect", "then", "else", "ifTrue", "ifFalse", "trueEffect", "falseEffect"]) {
-    if (hasOpponentChosenEffect(record[key])) {
+    if (hasOpponentChosenEffect(record[key], isOpponentsTurn)) {
       return true;
     }
   }
 
   for (const key of ["effects", "steps", "options", "choices"]) {
     const nested = record[key];
-    if (Array.isArray(nested) && nested.some((entry) => hasOpponentChosenEffect(entry))) {
+    if (
+      Array.isArray(nested) &&
+      nested.some((entry) => hasOpponentChosenEffect(entry, isOpponentsTurn))
+    ) {
       return true;
     }
   }
@@ -1200,7 +1210,11 @@ export abstract class LorcanaEngineBase {
         // conditional, etc.) because the opponent-chooser field may appear on a child
         // effect rather than the top-level wrapper. For example, Leviathan's Lair uses
         // for-each-opponent wrapping a banish with chosenBy: "opponent".
-        const isOpponentChooser = hasOpponentChosenEffect(bagEntry.effect);
+        const turnOwnerId = resolveTurnOwnerId(state.ctx, state.G);
+        const isOpponentChooser = hasOpponentChosenEffect(
+          bagEntry.effect,
+          turnOwnerId !== undefined && turnOwnerId !== bagEntry.controllerId,
+        );
         if (
           bagItems.length === 1 &&
           !analyzeResolutionRequirements(bagEntry.effect as Effect | undefined).isOptional &&

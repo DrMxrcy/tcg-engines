@@ -7,6 +7,9 @@ import {
 } from "../../lorcana-cards/src/cards/001";
 import { mauiHalfshark } from "../../lorcana-cards/src/cards/006";
 import { donKarnageAirPirateLeader } from "../../lorcana-cards/src/cards/008";
+import { flynnRiderBreakingAndEntering } from "../../lorcana-cards/src/cards/008/characters/102-flynn-rider-breaking-and-entering";
+import { tianaRestaurantOwner } from "../../lorcana-cards/src/cards/006/characters/016-tiana-restaurant-owner";
+import { sourceOfTheVine } from "../../lorcana-cards/src/cards/013/items/072-source-of-the-vine";
 import { createCardI18n } from "./card-i18n";
 import {
   LorcanaMultiplayerTestEngine,
@@ -1290,5 +1293,91 @@ describe("LorcanaEngineBase bag auto-resolution", () => {
 
     // No additional lore gained — condition was false at trigger time
     expect(testEngine.asPlayerOne().getLore(PLAYER_ONE)).toBe(1);
+  });
+
+  // Moves dispatched on the server drain every seat's bag, as the app's matches do.
+  describe("a trigger whose only decision belongs to the challenging or current player", () => {
+    const attacker = createMockCharacter({
+      id: "other-player-decides-attacker",
+      name: "Attacker",
+      cost: 2,
+      strength: 1,
+      willpower: 6,
+      lore: 1,
+    });
+
+    for (const challenged of [flynnRiderBreakingAndEntering, tianaRestaurantOwner]) {
+      it(`${challenged.name}: asks the challenging player, not the controller`, () => {
+        const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+          { play: [{ card: attacker, isDrying: false }], hand: [simpleAction], deck: 2 },
+          { play: [{ card: challenged, exerted: true }], deck: 2 },
+        );
+
+        expect(
+          testEngine.asServer().dispatch("challenge", PLAYER_ONE, {
+            attackerId: testEngine.findCardInstanceId(attacker, "play", PLAYER_ONE),
+            defenderId: testEngine.findCardInstanceId(challenged, "play", PLAYER_TWO),
+          }),
+        ).toBeSuccessfulCommand();
+
+        const { triggeredAbilities, pendingEffects } = testEngine.getAuthoritativeState().G;
+        expect(triggeredAbilities.bag.items).toHaveLength(0);
+        expect(pendingEffects.map((effect) => effect.chooserId)).toEqual([PLAYER_ONE]);
+      });
+    }
+
+    it("Source of the Vine: asks the questing player, not the controller", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        { play: [{ card: quester, isDrying: false }], inkwell: 1, deck: 2 },
+        { play: [sourceOfTheVine], deck: 2 },
+      );
+
+      expect(
+        testEngine.asServer().dispatch("quest", PLAYER_ONE, {
+          cardId: testEngine.findCardInstanceId(quester, "play", PLAYER_ONE),
+        }),
+      ).toBeSuccessfulCommand();
+
+      const { triggeredAbilities, pendingEffects } = testEngine.getAuthoritativeState().G;
+      expect(triggeredAbilities.bag.items).toHaveLength(0);
+      expect(pendingEffects.map((effect) => effect.chooserId)).toEqual([PLAYER_ONE]);
+    });
+
+    it("keeps the prompt when the current player is the controller", () => {
+      const ownTurnChooser = createMockCharacter({
+        id: "own-turn-chooser",
+        name: "Own Turn Chooser",
+        cost: 2,
+        lore: 1,
+        abilities: [
+          {
+            id: "own-turn-chooser-1",
+            name: "Own Turn Chooser",
+            text: "Whenever this character quests, the current player chooses: gain 1 lore or draw a card.",
+            type: "triggered",
+            trigger: { event: "quest", on: "SELF", timing: "whenever" },
+            effect: {
+              type: "or",
+              chooser: "CURRENT_TURN",
+              options: [
+                { type: "gain-lore", amount: 1, target: "CONTROLLER" },
+                { type: "draw", amount: 1, target: "CONTROLLER" },
+              ],
+            },
+          },
+        ],
+      });
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        { play: [{ card: ownTurnChooser, isDrying: false }], deck: 2 },
+        { deck: 2 },
+      );
+
+      expect(
+        testEngine.asServer().dispatch("quest", PLAYER_ONE, {
+          cardId: testEngine.findCardInstanceId(ownTurnChooser, "play", PLAYER_ONE),
+        }),
+      ).toBeSuccessfulCommand();
+      expect(testEngine.getAuthoritativeState().G.triggeredAbilities.bag.items).toHaveLength(1);
+    });
   });
 });
