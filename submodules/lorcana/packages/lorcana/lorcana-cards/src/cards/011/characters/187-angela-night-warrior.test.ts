@@ -128,3 +128,40 @@ describe("Angela - Night Warrior", () => {
     });
   });
 });
+
+describe("Angela - Night Warrior - scope", () => {
+  it("SHADOW POWER can choose an opposing character", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      { hand: [angelaNightWarrior], inkwell: angelaNightWarrior.cost, deck: 3 },
+      { play: [ally], deck: 3 },
+    );
+
+    expect(testEngine.asPlayerOne().playCard(angelaNightWarrior)).toBeSuccessfulCommand();
+    expect(
+      testEngine.asPlayerOne().resolvePendingByCard(angelaNightWarrior, {
+        resolveOptional: true,
+        targets: [ally],
+      }),
+    ).toBeSuccessfulCommand();
+
+    expect(testEngine.asPlayerTwo().getKeywordValue(ally, "Challenger")).toBe(2);
+    expect(testEngine.asPlayerTwo().getKeywordValue(ally, "Resist")).toBe(2);
+    expect(testEngine.asPlayerOne().hasKeyword(angelaNightWarrior, "Resist")).toBe(false);
+  });
+
+  it("without ETERNAL NIGHT the same Gargoyle stays exerted with 3 cards in hand", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        play: [{ card: hudsonDeterminedReader, exerted: true, isDrying: false }],
+        hand: [filler1, filler2, filler3],
+        deck: 5,
+      },
+      { deck: 5 },
+    );
+
+    expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerTwo().passTurn()).toBeSuccessfulCommand();
+
+    expect(testEngine.asPlayerOne().isExerted(hudsonDeterminedReader)).toBe(true);
+  });
+});

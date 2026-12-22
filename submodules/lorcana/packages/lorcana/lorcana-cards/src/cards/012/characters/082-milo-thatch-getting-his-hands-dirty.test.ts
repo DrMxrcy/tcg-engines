@@ -4,6 +4,8 @@ import {
   LorcanaMultiplayerTestEngine,
   LorcanaTestEngine,
   PLAYER_ONE,
+  PLAYER_TWO,
+  createMockAction,
   createMockCharacter,
 } from "@tcg/lorcana-engine/testing";
 import { miloThatchGettingHisHandsDirty } from "./082-milo-thatch-getting-his-hands-dirty";
@@ -180,5 +182,103 @@ describe("Milo Thatch - Getting His Hands Dirty", () => {
       expect(miloThatchGettingHisHandsDirty.missingTests).toBeUndefined();
       expect(testEngine.getCardModel(miloThatchGettingHisHandsDirty).hasWard()).toBe(true);
     });
+  });
+});
+
+describe("Milo Thatch - Getting His Hands Dirty - SCHOLAR'S GAMBIT limits", () => {
+  // CR 6.1.5.1: in "[A] to [B]", if [A] can't be performed, [B] doesn't happen.
+  it("returns nothing when there is no card to discard", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        hand: [miloThatchGettingHisHandsDirty],
+        inkwell: miloThatchGettingHisHandsDirty.cost,
+        deck: 5,
+      },
+      { play: [targetCharacter], deck: 5 },
+    );
+
+    expect(
+      testEngine.asPlayerOne().playCard(miloThatchGettingHisHandsDirty),
+    ).toBeSuccessfulCommand();
+    if (testEngine.asPlayerOne().getBagCount() > 0) {
+      testEngine.asPlayerOne().resolvePendingByCard(miloThatchGettingHisHandsDirty, {
+        resolveOptional: true,
+        targets: [targetCharacter],
+      });
+    }
+
+    expect(testEngine.asPlayerTwo().getCardZone(targetCharacter)).toBe("play");
+  });
+
+  it("can return one of your own characters, Milo included", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      hand: [miloThatchGettingHisHandsDirty, handFodder],
+      inkwell: miloThatchGettingHisHandsDirty.cost,
+      deck: 5,
+    });
+
+    expect(
+      testEngine.asPlayerOne().playCard(miloThatchGettingHisHandsDirty),
+    ).toBeSuccessfulCommand();
+    expect(
+      testEngine.asPlayerOne().resolvePendingByCard(miloThatchGettingHisHandsDirty, {
+        resolveOptional: true,
+        targets: [handFodder, miloThatchGettingHisHandsDirty],
+      }),
+    ).toBeSuccessfulCommand();
+
+    expect(testEngine.asPlayerOne().getCardZone(handFodder)).toBe("discard");
+    expect(testEngine.asPlayerOne().getCardZone(miloThatchGettingHisHandsDirty)).toBe("hand");
+  });
+});
+
+describe("Milo Thatch - Getting His Hands Dirty - PRACTICAL KNOWLEDGE limits", () => {
+  it("counts two actions played this turn", () => {
+    const actionA = createMockAction({ id: "milo-action-a", name: "Action A", cost: 0 });
+    const actionB = createMockAction({ id: "milo-action-b", name: "Action B", cost: 0 });
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      { play: [miloThatchGettingHisHandsDirty], hand: [actionA, actionB], deck: 3 },
+      { deck: 3 },
+    );
+
+    expect(testEngine.asPlayerOne().playCard(actionA)).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().playCard(actionB)).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+
+    expect(testEngine.asPlayerOne()).toHaveZoneCounts({ hand: 1, deck: 2, discard: 2 });
+  });
+
+  it("does not count cards put into the opponent's discard", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      { play: [miloThatchGettingHisHandsDirty], deck: 3 },
+      { hand: [fodderA, fodderB], deck: 3 },
+    );
+    for (const id of testEngine.getCardInstanceIdsInZone("hand", PLAYER_TWO)) {
+      expect(
+        testEngine.asServer().manualMoveCard(id, `discard:${PLAYER_TWO}` as ZoneId),
+      ).toBeSuccessfulCommand();
+    }
+
+    expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+
+    expect(testEngine.asPlayerOne()).toHaveZoneCounts({ hand: 0, deck: 3 });
+  });
+
+  it("does not trigger at the end of the opponent's turn", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      { play: [miloThatchGettingHisHandsDirty], hand: [fodderA, fodderB], deck: 3 },
+      { deck: 3 },
+    );
+    expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+    for (const id of testEngine.getCardInstanceIdsInZone("hand", PLAYER_ONE)) {
+      expect(
+        testEngine.asServer().manualMoveCard(id, `discard:${PLAYER_ONE}` as ZoneId),
+      ).toBeSuccessfulCommand();
+    }
+
+    expect(testEngine.asPlayerTwo().passTurn()).toBeSuccessfulCommand();
+
+    // Only the normal draw of the new turn.
+    expect(testEngine.asPlayerOne()).toHaveZoneCounts({ hand: 1, deck: 2 });
   });
 });

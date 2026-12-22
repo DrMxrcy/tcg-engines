@@ -1,5 +1,9 @@
 import { describe, expect, it } from "bun:test";
-import { LorcanaMultiplayerTestEngine, createMockCharacter } from "@tcg/lorcana-engine/testing";
+import {
+  LorcanaMultiplayerTestEngine,
+  createMockCharacter,
+  createMockItem,
+} from "@tcg/lorcana-engine/testing";
 import {
   heiheiBoatSnack,
   mickeyMouseSteamboatPilot,
@@ -99,5 +103,71 @@ describe("Akood et Emuti", () => {
       // After being sung together, the action card should be in the discard pile
       expect(testEngine.asPlayerOne().getCardZone(akoodEtEmuti)).toBe("discard");
     }
+  });
+});
+
+describe("Akood et Emuti - the discount", () => {
+  const costTwo = createMockCharacter({ id: "akood-cost-two", name: "Cost Two", cost: 2 });
+  const costFour = createMockCharacter({ id: "akood-cost-four", name: "Cost Four", cost: 4 });
+  const costFive = createMockCharacter({ id: "akood-cost-five", name: "Cost Five", cost: 5 });
+
+  it("takes exactly 2 off the character's cost", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      hand: [akoodEtEmuti, costFour, costFive],
+      inkwell: 2,
+      play: [mickeyMouseSteamboatPilot],
+      deck: [simbaProtectiveCub],
+    });
+    expect(
+      testEngine.asPlayerOne().singSong(akoodEtEmuti, mickeyMouseSteamboatPilot),
+    ).toBeSuccessfulCommand();
+
+    expect(testEngine.asPlayerOne().playCard(costFive)).not.toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().playCard(costFour)).toBeSuccessfulCommand();
+    expect(testEngine.asServer().getAvailableInk("player_one")).toBe(0);
+  });
+
+  it("neither discounts an item nor is used up by it", () => {
+    const item = createMockItem({ id: "akood-item", name: "Item", cost: 1 });
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      hand: [akoodEtEmuti, item, costTwo],
+      inkwell: 1,
+      play: [mickeyMouseSteamboatPilot],
+      deck: [simbaProtectiveCub],
+    });
+    expect(
+      testEngine.asPlayerOne().singSong(akoodEtEmuti, mickeyMouseSteamboatPilot),
+    ).toBeSuccessfulCommand();
+
+    expect(testEngine.asPlayerOne().playCard(item)).toBeSuccessfulCommand();
+    expect(testEngine.asServer().getAvailableInk("player_one")).toBe(0);
+    expect(testEngine.asPlayerOne().playCard(costTwo)).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().getCardZone(costTwo)).toBe("play");
+  });
+
+  it("does not help the opponent and ends with the turn", () => {
+    const opposingCharacter = createMockCharacter({
+      id: "akood-opposing-character",
+      name: "Opposing Character",
+      cost: 1,
+    });
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        hand: [akoodEtEmuti, costTwo],
+        inkwell: 0,
+        play: [mickeyMouseSteamboatPilot],
+        deck: 5,
+      },
+      { hand: [opposingCharacter], inkwell: 0, deck: 5 },
+    );
+    expect(
+      testEngine.asPlayerOne().singSong(akoodEtEmuti, mickeyMouseSteamboatPilot),
+    ).toBeSuccessfulCommand();
+
+    expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerTwo().playCard(opposingCharacter)).not.toBeSuccessfulCommand();
+    expect(testEngine.asPlayerTwo().passTurn()).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().playCard(costTwo)).not.toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().getCardZone(costTwo)).toBe("hand");
   });
 });
