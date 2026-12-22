@@ -1,0 +1,79 @@
+.roadmap/plans/213-lorcana-bad-anon-villain-support-center-can-lock-the-game-when-no-card-in-hand-has-the-villain-s-name.md
+  s_7a62eee6e81567::t_729dd67babb73d 1-5,7-15,18-19,22-24,26,29-30
+  s_7a62eee6e81567::t_0100bbc7b6600e 20
+  s_7a62eee6e81567::t_0c18c9713077e4 25,27
+  s_7a62eee6e81567::t_a11d319391d5e7 17
+  s_7a62eee6e81567::t_f6992ee7c1e8e2 6,35-36
+  s_7a62eee6e81567::t_83e21f54176fee 16
+  s_7a62eee6e81567::t_1d76879442e476 31-32
+  s_7a62eee6e81567::t_0123525733e7a6 33-34
+  s_7a62eee6e81567::t_29dffe1e999e7d 28
+  s_7a62eee6e81567::t_774de09703abe7 21
+.roadmap/plans/216-lorcana-the-bot-plays-just-in-time-when-you-need-help-or-just-call-and-declines-its-own-effect.md
+  s_7a62eee6e81567::t_82abd86381c3f8 1-31
+ROADMAP.md
+  s_7a62eee6e81567::t_618161b9a7b9ff 14,36
+  s_7a62eee6e81567::t_82abd86381c3f8 42-43
+  s_7a62eee6e81567::t_c61204d5a3db1a 45
+  s_7a62eee6e81567::t_67b952670a232c 44
+.roadmap/plans/210-lorcana-the-controller-of-flynn-rider-tiana-or-source-of-the-vine-gets-a-needless-prompt-before-the-challenging-or.md
+  s_7a62eee6e81567::t_c61204d5a3db1a 9
+.roadmap/plans/214-lorcana-the-bot-activates-abilities-such-as-sugar-rush-speedway-starting-line-without-a-target.md
+  s_7a62eee6e81567::t_26edf4ac352980 21
+  s_7a62eee6e81567::t_f7078276a9bb61 25
+  s_7a62eee6e81567::t_b9059a3aeb3d4c 27
+  s_7a62eee6e81567::t_86277a3e8bc00d 33-34
+  s_7a62eee6e81567::t_ead56f71f3d4f6 17
+  s_7a62eee6e81567::t_02839acbfb74dd 6,31-32
+  s_7a62eee6e81567::t_f617a06014a83f 1-5,7-15,18-19,22-24,26,29-30,35
+  s_7a62eee6e81567::t_66e7c3bd38049e 16
+  s_7a62eee6e81567::t_1cfec141ab757d 20
+  s_7a62eee6e81567::t_bc59b238d15546 28
+  s_7a62eee6e81567::t_cc2adb49cc4292 36
+.roadmap/plans/218-lorcana-multiplayer-a-flynn-rider-tiana-or-source-of-the-vine-trigger-still-waiting-when-the-deciding-player-leaves.md
+  s_7a62eee6e81567::t_c61204d5a3db1a 1-31
+.roadmap/config.json
+  s_7a62eee6e81567::t_67b952670a232c 1931-1938
+  s_7a62eee6e81567::t_1d76879442e476 1954
+  s_7a62eee6e81567::t_c61204d5a3db1a 4,1939-1946
+  s_7a62eee6e81567::t_f617a06014a83f 1907-1914
+  s_7a62eee6e81567::t_dd0a81fbc7eb3a 1889-1890
+  s_7a62eee6e81567::t_618161b9a7b9ff 3,1971-1972
+  s_7a62eee6e81567::t_729dd67babb73d 1899-1906
+  s_7a62eee6e81567::t_82abd86381c3f8 1915-1930
+  s_7a62eee6e81567::t_a605eb7e860eed 1691-1692
+.roadmap/plans/217-lorcana-skipping-an-impossible-free-play-tells-opponents-what-is-not-in-the-hand.md
+  s_7a62eee6e81567::t_67b952670a232c 1-31
+CHANGELOG.internal.md
+  s_7a62eee6e81567::t_f6992ee7c1e8e2 34
+  s_7a62eee6e81567::t_67b952670a232c 19
+  s_7a62eee6e81567::t_82abd86381c3f8 17-18
+  s_7a62eee6e81567::t_c61204d5a3db1a 20
+  s_7a62eee6e81567::t_dd0a81fbc7eb3a 28,35
+.roadmap/plans/215-lorcana-triggers-and-activated-abilities-with-a-nested-or-inline-free-play-accept-a-card-they-cannot-play.md
+  s_7a62eee6e81567::t_24691664180cb6 1-31
+.roadmap/plans/209-lorcana-with-no-playable-robot-the-planner-offers-syndrome-out-for-revenge-answers-that-do-nothing-cards-in-play-non.md
+  s_7a62eee6e81567::t_67b952670a232c 9
+.roadmap/notes/2026-12-22-app-pin-handoff-43af13169.md
+  s_7a62eee6e81567::t_d14e3408622bcb 26
+  s_7a62eee6e81567::t_4f9969dbde6aad 57
+  s_7a62eee6e81567::t_e489671ec3b116 1-25,27-56
+CHANGELOG.md
+  s_7a62eee6e81567::t_3b131722d4b5ce 13-19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ddd2097605f6eb4e4a71e1e1ca7cab141ec8c251",
+  "prompts": {},
+  "sessions": {
+    "s_7a62eee6e81567": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ff39acee-b241-406c-9f9b-974ada6c29cc",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
