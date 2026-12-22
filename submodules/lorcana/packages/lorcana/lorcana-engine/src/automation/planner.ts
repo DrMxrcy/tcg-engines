@@ -2470,6 +2470,11 @@ function enumeratePlayCostModes(args: {
   return costModes;
 }
 
+function isOnlyAnOptionalFreePlay(effect: unknown): boolean {
+  const record = effect as { type?: unknown; effect?: { type?: unknown } } | undefined;
+  return record?.type === "optional" && record.effect?.type === "play-card";
+}
+
 function enumeratePlayCardCandidates(args: {
   actorId: PlayerId;
   adapter: AutomatedActionPlannerAdapter;
@@ -2522,6 +2527,13 @@ function enumeratePlayCardCandidates(args: {
     if (!resolutionVariants) {
       continue;
     }
+    // "You may play a character for free" is the whole card: played without a
+    // character to play it only discards itself, so the bot keeps it instead.
+    const plays = isOnlyAnOptionalFreePlay(actionAbilities[0]?.effect)
+      ? resolutionVariants.filter(
+          (variant) => variant.resolveOptional !== false && (variant.targets?.length ?? 0) > 0,
+        )
+      : resolutionVariants;
 
     const costModes = enumeratePlayCostModes({
       actorId,
@@ -2538,7 +2550,7 @@ function enumeratePlayCardCandidates(args: {
       ),
     });
     for (const cost of costModes) {
-      for (const variant of resolutionVariants) {
+      for (const variant of plays) {
         addValidatedCandidate(adapter, diagnostics, actorId, candidates, {
           family: "playCard",
           cardId,

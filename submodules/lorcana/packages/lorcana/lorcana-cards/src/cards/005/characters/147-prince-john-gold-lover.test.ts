@@ -77,15 +77,15 @@ describe("Prince John - Gold Lover", () => {
 
       const expensiveItemId = testEngine.findCardInstanceId(expensiveItem, "hand", PLAYER_ONE);
 
-      // Try to activate with the expensive item — should still succeed as a command
-      // but the expensive item should not end up in play
-      testEngine.asPlayerOne().activateAbility(princeJohnGoldLover, {
+      const result = testEngine.asPlayerOne().activateAbility(princeJohnGoldLover, {
         ability: "BEAUTIFUL, LOVELY TAXES",
         targets: [expensiveItemId],
       });
 
-      // Expensive item should still be in hand (not played)
+      // An item he can't play is refused before he pays by exerting
+      expect(result.success).toBe(false);
       expect(testEngine.asPlayerOne().getCardZone(expensiveItem)).toBe("hand");
+      expect(testEngine.asPlayerOne().isExerted(princeJohnGoldLover)).toBe(false);
     });
 
     it("cannot be activated if Prince John is already exerted", () => {

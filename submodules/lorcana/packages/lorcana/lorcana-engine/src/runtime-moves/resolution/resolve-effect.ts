@@ -1,5 +1,4 @@
 import type { CardInstanceId, PlayerId, RuntimeValidationResult } from "#core";
-import type { PlayCardEffect } from "@tcg/lorcana-types";
 import {
   createLorcanaGameLogEntry,
   createLorcanaLogMessage,
@@ -17,7 +16,10 @@ import {
   resolveActionEffect,
 } from "./action-effects/composed-effect-resolver";
 import { isScryEffect, validateScrySelection } from "./action-effects/scry-effect";
-import { validatePlayCardEffectSelection } from "./action-effects/play-card-effect";
+import {
+  getTargetedPlayCardEffect,
+  validatePlayCardEffectSelection,
+} from "./action-effects/play-card-effect";
 import { scopeResolutionToOpponent } from "./action-effects/for-each-opponent-effect";
 import { buildResolutionSelectionContext } from "./action-effects/selection-context";
 import { resolveRecordedVanishTargets } from "./action-effects/vanish";
@@ -25,6 +27,7 @@ import {
   clearPendingActionChoice,
   enqueuePendingActionEffect,
   finalizeResolvedActionCard,
+  getSourceAbilityName,
   mergeActionResolutionInput,
   removePendingActionEffect,
   createPendingActionEffect,
@@ -122,22 +125,6 @@ function getResolveEffectLogTargets(
   }
 
   return selectedTargets;
-}
-
-function resolvePendingEffectAbilityName(
-  ctx: ResolveEffectExecutionContext,
-  pendingEffect: PendingActionEffect,
-): string | undefined {
-  const abilityIndex = pendingEffect.abilityIndex;
-  if (typeof abilityIndex !== "number") {
-    return undefined;
-  }
-
-  const abilityName = ctx.cards.getDefinition(pendingEffect.sourceCardId)?.abilities?.[abilityIndex]
-    ?.name;
-  return typeof abilityName === "string" && abilityName.trim().length > 0
-    ? abilityName.trim()
-    : undefined;
 }
 
 function countResolvedTargets(
@@ -355,7 +342,11 @@ function logResolveEffectMessage(
   const visibility = { mode: "PUBLIC" as const };
   const category = "action" as const;
   const selectedTargets = getResolveEffectLogTargets(pendingEffect, resolutionInput);
-  const abilityName = resolvePendingEffectAbilityName(ctx, pendingEffect);
+  const abilityName = getSourceAbilityName(
+    ctx,
+    pendingEffect.sourceCardId,
+    pendingEffect.abilityIndex,
+  );
 
   if (pendingEffect.kind === "scry-selection") {
     const selection = buildScrySelectionLogDetail(ctx, pendingEffect, resolutionInput);
@@ -966,17 +957,12 @@ function validatePendingEffectParams(
         return targetValidation;
       }
 
-      const pendingRecord = pendingEffect.effect as
-        | { type?: unknown; effect?: unknown }
-        | undefined;
-      const playCardEffect = (
-        pendingRecord?.type === "optional" ? pendingRecord.effect : pendingRecord
-      ) as { type?: unknown } | undefined;
-      if (playCardEffect?.type === "play-card" && normalizedParams.resolveOptional !== false) {
+      const playCardEffect = getTargetedPlayCardEffect(pendingEffect.effect);
+      if (playCardEffect && normalizedParams.resolveOptional !== false) {
         const playCardValidation = validatePlayCardEffectSelection(
           ctx as unknown as Parameters<typeof validatePlayCardEffectSelection>[0],
           pendingEffect.cardPlayed,
-          playCardEffect as PlayCardEffect,
+          playCardEffect,
           pendingEffect.resolutionInput,
           normalizeResolveEffectTargets(normalizedTargets) as CardInstanceId[],
         );
@@ -1149,12 +1135,13 @@ function validatePendingEffectParams(
         };
       }
 
-      if (innerRecord.type === "play-card") {
+      const innerPlayCardEffect = getTargetedPlayCardEffect(innerEffect);
+      if (innerPlayCardEffect) {
         // Read-only use: the validator only inspects zones and card definitions.
         const playCardValidation = validatePlayCardEffectSelection(
           ctx as unknown as Parameters<typeof validatePlayCardEffectSelection>[0],
           pendingEffect.cardPlayed,
-          innerEffect as PlayCardEffect,
+          innerPlayCardEffect,
           { ...pendingEffect.resolutionInput, chooserPlayerId: pendingEffect.chooserId },
           normalizedTargetList as CardInstanceId[],
         );

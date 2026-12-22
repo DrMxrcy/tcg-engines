@@ -348,7 +348,6 @@ export type PlayCardExecutionOptions = ResolutionExecutionOptions & {
   playerTargets?: PlayerId | PlayerId[];
   returnProcessedMove?: boolean;
   preventAutoResolveTriggeredEffects?: boolean;
-  eventSnapshot?: DynamicAmountEventSnapshot;
   /** Hyperia City: remove this many ink drops to pay 1 {I} each of the cost. */
   inkDrops?: number;
 };
@@ -4408,7 +4407,6 @@ export abstract class LorcanaEngineBase {
           }
         : {}),
       ...(resolvedOpts?.inkDrops !== undefined ? { inkDrops: resolvedOpts.inkDrops } : {}),
-      ...(resolvedOpts?.eventSnapshot ? { eventSnapshot: resolvedOpts.eventSnapshot } : {}),
     };
 
     const result = this.playCardByInstance(

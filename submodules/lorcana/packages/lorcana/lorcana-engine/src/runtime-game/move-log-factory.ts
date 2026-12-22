@@ -112,12 +112,16 @@ function buildVisibleMoveLog(
   outcomes?: MoveOutcomes,
 ): MoveLog | undefined {
   // Find the primary action entry (the one from ctx.framework.log() in the move handler)
-  const actionEntry = moveLogEntries.find(
+  const actionEntries = moveLogEntries.filter(
     (e) =>
       e.typedEntry?.category === "action" &&
       e.typedEntry?.type.startsWith("lorcana.") &&
       !e.typedEntry.type.startsWith("lorcana.outcome."),
   );
+  // A question skipped inside the move is logged as a decline before the move's
+  // own line, so a decline is the primary entry only when nothing else is.
+  const actionEntry =
+    actionEntries.find((e) => !isOptionalDeclineKey(e.typedEntry?.type)) ?? actionEntries[0];
 
   if (!actionEntry?.typedEntry) {
     const lookAtInkwellEntry = moveLogEntries.find(
@@ -143,6 +147,17 @@ function buildVisibleMoveLog(
   }
 
   return moveLog;
+}
+
+function isOptionalDeclineKey(
+  type: string | undefined,
+): type is
+  | "lorcana.effect.resolve.optionalSelection.rejected"
+  | "lorcana.effect.resolve.optionalSelection.rejected.named" {
+  return (
+    type === "lorcana.effect.resolve.optionalSelection.rejected" ||
+    type === "lorcana.effect.resolve.optionalSelection.rejected.named"
+  );
 }
 
 function appendSecondaryProjectedMessages(
@@ -172,6 +187,16 @@ function appendSecondaryProjectedMessages(
 
     if (typedEntry.type === "lorcana.effect.cancelled") {
       visible.public.push(createLogMessage("lorcana.effect.cancelled", typedEntry.values));
+      continue;
+    }
+
+    if (typedEntry.type === "lorcana.effect.resolve.optionalSelection.rejected") {
+      visible.public.push(createLogMessage(typedEntry.type, typedEntry.values));
+      continue;
+    }
+
+    if (typedEntry.type === "lorcana.effect.resolve.optionalSelection.rejected.named") {
+      visible.public.push(createLogMessage(typedEntry.type, typedEntry.values));
       continue;
     }
 

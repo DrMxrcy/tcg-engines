@@ -223,6 +223,7 @@ import {
   clearPendingActionChoice,
   createPendingActionEffect,
   enqueuePendingActionEffect,
+  getSourceAbilityName,
   removePendingActionEffect,
 } from "./pending-action-effects";
 import { buildResolutionSelectionContext } from "./selection-context";
@@ -233,6 +234,7 @@ import {
   hasDiscardOptionCandidates,
 } from "./discard-option-legality";
 import { applyReplacementEffects } from "../../effects/replacement-effects";
+import { isPlayerRemovedFromGame } from "../../state/player-removal";
 import {
   analyzeEffectTargets,
   isChosenPlayerTarget,
@@ -1055,10 +1057,42 @@ function resolveOptionalChooserId(
   );
 }
 
+/** The same public log line as a player's own decline of the question. */
+function logOptionalDecline(
+  ctx: PlayCardExecutionContext,
+  sourceCardId: CardInstanceId,
+  playerId: PlayerId,
+  abilityIndex: number | undefined,
+): void {
+  const abilityName = getSourceAbilityName(ctx, sourceCardId, abilityIndex);
+  ctx.framework.log(
+    abilityName
+      ? createLorcanaLogProjection(
+          "lorcana.effect.resolve.optionalSelection.rejected.named",
+          { playerId, sourceCardId, abilityName },
+          { mode: "PUBLIC" },
+          "action",
+        )
+      : createLorcanaLogProjection(
+          "lorcana.effect.resolve.optionalSelection.rejected",
+          { playerId, sourceCardId },
+          { mode: "PUBLIC" },
+          "action",
+        ),
+  );
+}
+
 function suspendActionEffect(
   ctx: PlayCardExecutionContext,
   pendingEffect: ReturnType<typeof createPendingActionEffect>,
+  resolutionInput: ActionResolutionInput,
 ): ActionResolutionResult {
+  // CR 9.2.3: a player who left the game can't be asked. Their step does
+  // nothing, and the effect's other steps still resolve.
+  if (isPlayerRemovedFromGame(ctx.G, pendingEffect.chooserId)) {
+    markLastEffectPerformed(resolutionInput.eventSnapshot, false);
+    return RESOLVED_ACTION_EFFECT;
+  }
   enqueuePendingActionEffect(ctx, pendingEffect);
   return {
     status: "suspended",
@@ -1214,7 +1248,7 @@ function maybeSuspendForChosenTargets(
       ? { allowSuspendWithZeroTargetCandidates: true as const }
       : {}),
   });
-  return suspendActionEffect(ctx, pendingEffect);
+  return suspendActionEffect(ctx, pendingEffect, resolutionInput);
 }
 
 function resolveDefaultTargetChooserId(
@@ -1285,7 +1319,7 @@ function maybeSuspendForChosenPlayerSelection(
     continuation: options?.continuation,
     resolutionInput,
   });
-  return suspendActionEffect(ctx, pendingEffect);
+  return suspendActionEffect(ctx, pendingEffect, resolutionInput);
 }
 
 function maybeSuspendForTargetOrdering(
@@ -1395,7 +1429,7 @@ function maybeSuspendForTargetOrdering(
     resolutionInput,
     selectionContext,
   });
-  return suspendActionEffect(ctx, pendingEffect);
+  return suspendActionEffect(ctx, pendingEffect, resolutionInput);
 }
 
 function isAllTargetDescriptor(target: unknown): boolean {
@@ -1441,7 +1475,7 @@ function maybeSuspendForNamedCardSelection(
     continuation: options?.continuation,
     resolutionInput,
   });
-  return suspendActionEffect(ctx, pendingEffect);
+  return suspendActionEffect(ctx, pendingEffect, resolutionInput);
 }
 
 function resolveSelectedPlayerIdsFromTargets(
@@ -2147,6 +2181,11 @@ const actionEffectResolvers: Record<SupportedActionEffectType, ActionEffectResol
         }
 
         if (!hasCandidates) {
+          // The hand is hidden: a skipped question would tell opponents that it
+          // holds no card to play, so it is logged as a decline is.
+          if (innerRecord.type === "play-card" && !isPlayerRemovedFromGame(ctx.G, chooserId)) {
+            logOptionalDecline(ctx, cardPlayed.cardId, chooserId, options?.sourceAbilityIndex);
+          }
           markLastEffectPerformed(resolutionInput.eventSnapshot, false);
           return RESOLVED_ACTION_EFFECT;
         }
@@ -2165,7 +2204,7 @@ const actionEffectResolvers: Record<SupportedActionEffectType, ActionEffectResol
           ? { allowSuspendWithZeroTargetCandidates: true as const }
           : {}),
       });
-      return suspendActionEffect(ctx, pendingEffect);
+      return suspendActionEffect(ctx, pendingEffect, resolutionInput);
     }
 
     if (!resolutionInput.resolveOptional) {
@@ -2265,7 +2304,7 @@ const actionEffectResolvers: Record<SupportedActionEffectType, ActionEffectResol
         continuation: options?.continuation,
         resolutionInput: pendingResolutionInput,
       });
-      return suspendActionEffect(ctx, pendingEffect);
+      return suspendActionEffect(ctx, pendingEffect, resolutionInput);
     }
 
     const legalOptionIndices = getLegalChoiceOptionIndices(
@@ -2327,7 +2366,12 @@ const actionEffectResolvers: Record<SupportedActionEffectType, ActionEffectResol
       return RESOLVED_ACTION_EFFECT;
     }
 
-    if (legalOptionIndices.length === 1 && actorId === chooserId) {
+    // A player who left the game can't choose, but a single legal option needs no
+    // choice: with their cards gone, "unless their player pays" is not paid.
+    if (
+      legalOptionIndices.length === 1 &&
+      (actorId === chooserId || isPlayerRemovedFromGame(ctx.G, chooserId))
+    ) {
       const forcedChoiceIndex = legalOptionIndices[0]!;
       const baseNested = isChosenPlayerTarget(effect.chooser)
         ? promoteSelectedPlayersToTargetContext(ctx, resolutionInput)
@@ -2366,7 +2410,7 @@ const actionEffectResolvers: Record<SupportedActionEffectType, ActionEffectResol
         continuation: options?.continuation,
         resolutionInput: pendingResolutionInput,
       });
-      return suspendActionEffect(ctx, pendingEffect);
+      return suspendActionEffect(ctx, pendingEffect, resolutionInput);
     }
 
     const requestedChoiceIndex = Math.min(rawChoiceIndex, orOptions.length - 1);
@@ -2868,7 +2912,7 @@ const actionEffectResolvers: Record<SupportedActionEffectType, ActionEffectResol
           },
         });
 
-        return suspendActionEffect(ctx, pendingEffect);
+        return suspendActionEffect(ctx, pendingEffect, resolutionInput);
       }
     }
 

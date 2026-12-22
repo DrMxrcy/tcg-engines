@@ -1,9 +1,54 @@
 import { describe, expect, it } from "bun:test";
-import { LorcanaMultiplayerTestEngine } from "@tcg/lorcana-engine/testing";
+import { createMockCharacter, LorcanaMultiplayerTestEngine } from "@tcg/lorcana-engine/testing";
 import { captainColonelsLieutenant, simbaProtectiveCub, teKTheBurningOne } from "../characters";
 import { justInTime } from "./029-just-in-time";
 
+const tooExpensive = createMockCharacter({ id: "just-in-time-six", name: "Six", cost: 6 });
+
+function declineLogs(testEngine: LorcanaMultiplayerTestEngine) {
+  return JSON.stringify(testEngine.asServer().getMoveLogHistory()).split(
+    "lorcana.effect.resolve.optionalSelection.rejected",
+  ).length;
+}
+
 describe("Just in Time", () => {
+  it("is played by the bot only with a character to play", () => {
+    const botPlays = (hand: (typeof justInTime | typeof tooExpensive)[]) =>
+      LorcanaMultiplayerTestEngine.createWithFixture({ hand, inkwell: justInTime.cost, deck: 3 })
+        .asServer()
+        .enumerateAutomatedActionsForCurrentActor()
+        .candidates.flatMap((candidate) => (candidate.family === "playCard" ? [candidate] : []))
+        .filter((candidate) => candidate.resolveOptional !== undefined || !candidate.targets);
+
+    const withCharacter = botPlays([justInTime, captainColonelsLieutenant as never]);
+    expect(withCharacter.some((candidate) => candidate.resolveOptional === true)).toBe(true);
+    expect(withCharacter.some((candidate) => candidate.resolveOptional === false)).toBe(false);
+    expect(botPlays([justInTime, tooExpensive])).toEqual([]);
+  });
+
+  it("logs the same decline whether the player declines or has no character to play", () => {
+    const declined = LorcanaMultiplayerTestEngine.createWithFixture({
+      hand: [justInTime, captainColonelsLieutenant],
+      inkwell: justInTime.cost,
+      deck: 3,
+    });
+    expect(declined.asPlayerOne().playCard(justInTime)).toBeSuccessfulCommand();
+    expect(
+      declined.asPlayerOne().resolveNextPending({ resolveOptional: false }),
+    ).toBeSuccessfulCommand();
+
+    const skipped = LorcanaMultiplayerTestEngine.createWithFixture({
+      hand: [justInTime, tooExpensive],
+      inkwell: justInTime.cost,
+      deck: 3,
+    });
+    expect(skipped.asPlayerOne().playCard(justInTime)).toBeSuccessfulCommand();
+    expect(skipped.asPlayerOne()).toHavePendingEffectCount(0);
+
+    expect(declineLogs(declined)).toBeGreaterThan(1);
+    expect(declineLogs(skipped)).toBe(declineLogs(declined));
+  });
+
   it("plays a character with cost 5 or less for free", () => {
     const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
       hand: [justInTime, captainColonelsLieutenant],

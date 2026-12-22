@@ -2025,7 +2025,6 @@ export const playCard: LorcanaMoveDefinition<"playCard"> = {
           const actionResolutionInput = {
             targets: flatTargetsForChoiceValidation as ActionResolutionInput["targets"],
             choiceIndex: params.choiceIndex,
-            eventSnapshot: params.eventSnapshot,
             resolveOptional: params.resolveOptional,
           } satisfies ActionResolutionInput;
           // Validation-time payload: payment has not run yet, so the verified
@@ -2137,7 +2136,6 @@ export const playCard: LorcanaMoveDefinition<"playCard"> = {
           };
           const resolutionInput: ActionResolutionInput = {
             destinations: params.destinations,
-            eventSnapshot: params.eventSnapshot,
           };
           let effect: unknown = ability.effect;
           while (isConditionalEffect(effect)) {
@@ -2892,7 +2890,6 @@ export const playCard: LorcanaMoveDefinition<"playCard"> = {
         preventAutoResolveTriggeredEffects:
           params.preventAutoResolveTriggeredEffects === true ? true : undefined,
         destinations: actionDestinations,
-        eventSnapshot: params.eventSnapshot,
         resolveOptional: params.resolveOptional,
         enterPlayExerted: params.enterPlayExerted,
       } satisfies ActionResolutionInput;
