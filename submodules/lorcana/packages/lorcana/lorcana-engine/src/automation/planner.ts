@@ -37,6 +37,7 @@ import {
 import { getAppliedCostReductions } from "../rules/derived-state";
 import { cardHasName, getMoveCost } from "../card-utils";
 import { analyzeEffectTargets } from "../targeting";
+import { isChosenPlayerTarget } from "../targeting/runtime/target-resolver";
 import { classifyEffectPolarity, classifyTargetedStepPolarity } from "./effect-polarity";
 import type {
   ActivatedAbilityDefinition,
@@ -1901,7 +1902,7 @@ function buildResolutionVariants(args: {
     return null;
   }
 
-  return groups.values
+  const variants = groups.values
     .map((group) =>
       group.reduce<AutomatedActionResolutionVariant>(
         (current, next) => ({
@@ -1927,6 +1928,26 @@ function buildResolutionVariants(args: {
           }
         : variant,
     );
+
+  // Declining a "you may" chooses nothing, so every declined variant is the same
+  // answer whatever its targets: keep one. A may whose chooser is itself a chosen
+  // player still needs that player among the targets.
+  const effectRecord = effect as { type?: unknown; chooser?: unknown };
+  if (effectRecord.type !== "optional" || isChosenPlayerTarget(effectRecord.chooser)) {
+    return variants;
+  }
+  let hasDecline = false;
+  return variants.flatMap((variant) => {
+    if (variant.resolveOptional !== false) {
+      return [variant];
+    }
+    if (hasDecline) {
+      return [];
+    }
+    hasDecline = true;
+    const { targets: _targets, ...decline } = variant;
+    return [decline];
+  });
 }
 
 function extractBagEntry(entry: DeepReadonly<BagEffectEntry>): BagOrPendingEntry {

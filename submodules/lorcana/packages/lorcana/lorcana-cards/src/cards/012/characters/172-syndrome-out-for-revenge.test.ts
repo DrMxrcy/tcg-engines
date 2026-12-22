@@ -1,6 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { LorcanaMultiplayerTestEngine, createMockCharacter } from "@tcg/lorcana-engine/testing";
 import type { LorcanaProjectedBagEffect } from "@tcg/lorcana-engine";
+import type { CharacterCard } from "@tcg/lorcana-types";
 import { shift } from "../../../helpers/abilities/shift";
 import { omnidroidScanningForThreats } from "../../013/characters/188-omnidroid-scanning-for-threats";
 import { omnidroidUltimateIteration } from "../../013/characters/196-omnidroid-ultimate-iteration";
@@ -511,6 +512,106 @@ describe("Syndrome - Out for Revenge", () => {
 
     // Turn must be passable — the original P0 symptom was a wedged turn.
     expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+  });
+
+  describe("bot answers to the free play", () => {
+    const robotInPlay = createMockCharacter({
+      id: "syndrome-robot-play",
+      name: "Robot Twins",
+      cost: 3,
+      classifications: ["Storyborn", "Robot"],
+    });
+    const heroInHand = createMockCharacter({
+      id: "syndrome-hero-hand",
+      name: "Other Hero",
+      cost: 2,
+      classifications: ["Storyborn", "Hero"],
+    });
+
+    // Returning a Robot first makes the free play a question of its own.
+    function questAndReturn(
+      returned: ReturnType<typeof createMockCharacter>,
+      hand: CharacterCard[],
+      play: CharacterCard[] = [],
+    ) {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+        play: [{ card: syndromeOutForRevenge }, robotInPlay, ...play],
+        hand,
+        discard: [returned],
+        deck: 1,
+      });
+      expect(testEngine.asPlayerOne().quest(syndromeOutForRevenge)).toBeSuccessfulCommand();
+      const trigger = testEngine
+        .asPlayerOne()
+        .getBagEffects()
+        .find((bagEffect) => hasAbilityName(bagEffect, "GOT ME MONOLOGUING!"));
+      expect(
+        testEngine.asPlayerOne().resolveBag(trigger!.id, { resolveOptional: true }),
+      ).toBeSuccessfulCommand();
+      const returnedId = testEngine.findCardInstanceId(returned, "discard");
+      expect(
+        testEngine.asPlayerOne().resolveNextPending({ targets: [returnedId] }),
+      ).toBeSuccessfulCommand();
+      return testEngine;
+    }
+
+    function freePlayAnswers(testEngine: LorcanaMultiplayerTestEngine) {
+      return testEngine
+        .asServer()
+        .enumerateAutomatedActionsForCurrentActor()
+        .candidates.flatMap((candidate) =>
+          candidate.family === "resolveEffect"
+            ? [{ accept: candidate.resolveOptional, targets: candidate.targets }]
+            : [],
+        );
+    }
+
+    it("asks nothing when no Robot in hand costs 8 or less", () => {
+      const testEngine = questAndReturn(tooExpensiveRobotInHand, [heroInHand]);
+
+      expect(testEngine.asPlayerOne().getPendingEffects()).toHaveLength(0);
+      expect(freePlayAnswers(testEngine)).toEqual([]);
+      expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+    });
+
+    it("offers each playable Robot once, and one decline without targets", () => {
+      const testEngine = questAndReturn(tooExpensiveRobotInHand, [robotInHand, heroInHand]);
+      const robotId = testEngine.findCardInstanceId(robotInHand, "hand");
+
+      const answers = freePlayAnswers(testEngine);
+      expect(answers.filter((answer) => answer.accept).map((answer) => answer.targets)).toEqual([
+        [robotId],
+      ]);
+      expect(answers.filter((answer) => !answer.accept)).toEqual([
+        { accept: false, targets: undefined },
+      ]);
+    });
+
+    it("offers a Shift only onto a legal base, never the base alone", () => {
+      const testEngine = questAndReturn(
+        tooExpensiveRobotInHand,
+        [omnidroidUltimateIteration, robotInHand],
+        [omnidroidV9],
+      );
+      const v9Id = testEngine.findCardInstanceId(omnidroidV9, "play");
+      const ultimateId = testEngine.findCardInstanceId(omnidroidUltimateIteration, "hand");
+      const robotId = testEngine.findCardInstanceId(robotInHand, "hand");
+      const accepted = freePlayAnswers(testEngine)
+        .filter((answer) => answer.accept)
+        .map((answer) => [...(answer.targets ?? [])].sort().join("+"))
+        .sort();
+      expect(accepted).toEqual([ultimateId, robotId, [ultimateId, v9Id].sort().join("+")].sort());
+    });
+
+    it("rejects a chosen card the effect cannot play", () => {
+      const testEngine = questAndReturn(tooExpensiveRobotInHand, [robotInHand, heroInHand]);
+      const heroId = testEngine.findCardInstanceId(heroInHand, "hand");
+
+      expect(
+        testEngine.asPlayerOne().resolveNextPending({ resolveOptional: true, targets: [heroId] }),
+      ).not.toBeSuccessfulCommand();
+      expect(testEngine.asPlayerOne().getPendingEffects()).toHaveLength(1);
+    });
   });
 
   it("has Shift 4 keyword", () => {

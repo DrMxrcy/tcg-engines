@@ -466,7 +466,7 @@ function matchesPlayCardFilter(
   return true;
 }
 
-function matchesPlayableCardCriteria(
+export function matchesPlayableCardCriteria(
   ctx: PlayCardExecutionContext,
   cardPlayed: CardPlayedPayload,
   cardId: CardInstanceId,
@@ -574,27 +574,34 @@ function matchesPlayableCardCriteria(
   return true;
 }
 
-function hasNameRestrictedPlayCardFilter(effect: PlayCardEffect): boolean {
-  const filter =
-    effect.filter &&
-    !Array.isArray(effect.filter) &&
-    !("type" in effect.filter && typeof effect.filter.type === "string")
-      ? (effect.filter as PlayCardFilterLike)
-      : undefined;
-
-  return (
-    typeof filter?.name === "string" ||
-    filter?.sameNameAsSource === true ||
-    filter?.sameNameAsChosenCard === true
+function hasOnlyLegalShiftBases(
+  ctx: PlayCardExecutionContext,
+  controllerId: PlayerId,
+  cardId: CardInstanceId,
+  bases: readonly CardInstanceId[],
+): boolean {
+  const getDefinition = (id: CardInstanceId) =>
+    ctx.cards.getDefinition(id) as LorcanaCardDefinition | undefined;
+  const shiftRules = getShiftRules(getDefinition(cardId));
+  if (!shiftRules) {
+    return false;
+  }
+  const legalBases = resolveShiftTargetCandidates(
+    shiftRules,
+    ctx.framework.zones.getCards({ zone: "play", playerId: controllerId }) as CardInstanceId[],
+    getDefinition,
   );
+  return bases.every((base) => legalBases.includes(base));
 }
 
 /**
- * Checks an explicit choice for a name-restricted play-card effect before it
- * resolves. A chosen card from the source zone that the effect cannot play (Vine
- * Pod - "a character with the same name as that character") is an illegal choice:
- * the move is rejected instead of resolving with no effect. Other selected ids
- * (e.g. a Shift base in play) are left to the resolver.
+ * Checks an explicit choice for a play-card effect before it resolves. A chosen
+ * card from the source zone that the effect cannot play (Vine Pod - "a character
+ * with the same name as that character"; Syndrome - Out for Revenge - "a Robot
+ * character with cost 8 or less") is an illegal choice: the move is rejected
+ * instead of resolving with no effect. Other selected ids (e.g. a Shift base in
+ * play) are left to the resolver when a card to play is chosen with them; on
+ * their own they name no card to play.
  */
 export function validatePlayCardEffectSelection(
   ctx: PlayCardExecutionContext,
@@ -606,7 +613,6 @@ export function validatePlayCardEffectSelection(
   const from = effect.from ?? "hand";
   if (
     selectedTargets.length === 0 ||
-    !hasNameRestrictedPlayCardFilter(effect) ||
     isPlayerTargetLike(effect.target) ||
     (from !== "hand" && from !== "discard" && from !== "inkwell")
   ) {
@@ -626,7 +632,21 @@ export function validatePlayCardEffectSelection(
     (cardId) =>
       !matchesPlayableCardCriteria(ctx, cardPlayed, cardId, effect, resolutionInput, playerId),
   );
-  if (hasIllegalChoice) {
+  const chosenInPlay = selectedTargets.filter((cardId) =>
+    String(ctx.framework.zones.getCardZone(cardId) ?? "").startsWith("play"),
+  );
+  // The effect plays one card: a base in play with no card to play, or two cards
+  // to play, would resolve with no effect.
+  const namesNoSingleCard =
+    chosenSourceCards.length > 1 ||
+    (chosenSourceCards.length === 0 && chosenInPlay.length === selectedTargets.length);
+  const allowsShift = effect.playMethod === "shift" || effect.playMethod === "either";
+  const hasIllegalShiftBase =
+    allowsShift &&
+    chosenInPlay.length > 0 &&
+    chosenSourceCards.length === 1 &&
+    !hasOnlyLegalShiftBases(ctx, playerId, chosenSourceCards[0]!, chosenInPlay);
+  if (hasIllegalChoice || namesNoSingleCard || hasIllegalShiftBase) {
     return {
       valid: false,
       error: "Chosen card cannot be played by this effect",
