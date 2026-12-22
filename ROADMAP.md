@@ -33,10 +33,16 @@
 
 ### [x] v0.6.0 — 100% · 12 items · shipped 2026-12-22 ([history](CHANGELOG.internal.md))
 
-### [ ] v0.7.0 — 0%
+### [ ] v0.7.0 — 73%
 - [ ] **#183 Follow-up: Bot: information-set MCTS with determinization as an optional stronger policy for headless games and hints — remaining steps** `feature` — 0% ([plan](.roadmap/plans/183-follow-up-bot-information-set-mcts-with-determinization-as-an-optional-stronger-policy-for-headless-games-and-hints.md))
 - [ ] **#184 Follow-up: Lorcana: verify the most-played current-format cards with unverified abilities, top 25 then next 25, in play-rate order — remaining steps** `chore` — 0% (+1 waiting) ([plan](.roadmap/plans/184-follow-up-lorcana-verify-the-most-played-current-format-cards-with-unverified-abilities-top-25-then-next-25-in-play.md))
-- [ ] **#187 Lorcana: ISMCTS determinization leaves a stale cardIndex entry when the unseen pool is larger than its slots** `bug` — 0% ([plan](.roadmap/plans/187-lorcana-ismcts-determinization-leaves-a-stale-cardindex-entry-when-the-unseen-pool-is-larger-than-its-slots.md))
+- [x] **#187 Lorcana: ISMCTS determinization leaves a stale cardIndex entry when the unseen pool is larger than its slots** `bug` — 100% ([plan](.roadmap/plans/187-lorcana-ismcts-determinization-leaves-a-stale-cardindex-entry-when-the-unseen-pool-is-larger-than-its-slots.md))
+- [x] **#209 Lorcana: with no playable Robot, the planner offers Syndrome - Out for Revenge answers that do nothing (cards in play, non-Robots, too expensive Robots)** `bug` — 100% ([plan](.roadmap/plans/209-lorcana-with-no-playable-robot-the-planner-offers-syndrome-out-for-revenge-answers-that-do-nothing-cards-in-play-non.md))
+- [x] **#210 Lorcana: the controller of Flynn Rider, Tiana or Source of the Vine gets a needless prompt before the challenging or current player chooses** `bug` — 100% ([plan](.roadmap/plans/210-lorcana-the-controller-of-flynn-rider-tiana-or-source-of-the-vine-gets-a-needless-prompt-before-the-challenging-or.md))
+- [x] **#211 Lorcana bot: keep the last copy of a Shift base or Shift card when its partner is ready and another card can be inked** `feature` — 100% ([plan](.roadmap/plans/211-lorcana-bot-keep-the-last-copy-of-a-shift-base-or-shift-card-when-its-partner-is-ready-and-another-card-can-be-inked.md))
+
+### [ ] v0.8.0 — 0%
+- [ ] **#212 Lorcana: resolveBag execution lets the move's own params replace stored trigger data (eventSnapshot, chooserPlayerId)** `bug` — 0% ([plan](.roadmap/plans/212-lorcana-resolvebag-execution-lets-the-move-s-own-params-replace-stored-trigger-data-eventsnapshot-chooserplayerid.md))
 
 ### [ ] v1.0.0 — 0%
 - [ ] **#89 Follow-up: Track upstream intake of #236, #237 and #238 so the app can return its pin to an upstream commit — remaining steps** `chore` — 0% (+1 waiting) ([plan](.roadmap/plans/089-follow-up-track-upstream-intake-of-236-237-and-238-so-the-app-can-return-its-pin-to-an-upstream-commit-remaining-steps.md))
