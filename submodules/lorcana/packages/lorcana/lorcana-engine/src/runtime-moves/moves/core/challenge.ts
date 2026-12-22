@@ -490,6 +490,18 @@ function resolveChallengeDamage(
   }
 }
 
+/**
+ * End a challenge without its remaining steps: the attacking player left the
+ * game, so there is no attacker to deal or take damage (CR 9.2.3).
+ */
+export function abandonPendingChallenge(ctx: ChallengeContinuationContext): void {
+  if (!ctx.G.challengeState) {
+    return;
+  }
+  pruneChallengeDurationEffects(ctx);
+  setChallengeState(ctx, undefined);
+}
+
 export function continuePendingChallengeResolution(ctx: ChallengeContinuationContext): void {
   const challengeState = ctx.G.challengeState;
   if (!challengeState) {
