@@ -218,4 +218,24 @@ describe("Sugar Rush Speedway - Starting Line", () => {
     // The exerted character should not be a valid target since exerting is the cost
     expect(result.success).toBe(false);
   });
+
+  it("is never activated by the bot without a target", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      play: [
+        sugarRushSpeedwayStartingLine,
+        rapunzelsTowerSecludedPrison,
+        { card: racer, atLocation: sugarRushSpeedwayStartingLine },
+      ],
+      deck: 1,
+    });
+
+    const activations = testEngine
+      .asServer()
+      .enumerateAutomatedActionsForCurrentActor()
+      .candidates.flatMap((candidate) =>
+        candidate.family === "activateAbility" ? [candidate] : [],
+      );
+    expect(activations.length).toBeGreaterThan(0);
+    expect(activations.filter((candidate) => !candidate.targets?.length)).toEqual([]);
+  });
 });

@@ -2837,9 +2837,15 @@ function enumerateActivateAbilityCandidates(args: {
       if (!resolutionVariants) {
         continue;
       }
+      // An activation carries no yes or no, so a declined variant would read as
+      // using the ability without its targets: drop it when an accept exists.
+      const hasAccept = resolutionVariants.some((variant) => variant.resolveOptional !== false);
+      const activations = hasAccept
+        ? resolutionVariants.filter((variant) => variant.resolveOptional !== false)
+        : resolutionVariants;
 
       for (const costSelection of costSelections) {
-        for (const variant of resolutionVariants) {
+        for (const variant of activations) {
           addValidatedCandidate(adapter, diagnostics, actorId, candidates, {
             family: "activateAbility",
             cardId,
