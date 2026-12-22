@@ -6,6 +6,7 @@ version: 0.7.0
 status: done
 created: 2026-12-22
 foundIn: 157
+bugsFound: 213, 214, 215, 216, 217
 ---
 
 # 🐛 Plan 209: Lorcana: with no playable Robot, the planner offers Syndrome - Out for Revenge answers that do nothing (cards in play, non-Robots, too expensive Robots)

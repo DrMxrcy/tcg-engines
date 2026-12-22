@@ -6,6 +6,7 @@ version: 0.7.0
 status: done
 created: 2026-12-22
 foundIn: 157
+bugsFound: 218
 ---
 
 # 🐛 Plan 210: Lorcana: the controller of Flynn Rider, Tiana or Source of the Vine gets a needless prompt before the challenging or current player chooses
