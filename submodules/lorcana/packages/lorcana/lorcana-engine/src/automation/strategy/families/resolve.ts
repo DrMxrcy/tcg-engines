@@ -472,7 +472,12 @@ function areOptionalResolutionVariantsForSameSource(
     sameSourceId = left.effectId === right.effectId;
   }
 
-  return sameSourceId && getResolutionVariantKey(left) === getResolutionVariantKey(right);
+  // A decline names no targets, so it is compared with every accepted variant.
+  return (
+    sameSourceId &&
+    (left.resolveOptional !== right.resolveOptional ||
+      getResolutionVariantKey(left) === getResolutionVariantKey(right))
+  );
 }
 
 export const evaluateResolution: FamilyEvaluator<ResolveCandidate> = (

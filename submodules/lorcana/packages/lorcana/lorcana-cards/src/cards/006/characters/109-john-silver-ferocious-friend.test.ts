@@ -49,6 +49,21 @@ describe("John Silver - Ferocious Friend", () => {
       });
     });
 
+    it("is accepted by the deck-aware bot, whose decline names no target", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+        play: [
+          { card: johnSilverFerociousFriend, isDrying: false },
+          { card: ally, exerted: true, isDrying: false },
+        ],
+      });
+
+      expect(testEngine.asPlayerOne().quest(johnSilverFerociousFriend)).toBeSuccessfulCommand();
+      const [first] = testEngine
+        .asServer()
+        .enumerateAutomatedActionsForCurrentActor({ ordering: "strategy" }).candidates;
+      expect(first).toMatchObject({ family: "resolveBag", resolveOptional: true });
+    });
+
     it("does nothing when optional is declined", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
         play: [
