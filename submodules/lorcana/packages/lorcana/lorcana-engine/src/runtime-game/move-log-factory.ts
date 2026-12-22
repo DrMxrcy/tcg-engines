@@ -118,10 +118,18 @@ function buildVisibleMoveLog(
       e.typedEntry?.type.startsWith("lorcana.") &&
       !e.typedEntry.type.startsWith("lorcana.outcome."),
   );
-  // A question skipped inside the move is logged as a decline before the move's
-  // own line, so a decline is the primary entry only when nothing else is.
-  const actionEntry =
-    actionEntries.find((e) => !isOptionalDeclineKey(e.typedEntry?.type)) ?? actionEntries[0];
+  // A question skipped inside the move is logged as a decline next to the move's
+  // own line, so a decline is the primary entry only when the move is the decline.
+  const ownEntry = actionEntries.find((e) => !isOptionalDeclineKey(e.typedEntry?.type));
+  const ownMoveLog =
+    !ownEntry && actionEntries.length > 0
+      ? buildFromMoveId(moveId, playerId, timestamp, outcomes)
+      : undefined;
+  if (ownMoveLog) {
+    appendSecondaryProjectedMessages(ownMoveLog, moveLogEntries, undefined);
+    return ownMoveLog;
+  }
+  const actionEntry = ownEntry ?? actionEntries[0];
 
   if (!actionEntry?.typedEntry) {
     const lookAtInkwellEntry = moveLogEntries.find(
@@ -163,7 +171,7 @@ function isOptionalDeclineKey(
 function appendSecondaryProjectedMessages(
   visible: MoveLog,
   moveLogEntries: readonly ProjectedLogEntry[],
-  primaryEntry: ProjectedLogEntry,
+  primaryEntry: ProjectedLogEntry | undefined,
 ): void {
   const revealEntries: Array<{
     type:

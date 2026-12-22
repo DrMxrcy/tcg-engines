@@ -54,6 +54,22 @@ describe("Hades - Double Dealer", () => {
       expect(testEngine.asPlayerOne().isExerted(hadesDoubleDealer)).toBe(true);
     });
 
+    it("accepts the chosen card when the only possible banish is left out of the move", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+        play: [hadesDoubleDealer, mickeyBraveLittleTailor],
+        hand: [mickeyMouseTrueFriend],
+      });
+
+      expect(
+        testEngine.asPlayerOne().activateAbility(hadesDoubleDealer, {
+          ability: "HERE'S THE TRADE-OFF",
+          targets: [mickeyMouseTrueFriend],
+        }),
+      ).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerOne().getCardZone(mickeyBraveLittleTailor)).toBe("discard");
+      expect(testEngine.asPlayerOne().getCardZone(mickeyMouseTrueFriend)).toBe("play");
+    });
+
     it("lets you choose which same-name character to play when your hand holds two different ones", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
         play: [hadesDoubleDealer, mickeyBraveLittleTailor],

@@ -48,4 +48,12 @@ describe("Hades - Looking for a Deal - three players", () => {
     expect(g.getCardInstanceIdsInZone("play", third)).toContain(victimId);
     expect(g.asPlayerOne().getZonesCardCount().hand).toBe(2);
   });
+
+  it("WHAT D'YA SAY?: that character's player leaves at the prompt and Hades's controller draws 2", () => {
+    const { g } = chooseVictim();
+    expect(g.asLorcanaPlayer(third).concede(third as never)).toBeSuccessfulCommand();
+
+    expect(g.asPlayerOne().getZonesCardCount().hand).toBe(2);
+    expect(g.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+  });
 });

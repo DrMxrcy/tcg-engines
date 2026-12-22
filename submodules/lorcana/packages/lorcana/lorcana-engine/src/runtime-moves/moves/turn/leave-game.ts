@@ -6,6 +6,7 @@ import type { MoveExecutionContext, PlayerId } from "#core";
 import type { PendingActionEffect } from "../../../types";
 import { resolveTurnOwnerId } from "../../../core/runtime/turn-owner";
 import { getNextBagResolver, hasPendingBagItems } from "../../effects/triggered-abilities";
+import { getOptionWithoutChooser } from "../../resolution/action-effects/composed-effect-resolver";
 import { resolveEffect } from "../../resolution/resolve-effect";
 import {
   dropPendingChoicesOf,
@@ -109,7 +110,7 @@ function voidPendingChoicesOf(ctx: LeaveGameContext, playerId: PlayerId): void {
       args: { effectId: pending.id, params: { resolveOptional: false, targets: [] } },
     } as unknown as Parameters<typeof resolveEffect.execute>[0];
     if (!resolveEffect.validate?.({ ...moveCtx, validationMode: "final" }).valid) {
-      skipPendingStep(pending);
+      skipPendingStep(ctx, pending);
     }
     resolveEffect.execute(moveCtx);
   }
@@ -118,11 +119,15 @@ function voidPendingChoicesOf(ctx: LeaveGameContext, playerId: PlayerId): void {
 
 /**
  * Turn a pending step the leaving player can't answer with nothing into a
- * declined step that does nothing, keeping the effect's later steps.
+ * declined step, keeping the effect's later steps.
  */
-function skipPendingStep(pending: PendingActionEffect): void {
+function skipPendingStep(ctx: LeaveGameContext, pending: PendingActionEffect): void {
+  // "Unless their player pays": they don't, as when the trigger was still waiting.
+  const option =
+    pending.kind === "choice-selection" ? getOptionWithoutChooser(ctx, pending) : undefined;
+  const steps = option ? [option] : [];
   pending.kind = "optional-selection";
-  pending.effect = { type: "sequence", steps: [] };
+  pending.effect = { type: "sequence", steps } as PendingActionEffect["effect"];
   delete pending.selectionContext;
   const remainingEffects = pending.continuation?.remainingEffects;
   if (remainingEffects) {
