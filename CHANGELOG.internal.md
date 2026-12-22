@@ -18,7 +18,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 ### ⚡ Improved
 - (pending) Follow-up: Lorcana: verify the most-played current-format cards with unverified abilities, top 25 then next 25, in play-rate order — remaining steps
 
-## v0.6.0 — 2026-12-21
+## v0.6.0 — 2026-12-22
 
 ### ✨ New
 - Lorcana engine pieces for Coconut: once-per-game, lore amounts from the trigger subject, "other abilities" trigger sources
@@ -31,6 +31,9 @@ _Full work log — every item, including internal/dev work. The curated public c
 
 ### 🐛 Fixed
 - Lorcana: concede is refused during the setup stages (choose first player, mulligan), although CR 2.3.3.4 allows conceding at any point including Setup
+- Coconut Stitch - Rock Star: the +1 {L} always goes to the character just played, the player is never asked to choose
+- Lorcana multiplayer: a player who leaves while a challenge waits on their choice strands the challenge, and its damage lands on a later turn
+- Lorcana server adapter: the coconut preset cannot seat a real Coconut, its definition is missing from the card catalog
 
 ### ⚡ Improved
 - Coconut: record the rulings for questions no official source answers

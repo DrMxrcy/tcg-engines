@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
-  "currentVersion": "0.6.0",
-  "nextId": 206,
+  "currentVersion": "0.7.0",
+  "nextId": 209,
   "items": [
     {
       "id": 1,
@@ -1837,6 +1837,30 @@
       "type": "bug",
       "version": "0.6.0",
       "file": "plans/205-lorcana-concede-is-refused-during-the-setup-stages-choose-first-player-mulligan-although-cr-2-3-3-4-allows-conceding-at.md"
+    },
+    {
+      "id": 206,
+      "slug": "coconut-stitch-rock-star-the-1-l-always-goes-to-the-character-just-played-the-player-is-never-asked-to-choose",
+      "title": "Coconut Stitch - Rock Star: the +1 {L} always goes to the character just played, the player is never asked to choose",
+      "type": "bug",
+      "version": "0.6.0",
+      "file": "plans/206-coconut-stitch-rock-star-the-1-l-always-goes-to-the-character-just-played-the-player-is-never-asked-to-choose.md"
+    },
+    {
+      "id": 207,
+      "slug": "lorcana-multiplayer-a-player-who-leaves-while-a-challenge-waits-on-their-choice-strands-the-challenge-and-its-damage",
+      "title": "Lorcana multiplayer: a player who leaves while a challenge waits on their choice strands the challenge, and its damage lands on a later turn",
+      "type": "bug",
+      "version": "0.6.0",
+      "file": "plans/207-lorcana-multiplayer-a-player-who-leaves-while-a-challenge-waits-on-their-choice-strands-the-challenge-and-its-damage.md"
+    },
+    {
+      "id": 208,
+      "slug": "lorcana-server-adapter-the-coconut-preset-cannot-seat-a-real-coconut-its-definition-is-missing-from-the-card-catalog",
+      "title": "Lorcana server adapter: the coconut preset cannot seat a real Coconut, its definition is missing from the card catalog",
+      "type": "bug",
+      "version": "0.6.0",
+      "file": "plans/208-lorcana-server-adapter-the-coconut-preset-cannot-seat-a-real-coconut-its-definition-is-missing-from-the-card-catalog.md"
     }
   ],
   "settings": {
@@ -1844,7 +1868,7 @@
     "gitTagOnRelease": false,
     "requireAcceptance": true
   },
-  "last_seen_sha": "42ec1be7d315887c36a15b181577ab651776a4b0",
+  "last_seen_sha": "8a65b8dc116a997e5dab9fda133c36ca45893732",
   "versionDates": {
     "0.1.1": "2026-12-12",
     "0.1.0": "2026-12-12",
@@ -1854,11 +1878,12 @@
     "0.3.0": "2026-12-19",
     "0.4.0": "2026-12-20",
     "0.5.0": "2026-12-20",
-    "0.6.0": "2026-12-21"
+    "0.6.0": "2026-12-22"
   },
   "releaseNotes": {
     "0.3.0": "A big round of rules accuracy for Lorcana games. Several cards now match their printed text exactly, multi-player effects resolve in the right order, revealed cards stay hidden once they move, and the computer opponent no longer gets stuck shuffling characters between locations. Saved games now reload exactly as they were, the Hyperia City ban list and set rules are in place, and two new promo cards are playable. Thanks for playing!",
     "0.4.0": "Another big round of rules accuracy for Lorcana. Dozens of cards now follow their official rulings: damage moved to Beast respects Resist, Gramma Tala and Madam Mim handle cards that leave play correctly, \"up to\" abilities let you choose a smaller amount, and you now pick which same-name character to play when more than one qualifies. Characters that enter play with lethal damage still trigger their abilities, granted classifications count everywhere they should, and a new optional search-based computer opponent is available to try. Thanks for playing!",
-    "0.5.0": "Lorcana is ready for more than two players. Games can now seat three or four players, and the rules hold up at a crowded table:\n\n- \"Each opponent\" effects reach every opponent, and \"chosen opponent\" lets you really pick one.\n- \"During their next turn\" and \"that player\" follow the right seat all the way around the table.\n- A player who concedes, decks out or runs out of time leaves cleanly, and the game goes on until one player is left.\n- A new Pod preset for 3-4 player games: Core or Infinity decks, 20 lore and a random starting player.\n- Several two-player fixes too, including entry damage for characters played from the top of the deck and the computer opponent respecting custom lore goals.\n\nThanks for playing, and enjoy the bigger games!"
+    "0.5.0": "Lorcana is ready for more than two players. Games can now seat three or four players, and the rules hold up at a crowded table:\n\n- \"Each opponent\" effects reach every opponent, and \"chosen opponent\" lets you really pick one.\n- \"During their next turn\" and \"that player\" follow the right seat all the way around the table.\n- A player who concedes, decks out or runs out of time leaves cleanly, and the game goes on until one player is left.\n- A new Pod preset for 3-4 player games: Core or Infinity decks, 20 lore and a random starting player.\n- Several two-player fixes too, including entry damage for characters played from the top of the deck and the computer opponent respecting custom lore goals.\n\nThanks for playing, and enjoy the bigger games!",
+    "0.6.0": "Format Coconut has arrived! Every player brings a Coconut that sits outside the game and bends the rules in their favor.\n\n- All 31 Coconuts are ready, each at its newest official wording.\n- A new Coconut game for 3 or 4 players: first to 25 lore wins.\n- Deck checks for the format: one copy of each card, up to 4 of your Coconut's card, and up to 3 inks.\n- You can now concede while the game is still being set up.\n- When a player leaves in the middle of a challenge, the game carries on smoothly for everyone else.\n\nThanks for playing, and have fun going nuts!"
   }
 }
