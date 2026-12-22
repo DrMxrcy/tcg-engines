@@ -19,7 +19,10 @@ import {
 } from "../../state/turn-metrics";
 import { hasTemporaryAbility as hasTempAbility } from "../../effects/temporary-effects";
 import { pruneTemporaryEffectsByDuration } from "../../effects/temporary-effects";
-import { applyReplacementEffects } from "../../effects/replacement-effects";
+import {
+  applyReplacementEffects,
+  pruneChallengeDamagePreventions,
+} from "../../effects/replacement-effects";
 import {
   emitTriggeredLorcanaEvent,
   finalizeResolutionBoundary,
@@ -102,6 +105,7 @@ function consumeTemporaryAbility(
 }
 
 function pruneChallengeDurationEffects(ctx: ChallengeContinuationContext): void {
+  pruneChallengeDamagePreventions(ctx.G);
   const participantIds = [ctx.G.challengeState?.attacker, ctx.G.challengeState?.defender].filter(
     (id): id is CardInstanceId => typeof id === "string",
   );

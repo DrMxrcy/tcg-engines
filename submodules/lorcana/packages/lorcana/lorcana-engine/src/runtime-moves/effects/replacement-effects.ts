@@ -771,6 +771,27 @@ export function registerReplacementEffect(
   }
 }
 
+/**
+ * "Takes no damage from the challenge" covers the challenge that caused it. When
+ * that challenge dealt no damage to prevent (a defender with 0 {S}, or one that
+ * was banished first), the protection still ends with it.
+ */
+export function pruneChallengeDamagePreventions(G: ReplacementContext["G"]): void {
+  const replacementEffects = G.replacementEffects;
+  if (!replacementEffects?.registrations.length) {
+    return;
+  }
+  const remaining = replacementEffects.registrations.filter(
+    ({ replacement }) =>
+      replacement.type !== "prevent-damage" ||
+      !(replacement.eventKinds as readonly string[]).every((kind) => kind === "challenge-damage"),
+  );
+  if (remaining.length !== replacementEffects.registrations.length) {
+    replacementEffects.registrations = remaining;
+    replacementEffects.byEventKind = rebuildByEventKindIndex(remaining);
+  }
+}
+
 export function pruneExpiredReplacementEffects(
   G: ReplacementContext["G"],
   currentTurn: number,
