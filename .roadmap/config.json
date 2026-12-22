@@ -1653,7 +1653,7 @@
       "slug": "follow-up-bot-information-set-mcts-with-determinization-as-an-optional-stronger-policy-for-headless-games-and-hints",
       "title": "Follow-up: Bot: information-set MCTS with determinization as an optional stronger policy for headless games and hints \u2014 remaining steps",
       "type": "feature",
-      "version": "0.7.0",
+      "version": "0.8.0",
       "file": "plans/183-follow-up-bot-information-set-mcts-with-determinization-as-an-optional-stronger-policy-for-headless-games-and-hints.md",
       "followUpOf": 128
     },
@@ -1662,7 +1662,7 @@
       "slug": "follow-up-lorcana-verify-the-most-played-current-format-cards-with-unverified-abilities-top-25-then-next-25-in-play",
       "title": "Follow-up: Lorcana: verify the most-played current-format cards with unverified abilities, top 25 then next 25, in play-rate order \u2014 remaining steps",
       "type": "chore",
-      "version": "0.7.0",
+      "version": "0.8.0",
       "file": "plans/184-follow-up-lorcana-verify-the-most-played-current-format-cards-with-unverified-abilities-top-25-then-next-25-in-play.md",
       "followUpOf": 130
     },
@@ -1911,7 +1911,8 @@
     "0.3.0": "2026-12-19",
     "0.4.0": "2026-12-20",
     "0.5.0": "2026-12-20",
-    "0.6.0": "2026-12-22"
+    "0.6.0": "2026-12-22",
+    "0.7.0": "2026-12-22"
   },
   "releaseNotes": {
     "0.3.0": "A big round of rules accuracy for Lorcana games. Several cards now match their printed text exactly, multi-player effects resolve in the right order, revealed cards stay hidden once they move, and the computer opponent no longer gets stuck shuffling characters between locations. Saved games now reload exactly as they were, the Hyperia City ban list and set rules are in place, and two new promo cards are playable. Thanks for playing!",

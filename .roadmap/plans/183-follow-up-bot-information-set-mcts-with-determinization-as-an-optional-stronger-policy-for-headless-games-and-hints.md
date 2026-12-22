@@ -2,7 +2,7 @@
 id: 183
 title: Follow-up: Bot: information-set MCTS with determinization as an optional stronger policy for headless games and hints — remaining steps
 type: feature
-version: 0.7.0
+version: 0.8.0
 status: planned
 created: 2026-12-20
 follow_up_of: 128
