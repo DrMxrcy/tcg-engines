@@ -60,6 +60,23 @@ const wall = createMockCharacter({
   willpower: 9,
 });
 
+/** A character of P2 or P1 with an ability at the end of P1's turn. */
+function atEndOfPlayerOnesTurn(id: string, on: "CONTROLLER" | "OPPONENT", effect: object) {
+  return createMockCharacter({
+    id,
+    name: id,
+    cost: 1,
+    abilities: [
+      {
+        id: `${id}-1`,
+        type: "triggered",
+        trigger: { event: "end-turn", on, timing: "at" },
+        effect,
+      } as never,
+    ],
+  });
+}
+
 /** P1's Bully challenges P3's Wall and banishes P2's Mourner, whose trigger now waits in the bag. */
 function challengeWaitingOnPlayerTwo() {
   const game = LorcanaMultiplayerTestEngine.createWithFixture(
@@ -118,5 +135,58 @@ describe("a player leaves while a challenge is being resolved", () => {
     expect(game.asServer().getDamage(bullyId)).toBe(0);
     expect(game.asPlayerOne().passTurn()).toBeSuccessfulCommand();
     expect(game.getBoard("authoritative").turnPlayer).toBe(PLAYER_TWO);
+  });
+});
+
+describe("a player leaves while the turn is ending", () => {
+  it("another player leaves: the next player gets the turn and priority", () => {
+    const farewell = atEndOfPlayerOnesTurn("leave-turn-farewell", "OPPONENT", {
+      type: "optional",
+      effect: { type: "draw", amount: 1, target: "CONTROLLER" },
+    });
+    const game = LorcanaMultiplayerTestEngine.createWithFixture(
+      { deck: 10 },
+      { deck: 10, play: [farewell] },
+      { additionalPlayers: { [P3]: { deck: 10 } } },
+    );
+    expect(game.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+    expect(game.asPlayerTwo().getBagEffects()).toHaveLength(1);
+
+    expect(game.asPlayerTwo().concede(PLAYER_TWO)).toBeSuccessfulCommand();
+
+    expect(game.getBoard("authoritative").turnPlayer).toBe(P3);
+    expect(game.getAuthoritativeState().ctx.priority.holder).toBe(P3);
+    expect(game.getCardInstanceIdsInZone("hand", P3)).toHaveLength(1);
+    expect(game.asLorcanaPlayer(P3).passTurn()).toBeSuccessfulCommand();
+    expect(game.getBoard("authoritative").turnPlayer).toBe(PLAYER_ONE);
+  });
+
+  it("the player whose turn is ending leaves during their own choice: the next turn starts once", () => {
+    const tax = atEndOfPlayerOnesTurn("leave-turn-tax", "OPPONENT", {
+      type: "discard",
+      amount: 1,
+      from: "hand",
+      chosen: true,
+      target: "EACH_OPPONENT",
+    });
+    const card = createMockCharacter({ id: "leave-turn-card", name: "Card", cost: 1 });
+    const game = LorcanaMultiplayerTestEngine.createWithFixture(
+      { deck: 10, hand: [card, card] },
+      { deck: 10, play: [tax] },
+      { additionalPlayers: { [P3]: { deck: 10 } } },
+    );
+    const turn = game.getAuthoritativeState().ctx.status.turn ?? 0;
+    expect(game.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+    if (game.asPlayerTwo().getBagEffects().length > 0) {
+      expect(game.asPlayerTwo().resolveNextBag()).toBeSuccessfulCommand();
+    }
+    expect(game.getAuthoritativeState().G.pendingEffects[0]?.chooserId).toBe(PLAYER_ONE);
+
+    expect(game.asPlayerOne().concede(PLAYER_ONE)).toBeSuccessfulCommand();
+
+    expect(game.getBoard("authoritative").turnPlayer).toBe(PLAYER_TWO);
+    expect(game.getAuthoritativeState().ctx.priority.holder).toBe(PLAYER_TWO);
+    expect(game.getAuthoritativeState().ctx.status.turn).toBe(turn + 1);
+    expect(game.getCardInstanceIdsInZone("hand", PLAYER_TWO)).toHaveLength(1);
   });
 });

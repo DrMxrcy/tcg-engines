@@ -46,9 +46,10 @@ export function loseAndLeaveGame(ctx: LeaveGameContext, playerId: PlayerId, reas
     return;
   }
 
-  const turnOwner = resolveTurnOwnerId(ctx.framework.state, ctx.G);
   removePlayerFromGame(ctx, playerId);
   voidPendingChoicesOf(ctx, playerId);
+  // Read after the voided choices: answering one can finish a turn change.
+  const turnOwner = resolveTurnOwnerId(ctx.framework.state, ctx.G);
 
   if (turnOwner === playerId) {
     abandonPendingChallenge(ctx);
@@ -82,7 +83,7 @@ export function loseAndLeaveGame(ctx: LeaveGameContext, playerId: PlayerId, reas
   } else if (ctx.G.challengeState) {
     continuePendingChallengeResolution(ctx);
   }
-  returnPriorityToTurnPlayer(ctx, turnOwner);
+  returnPriorityToTurnPlayer(ctx);
 }
 
 /**
@@ -135,7 +136,9 @@ function skipPendingStep(pending: PendingActionEffect): void {
  * With nothing left to resolve, the turn player acts next. Whoever last resolved
  * a trigger may still hold priority, because it waited on the player who left.
  */
-function returnPriorityToTurnPlayer(ctx: LeaveGameContext, turnOwner: PlayerId | undefined): void {
+function returnPriorityToTurnPlayer(ctx: LeaveGameContext): void {
+  // Read now: the turn change that just resumed may have started the next turn.
+  const turnOwner = resolveTurnOwnerId(ctx.framework.state, ctx.G);
   if (
     !turnOwner ||
     !getPlayersInGame(ctx.G).includes(turnOwner) ||
