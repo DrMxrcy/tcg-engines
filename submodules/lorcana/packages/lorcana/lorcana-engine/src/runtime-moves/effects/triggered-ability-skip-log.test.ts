@@ -44,7 +44,7 @@ const filteredDiscardSource = createMockCharacter({
 });
 
 describe("suppressed triggered ability logging", () => {
-  it("logs a skip entry when a triggered optional is suppressed for no valid targets", () => {
+  it("logs an optional discard that nothing in hand fits as a decline, not as a skip", () => {
     const engine = LorcanaMultiplayerTestEngine.createWithFixture({
       play: [{ card: filteredDiscardSource, isDrying: false }],
       hand: [uninkableHandCard],
@@ -60,16 +60,9 @@ describe("suppressed triggered ability logging", () => {
         .asServer()
         .getMoveLogHistory()
         .find((log) => log.moveType === "passTurn");
-      expect(passEntry?.public).toEqual(
-        expect.arrayContaining([
-          expect.objectContaining({
-            key: "lorcana.outcome.triggeredAbilitySkipped",
-            values: expect.objectContaining({
-              abilityName: "FILTERED DISCARD",
-            }),
-          }),
-        ]),
-      );
+      const keys = (passEntry?.public ?? []).map((message) => message.key as string);
+      expect(keys).toContain("lorcana.effect.resolve.optionalSelection.rejected.named");
+      expect(keys).not.toContain("lorcana.outcome.triggeredAbilitySkipped");
     } finally {
       engine.dispose();
     }
@@ -152,6 +145,45 @@ describe("suppressed triggered ability logging", () => {
       expect(keys).toContain("lorcana.move.quest");
       expect(keys).toContain("lorcana.effect.resolve.optionalSelection.rejected.named");
       expect(keys).not.toContain("lorcana.outcome.triggeredAbilitySkipped");
+    } finally {
+      engine.dispose();
+    }
+  });
+
+  it("still explains a skip that depends only on cards everyone can see", () => {
+    const returner = createMockCharacter({
+      id: "discard-returner",
+      name: "Discard Returner",
+      cost: 3,
+      abilities: [
+        {
+          id: "discard-returner-1",
+          name: "GET BACK",
+          type: "triggered",
+          text: "GET BACK At the end of your turn, you may return a character card from your discard to your hand.",
+          trigger: { event: "end-turn", on: "YOU", timing: "at" },
+          effect: {
+            type: "optional",
+            chooser: "CONTROLLER",
+            effect: { type: "return-from-discard", cardType: "character", target: "CONTROLLER" },
+          },
+        } as never,
+      ],
+    });
+    const engine = LorcanaMultiplayerTestEngine.createWithFixture({
+      play: [{ card: returner, isDrying: false }],
+      hand: [uninkableHandCard],
+      deck: 2,
+    });
+
+    try {
+      expect(engine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+      const keys = engine
+        .asServer()
+        .getMoveLogHistory()
+        .filter((log) => log.moveType === "passTurn")
+        .flatMap((log) => (log.public ?? []).map((message) => message.key as string));
+      expect(keys).toContain("lorcana.outcome.triggeredAbilitySkipped");
     } finally {
       engine.dispose();
     }

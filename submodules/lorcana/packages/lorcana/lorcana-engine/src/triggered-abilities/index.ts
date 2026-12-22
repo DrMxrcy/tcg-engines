@@ -2004,19 +2004,26 @@ function recordZonesAtTrigger(
   };
 }
 
-/** "You may play X for free" from the hand, which opponents can't see. */
-function isOptionalFreePlayFromHand(effect: unknown): boolean {
-  const optional = effect as
-    | { type?: unknown; effect?: { type?: unknown; from?: unknown } }
-    | undefined;
-  return (
-    optional?.type === "optional" &&
-    optional.effect?.type === "play-card" &&
-    [optional.effect.from ?? "hand"].flat().includes("hand")
-  );
+/** Whether an effect takes a card from the hand, which opponents can't see. */
+function takesCardFromHand(effect: unknown): boolean {
+  if (!effect || typeof effect !== "object") {
+    return false;
+  }
+  const record = effect as Record<string, unknown>;
+  const target = record.target as { zones?: unknown; zone?: unknown } | undefined;
+  const from = record.from ?? target?.zones ?? target?.zone;
+  if (from !== undefined ? [from].flat().includes("hand") : isHandByDefault(record.type)) {
+    return true;
+  }
+  const nested = [record.effect, record.steps, record.effects, record.options].flat();
+  return nested.some(takesCardFromHand);
 }
 
-function logOptionalFreePlayDecline(
+function isHandByDefault(effectType: unknown): boolean {
+  return effectType === "play-card" || effectType === "discard";
+}
+
+function logSkippedOptionalAsDecline(
   ctx: TriggerRuntimeContext,
   candidate: TriggerMatchCandidate,
 ): void {
@@ -2499,9 +2506,9 @@ export function finalizeResolutionBoundary(
           )
         ) {
           // "No valid target" would tell opponents what the hidden hand lacks, so
-          // a free play that can't happen reads as a decline.
-          if (isOptionalFreePlayFromHand(candidate.ability.effect)) {
-            logOptionalFreePlayDecline(ctx, candidate);
+          // a question about the hand that has no answer reads as a decline.
+          if (takesCardFromHand(candidate.ability.effect)) {
+            logSkippedOptionalAsDecline(ctx, candidate);
             continue;
           }
 
