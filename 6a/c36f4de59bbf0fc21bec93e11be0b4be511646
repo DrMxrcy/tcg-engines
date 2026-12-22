@@ -1,0 +1,51 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/012/actions/032-when-you-need-help-just-call.test.ts
+  s_7a62eee6e81567::t_1fd84d37525cda 66-67
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/012/characters/172-syndrome-out-for-revenge.test.ts
+  s_7a62eee6e81567::t_b93d527a015c32 539
+  s_7a62eee6e81567::t_262ca6be1ba6fe 517-530,537,541-550,555-569,571-577,579-581,583-584,586-590,596-599,601-603,614-616
+  s_7a62eee6e81567::t_ce41586ab52a1d 534-535
+  s_7a62eee6e81567::t_60b52d119e32c1 531-533,536,538,540,551-554,570,578,582,585,591-595,600,604-613
+  s_7a62eee6e81567::t_278921acf60c02 4
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/composed-effect-resolver.ts
+  s_7a62eee6e81567::t_21ec9df431f686 144
+  s_7a62eee6e81567::t_51b22362a6942a 2086-2098
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/001/actions/029-just-in-time.test.ts
+  s_7a62eee6e81567::t_13600c092e9141 92-94
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/planner.ts
+  s_7a62eee6e81567::t_490e6b652e08fc 40
+  s_7a62eee6e81567::t_f112009a44b668 1905
+  s_7a62eee6e81567::t_45f2e13e5b75e1 1931-1950
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/resolve-effect.ts
+  s_7a62eee6e81567::t_34eda49d653971 968-984
+  s_157f7745291a9a::t_1776ae1b4f3d42 985-986
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/play-card-effect.ts
+  s_7a62eee6e81567::t_db3458c507b6fa 577-592,594
+  s_7a62eee6e81567::t_b7551cdf5227b1 598-604
+  s_7a62eee6e81567::t_4aabc981849434 635-647,649
+  s_7a62eee6e81567::t_60e8b959ebef97 469
+  s_7a62eee6e81567::t_78b37d4b521985 648
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6ac36f4de59bbf0fc21bec93e11be0b4be511646",
+  "prompts": {},
+  "sessions": {
+    "s_157f7745291a9a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d004b53f-9e46-400e-bef5-456187f7d3eb",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    },
+    "s_7a62eee6e81567": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ff39acee-b241-406c-9f9b-974ada6c29cc",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
