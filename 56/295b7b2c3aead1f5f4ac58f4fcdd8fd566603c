@@ -1,0 +1,34 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/lorcana-engine-base.ts
+  s_7a62eee6e81567::t_f591acee204646 47
+  s_7a62eee6e81567::t_a0a5e9d88e6706 185-188,192,198,206-208,216,223-226,1213-1214
+  s_157f7745291a9a::t_4cbe80420b43fe 1215-1217
+submodules/lorcana/packages/lorcana/lorcana-engine/src/lorcana-engine-base.auto-resolve-bag.test.ts
+  s_7a62eee6e81567::t_a643b277472c79 10-12,1297-1308,1311-1325,1328-1381
+  s_7a62eee6e81567::t_4560e02db06b3e 1309-1310
+  s_7a62eee6e81567::t_0af54b52708d46 1326-1327
+  s_157f7745291a9a::t_c5b49b39a6e02c 1382
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "56295b7b2c3aead1f5f4ac58f4fcdd8fd566603c",
+  "prompts": {},
+  "sessions": {
+    "s_157f7745291a9a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d004b53f-9e46-400e-bef5-456187f7d3eb",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    },
+    "s_7a62eee6e81567": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ff39acee-b241-406c-9f9b-974ada6c29cc",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
