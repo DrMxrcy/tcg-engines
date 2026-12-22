@@ -71,6 +71,7 @@ import {
   createLorcanaLogMessage,
   type CardPlayedPayload,
   type LorcanaG,
+  type PendingActionEffect,
 } from "../../../types/index";
 
 type EffectLegalityContext = {
@@ -2359,7 +2360,17 @@ const actionEffectResolvers: Record<SupportedActionEffectType, ActionEffectResol
     const chooserId = resolveChoiceChooserId(ctx, cardPlayed, effect, resolutionInput);
     const actorId = getCurrentActionActorId(ctx, cardPlayed);
     const rawChoiceIndex = resolutionInput.choiceIndex;
-    const legalOptionIndices = getLegalOrOptionIndices(ctx, cardPlayed, effect, resolutionInput);
+    const legalOptionIndices = isPlayerRemovedFromGame(ctx.G, chooserId)
+      ? getRemainingOptionIndices(
+          orOptions,
+          getLegalOrOptionIndices(
+            { ...ctx, playerId: chooserId },
+            cardPlayed,
+            effect,
+            resolutionInput,
+          ),
+        )
+      : getLegalOrOptionIndices(ctx, cardPlayed, effect, resolutionInput);
 
     if (legalOptionIndices.length === 0) {
       markLastEffectPerformed(resolutionInput.eventSnapshot, false);
@@ -4151,6 +4162,42 @@ function isEffectCurrentlyLegal(
   }
 
   return true;
+}
+
+/**
+ * The legal options left when the choosing player has left the game: they can
+ * pay nothing, and the chosen card they own left with them.
+ */
+function getRemainingOptionIndices(options: readonly unknown[], legal: number[]): number[] {
+  return legal.filter((index) => {
+    const option = options[index] as { type?: unknown; target?: { ref?: unknown } } | undefined;
+    return option?.type !== "pay-cost" && option?.target?.ref !== "previous-target";
+  });
+}
+
+/**
+ * What still happens when the player making a choice leaves the game: the one
+ * option that isn't theirs to do ("unless their player ..."), if there is one.
+ */
+export function getOptionWithoutChooser(
+  ctx: EffectLegalityContext,
+  pending: Pick<PendingActionEffect, "cardPlayed" | "effect" | "resolutionInput" | "chooserId">,
+): unknown {
+  const effect = pending.effect as OrLikeEffect | ChoiceLikeEffect;
+  if (effect.type !== "or" && effect.chooser !== "CARD_OWNER") {
+    return undefined;
+  }
+  const options = effect.options ?? effect.choices ?? [];
+  const remaining = getRemainingOptionIndices(
+    options,
+    getLegalOrOptionIndices(
+      { ...ctx, playerId: pending.chooserId },
+      pending.cardPlayed,
+      effect as OrLikeEffect,
+      pending.resolutionInput,
+    ),
+  );
+  return remaining.length === 1 ? options[remaining[0]!] : undefined;
 }
 
 export function getLegalOrOptionIndices(

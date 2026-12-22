@@ -106,4 +106,52 @@ describe("suppressed triggered ability logging", () => {
       engine.dispose();
     }
   });
+
+  it("still asks about a free play from hand that nothing matches, so the log says nothing about the hand", () => {
+    const freePlayQuester = createMockCharacter({
+      id: "free-play-quester",
+      name: "Free Play Quester",
+      cost: 3,
+      abilities: [
+        {
+          id: "free-play-quester-1",
+          name: "FREE PLAY",
+          type: "triggered",
+          text: "FREE PLAY Whenever this character quests, you may play a character with cost 1 or less for free.",
+          trigger: { event: "quest", on: "SELF", timing: "whenever" },
+          effect: {
+            type: "optional",
+            chooser: "CONTROLLER",
+            effect: {
+              type: "play-card",
+              from: "hand",
+              cardType: "character",
+              cost: "free",
+              costRestriction: { comparison: "less-or-equal", value: 1 },
+            },
+          },
+        } as never,
+      ],
+    });
+    const engine = LorcanaMultiplayerTestEngine.createWithFixture({
+      play: [{ card: freePlayQuester, isDrying: false }],
+      hand: [uninkableHandCard],
+      deck: 2,
+    });
+
+    try {
+      expect(engine.asPlayerOne().quest(freePlayQuester)).toBeSuccessfulCommand();
+      expect(engine.asPlayerOne().getBagCount()).toBe(1);
+
+      const keys = engine
+        .asServer()
+        .getMoveLogHistory()
+        .filter((log) => log.moveType === "quest")
+        .flatMap((log) => (log.public ?? []).map((message) => message.key as string));
+      expect(keys).toContain("lorcana.move.quest");
+      expect(keys).not.toContain("lorcana.outcome.triggeredAbilitySkipped");
+    } finally {
+      engine.dispose();
+    }
+  });
 });

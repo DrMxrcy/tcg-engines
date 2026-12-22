@@ -476,9 +476,19 @@ function getPlayerResolutionParams(params: unknown): Partial<ActionResolutionInp
     return {};
   }
   const record = params as Record<string, unknown>;
-  return Object.fromEntries(
+  const answers = Object.fromEntries(
     PLAYER_RESOLUTION_PARAMS.filter((key) => key in record).map((key) => [key, record[key]]),
   ) as Partial<ActionResolutionInput>;
+  // The slots name the same cards as the checked targets, by role.
+  const { slottedTargets } = record;
+  if (
+    isSlottedTargetInput(slottedTargets) &&
+    JSON.stringify(flattenSlottedTargets(slottedTargets)) ===
+      JSON.stringify([record.targets].flat())
+  ) {
+    answers.slottedTargets = slottedTargets;
+  }
+  return answers;
 }
 
 function getBagEffect(

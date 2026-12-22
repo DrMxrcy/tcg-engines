@@ -46,8 +46,9 @@ describe("Source of the Vine - three players", () => {
   it("SIPHON: a questing player who left can't pay, so each waiting trigger gains its lore", () => {
     const g = LorcanaMultiplayerTestEngine.createWithFixture(
       { play: [{ card: quester, isDrying: false }], inkwell: 1, deck: 5 },
-      { play: [sourceOfTheVine], deck: 5 },
-      { additionalPlayers: { [third]: { play: [sourceOfTheVine], deck: 5 } } },
+      // Their ready ink must not count as the leaving player's payment.
+      { play: [sourceOfTheVine], inkwell: 2, deck: 5 },
+      { additionalPlayers: { [third]: { play: [sourceOfTheVine], inkwell: 2, deck: 5 } } },
     );
     expect(g.asPlayerOne().quest(quester)).toBeSuccessfulCommand();
     expect(g.asPlayerTwo().getBagCount()).toBe(2);

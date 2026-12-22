@@ -1173,9 +1173,9 @@ export const activateAbility: LorcanaMoveDefinition<"activateAbility"> = {
     const playCardEffect = getTargetedPlayCardEffect(ability.effect, ctx.args.choiceIndex);
     // "The same name as that character" is known only once the cost is paid, so
     // an ability with a chosen cost is checked by its resolution.
-    const hasChosenCost = Object.values(ctx.args.costs ?? {}).some(
-      (chosen) => (chosen?.length ?? 0) > 0,
-    );
+    const hasChosenCost =
+      getRequiredBanishCharacterCostCount(ability) > 0 ||
+      Object.values(ctx.args.costs ?? {}).some((chosen) => (chosen?.length ?? 0) > 0);
     if (!targetingValidation.valid || !playCardEffect || hasChosenCost) {
       return targetingValidation;
     }
