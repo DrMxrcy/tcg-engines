@@ -7,13 +7,21 @@ _Full work log — every item, including internal/dev work. The curated public c
 ### ⚡ Improved
 - (pending) Follow-up: Track upstream intake of #236, #237 and #238 so the app can return its pin to an upstream commit — remaining steps
 
+## v0.8.0 — (in progress)
+
+### 🐛 Fixed
+- (pending) Lorcana: resolveBag execution lets the move's own params replace stored trigger data (eventSnapshot, chooserPlayerId)
+
 ## v0.7.0 — (in progress)
 
 ### ✨ New
 - (pending) Follow-up: Bot: information-set MCTS with determinization as an optional stronger policy for headless games and hints — remaining steps
+- Lorcana bot: keep the last copy of a Shift base or Shift card when its partner is ready and another card can be inked
 
 ### 🐛 Fixed
-- (pending) Lorcana: ISMCTS determinization leaves a stale cardIndex entry when the unseen pool is larger than its slots
+- Lorcana: ISMCTS determinization leaves a stale cardIndex entry when the unseen pool is larger than its slots
+- Lorcana: with no playable Robot, the planner offers Syndrome - Out for Revenge answers that do nothing (cards in play, non-Robots, too expensive Robots)
+- Lorcana: the controller of Flynn Rider, Tiana or Source of the Vine gets a needless prompt before the challenging or current player chooses
 
 ### ⚡ Improved
 - (pending) Follow-up: Lorcana: verify the most-played current-format cards with unverified abilities, top 25 then next 25, in play-rate order — remaining steps

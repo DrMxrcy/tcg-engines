@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "0.7.0",
-  "nextId": 209,
+  "nextId": 213,
   "items": [
     {
       "id": 1,
@@ -1861,6 +1861,39 @@
       "type": "bug",
       "version": "0.6.0",
       "file": "plans/208-lorcana-server-adapter-the-coconut-preset-cannot-seat-a-real-coconut-its-definition-is-missing-from-the-card-catalog.md"
+    },
+    {
+      "id": 209,
+      "slug": "lorcana-with-no-playable-robot-the-planner-offers-syndrome-out-for-revenge-answers-that-do-nothing-cards-in-play-non",
+      "title": "Lorcana: with no playable Robot, the planner offers Syndrome - Out for Revenge answers that do nothing (cards in play, non-Robots, too expensive Robots)",
+      "type": "bug",
+      "version": "0.7.0",
+      "file": "plans/209-lorcana-with-no-playable-robot-the-planner-offers-syndrome-out-for-revenge-answers-that-do-nothing-cards-in-play-non.md"
+    },
+    {
+      "id": 210,
+      "slug": "lorcana-the-controller-of-flynn-rider-tiana-or-source-of-the-vine-gets-a-needless-prompt-before-the-challenging-or",
+      "title": "Lorcana: the controller of Flynn Rider, Tiana or Source of the Vine gets a needless prompt before the challenging or current player chooses",
+      "type": "bug",
+      "version": "0.7.0",
+      "file": "plans/210-lorcana-the-controller-of-flynn-rider-tiana-or-source-of-the-vine-gets-a-needless-prompt-before-the-challenging-or.md"
+    },
+    {
+      "id": 211,
+      "slug": "lorcana-bot-keep-the-last-copy-of-a-shift-base-or-shift-card-when-its-partner-is-ready-and-another-card-can-be-inked",
+      "title": "Lorcana bot: keep the last copy of a Shift base or Shift card when its partner is ready and another card can be inked",
+      "type": "feature",
+      "version": "0.7.0",
+      "file": "plans/211-lorcana-bot-keep-the-last-copy-of-a-shift-base-or-shift-card-when-its-partner-is-ready-and-another-card-can-be-inked.md",
+      "audience": "internal"
+    },
+    {
+      "id": 212,
+      "slug": "lorcana-resolvebag-execution-lets-the-move-s-own-params-replace-stored-trigger-data-eventsnapshot-chooserplayerid",
+      "title": "Lorcana: resolveBag execution lets the move's own params replace stored trigger data (eventSnapshot, chooserPlayerId)",
+      "type": "bug",
+      "version": "0.8.0",
+      "file": "plans/212-lorcana-resolvebag-execution-lets-the-move-s-own-params-replace-stored-trigger-data-eventsnapshot-chooserplayerid.md"
     }
   ],
   "settings": {
@@ -1868,7 +1901,7 @@
     "gitTagOnRelease": false,
     "requireAcceptance": true
   },
-  "last_seen_sha": "8a65b8dc116a997e5dab9fda133c36ca45893732",
+  "last_seen_sha": "a6c3088f5bffe545b2519aa0440907231ab78990",
   "versionDates": {
     "0.1.1": "2026-12-12",
     "0.1.0": "2026-12-12",

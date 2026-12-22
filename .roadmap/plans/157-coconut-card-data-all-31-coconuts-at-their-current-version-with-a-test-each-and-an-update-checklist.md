@@ -5,7 +5,7 @@ type: feature
 version: 0.6.0
 status: done
 created: 2026-12-19
-bugsFound: 206, 207
+bugsFound: 206, 207, 209, 210
 ---
 
 # Plan 157: Coconut card data: all 31 Coconuts at their current version, with a test each and an update checklist
