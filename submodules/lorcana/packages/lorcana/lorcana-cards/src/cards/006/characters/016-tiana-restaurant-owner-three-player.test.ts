@@ -57,4 +57,37 @@ describe("Tiana - Restaurant Owner - three players", () => {
     expect(g.asServer().getAvailableInk("player_two")).toBe(3);
     expect(g.asLorcanaPlayer(third).getCard(attacker).strength).toBe(4);
   });
+
+  for (const promptOpen of [true, false]) {
+    it(`SPECIAL RESERVATION: the challenging player leaves with the ${promptOpen ? "prompt open" : "trigger waiting"} and the game goes on`, () => {
+      const g = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          play: [
+            { card: tianaRestaurantOwner, exerted: true },
+            { card: ally, exerted: true },
+          ],
+          deck: 5,
+        },
+        { inkwell: 3, deck: 5 },
+        {
+          additionalPlayers: {
+            [third]: { play: [{ card: attacker, isDrying: false }], inkwell: 3, deck: 5 },
+          },
+        },
+      );
+      passToPlayerThree(g);
+      expect(g.asLorcanaPlayer(third).challenge(attacker, ally)).toBeSuccessfulCommand();
+      if (promptOpen) {
+        expect(g.asPlayerOne().resolvePendingByCard(tianaRestaurantOwner)).toBeSuccessfulCommand();
+      }
+      expect(g.asLorcanaPlayer(third).concede(third as never)).toBeSuccessfulCommand();
+      if (!promptOpen) {
+        expect(g.asPlayerOne().resolvePendingByCard(tianaRestaurantOwner)).toBeSuccessfulCommand();
+      }
+
+      expect(g.asPlayerOne().getPendingEffects()).toHaveLength(0);
+      expect(g.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+      expect(g.asPlayerTwo().passTurn()).toBeSuccessfulCommand();
+    });
+  }
 });

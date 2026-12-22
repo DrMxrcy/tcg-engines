@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { LorcanaMultiplayerTestEngine, createMockCharacter } from "../../testing";
+import { LorcanaMultiplayerTestEngine, createMockCharacter, createMockItem } from "../../testing";
 
 const uninkableHandCard = createMockCharacter({
   id: "uninkable-hand-card",
@@ -107,7 +107,7 @@ describe("suppressed triggered ability logging", () => {
     }
   });
 
-  it("still asks about a free play from hand that nothing matches, so the log says nothing about the hand", () => {
+  it("logs a free play from hand that no card type matches as a decline, next to the move's own line", () => {
     const freePlayQuester = createMockCharacter({
       id: "free-play-quester",
       name: "Free Play Quester",
@@ -133,15 +133,16 @@ describe("suppressed triggered ability logging", () => {
         } as never,
       ],
     });
+    const handItem = createMockItem({ id: "free-play-hand-item", name: "Hand Item", cost: 2 });
     const engine = LorcanaMultiplayerTestEngine.createWithFixture({
       play: [{ card: freePlayQuester, isDrying: false }],
-      hand: [uninkableHandCard],
+      hand: [handItem],
       deck: 2,
     });
 
     try {
       expect(engine.asPlayerOne().quest(freePlayQuester)).toBeSuccessfulCommand();
-      expect(engine.asPlayerOne().getBagCount()).toBe(1);
+      expect(engine.asPlayerOne().getBagCount()).toBe(0);
 
       const keys = engine
         .asServer()
@@ -149,6 +150,7 @@ describe("suppressed triggered ability logging", () => {
         .filter((log) => log.moveType === "quest")
         .flatMap((log) => (log.public ?? []).map((message) => message.key as string));
       expect(keys).toContain("lorcana.move.quest");
+      expect(keys).toContain("lorcana.effect.resolve.optionalSelection.rejected.named");
       expect(keys).not.toContain("lorcana.outcome.triggeredAbilitySkipped");
     } finally {
       engine.dispose();

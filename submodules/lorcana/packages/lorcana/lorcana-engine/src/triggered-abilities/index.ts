@@ -30,7 +30,7 @@ import type {
   TriggerSubject,
   TriggerSubjectQuery,
 } from "@tcg/lorcana-types";
-import { emitLorcanaDomainEvent } from "../types";
+import { createLorcanaLogProjection, emitLorcanaDomainEvent } from "../types";
 import { resolveTurnOwnerId } from "../core/runtime/turn-owner";
 import { cloneActionResolutionInput } from "../runtime-moves/resolution/action-effects/pending-action-effects";
 import { cardHasName, hasKeyword } from "../card-utils";
@@ -2004,6 +2004,41 @@ function recordZonesAtTrigger(
   };
 }
 
+/** "You may play X for free" from the hand, which opponents can't see. */
+function isOptionalFreePlayFromHand(effect: unknown): boolean {
+  const optional = effect as
+    | { type?: unknown; effect?: { type?: unknown; from?: unknown } }
+    | undefined;
+  return (
+    optional?.type === "optional" &&
+    optional.effect?.type === "play-card" &&
+    [optional.effect.from ?? "hand"].flat().includes("hand")
+  );
+}
+
+function logOptionalFreePlayDecline(
+  ctx: TriggerRuntimeContext,
+  candidate: TriggerMatchCandidate,
+): void {
+  const common = { playerId: candidate.controllerId, sourceCardId: candidate.sourceId };
+  const abilityName = candidate.ability.name?.trim();
+  ctx.framework.log(
+    abilityName
+      ? createLorcanaLogProjection(
+          "lorcana.effect.resolve.optionalSelection.rejected.named",
+          { ...common, abilityName },
+          { mode: "PUBLIC" },
+          "action",
+        )
+      : createLorcanaLogProjection(
+          "lorcana.effect.resolve.optionalSelection.rejected",
+          common,
+          { mode: "PUBLIC" },
+          "action",
+        ),
+  );
+}
+
 function enqueueMatchedTrigger(
   ctx: TriggerRuntimeContext,
   candidate: TriggerMatchCandidate,
@@ -2463,6 +2498,13 @@ export function finalizeResolutionBoundary(
             },
           )
         ) {
+          // "No valid target" would tell opponents what the hidden hand lacks, so
+          // a free play that can't happen reads as a decline.
+          if (isOptionalFreePlayFromHand(candidate.ability.effect)) {
+            logOptionalFreePlayDecline(ctx, candidate);
+            continue;
+          }
+
           // The ability is suppressed without ever prompting the player; make the
           // skip visible in the game log so "nothing happened" is explainable.
           emitTriggeredLorcanaEvent(ctx, "triggeredAbilitySkipped", {
