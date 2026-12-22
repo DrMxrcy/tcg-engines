@@ -2,7 +2,7 @@
 id: 184
 title: Follow-up: Lorcana: verify the most-played current-format cards with unverified abilities, top 25 then next 25, in play-rate order — remaining steps
 type: chore
-version: 0.7.0
+version: 0.8.0
 status: planned
 created: 2026-12-20
 follow_up_of: 130
