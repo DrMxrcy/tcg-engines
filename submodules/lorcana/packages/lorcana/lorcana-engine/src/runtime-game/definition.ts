@@ -34,6 +34,7 @@ import {
   validateStartingInkwellRule,
 } from "../runtime-moves/state/match-rules";
 import { placeCoconuts, validateCoconutRule } from "../runtime-moves/state/coconut-source";
+import { offerFacedownUnderCards } from "../runtime-moves/state/facedown-under-cards";
 import type { LorcanaMatchRulesInput } from "../types";
 
 const DECK_ZONE_ID = "deck" as const;
@@ -49,11 +50,13 @@ function isMoveToLocationBoardMoveAnimationPayload(
 }
 
 /**
- * Run each move, then apply the match's empty-deck rule (Pack Rush, CR 10.2.5)
- * once the move has settled. A no-op unless the match uses
- * `matchRules.emptyDeck: "reshuffle-discard"`.
+ * Run each move, then the two rules that wait for the move to finish: owners
+ * may keep facedown cards that went from under a card to their discard (Scrooge
+ * McDuck Coconut), and the match's empty-deck rule once the move has settled
+ * (Pack Rush, CR 10.2.5, `matchRules.emptyDeck: "reshuffle-discard"`). A no-op
+ * without that Coconut or that rule.
  */
-function withEmptyDeckRefill(moves: MoveRecord): MoveRecord {
+function withAfterMoveRules(moves: MoveRecord): MoveRecord {
   return Object.fromEntries(
     Object.entries(moves).map(([moveId, move]) => [
       moveId,
@@ -61,6 +64,7 @@ function withEmptyDeckRefill(moves: MoveRecord): MoveRecord {
         ...move,
         execute: (context: MoveExecutionContext) => {
           move.execute(context);
+          offerFacedownUnderCards(context);
           refillEmptyDecksAfterMove(context);
         },
       },
@@ -123,7 +127,7 @@ export const lorcanaRuntimeConfig: MatchRuntimeConfig = {
     }
   },
 
-  moves: withEmptyDeckRefill(lorcanaRuntimeMoves),
+  moves: withAfterMoveRules(lorcanaRuntimeMoves),
   flow: lorcanaRuntimeFlow,
   zones: lorcanaRuntimeZones,
 

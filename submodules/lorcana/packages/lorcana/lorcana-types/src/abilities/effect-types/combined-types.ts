@@ -65,6 +65,7 @@ import type {
   GainKeywordEffect,
   GrantAbilityEffect,
   GainShiftEffect,
+  FacedownUnderCardsToHandEffect,
   GrantHandInkabilityEffect,
   GrantDiscardInkabilityEffect,
   LoseKeywordEffect,
@@ -287,6 +288,7 @@ export type StaticEffect =
   | PropertyModificationEffect
   | GrantHandInkabilityEffect
   | GainShiftEffect
+  | FacedownUnderCardsToHandEffect
   | GrantDiscardInkabilityEffect
   | PlayFromDiscardEffect
   // Self play conditions

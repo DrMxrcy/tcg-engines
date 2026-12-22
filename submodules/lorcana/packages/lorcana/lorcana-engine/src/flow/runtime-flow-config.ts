@@ -5,6 +5,8 @@ import { getOrBuildMoveRegistry } from "../runtime-moves/rules/move-registry-cac
 import { resolveTurnOwnerId } from "../core/runtime/turn-owner";
 import { checkLoreWinCondition } from "../runtime-moves/state/game-state-check";
 import { getOpeningHandSize } from "../runtime-moves/state/match-rules";
+import { getPlayerCoconutIds } from "../runtime-moves/state/coconut-source";
+import { finalizeResolutionBoundary, openWindow } from "../triggered-abilities";
 
 function canAutoAdvanceBeginningPhase(state: MatchState): boolean {
   return (
@@ -190,6 +192,21 @@ export const lorcanaRuntimeFlow: RuntimeFlowDefinition = {
                   }
                   ctx.cards.setMeta(cardId, nextMeta);
                 }
+              }
+
+              // passTurn opens every later start-of-turn window. The game's first
+              // turn has no passTurn before it, and only a Coconut can have an
+              // ability then ("At the start of your first turn", Robin Hood).
+              if (
+                currentTurn === 1 &&
+                getPlayerCoconutIds(ctx.framework.state, currentPlayer).length > 0
+              ) {
+                const triggerCtx = { ...ctx, playerId: currentPlayer };
+                openWindow(triggerCtx, { window: "start-of-turn", playerId: currentPlayer });
+                finalizeResolutionBoundary(triggerCtx, {
+                  playerId: currentPlayer,
+                  window: "start-of-turn",
+                });
               }
             },
             validMoves: [

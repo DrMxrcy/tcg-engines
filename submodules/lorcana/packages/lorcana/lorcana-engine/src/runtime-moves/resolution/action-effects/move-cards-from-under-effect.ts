@@ -65,6 +65,11 @@ function appendCardUnderTarget(
   });
 }
 
+function isInHand(ctx: PlayCardExecutionContext, cardId: CardInstanceId): boolean {
+  const zoneKey = ctx.framework.zones.getCardZone(cardId);
+  return zoneKey === "hand" || (zoneKey?.startsWith("hand:") ?? false);
+}
+
 function moveUnderCard(
   ctx: PlayCardExecutionContext,
   cardId: CardInstanceId,
@@ -89,6 +94,7 @@ function moveUnderCard(
         stackParentId: undefined,
         state: "exerted",
         publicFaceState: "faceDown",
+        underFacedown: undefined,
       });
       emitTriggeredLorcanaEvent(
         ctx,
@@ -119,6 +125,7 @@ function moveUnderCard(
         stackParentId: undefined,
         state: undefined,
         publicFaceState: undefined,
+        underFacedown: undefined,
       });
       return;
     case "under-chosen":
@@ -135,6 +142,7 @@ function moveUnderCard(
           damage: undefined,
           isDrying: undefined,
           publicFaceState: undefined,
+          underFacedown: true,
           atLocationId: undefined,
           playedViaShift: undefined,
           playedCostType: undefined,
@@ -171,6 +179,7 @@ function moveUnderCard(
         stackParentId: undefined,
         state: undefined,
         publicFaceState: undefined,
+        underFacedown: undefined,
       });
   }
 }
@@ -233,8 +242,13 @@ export function resolveMoveCardsFromUnderEffect(
 
   for (const cardId of cardsToMove) {
     if (destination === "under-chosen") {
-      // Cards from snapshot are already in discard — no parent to remove from
-      if (effect.source !== "snapshot-cards-under") {
+      // Cards from snapshot are already in discard — no parent to remove from.
+      // One its owner took into their hand instead (Scrooge McDuck Coconut) stays there.
+      if (effect.source === "snapshot-cards-under") {
+        if (isInHand(ctx, cardId)) {
+          continue;
+        }
+      } else {
         const parentId = resolveCardParentId(ctx, cardId);
         if (parentId) {
           removeUnderCardFromParent(ctx, parentId, cardId);

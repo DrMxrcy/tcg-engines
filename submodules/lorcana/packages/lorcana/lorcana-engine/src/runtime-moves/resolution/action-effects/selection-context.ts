@@ -1149,6 +1149,7 @@ function getPlayCardSourceLabel(effect: Record<string, unknown>): string {
   const labels = rawSources.map((source) => {
     if (source === "under-self") return "under this character";
     if (source === "revealed") return "the revealed cards";
+    if (source === "collection") return "your collection";
     return `your ${source}`;
   });
   return labels.length > 0 ? labels.join(" or ") : "your hand";
@@ -1744,7 +1745,8 @@ function buildPlayCardSelectionContext(
   // Building the ordinary hand picker here replaces that deterministic source
   // with unrelated hand candidates (Dash Parr - Super Fast), and selecting one
   // of those candidates then resolves to no playable revealed card.
-  if (effectRecord.from === "revealed") {
+  // A Coconut's collection cards are likewise a fixed source, never a hand pick.
+  if (effectRecord.from === "revealed" || effectRecord.from === "collection") {
     return undefined;
   }
 

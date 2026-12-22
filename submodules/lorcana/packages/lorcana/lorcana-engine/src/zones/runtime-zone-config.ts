@@ -10,7 +10,15 @@ import type { ZoneConfig } from "#core";
 /**
  * Lorcana Zone IDs
  */
-export type LorcanaZoneId = "deck" | "hand" | "play" | "discard" | "inkwell" | "limbo" | "command";
+export type LorcanaZoneId =
+  | "deck"
+  | "hand"
+  | "play"
+  | "discard"
+  | "inkwell"
+  | "limbo"
+  | "command"
+  | "collection";
 
 /**
  * Zone configurations for Lorcana using new runtime format
@@ -116,6 +124,23 @@ export const lorcanaRuntimeZones: Record<LorcanaZoneId, ZoneConfig> = {
     faceDown: false,
     lazyInit: true,
   },
+
+  /**
+   * Collection Zone (Coconut format)
+   * - Holds the cards a player's Coconut brings from outside the game (Robin
+   *   Hood's Robin's Bow) until an effect plays them. Its cards are not in the
+   *   game: no effect counts or chooses them and their abilities are off.
+   * - Public, and created only when such a card is placed.
+   */
+  collection: {
+    id: "collection",
+    name: "Collection",
+    visibility: "public",
+    ordered: false,
+    ownerScoped: true,
+    faceDown: false,
+    lazyInit: true,
+  },
 };
 
 /**
@@ -123,7 +148,7 @@ export const lorcanaRuntimeZones: Record<LorcanaZoneId, ZoneConfig> = {
  */
 export const isLorcanaZoneId = (value: unknown): value is LorcanaZoneId =>
   typeof value === "string" &&
-  ["deck", "hand", "play", "discard", "inkwell", "limbo", "command"].includes(value);
+  ["deck", "hand", "play", "discard", "inkwell", "limbo", "command", "collection"].includes(value);
 
 /**
  * Get zone configuration by ID

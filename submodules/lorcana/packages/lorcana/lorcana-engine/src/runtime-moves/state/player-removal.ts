@@ -9,7 +9,7 @@
 import type { MoveExecutionContext, PlayerId } from "#core";
 import { cleanupDanglingTargetEffects } from "../effects/continuous-effects";
 import { invalidateStaticEffects } from "../rules/static-effects-invalidation";
-import { getPlayerCoconutIds } from "./coconut-source";
+import { getPlayerCoconutIds, getPlayerCollectionIds } from "./coconut-source";
 
 type PlayerRemovalContext = Pick<
   MoveExecutionContext,
@@ -79,7 +79,10 @@ export function removePlayerFromGame(ctx: PlayerRemovalContext, playerId: Player
     }
   }
   // The player's Coconut leaves with them, which ends its abilities (Coconut ruling Q2).
-  const coconuts = [...getPlayerCoconutIds(ctx.framework.state, playerId)];
+  const coconuts = [
+    ...getPlayerCoconutIds(ctx.framework.state, playerId),
+    ...getPlayerCollectionIds(ctx.framework.state, playerId),
+  ];
   if (coconuts.length > 0) {
     ctx.framework.zones.moveCards(coconuts, { zone: "limbo", playerId });
   }

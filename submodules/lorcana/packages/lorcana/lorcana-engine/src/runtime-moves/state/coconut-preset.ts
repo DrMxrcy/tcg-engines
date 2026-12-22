@@ -83,6 +83,8 @@ export function pickLorcanaCoconutStartingPlayer(
  *
  * @param coconutCardIds - each seat's Coconut card instance id (from that
  *   player's cards map), keyed by player id. Every seat needs one.
+ * @param collectionCardIds - cards a seat's Coconut brings from outside the
+ *   game (Robin Hood's Robin's Bow), keyed by player id.
  * @throws Error when the seats are not valid, a seat has no Coconut, or a
  *   Coconut names a player who is not seated. Ownership is checked when the
  *   match is created (`validateCoconutRule`).
@@ -90,6 +92,7 @@ export function pickLorcanaCoconutStartingPlayer(
 export function buildLorcanaCoconutMatchRules(
   playerIds: readonly string[],
   coconutCardIds: Readonly<Record<string, string>>,
+  collectionCardIds?: Readonly<Record<string, readonly string[]>>,
 ): LorcanaMatchRulesInput {
   validateLorcanaCoconutSeats(playerIds);
   for (const playerId of Object.keys(coconutCardIds)) {
@@ -107,6 +110,7 @@ export function buildLorcanaCoconutMatchRules(
       cardIds: Object.fromEntries(
         playerIds.map((playerId) => [playerId, coconutCardIds[playerId]!]),
       ),
+      ...(collectionCardIds ? { collectionCardIds } : {}),
     },
   };
 }

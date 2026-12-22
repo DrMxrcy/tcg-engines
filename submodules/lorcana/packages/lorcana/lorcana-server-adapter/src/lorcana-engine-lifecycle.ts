@@ -197,7 +197,11 @@ function resolveCoconutPreset(
   }
   return {
     startingPlayer: pickLorcanaCoconutStartingPlayer(input.seed, seats),
-    matchRules: buildLorcanaCoconutMatchRules(seats, input.matchRules.coconut.cardIds),
+    matchRules: buildLorcanaCoconutMatchRules(
+      seats,
+      input.matchRules.coconut.cardIds,
+      input.matchRules.coconut.collectionCardIds,
+    ),
   };
 }
 

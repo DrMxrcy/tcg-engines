@@ -278,6 +278,67 @@ describe("Coconut source: setup checks", () => {
   });
 });
 
+describe("Coconut source: cards a Coconut brings from outside the game (ruling Q4)", () => {
+  function collectionZone(g: LorcanaMultiplayerTestEngine, playerId: string) {
+    return g.getAuthoritativeState().ctx.zones.private.zoneCards[`collection:${playerId}`] ?? [];
+  }
+
+  const coconutId = `${PLAYER_ONE}-coconut`;
+  const withCollection = (cardIds: string[], owner: string = PLAYER_ONE) =>
+    ({
+      coconut: {
+        cardIds: { [PLAYER_ONE]: coconutId },
+        collectionCardIds: { [owner]: cardIds },
+      },
+    }) satisfies LorcanaMatchRulesInput;
+
+  it("are taken out of the deck, shown to every viewer, and off the board zones", () => {
+    const cardId = `${PLAYER_ONE}-card-0`;
+    const server = createServer(withCollection([cardId]));
+    const zones = (server.getState() as LorcanaMatchState).ctx.zones;
+    expect(zones.private.zoneCards[`collection:${PLAYER_ONE}`]).toEqual([cardId]);
+    expect(zones.private.zoneCards[`command:${PLAYER_ONE}`]).toEqual([coconutId]);
+    expect(zones.private.zoneCards[`deck:${PLAYER_ONE}`]).toHaveLength(19);
+    expect(zones.private.zoneCards[`deck:${PLAYER_ONE}`]).not.toContain(cardId);
+
+    const g = LorcanaMultiplayerTestEngine.createWithFixture(
+      { coconut: mockCoconut, collection: [filler], deck: 5 },
+      { deck: 5 },
+    );
+    const [mine] = collectionZone(g, PLAYER_ONE);
+    for (const viewer of ["playerOne", "playerTwo"] as const) {
+      const board = g.getBoard(viewer);
+      expect(board.players[PLAYER_ONE as PlayerId]?.collection).toEqual([mine!]);
+      expect(board.players[PLAYER_TWO as PlayerId]?.collection).toBeUndefined();
+      expect(board.players[PLAYER_ONE as PlayerId]?.play).toEqual([]);
+    }
+  });
+
+  it("rejects a card that is not the player's, is named twice, or has no Coconut with it", () => {
+    expect(() => createServer(withCollection([`${PLAYER_TWO}-card-0`]))).toThrow(
+      "is not a card of",
+    );
+    expect(() => createServer(withCollection([coconutId]))).toThrow("twice or as a Coconut");
+    expect(() => createServer(withCollection([`${PLAYER_TWO}-card-0`], PLAYER_TWO))).toThrow(
+      "has no Coconut",
+    );
+    expect(() => createServer(withCollection([`${PLAYER_ONE}-card-0`], "player_nine"))).toThrow(
+      "unknown player",
+    );
+  });
+
+  it("leave the game with their player", () => {
+    const g = LorcanaMultiplayerTestEngine.createWithFixture(
+      { deck: 5 },
+      { coconut: mockCoconut, collection: [filler], deck: 5 },
+      { additionalPlayers: { [third]: { deck: 5 } } },
+    );
+    expect(collectionZone(g, PLAYER_TWO)).toHaveLength(1);
+    expect(g.asPlayerTwo().concede(PLAYER_TWO)).toBeSuccessfulCommand();
+    expect(collectionZone(g, PLAYER_TWO)).toEqual([]);
+  });
+});
+
 describe("Coconut source: matches without Coconuts are unchanged", () => {
   function normalizedFor(server: LorcanaServer, viewer: string) {
     const state = server.getState() as unknown as MatchState;

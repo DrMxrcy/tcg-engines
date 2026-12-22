@@ -72,6 +72,22 @@ describe("lorcanaCreateServerEngine coconut preset", () => {
     expect(state.ctx.status.otp).toBe(pickLorcanaCoconutStartingPlayer("coconut-seed", seats));
   });
 
+  it("passes on the cards a Coconut brings from outside the game (Robin's Bow)", async () => {
+    const input = coconutInput(SEATS);
+    const bow = input.cardsMaps.owners.p1![1]!;
+    const { cardIds } = input.matchRules!.coconut!;
+    const state = stateOf(
+      await lorcanaCreateServerEngine({
+        ...input,
+        matchRules: { coconut: { cardIds, collectionCardIds: { p1: [bow] } } },
+      }),
+    );
+    const zones = (
+      state.ctx as unknown as { zones: { private: { zoneCards: Record<string, string[]> } } }
+    ).zones.private.zoneCards;
+    expect(zones["collection:p1"]).toEqual([bow]);
+  });
+
   it("rejects 2 seats, a seat without a Coconut, other match rules and a first-player chooser", async () => {
     await expect(lorcanaCreateServerEngine(coconutInput(["p1", "p2"]))).rejects.toThrow(
       "3 to 4 seats, got 2",

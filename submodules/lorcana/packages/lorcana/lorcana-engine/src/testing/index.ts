@@ -109,6 +109,8 @@ export interface TestInitialState {
   inkDrops?: number;
   /** Coconut format: this player's Coconut, placed in their `command` zone. */
   coconut?: LorcanaCard;
+  /** Coconut format: cards this player's Coconut can bring from outside the game. */
+  collection?: LorcanaCard[];
 }
 
 export {

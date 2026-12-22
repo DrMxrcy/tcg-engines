@@ -31,6 +31,31 @@ import type { LorcanaCoconutRule, LorcanaStartingInkwellRule } from "../../types
 /** Zone holding each player's Coconut (owner-scoped: `command:<playerId>`). */
 export const COCONUT_ZONE = "command" as const;
 
+/**
+ * Zone of the cards a Coconut brings from outside the game (owner-scoped). They
+ * are not ability sources: only an effect that plays from it reads the zone.
+ */
+export const COLLECTION_ZONE = "collection" as const;
+
+/** Whether a zone key is a player's collection zone. */
+export function isCollectionZoneKey(zoneKey: string | undefined): boolean {
+  return zoneKey === COLLECTION_ZONE || (zoneKey?.startsWith(`${COLLECTION_ZONE}:`) ?? false);
+}
+
+type ZoneCardsState = {
+  readonly _zonesPrivate?: {
+    readonly zoneCards?: Readonly<Record<string, readonly string[]>>;
+  };
+};
+
+/** The cards a player's Coconut brings from outside the game, read like {@link getPlayerCoconutIds}. */
+export function getPlayerCollectionIds(
+  state: ZoneCardsState | undefined,
+  playerId: string,
+): readonly string[] {
+  return state?._zonesPrivate?.zoneCards?.[`${COLLECTION_ZONE}:${playerId}`] ?? [];
+}
+
 /** Whether a zone key (`command` or `command:<playerId>`) is the Coconut zone. */
 export function isCoconutZoneKey(zoneKey: string | undefined): boolean {
   return zoneKey === COCONUT_ZONE || (zoneKey?.startsWith(`${COCONUT_ZONE}:`) ?? false);
@@ -42,13 +67,7 @@ export function isCoconutZoneKey(zoneKey: string | undefined): boolean {
  * zone that was never created and works with configs that have no `command` zone.
  */
 export function getPlayerCoconutIds(
-  state:
-    | {
-        readonly _zonesPrivate?: {
-          readonly zoneCards?: Readonly<Record<string, readonly string[]>>;
-        };
-      }
-    | undefined,
+  state: ZoneCardsState | undefined,
   playerId: string,
 ): readonly string[] {
   return state?._zonesPrivate?.zoneCards?.[`${COCONUT_ZONE}:${playerId}`] ?? [];
@@ -101,6 +120,31 @@ export function validateCoconutRule(
       );
     }
   }
+
+  for (const [playerId, cardIds] of Object.entries(rule.collectionCardIds ?? {})) {
+    const field = "matchRules.coconut.collectionCardIds";
+    if (!playerIds.includes(playerId)) {
+      throw new Error(`${field} names unknown player ${playerId}`);
+    }
+    if (!rule.cardIds[playerId]) {
+      throw new Error(`${field}: ${playerId} has no Coconut`);
+    }
+    if (!Array.isArray(cardIds)) {
+      throw new Error(`${field} must list card ids for ${playerId}`);
+    }
+    for (const cardId of cardIds) {
+      if (!(owners[playerId] ?? []).includes(cardId)) {
+        throw new Error(`${field}: ${String(cardId)} is not a card of ${playerId}`);
+      }
+      if (seen.has(cardId)) {
+        throw new Error(`${field} lists ${cardId} twice or as a Coconut`);
+      }
+      seen.add(cardId);
+      if (inkwellCardIds.has(cardId)) {
+        throw new Error(`${field}: ${cardId} is also in matchRules.startingInkwell.cardIds`);
+      }
+    }
+  }
 }
 
 function reindexZone(draft: Draft<MatchState>, zoneKey: string): void {
@@ -118,10 +162,44 @@ function reindexZone(draft: Draft<MatchState>, zoneKey: string): void {
   summary.revision += 1;
 }
 
+/** Take cards out of a player's deck into one of their zones outside the game. */
+function moveOutOfDeck(
+  draft: Draft<MatchState>,
+  playerId: string,
+  zone: typeof COCONUT_ZONE | typeof COLLECTION_ZONE,
+  cardIds: readonly string[],
+  field: string,
+): void {
+  const deckKey = `deck:${playerId}`;
+  const zoneKey = `${zone}:${playerId}`;
+  const deck = draft.ctx.zones.private.zoneCards[deckKey] ?? [];
+  for (const cardId of cardIds) {
+    if (!deck.includes(cardId)) {
+      throw new Error(`${field}: ${cardId} is not in the deck of ${playerId}`);
+    }
+  }
+
+  draft.ctx.zones.private.zoneCards[deckKey] = deck.filter((id) => !cardIds.includes(id));
+  draft.ctx.zones.private.zoneCards[zoneKey] = [...cardIds];
+  for (const [index, cardId] of cardIds.entries()) {
+    const ownerID = (draft.ctx.zones.private.cardIndex[cardId]?.ownerID ?? playerId) as PlayerId;
+    draft.ctx.zones.private.cardIndex[cardId] = {
+      zoneKey,
+      index,
+      ownerID,
+      controllerID: ownerID,
+    };
+  }
+
+  reindexZone(draft, deckKey);
+  reindexZone(draft, zoneKey);
+}
+
 /**
- * Put each player's Coconut into their `command` zone. Runs in `boardSetup`,
- * after the decks are built and before any card is drawn, so the Coconut is
- * never part of the deck the player plays with.
+ * Put each player's Coconut into their `command` zone, and the cards it brings
+ * from outside the game into their `collection` zone. Runs in `boardSetup`,
+ * after the decks are built and before any card is drawn, so none of them is
+ * ever part of the deck the player plays with.
  */
 export function placeCoconuts(
   draft: Draft<MatchState>,
@@ -133,24 +211,11 @@ export function placeCoconuts(
     if (!cardId) {
       continue;
     }
-    const deckKey = `deck:${playerId}`;
-    const commandKey = `${COCONUT_ZONE}:${playerId}`;
-    const deck = draft.ctx.zones.private.zoneCards[deckKey] ?? [];
-    if (!deck.includes(cardId)) {
-      throw new Error(`matchRules.coconut.cardIds: ${cardId} is not in the deck of ${playerId}`);
+    moveOutOfDeck(draft, playerId, COCONUT_ZONE, [cardId], "matchRules.coconut.cardIds");
+    const collection = rule.collectionCardIds?.[playerId] ?? [];
+    if (collection.length > 0) {
+      const field = "matchRules.coconut.collectionCardIds";
+      moveOutOfDeck(draft, playerId, COLLECTION_ZONE, collection, field);
     }
-
-    draft.ctx.zones.private.zoneCards[deckKey] = deck.filter((id) => id !== cardId);
-    draft.ctx.zones.private.zoneCards[commandKey] = [cardId];
-    const entry = draft.ctx.zones.private.cardIndex[cardId];
-    draft.ctx.zones.private.cardIndex[cardId] = {
-      zoneKey: commandKey,
-      index: 0,
-      ownerID: (entry?.ownerID ?? playerId) as PlayerId,
-      controllerID: (entry?.ownerID ?? playerId) as PlayerId,
-    };
-
-    reindexZone(draft, deckKey);
-    reindexZone(draft, commandKey);
   }
 }
