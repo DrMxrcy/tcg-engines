@@ -1,0 +1,19 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/resolve-bag.ts
+  s_7a62eee6e81567::t_e6869cb456b7ab 749-751
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7426c4002d9cf00feb27655dce99b99093cdfee4",
+  "prompts": {},
+  "sessions": {
+    "s_7a62eee6e81567": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ff39acee-b241-406c-9f9b-974ada6c29cc",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
