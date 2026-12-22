@@ -7,10 +7,10 @@ _Full work log — every item, including internal/dev work. The curated public c
 ### ⚡ Improved
 - (pending) Follow-up: Track upstream intake of #236, #237 and #238 so the app can return its pin to an upstream commit — remaining steps
 
-## v0.9.0 — (in progress)
+## v0.8.1 — 2026-12-22
 
 ### 🐛 Fixed
-- (pending) Lorcana multiplayer: a challenging player who picked "discard a card" for Flynn Rider and leaves before choosing the card leaves Flynn's player with no lore
+- Lorcana multiplayer: a challenging player who picked "discard a card" for Flynn Rider and leaves before choosing the card leaves Flynn's player with no lore
 
 ## v0.8.0 — 2026-12-22
 

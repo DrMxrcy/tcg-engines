@@ -14,7 +14,7 @@
 <!-- Free-form; sync never rewrites this region. ONE bullet per idea (`roadmap.py idea`).
      Long write-ups (brainstorms, review findings) go to .roadmap/notes/ files and get linked. -->
 <!-- roadmap:auto:start -->
-**Current version: v0.9.0**
+**Current version: v1.0.0**
 
 ## 📊 Versions
 
@@ -40,8 +40,7 @@
 
 ### [x] v0.8.0 — 100% · 7 items · shipped 2026-12-22 ([history](CHANGELOG.internal.md))
 
-### [ ] v0.9.0 — 0%
-- [ ] **#220 Lorcana multiplayer: a challenging player who picked "discard a card" for Flynn Rider and leaves before choosing the card leaves Flynn's player with no lore** `bug` — 0% ([plan](.roadmap/plans/220-lorcana-multiplayer-a-challenging-player-who-picked-discard-a-card-for-flynn-rider-and-leaves-before-choosing-the-card.md))
+### [x] v0.8.1 — 100% · 1 item · shipped 2026-12-22 ([history](CHANGELOG.internal.md))
 
 ### [ ] v1.0.0 — 0%
 - [ ] **#89 Follow-up: Track upstream intake of #236, #237 and #238 so the app can return its pin to an upstream commit — remaining steps** `chore` — 0% (+1 waiting) ([plan](.roadmap/plans/089-follow-up-track-upstream-intake-of-236-237-and-238-so-the-app-can-return-its-pin-to-an-upstream-commit-remaining-steps.md))
