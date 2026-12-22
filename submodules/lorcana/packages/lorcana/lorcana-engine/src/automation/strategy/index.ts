@@ -5,3 +5,4 @@ export {
   LEGACY_LORE_RACE_HEURISTIC_PREFERENCES,
 } from "./common";
 export { createLoreRaceAutomatedActionStrategy, summarizeLoreRaceCandidates } from "./composer";
+export { preferInkThatKeepsShiftLines } from "./shift-lines";
