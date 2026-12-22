@@ -50,10 +50,9 @@ describe(`${strategy.name}: ink and live Shift pairs`, () => {
   });
 
   it("may ink a base when another base is in play", () => {
+    // Protecting the spare base as well would put it behind Friend.
     const order = inkOrder({ play: [base], hand: [base, shifted, other] });
-    const inHand = order.findIndex((name) => name.includes("Young"));
-    const lastCopyOfShift = order.findIndex((name) => name.includes("Grown"));
-    expect(inHand).toBeLessThan(lastCopyOfShift);
+    expect(order[0]).toContain("Young");
   });
 
   it("still inks half of a pair when nothing else can be inked", () => {

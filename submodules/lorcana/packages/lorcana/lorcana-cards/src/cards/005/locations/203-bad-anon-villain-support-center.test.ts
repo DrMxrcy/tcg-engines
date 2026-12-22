@@ -1,5 +1,9 @@
 import { describe, expect, it } from "bun:test";
-import { LorcanaMultiplayerTestEngine, createMockCharacter } from "@tcg/lorcana-engine/testing";
+import {
+  LorcanaMultiplayerTestEngine,
+  PLAYER_ONE,
+  createMockCharacter,
+} from "@tcg/lorcana-engine/testing";
 import { badanonVillainSupportCenter } from "./203-bad-anon-villain-support-center";
 
 const ratiganHost = createMockCharacter({
@@ -28,6 +32,12 @@ const differentNameVillain = createMockCharacter({
   name: "Maleficent",
   cost: 4,
   classifications: ["Storyborn", "Villain"],
+});
+
+const nonMatching = createMockCharacter({
+  id: "badanon-non-matching",
+  name: "Gaston",
+  cost: 2,
 });
 
 describe("Bad-Anon - Villain Support Center", () => {
@@ -89,5 +99,65 @@ describe("Bad-Anon - Villain Support Center", () => {
         targets: [differentNameVillain],
       }).success,
     ).toBe(false);
+  });
+
+  describe("used without naming a card first", () => {
+    const secondGuest = createMockCharacter({
+      id: "badanon-ratigan-guest-2",
+      name: "Ratigan",
+      version: "Second Guest",
+      cost: 6,
+      classifications: ["Storyborn", "Villain"],
+    });
+
+    function activateWithHand(hand: (typeof ratiganGuest)[]) {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+        play: [
+          badanonVillainSupportCenter,
+          { card: ratiganHost, atLocation: badanonVillainSupportCenter },
+        ],
+        hand,
+        inkwell: 3,
+        deck: 1,
+      });
+      expect(
+        testEngine.asPlayerOne().activateAbility(ratiganHost, {
+          ability: "THERE'S NO ONE I'D RATHER BE THAN ME",
+        }),
+      ).toBeSuccessfulCommand();
+      return testEngine;
+    }
+
+    it("does not leave the player stuck when no card in hand has the name", () => {
+      const testEngine = activateWithHand([differentNameVillain, nonMatching]);
+
+      expect(testEngine.asPlayerOne().getPendingEffects()).toHaveLength(0);
+      expect(testEngine.asPlayerOne().getCardZone(differentNameVillain)).toBe("hand");
+      expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+    });
+
+    it("offers only cards with the name, and refuses the others", () => {
+      const testEngine = activateWithHand([ratiganGuest, secondGuest, differentNameVillain]);
+
+      const [pending] = testEngine.asPlayerOne().getPendingEffects();
+      const context = pending?.selectionContext;
+      expect(context?.kind).toBe("target-selection");
+      expect(
+        [...(context?.kind === "target-selection" ? context.cardCandidateIds : [])].sort(),
+      ).toEqual(
+        [ratiganGuest, secondGuest]
+          .map((card) => testEngine.findCardInstanceId(card, "hand", PLAYER_ONE))
+          .sort(),
+      );
+      expect(
+        testEngine
+          .asPlayerOne()
+          .resolvePendingByCard(ratiganHost, { targets: [differentNameVillain] }),
+      ).not.toBeSuccessfulCommand();
+      expect(
+        testEngine.asPlayerOne().resolvePendingByCard(ratiganHost, { targets: [secondGuest] }),
+      ).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerOne().getCardZone(secondGuest)).toBe("play");
+    });
   });
 });

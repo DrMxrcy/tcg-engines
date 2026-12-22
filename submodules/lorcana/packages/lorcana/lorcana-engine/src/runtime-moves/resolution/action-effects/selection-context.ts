@@ -21,8 +21,10 @@ import type {
   ScryResolutionSelectionContext,
   TargetResolutionSelectionContext,
 } from "../../../types";
-import type { DiscardEffect, SearchDeckEffect } from "@tcg/lorcana-types";
+import type { DiscardEffect, PlayCardEffect, SearchDeckEffect } from "@tcg/lorcana-types";
+import { matchesPlayableCardCriteria } from "./play-card-effect";
 import { matchesSearchFilter } from "./search-deck-effect";
+import type { ActionResolutionInput } from "./types";
 import { matchesCardFilterArray } from "./card-filter-match-utils";
 import { hasDiscardOptionCandidates } from "./discard-option-legality";
 import { analyzeEffectTargets, isChosenPlayerTarget } from "../../../targeting/runtime";
@@ -1524,6 +1526,21 @@ function getEligibleZoneCardsForPlayCardEffect(
   return zoneCardsAccum.filter((cardId) => {
     // Locked starting ink (Pack Rush, CR 10.2.2) can't leave the inkwell or be chosen.
     if (isLockedInkwellCard(args.ctx.cards, cardId)) {
+      return false;
+    }
+    // Offer nothing the effect cannot play: validation refuses such a card, and a
+    // mandatory choice with only refused cards would leave the player stuck.
+    if (
+      !matchesPlayableCardCriteria(
+        args.ctx as unknown as Parameters<typeof matchesPlayableCardCriteria>[0],
+        args.cardPlayed,
+        cardId,
+        effectRecord as unknown as PlayCardEffect,
+        args.resolutionInput as ActionResolutionInput,
+        (args.ctx.framework.zones.getCardOwner(cardId) as PlayerId | undefined) ??
+          args.cardPlayed.playerId,
+      )
+    ) {
       return false;
     }
     const definition = args.ctx.cards.getDefinition(cardId) as
