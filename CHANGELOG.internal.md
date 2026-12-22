@@ -14,6 +14,10 @@ _Full work log — every item, including internal/dev work. The curated public c
 
 ### 🐛 Fixed
 - (pending) Lorcana: resolveBag execution lets the move's own params replace stored trigger data (eventSnapshot, chooserPlayerId)
+- (pending) Lorcana: triggers and activated abilities with a nested or inline free play accept a card they cannot play
+- (pending) Lorcana: the bot plays Just in Time, When You Need Help or Just Call and declines its own effect
+- (pending) Lorcana: skipping an impossible free play tells opponents what is not in the hand
+- (pending) Lorcana multiplayer: a Flynn Rider, Tiana or Source of the Vine trigger still waiting when the deciding player leaves asks the removed player, and the game is stuck
 
 ### ⚡ Improved
 - (pending) Follow-up: Lorcana: verify the most-played current-format cards with unverified abilities, top 25 then next 25, in play-rate order — remaining steps
@@ -21,12 +25,14 @@ _Full work log — every item, including internal/dev work. The curated public c
 ## v0.7.0 — 2026-12-22
 
 ### ✨ New
-- Lorcana bot: keep the last copy of a Shift base or Shift card when its partner is ready and another card can be inked
+- The computer opponent holds on to its Shift cards when it is ready to use them.
 
 ### 🐛 Fixed
 - Lorcana: ISMCTS determinization leaves a stale cardIndex entry when the unseen pool is larger than its slots
 - Lorcana: with no playable Robot, the planner offers Syndrome - Out for Revenge answers that do nothing (cards in play, non-Robots, too expensive Robots)
 - Lorcana: the controller of Flynn Rider, Tiana or Source of the Vine gets a needless prompt before the challenging or current player chooses
+- Lorcana: Bad-Anon - Villain Support Center can lock the game when no card in hand has the Villain's name
+- Lorcana: the bot activates abilities such as Sugar Rush Speedway - Starting Line without a target
 
 ## v0.6.0 — 2026-12-22
 

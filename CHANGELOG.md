@@ -10,7 +10,13 @@ _Plus behind-the-scenes performance and reliability work._
 
 ## v0.7.0 — 2026-12-22
 
-_Plus behind-the-scenes performance and reliability work._
+Smoother turns and a smarter computer opponent.
+
+- Cards that let you play another card for free now only accept cards you can really play, so an ability is never wasted on the wrong pick.
+- Flynn Rider, Tiana and Source of the Vine ask the right player straight away, without an extra click.
+- The computer opponent holds on to its Shift cards when it is ready to use them.
+
+Thanks for playing!
 
 ## v0.6.0 — 2026-12-22
 
