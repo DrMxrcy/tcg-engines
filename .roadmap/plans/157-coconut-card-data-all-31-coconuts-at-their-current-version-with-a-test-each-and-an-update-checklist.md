@@ -5,6 +5,7 @@ type: feature
 version: 0.6.0
 status: done
 created: 2026-12-19
+bugsFound: 206, 207
 ---
 
 # Plan 157: Coconut card data: all 31 Coconuts at their current version, with a test each and an update checklist
@@ -42,3 +43,5 @@ created: 2026-12-19
 
 - **Ruling (2026-12-21, agent):** Engine reading, open to owner correction: Scrooge McDuck covers every player, cards already noted stay on offer if the Coconut's player then leaves, and cards moved under another card by Mickey Mouse - Bob Cratchit count as facedown even if they were faceup before.
 - **Ruling (2026-12-21, agent):** App handover for ink/app 28060f67d: new public zone "collection" (classify it in hidden-info.ts and zone-classification.test.ts), withCoconuts returns matchRules.coconut.collectionCardIds, and rulesetHash changes with the zone table, so drain live games before the deploy.
+- **Ruling (2026-12-22, agent):** Engine reading, open to owner correction: Woody & Buzz Lightyear draws the card when the Coconut is used, not when the cheaper Toy is played. Basis: CR 6.1.5.1, "[A]" of "[A]. If you do, [B]" is part of the resolving effect. The other reading is to draw only once the discount is used.
+- **Ruling (2026-12-22, agent):** Engine reading, open to owner correction: John Silver with an empty hand may still "discard your hand" and draws cards equal to the character's {L}.

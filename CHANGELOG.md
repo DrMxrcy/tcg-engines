@@ -8,9 +8,17 @@ _Plus behind-the-scenes performance and reliability work._
 
 _Plus behind-the-scenes performance and reliability work._
 
-## v0.6.0 — 2026-12-21
+## v0.6.0 — 2026-12-22
 
-_Plus behind-the-scenes performance and reliability work._
+Format Coconut has arrived! Every player brings a Coconut that sits outside the game and bends the rules in their favor.
+
+- All 31 Coconuts are ready, each at its newest official wording.
+- A new Coconut game for 3 or 4 players: first to 25 lore wins.
+- Deck checks for the format: one copy of each card, up to 4 of your Coconut's card, and up to 3 inks.
+- You can now concede while the game is still being set up.
+- When a player leaves in the middle of a challenge, the game carries on smoothly for everyone else.
+
+Thanks for playing, and have fun going nuts!
 
 ## v0.5.0 — 2026-12-20
 

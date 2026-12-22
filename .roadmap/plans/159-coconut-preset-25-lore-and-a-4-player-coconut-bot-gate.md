@@ -5,6 +5,7 @@ type: feature
 version: 0.6.0
 status: done
 created: 2026-12-19
+bugsFound: 208
 ---
 
 # Plan 159: Coconut preset (25 lore) and a 4-player Coconut bot gate
