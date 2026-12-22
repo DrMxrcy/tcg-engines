@@ -1,0 +1,107 @@
+.roadmap/plans/212-lorcana-resolvebag-execution-lets-the-move-s-own-params-replace-stored-trigger-data-eventsnapshot-chooserplayerid.md
+  s_7a62eee6e81567::t_88e5121bd05e31 26
+  s_7a62eee6e81567::t_0442b792f958b9 30-31
+  s_7a62eee6e81567::t_ca70a85dc4996b 32-33
+  s_7a62eee6e81567::t_dca7c4bf0df64d 15-16,19-20,27
+  s_7a62eee6e81567::t_f1f096851cfc86 24
+  s_7a62eee6e81567::t_e5bd4c768eb341 6,34-35
+.roadmap/plans/215-lorcana-triggers-and-activated-abilities-with-a-nested-or-inline-free-play-accept-a-card-they-cannot-play.md
+  s_7a62eee6e81567::t_16eaf04a04876f 25,27
+  s_7a62eee6e81567::t_74b4c54ecd6c42 16-17,20-21,28
+  s_7a62eee6e81567::t_cdcb9c1ff6b821 31-32
+  s_7a62eee6e81567::t_67274bc1d3b8f0 33-34
+  s_7a62eee6e81567::t_6632f8428a45d7 6,35-36
+.roadmap/plans/218-lorcana-multiplayer-a-flynn-rider-tiana-or-source-of-the-vine-trigger-still-waiting-when-the-deciding-player-leaves.md
+  s_7a62eee6e81567::t_0e465f625a7e48 32-33
+  s_7a62eee6e81567::t_a6027565c675b6 9
+  s_7a62eee6e81567::t_59fc2adb05f7d8 17-18,21-22,29
+  s_7a62eee6e81567::t_0d3c25cf865ba3 26
+  s_7a62eee6e81567::t_566304f8b9f5ed 6,36-37
+  s_7a62eee6e81567::t_068687c7ef72e2 34-35
+  s_7a62eee6e81567::t_ee056b164f0252 28
+ROADMAP.md
+  s_7a62eee6e81567::t_a6027565c675b6 43-44
+  s_7a62eee6e81567::t_b6e0a4748c4326 17,41
+  s_7a62eee6e81567::t_22e5b51cb09552 4
+  s_7a62eee6e81567::t_731c709d8891ac 5
+  s_7a62eee6e81567::t_f795b5dd76a065 6
+  s_7a62eee6e81567::t_1a6557d27ba525 42
+.roadmap/archive/219-follow-up-follow-up-lorcana-verify-the-most-played-current-format-cards-with-unverified-abilities-top-25-then-next-25.md
+  s_7a62eee6e81567::t_22e5b51cb09552 1-23
+.roadmap/plans/217-lorcana-skipping-an-impossible-free-play-tells-opponents-what-is-not-in-the-hand.md
+  s_7a62eee6e81567::t_185c7b8b8dabd5 27
+  s_7a62eee6e81567::t_683d7a614b550f 37-40
+  s_7a62eee6e81567::t_d0186f1181833c 31-32
+  s_7a62eee6e81567::t_3319034c3082b0 25
+  s_7a62eee6e81567::t_aea3b579a4c951 33-34
+  s_7a62eee6e81567::t_8fa17f71f3efa7 6,35-36
+  s_7a62eee6e81567::t_94dc762a0a17d6 16-17,20-21,28
+.roadmap/notes/2026-12-22-play-rate-coverage-report.md
+  s_7a62eee6e81567::t_82a6d58821a40d 1-10
+.roadmap/notes/2026-12-22-verify-ranks-26-50-of-the-play-rate-list-once-the-app-sends-it.md
+  s_7a62eee6e81567::t_f795b5dd76a065 1-3
+CHANGELOG.internal.md
+  s_7a62eee6e81567::t_04a83d5697d4d0 15,18
+  s_7a62eee6e81567::t_566304f8b9f5ed 25
+  s_7a62eee6e81567::t_6632f8428a45d7 22
+  s_7a62eee6e81567::t_5246017d2158b6 28
+  s_7a62eee6e81567::t_8fa17f71f3efa7 24
+  s_7a62eee6e81567::t_a6027565c675b6 10-14
+  s_7a62eee6e81567::t_7d8d711433db1c 23
+  s_7a62eee6e81567::t_e5bd4c768eb341 21
+.roadmap/notes/2026-12-22-play-rate-coverage-report.json
+  s_7a62eee6e81567::t_6ae177ea5ecdc1 1-312
+.roadmap/notes/2026-12-22-app-pin-handoff-ebc3b8839.md
+  s_7a62eee6e81567::t_518b18fbc85e04 1-47
+.roadmap/plans/183-follow-up-bot-information-set-mcts-with-determinization-as-an-optional-stronger-policy-for-headless-games-and-hints.md
+  s_7a62eee6e81567::t_7bf1be80326a0b 20
+  s_7a62eee6e81567::t_04a83d5697d4d0 6,24-25
+  s_7a62eee6e81567::t_0471849a098bc0 26-29
+.roadmap/config.json
+  s_7a62eee6e81567::t_a6027565c675b6 4,1950-1957
+  s_7a62eee6e81567::t_b6e0a4748c4326 3
+  s_7a62eee6e81567::t_04a83d5697d4d0 1976-1977
+  s_7a62eee6e81567::t_fe240440a30817 1984-1985
+  s_7a62eee6e81567::t_0442b792f958b9 1965
+  s_7a62eee6e81567::t_5246017d2158b6 1667-1670
+.roadmap/notes/2026-12-22-rerun-the-search-bot-comparison-with-the-real-dogs-deck-once-the-app-sends-it.md
+  s_7a62eee6e81567::t_731c709d8891ac 1-3
+.roadmap/plans/184-follow-up-lorcana-verify-the-most-played-current-format-cards-with-unverified-abilities-top-25-then-next-25-in-play.md
+  s_7a62eee6e81567::t_d53aacb3727d7d 38-41
+  s_7a62eee6e81567::t_513aaf07cac6a9 37
+  s_7a62eee6e81567::t_b88462b8e0307f 31-32
+  s_7a62eee6e81567::t_5246017d2158b6 6,9,26
+  s_7a62eee6e81567::t_25f6d63d5510fa 27-28
+  s_7a62eee6e81567::t_068471c62ddc06 24-25
+  s_7a62eee6e81567::t_be281624999cbd 33-36
+  s_7a62eee6e81567::t_d671fe61fbe008 29-30
+.roadmap/plans/220-lorcana-multiplayer-a-challenging-player-who-picked-discard-a-card-for-flynn-rider-and-leaves-before-choosing-the-card.md
+  s_7a62eee6e81567::t_a6027565c675b6 1-31
+.roadmap/plans/216-lorcana-the-bot-plays-just-in-time-when-you-need-help-or-just-call-and-declines-its-own-effect.md
+  s_7a62eee6e81567::t_7d8d711433db1c 6,35-36
+  s_7a62eee6e81567::t_06f5e47132a3df 16-17,20-21,28
+  s_7a62eee6e81567::t_bad1b8b6290677 33-34
+  s_7a62eee6e81567::t_fbd2853e6d3f91 27,31-32
+  s_7a62eee6e81567::t_a0c837ecff102c 25
+CHANGELOG.md
+  s_7a62eee6e81567::t_04a83d5697d4d0 11
+  s_7a62eee6e81567::t_a6027565c675b6 7
+  s_7a62eee6e81567::t_fe240440a30817 13-21
+  s_7a62eee6e81567::t_5bbc2885a76374 12,22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "693761f076bd0843421ac662d152836efdb52f3f",
+  "prompts": {},
+  "sessions": {
+    "s_7a62eee6e81567": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ff39acee-b241-406c-9f9b-974ada6c29cc",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
