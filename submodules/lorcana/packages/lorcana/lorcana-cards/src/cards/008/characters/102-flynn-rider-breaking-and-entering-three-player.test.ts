@@ -107,4 +107,26 @@ describe("Flynn Rider - Breaking and Entering - three players", () => {
     expect(g.getLore("player_two")).toBe(2);
     expect(g.asPlayerTwo().passTurn()).toBeSuccessfulCommand();
   });
+
+  it("THIS IS A VERY BIG DAY: leaving after picking the discard but before choosing the card gives the same 2 lore", () => {
+    const g = LorcanaMultiplayerTestEngine.createWithFixture(
+      { play: [{ card: challenger, isDrying: false }], hand: [discardCard], deck: 5 },
+      { play: [{ card: flynnRiderBreakingAndEntering, exerted: true }], deck: 5 },
+      { additionalPlayers: { [third]: { deck: 5 } } },
+    );
+    expect(
+      g.asPlayerOne().challenge(challenger, flynnRiderBreakingAndEntering),
+    ).toBeSuccessfulCommand();
+    expect(
+      g.asPlayerTwo().resolvePendingByCard(flynnRiderBreakingAndEntering),
+    ).toBeSuccessfulCommand();
+    expect(g.asPlayerOne().respondWithChoice(0)).toBeSuccessfulCommand();
+    expect(g.asPlayerOne().getPendingEffects()).toHaveLength(1);
+    expect(g.getLore("player_two")).toBe(0);
+    expect(g.asPlayerOne().concede("player_one")).toBeSuccessfulCommand();
+
+    expect(g.getLore("player_two")).toBe(2);
+    expect(g.asPlayerTwo().getPendingEffects()).toHaveLength(0);
+    expect(g.asPlayerTwo().passTurn()).toBeSuccessfulCommand();
+  });
 });
