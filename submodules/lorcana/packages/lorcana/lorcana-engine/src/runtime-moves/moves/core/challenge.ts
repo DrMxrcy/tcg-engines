@@ -12,6 +12,7 @@ import {
   getLegalChallengeDefendersForAttacker,
   validateChallengeAction,
 } from "../../rules/challenge-rules";
+import { offerFacedownUnderCards } from "../../state/facedown-under-cards";
 import {
   recordChallengeByPlayerThisTurn,
   recordChallengedCharacterThisTurn,
@@ -492,6 +493,12 @@ function resolveChallengeDamage(
 export function continuePendingChallengeResolution(ctx: ChallengeContinuationContext): void {
   const challengeState = ctx.G.challengeState;
   if (!challengeState) {
+    return;
+  }
+
+  // A declaration-step ability may have banished a card: its owner decides on the
+  // facedown cards under it before damage is dealt.
+  if (offerFacedownUnderCards(ctx)) {
     return;
   }
 
