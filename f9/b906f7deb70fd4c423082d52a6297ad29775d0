@@ -1,0 +1,28 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/moves/turn/leave-during-challenge.test.ts
+  s_7a62eee6e81567::t_04ee8acaf2ba21 1-122
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/moves/turn/leave-game.ts
+  s_7a62eee6e81567::t_796f2353c30889 54
+  s_7a62eee6e81567::t_fcc6995a6a86cf 16
+  s_7a62eee6e81567::t_04499581b1d978 70-72,74-76,78-80,82-83
+  s_7a62eee6e81567::t_033b9ede9451b1 35-36
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/coconut/031-scrooge-mcduck-reformed-ebenezer.test.ts
+  s_7a62eee6e81567::t_c18bcd648f8b1a 336-379
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/moves/core/challenge.ts
+  s_7a62eee6e81567::t_087924b6b22e7a 493-504
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f9b906f7deb70fd4c423082d52a6297ad29775d0",
+  "prompts": {},
+  "sessions": {
+    "s_7a62eee6e81567": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ff39acee-b241-406c-9f9b-974ada6c29cc",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
