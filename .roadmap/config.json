@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
-  "currentVersion": "0.8.0",
-  "nextId": 219,
+  "currentVersion": "0.9.0",
+  "nextId": 221,
   "items": [
     {
       "id": 1,
@@ -1664,7 +1664,10 @@
       "type": "chore",
       "version": "0.8.0",
       "file": "plans/184-follow-up-lorcana-verify-the-most-played-current-format-cards-with-unverified-abilities-top-25-then-next-25-in-play.md",
-      "followUpOf": 130
+      "followUpOf": 130,
+      "followUps": [
+        219
+      ]
     },
     {
       "id": 185,
@@ -1944,6 +1947,14 @@
       "type": "bug",
       "version": "0.8.0",
       "file": "plans/218-lorcana-multiplayer-a-flynn-rider-tiana-or-source-of-the-vine-trigger-still-waiting-when-the-deciding-player-leaves.md"
+    },
+    {
+      "id": 220,
+      "slug": "lorcana-multiplayer-a-challenging-player-who-picked-discard-a-card-for-flynn-rider-and-leaves-before-choosing-the-card",
+      "title": "Lorcana multiplayer: a challenging player who picked \"discard a card\" for Flynn Rider and leaves before choosing the card leaves Flynn's player with no lore",
+      "type": "bug",
+      "version": "0.9.0",
+      "file": "plans/220-lorcana-multiplayer-a-challenging-player-who-picked-discard-a-card-for-flynn-rider-and-leaves-before-choosing-the-card.md"
     }
   ],
   "settings": {
@@ -1951,7 +1962,7 @@
     "gitTagOnRelease": false,
     "requireAcceptance": true
   },
-  "last_seen_sha": "aba076f7d79e0974167fbe255694e055050c26c1",
+  "last_seen_sha": "ddd2097605f6eb4e4a71e1e1ca7cab141ec8c251",
   "versionDates": {
     "0.1.1": "2026-12-12",
     "0.1.0": "2026-12-12",
@@ -1962,13 +1973,15 @@
     "0.4.0": "2026-12-20",
     "0.5.0": "2026-12-20",
     "0.6.0": "2026-12-22",
-    "0.7.0": "2026-12-22"
+    "0.7.0": "2026-12-22",
+    "0.8.0": "2026-12-22"
   },
   "releaseNotes": {
     "0.3.0": "A big round of rules accuracy for Lorcana games. Several cards now match their printed text exactly, multi-player effects resolve in the right order, revealed cards stay hidden once they move, and the computer opponent no longer gets stuck shuffling characters between locations. Saved games now reload exactly as they were, the Hyperia City ban list and set rules are in place, and two new promo cards are playable. Thanks for playing!",
     "0.4.0": "Another big round of rules accuracy for Lorcana. Dozens of cards now follow their official rulings: damage moved to Beast respects Resist, Gramma Tala and Madam Mim handle cards that leave play correctly, \"up to\" abilities let you choose a smaller amount, and you now pick which same-name character to play when more than one qualifies. Characters that enter play with lethal damage still trigger their abilities, granted classifications count everywhere they should, and a new optional search-based computer opponent is available to try. Thanks for playing!",
     "0.5.0": "Lorcana is ready for more than two players. Games can now seat three or four players, and the rules hold up at a crowded table:\n\n- \"Each opponent\" effects reach every opponent, and \"chosen opponent\" lets you really pick one.\n- \"During their next turn\" and \"that player\" follow the right seat all the way around the table.\n- A player who concedes, decks out or runs out of time leaves cleanly, and the game goes on until one player is left.\n- A new Pod preset for 3-4 player games: Core or Infinity decks, 20 lore and a random starting player.\n- Several two-player fixes too, including entry damage for characters played from the top of the deck and the computer opponent respecting custom lore goals.\n\nThanks for playing, and enjoy the bigger games!",
     "0.6.0": "Format Coconut has arrived! Every player brings a Coconut that sits outside the game and bends the rules in their favor.\n\n- All 31 Coconuts are ready, each at its newest official wording.\n- A new Coconut game for 3 or 4 players: first to 25 lore wins.\n- Deck checks for the format: one copy of each card, up to 4 of your Coconut's card, and up to 3 inks.\n- You can now concede while the game is still being set up.\n- When a player leaves in the middle of a challenge, the game carries on smoothly for everyone else.\n\nThanks for playing, and have fun going nuts!",
-    "0.7.0": "Smoother turns and a smarter computer opponent.\n\n- Cards that let you play another card for free now only accept cards you can really play, so an ability is never wasted on the wrong pick.\n- Flynn Rider, Tiana and Source of the Vine ask the right player straight away, without an extra click.\n- The computer opponent holds on to its Shift cards when it is ready to use them.\n\nThanks for playing!"
+    "0.7.0": "Smoother turns and a smarter computer opponent.\n\n- Cards that let you play another card for free now only accept cards you can really play, so an ability is never wasted on the wrong pick.\n- Flynn Rider, Tiana and Source of the Vine ask the right player straight away, without an extra click.\n- The computer opponent holds on to its Shift cards when it is ready to use them.\n\nThanks for playing!",
+    "0.8.0": "Fairer card plays and steadier games for three and four players.\n\n- When a player leaves a three or four player game, cards that were waiting for their answer no longer hold up everyone else.\n- Prince John, Lady Tremaine, Woody and Buzz only accept cards they can really play, so you never lose an ability to the wrong pick.\n- \"Takes no damage from the challenge\" now lasts for that one challenge only.\n- Retro Evolution Device needs a character to banish before you can use it.\n- The computer opponent saves its free-play cards until it has something to play with them.\n\nThanks for playing!"
   }
 }
