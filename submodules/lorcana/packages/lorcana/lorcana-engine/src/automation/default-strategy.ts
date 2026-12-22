@@ -9,6 +9,7 @@ import {
   DEFAULT_LORE_RACE_HEURISTIC_PREFERENCES,
   LEGACY_LORE_RACE_HEURISTIC_PREFERENCES,
   createLoreRaceAutomatedActionStrategy,
+  preferInkThatKeepsShiftLines,
   summarizeLoreRaceCandidates,
 } from "./strategy";
 
@@ -30,10 +31,11 @@ export function summarizeBoardControlLoreRaceCandidates(
   context: AutomatedActionPlanningContext,
   candidates: readonly AutomatedActionCandidate[],
 ): AutomatedActionCandidateSummary[] {
-  return summarizeLoreRaceCandidates(
+  // Measured for this strategy only: it wins more with the pass, while
+  // best-deck-aware-lore-race won slightly less with it (plan 211).
+  return preferInkThatKeepsShiftLines(
     context,
-    candidates,
-    BOARD_CONTROL_LORE_RACE_HEURISTIC_PREFERENCES,
+    summarizeLoreRaceCandidates(context, candidates, BOARD_CONTROL_LORE_RACE_HEURISTIC_PREFERENCES),
   );
 }
 
