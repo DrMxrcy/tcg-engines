@@ -1,0 +1,51 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/013/characters/081-tod-clever-fox.test.ts
+  s_7a62eee6e81567::t_e6fe4d0f1ea332 49
+  s_7a62eee6e81567::t_43c46bdba9ad8b 38-48,50-62
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/011/characters/020-nani-stage-manager.test.ts
+  s_7a62eee6e81567::t_a2389542f727f2 144
+  s_7a62eee6e81567::t_54abd9d7b6ab9f 2-7,118-143,145-174
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/002/actions/201-strength-of-a-raging-fire.test.ts
+  s_7a62eee6e81567::t_c57459d7968533 2-6,85-112
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/003/characters/090-ursula-deceiver.test.ts
+  s_7a62eee6e81567::t_ff1cb597244d49 2-7,73-120
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/009/characters/075-max-goof-rebellious-teen.test.ts
+  s_7a62eee6e81567::t_4387400a386191 2-8,62-153
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/010/characters/019-mowgli-man-cub.test.ts
+  s_7a62eee6e81567::t_a70b7afac776a6 7,123-167
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/010/characters/055-demona-scourge-of-the-wyvern-clan.test.ts
+  s_7a62eee6e81567::t_971569174208f4 125-149
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/010/characters/056-hades-looking-for-a-deal.test.ts
+  s_7a62eee6e81567::t_55623a4f520980 176-228
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/010/characters/060-cheshire-cat-inexplicable.test.ts
+  s_7a62eee6e81567::t_899a2cc937827a 2-6,373-452
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/011/actions/029-akood-et-emuti.test.ts
+  s_7a62eee6e81567::t_107afca0f58713 2-6,108-173
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/011/characters/025-angel-siren-singer.test.ts
+  s_7a62eee6e81567::t_cca44fd717adce 2-6,83-102
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/011/characters/187-angela-night-warrior.test.ts
+  s_7a62eee6e81567::t_029aa4e163ad85 131-167
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/012/characters/022-dale-ready-for-his-shot.test.ts
+  s_7a62eee6e81567::t_fd13f4a8ef1544 2-6,251-321
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/012/characters/082-milo-thatch-getting-his-hands-dirty.test.ts
+  s_7a62eee6e81567::t_015a45ac8a1df1 7-8,187-284
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/013/characters/016-meilin-lee-losing-control.test.ts
+  s_7a62eee6e81567::t_da34e5068d6d15 4,81-160
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/013/characters/018-mike-wazowski-heroic-climber.test.ts
+  s_7a62eee6e81567::t_a2b6755e9fd083 2-9,80-161
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "72e3ce9972fe8d07d292e8d83560a9320fdd8169",
+  "prompts": {},
+  "sessions": {
+    "s_7a62eee6e81567": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ff39acee-b241-406c-9f9b-974ada6c29cc",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
