@@ -333,6 +333,50 @@ describe("Coconut: Scrooge McDuck - Reformed Ebenezer", () => {
     expect(game.asPlayerOne().passTurn()).toBeSuccessfulCommand();
   });
 
+  it("the player who is asked during a challenge leaves: the challenge goes on at once", () => {
+    const bully = createMockCharacter({
+      id: "coco-scrooge-bully-any",
+      name: "Bully",
+      cost: 3,
+      strength: 3,
+      willpower: 9,
+      abilities: [
+        {
+          id: "coco-scrooge-bully-any-1",
+          type: "triggered",
+          trigger: { event: "challenge", on: "SELF", timing: "whenever" },
+          effect: {
+            type: "banish",
+            target: {
+              selector: "chosen",
+              count: 1,
+              owner: "any",
+              zones: ["play"],
+              cardTypes: ["character"],
+            },
+          },
+        } as never,
+      ],
+    });
+    const game = threePlayers(
+      { coconut: scrooge, play: [{ card: bully, isDrying: false }] },
+      { play: [hostWith(down(1))] },
+      { play: [{ card: wall, isDrying: false, exerted: true }] },
+    );
+    const [bullyId] = game.getCardInstanceIdsInZone("play", PLAYER_ONE);
+    const [hostId] = game.getCardInstanceIdsInZone("play", PLAYER_TWO);
+    const [wallId] = game.getCardInstanceIdsInZone("play", P3);
+    expect(game.asPlayerOne().challenge(bullyId!, wallId!)).toBeSuccessfulCommand();
+    expect(game.asPlayerOne().resolveNextBag({ targets: [hostId!] })).toBeSuccessfulCommand();
+    expect(pendingChooser(game)).toBe(PLAYER_TWO);
+
+    expect(game.asPlayerTwo().concede(PLAYER_TWO)).toBeSuccessfulCommand();
+    expect(pendingChooser(game)).toBeUndefined();
+    expect(game.getAuthoritativeState().G.challengeState).toBeUndefined();
+    expect(game.asServer().getDamage(wallId!)).toBe(3);
+    expect(game.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+  });
+
   it("without the Coconut, or after its player left, nobody is asked", () => {
     const without = threePlayers({ hand: [banishAll], play: [hostWith(down(1))] });
     expect(without.asPlayerOne().playCard(banishAll)).toBeSuccessfulCommand();

@@ -13,6 +13,7 @@ import {
   getPlayersRemainingAfter,
   removePlayerFromGame,
 } from "../../state/player-removal";
+import { abandonPendingChallenge, continuePendingChallengeResolution } from "../core/challenge";
 import { leaveDuringSetup } from "../setup/leave-during-setup";
 import { continuePendingTurnTransition } from "./pass-turn";
 
@@ -31,7 +32,8 @@ const MAX_VOIDED_CHOICES = 20;
  * and the game goes on. If it was their turn, that turn ends through the normal
  * End-of-Turn Phase (CR 3.4; the rules don't skip it for a player who leaves),
  * so the remaining players' end-of-turn abilities still happen, then play
- * passes to the next player still in the game.
+ * passes to the next player still in the game. A challenge being resolved ends
+ * with its attacking player; if another player leaves, it goes on.
  */
 export function loseAndLeaveGame(ctx: LeaveGameContext, playerId: PlayerId, reason: string): void {
   const remainingPlayers = getPlayersRemainingAfter(ctx.G, playerId);
@@ -49,6 +51,7 @@ export function loseAndLeaveGame(ctx: LeaveGameContext, playerId: PlayerId, reas
   voidPendingChoicesOf(ctx, playerId);
 
   if (turnOwner === playerId) {
+    abandonPendingChallenge(ctx);
     const transition = ctx.G.pendingTurnTransition;
     // Keep a turn change already under way; one that was starting the removed
     // player's turn ends that turn instead.
@@ -64,15 +67,20 @@ export function loseAndLeaveGame(ctx: LeaveGameContext, playerId: PlayerId, reas
     ctx.framework.priority.setHolder(nextPriorityHolder(ctx, playerId, turnOwner));
   }
 
-  // A turn transition waiting only on the removed player's bag entries or
-  // choices resumes now; one still waiting on other players resumes as usual.
+  // A turn transition or a challenge waiting only on the removed player's bag
+  // entries or choices resumes now; one still waiting on other players resumes
+  // as usual.
   if (
-    ctx.G.pendingTurnTransition &&
-    !hasPendingBagItems(ctx) &&
-    !ctx.framework.state.priority.pendingChoice &&
-    ctx.G.pendingEffects.length === 0
+    hasPendingBagItems(ctx) ||
+    ctx.framework.state.priority.pendingChoice ||
+    ctx.G.pendingEffects.length > 0
   ) {
+    return;
+  }
+  if (ctx.G.pendingTurnTransition) {
     continuePendingTurnTransition(ctx);
+  } else if (ctx.G.challengeState) {
+    continuePendingChallengeResolution(ctx);
   }
 }
 
