@@ -965,6 +965,25 @@ function validatePendingEffectParams(
       if (!targetValidation.valid) {
         return targetValidation;
       }
+
+      const pendingRecord = pendingEffect.effect as
+        | { type?: unknown; effect?: unknown }
+        | undefined;
+      const playCardEffect = (
+        pendingRecord?.type === "optional" ? pendingRecord.effect : pendingRecord
+      ) as { type?: unknown } | undefined;
+      if (playCardEffect?.type === "play-card" && normalizedParams.resolveOptional !== false) {
+        const playCardValidation = validatePlayCardEffectSelection(
+          ctx as unknown as Parameters<typeof validatePlayCardEffectSelection>[0],
+          pendingEffect.cardPlayed,
+          playCardEffect as PlayCardEffect,
+          pendingEffect.resolutionInput,
+          normalizeResolveEffectTargets(normalizedTargets) as CardInstanceId[],
+        );
+        if (!playCardValidation.valid) {
+          return playCardValidation;
+        }
+      }
     }
   }
 

@@ -87,15 +87,11 @@ describe("Just in Time", () => {
       hand: [justInTime, teKTheBurningOne],
       inkwell: justInTime.cost,
     });
-    const teKaId = testEngine.findCardInstanceId(teKTheBurningOne, "hand", "p1");
 
     expect(testEngine.asPlayerOne().playCard(justInTime)).toBeSuccessfulCommand();
-    expect(
-      testEngine.asPlayerOne().resolveNextPending({
-        resolveOptional: true,
-        targets: [teKaId],
-      }),
-    ).toBeSuccessfulCommand();
+
+    // The only character in hand costs more than 5, so there is nothing to ask.
+    expect(testEngine.asPlayerOne().getPendingEffects()).toHaveLength(0);
 
     expect(testEngine.asPlayerOne().getCardZone(justInTime)).toEqual("discard");
     expect(testEngine.asPlayerOne().getCardZone(teKTheBurningOne)).toEqual("hand");

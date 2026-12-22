@@ -61,16 +61,10 @@ describe("When You Need Help, Just Call", () => {
       },
     );
 
-    const captainId = testEngine.findCardInstanceId(captainColonelsLieutenant, "hand", "p1");
-
     expect(testEngine.asPlayerOne().playCard(whenYouNeedHelpJustCall)).toBeSuccessfulCommand();
-    expect(
-      testEngine.asPlayerOne().resolveNextPending({
-        resolveOptional: true,
-        targets: [captainId],
-      }),
-    ).toBeSuccessfulCommand();
 
+    // The only character in hand costs more than 4, so there is nothing to ask.
+    expect(testEngine.asPlayerOne().getPendingEffects()).toHaveLength(0);
     expect(testEngine.asPlayerOne().getCardZone(whenYouNeedHelpJustCall)).toEqual("discard");
     expect(testEngine.asPlayerOne().getCardZone(captainColonelsLieutenant)).toEqual("hand");
   });

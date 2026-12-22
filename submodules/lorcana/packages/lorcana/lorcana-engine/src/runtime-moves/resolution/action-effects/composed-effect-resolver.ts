@@ -141,6 +141,7 @@ import {
   consumeNextPlayCostReductions,
   executeScryActionCardPlay,
   isPlayCardEffect,
+  matchesPlayableCardCriteria,
   resolvePlayCardEffect,
 } from "./play-card-effect";
 import {
@@ -2082,39 +2083,19 @@ const actionEffectResolvers: Record<SupportedActionEffectType, ActionEffectResol
               zone: "hand",
               playerId: sourcePlayerId,
             }) as CardInstanceId[];
-            const cardTypeConstraint = innerRecord.cardType;
-            const costRestriction = innerRecord.costRestriction;
-            hasCandidates = handCards.some((cardId) => {
-              const definition = ctx.cards.getDefinition(cardId) as
-                | { cost?: number; cardType?: string }
-                | undefined;
-              if (!definition) return false;
-              if (
-                typeof cardTypeConstraint === "string" &&
-                definition.cardType !== cardTypeConstraint
-              )
-                return false;
-              if (
-                costRestriction &&
-                typeof costRestriction === "object" &&
-                !Array.isArray(costRestriction)
-              ) {
-                const { comparison, value } = costRestriction as {
-                  comparison?: unknown;
-                  value?: unknown;
-                };
-                if (typeof comparison === "string" && typeof value === "number") {
-                  const cardCost = Number(definition.cost ?? Number.NaN);
-                  if (Number.isNaN(cardCost)) return false;
-                  if (comparison === "less-or-equal" && cardCost > value) return false;
-                  if (comparison === "less-than" && cardCost >= value) return false;
-                  if (comparison === "equal" && cardCost !== value) return false;
-                  if (comparison === "greater-than" && cardCost <= value) return false;
-                  if (comparison === "greater-or-equal" && cardCost < value) return false;
-                }
-              }
-              return true;
-            });
+            // The same test the play itself uses, so the player is never asked
+            // about a card the effect cannot play (Syndrome - Out for Revenge
+            // with no Robot in hand).
+            hasCandidates = handCards.some((cardId) =>
+              matchesPlayableCardCriteria(
+                ctx,
+                cardPlayed,
+                cardId,
+                effect.effect as PlayCardEffect,
+                chooserScopedResolutionInput,
+                sourcePlayerId as PlayerId,
+              ),
+            );
           }
         }
 
