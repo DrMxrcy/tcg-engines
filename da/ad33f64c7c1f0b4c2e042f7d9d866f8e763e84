@@ -1,0 +1,72 @@
+.roadmap/plans/206-coconut-stitch-rock-star-the-1-l-always-goes-to-the-character-just-played-the-player-is-never-asked-to-choose.md
+  s_7a62eee6e81567::t_5178e91d2b356a 20
+  s_7a62eee6e81567::t_be55da4903546a 25
+  s_7a62eee6e81567::t_23d13578c2c276 31-34
+  s_7a62eee6e81567::t_fd863257519b03 16
+  s_7a62eee6e81567::t_1fd139b5b41f21 17
+  s_7a62eee6e81567::t_0af6256f5aa2a2 28
+  s_7a62eee6e81567::t_fbf84b06663c89 6,27,35-36
+  s_7a62eee6e81567::t_c16880b488ff4a 21
+  s_7a62eee6e81567::t_c99b2b3c3cbcd8 1-5,7-15,18-19,22-24,26,29-30
+.roadmap/plans/157-coconut-card-data-all-31-coconuts-at-their-current-version-with-a-test-each-and-an-update-checklist.md
+  s_7a62eee6e81567::t_5b1ea134e21d5d 8
+  s_7a62eee6e81567::t_ff141acd2f38ea 47
+  s_7a62eee6e81567::t_09d72bfb0c6dab 46
+ROADMAP.md
+  s_7a62eee6e81567::t_c56ce5d2d3edec 13,33
+.roadmap/plans/159-coconut-preset-25-lore-and-a-4-player-coconut-bot-gate.md
+  s_7a62eee6e81567::t_54060ddc5f4f90 8
+CHANGELOG.md
+  s_7a62eee6e81567::t_8dec550b0ba763 13-21
+  s_7a62eee6e81567::t_5e10150cf027ee 11
+.roadmap/plans/207-lorcana-multiplayer-a-player-who-leaves-while-a-challenge-waits-on-their-choice-strands-the-challenge-and-its-damage.md
+  s_7a62eee6e81567::t_164d83f02fc40f 6,31-32
+  s_7a62eee6e81567::t_5b1ea134e21d5d 1-5,7-15,18-19,22-24,26,29-30,35
+  s_7a62eee6e81567::t_5edb066a2591c8 16
+  s_7a62eee6e81567::t_120d554166cef2 21
+  s_7a62eee6e81567::t_21c33350a3364a 17
+  s_7a62eee6e81567::t_34c2b4ceba2818 27
+  s_7a62eee6e81567::t_415ff55926666a 28
+  s_7a62eee6e81567::t_4a0032cfd0d5ce 20
+  s_7a62eee6e81567::t_74d3e1307237b4 25,33-34
+  s_7a62eee6e81567::t_bce5f872f5ba32 36
+CHANGELOG.internal.md
+  s_7a62eee6e81567::t_5e10150cf027ee 21,35-36
+  s_7a62eee6e81567::t_fbf84b06663c89 34
+.roadmap/plans/208-lorcana-server-adapter-the-coconut-preset-cannot-seat-a-real-coconut-its-definition-is-missing-from-the-card-catalog.md
+  s_7a62eee6e81567::t_19e5fcc1b8ec21 21
+  s_7a62eee6e81567::t_97b65f8a77d7da 17
+  s_7a62eee6e81567::t_54060ddc5f4f90 1-5,7-15,18-19,22-24,26,29-30
+  s_7a62eee6e81567::t_d658b0a45bd604 20
+  s_7a62eee6e81567::t_a012831e4a9d57 31-32
+  s_7a62eee6e81567::t_b88dc505899db2 27
+  s_7a62eee6e81567::t_0aa57858692836 28
+  s_7a62eee6e81567::t_4c64e81c65ba22 16
+  s_7a62eee6e81567::t_7387a3f013f08b 33-34
+  s_7a62eee6e81567::t_5e10150cf027ee 6,35-36
+  s_7a62eee6e81567::t_d9ce99272f5b27 25
+  s_7a62eee6e81567::t_d1a1e878f4652a 37-40
+.roadmap/config.json
+  s_7a62eee6e81567::t_c56ce5d2d3edec 3
+  s_7a62eee6e81567::t_54060ddc5f4f90 4,1840-1841,1845-1846,1856-1863
+  s_7a62eee6e81567::t_5b1ea134e21d5d 1848-1855
+  s_7a62eee6e81567::t_5e10150cf027ee 1871,1881
+  s_7a62eee6e81567::t_8dec550b0ba763 1886-1887
+  s_7a62eee6e81567::t_0e518c1baf1e15 1842-1844,1847
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "daad33f64c7c1f0b4c2e042f7d9d866f8e763e84",
+  "prompts": {},
+  "sessions": {
+    "s_7a62eee6e81567": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ff39acee-b241-406c-9f9b-974ada6c29cc",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
