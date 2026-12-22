@@ -377,6 +377,49 @@ describe("Coconut: Scrooge McDuck - Reformed Ebenezer", () => {
     expect(game.asPlayerOne().passTurn()).toBeSuccessfulCommand();
   });
 
+  it("the challenged player's trigger banished the card: the turn player can go on after the leave", () => {
+    const guard = createMockCharacter({
+      id: "coco-scrooge-guard",
+      name: "Guard",
+      cost: 3,
+      strength: 1,
+      willpower: 9,
+      abilities: [
+        {
+          id: "coco-scrooge-guard-1",
+          type: "triggered",
+          trigger: { event: "challenged", on: "SELF", timing: "whenever" },
+          effect: {
+            type: "banish",
+            target: {
+              selector: "chosen",
+              count: 1,
+              owner: "any",
+              zones: ["play"],
+              cardTypes: ["character"],
+            },
+          },
+        } as never,
+      ],
+    });
+    const game = threePlayers(
+      { coconut: scrooge, play: [{ card: wall, isDrying: false }] },
+      { play: [hostWith(down(1))] },
+      { play: [{ card: guard, isDrying: false, exerted: true }] },
+    );
+    const [wallId] = game.getCardInstanceIdsInZone("play", PLAYER_ONE);
+    const [hostId] = game.getCardInstanceIdsInZone("play", PLAYER_TWO);
+    const [guardId] = game.getCardInstanceIdsInZone("play", P3);
+    expect(game.asPlayerOne().challenge(wallId!, guardId!)).toBeSuccessfulCommand();
+    expect(game.asLorcanaPlayer(P3).resolveNextBag({ targets: [hostId!] })).toBeSuccessfulCommand();
+    expect(pendingChooser(game)).toBe(PLAYER_TWO);
+
+    expect(game.asPlayerTwo().concede(PLAYER_TWO)).toBeSuccessfulCommand();
+    expect(game.asServer().getDamage(guardId!)).toBe(5);
+    expect(game.getAuthoritativeState().ctx.priority.holder).toBe(PLAYER_ONE);
+    expect(game.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+  });
+
   it("without the Coconut, or after its player left, nobody is asked", () => {
     const without = threePlayers({ hand: [banishAll], play: [hostWith(down(1))] });
     expect(without.asPlayerOne().playCard(banishAll)).toBeSuccessfulCommand();

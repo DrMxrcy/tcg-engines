@@ -82,6 +82,7 @@ export function loseAndLeaveGame(ctx: LeaveGameContext, playerId: PlayerId, reas
   } else if (ctx.G.challengeState) {
     continuePendingChallengeResolution(ctx);
   }
+  returnPriorityToTurnPlayer(ctx, turnOwner);
 }
 
 /**
@@ -128,6 +129,27 @@ function skipPendingStep(pending: PendingActionEffect): void {
   } else {
     delete pending.continuation;
   }
+}
+
+/**
+ * With nothing left to resolve, the turn player acts next. Whoever last resolved
+ * a trigger may still hold priority, because it waited on the player who left.
+ */
+function returnPriorityToTurnPlayer(ctx: LeaveGameContext, turnOwner: PlayerId | undefined): void {
+  if (
+    !turnOwner ||
+    !getPlayersInGame(ctx.G).includes(turnOwner) ||
+    ctx.framework.state.status.gameEnded ||
+    ctx.G.pendingTurnTransition ||
+    ctx.G.challengeState ||
+    hasPendingBagItems(ctx) ||
+    ctx.framework.state.priority.pendingChoice ||
+    ctx.G.pendingEffects.length > 0 ||
+    ctx.framework.state.priority.holder === turnOwner
+  ) {
+    return;
+  }
+  ctx.framework.priority.setHolder(turnOwner);
 }
 
 function nextPriorityHolder(
