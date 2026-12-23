@@ -1,0 +1,48 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/011/actions/062-come-out-and-fight-random-order.test.ts
+  s_47ead67c788302::t_be309735b6e291 1-49
+submodules/lorcana/packages/lorcana/lorcana-engine/src/core/runtime/zone-operations.ts
+  s_47ead67c788302::t_7d681e61d23780 9,104,113-114
+submodules/lorcana/packages/lorcana/lorcana-engine/src/core/runtime/match-runtime.random-apis.ts
+  s_47ead67c788302::t_90f142dc3ccafe 9
+  s_47ead67c788302::t_adbd5f1e848c1c 6
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/move-cards-from-under-effect.ts
+  s_47ead67c788302::t_1b9e535e6428fd 214-216
+  s_47ead67c788302::t_5c2979a4064e11 122-126
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/007/characters/154-scrooge-mcduck-resourceful-miser-distinct-items.test.ts
+  s_47ead67c788302::t_5f713799375630 31-36
+submodules/lorcana/packages/lorcana/lorcana-engine/src/lorcana-engine-base.ts
+  s_47ead67c788302::t_a066ccc2242083 783-785
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/moves/core/play-card.ts
+  s_47ead67c788302::t_fc3aa623654cd8 3209
+  s_47ead67c788302::t_266e4045904a2a 445
+  s_47ead67c788302::t_a4775edb557def 431
+  s_47ead67c788302::t_3e4eaac025cad2 472-478
+  s_47ead67c788302::t_ed48e8ed8efee6 403
+  s_47ead67c788302::t_6672976716c483 1578
+  s_47ead67c788302::t_2725c0d4e5a5b8 413-414
+  s_47ead67c788302::t_ef53f136a105df 3206-3208,3210
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/013/characters/063-maleficent-diablo-evil-incarnate.test.ts
+  s_47ead67c788302::t_5f713799375630 91
+  s_47ead67c788302::t_12221b5d7ddbe6 9
+  s_47ead67c788302::t_7b0668976c93ff 89-90,92-124
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/006/characters/018-dale-mischievous-ranger.test.ts
+  s_47ead67c788302::t_bb9486aa6b4730 53
+  s_47ead67c788302::t_c0a6b613d5c2c3 55-69
+  s_47ead67c788302::t_7a722f415e90da 54
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "96f4c16403462267c2ea9056f2044d818bc9f5d1",
+  "prompts": {},
+  "sessions": {
+    "s_47ead67c788302": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fae262b9-6281-4992-af9c-97694601f6e4",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}

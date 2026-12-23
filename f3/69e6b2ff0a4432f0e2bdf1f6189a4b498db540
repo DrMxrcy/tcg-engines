@@ -1,0 +1,24 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/moves/core/resources.ts
+  s_47ead67c788302::t_c371d71474fc37 130-144
+  s_47ead67c788302::t_8eb94b112973d2 21-24
+  s_47ead67c788302::t_6b261beb1a6417 145
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/011/characters/155-moana-curious-explorer-leave-discard.test.ts
+  s_47ead67c788302::t_e6b41759bde8e7 1-21,36-72
+  s_47ead67c788302::t_0d6c9641267fa8 22-35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f369e6b2ff0a4432f0e2bdf1f6189a4b498db540",
+  "prompts": {},
+  "sessions": {
+    "s_47ead67c788302": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fae262b9-6281-4992-af9c-97694601f6e4",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}

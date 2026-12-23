@@ -1,0 +1,71 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/012/items/098-buzzs-arm.test.ts
+  s_47ead67c788302::t_862a1c89e1b480 92-110
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/selection-context.ts
+  s_47ead67c788302::t_421c2ca5ab7d56 1641-1642,1644
+  s_47ead67c788302::t_191c0b8cd91baf 57
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/search-deck-effect.ts
+  s_47ead67c788302::t_6b71b7aec59b22 3-4
+  s_47ead67c788302::t_ee4a26c8cf28b2 36
+  s_47ead67c788302::t_a655a52b7ab33f 83
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/013/actions/same-name-effects.test.ts
+  s_47ead67c788302::t_6e78440d99be3d 21,27,29-34
+  s_47ead67c788302::t_c01e1500d00a71 1-20,22-26,28,35-165
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/013/actions/067-one-and-only-same-name.test.ts
+  s_47ead67c788302::t_33f5be23460941 1-35,48
+  s_47ead67c788302::t_fa3da3f389e57d 36-47
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/moves/core/move-character-to-location.ts
+  s_47ead67c788302::t_2f808a1f3168c4 6
+  s_47ead67c788302::t_69b242b39cb014 216-219
+  s_47ead67c788302::t_668a4e395755bf 127
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/shared/amount/resolve-variable-amount.ts
+  s_47ead67c788302::t_5cd5ad84818984 10
+  s_47ead67c788302::t_bca59be0d91eba 926-927
+submodules/lorcana/packages/lorcana/lorcana-engine/src/targeting/runtime/target-analysis.ts
+  s_47ead67c788302::t_7b428082b3a130 2250
+  s_47ead67c788302::t_07f07801c86739 1610-1613
+  s_47ead67c788302::t_5f04509426beb5 1604
+  s_47ead67c788302::t_8628f02cec2dbe 13
+  s_47ead67c788302::t_838f65f480c835 1406-1409
+  s_47ead67c788302::t_4754ebb9bb1682 1598-1599
+submodules/lorcana/packages/lorcana/lorcana-engine/src/rules/condition-evaluator.ts
+  s_47ead67c788302::t_cec76e311ca982 1494
+  s_47ead67c788302::t_c5856af2c90650 195-199
+  s_47ead67c788302::t_9e8afe35afd1e3 1452-1453
+  s_47ead67c788302::t_b776cf147e0d9c 704
+  s_47ead67c788302::t_58a7fce179471c 1461
+  s_47ead67c788302::t_569c767e5eb60d 1466
+  s_47ead67c788302::t_8ff12fca526f23 194
+submodules/lorcana/packages/lorcana/lorcana-engine/src/targeting/runtime/target-resolver.ts
+  s_47ead67c788302::t_cb6f35484aabe8 612
+  s_47ead67c788302::t_c486931a399e07 18
+  s_47ead67c788302::t_74913bcb253f07 606
+submodules/lorcana/packages/lorcana/lorcana-engine/src/card-utils.ts
+  s_47ead67c788302::t_9ff43f4b8e8754 419-420,422-437
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/rules/static-ability-utils.ts
+  s_47ead67c788302::t_5ac54a00489920 14
+  s_47ead67c788302::t_2ed09fce09aa03 133
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/play-card-effect.ts
+  s_47ead67c788302::t_73696ef17c5bc7 1,406-407,412,422
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/moves/abilities/activate-ability.ts
+  s_47ead67c788302::t_4012f7af9bb4bc 502
+  s_47ead67c788302::t_0dde4165887c20 5
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/return-from-discard-effect.ts
+  s_47ead67c788302::t_17361cafa2566c 366
+  s_47ead67c788302::t_784612882ea3e4 6,9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "19ad7454f307ef5abbd7ebe25929f58b8b9ff6aa",
+  "prompts": {},
+  "sessions": {
+    "s_47ead67c788302": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fae262b9-6281-4992-af9c-97694601f6e4",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
