@@ -6,6 +6,7 @@ import { emitLorcanaDomainEvent } from "../../types";
 import type { ZoneRegistry } from "./zone-registry";
 import { resolveZoneIdFromRegistry } from "./zone-registry";
 import type { UndoBarrierReason } from "./match-runtime.types";
+import { createRandomAPIForDraft } from "./match-runtime.random-apis";
 import { invalidateStaticEffects } from "../../runtime-moves/rules/static-effects-invalidation";
 import {
   isInkwellZoneKey,
@@ -100,7 +101,7 @@ interface ZoneOperationsOptions {
 
 export function createZoneOperations(
   draft: {
-    ctx: Pick<TCGCtx, "zones" | "_stateID">;
+    ctx: Pick<TCGCtx, "zones" | "_stateID" | "random">;
     G: { staticEffectsVersion?: number };
   },
   zoneRegistry: ZoneRegistry,
@@ -109,7 +110,8 @@ export function createZoneOperations(
 ): ZoneOperationsAPI {
   const zones = draft.ctx.zones;
   const defaultCause: EventCause = { kind: "SYSTEM", source: "ZONE_OPERATION" };
-  const random = options?.random ?? Math.random;
+  // Every shuffle comes from the match seed, so a replay gives the same order.
+  const random = options?.random ?? createRandomAPIForDraft(draft).random;
   const markUndoBarrier = options?.onUndoBarrier;
   const actorId = options?.actorId;
   const onCardEnteredZone = options?.onCardEnteredZone;

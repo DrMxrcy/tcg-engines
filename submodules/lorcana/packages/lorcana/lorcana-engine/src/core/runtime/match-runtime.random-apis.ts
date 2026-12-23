@@ -2,12 +2,11 @@
  * MatchRuntime Random API Factories
  */
 
-import type { Draft } from "mutative";
 import seedrandom from "seedrandom";
-import type { MatchState } from "./types";
+import type { TCGCtx } from "./types";
 import type { RandomAPI } from "./match-runtime.types";
 
-export function createRandomAPIForDraft(draft: Draft<MatchState>): RandomAPI {
+export function createRandomAPIForDraft(draft: { ctx: Pick<TCGCtx, "random"> }): RandomAPI {
   const random = (): number => {
     draft.ctx.random.draws++;
     const seed = draft.ctx.random.seed;
