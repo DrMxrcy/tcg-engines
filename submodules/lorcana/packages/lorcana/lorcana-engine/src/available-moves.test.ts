@@ -628,8 +628,8 @@ describe("LorcanaEngineBase.getAvailableMoves", () => {
     const firstDiscardId = testEngine.findCardInstanceId(firstDiscardCard, "hand", "player_one");
     const secondDiscardId = testEngine.findCardInstanceId(secondDiscardCard, "hand", "player_one");
     const thirdDiscardId = testEngine.findCardInstanceId(thirdDiscardCard, "hand", "player_one");
-    const shiftingCardId = shiftCardId;
 
+    // The Shift card itself is being played, so it is not offered as a payment.
     expect(player.getMoveOptions("shiftCard", shiftCardId)).toContainEqual({
       kind: "card",
       cardId: shiftTargetId,
@@ -637,7 +637,7 @@ describe("LorcanaEngineBase.getAvailableMoves", () => {
         {
           kind: "discardCards",
           count: 2,
-          candidateCardIds: [firstDiscardId, secondDiscardId, thirdDiscardId, shiftingCardId],
+          candidateCardIds: [firstDiscardId, secondDiscardId, thirdDiscardId],
           zone: "hand",
         },
       ],
