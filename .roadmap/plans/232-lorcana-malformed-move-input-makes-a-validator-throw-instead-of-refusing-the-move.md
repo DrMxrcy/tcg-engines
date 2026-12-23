@@ -29,3 +29,7 @@ created: 2026-12-23
 - [ ] Step 1: Write a reproduction test and see it fail; close the item if it cannot fail
 - [ ] Step 2: Catch validator errors and return VALIDATION_ERROR; check for an array in alterHand.
 - [ ] Step 3: Run the engine, card and adapter suites, types and lint on fivem; no new failures
+
+## ⚖️ Rulings
+
+- **Ruling (2026-12-23, agent):** 2026-12-23: scope addition from the push security review of ink/app 96f4c1640: ids sent as nested lists ([id] instead of id) still pass the card lookups, for example cardId: [id] with a deck-bottom Shift played from the discard can pay with itself. Refuse non-string card ids in cardId, exertTargets, deckBottomTargets and the other id lists at the start of move validation, instead of coercing them. Read in code, not reproduced; the app does not send such input.
