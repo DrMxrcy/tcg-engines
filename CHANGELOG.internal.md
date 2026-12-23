@@ -7,6 +7,45 @@ _Full work log — every item, including internal/dev work. The curated public c
 ### ⚡ Improved
 - (pending) Follow-up: Track upstream intake of #236, #237 and #238 so the app can return its pin to an upstream commit — remaining steps
 
+## v0.8.3 — (in progress)
+
+### 🐛 Fixed
+- (pending) Lorcana: a hidden inkwell card carries its name and stats after a judge projection
+- (pending) Lorcana: a move stays undoable after its automatic trigger draws a card (client connection path)
+- (pending) Lorcana: declining a later target prompt cancels a mandatory effect or drops the steps after it
+- (pending) Lorcana: malformed move input makes a validator throw instead of refusing the move
+- (pending) Lorcana: "remove up to N damage" accepts a fractional amount
+- (pending) Lorcana: the server move path accepts prevStateID and ignores it
+- (pending) Lorcana: cards discarded to pay for Shift fire no discard triggers
+- (pending) Lorcana: the priority clock charges the same overtime again on every command
+- (pending) Lorcana: an expired window or a forfeit can end a game with no winner or with a player who already left
+- (pending) Lorcana multiplayer: number-like player IDs change the turn order
+- (pending) Lorcana: the bot's repeated-state counter survives undo and could make it concede
+- (pending) Lorcana: the deck validator accepts unknown cards and negative quantities
+- (pending) Lorcana: deck-list text parsing has no quantity limit and a slow pattern
+- (pending) Lorcana server adapter: restoring a snapshot without cardsMaps creates new random card IDs
+- (pending) Lorcana: Sir Pellinore gives Support to himself and Elisa Maza may count herself
+- (pending) Lorcana: "can't ready at the start of their next turn" ends too early on your own character (King of Hearts and three more)
+- (pending) Lorcana: the printings of Winnie the Pooh - Hunny Wizard have different traits
+- (pending) Lorcana: the live server keeps every past state in stateHistory, which nothing reads
+- (pending) Lorcana: bot planning rebuilds deck profiles on the fast path and lists every combination before cutting
+- (pending) Lorcana: Sing Together is offered while its player can't play actions
+
+### ⚡ Improved
+- (pending) Lorcana: review the engine parts the 2026-12-22 adversarial review did not cover
+
+## v0.8.2 — (in progress)
+
+### 🐛 Fixed
+- (pending) Lorcana: moves use stale static bonuses after a lore or this-turn change (Isabela Madrigal - Golden Child quests for 4 instead of 1)
+- (pending) Lorcana: a random discard from the opponent's hand can be undone after the card is seen
+- (pending) Lorcana: a look-and-play effect resolves a card its player is not allowed to play (Pete - Games Referee against Robin Hood - Sharpshooter)
+- (pending) Lorcana: "same name" effects compare raw names and miss two-name cards and spelling variants (One and Only)
+- (pending) Lorcana: inking a card from the discard does not count as a card leaving the discard (Moana - Curious Explorer)
+- (pending) Lorcana: Shift discard and exert-items costs accept the same card twice, and Shift accepts itself as payment
+- (pending) Lorcana: a Shift with a discard cost is offered when the cost cannot be paid
+- (pending) Lorcana: cards put on the bottom of the deck in a random order use Math.random, so replay and crash recovery can differ (Come Out and Fight)
+
 ## v0.8.1 — 2026-12-22
 
 ### 🐛 Fixed

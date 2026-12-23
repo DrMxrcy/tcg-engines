@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "1.0.0",
-  "nextId": 221,
+  "nextId": 250,
   "items": [
     {
       "id": 1,
@@ -1955,6 +1955,259 @@
       "type": "bug",
       "version": "0.8.1",
       "file": "plans/220-lorcana-multiplayer-a-challenging-player-who-picked-discard-a-card-for-flynn-rider-and-leaves-before-choosing-the-card.md"
+    },
+    {
+      "id": 221,
+      "slug": "lorcana-moves-use-stale-static-bonuses-after-a-lore-or-this-turn-change-isabela-madrigal-golden-child-quests-for-4",
+      "title": "Lorcana: moves use stale static bonuses after a lore or this-turn change (Isabela Madrigal - Golden Child quests for 4 instead of 1)",
+      "type": "bug",
+      "version": "0.8.2",
+      "file": "plans/221-lorcana-moves-use-stale-static-bonuses-after-a-lore-or-this-turn-change-isabela-madrigal-golden-child-quests-for-4.md"
+    },
+    {
+      "id": 222,
+      "slug": "lorcana-a-random-discard-from-the-opponent-s-hand-can-be-undone-after-the-card-is-seen",
+      "title": "Lorcana: a random discard from the opponent's hand can be undone after the card is seen",
+      "type": "bug",
+      "version": "0.8.2",
+      "file": "plans/222-lorcana-a-random-discard-from-the-opponent-s-hand-can-be-undone-after-the-card-is-seen.md"
+    },
+    {
+      "id": 223,
+      "slug": "lorcana-a-look-and-play-effect-resolves-a-card-its-player-is-not-allowed-to-play-pete-games-referee-against-robin-hood",
+      "title": "Lorcana: a look-and-play effect resolves a card its player is not allowed to play (Pete - Games Referee against Robin Hood - Sharpshooter)",
+      "type": "bug",
+      "version": "0.8.2",
+      "file": "plans/223-lorcana-a-look-and-play-effect-resolves-a-card-its-player-is-not-allowed-to-play-pete-games-referee-against-robin-hood.md"
+    },
+    {
+      "id": 224,
+      "slug": "lorcana-same-name-effects-compare-raw-names-and-miss-two-name-cards-and-spelling-variants-one-and-only",
+      "title": "Lorcana: \"same name\" effects compare raw names and miss two-name cards and spelling variants (One and Only)",
+      "type": "bug",
+      "version": "0.8.2",
+      "file": "plans/224-lorcana-same-name-effects-compare-raw-names-and-miss-two-name-cards-and-spelling-variants-one-and-only.md"
+    },
+    {
+      "id": 225,
+      "slug": "lorcana-inking-a-card-from-the-discard-does-not-count-as-a-card-leaving-the-discard-moana-curious-explorer",
+      "title": "Lorcana: inking a card from the discard does not count as a card leaving the discard (Moana - Curious Explorer)",
+      "type": "bug",
+      "version": "0.8.2",
+      "file": "plans/225-lorcana-inking-a-card-from-the-discard-does-not-count-as-a-card-leaving-the-discard-moana-curious-explorer.md"
+    },
+    {
+      "id": 226,
+      "slug": "lorcana-shift-discard-and-exert-items-costs-accept-the-same-card-twice-and-shift-accepts-itself-as-payment",
+      "title": "Lorcana: Shift discard and exert-items costs accept the same card twice, and Shift accepts itself as payment",
+      "type": "bug",
+      "version": "0.8.2",
+      "file": "plans/226-lorcana-shift-discard-and-exert-items-costs-accept-the-same-card-twice-and-shift-accepts-itself-as-payment.md"
+    },
+    {
+      "id": 227,
+      "slug": "lorcana-a-shift-with-a-discard-cost-is-offered-when-the-cost-cannot-be-paid",
+      "title": "Lorcana: a Shift with a discard cost is offered when the cost cannot be paid",
+      "type": "bug",
+      "version": "0.8.2",
+      "file": "plans/227-lorcana-a-shift-with-a-discard-cost-is-offered-when-the-cost-cannot-be-paid.md"
+    },
+    {
+      "id": 228,
+      "slug": "lorcana-cards-put-on-the-bottom-of-the-deck-in-a-random-order-use-math-random-so-replay-and-crash-recovery-can-differ",
+      "title": "Lorcana: cards put on the bottom of the deck in a random order use Math.random, so replay and crash recovery can differ (Come Out and Fight)",
+      "type": "bug",
+      "version": "0.8.2",
+      "file": "plans/228-lorcana-cards-put-on-the-bottom-of-the-deck-in-a-random-order-use-math-random-so-replay-and-crash-recovery-can-differ.md"
+    },
+    {
+      "id": 229,
+      "slug": "lorcana-a-hidden-inkwell-card-carries-its-name-and-stats-after-a-judge-projection",
+      "title": "Lorcana: a hidden inkwell card carries its name and stats after a judge projection",
+      "type": "bug",
+      "version": "0.8.3",
+      "file": "plans/229-lorcana-a-hidden-inkwell-card-carries-its-name-and-stats-after-a-judge-projection.md",
+      "order": 0
+    },
+    {
+      "id": 230,
+      "slug": "lorcana-a-move-stays-undoable-after-its-automatic-trigger-draws-a-card-client-connection-path",
+      "title": "Lorcana: a move stays undoable after its automatic trigger draws a card (client connection path)",
+      "type": "bug",
+      "version": "0.8.3",
+      "file": "plans/230-lorcana-a-move-stays-undoable-after-its-automatic-trigger-draws-a-card-client-connection-path.md",
+      "order": 1
+    },
+    {
+      "id": 231,
+      "slug": "lorcana-declining-a-later-target-prompt-cancels-a-mandatory-effect-or-drops-the-steps-after-it",
+      "title": "Lorcana: declining a later target prompt cancels a mandatory effect or drops the steps after it",
+      "type": "bug",
+      "version": "0.8.3",
+      "file": "plans/231-lorcana-declining-a-later-target-prompt-cancels-a-mandatory-effect-or-drops-the-steps-after-it.md",
+      "order": 2
+    },
+    {
+      "id": 232,
+      "slug": "lorcana-malformed-move-input-makes-a-validator-throw-instead-of-refusing-the-move",
+      "title": "Lorcana: malformed move input makes a validator throw instead of refusing the move",
+      "type": "bug",
+      "version": "0.8.3",
+      "file": "plans/232-lorcana-malformed-move-input-makes-a-validator-throw-instead-of-refusing-the-move.md",
+      "order": 3
+    },
+    {
+      "id": 233,
+      "slug": "lorcana-remove-up-to-n-damage-accepts-a-fractional-amount",
+      "title": "Lorcana: \"remove up to N damage\" accepts a fractional amount",
+      "type": "bug",
+      "version": "0.8.3",
+      "file": "plans/233-lorcana-remove-up-to-n-damage-accepts-a-fractional-amount.md",
+      "order": 4
+    },
+    {
+      "id": 234,
+      "slug": "lorcana-the-server-move-path-accepts-prevstateid-and-ignores-it",
+      "title": "Lorcana: the server move path accepts prevStateID and ignores it",
+      "type": "bug",
+      "version": "0.8.3",
+      "file": "plans/234-lorcana-the-server-move-path-accepts-prevstateid-and-ignores-it.md",
+      "order": 12
+    },
+    {
+      "id": 235,
+      "slug": "lorcana-cards-discarded-to-pay-for-shift-fire-no-discard-triggers",
+      "title": "Lorcana: cards discarded to pay for Shift fire no discard triggers",
+      "type": "bug",
+      "version": "0.8.3",
+      "file": "plans/235-lorcana-cards-discarded-to-pay-for-shift-fire-no-discard-triggers.md",
+      "order": 5
+    },
+    {
+      "id": 236,
+      "slug": "lorcana-the-priority-clock-charges-the-same-overtime-again-on-every-command",
+      "title": "Lorcana: the priority clock charges the same overtime again on every command",
+      "type": "bug",
+      "version": "0.8.3",
+      "file": "plans/236-lorcana-the-priority-clock-charges-the-same-overtime-again-on-every-command.md",
+      "order": 6
+    },
+    {
+      "id": 237,
+      "slug": "lorcana-an-expired-window-or-a-forfeit-can-end-a-game-with-no-winner-or-with-a-player-who-already-left",
+      "title": "Lorcana: an expired window or a forfeit can end a game with no winner or with a player who already left",
+      "type": "bug",
+      "version": "0.8.3",
+      "file": "plans/237-lorcana-an-expired-window-or-a-forfeit-can-end-a-game-with-no-winner-or-with-a-player-who-already-left.md",
+      "order": 13
+    },
+    {
+      "id": 238,
+      "slug": "lorcana-multiplayer-number-like-player-ids-change-the-turn-order",
+      "title": "Lorcana multiplayer: number-like player IDs change the turn order",
+      "type": "bug",
+      "version": "0.8.3",
+      "file": "plans/238-lorcana-multiplayer-number-like-player-ids-change-the-turn-order.md",
+      "order": 7
+    },
+    {
+      "id": 239,
+      "slug": "lorcana-the-bot-s-repeated-state-counter-survives-undo-and-could-make-it-concede",
+      "title": "Lorcana: the bot's repeated-state counter survives undo and could make it concede",
+      "type": "bug",
+      "version": "0.8.3",
+      "file": "plans/239-lorcana-the-bot-s-repeated-state-counter-survives-undo-and-could-make-it-concede.md",
+      "order": 8
+    },
+    {
+      "id": 240,
+      "slug": "lorcana-the-deck-validator-accepts-unknown-cards-and-negative-quantities",
+      "title": "Lorcana: the deck validator accepts unknown cards and negative quantities",
+      "type": "bug",
+      "version": "0.8.3",
+      "file": "plans/240-lorcana-the-deck-validator-accepts-unknown-cards-and-negative-quantities.md",
+      "order": 9
+    },
+    {
+      "id": 241,
+      "slug": "lorcana-deck-list-text-parsing-has-no-quantity-limit-and-a-slow-pattern",
+      "title": "Lorcana: deck-list text parsing has no quantity limit and a slow pattern",
+      "type": "bug",
+      "version": "0.8.3",
+      "file": "plans/241-lorcana-deck-list-text-parsing-has-no-quantity-limit-and-a-slow-pattern.md",
+      "order": 10
+    },
+    {
+      "id": 242,
+      "slug": "lorcana-server-adapter-restoring-a-snapshot-without-cardsmaps-creates-new-random-card-ids",
+      "title": "Lorcana server adapter: restoring a snapshot without cardsMaps creates new random card IDs",
+      "type": "bug",
+      "version": "0.8.3",
+      "file": "plans/242-lorcana-server-adapter-restoring-a-snapshot-without-cardsmaps-creates-new-random-card-ids.md",
+      "order": 11
+    },
+    {
+      "id": 243,
+      "slug": "lorcana-sir-pellinore-gives-support-to-himself-and-elisa-maza-may-count-herself",
+      "title": "Lorcana: Sir Pellinore gives Support to himself and Elisa Maza may count herself",
+      "type": "bug",
+      "version": "0.8.3",
+      "file": "plans/243-lorcana-sir-pellinore-gives-support-to-himself-and-elisa-maza-may-count-herself.md",
+      "order": 14
+    },
+    {
+      "id": 244,
+      "slug": "lorcana-can-t-ready-at-the-start-of-their-next-turn-ends-too-early-on-your-own-character-king-of-hearts-and-three-more",
+      "title": "Lorcana: \"can't ready at the start of their next turn\" ends too early on your own character (King of Hearts and three more)",
+      "type": "bug",
+      "version": "0.8.3",
+      "file": "plans/244-lorcana-can-t-ready-at-the-start-of-their-next-turn-ends-too-early-on-your-own-character-king-of-hearts-and-three-more.md",
+      "order": 15
+    },
+    {
+      "id": 245,
+      "slug": "lorcana-the-printings-of-winnie-the-pooh-hunny-wizard-have-different-traits",
+      "title": "Lorcana: the printings of Winnie the Pooh - Hunny Wizard have different traits",
+      "type": "bug",
+      "version": "0.8.3",
+      "file": "plans/245-lorcana-the-printings-of-winnie-the-pooh-hunny-wizard-have-different-traits.md",
+      "order": 16
+    },
+    {
+      "id": 246,
+      "slug": "lorcana-the-live-server-keeps-every-past-state-in-statehistory-which-nothing-reads",
+      "title": "Lorcana: the live server keeps every past state in stateHistory, which nothing reads",
+      "type": "bug",
+      "version": "0.8.3",
+      "file": "plans/246-lorcana-the-live-server-keeps-every-past-state-in-statehistory-which-nothing-reads.md",
+      "order": 17
+    },
+    {
+      "id": 247,
+      "slug": "lorcana-bot-planning-rebuilds-deck-profiles-on-the-fast-path-and-lists-every-combination-before-cutting",
+      "title": "Lorcana: bot planning rebuilds deck profiles on the fast path and lists every combination before cutting",
+      "type": "bug",
+      "version": "0.8.3",
+      "file": "plans/247-lorcana-bot-planning-rebuilds-deck-profiles-on-the-fast-path-and-lists-every-combination-before-cutting.md",
+      "order": 18
+    },
+    {
+      "id": 248,
+      "slug": "lorcana-sing-together-is-offered-while-its-player-can-t-play-actions",
+      "title": "Lorcana: Sing Together is offered while its player can't play actions",
+      "type": "bug",
+      "version": "0.8.3",
+      "file": "plans/248-lorcana-sing-together-is-offered-while-its-player-can-t-play-actions.md",
+      "order": 19
+    },
+    {
+      "id": 249,
+      "slug": "lorcana-review-the-engine-parts-the-2026-12-22-adversarial-review-did-not-cover",
+      "title": "Lorcana: review the engine parts the 2026-12-22 adversarial review did not cover",
+      "type": "chore",
+      "version": "0.8.3",
+      "file": "plans/249-lorcana-review-the-engine-parts-the-2026-12-22-adversarial-review-did-not-cover.md",
+      "order": 20
     }
   ],
   "settings": {

@@ -4,6 +4,14 @@
 
 _Plus behind-the-scenes performance and reliability work._
 
+## v0.8.3 — (in progress)
+
+_Plus behind-the-scenes performance and reliability work._
+
+## v0.8.2 — (in progress)
+
+_Plus behind-the-scenes performance and reliability work._
+
 ## v0.8.1 — 2026-12-22
 
 A small fix for three and four player games: if a player agrees to discard a card for Flynn Rider and leaves before doing it, Flynn's player now gains the 2 lore.
