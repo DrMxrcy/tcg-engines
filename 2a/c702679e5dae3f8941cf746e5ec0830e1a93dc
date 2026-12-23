@@ -1,0 +1,21 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/006/characters/018-dale-mischievous-ranger.test.ts
+  s_47ead67c788302::t_bb9486aa6b4730 53
+  s_47ead67c788302::t_c0a6b613d5c2c3 55-69
+  s_47ead67c788302::t_7a722f415e90da 54
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2ac702679e5dae3f8941cf746e5ec0830e1a93dc",
+  "prompts": {},
+  "sessions": {
+    "s_47ead67c788302": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fae262b9-6281-4992-af9c-97694601f6e4",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
