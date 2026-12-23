@@ -1,0 +1,23 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/004/characters/112-li-shang-valorous-general-shift-offer.test.ts
+  s_47ead67c788302::t_9a460cabf54b4c 1-59
+submodules/lorcana/packages/lorcana/lorcana-engine/src/lorcana-engine-base.ts
+  s_47ead67c788302::t_1127d980eefa74 3274
+  s_47ead67c788302::t_59f154676c0447 846-847
+  s_47ead67c788302::t_99ab64aeda75f7 3242,3370,5565
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "71af76e840719eebcdff53173c6e0bf22a054092",
+  "prompts": {},
+  "sessions": {
+    "s_47ead67c788302": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fae262b9-6281-4992-af9c-97694601f6e4",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": null
+    }
+  }
+}
