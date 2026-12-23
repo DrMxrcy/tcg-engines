@@ -845,7 +845,8 @@ export abstract class LorcanaEngineBase {
 
     return (
       validation.valid ||
-      validation.code === "SHIFT_DISCARD_REQUIRED" ||
+      (validation.code === "SHIFT_DISCARD_REQUIRED" &&
+        selectableCosts.some((cost) => cost.kind === "discardCards")) ||
       (usesDeckBottomShiftCost && validation.code === "INVALID_DECK_BOTTOM_SHIFT_TARGET_COUNT")
     );
   }
@@ -3272,7 +3273,7 @@ export abstract class LorcanaEngineBase {
         playableCardId,
         shiftRules,
         shiftTargets,
-        [],
+        selectableCosts.filter((cost) => cost.kind === "discardCards"),
         options?.inkDrops,
       )
     ) {
