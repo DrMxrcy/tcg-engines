@@ -87,6 +87,8 @@ export interface ZoneMutationAPI {
 interface ZoneOperationsOptions {
   cardQuery?: Pick<CardQueryAPI, "get">;
   onUndoBarrier?: (reason: UndoBarrierReason) => void;
+  /** The player whose command runs; a card they uncover from another player's zone can't be undone. */
+  actorId?: string;
   random?: () => number;
   onCardEnteredZone?: (cardId: string, toZone: string, ownerId: string) => void;
   onCardViewsInvalidated?: () => void;
@@ -97,7 +99,10 @@ interface ZoneOperationsOptions {
 // =============================================================================
 
 export function createZoneOperations(
-  draft: { ctx: Pick<TCGCtx, "zones" | "_stateID">; G: { staticEffectsVersion?: number } },
+  draft: {
+    ctx: Pick<TCGCtx, "zones" | "_stateID">;
+    G: { staticEffectsVersion?: number };
+  },
   zoneRegistry: ZoneRegistry,
   emitEvent?: (event: GameEvent) => void,
   options?: ZoneOperationsOptions,
@@ -106,6 +111,7 @@ export function createZoneOperations(
   const defaultCause: EventCause = { kind: "SYSTEM", source: "ZONE_OPERATION" };
   const random = options?.random ?? Math.random;
   const markUndoBarrier = options?.onUndoBarrier;
+  const actorId = options?.actorId;
   const onCardEnteredZone = options?.onCardEnteredZone;
   const invalidateCardViews = options?.onCardViewsInvalidated;
 
@@ -182,6 +188,34 @@ export function createZoneOperations(
     const visibility = getZoneDef(zoneId)?.visibility ?? "public";
     if (visibility !== "public") {
       markUndoBarrier(reason);
+    }
+  }
+
+  /**
+   * A card the actor could not see going to a zone where they can: from another
+   * player's hand, any deck or inkwell (no player can look at those, not even
+   * their own: CR 7.2.2, 7.5.4), or facedown under another card (CR 8.4.2).
+   */
+  function markUncoveredCardBarrier(
+    cardId: string,
+    ownerId: string,
+    fromZone: string,
+    toZone: string,
+    staysFacedown: boolean,
+  ): void {
+    if (!markUndoBarrier || actorId === undefined || staysFacedown) {
+      return;
+    }
+    const isOwn = ownerId === actorId;
+    const hidesCards = (zoneId: string): boolean => {
+      const zoneDef = getZoneDef(zoneId);
+      const visibility = zoneDef?.visibility ?? "public";
+      return zoneDef?.faceDown === true || (visibility !== "public" && !isOwn);
+    };
+    const wasHidden =
+      zones.private.cardMeta[cardId]?.underFacedown === true || hidesCards(fromZone);
+    if (wasHidden && !hidesCards(toZone)) {
+      markUndoBarrier("leave-hidden-zone");
     }
   }
 
@@ -286,6 +320,15 @@ export function createZoneOperations(
         return;
       }
       const previous = setCardZone(cardId, resolvedToZone, options?.index);
+      if (previous.fromZone) {
+        markUncoveredCardBarrier(
+          cardId,
+          previous.ownerId,
+          previous.fromZone,
+          resolvedToZone,
+          options?.faceDown === true,
+        );
+      }
 
       invalidateCardViews?.();
       onCardEnteredZone?.(cardId, resolvedToZone, previous.ownerId);

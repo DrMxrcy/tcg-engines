@@ -200,7 +200,9 @@ export type UndoBarrierReason =
   | "mulligan"
   | "reveal"
   | "look-hidden-zone"
-  | "search-hidden-zone";
+  | "search-hidden-zone"
+  | "random"
+  | "leave-hidden-zone";
 
 export interface UndoAPI {
   markBarrier: (reason: UndoBarrierReason) => void;

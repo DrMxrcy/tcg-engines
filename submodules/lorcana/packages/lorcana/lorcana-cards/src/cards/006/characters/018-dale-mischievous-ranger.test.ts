@@ -52,6 +52,23 @@ describe("Dale - Mischievous Ranger", () => {
       expect(testEngine.asPlayerTwo().getCardStrength(chosenCharacter)).toBe(baseStrength - 3);
     });
 
+    it("cannot be undone once the top cards of the deck were shown", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        { hand: [daleMischievousRanger], inkwell: daleMischievousRanger.cost, deck: 5 },
+        { play: [chosenCharacter], deck: 3 },
+      );
+      const player = testEngine.asPlayerOne();
+
+      expect(player.playCard(daleMischievousRanger)).toBeSuccessfulCommand();
+      expect(
+        player.resolvePendingByCard(daleMischievousRanger, { resolveOptional: true }),
+      ).toBeSuccessfulCommand();
+      while (player.getZonesCardCount().discard === 3 && player.canUndo()) {
+        expect(player.undo()).toBeSuccessfulCommand();
+      }
+      expect(player.getZonesCardCount().discard).toBe(3);
+    });
+
     it("does nothing when the optional ability is declined", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
         {
