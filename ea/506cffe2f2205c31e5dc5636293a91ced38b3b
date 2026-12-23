@@ -1,0 +1,19 @@
+.roadmap/plans/221-lorcana-moves-use-stale-static-bonuses-after-a-lore-or-this-turn-change-isabela-madrigal-golden-child-quests-for-4.md
+  s_09de62e8789ef9::t_d81b742c9ebcaa 38-41
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ea506cffe2f2205c31e5dc5636293a91ced38b3b",
+  "prompts": {},
+  "sessions": {
+    "s_09de62e8789ef9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e47e6fa1-2904-4ca3-a969-27a61073a8a0",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
