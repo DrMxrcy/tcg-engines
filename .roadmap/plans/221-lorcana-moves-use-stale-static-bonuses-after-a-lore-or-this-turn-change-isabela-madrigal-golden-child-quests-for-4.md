@@ -35,3 +35,7 @@ created: 2026-12-23
   > evidence: 38fe7ab74: the move registry uses the committed-state cache, or G identity plus draftInputFingerprint inside a move (2026-12-23)
 - [x] Step 3: Run the engine, card and adapter suites, types and lint on fivem; no new failures
   > evidence: fivem at 96f4c1640: engine 1879 pass / 1 fail, cards 12041 pass / 7 fail, server adapter 52 pass / 0 fail; the failure names equal those of 5b6497aa5 (admission test, 7x generate-legacy-card-map). tsc clean for engine, cards and types (the adapter reports only missing modules of the unbuilt agnostic-simulator packages), vp lint and fmt clean on the 46 changed files. Fuzz: 200 of 200 two-player games equal to 5b6497aa5, no stale registry in 60 games with LORCANA_STATIC_REGISTRY_VERIFY=1, 3- and 4-seat Pod gates pass (40 games each). Reviews: independent verifier (sonnet) on the batch, 5 findings, 5 acted on; the changes made after it had only self-review and the automated commit security review. (2026-12-23)
+
+## ⚖️ Rulings
+
+- **Ruling (2026-12-23, agent):** 2026-12-23: "Fails if" guard checked: Registry of another match, an undone state or an earlier point of the move: the key is the identity of G and the private zones plus a fingerprint, tested, and no stale entry in the verify fuzz. Speed: CPU per 6 games, 6 runs each, base mean 34.7 s, new 35.9 s on a loaded box (single runs vary by 40%); the first version was about 10% slower, fixed by reading only the play zones for the fingerprint.
