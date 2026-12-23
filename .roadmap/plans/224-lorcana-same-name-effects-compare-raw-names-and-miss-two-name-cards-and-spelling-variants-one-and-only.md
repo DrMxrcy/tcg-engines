@@ -29,4 +29,5 @@ created: 2026-12-23
 ## 🛠️ Checklist
 - [ ] Step 1: Add the saved repro test and see it fail
 - [ ] Step 2: Add one cardsShareName helper, use it in all six places, and test each affected card.
-- [ ] Step 3: Run the engine, card and adapter suites, types and lint on fivem; no new failures
+- [ ] Step 3: Look for an official ruling on whether "Vaiana" (P2-026) counts as "Moana" for name effects and the 4-copy limit, and record the answer as a ruling; without one, change nothing and ship (.roadmap/notes/2026-12-04-bug23-moana-vaiana-not-a-bug.md)
+- [ ] Step 4: Run the engine, card and adapter suites, types and lint on fivem; no new failures
