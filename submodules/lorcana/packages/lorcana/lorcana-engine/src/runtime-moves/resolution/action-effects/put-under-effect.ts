@@ -72,10 +72,11 @@ function moveTopDeckCardUnderTarget(
   }
 
   removeUnderCardFromPreviousParent(ctx, topDeckCardId);
-  ctx.framework.zones.moveCard(topDeckCardId, {
-    zone: "limbo",
-    playerId: ownerId,
-  });
+  ctx.framework.zones.moveCard(
+    topDeckCardId,
+    { zone: "limbo", playerId: ownerId },
+    { faceDown: !faceup },
+  );
   appendCardUnderParent(ctx, targetId, topDeckCardId);
   ctx.cards.patchMeta(topDeckCardId, {
     stackParentId: targetId,
@@ -109,10 +110,7 @@ function moveDiscardCardUnderTarget(
   }
 
   removeUnderCardFromPreviousParent(ctx, cardId);
-  ctx.framework.zones.moveCard(cardId, {
-    zone: "limbo",
-    playerId: ownerId,
-  });
+  ctx.framework.zones.moveCard(cardId, { zone: "limbo", playerId: ownerId }, { faceDown: !faceup });
   appendCardUnderParent(ctx, targetId, cardId);
   ctx.cards.patchMeta(cardId, {
     stackParentId: targetId,

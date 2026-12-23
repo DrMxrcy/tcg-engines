@@ -195,6 +195,7 @@ function createWriteContextBase(opts: BuildWriteContextOptions): RuntimeLifecycl
   const zones = createZoneOperations(draft, zoneRegistry, emitGameEvent, {
     cardQuery: cardsApi,
     onUndoBarrier: undo.markBarrier,
+    actorId: playerId,
     random: random.random,
     onCardViewsInvalidated: invalidateCardViews,
     onCardEnteredZone: (_cardId, toZone, ownerId) => {
@@ -214,7 +215,17 @@ function createWriteContextBase(opts: BuildWriteContextOptions): RuntimeLifecycl
     frameworkState,
     zones,
     time,
-    random,
+    {
+      // A random pick shows its outcome, so undoing it would let a player retry it.
+      random: () => {
+        undo.markBarrier("random");
+        return random.random();
+      },
+      shuffle: (items) => {
+        undo.markBarrier("random");
+        return random.shuffle(items);
+      },
+    },
     events,
     undo,
     cardRuntimeApi,
