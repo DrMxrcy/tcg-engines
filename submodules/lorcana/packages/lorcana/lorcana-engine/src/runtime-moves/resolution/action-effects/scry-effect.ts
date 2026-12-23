@@ -2,9 +2,8 @@ import type { LorcanaCardDefinition, ScryDestination, ScryEffect } from "@tcg/lo
 import { compareOperator } from "../../../rules/operator-utils";
 import type { CardInstanceId, PlayerId, RuntimeValidationResult } from "#core";
 import { createLorcanaLogProjection } from "../../../types";
-import type { CardPlayedPayload } from "../../../types/index";
+import type { CardPlayedPayload, LorcanaG } from "../../../types/index";
 import type { PlayCardExecutionContext } from "./types";
-import { hasTemporaryPlayerRestriction } from "../../effects/temporary-effects";
 import { emitTriggeredLorcanaEvent } from "../../effects/triggered-abilities";
 import { recordCardPutIntoInkwellThisTurn } from "../../state/turn-metrics";
 import {
@@ -13,6 +12,8 @@ import {
   hasBodyguard,
   hasMayEnterPlayExertedOption,
 } from "../../../card-utils";
+import { getOrBuildMoveRegistry, type MoveRegistryCtx } from "../../rules/move-registry-cache";
+import { isCardPlayRestricted } from "../../rules/play-restrictions";
 import { findUnmetSelfPlayCondition } from "../../rules/static-ability-utils";
 import { getEntersWithDamageAmount, getObservingEntersWithDamage } from "./play-card-effect";
 
@@ -287,13 +288,40 @@ function isScryPlayBlockedBySelfPlayCondition(
   );
 }
 
+/** "Opponents can't play actions" also covers a "play" destination (Pete - Games Referee). */
+function isScryPlayRestricted(
+  ctx: ScryValidationContext,
+  cardId: CardInstanceId,
+  destination: ScryDestination,
+  playerId: PlayerId | undefined,
+): boolean {
+  const state = ctx.framework.state;
+  const G = ctx.G;
+  if (destination.zone !== "play" || !playerId || !state || !G) {
+    return false;
+  }
+  return isCardPlayRestricted({
+    definition: ctx.cards.getDefinition(cardId) as LorcanaCardDefinition | undefined,
+    playerId,
+    currentTurn: state.status?.turn ?? 1,
+    temporaryPlayerRestrictions: (G as LorcanaG).temporaryPlayerRestrictions,
+    getStaticRegistry: () => ({
+      registry: getOrBuildMoveRegistry(ctx as unknown as MoveRegistryCtx),
+      state: { ...state, G },
+    }),
+  });
+}
+
 function passesScryFilter(
   ctx: ScryValidationContext,
   cardId: CardInstanceId,
   destination: ScryDestination,
   playerId?: PlayerId,
 ): boolean {
-  if (isScryPlayBlockedBySelfPlayCondition(ctx, cardId, destination, playerId)) {
+  if (
+    isScryPlayBlockedBySelfPlayCondition(ctx, cardId, destination, playerId) ||
+    isScryPlayRestricted(ctx, cardId, destination, playerId)
+  ) {
     return false;
   }
   const filters = normalizeScryFilters(destination.filters ?? destination.filter);
@@ -587,43 +615,9 @@ function moveDestinationCards(
       break;
     case "play": {
       const playDest = destination as { entersExerted?: boolean };
-      const currentTurn = ctx.framework.state.status.turn ?? 1;
       for (const cardId of cardsForDestination) {
         const definition = ctx.cards.getDefinition(cardId) as LorcanaCardDefinition | undefined;
         const cardType = definition?.cardType;
-        const playerRestrictions = ctx.G.temporaryPlayerRestrictions;
-        const isBlocked =
-          hasTemporaryPlayerRestriction(
-            playerRestrictions,
-            zonePlayerId as PlayerId,
-            currentTurn,
-            "cant-play",
-          ) ||
-          (cardType === "action" &&
-            hasTemporaryPlayerRestriction(
-              playerRestrictions,
-              zonePlayerId as PlayerId,
-              currentTurn,
-              "cant-play-actions",
-            )) ||
-          (cardType === "item" &&
-            hasTemporaryPlayerRestriction(
-              playerRestrictions,
-              zonePlayerId as PlayerId,
-              currentTurn,
-              "cant-play-items",
-            )) ||
-          (cardType === "character" &&
-            hasTemporaryPlayerRestriction(
-              playerRestrictions,
-              zonePlayerId as PlayerId,
-              currentTurn,
-              "cant-play-characters",
-            ));
-        if (isBlocked) {
-          continue;
-        }
-
         ctx.framework.zones.moveCard(cardId, {
           playerId: zonePlayerId,
           zone: "play",
@@ -661,12 +655,13 @@ function moveDestinationCards(
   }
 }
 
+/** Resolves the scry and returns the cards it moved into play. */
 export function resolveScryEffect(
   ctx: PlayCardExecutionContext,
   cardPlayed: CardPlayedPayload,
   effect: ScryEffect,
   resolvedInput: ResolvedScryEffectInput,
-): void {
+): CardInstanceId[] {
   const amount =
     typeof resolvedInput.scryAmount === "number" &&
     Number.isFinite(resolvedInput.scryAmount) &&
@@ -674,7 +669,7 @@ export function resolveScryEffect(
       ? resolvedInput.scryAmount
       : undefined;
   if (!amount) {
-    return;
+    return [];
   }
 
   const deckPlayerId = resolveScryDeckPlayerId(cardPlayed, resolvedInput.selectedPlayerIds);
@@ -702,7 +697,7 @@ export function resolveScryEffect(
   }
 
   if (lookedAtCards.length === 0) {
-    return;
+    return [];
   }
 
   const currentStateID = ctx.framework.state.stateID ?? 0;
@@ -792,16 +787,20 @@ export function resolveScryEffect(
     moveDestinationCards(move.cards, move.destination, deckPlayerId, ctx);
   }
 
+  const playedCards: CardInstanceId[] = [];
   for (const move of resolvedDestinationMoves.filter(
     (entry) => entry.destination.zone === "play",
   )) {
     moveDestinationCards(move.cards, move.destination, deckPlayerId, ctx, {
       enterPlayExerted: resolvedInput.enterPlayExerted,
     });
+    playedCards.push(...move.cards);
   }
 
   // Always clear the initial scry reveal windows (private "look" windows)
   for (const revealId of initialRevealIds) {
     ctx.framework.zones.clearReveal(revealId);
   }
+
+  return playedCards;
 }

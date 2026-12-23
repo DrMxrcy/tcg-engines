@@ -2930,7 +2930,7 @@ const actionEffectResolvers: Record<SupportedActionEffectType, ActionEffectResol
     const inspectedCards =
       resolutionInput.eventSnapshot?.revealedCardIds ??
       getScryLookedAtCards(ctx, resolveScryDeckPlayerId(cardPlayed, selectedPlayerIds), scryAmount);
-    resolveScryEffect(ctx, cardPlayed, effect as ScryEffect, {
+    const playedCardIds = resolveScryEffect(ctx, cardPlayed, effect as ScryEffect, {
       destinations: resolutionInput.destinations,
       lookedAtCards: resolutionInput.eventSnapshot?.revealedCardIds,
       revealWindowIds: resolutionInput.eventSnapshot?.revealWindowIds,
@@ -2991,12 +2991,7 @@ const actionEffectResolvers: Record<SupportedActionEffectType, ActionEffectResol
     // finalize them to discard, matching the normal action-card play lifecycle.
     const playDest = (scryEffect.destinations ?? []).find((d) => d.zone === "play");
     if (playDest && "cost" in playDest && playDest.cost === "free") {
-      const resolvedDestinations = Array.isArray(resolutionInput.destinations)
-        ? resolutionInput.destinations
-        : [];
-      const playSelection = resolvedDestinations.find((d) => d.zone === "play");
-      const playCardIds = Array.isArray(playSelection?.cards) ? playSelection.cards : [];
-      for (const cardId of playCardIds) {
+      for (const cardId of playedCardIds) {
         const def = ctx.cards.getDefinition(cardId) as { cardType?: string } | undefined;
         if (!def || !isCardType(def.cardType)) {
           continue;

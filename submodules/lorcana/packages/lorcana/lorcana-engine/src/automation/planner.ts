@@ -27,6 +27,7 @@ import {
   hasStaticChallengerFilteredRestriction,
   toStaticAbilityState,
 } from "../runtime-moves/rules/static-ability-utils";
+import { isCardPlayRestricted } from "../runtime-moves/rules/play-restrictions";
 import { getOrBuildCommittedStateRegistry } from "../rules/static-effect-registry-cache";
 import { getGrantedShiftInkCost, withGrantedShift } from "../runtime-moves/rules/granted-shift";
 import { getEffectsForCard, withGrantedClassifications } from "../rules/static-effect-registry";
@@ -589,6 +590,27 @@ function cardMatchesScryDestination(
       state: toStaticAbilityState(adapter.state as LorcanaMatchState),
       controllerId: playerId,
       getDefinitionByInstanceId: (id) => adapter.getDefinitionByInstanceId(id),
+    })
+  ) {
+    return false;
+  }
+  // The engine also rejects a "play" pick an effect forbids ("can't play actions").
+  const state = adapter.state as LorcanaMatchState;
+  if (
+    destination.zone === "play" &&
+    isCardPlayRestricted({
+      definition: adapter.getDefinitionByInstanceId(cardId),
+      playerId,
+      currentTurn: state.ctx.status.turn ?? 1,
+      temporaryPlayerRestrictions: state.G.temporaryPlayerRestrictions,
+      getStaticRegistry: () => ({
+        registry: getOrBuildCommittedStateRegistry({
+          state,
+          definitionsKey: adapter,
+          getDefinitionByInstanceId: (id) => adapter.getDefinitionByInstanceId(id),
+        }),
+        state: toStaticAbilityState(state),
+      }),
     })
   ) {
     return false;

@@ -5,6 +5,7 @@ import {
   createMockCharacter,
   CANONICAL_PLAYER_ONE,
 } from "@tcg/lorcana-engine/testing";
+import { tianaCelebratingPrincess } from "../../002/characters/196-tiana-celebrating-princess";
 import { geniePowersUnleashed } from "./076-genie-powers-unleashed";
 
 const cheapAction = createMockAction({
@@ -60,6 +61,21 @@ describe("Genie - Powers Unleashed", () => {
   });
 
   describe("PHENOMENAL COSMIC POWER! - Whenever this character quests, you may play an action with cost 5 or less for free.", () => {
+    it("does not play an action while an exerted Tiana - Celebrating Princess forbids it", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        { play: [{ card: geniePowersUnleashed, isDrying: false }], hand: [cheapAction], deck: 1 },
+        { play: [{ card: tianaCelebratingPrincess, exerted: true }], deck: 1 },
+      );
+
+      expect(testEngine.asPlayerOne().quest(geniePowersUnleashed)).toBeSuccessfulCommand();
+      testEngine.asPlayerOne().resolvePendingByCard(geniePowersUnleashed, {
+        resolveOptional: true,
+        targets: [cheapAction],
+      });
+
+      expect(testEngine.asPlayerOne().getCardZone(cheapAction)).toBe("hand");
+    });
+
     it("plays an action with cost 5 or less for free when questing", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
         play: [{ card: geniePowersUnleashed, isDrying: false }],
