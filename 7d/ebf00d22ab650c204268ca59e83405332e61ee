@@ -1,0 +1,38 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/rules/registry-provider.ts
+  s_47ead67c788302::t_c40e77c05dade6 23-24
+  s_47ead67c788302::t_bcb0cf4c207ac7 12
+submodules/lorcana/packages/lorcana/lorcana-engine/src/rules/static-effect-registry-cache.ts
+  s_47ead67c788302::t_8c168326f80335 276-331
+  s_47ead67c788302::t_98d61a3f226f00 191-194,196
+  s_47ead67c788302::t_cc81f5c4a5d136 34
+  s_47ead67c788302::t_dd2196d990ef98 73-74
+  s_47ead67c788302::t_1bb975421930f8 170-181
+  s_47ead67c788302::t_0a363ba0d4aab7 19-22
+  s_47ead67c788302::t_4a2d4a31ed440e 60
+  s_47ead67c788302::t_352bcedbaceeac 152
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/004/characters/045-isabela-madrigal-golden-child-quest-order.test.ts
+  s_47ead67c788302::t_2ff3e8022fba80 1-33
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/rules/move-registry-cache.test.ts
+  s_47ead67c788302::t_ccc3553c472f44 1-103
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/rules/move-registry-cache.ts
+  s_47ead67c788302::t_5ac5157cb1c49f 4-5,18-19,21,38-48,52,54-58,62,67,69-87,89-95,110-112,115,117
+submodules/lorcana/packages/lorcana/lorcana-engine/src/core/runtime/committed-state.ts
+  s_47ead67c788302::t_3815508a3e2009 16,18,21-24
+  s_47ead67c788302::t_b7892a39b35073 32-40
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7debf00d22ab650c204268ca59e83405332e61ee",
+  "prompts": {},
+  "sessions": {
+    "s_47ead67c788302": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fae262b9-6281-4992-af9c-97694601f6e4",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": null
+    }
+  }
+}
