@@ -4,6 +4,10 @@
 
 _Plus behind-the-scenes performance and reliability work._
 
+## v0.9.0 — (in progress)
+
+_Plus behind-the-scenes performance and reliability work._
+
 ## v0.8.3 — (in progress)
 
 _Plus behind-the-scenes performance and reliability work._

@@ -7,6 +7,11 @@ _Full work log — every item, including internal/dev work. The curated public c
 ### ⚡ Improved
 - (pending) Follow-up: Track upstream intake of #236, #237 and #238 so the app can return its pin to an upstream commit — remaining steps
 
+## v0.9.0 — (in progress)
+
+### ✨ New
+- (pending) Bot: quest with Support first when it makes a strength-based removal lethal
+
 ## v0.8.3 — (in progress)
 
 ### 🐛 Fixed
@@ -33,6 +38,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 
 ### ⚡ Improved
 - (pending) Lorcana: review the engine parts the 2026-12-22 adversarial review did not cover
+- (pending) Coconut: add the missing cases to six thin card tests
 
 ## v0.8.2 — (in progress)
 

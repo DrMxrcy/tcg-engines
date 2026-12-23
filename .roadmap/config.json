@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "1.0.0",
-  "nextId": 250,
+  "nextId": 253,
   "items": [
     {
       "id": 1,
@@ -2208,6 +2208,22 @@
       "version": "0.8.3",
       "file": "plans/249-lorcana-review-the-engine-parts-the-2026-12-22-adversarial-review-did-not-cover.md",
       "order": 20
+    },
+    {
+      "id": 251,
+      "slug": "bot-quest-with-support-first-when-it-makes-a-strength-based-removal-lethal",
+      "title": "Bot: quest with Support first when it makes a strength-based removal lethal",
+      "type": "feature",
+      "version": "0.9.0",
+      "file": "plans/251-bot-quest-with-support-first-when-it-makes-a-strength-based-removal-lethal.md"
+    },
+    {
+      "id": 252,
+      "slug": "coconut-add-the-missing-cases-to-six-thin-card-tests",
+      "title": "Coconut: add the missing cases to six thin card tests",
+      "type": "chore",
+      "version": "0.8.3",
+      "file": "plans/252-coconut-add-the-missing-cases-to-six-thin-card-tests.md"
     }
   ],
   "settings": {
