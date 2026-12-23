@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "1.0.0",
-  "nextId": 253,
+  "nextId": 254,
   "items": [
     {
       "id": 1,
@@ -2224,6 +2224,14 @@
       "type": "chore",
       "version": "0.8.3",
       "file": "plans/252-coconut-add-the-missing-cases-to-six-thin-card-tests.md"
+    },
+    {
+      "id": 253,
+      "slug": "lorcana-a-filtered-player-view-still-carries-the-match-seed-and-draw-count",
+      "title": "Lorcana: a filtered player view still carries the match seed and draw count",
+      "type": "bug",
+      "version": "0.8.3",
+      "file": "plans/253-lorcana-a-filtered-player-view-still-carries-the-match-seed-and-draw-count.md"
     }
   ],
   "settings": {
@@ -2231,7 +2239,7 @@
     "gitTagOnRelease": false,
     "requireAcceptance": true
   },
-  "last_seen_sha": "693761f076bd0843421ac662d152836efdb52f3f",
+  "last_seen_sha": "2c34281574bfe6dec4f1ac6b92339cb721c0de86",
   "versionDates": {
     "0.1.1": "2026-12-12",
     "0.1.0": "2026-12-12",

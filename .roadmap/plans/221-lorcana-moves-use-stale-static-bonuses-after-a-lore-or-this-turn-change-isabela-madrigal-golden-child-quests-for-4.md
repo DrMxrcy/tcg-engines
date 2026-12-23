@@ -3,7 +3,7 @@ id: 221
 title: Lorcana: moves use stale static bonuses after a lore or this-turn change (Isabela Madrigal - Golden Child quests for 4 instead of 1)
 type: bug
 version: 0.8.2
-status: planned
+status: done
 created: 2026-12-23
 ---
 
@@ -23,10 +23,15 @@ created: 2026-12-23
 
 ## ✅ Acceptance
 - **Passes when:** the repro steps above no longer reproduce the symptom
+  > accepted: 2026-12-23 045-isabela-madrigal-golden-child-quest-order.test.ts: she quests for 1
 - **Passes when:** the regression test fails on the old code and passes on the fix
+  > accepted: 2026-12-23 at 5b6497aa5 the Isabela test and both move-registry-cache tests fail; at 38fe7ab74 they pass
 - **Fails if:** bot simulation speed drops clearly (measure before and after), or a registry from another match or an undone state is served.
 
 ## 🛠️ Checklist
-- [ ] Step 1: Add the saved repro test and see it fail
-- [ ] Step 2: Add draftInputFingerprint to the key, or route through the fork registry cache.
-- [ ] Step 3: Run the engine, card and adapter suites, types and lint on fivem; no new failures
+- [x] Step 1: Add the saved repro test and see it fail
+  > evidence: Saved repro tests added; both files fail at 5b6497aa5 (1 card test, 2 engine tests) (2026-12-23)
+- [x] Step 2: Add draftInputFingerprint to the key, or route through the fork registry cache.
+  > evidence: 38fe7ab74: the move registry uses the committed-state cache, or G identity plus draftInputFingerprint inside a move (2026-12-23)
+- [x] Step 3: Run the engine, card and adapter suites, types and lint on fivem; no new failures
+  > evidence: fivem at 96f4c1640: engine 1879 pass / 1 fail, cards 12041 pass / 7 fail, server adapter 52 pass / 0 fail; the failure names equal those of 5b6497aa5 (admission test, 7x generate-legacy-card-map). tsc clean for engine, cards and types (the adapter reports only missing modules of the unbuilt agnostic-simulator packages), vp lint and fmt clean on the 46 changed files. Fuzz: 200 of 200 two-player games equal to 5b6497aa5, no stale registry in 60 games with LORCANA_STATIC_REGISTRY_VERIFY=1, 3- and 4-seat Pod gates pass (40 games each). Reviews: independent verifier (sonnet) on the batch, 5 findings, 5 acted on; the changes made after it had only self-review and the automated commit security review. (2026-12-23)

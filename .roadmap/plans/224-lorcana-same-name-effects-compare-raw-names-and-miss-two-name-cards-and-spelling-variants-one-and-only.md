@@ -31,3 +31,7 @@ created: 2026-12-23
 - [ ] Step 2: Add one cardsShareName helper, use it in all six places, and test each affected card.
 - [ ] Step 3: Look for an official ruling on whether "Vaiana" (P2-026) counts as "Moana" for name effects and the 4-copy limit, and record the answer as a ruling; without one, change nothing and ship (.roadmap/notes/2026-12-04-bug23-moana-vaiana-not-a-bug.md)
 - [ ] Step 4: Run the engine, card and adapter suites, types and lint on fivem; no new failures
+
+## ⚖️ Rulings
+
+- **Ruling (2026-12-23, agent):** 2026-12-23: no official source found on whether "Vaiana" (P2-026) counts as "Moana" for name effects or the 4-copy limit (two web searches over the Comprehensive Rules, tournament rules and set release notes; none mentions Vaiana). Per the plan, nothing changes: the engine keeps two different names. Ravensburger card data shares deck_building_id "moana-vaiana", which hints at one card for deck building but is not a ruling.

@@ -37,8 +37,8 @@
 
 ### [x] v0.8.1 — 100% · 1 item · shipped 2026-12-22 ([history](CHANGELOG.internal.md))
 
-### [ ] v0.8.2 — 0%
-- [ ] **#221 Lorcana: moves use stale static bonuses after a lore or this-turn change (Isabela Madrigal - Golden Child quests for 4 instead of 1)** `bug` — 0% ([plan](.roadmap/plans/221-lorcana-moves-use-stale-static-bonuses-after-a-lore-or-this-turn-change-isabela-madrigal-golden-child-quests-for-4.md))
+### [ ] v0.8.2 — 12%
+- [x] **#221 Lorcana: moves use stale static bonuses after a lore or this-turn change (Isabela Madrigal - Golden Child quests for 4 instead of 1)** `bug` — 100% ([plan](.roadmap/plans/221-lorcana-moves-use-stale-static-bonuses-after-a-lore-or-this-turn-change-isabela-madrigal-golden-child-quests-for-4.md))
 - [ ] **#222 Lorcana: a random discard from the opponent's hand can be undone after the card is seen** `bug` — 0% ([plan](.roadmap/plans/222-lorcana-a-random-discard-from-the-opponent-s-hand-can-be-undone-after-the-card-is-seen.md))
 - [ ] **#223 Lorcana: a look-and-play effect resolves a card its player is not allowed to play (Pete - Games Referee against Robin Hood - Sharpshooter)** `bug` — 0% ([plan](.roadmap/plans/223-lorcana-a-look-and-play-effect-resolves-a-card-its-player-is-not-allowed-to-play-pete-games-referee-against-robin-hood.md))
 - [ ] **#224 Lorcana: "same name" effects compare raw names and miss two-name cards and spelling variants (One and Only)** `bug` — 0% ([plan](.roadmap/plans/224-lorcana-same-name-effects-compare-raw-names-and-miss-two-name-cards-and-spelling-variants-one-and-only.md))
@@ -70,6 +70,7 @@
 - [ ] **#248 Lorcana: Sing Together is offered while its player can't play actions** `bug` — 0% ([plan](.roadmap/plans/248-lorcana-sing-together-is-offered-while-its-player-can-t-play-actions.md))
 - [ ] **#249 Lorcana: review the engine parts the 2026-12-22 adversarial review did not cover** `chore` — 0% ([plan](.roadmap/plans/249-lorcana-review-the-engine-parts-the-2026-12-22-adversarial-review-did-not-cover.md))
 - [ ] **#252 Coconut: add the missing cases to six thin card tests** `chore` — 0% ([plan](.roadmap/plans/252-coconut-add-the-missing-cases-to-six-thin-card-tests.md))
+- [ ] **#253 Lorcana: a filtered player view still carries the match seed and draw count** `bug` — 0% ([plan](.roadmap/plans/253-lorcana-a-filtered-player-view-still-carries-the-match-seed-and-draw-count.md))
 
 ### [ ] v0.9.0 — 0%
 - [ ] **#251 Bot: quest with Support first when it makes a strength-based removal lethal** `feature` — 0% ([plan](.roadmap/plans/251-bot-quest-with-support-first-when-it-makes-a-strength-based-removal-lethal.md))
