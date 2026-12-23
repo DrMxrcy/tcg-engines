@@ -11,7 +11,7 @@ import type {
   MaterializedStaticEffect,
   StaticEffectRegistry,
 } from "../../rules/static-effect-registry";
-import { cardHasName, hasKeyword } from "../../card-utils";
+import { cardHasName, hasKeyword, hasSameName } from "../../card-utils";
 import { normalizeTargetDescriptor, resolveCandidateTargets } from "../../targeting/runtime";
 import { compareOperator } from "../../rules/operator-utils";
 import type {
@@ -130,8 +130,7 @@ function matchesCardSelectionFilter(args: {
       return false;
     }
 
-    const sourceDefinition = getDefinitionByInstanceId?.(sourceId);
-    if (!sourceDefinition?.name || definition.name !== sourceDefinition.name) {
+    if (!hasSameName(definition, getDefinitionByInstanceId?.(sourceId))) {
       return false;
     }
   }

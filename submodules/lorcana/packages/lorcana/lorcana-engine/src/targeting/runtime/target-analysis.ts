@@ -10,7 +10,7 @@ import type {
 import type { MoveEnumerationContext, MoveValidationContext } from "#core";
 import type { LorcanaG } from "../../types";
 import type { DynamicAmountEventSnapshot } from "../../types/domain-events";
-import { hasKeyword, isSong } from "../../card-utils";
+import { cardHasName, hasKeyword, hasSameName, haveCommonName, isSong } from "../../card-utils";
 import {
   normalizeTargetDescriptor,
   resolveCandidateTargets,
@@ -1403,7 +1403,10 @@ function resolveActionDiscardTargetCandidates(
         ) {
           return false;
         }
-        if (targetDescriptor.cardName && definition?.name !== targetDescriptor.cardName) {
+        if (
+          targetDescriptor.cardName &&
+          !(definition && cardHasName(definition, targetDescriptor.cardName))
+        ) {
           return false;
         }
         if (
@@ -1592,18 +1595,22 @@ function matchesPlayCardSelectionCriteria(
     return false;
   }
 
-  if (typeof filter.name === "string" && definition.name !== filter.name) {
+  const cardDefinition = definition as LorcanaCardDefinition;
+  if (typeof filter.name === "string" && !cardHasName(cardDefinition, filter.name)) {
     return false;
   }
 
   if (filter.sameNameAsSource === true) {
-    if (!sourceDefinition?.name || definition.name !== sourceDefinition.name) {
+    if (!hasSameName(cardDefinition, sourceDefinition as LorcanaCardDefinition | undefined)) {
       return false;
     }
   }
 
   if (filter.sameNameAsChosenCard === true) {
-    if (chosenDefinition?.name && definition.name !== chosenDefinition.name) {
+    if (
+      chosenDefinition?.name &&
+      !hasSameName(cardDefinition, chosenDefinition as LorcanaCardDefinition)
+    ) {
       return false;
     }
   }
@@ -2240,8 +2247,7 @@ export function validateAndNormalizeTargetSelection(
     // members must share a name.
     const selectedInGroup = cardIds.filter((id) => candidates.includes(id));
     if (selectedInGroup.length <= 1) continue;
-    const names = selectedInGroup.map((id) => getCardDefinition(context.ctx, id)?.name);
-    if (names.some((name) => !name || name !== names[0])) {
+    if (!haveCommonName(selectedInGroup.map((id) => getCardDefinition(context.ctx, id)))) {
       return {
         valid: false,
         error: "Chosen cards must share the same name",

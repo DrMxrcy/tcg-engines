@@ -7,6 +7,7 @@ import type {
   VariableAmount,
   VariableAmountOperand,
 } from "@tcg/lorcana-types";
+import { cardHasName } from "../../../card-utils";
 import type { DynamicAmountEventSnapshot } from "../../../types/domain-events";
 import type { CardPlayedPayload } from "../../../types";
 import type { PlayCardExecutionContext } from "../../resolution/action-effects/types";
@@ -922,10 +923,8 @@ function evaluateAggregate(
               (cardId) => !(amount.excludeSelf && context.sourceId && cardId === context.sourceId),
             )
             .filter((cardId) => {
-              const definition = context.ctx.cards.getDefinition(cardId) as
-                | { cardType?: string; name?: unknown }
-                | undefined;
-              return definition?.cardType === "character" && definition?.name === amount.name;
+              const definition = context.ctx.cards.getDefinition(cardId);
+              return definition?.cardType === "character" && cardHasName(definition, amount.name);
             }).length,
         amount.controller,
       );

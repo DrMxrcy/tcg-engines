@@ -3,8 +3,10 @@ import type {
   CardFilter,
   CardSelectionFilter,
   ComparisonOperator,
+  LorcanaCardDefinition,
   ReturnFromDiscardEffect,
 } from "@tcg/lorcana-types";
+import { cardHasName } from "../../../card-utils";
 import type { CardPlayedPayload } from "../../../types/index";
 import type { ActionResolutionInput, PlayCardExecutionContext } from "./types";
 import { recordDiscardExitThisTurn } from "../../state/turn-metrics";
@@ -361,7 +363,7 @@ function matchesReturnFilter(
     }
   }
 
-  if (cardName && cardDefinition.name !== cardName) {
+  if (cardName && !cardHasName(cardDefinition as LorcanaCardDefinition, cardName)) {
     return false;
   }
 

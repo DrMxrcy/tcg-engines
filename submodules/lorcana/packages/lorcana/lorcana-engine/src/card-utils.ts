@@ -416,11 +416,25 @@ export function getMoveCost(card: LorcanaCardDefinition): number | null {
 }
 
 /**
- * Check if two cards have the same name (ignoring version)
- * Used for Shift targeting
+ * True when one name is a name of every given card, ignoring version, case and accents.
+ * A two-name card has the same name as a card with either of its names (CR 5.2.6.1).
  */
-export function hasSameName(card1: LorcanaCardDefinition, card2: LorcanaCardDefinition): boolean {
-  return card1.name === card2.name;
+export function haveCommonName(cards: readonly (LorcanaCardDefinition | undefined)[]): boolean {
+  const [first, ...others] = cards;
+  if (!first?.name) {
+    return false;
+  }
+  return getCardNameVariants(first).some((name) =>
+    others.every((card) => Boolean(card?.name) && cardHasName(card!, name)),
+  );
+}
+
+/** "The same name" on two cards: see {@link haveCommonName}. */
+export function hasSameName(
+  card1: LorcanaCardDefinition | undefined,
+  card2: LorcanaCardDefinition | undefined,
+): boolean {
+  return haveCommonName([card1, card2]);
 }
 
 export function normalizeCardName(name: string): string {
