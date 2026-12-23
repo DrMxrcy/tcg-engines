@@ -3,7 +3,7 @@
 
 import type { CardInstanceId, PlayerId, RuntimeValidationResult } from "#core";
 import type { CardFilter, LorcanaCard } from "@tcg/lorcana-types";
-import { getMoveCost, isCharacter, isLocation } from "../../../card-utils";
+import { cardHasName, getMoveCost, isCharacter, isLocation } from "../../../card-utils";
 import {
   createLorcanaLogProjection,
   type Classification,
@@ -124,7 +124,7 @@ function matchesMoveCostReductionFilters(
     }
 
     if (filter.type === "name" && "equals" in filter) {
-      if (characterDefinition?.name !== filter.equals) {
+      if (!characterDefinition || !cardHasName(characterDefinition, filter.equals)) {
         return false;
       }
       continue;
@@ -213,7 +213,10 @@ function getMoveCostPayment(
         continue;
       }
 
-      if (effect.filter?.name && characterDefinition?.name !== effect.filter.name) {
+      if (
+        effect.filter?.name &&
+        !(characterDefinition && cardHasName(characterDefinition, effect.filter.name))
+      ) {
         continue;
       }
 

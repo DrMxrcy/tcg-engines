@@ -54,7 +54,7 @@ import {
   getCurrentSelectionInput,
 } from "./selection-state";
 import type { SlottedTargetKind } from "../../../targeting/slotted-targets";
-import { hasBodyguard, hasMayEnterPlayExertedOption } from "../../../card-utils";
+import { hasBodyguard, hasMayEnterPlayExertedOption, hasSameName } from "../../../card-utils";
 import { getShiftRules, resolveShiftTargetCandidates } from "../../rules/play-card-rules";
 import { isLockedInkwellCard } from "../../state/locked-inkwell";
 import {
@@ -1638,10 +1638,10 @@ function getEligibleZoneCardsForPlayCardEffect(
         const chosenCardId = args.resolutionInput.eventSnapshot?.chosenCardId as
           | CardInstanceId
           | undefined;
-        const chosenName = chosenCardId
-          ? (args.ctx.cards.getDefinition(chosenCardId) as { name?: string } | undefined)?.name
+        const chosenDefinition = chosenCardId
+          ? args.ctx.cards.getDefinition(chosenCardId)
           : undefined;
-        if (!chosenName || definition.name !== chosenName) {
+        if (!hasSameName(definition as LorcanaCardDefinition, chosenDefinition)) {
           return false;
         }
       }

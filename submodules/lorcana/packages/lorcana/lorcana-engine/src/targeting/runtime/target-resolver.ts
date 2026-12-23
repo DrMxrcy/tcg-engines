@@ -15,7 +15,7 @@ import type {
 import { normalizeLorcanaTarget } from "@tcg/lorcana-types/targeting";
 import type { CardPlayedPayload, LorcanaG } from "../../types";
 import type { DynamicAmountEventSnapshot } from "../../types/domain-events";
-import { cardHasName, hasKeyword, isSong } from "../../card-utils";
+import { cardHasName, hasKeyword, hasSameName, isSong } from "../../card-utils";
 import { compareOperator } from "../../rules/operator-utils";
 import {
   createProjectionState,
@@ -603,21 +603,13 @@ export function passesFilter(
 
   if (filter.sameNameAsSource === true) {
     const sourceDefinition = sourceCardId ? getCardDefinition(ctx, sourceCardId) : undefined;
-    if (
-      !sourceDefinition?.name ||
-      !cardDefinition ||
-      cardDefinition.name !== sourceDefinition.name
-    ) {
+    if (!hasSameName(cardDefinition, sourceDefinition)) {
       return false;
     }
   }
 
   if (filter.sameNameAsChosenCard === true) {
-    if (
-      !chosenDefinition?.name ||
-      !cardDefinition ||
-      cardDefinition.name !== chosenDefinition.name
-    ) {
+    if (!hasSameName(cardDefinition, chosenDefinition)) {
       return false;
     }
   }

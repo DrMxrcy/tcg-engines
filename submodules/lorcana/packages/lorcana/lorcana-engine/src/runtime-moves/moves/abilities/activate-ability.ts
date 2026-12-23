@@ -2,7 +2,7 @@ import {
   getRevealCardCostCandidateGroups,
   getRevealedSameNameCard,
 } from "./reveal-card-cost-candidates";
-import { getCardNameVariants } from "../../../card-utils";
+import { cardHasName, getCardNameVariants } from "../../../card-utils";
 import type { CardInstanceId, PlayerId, RuntimeValidationResult } from "#core";
 import type {
   ActivatedAbilityDefinition,
@@ -499,7 +499,7 @@ function matchesDiscardCostRequirements(
   }
 
   const requiredName = getDiscardCardNameRequirement(ability);
-  if (requiredName && definition.name !== requiredName) {
+  if (requiredName && !cardHasName(definition, requiredName)) {
     return false;
   }
 

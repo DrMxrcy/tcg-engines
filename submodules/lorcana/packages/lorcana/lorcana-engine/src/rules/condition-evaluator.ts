@@ -191,7 +191,12 @@ function unsupportedCondition(type: unknown): false {
 // that every entry has a dedicated test file.
 import type { LorcanaG, CardPlayedPayload, LorcanaMatchState } from "../types";
 import type { ActionResolutionInput } from "../runtime-moves/resolution/action-effects/types";
-import { cardHasName, countCardsWithDifferentNames, getCardNameVariants } from "../card-utils";
+import {
+  cardHasName,
+  countCardsWithDifferentNames,
+  getCardNameVariants,
+  hasSameName,
+} from "../card-utils";
 import {
   getEffectiveLore,
   getEffectiveStrength,
@@ -696,7 +701,7 @@ function evaluateTurnMetricCondition(
         if (hasDefinitionFilter && !definition) {
           return count;
         }
-        if (targetName && definition?.name !== targetName) {
+        if (targetName && definition && !cardHasName(definition, targetName)) {
           return count;
         }
         if (
@@ -1444,13 +1449,8 @@ export function evaluateCondition(
       const excludeSelf = (condition as { excludeSelf?: boolean }).excludeSelf === true;
       const requireAbsent = (condition as { requireAbsent?: boolean }).requireAbsent === true;
 
-      const playedDef = ctx.cardPlayed
-        ? (ctx.cards.getDefinition(ctx.cardPlayed.cardId) as
-            | { name?: string; cardType?: string }
-            | undefined)
-        : undefined;
-      const playedName = playedDef?.name;
-      if (!ctx.cardPlayed || !playedName) return false;
+      const playedDef = ctx.cardPlayed ? ctx.cards.getDefinition(ctx.cardPlayed.cardId) : undefined;
+      if (!ctx.cardPlayed || !playedDef?.name) return false;
 
       let matches = false;
       for (const cardId of ctx.framework.zones.getCards({
@@ -1458,14 +1458,12 @@ export function evaluateCondition(
         playerId: ctx.cardPlayed.playerId as PlayerId,
       })) {
         if (excludeSelf && cardId === (ctx.cardPlayed.cardId as unknown)) continue;
-        const def = ctx.cards.getDefinition(cardId as CardInstanceId) as
-          | { name?: string; cardType?: string }
-          | undefined;
+        const def = ctx.cards.getDefinition(cardId as CardInstanceId);
         if (!def) continue;
         if (cardTypes && cardTypes.length > 0 && !cardTypes.includes(def.cardType as never)) {
           continue;
         }
-        if (def.name === playedName) {
+        if (hasSameName(def, playedDef)) {
           matches = true;
           break;
         }
@@ -1490,19 +1488,10 @@ export function evaluateCondition(
         selectedTargets[0] ??
         ctx.sourceCardId;
 
-      const revealedName = revealedCardId
-        ? ctx.cards.getDefinition(revealedCardId)?.name
-        : undefined;
-      const chosenName = chosenCardId ? ctx.cards.getDefinition(chosenCardId)?.name : undefined;
-
       return (
-        typeof revealedName === "string" &&
-        revealedName.length > 0 &&
-        typeof chosenName === "string" &&
-        chosenName.length > 0 &&
         revealedCardId !== undefined &&
         chosenCardId !== undefined &&
-        cardHasName(ctx.cards.getDefinition(revealedCardId)!, chosenName)
+        hasSameName(ctx.cards.getDefinition(revealedCardId), ctx.cards.getDefinition(chosenCardId))
       );
     }
 

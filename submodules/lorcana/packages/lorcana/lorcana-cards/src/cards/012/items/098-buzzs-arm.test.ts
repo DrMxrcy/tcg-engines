@@ -89,6 +89,25 @@ describe("Buzz's Arm", () => {
       expect(testEngine.asPlayerOne().getCardZone(buzzsArm)).toBe("play");
     });
 
+    it("allows it after a two-name card with the name Buzz Lightyear was banished (CR 5.2.6.1)", () => {
+      const woodyAndBuzz = createMockCharacter({
+        id: "buzzs-arm-woody-and-buzz",
+        name: "Woody & Buzz Lightyear",
+        cost: 2,
+        strength: 1,
+        willpower: 1,
+      });
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        { hand: [buzzsArm], inkwell: 0, play: [heavyAttacker] },
+        { play: [{ card: woodyAndBuzz, exerted: true }] },
+      );
+
+      expect(
+        testEngine.asPlayerOne().challenge(heavyAttacker, woodyAndBuzz),
+      ).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerOne().canPlayCard(buzzsArm)).toBe(true);
+    });
+
     it("release notes ruling: Buzz's Arm cannot be played during the opponent's turn, even if a Buzz Lightyear was banished that turn", () => {
       // Q&A: Missing Piece doesn't change WHEN the item can be played, only
       // that it can be played for free. Normal "play only on your turn"

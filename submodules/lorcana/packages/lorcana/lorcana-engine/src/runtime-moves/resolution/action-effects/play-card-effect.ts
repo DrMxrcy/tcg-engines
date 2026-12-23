@@ -1,3 +1,4 @@
+import { cardHasName, hasSameName } from "../../../card-utils";
 import { isCardPlayRestricted } from "../../rules/play-restrictions";
 import { createLorcanaLogProjection } from "../../../types";
 import { projectLorcanaCardDerived } from "../../../projection/card-derived";
@@ -402,15 +403,13 @@ function matchesPlayCardFilter(
     }
   }
 
-  if (typeof filter.name === "string" && definition.name !== filter.name) {
+  const cardDefinition = definition as LorcanaCardDefinition;
+  if (typeof filter.name === "string" && !cardHasName(cardDefinition, filter.name)) {
     return false;
   }
 
   if (filter.sameNameAsSource === true) {
-    const sourceDefinition = ctx.cards.getDefinition(cardPlayed.cardId) as
-      | CardDefinitionLike
-      | undefined;
-    if (!sourceDefinition?.name || definition.name !== sourceDefinition.name) {
+    if (!hasSameName(cardDefinition, ctx.cards.getDefinition(cardPlayed.cardId))) {
       return false;
     }
   }
@@ -420,10 +419,7 @@ function matchesPlayCardFilter(
     if (!chosenCardId) {
       return false;
     }
-    const chosenDefinition = ctx.cards.getDefinition(chosenCardId) as
-      | CardDefinitionLike
-      | undefined;
-    if (!chosenDefinition?.name || definition.name !== chosenDefinition.name) {
+    if (!hasSameName(cardDefinition, ctx.cards.getDefinition(chosenCardId))) {
       return false;
     }
   }

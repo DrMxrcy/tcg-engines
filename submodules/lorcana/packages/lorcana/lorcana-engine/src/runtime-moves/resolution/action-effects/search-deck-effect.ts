@@ -1,6 +1,7 @@
 import { markLastEffectPerformed } from "./event-snapshot-utils";
 import type { CardInstanceId } from "#core";
-import type { SearchDeckEffect } from "@tcg/lorcana-types";
+import type { LorcanaCardDefinition, SearchDeckEffect } from "@tcg/lorcana-types";
+import { cardHasName } from "../../../card-utils";
 import type { CardPlayedPayload } from "../../../types";
 import { compareOperator } from "../../../rules/operator-utils";
 import type { ActionResolutionInput, PlayCardExecutionContext } from "./types";
@@ -32,7 +33,7 @@ function matchesComposableFilter(
     case "has-classification":
       return (definition.classifications ?? []).includes(filter.classification);
     case "has-name":
-      return definition.name === filter.name;
+      return cardHasName(definition as LorcanaCardDefinition, filter.name);
     case "cost-comparison": {
       const cost = definition.cost;
       const value = filter.value;
@@ -79,7 +80,7 @@ export function matchesSearchFilter(
     }
   }
 
-  if (effect.cardName && definition.name !== effect.cardName) {
+  if (effect.cardName && !cardHasName(definition as LorcanaCardDefinition, effect.cardName)) {
     return false;
   }
 
