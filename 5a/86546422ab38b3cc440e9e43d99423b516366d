@@ -1,0 +1,29 @@
+.roadmap/config.json
+  s_47ead67c788302::t_21313df0c955e4 2242
+.roadmap/plans/224-lorcana-same-name-effects-compare-raw-names-and-miss-two-name-cards-and-spelling-variants-one-and-only.md
+  s_47ead67c788302::t_47ecbf73be5aaf 36-37
+  s_47ead67c788302::t_ea295841093069 6,38-39
+  s_47ead67c788302::t_21313df0c955e4 32-33
+  s_47ead67c788302::t_2938af35459a61 26
+  s_47ead67c788302::t_1af5a78fb6f1eb 28,34-35
+ROADMAP.md
+  s_47ead67c788302::t_ea295841093069 40,44
+CHANGELOG.internal.md
+  s_47ead67c788302::t_ea295841093069 50
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5a86546422ab38b3cc440e9e43d99423b516366d",
+  "prompts": {},
+  "sessions": {
+    "s_47ead67c788302": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fae262b9-6281-4992-af9c-97694601f6e4",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
