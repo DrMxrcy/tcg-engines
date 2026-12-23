@@ -1,0 +1,22 @@
+.roadmap/config.json
+  h_d6b80c4f15405d 2242,2255-2256
+.roadmap/plans/228-lorcana-cards-put-on-the-bottom-of-the-deck-in-a-random-order-use-math-random-so-replay-and-crash-recovery-can-differ.md
+  h_d6b80c4f15405d 6,25,27,31-36
+CHANGELOG.internal.md
+  h_d6b80c4f15405d 44,54
+CHANGELOG.md
+  h_d6b80c4f15405d 15
+ROADMAP.md
+  h_d6b80c4f15405d 40
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "448a195b82c7a84ed4ef5ee61a813d1ab4467ea1",
+  "prompts": {},
+  "humans": {
+    "h_d6b80c4f15405d": {
+      "author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
