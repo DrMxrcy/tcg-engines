@@ -3,7 +3,7 @@ id: 226
 title: Lorcana: Shift discard and exert-items costs accept the same card twice, and Shift accepts itself as payment
 type: bug
 version: 0.8.2
-status: planned
+status: done
 created: 2026-12-23
 ---
 
@@ -23,10 +23,15 @@ created: 2026-12-23
 
 ## ✅ Acceptance
 - **Passes when:** the repro steps above no longer reproduce the symptom
+  > accepted: 2026-12-23 shift-discard-cost-distinct-cards.test.ts and 154-scrooge-mcduck-resourceful-miser-distinct-items.test.ts: repeated cards and self payment are refused
 - **Passes when:** the regression test fails on the old code and passes on the fix
+  > accepted: 2026-12-23 at 5b6497aa5 3 Shift tests, 2 Scrooge tests and the Maleficent & Diablo test fail; at f97baf0cf they pass
 - **Fails if:** a legal payment is refused.
 
 ## 🛠️ Checklist
-- [ ] Step 1: Add the saved repro test and see it fail
-- [ ] Step 2: Check count, uniqueness and self in both validators; drop the played card from the candidates.
-- [ ] Step 3: Run the engine, card and adapter suites, types and lint on fivem; no new failures
+- [x] Step 1: Add the saved repro test and see it fail
+  > evidence: Saved repro tests added; fail at 5b6497aa5 (2026-12-23)
+- [x] Step 2: Check count, uniqueness and self in both validators; drop the played card from the candidates.
+  > evidence: f97baf0cf: count, uniqueness and self checks; the played card is not offered as payment. The available-moves test expected the Shift card among its own payments and was corrected. Beyond the plan, from the commit security review: ids nested in lists count as the same card, and a card played from the discard cannot pay its own deck-bottom Shift (Maleficent & Diablo with The Horned King - Merciless Master) (2026-12-23)
+- [x] Step 3: Run the engine, card and adapter suites, types and lint on fivem; no new failures
+  > evidence: fivem at 96f4c1640: engine 1879 pass / 1 fail, cards 12041 pass / 7 fail, server adapter 52 pass / 0 fail; the failure names equal those of 5b6497aa5 (admission test, 7x generate-legacy-card-map). tsc clean for engine, cards and types (the adapter reports only missing modules of the unbuilt agnostic-simulator packages), vp lint and fmt clean on the 46 changed files. Fuzz: 200 of 200 two-player games equal to 5b6497aa5, no stale registry in 60 games with LORCANA_STATIC_REGISTRY_VERIFY=1, 3- and 4-seat Pod gates pass (40 games each). Reviews: independent verifier (sonnet) on the batch, 5 findings, 5 acted on; the changes made after it had only self-review and the automated commit security review. (2026-12-23)
