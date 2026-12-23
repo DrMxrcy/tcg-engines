@@ -18,7 +18,10 @@ import {
   emitTriggeredLorcanaEvent,
   flushTriggeredEventsToBag,
 } from "../../effects/triggered-abilities";
-import { recordCardPutIntoInkwellThisTurn } from "../../state/turn-metrics";
+import {
+  recordCardPutIntoInkwellThisTurn,
+  recordDiscardExitThisTurn,
+} from "../../state/turn-metrics";
 
 function buildTurnActionInkState(ctx: {
   G: {
@@ -123,6 +126,22 @@ export const putCardIntoInkwell: LorcanaMoveDefinition<"putCardIntoInkwell"> = {
 
     G.turnMetadata.inkedThisTurn.push(cardId as CardInstanceId);
     recordCardPutIntoInkwellThisTurn(ctx, cardId as CardInstanceId);
+
+    if (sourceZone === "discard") {
+      recordDiscardExitThisTurn(ctx);
+      emitTriggeredLorcanaEvent(
+        ctx,
+        "cardLeftDiscard",
+        { cardId, ownerId, toZone: "inkwell" },
+        {
+          event: "leave-discard",
+          playerId: ownerId,
+          subjectCardId: cardId,
+          fromZone: "discard",
+          toZone: "inkwell",
+        },
+      );
+    }
 
     emitTriggeredLorcanaEvent(
       ctx,
