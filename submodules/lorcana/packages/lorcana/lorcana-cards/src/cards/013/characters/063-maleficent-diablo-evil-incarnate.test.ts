@@ -6,6 +6,7 @@ import {
 } from "@tcg/lorcana-engine/testing";
 import { maleficentExultantSpellcaster } from "./039-maleficent-exultant-spellcaster";
 import { maleficentDiabloEvilIncarnate } from "./063-maleficent-diablo-evil-incarnate";
+import { theHornedKingMercilessMaster } from "./022-the-horned-king-merciless-master";
 import { diabloProtectingHisMistress } from "./193-diablo-protecting-his-mistress";
 
 const discardCharacters = Array.from({ length: 5 }, (_, index) =>
@@ -83,6 +84,42 @@ describe("Maleficent & Diablo - Evil Incarnate", () => {
 
     expect(player.getCardZone(maleficentDiabloEvilIncarnate)).toBe("play");
     expect(testEngine.getCardsUnder(maleficentDiabloEvilIncarnate)).toEqual([shiftTarget]);
+  });
+
+  it("cannot be one of the 5 character cards when it is played from the discard", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      play: [maleficentExultantSpellcaster, { card: theHornedKingMercilessMaster, exerted: true }],
+      discard: [maleficentDiabloEvilIncarnate, ...discardCharacters.slice(0, 4)],
+      inkwell: 0,
+    });
+    const player = testEngine.asPlayerOne();
+    const inDiscard = (card: (typeof discardCharacters)[number]) =>
+      testEngine.findCardInstanceId(card, "discard", PLAYER_ONE);
+    const cardId = testEngine.findCardInstanceId(
+      maleficentDiabloEvilIncarnate,
+      "discard",
+      PLAYER_ONE,
+    );
+    const shiftTarget = testEngine.findCardInstanceId(
+      maleficentExultantSpellcaster,
+      "play",
+      PLAYER_ONE,
+    );
+
+    expect(
+      player.getAvailableMoves().find((move) => move.moveId === "shiftCard")?.selectableCardIds ??
+        [],
+    ).not.toContain(cardId);
+    const result = player.playCard(cardId, {
+      cost: {
+        cost: "shift",
+        shiftTarget,
+        deckBottomTargets: [cardId, ...discardCharacters.slice(0, 4).map(inDiscard)],
+      },
+    });
+    expect(result.success).toBe(false);
+    expect(result).toMatchObject({ errorCode: "DECK_BOTTOM_SHIFT_TARGET_SELF" });
+    expect(player.getCardZone(cardId)).toBe("discard");
   });
 
   it("puts 5 character cards from discard on the bottom of the deck to shift for free", () => {

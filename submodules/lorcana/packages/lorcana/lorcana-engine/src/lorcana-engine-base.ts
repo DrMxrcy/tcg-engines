@@ -741,14 +741,18 @@ export abstract class LorcanaEngineBase {
   private getSelectableCostsForShift(
     playerId: string,
     cardDef: LorcanaCard,
+    shiftCardId: CardInstanceId,
   ): MoveOptionSelectableCost[] {
     const shiftRules = getShiftRules(cardDef);
     if (shiftRules?.discardCost) {
       const handCards = this.getPlayerZoneCardIdsForMoveOptions(playerId, "hand");
-      const candidateCardIds = handCards.filter((cardId) =>
-        this.matchesDiscardSelectableCostRequirements(this.getCardDefinitionByInstanceId(cardId), {
-          discardCardType: shiftRules.discardCost?.discardCardType,
-        }),
+      const candidateCardIds = handCards.filter(
+        (cardId) =>
+          cardId !== shiftCardId &&
+          this.matchesDiscardSelectableCostRequirements(
+            this.getCardDefinitionByInstanceId(cardId),
+            { discardCardType: shiftRules.discardCost?.discardCardType },
+          ),
       );
 
       return [
@@ -776,7 +780,9 @@ export abstract class LorcanaEngineBase {
 
     const discardCards = this.getPlayerZoneCardIdsForMoveOptions(playerId, "discard");
     const candidateCardIds = discardCards.filter(
-      (cardId) => this.getCardDefinitionByInstanceId(cardId)?.cardType === "character",
+      (cardId) =>
+        cardId !== shiftCardId &&
+        this.getCardDefinitionByInstanceId(cardId)?.cardType === "character",
     );
 
     return [
@@ -3233,8 +3239,8 @@ export abstract class LorcanaEngineBase {
     // Discard-cost shift (e.g. Diablo - Devoted Herald): check the discard
     // pool before the ink portion, because "no action card in hand" is more
     // actionable than "no ink" for these cards.
+    const selectableCosts = this.getSelectableCostsForShift(playerId, cardDef, playableCardId);
     if (shiftRules.discardCost) {
-      const selectableCosts = this.getSelectableCostsForShift(playerId, cardDef);
       if (!this.hasSufficientSelectableCosts(selectableCosts)) {
         return {
           code: "SHIFT_NO_DISCARD_AVAILABLE",
@@ -3246,9 +3252,7 @@ export abstract class LorcanaEngineBase {
       }
     }
 
-    const deckBottomShiftCosts = this.getSelectableCostsForShift(playerId, cardDef).filter(
-      (cost) => cost.kind === "putOnDeckBottom",
-    );
+    const deckBottomShiftCosts = selectableCosts.filter((cost) => cost.kind === "putOnDeckBottom");
     if (
       deckBottomShiftCosts.length > 0 &&
       this.hasSufficientSelectableCosts(deckBottomShiftCosts) &&
@@ -3362,6 +3366,8 @@ export abstract class LorcanaEngineBase {
       case "CARD_NOT_FOUND":
         return { code: "NOT_IN_HAND" };
       case "SHIFT_DISCARD_REQUIRED":
+      case "SHIFT_DISCARD_DUPLICATE":
+      case "SHIFT_DISCARD_SELF":
       case "SHIFT_DISCARD_NOT_IN_HAND":
       case "SHIFT_DISCARD_WRONG_TYPE":
         // These come from validateMove when an explicit shift cost was passed
@@ -5043,7 +5049,7 @@ export abstract class LorcanaEngineBase {
             return addGrantedShiftCard(id);
           }
 
-          const selectableCosts = this.getSelectableCostsForShift(clientPlayerId, card);
+          const selectableCosts = this.getSelectableCostsForShift(clientPlayerId, card, id);
           const availableSelectableCosts = this.hasSufficientSelectableCosts(selectableCosts)
             ? selectableCosts
             : [];
@@ -5556,6 +5562,7 @@ export abstract class LorcanaEngineBase {
         const selectableCosts = this.getSelectableCostsForShift(
           clientPlayerId,
           definition as LorcanaCard,
+          cardId,
         );
         const availableSelectableCosts = this.hasSufficientSelectableCosts(selectableCosts)
           ? selectableCosts

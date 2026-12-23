@@ -400,6 +400,7 @@ const PUT_FIVE_CHARACTERS_ON_DECK_BOTTOM_SHIFT_COUNT = 5;
 function hasEnoughCharactersInDiscardForDeckBottomShiftCost(
   ctx: PlayCardExecutionContext | MoveEnumerationContext,
   playerId: PlayerId,
+  shiftCardId: CardInstanceId,
 ): boolean {
   const discardCards = ctx.framework.zones.getCards({
     zone: "discard",
@@ -409,7 +410,8 @@ function hasEnoughCharactersInDiscardForDeckBottomShiftCost(
   let characterCount = 0;
   for (const discardCardId of discardCards) {
     const discardCardDef = ctx.cards.get(discardCardId)?.definition as LorcanaCard | undefined;
-    if (discardCardDef?.cardType !== "character") {
+    // A card played from the discard can't be put on the deck bottom to pay for itself.
+    if (discardCardId === shiftCardId || discardCardDef?.cardType !== "character") {
       continue;
     }
 
@@ -426,6 +428,7 @@ function validateDeckBottomShiftCostTargets(
   ctx: PlayCardExecutionContext | MoveValidationContext<MoveInput>,
   cardDef: LorcanaCard,
   deckBottomTargets: readonly CardInstanceId[] | undefined,
+  shiftCardId: CardInstanceId,
   currentPlayer: PlayerId,
   isPreflight: boolean,
 ): RuntimeValidationResult {
@@ -439,7 +442,7 @@ function validateDeckBottomShiftCostTargets(
   }
 
   if (isPreflight && !deckBottomTargets) {
-    return hasEnoughCharactersInDiscardForDeckBottomShiftCost(ctx, currentPlayer)
+    return hasEnoughCharactersInDiscardForDeckBottomShiftCost(ctx, currentPlayer, shiftCardId)
       ? { valid: true }
       : {
           valid: false,
@@ -459,11 +462,18 @@ function validateDeckBottomShiftCostTargets(
     };
   }
 
-  if (new Set(deckBottomTargets).size !== deckBottomTargets.length) {
+  if (countDistinctCardIds(deckBottomTargets) !== deckBottomTargets.length) {
     return {
       valid: false,
       error: "Deck-bottom shift cost requires 5 different character cards",
       errorCode: "DUPLICATE_DECK_BOTTOM_SHIFT_TARGET",
+    };
+  }
+  if (deckBottomTargets.some((targetId) => String(targetId) === shiftCardId)) {
+    return {
+      valid: false,
+      error: "The card being played can't be put on the deck bottom to pay for it",
+      errorCode: "DECK_BOTTOM_SHIFT_TARGET_SELF",
     };
   }
 
@@ -696,15 +706,22 @@ function canUseShiftAbility(
   });
 }
 
+/** Counts [id] and id as the same card, as every lookup by card id does. */
+function countDistinctCardIds(cardIds: readonly unknown[]): number {
+  return new Set(cardIds.map(String)).size;
+}
+
 /**
  * Validate that the discard cards provided for a shift-discard cost are valid.
- * Checks that the right number of cards are provided, they are in the player's hand,
- * and they match the required card type.
+ * Checks that exactly the required number of different cards is provided, none of them
+ * is the card being played, they are in the player's hand, and they match the required
+ * card type.
  */
 function validateShiftDiscardCost(
   ctx: MoveValidationContext<MoveInput>,
   discardCost: ShiftDiscardCost,
   discardCards: readonly CardInstanceId[] | undefined,
+  cardId: CardInstanceId,
   playerId: PlayerId,
   isPreflight: boolean,
 ): { valid: true } | { valid: false; error: string; errorCode: string } {
@@ -712,11 +729,26 @@ function validateShiftDiscardCost(
     return { valid: true };
   }
 
-  if (!discardCards || discardCards.length < discardCost.discardCards) {
+  if (!discardCards || discardCards.length !== discardCost.discardCards) {
     return {
       valid: false,
       error: `Shift requires discarding ${discardCost.discardCards} ${discardCost.discardCardType ?? "card"}(s)`,
       errorCode: "SHIFT_DISCARD_REQUIRED",
+    };
+  }
+
+  if (new Set(discardCards).size !== discardCards.length) {
+    return {
+      valid: false,
+      error: "Each card can only be discarded once",
+      errorCode: "SHIFT_DISCARD_DUPLICATE",
+    };
+  }
+  if (discardCards.includes(cardId)) {
+    return {
+      valid: false,
+      error: "The card being played can't be discarded to pay for it",
+      errorCode: "SHIFT_DISCARD_SELF",
     };
   }
 
@@ -1527,6 +1559,7 @@ export const playCard: LorcanaMoveDefinition<"playCard"> = {
             ctx,
             shiftRules.discardCost,
             shiftDiscardCards,
+            cardId as CardInstanceId,
             currentPlayer as PlayerId,
             isPreflight,
           );
@@ -1542,6 +1575,7 @@ export const playCard: LorcanaMoveDefinition<"playCard"> = {
             ctx,
             cardDef,
             shiftDeckBottomTargets,
+            cardId as CardInstanceId,
             currentPlayer as PlayerId,
             isPreflight,
           );
@@ -1871,6 +1905,14 @@ export const playCard: LorcanaMoveDefinition<"playCard"> = {
           return fail(
             "Exert cost requires exactly 4 exertTargets",
             "INVALID_EXERT_TARGETS_COUNT",
+            cardDef,
+          );
+        }
+
+        if (countDistinctCardIds(exertTargets) !== exertTargets.length) {
+          return fail(
+            "Exert cost requires 4 different items",
+            "INVALID_EXERT_TARGETS_DUPLICATE",
             cardDef,
           );
         }
@@ -3161,7 +3203,11 @@ export const playCard: LorcanaMoveDefinition<"playCard"> = {
         shiftRules &&
         !shiftRules.unsupportedReason &&
         getPutFiveCharactersOnDeckBottomShiftAlternativeCostAbility(cardDef) &&
-        hasEnoughCharactersInDiscardForDeckBottomShiftCost(ctx, ctx.playerId as PlayerId)
+        hasEnoughCharactersInDiscardForDeckBottomShiftCost(
+          ctx,
+          ctx.playerId as PlayerId,
+          handCardId as CardInstanceId,
+        )
       ) {
         const shiftCandidates = resolveShiftTargetCandidates(
           shiftRules,
