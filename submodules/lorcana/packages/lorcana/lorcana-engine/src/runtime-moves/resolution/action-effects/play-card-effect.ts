@@ -1,3 +1,4 @@
+import { isCardPlayRestricted } from "../../rules/play-restrictions";
 import { createLorcanaLogProjection } from "../../../types";
 import { projectLorcanaCardDerived } from "../../../projection/card-derived";
 import { sweepLethalDamageInPlay } from "../../state/lethal-damage-sweep";
@@ -19,11 +20,7 @@ import { handleUnsupportedActionEffect } from "./unsupported-action-effect";
 import { matchesCardFilterArray } from "./card-filter-match-utils";
 import { isDiscardZoneKey, recordDiscardExitThisTurn } from "../../state/turn-metrics";
 import { resolveTargetPlayerIds } from "./player-target-resolver";
-import {
-  addTemporaryKeyword,
-  hasTemporaryPlayerRestriction,
-  resolveTemporaryEffectWindow,
-} from "../../effects/temporary-effects";
+import { addTemporaryKeyword, resolveTemporaryEffectWindow } from "../../effects/temporary-effects";
 import {
   emitTriggeredLorcanaEvent,
   flushTriggeredEventsToBag,
@@ -1098,35 +1095,21 @@ export function resolvePlayCardEffect(
       continue;
     }
 
-    // Respect player play restrictions when executing play-card effects.
-    // A "cant-play-actions" restriction (e.g. Pete - Games Referee) should prevent
-    // playing action cards (including songs) even via triggered or activated abilities.
-    if (cardType === "action") {
-      const currentTurn = ctx.framework.state.status.turn ?? 1;
-      if (
-        hasTemporaryPlayerRestriction(
-          ctx.G.temporaryPlayerRestrictions,
-          playerId as PlayerId,
-          currentTurn,
-          "cant-play-actions",
-        )
-      ) {
-        continue;
-      }
-    }
-
-    if (cardType === "item") {
-      const currentTurn = ctx.framework.state.status.turn ?? 1;
-      if (
-        hasTemporaryPlayerRestriction(
-          ctx.G.temporaryPlayerRestrictions,
-          playerId as PlayerId,
-          currentTurn,
-          "cant-play-items",
-        )
-      ) {
-        continue;
-      }
+    // Respect play restrictions ("opponents can't play actions") even when a triggered or
+    // activated ability plays the card.
+    if (
+      isCardPlayRestricted({
+        definition: definition as LorcanaCardDefinition,
+        playerId: playerId as PlayerId,
+        currentTurn: ctx.framework.state.status.turn ?? 1,
+        temporaryPlayerRestrictions: ctx.G.temporaryPlayerRestrictions,
+        getStaticRegistry: () => ({
+          registry: getOrBuildMoveRegistry(ctx),
+          state: { ...ctx.framework.state, G: ctx.G },
+        }),
+      })
+    ) {
+      continue;
     }
 
     const sourceZoneKey = ctx.framework.zones.getCardZone(chosenCardId);
