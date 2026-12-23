@@ -35,6 +35,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 - (pending) Lorcana: the live server keeps every past state in stateHistory, which nothing reads
 - (pending) Lorcana: bot planning rebuilds deck profiles on the fast path and lists every combination before cutting
 - (pending) Lorcana: Sing Together is offered while its player can't play actions
+- (pending) Lorcana: a filtered player view still carries the match seed and draw count
 
 ### ⚡ Improved
 - (pending) Lorcana: review the engine parts the 2026-12-22 adversarial review did not cover
@@ -43,7 +44,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 ## v0.8.2 — (in progress)
 
 ### 🐛 Fixed
-- (pending) Lorcana: moves use stale static bonuses after a lore or this-turn change (Isabela Madrigal - Golden Child quests for 4 instead of 1)
+- Lorcana: moves use stale static bonuses after a lore or this-turn change (Isabela Madrigal - Golden Child quests for 4 instead of 1)
 - (pending) Lorcana: a random discard from the opponent's hand can be undone after the card is seen
 - (pending) Lorcana: a look-and-play effect resolves a card its player is not allowed to play (Pete - Games Referee against Robin Hood - Sharpshooter)
 - (pending) Lorcana: "same name" effects compare raw names and miss two-name cards and spelling variants (One and Only)
