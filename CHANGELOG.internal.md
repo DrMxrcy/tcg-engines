@@ -50,7 +50,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 - Lorcana: "same name" effects compare raw names and miss two-name cards and spelling variants (One and Only)
 - Lorcana: inking a card from the discard does not count as a card leaving the discard (Moana - Curious Explorer)
 - Lorcana: Shift discard and exert-items costs accept the same card twice, and Shift accepts itself as payment
-- (pending) Lorcana: a Shift with a discard cost is offered when the cost cannot be paid
+- Lorcana: a Shift with a discard cost is offered when the cost cannot be paid
 - (pending) Lorcana: cards put on the bottom of the deck in a random order use Math.random, so replay and crash recovery can differ (Come Out and Fight)
 
 ## v0.8.1 — 2026-12-22
