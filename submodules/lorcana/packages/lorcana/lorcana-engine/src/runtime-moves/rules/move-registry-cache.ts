@@ -1,9 +1,8 @@
 /**
  * Move Registry Cache
  *
- * Provides a stateID-keyed singleton registry for use in move execution.
- * The registry is built at most once per state ID and cached across all
- * restriction/stat calls within the same game action.
+ * Provides the static effect registry for use in move execution, shared by the
+ * restriction/stat calls that see the same state.
  *
  * Usage:
  *   const registry = getOrBuildMoveRegistry(ctx);
@@ -16,10 +15,10 @@ import type { StaticEffectRegistry } from "../../rules/static-effect-registry";
 import type { DerivedStateContext } from "../../rules/derived-state";
 import { buildStaticEffectRegistry } from "../../rules/static-effect-registry";
 import { createProjectionState } from "../../rules/derived-state";
+import { getOrBuildMoveContextRegistry } from "../../rules/static-effect-registry-cache";
+import { getCardQueryRuntimeInternals, type CardQueryAPI } from "../../core/runtime/card-runtime";
 import {
-  createStateScopedValueCache,
-  getOrBuildStateScopedValue,
-  getStateScopedValueCacheStats,
+  DEFAULT_DEBUG_OBSERVER,
   type CacheObserver,
   type StateScopedValueCacheStats,
 } from "../../core/runtime/state-scoped-value-cache";
@@ -36,50 +35,64 @@ export type MoveRegistryCtx = {
   cards: { getDefinition: (id: CardInstanceId) => LorcanaCardDefinition | undefined };
 };
 
-const moveRegistryCache = createStateScopedValueCache<StaticEffectRegistry>({
-  label: "move-registry",
-});
+const LABEL = "move-registry";
+const CARD_KEY = "__registry__";
+let observer: CacheObserver = DEFAULT_DEBUG_OBSERVER;
+let stats: StateScopedValueCacheStats = { stateID: null, hits: 0, misses: 0, buildTimeMs: 0 };
+
+/** Counts lookups per `stateID`; a new `stateID` closes the previous window. */
+function openStatsWindow(stateID: number): void {
+  if (stats.stateID === stateID) return;
+  observer.onEvict?.(LABEL, stats.stateID, stateID, { ...stats });
+  stats = { stateID, hits: 0, misses: 0, buildTimeMs: 0 };
+}
 
 /**
  * Returns the static effect registry for the current state, building it once
- * and serving subsequent calls from the cache until static-ability-relevant
- * state changes.
+ * and serving later calls from the cache until one of its inputs changes.
  *
- * Cache key is G.staticEffectsVersion (incremented only when static ability
- * inputs change: cards entering/leaving play, keyword/ability grants, continuous
- * effects, meta state changes). Commands that don't affect static abilities
- * (draw, gain lore, shuffle) reuse the cached registry across stateID changes.
+ * `G.staticEffectsVersion` alone cannot key the cache: lore, turn metadata and
+ * other inputs change without a version bump, and an undone state or another
+ * engine with the same match ID can reach the same version. The key is the
+ * identity of the context's `G` and private zones, plus a fingerprint of those
+ * inputs inside a move (see `rules/static-effect-registry-cache.ts`).
  */
 export function getOrBuildMoveRegistry(ctx: MoveRegistryCtx): StaticEffectRegistry {
   const getDefinition = (id: CardInstanceId) => ctx.cards.getDefinition(id);
+  const state = createProjectionState(ctx.framework.state, ctx.G);
   const stateID = ctx.framework.state.stateID;
   // Low-level mock contexts (e.g. createTestContext in unit tests) do not provide a stateID.
   // Without a valid numeric stateID we cannot safely key into the cache, so always build fresh.
   if (typeof stateID !== "number" || !Number.isFinite(stateID)) {
-    return buildStaticEffectRegistry(
-      createProjectionState(ctx.framework.state, ctx.G),
-      getDefinition,
-    );
+    return buildStaticEffectRegistry(state, getDefinition);
   }
-  // Use staticEffectsVersion as the cache version if available, falling back to stateID.
-  // staticEffectsVersion only increments when static-ability-relevant state changes,
-  // so the registry can be reused across commands that don't affect static abilities.
-  const staticEffectsVersion = ctx.G?.staticEffectsVersion;
-  const cacheVersion =
-    typeof staticEffectsVersion === "number" && Number.isFinite(staticEffectsVersion)
-      ? staticEffectsVersion
-      : stateID;
-  // Use matchID as the actor key so that different game instances (including test engines
-  // that all start at stateID=0) do not share cached registries.
-  const matchID = ctx.framework.state.matchID ?? "__system__";
-  return getOrBuildStateScopedValue({
-    cache: moveRegistryCache,
-    stateID: cacheVersion,
-    actorKey: matchID,
-    cardId: "__registry__",
-    build: () =>
-      buildStaticEffectRegistry(createProjectionState(ctx.framework.state, ctx.G), getDefinition),
+
+  openStatsWindow(stateID);
+  let missedAt: number | undefined;
+  const registry = getOrBuildMoveContextRegistry({
+    state,
+    stateID,
+    // The static resources own the lookup; a mock context is known by its lookup function.
+    definitionsKey:
+      getCardQueryRuntimeInternals(ctx.cards as unknown as CardQueryAPI)?.staticResources ??
+      ctx.cards.getDefinition,
+    getDefinitionByInstanceId: getDefinition,
+    onLookup: (hit) => {
+      if (hit) {
+        stats.hits += 1;
+        observer.onHit?.(LABEL, CARD_KEY, stateID);
+      } else {
+        missedAt = performance.now();
+      }
+    },
   });
+  if (missedAt !== undefined) {
+    const buildMs = performance.now() - missedAt;
+    stats.misses += 1;
+    stats.buildTimeMs += buildMs;
+    observer.onMiss?.(LABEL, CARD_KEY, stateID, buildMs);
+  }
+  return registry;
 }
 
 /**
@@ -94,22 +107,12 @@ export function buildRegistryFromMatchState(
   return buildStaticEffectRegistry(matchState, getDefinitionByInstanceId);
 }
 
-/**
- * Replace the observer attached to the module-level move-registry cache.
- *
- * Today this is the only seam available because the cache is a module
- * singleton. Once Section 5 lands and `RegistryProvider` becomes
- * per-`MatchRuntime`, observers will be passed at construction time.
- */
-export function setMoveRegistryCacheObserver(observer: CacheObserver): void {
-  moveRegistryCache.observer = observer;
+/** Replace the observer that receives the hits, misses and per-`stateID` totals of this cache. */
+export function setMoveRegistryCacheObserver(next: CacheObserver): void {
+  observer = next;
 }
 
-/**
- * Snapshot of the module-level move-registry cache's stats. Exposed via
- * `RegistryProvider.stats()` for telemetry. Returns the live counters for the
- * current `stateID` window — they reset on evict.
- */
+/** Hits, misses and build time of the current `stateID` window. */
 export function getMoveRegistryCacheStats(): StateScopedValueCacheStats {
-  return getStateScopedValueCacheStats(moveRegistryCache);
+  return { ...stats };
 }

@@ -13,14 +13,28 @@
  * auto-freeze off, so `Object.isFrozen` cannot stand in for this mark.
  */
 const committedStates = new WeakSet<object>();
+const committedParts = new WeakSet<object>();
 
-/** Marks `state` as committed by the runtime and returns it. */
+/** Marks `state`, its `G` and its private zones as committed by the runtime and returns it. */
 export function markCommittedState<TState extends object>(state: TState): TState {
   committedStates.add(state);
+  const { G, ctx } = state as { G?: unknown; ctx?: { zones?: { private?: unknown } } };
+  for (const part of [G, ctx?.zones?.private]) {
+    if (typeof part === "object" && part !== null) committedParts.add(part);
+  }
   return state;
 }
 
 /** True when the runtime committed `state` (see the module comment). */
 export function isCommittedState(state: unknown): boolean {
   return typeof state === "object" && state !== null && committedStates.has(state);
+}
+
+/**
+ * True when `part` is the `G` or the private zones of a committed state. Move contexts
+ * carry these parts without the state they came from. A Mutative draft is a proxy, never
+ * the committed object, so a part read inside a move is not committed.
+ */
+export function isCommittedStatePart(part: unknown): boolean {
+  return typeof part === "object" && part !== null && committedParts.has(part);
 }

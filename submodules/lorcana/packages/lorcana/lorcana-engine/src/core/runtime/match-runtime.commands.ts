@@ -21,9 +21,7 @@ import { validateCommand } from "./match-runtime.validation";
 import {
   buildExecutionContext as buildExecutionContextFromUtils,
   buildLifecycleContext as buildLifecycleContextFromUtils,
-  createFrameworkStateSnapshot,
 } from "./match-runtime.utils";
-import { defaultRegistryProvider } from "../../runtime-moves/rules/registry-provider";
 import type { MatchStaticResources } from "./static-resources";
 import { createRuntimeState, createRuntimeStateWithPatches } from "./mutative";
 import { expireReveals } from "./zone-operations";
@@ -252,18 +250,6 @@ export function executeCommand(
       // Step 9: Increment _stateID
       draft.ctx._stateID++;
       expireReveals(draft);
-
-      // Warm the move-registry cache for the post-increment state. The next
-      // consumer (validation of the next move, query API call, projection)
-      // hits a hot cache instead of paying the build cost as a latency surprise.
-      // Construct a fresh framework snapshot so the warm-up keys on the new
-      // `stateID` / `staticEffectsVersion`; the executionContext above captured
-      // these pre-increment.
-      defaultRegistryProvider.warmFor({
-        framework: { state: createFrameworkStateSnapshot(draft, endGameTracker.ended) },
-        G: draft.G,
-        cards: executionContext.cards,
-      });
 
       // Check end game condition
       const endResult = checkGameEndCondition(draft, ctx.config.flow);

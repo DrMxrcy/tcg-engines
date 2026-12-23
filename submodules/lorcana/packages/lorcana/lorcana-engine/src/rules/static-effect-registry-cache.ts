@@ -16,6 +16,10 @@
  *   `staticEffectsVersion` and a fingerprint of the inputs a move changes
  *   without a version bump (lore, turn metadata, status, card meta in play...).
  *
+ * Move, validation and condition contexts carry `G` and the framework snapshot
+ * but not the state object; `getOrBuildMoveContextRegistry` applies the same two
+ * layers to those parts, with the draft layer kept per `G`.
+ *
  * Any other state is built fresh. Synthetic states (the challenge registry in
  * `challenge-rules.ts`, gain-keyword's `buildFresh`) do not come through here.
  *
@@ -27,7 +31,7 @@
 import { isDraft } from "mutative";
 import type { CardInstanceId } from "#core";
 import type { LorcanaCardDefinition } from "@tcg/lorcana-types";
-import { isCommittedState } from "../core/runtime/committed-state";
+import { isCommittedState, isCommittedStatePart } from "../core/runtime/committed-state";
 import type { DerivedStateContext } from "./derived-state";
 import { buildStaticEffectRegistry, type StaticEffectRegistry } from "./static-effect-registry";
 
@@ -53,6 +57,7 @@ type CommittedRegistryEntry = {
 };
 
 type DraftRegistryEntry = {
+  zonesPrivate?: unknown;
   stateID: number;
   staticEffectsVersion: number;
   inputs: string;
@@ -65,6 +70,8 @@ const MAX_ENTRIES_PER_G = 4;
 
 const committedRegistries = new WeakMap<object, CommittedRegistryEntry[]>();
 const draftRegistries = new WeakMap<object, DraftRegistryEntry>();
+/** Keyed by the `G` of a move context (a draft, or a state the runtime did not commit). */
+const moveContextRegistries = new WeakMap<object, DraftRegistryEntry>();
 
 const VERIFY_ENV_KEY = "LORCANA_STATIC_REGISTRY_VERIFY";
 
@@ -142,7 +149,7 @@ function verifyHit(
 export function getOrBuildCommittedStateRegistry(
   args: RegistryCacheArgs & { committedState?: DerivedStateContext },
 ): StaticEffectRegistry {
-  const { state, definitionsKey, getDefinitionByInstanceId } = args;
+  const { state, getDefinitionByInstanceId } = args;
   const committed = args.committedState ?? state;
   const G = state.G as object | undefined;
   const zonesPrivate = state.ctx.zones?.private;
@@ -160,6 +167,18 @@ export function getOrBuildCommittedStateRegistry(
     return buildStaticEffectRegistry(state, getDefinitionByInstanceId);
   }
 
+  return getOrBuildCommittedPartsRegistry(args, G);
+}
+
+/** Identity-keyed lookup; the caller has checked that `G` and the private zones are committed. */
+function getOrBuildCommittedPartsRegistry(
+  args: RegistryCacheArgs,
+  G: object,
+  onLookup?: RegistryLookupListener,
+): StaticEffectRegistry {
+  const { state, definitionsKey, getDefinitionByInstanceId } = args;
+  const zonesPrivate = state.ctx.zones?.private;
+  const { status, priority, playerIds } = state.ctx;
   let entries = committedRegistries.get(G);
   const hit = entries?.find(
     (entry) =>
@@ -169,8 +188,12 @@ export function getOrBuildCommittedStateRegistry(
       entry.playerIds === playerIds &&
       entry.definitionsKey === definitionsKey,
   );
-  if (hit) return verifyHit(args, hit.registry, "committed state");
+  if (hit) {
+    onLookup?.(true);
+    return verifyHit(args, hit.registry, "committed state");
+  }
 
+  onLookup?.(false);
   const registry = buildStaticEffectRegistry(state, getDefinitionByInstanceId);
   if (!entries) {
     entries = [];
@@ -192,18 +215,19 @@ export function getOrBuildCommittedStateRegistry(
 function draftInputFingerprint(state: DerivedStateContext): string {
   const G = state.G as Record<string, unknown> | undefined;
   const zones = state.ctx.zones?.private;
-  const cardIndex = zones?.cardIndex ?? {};
+  // Reads the play zones, not the whole card index: every read goes through a draft proxy,
+  // and this runs on each registry lookup inside a move.
+  const zoneCards = zones?.zoneCards ?? {};
   const inPlay: unknown[] = [];
-  for (const cardId of Object.keys(cardIndex)) {
-    const entry = cardIndex[cardId];
-    const zoneKey = entry?.zoneKey;
-    if (zoneKey === "play" || zoneKey?.startsWith("play:")) {
-      inPlay.push(cardId, entry, zones?.cardMeta?.[cardId]);
-    }
-  }
   const zoneSizes: unknown[] = [];
-  for (const [zoneKey, cards] of Object.entries(zones?.zoneCards ?? {})) {
+  for (const zoneKey of Object.keys(zoneCards)) {
+    const cards = zoneCards[zoneKey];
     zoneSizes.push(zoneKey, cards?.length ?? 0);
+    if (cards && (zoneKey === "play" || zoneKey.startsWith("play:"))) {
+      for (const cardId of cards) {
+        inPlay.push(cardId, zones?.cardIndex?.[cardId], zones?.cardMeta?.[cardId]);
+      }
+    }
   }
   return JSON.stringify([
     G?.lore,
@@ -247,6 +271,62 @@ export function getOrBuildDraftStateRegistry(args: RegistryCacheArgs): StaticEff
 
   const registry = buildStaticEffectRegistry(state, getDefinitionByInstanceId);
   draftRegistries.set(state, { stateID, staticEffectsVersion, inputs, definitionsKey, registry });
+  return registry;
+}
+
+/** Told whether a move-context lookup was served from the cache. */
+export type RegistryLookupListener = (hit: boolean) => void;
+
+/**
+ * Registry for a move, validation or condition context, whose `state` is a
+ * projection built from the context's `G` and framework snapshot. Uses the
+ * committed-state layer when both `G` and the private zones are committed.
+ * Otherwise keeps one registry per `G`, reused while `stateID`,
+ * `staticEffectsVersion` and `draftInputFingerprint` stay the same.
+ */
+export function getOrBuildMoveContextRegistry(
+  args: RegistryCacheArgs & { stateID: number; onLookup?: RegistryLookupListener },
+): StaticEffectRegistry {
+  const { state, definitionsKey, getDefinitionByInstanceId, stateID, onLookup } = args;
+  const G = state.G as object | undefined;
+  const zonesPrivate = state.ctx.zones?.private;
+  const staticEffectsVersion = state.G?.staticEffectsVersion;
+  if (typeof G !== "object" || G === null) {
+    onLookup?.(false);
+    return buildStaticEffectRegistry(state, getDefinitionByInstanceId);
+  }
+  if (isCommittedStatePart(G) && isCommittedStatePart(zonesPrivate)) {
+    return getOrBuildCommittedPartsRegistry(args, G, onLookup);
+  }
+  if (typeof staticEffectsVersion !== "number") {
+    onLookup?.(false);
+    return buildStaticEffectRegistry(state, getDefinitionByInstanceId);
+  }
+
+  const inputs = draftInputFingerprint(state);
+  const entry = moveContextRegistries.get(G);
+  if (
+    entry &&
+    entry.zonesPrivate === zonesPrivate &&
+    entry.stateID === stateID &&
+    entry.staticEffectsVersion === staticEffectsVersion &&
+    entry.definitionsKey === definitionsKey &&
+    entry.inputs === inputs
+  ) {
+    onLookup?.(true);
+    return verifyHit(args, entry.registry, "move context");
+  }
+
+  onLookup?.(false);
+  const registry = buildStaticEffectRegistry(state, getDefinitionByInstanceId);
+  moveContextRegistries.set(G, {
+    zonesPrivate,
+    stateID,
+    staticEffectsVersion,
+    inputs,
+    definitionsKey,
+    registry,
+  });
   return registry;
 }
 
