@@ -1,0 +1,29 @@
+.roadmap/config.json
+  s_47ead67c788302::t_bcb444ce7d0f58 2242
+ROADMAP.md
+  s_47ead67c788302::t_14808e9441caf4 40,43
+CHANGELOG.internal.md
+  s_47ead67c788302::t_14808e9441caf4 49
+.roadmap/plans/223-lorcana-a-look-and-play-effect-resolves-a-card-its-player-is-not-allowed-to-play-pete-games-referee-against-robin-hood.md
+  s_47ead67c788302::t_9df9061f2277c4 26
+  s_47ead67c788302::t_14808e9441caf4 6,36-37
+  s_47ead67c788302::t_21708b015d4032 28
+  s_47ead67c788302::t_56d5fad0b4523a 34-35
+  s_47ead67c788302::t_bcb444ce7d0f58 32-33
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5df2057d8fd08e71f6fe870cadc173d67da01b3a",
+  "prompts": {},
+  "sessions": {
+    "s_47ead67c788302": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fae262b9-6281-4992-af9c-97694601f6e4",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
