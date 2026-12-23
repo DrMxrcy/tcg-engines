@@ -1,0 +1,35 @@
+.roadmap/plans/225-lorcana-inking-a-card-from-the-discard-does-not-count-as-a-card-leaving-the-discard-moana-curious-explorer.md
+  s_47ead67c788302::t_f99690c3b603fa 26
+  s_47ead67c788302::t_9d48940087e8c3 34-35
+  s_47ead67c788302::t_8ba2e8b40c0d93 6,28,32-33,36-37
+ROADMAP.md
+  s_47ead67c788302::t_9d48940087e8c3 40,45
+.roadmap/config.json
+  s_09de62e8789ef9::t_730a0faaa6d36e 2242
+CHANGELOG.internal.md
+  s_47ead67c788302::t_9de0191e4f3802 51
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "749ecfebe74a08f348c9779a8d39a332bfec985b",
+  "prompts": {},
+  "sessions": {
+    "s_09de62e8789ef9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e47e6fa1-2904-4ca3-a969-27a61073a8a0",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    },
+    "s_47ead67c788302": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fae262b9-6281-4992-af9c-97694601f6e4",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
