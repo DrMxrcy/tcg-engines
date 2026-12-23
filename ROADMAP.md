@@ -37,9 +37,9 @@
 
 ### [x] v0.8.1 — 100% · 1 item · shipped 2026-12-22 ([history](CHANGELOG.internal.md))
 
-### [ ] v0.8.2 — 12%
+### [ ] v0.8.2 — 24%
 - [x] **#221 Lorcana: moves use stale static bonuses after a lore or this-turn change (Isabela Madrigal - Golden Child quests for 4 instead of 1)** `bug` — 100% ([plan](.roadmap/plans/221-lorcana-moves-use-stale-static-bonuses-after-a-lore-or-this-turn-change-isabela-madrigal-golden-child-quests-for-4.md))
-- [ ] **#222 Lorcana: a random discard from the opponent's hand can be undone after the card is seen** `bug` — 0% ([plan](.roadmap/plans/222-lorcana-a-random-discard-from-the-opponent-s-hand-can-be-undone-after-the-card-is-seen.md))
+- [x] **#222 Lorcana: a random discard from the opponent's hand can be undone after the card is seen** `bug` — 100% ([plan](.roadmap/plans/222-lorcana-a-random-discard-from-the-opponent-s-hand-can-be-undone-after-the-card-is-seen.md))
 - [ ] **#223 Lorcana: a look-and-play effect resolves a card its player is not allowed to play (Pete - Games Referee against Robin Hood - Sharpshooter)** `bug` — 0% ([plan](.roadmap/plans/223-lorcana-a-look-and-play-effect-resolves-a-card-its-player-is-not-allowed-to-play-pete-games-referee-against-robin-hood.md))
 - [ ] **#224 Lorcana: "same name" effects compare raw names and miss two-name cards and spelling variants (One and Only)** `bug` — 0% ([plan](.roadmap/plans/224-lorcana-same-name-effects-compare-raw-names-and-miss-two-name-cards-and-spelling-variants-one-and-only.md))
 - [ ] **#225 Lorcana: inking a card from the discard does not count as a card leaving the discard (Moana - Curious Explorer)** `bug` — 0% ([plan](.roadmap/plans/225-lorcana-inking-a-card-from-the-discard-does-not-count-as-a-card-leaving-the-discard-moana-curious-explorer.md))
