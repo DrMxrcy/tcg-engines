@@ -47,7 +47,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 - Lorcana: moves use stale static bonuses after a lore or this-turn change (Isabela Madrigal - Golden Child quests for 4 instead of 1)
 - Lorcana: a random discard from the opponent's hand can be undone after the card is seen
 - Lorcana: a look-and-play effect resolves a card its player is not allowed to play (Pete - Games Referee against Robin Hood - Sharpshooter)
-- (pending) Lorcana: "same name" effects compare raw names and miss two-name cards and spelling variants (One and Only)
+- Lorcana: "same name" effects compare raw names and miss two-name cards and spelling variants (One and Only)
 - (pending) Lorcana: inking a card from the discard does not count as a card leaving the discard (Moana - Curious Explorer)
 - (pending) Lorcana: Shift discard and exert-items costs accept the same card twice, and Shift accepts itself as payment
 - (pending) Lorcana: a Shift with a discard cost is offered when the cost cannot be paid
