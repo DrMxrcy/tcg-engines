@@ -1,0 +1,158 @@
+.roadmap/plans/240-lorcana-the-deck-validator-accepts-unknown-cards-and-negative-quantities.md
+  s_6812e8eab85677::t_512fbdaad662d1 14-31
+  s_197d8f1a8ea386::t_e681b4a78171a2 1-13
+.roadmap/plans/225-lorcana-inking-a-card-from-the-discard-does-not-count-as-a-card-leaving-the-discard-moana-curious-explorer.md
+  s_6812e8eab85677::t_2023320cc067e4 14-32
+  s_197d8f1a8ea386::t_aa5f100f63950f 1-13
+.roadmap/plans/223-lorcana-a-look-and-play-effect-resolves-a-card-its-player-is-not-allowed-to-play-pete-games-referee-against-robin-hood.md
+  s_6812e8eab85677::t_d67dac631cbf9e 14-32
+  s_197d8f1a8ea386::t_d24ad1fbdead1a 1-13
+.roadmap/plans/239-lorcana-the-bot-s-repeated-state-counter-survives-undo-and-could-make-it-concede.md
+  s_6812e8eab85677::t_e4cdca03c9d013 14-31
+  s_197d8f1a8ea386::t_abdda7a1ff2d44 1-13
+.roadmap/plans/222-lorcana-a-random-discard-from-the-opponent-s-hand-can-be-undone-after-the-card-is-seen.md
+  s_6812e8eab85677::t_aeeadb2df59ec5 14-32
+  s_197d8f1a8ea386::t_72364d426d4a42 1-13
+.roadmap/notes/review-2026-12-22/hidden-inkwell-derived-cache-leak.test.ts
+  s_6812e8eab85677::t_c9fd452be24ac3 1-58
+ROADMAP.md
+  s_6812e8eab85677::t_abe58f689a5dab 45-77
+.roadmap/notes/review-2026-12-22/same-name-case-and-dual-name.test.ts
+  s_6812e8eab85677::t_c9fd452be24ac3 1-41
+.roadmap/plans/226-lorcana-shift-discard-and-exert-items-costs-accept-the-same-card-twice-and-shift-accepts-itself-as-payment.md
+  s_6812e8eab85677::t_22bc614236255b 14-32
+  s_197d8f1a8ea386::t_3f543bed6a11d2 1-13
+CHANGELOG.internal.md
+  s_6812e8eab85677::t_abe58f689a5dab 12,17,22,25,37-48
+  s_6812e8eab85677::t_0d8630c94a5107 10-11,13-16,18-21,23-24,26-36
+.roadmap/plans/228-lorcana-cards-put-on-the-bottom-of-the-deck-in-a-random-order-use-math-random-so-replay-and-crash-recovery-can-differ.md
+  s_6812e8eab85677::t_e5eeed207b79a8 14-31
+  s_197d8f1a8ea386::t_eab931e940a53f 1-13
+.roadmap/plans/245-lorcana-the-printings-of-winnie-the-pooh-hunny-wizard-have-different-traits.md
+  s_6812e8eab85677::t_38429dd126fde3 14-31
+  s_197d8f1a8ea386::t_be56a837d0d2b1 1-13
+.roadmap/notes/review-2026-12-22/undo-autodrain-draw-barrier.test.ts
+  s_6812e8eab85677::t_c9fd452be24ac3 1-61
+.roadmap/plans/233-lorcana-remove-up-to-n-damage-accepts-a-fractional-amount.md
+  s_6812e8eab85677::t_eafe8857c986b8 14-31
+  s_197d8f1a8ea386::t_72fa3d3287ce29 1-13
+.roadmap/notes/review-2026-12-22/seat-order-integer-ids.test.ts
+  s_6812e8eab85677::t_c9fd452be24ac3 1-24
+.roadmap/plans/227-lorcana-a-shift-with-a-discard-cost-is-offered-when-the-cost-cannot-be-paid.md
+  s_6812e8eab85677::t_88228aed28df9f 14-31
+  s_197d8f1a8ea386::t_320291af13af4d 1-13
+.roadmap/plans/246-lorcana-the-live-server-keeps-every-past-state-in-statehistory-which-nothing-reads.md
+  s_6812e8eab85677::t_8ea267ec47e798 14-31
+  s_197d8f1a8ea386::t_0772bc7b7efab0 1-13
+.roadmap/notes/review-2026-12-22/undo-random-discard-leak.test.ts
+  s_6812e8eab85677::t_c9fd452be24ac3 1-95
+.roadmap/plans/243-lorcana-sir-pellinore-gives-support-to-himself-and-elisa-maza-may-count-herself.md
+  s_6812e8eab85677::t_44c00af58c851b 14-31
+  s_3f9131eeb92999::t_9369c7c50b80b6 1-13
+.roadmap/notes/review-2026-12-22/README.md
+  s_6812e8eab85677::t_8ccda8bfe7a393 1-12
+.roadmap/config.json
+  s_6812e8eab85677::t_abe58f689a5dab 4,1958-1965
+  s_6812e8eab85677::t_808a279138abe0 1966-2210
+.roadmap/plans/248-lorcana-sing-together-is-offered-while-its-player-can-t-play-actions.md
+  s_6812e8eab85677::t_7d24cb1e8f43d4 14-31
+  s_197d8f1a8ea386::t_e192055368fa3d 1-13
+.roadmap/plans/230-lorcana-a-move-stays-undoable-after-its-automatic-trigger-draws-a-card-client-connection-path.md
+  s_6812e8eab85677::t_12409607e4ba64 14-32
+  s_197d8f1a8ea386::t_d3c416bb7847d9 1-13
+.roadmap/plans/244-lorcana-can-t-ready-at-the-start-of-their-next-turn-ends-too-early-on-your-own-character-king-of-hearts-and-three-more.md
+  s_6812e8eab85677::t_90c6dc7fa60797 14-31
+  s_3f9131eeb92999::t_79d6921b1d5a56 1-13
+.roadmap/plans/221-lorcana-moves-use-stale-static-bonuses-after-a-lore-or-this-turn-change-isabela-madrigal-golden-child-quests-for-4.md
+  s_6812e8eab85677::t_abe58f689a5dab 1-13,15,19-20,23-26,28-29
+  s_6812e8eab85677::t_03238faab1cf40 14,16-18,21-22,27,30-32
+.roadmap/plans/232-lorcana-malformed-move-input-makes-a-validator-throw-instead-of-refusing-the-move.md
+  s_6812e8eab85677::t_d9c65de24420da 14-31
+  s_197d8f1a8ea386::t_23bac97783cfc5 1-13
+.roadmap/plans/229-lorcana-a-hidden-inkwell-card-carries-its-name-and-stats-after-a-judge-projection.md
+  s_6812e8eab85677::t_d8370f4abaf034 14-32
+  s_197d8f1a8ea386::t_660151597658fb 1-13
+.roadmap/plans/247-lorcana-bot-planning-rebuilds-deck-profiles-on-the-fast-path-and-lists-every-combination-before-cutting.md
+  s_6812e8eab85677::t_3041218eb59429 14-31
+  s_197d8f1a8ea386::t_c39c3626568493 1-13
+.roadmap/plans/231-lorcana-declining-a-later-target-prompt-cancels-a-mandatory-effect-or-drops-the-steps-after-it.md
+  s_6812e8eab85677::t_e282d594b2c35c 14-31
+  s_197d8f1a8ea386::t_b17ba0dda7d4ae 1-13
+.roadmap/notes/review-2026-12-22/zz-r4-move-registry-stale.test.ts
+  s_6812e8eab85677::t_c9fd452be24ac3 1-88
+.roadmap/notes/review-2026-12-22/exert-items-duplicate-cost.test.ts
+  s_6812e8eab85677::t_c9fd452be24ac3 1-28
+.roadmap/notes/review-2026-12-22/ink-from-discard-leave-discard.test.ts
+  s_6812e8eab85677::t_c9fd452be24ac3 1-65
+.roadmap/plans/241-lorcana-deck-list-text-parsing-has-no-quantity-limit-and-a-slow-pattern.md
+  s_6812e8eab85677::t_aa1468663ffc56 14-31
+  s_197d8f1a8ea386::t_6a82a127818a83 1-13
+.roadmap/plans/237-lorcana-an-expired-window-or-a-forfeit-can-end-a-game-with-no-winner-or-with-a-player-who-already-left.md
+  s_6812e8eab85677::t_e6fdfb8577cc39 14-31
+  s_197d8f1a8ea386::t_479e7d7ddd6d71 1-13
+.roadmap/plans/249-lorcana-review-the-engine-parts-the-2026-12-22-adversarial-review-did-not-cover.md
+  s_6812e8eab85677::t_f29ef258c27305 14-34
+  s_6812e8eab85677::t_0d78846a6d1ba1 11-13
+  s_6812e8eab85677::t_71c87e03abf7a5 1-10
+.roadmap/notes/review-2026-12-22/zz-r4-isabela-stale-move-registry.test.ts
+  s_6812e8eab85677::t_c9fd452be24ac3 1-44
+.roadmap/plans/238-lorcana-multiplayer-number-like-player-ids-change-the-turn-order.md
+  s_6812e8eab85677::t_fba0d3044b9375 14-32
+  s_197d8f1a8ea386::t_170ef73a721bae 1-13
+.roadmap/notes/review-2026-12-22/priority-clock-double-charge.test.ts
+  s_6812e8eab85677::t_c9fd452be24ac3 1-59
+.roadmap/plans/242-lorcana-server-adapter-restoring-a-snapshot-without-cardsmaps-creates-new-random-card-ids.md
+  s_6812e8eab85677::t_62ad6e10ce428e 14-31
+  s_197d8f1a8ea386::t_8fcc475af0a4bf 1-13
+.roadmap/notes/review-2026-12-22/shift-discard-cost-duplicate-self.test.ts
+  s_6812e8eab85677::t_c9fd452be24ac3 1-73
+CHANGELOG.md
+  s_6812e8eab85677::t_abe58f689a5dab 11-14
+  s_6812e8eab85677::t_7e4cf06579e56d 7-10
+.roadmap/notes/review-2026-12-22/scry-play-ignores-cant-play-restriction.test.ts
+  s_6812e8eab85677::t_c9fd452be24ac3 1-56
+.roadmap/plans/224-lorcana-same-name-effects-compare-raw-names-and-miss-two-name-cards-and-spelling-variants-one-and-only.md
+  s_6812e8eab85677::t_820870d410fa4a 14-32
+  s_197d8f1a8ea386::t_d402e479006168 1-13
+.roadmap/plans/234-lorcana-the-server-move-path-accepts-prevstateid-and-ignores-it.md
+  s_6812e8eab85677::t_c6c6ec1ff56d19 14-31
+  s_197d8f1a8ea386::t_a1f6c613d5ab7e 1-13
+.roadmap/plans/235-lorcana-cards-discarded-to-pay-for-shift-fire-no-discard-triggers.md
+  s_6812e8eab85677::t_6cc7bf22702256 14-31
+  s_197d8f1a8ea386::t_aae6351c85c91d 1-13
+.roadmap/plans/236-lorcana-the-priority-clock-charges-the-same-overtime-again-on-every-command.md
+  s_6812e8eab85677::t_3acd75cdce982d 14-32
+  s_197d8f1a8ea386::t_6b55ce73fdac41 1-13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3a63d7b118a5d14cb64a3b93f2def80297df2932",
+  "prompts": {},
+  "sessions": {
+    "s_197d8f1a8ea386": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "059172d2-321f-48a8-8e64-e5a2d71dec98",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    },
+    "s_3f9131eeb92999": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4bae686d-0157-463c-bc8c-e5032c596a42",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    },
+    "s_6812e8eab85677": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "72f8f8d0-d639-4c60-ab7e-92f01af9b2ad",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
