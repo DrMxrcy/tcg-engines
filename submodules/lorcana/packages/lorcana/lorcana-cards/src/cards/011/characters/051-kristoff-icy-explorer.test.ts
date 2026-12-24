@@ -7,6 +7,9 @@ import {
   createMockCharacter,
 } from "@tcg/lorcana-engine/testing";
 import { kristoffIcyExplorer } from "./051-kristoff-icy-explorer";
+import { magicBroomBucketBrigade } from "../../001/characters/047-magic-broom-bucket-brigade";
+import { revive } from "../../005/actions/027-revive";
+import { theBlackCauldron } from "../../010/items/032-the-black-cauldron";
 import { annaSoothingSister } from "./050-anna-soothing-sister";
 import { jiminyCricketGhostOfChristmasPast } from "./146-jiminy-cricket-ghost-of-christmas-past";
 
@@ -343,6 +346,61 @@ describe("Kristoff - Icy Explorer", () => {
     expect(testEngine.asPlayerOne().getZonesCardCount("player_one").hand).toBe(
       initialHandCount + 1,
     );
+  });
+
+  describe("STROKE OF LUCK sees every way a card leaves your discard", () => {
+    const setup = (extra: Record<string, unknown>, options?: Record<string, unknown>) => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          inkwell: 10,
+          discard: [discardFodder],
+          deck: 5,
+          ...extra,
+        } as never,
+        { deck: 5 },
+        options as never,
+      );
+      return { testEngine, me: testEngine.asPlayerOne() };
+    };
+
+    it("shuffled into your deck by Magic Broom - Bucket Brigade", () => {
+      const { me } = setup({ hand: [magicBroomBucketBrigade], play: [kristoffIcyExplorer] });
+      expect(me.playCard(magicBroomBucketBrigade)).toBeSuccessfulCommand();
+      expect(
+        me.resolvePendingByCard(magicBroomBucketBrigade, {
+          resolveOptional: true,
+          targets: [discardFodder],
+        }),
+      ).toBeSuccessfulCommand();
+      expect(me).toHaveZoneCounts({ hand: 1, discard: 0, deck: 5 });
+    });
+
+    it("put under The Black Cauldron", () => {
+      const { me } = setup({ play: [kristoffIcyExplorer, theBlackCauldron] });
+      expect(
+        me.activateAbility(theBlackCauldron, {
+          ability: "THE CAULDRON CALLS",
+          targets: [discardFodder],
+        }),
+      ).toBeSuccessfulCommand();
+      expect(me).toHaveZoneCounts({ hand: 1, discard: 0, deck: 4 });
+    });
+
+    it("played for free by Revive", () => {
+      const { me } = setup({ hand: [revive], play: [kristoffIcyExplorer] });
+      expect(me.playCard(revive, { targets: [discardFodder] })).toBeSuccessfulCommand();
+      expect(me.getCardZone(discardFodder)).toBe("play");
+      expect(me).toHaveZoneCounts({ hand: 1, discard: 1, deck: 4 });
+    });
+
+    it("reshuffled into your deck when it is empty (Pack Rush, CR 10.2.5)", () => {
+      const { me } = setup(
+        { hand: [discardFodder], play: [kristoffIcyExplorer], deck: 0, discard: 4 },
+        { matchRules: { emptyDeck: "reshuffle-discard" } },
+      );
+      expect(me.playCard(discardFodder)).toBeSuccessfulCommand();
+      expect(me).toHaveZoneCounts({ hand: 1, discard: 0, deck: 3 });
+    });
   });
 
   describe("Stats and basic properties", () => {

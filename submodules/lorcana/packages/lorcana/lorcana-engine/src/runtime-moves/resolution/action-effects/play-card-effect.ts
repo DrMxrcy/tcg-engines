@@ -19,7 +19,8 @@ import type {
 } from "./types";
 import { handleUnsupportedActionEffect } from "./unsupported-action-effect";
 import { matchesCardFilterArray } from "./card-filter-match-utils";
-import { isDiscardZoneKey, recordDiscardExitThisTurn } from "../../state/turn-metrics";
+import { isDiscardZoneKey } from "../../state/turn-metrics";
+import { recordCardLeftDiscard } from "../../state/discard-exit";
 import { resolveTargetPlayerIds } from "./player-target-resolver";
 import { addTemporaryKeyword, resolveTemporaryEffectWindow } from "../../effects/temporary-effects";
 import {
@@ -1181,6 +1182,13 @@ export function resolvePlayCardEffect(
       );
     }
 
+    const recordPlayedFromDiscard = () =>
+      recordCardLeftDiscard(ctx, {
+        cardId: chosenCardId as CardInstanceId,
+        ownerId: (ctx.framework.zones.getCardOwner(chosenCardId) ?? playerId) as PlayerId,
+        toZone: "play",
+      });
+
     // A free play uses up its matching reductions once the play route is known: CR 4.3.6.
     const consumeFreePlayCostReductions = () => {
       if (costType === "free") {
@@ -1207,7 +1215,7 @@ export function resolvePlayCardEffect(
         playerId,
       });
       if (isDiscardZoneKey(sourceZoneKey)) {
-        recordDiscardExitThisTurn(ctx);
+        recordPlayedFromDiscard();
       }
 
       // Record the card so turn-metric conditions (e.g. "played-actions >= 3")
@@ -1343,7 +1351,7 @@ export function resolvePlayCardEffect(
       if (isDiscardZoneKey(sourceZoneKey)) {
         resolutionInput.effectType = "play-card";
         resolutionInput.sourceZone = "discard";
-        recordDiscardExitThisTurn(ctx);
+        recordPlayedFromDiscard();
       }
       ctx.G.turnMetadata.cardsPlayedThisTurn.push(chosenCardId);
       ctx.G.turnMetadata.shiftPlayedThisTurn.push(chosenCardId);
@@ -1401,7 +1409,7 @@ export function resolvePlayCardEffect(
     if (isDiscardZoneKey(sourceZoneKey)) {
       resolutionInput.effectType = "play-card";
       resolutionInput.sourceZone = "discard";
-      recordDiscardExitThisTurn(ctx);
+      recordPlayedFromDiscard();
     }
 
     consumeFreePlayCostReductions();
