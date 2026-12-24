@@ -58,11 +58,12 @@ _Full work log — every item, including internal/dev work. The curated public c
 - (pending) Lorcana: a deck entry or player named like a built-in ("toString") is read as a card or crashes
 - (pending) Lorcana: a private value inside another private value reaches a player who may not see it
 - (pending) Lorcana: the state prepared for logging still holds every hand and deck
+- (pending) Lorcana: 11 simulator tests fail and nobody runs the simulator suite (animation packets, Lady, Mulan, The Mob Song)
 
 ### ⚡ Improved
 - (pending) Lorcana: replay the review cases on the v0.8.4 fixes and replace the tests that check nothing
 
-## v0.8.4 — (in progress)
+## v0.8.4 — 2026-12-24
 
 ### 🐛 Fixed
 - Lorcana: public logs name cards chosen from a hidden hand or facedown inkwell
@@ -70,8 +71,8 @@ _Full work log — every item, including internal/dev work. The curated public c
 - Lorcana: Water Has Memory shows the deck's owner the names of their own top four cards
 - Lorcana: Charles Muntz - Obsessive Explorer shows the looked-at card to every player
 - Lorcana: the player filters for saves and replays keep every hand and deck
-- (pending) Lorcana: 28 skipped card and engine tests and 123 assertions that never run
-- (pending) Lorcana: checks that cannot fail or never run (i18n, custom events, frozen lockfile)
+- Lorcana: 28 skipped card and engine tests and 123 assertions that never run
+- Lorcana: checks that cannot fail or never run (i18n, custom events, frozen lockfile)
 - Lorcana: declining a chosen player's "you may" drops the later steps of the ability
 - Lorcana: "choose one" offers modes that have no legal target (Jasmine - Royal Seafarer, Little John - Sir Reginald)
 - Lorcana: "challenges another character" also triggers on a location (Minnie Mouse - Dazzling Dancer and 16 more)
@@ -94,6 +95,8 @@ _Full work log — every item, including internal/dev work. The curated public c
 - Lorcana: the projected board gives every viewer the real ids of facedown ink
 - Lorcana: a player who leaves a 3 or 4 player game shows their hand, deck and inkwell
 - Lorcana: some viewers miss a public reveal, and a private look at the inkwell lasts too long
+- Lorcana: an activated "choose one" ability accepts a mode with no legal card while another mode has one
+- Lorcana: a cost you can no longer pay still pays out, and damage an opponent removes counts as yours (Finish Line, Syndrome's Remote, Bruno, Aurora)
 
 ## v0.8.3 — 2026-12-24
 
