@@ -300,9 +300,7 @@ export class ReplayExporter {
   }
 
   static filterForRole(replayData: MatchReplayData, options: ReplayExportOptions): MatchReplayData {
-    return options.role === "judge"
-      ? replayData
-      : filterReplayForPlayer(replayData, options.playerID, options.playerView);
+    return options.role === "judge" ? replayData : filterReplayForPlayer(replayData, options);
   }
 }
 

@@ -1,6 +1,6 @@
 import type { MoveLog } from "../../types/move-log";
 import type { FilteredMatchView, MatchState, PlayerId, ViewRoleContext } from "./types";
-import type { StaticResourceRefs } from "./static-resources";
+import type { MatchStaticResources, StaticResourceRefs } from "./static-resources";
 
 // =============================================================================
 // Persistence Types
@@ -52,11 +52,21 @@ export interface MatchReplayData {
 }
 
 /** How a player sees a match state, for example `lorcanaRuntimeConfig.playerView`. */
-export type ReplayPlayerView = (state: MatchState, roleCtx: ViewRoleContext) => FilteredMatchView;
+export type ReplayPlayerView = (
+  state: MatchState,
+  roleCtx: ViewRoleContext,
+  staticResources?: MatchStaticResources,
+) => FilteredMatchView;
 
 export type ReplayExportOptions =
   | { role: "judge" }
-  | { role: "player"; playerID: string; playerView: ReplayPlayerView };
+  | {
+      role: "player";
+      playerID: string;
+      playerView: ReplayPlayerView;
+      /** The match's cards: what a player sees can depend on them (Merlin's Cottage). */
+      staticResources: MatchStaticResources;
+    };
 
 export interface AuditLogEntry {
   timestamp: number;
@@ -83,16 +93,16 @@ function filterMoveLogForPlayer(log: MoveLog, playerID: string): MoveLog[] {
  */
 export function filterReplayForPlayer(
   data: MatchReplayData,
-  playerID: string,
-  playerView: ReplayPlayerView,
+  { playerID, playerView, staticResources }: Extract<ReplayExportOptions, { role: "player" }>,
 ): MatchReplayData {
   return {
     matchID: data.matchID,
     metadata: data.metadata,
-    initialState: playerView(data.initialState, {
-      role: "player",
-      playerID,
-    }) as unknown as MatchState,
+    initialState: playerView(
+      data.initialState,
+      { role: "player", playerID },
+      staticResources,
+    ) as unknown as MatchState,
     steps: data.steps.map((step) => ({
       ...step,
       patches: [],
@@ -351,7 +361,7 @@ export class PersistenceManager {
 
     // Filter based on role
     if (options.role === "player") {
-      return filterReplayForPlayer(data, options.playerID, options.playerView);
+      return filterReplayForPlayer(data, options);
     }
 
     return data;

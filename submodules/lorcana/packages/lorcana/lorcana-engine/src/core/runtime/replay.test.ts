@@ -1,10 +1,27 @@
 import { describe, expect, it } from "bun:test";
 import { lorcanaRuntimeConfig } from "../../runtime-game/definition";
-import { LorcanaMultiplayerTestEngine, createMockCharacter } from "../../testing";
+import {
+  LorcanaMultiplayerTestEngine,
+  createMockCharacter,
+  createMockLocation,
+} from "../../testing";
 import { InMemoryPersistence, PersistenceManager, type MatchReplayData } from "./persistence";
 import { ReplayBuilder, ReplayExporter } from "./replay";
 
 const card = (id: string) => createMockCharacter({ id, name: id, cost: 1 });
+const faceupDecks = createMockLocation({
+  id: "faceup-decks",
+  name: "Faceup Decks",
+  cost: 1,
+  abilities: [
+    {
+      id: "faceup-decks-1",
+      type: "static",
+      text: "Each player plays with the top card of their deck faceup.",
+      effect: { type: "reveal-top-card", target: "EACH_PLAYER" },
+    },
+  ] as never,
+});
 const MATCH_CONFIG = {
   matchID: "replay-test",
   maxPlayers: 2,
@@ -87,6 +104,32 @@ describe("replays for one player", () => {
         }),
       ]);
     }
+  });
+
+  it("show the top card of a deck that is played faceup", () => {
+    const engine = LorcanaMultiplayerTestEngine.createWithFixture(
+      { play: [faceupDecks], deck: [card("own-bottom"), card("own-top")] },
+      { deck: [card("their-bottom"), card("their-top")] },
+    );
+    const [below, top] = engine.getCardInstanceIdsInZone("deck", "player_two").map(String);
+    const data = new ReplayBuilder({
+      matchID: "replay-test",
+      rulesetHash: "test",
+      config: MATCH_CONFIG,
+      playerIDs: ["player_one", "player_two"],
+    })
+      .setInitialState(engine.asServer().getState() as never)
+      .build();
+
+    const { initialState } = ReplayExporter.filterForRole(data, {
+      role: "player",
+      playerID: "player_one",
+      playerView: lorcanaRuntimeConfig.playerView,
+      staticResources: engine.asLorcanaPlayerOne().staticResources,
+    } as never);
+    const { cardIndex } = initialState.ctx.zones.private;
+    expect(cardIndex[top!]).toBeDefined();
+    expect(cardIndex[below!]).toBeUndefined();
   });
 
   it("stay complete for a judge", () => {
