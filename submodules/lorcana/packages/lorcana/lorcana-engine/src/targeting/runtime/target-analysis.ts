@@ -133,6 +133,15 @@ export type TargetAnalysis = {
    * round) when the reverse is.
    */
   damageMoveEndpoints?: { from: CardInstanceId[]; to: CardInstanceId[] };
+  /**
+   * Set when several cards are chosen for different parts of one effect ("chosen character of
+   * yours", then "chosen opposing character"): the cards each part may name and how many.
+   */
+  cardSlots?: Array<{
+    candidateIds: CardInstanceId[];
+    minSelections: number;
+    maxSelections: number;
+  }>;
   targetDsl: LorcanaTargetDSL[];
   cardCandidates: CardInstanceId[];
   playerCandidates: PlayerId[];
@@ -2072,6 +2081,22 @@ export function analyzeEffectTargets(
       })),
     movementTargetPairs,
     ...(damageMoveEndpoints ? { damageMoveEndpoints } : {}),
+    ...(chosenCardTargetDescriptors.length > 1 &&
+    explicitDescriptorCount === chosenCardTargetDescriptors.length + (chosenPlayerTarget ? 1 : 0)
+      ? {
+          cardSlots: chosenCardTargetDescriptors.map((descriptor) => ({
+            candidateIds: resolveActionChosenTargetCandidates(
+              [descriptor],
+              playerId,
+              ctx,
+              sourceCardId,
+              options?.eventSnapshot,
+            ),
+            minSelections: descriptorMinSelections(descriptor),
+            maxSelections: descriptorMaxSelections(descriptor, cardCandidates.length),
+          })),
+        }
+      : {}),
     sameOwnerTargetGroups: chosenCardTargetDescriptors
       .filter((descriptor) => descriptor.requireSameOwner)
       .map((descriptor) => {
@@ -2100,6 +2125,60 @@ export function analyzeEffectTargets(
       chosenCardTargetDescriptors.length > 1 &&
       !chosenCardTargetDescriptors.some((d) => d.requireDifferentTargets === true),
   };
+}
+
+/**
+ * Whether the chosen cards can be shared out so that each fills a part of the effect it is
+ * legal for. Each being legal for some part is not enough: two opposing characters must not
+ * answer "chosen character of yours, then chosen opposing character".
+ */
+function fitsCardSlots(
+  cardIds: readonly CardInstanceId[],
+  slots: NonNullable<TargetAnalysis["cardSlots"]>,
+): boolean {
+  const assigned: CardInstanceId[][] = slots.map(() => []);
+  const place = (cardId: CardInstanceId, tried: Set<number>): boolean => {
+    for (const [index, slot] of slots.entries()) {
+      if (tried.has(index) || !slot.candidateIds.includes(cardId)) continue;
+      tried.add(index);
+      const taken = assigned[index]!;
+      if (taken.length < slot.maxSelections) {
+        taken.push(cardId);
+        return true;
+      }
+      const moved = taken.findIndex((other) => place(other, tried));
+      if (moved >= 0) {
+        taken[moved] = cardId;
+        return true;
+      }
+    }
+    return false;
+  };
+
+  // A card no part lists was allowed by the prompt itself (a later step's own candidates).
+  return cardIds
+    .filter((cardId) => slots.some((slot) => slot.candidateIds.includes(cardId)))
+    .every((cardId) => place(cardId, new Set()));
+}
+
+/**
+ * The analysis for an answer that may leave later parts to a later prompt. The cards sent
+ * fill the parts in printed order: a part is reached only once the earlier ones that can be
+ * filled are, so a payment can't be left out ("[A] to [B]", CR 6.1.5.1).
+ */
+export function allowPartialSelection(analysis: TargetAnalysis, targets: unknown): TargetAnalysis {
+  const count = isSlottedTargetInput(targets)
+    ? flattenSlottedTargets(targets).length
+    : targets === undefined
+      ? 0
+      : [targets].flat().length;
+  let needed = 0;
+  const cardSlots = analysis.cardSlots?.map((slot) => {
+    const reached = needed < count;
+    needed += Math.min(slot.minSelections, slot.candidateIds.length);
+    return reached ? slot : { ...slot, maxSelections: 0 };
+  });
+  return { ...analysis, minSelections: 0, ...(cardSlots ? { cardSlots } : {}) };
 }
 
 export function validateAndNormalizeTargetSelection(
@@ -2194,6 +2273,14 @@ export function validateAndNormalizeTargetSelection(
         errorCode: "INVALID_ACTION_TARGETS",
       };
     }
+  }
+
+  if (analysis.cardSlots && !fitsCardSlots(cardIds, analysis.cardSlots)) {
+    return {
+      valid: false,
+      error: "Choose a legal card for each part of the effect",
+      errorCode: "INVALID_ACTION_TARGETS",
+    };
   }
 
   // Validate each typed movement choice before executing the sequence.

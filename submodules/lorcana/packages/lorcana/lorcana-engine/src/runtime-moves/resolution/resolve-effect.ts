@@ -23,7 +23,10 @@ import {
 import { markLastEffectPerformed } from "./action-effects/event-snapshot-utils";
 import { isValidActionResolutionAmount } from "./action-effects/resolution-amount";
 import { scopeResolutionToOpponent } from "./action-effects/for-each-opponent-effect";
-import { buildResolutionSelectionContext } from "./action-effects/selection-context";
+import {
+  buildResolutionSelectionContext,
+  isSelectableChoice,
+} from "./action-effects/selection-context";
 import { resolveRecordedVanishTargets } from "./action-effects/vanish";
 import {
   clearPendingActionChoice,
@@ -983,13 +986,11 @@ function validatePendingEffectParams(
   if (
     pendingEffect.kind === "choice-selection" &&
     pendingEffect.selectionContext?.kind === "choice-selection" &&
-    !pendingEffect.selectionContext.options.some(
-      (option) => option.index === normalizedParams.choiceIndex,
-    )
+    !isSelectableChoice(pendingEffect.selectionContext.options, normalizedParams.choiceIndex)
   ) {
     return {
       valid: false,
-      error: "resolveEffect choiceIndex must identify an existing choice",
+      error: "resolveEffect choiceIndex must identify an available choice",
       errorCode: "INVALID_RESOLVE_EFFECT_CHOICE_INDEX",
     };
   }

@@ -459,6 +459,21 @@ function buildChosenPlayerTargetSelectionContext(
   };
 }
 
+/**
+ * Whether a player may pick this mode: it exists and is legal (CR 1.7.7). When no mode is
+ * legal any of them may be named, as the effect then does nothing.
+ */
+export function isSelectableChoice(
+  options: readonly ResolutionSelectionOption[],
+  choiceIndex: number | undefined,
+): boolean {
+  const choice = options.find((option) => option.index === choiceIndex);
+  return (
+    choice !== undefined &&
+    (choice.legal !== false || options.every((option) => option.legal === false))
+  );
+}
+
 function buildChoiceOptions(
   effect: Record<string, unknown>,
   legalChoiceIndices?: number[],
