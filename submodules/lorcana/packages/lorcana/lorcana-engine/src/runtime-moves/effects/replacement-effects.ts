@@ -18,10 +18,6 @@ import { createProjectionState, getEffectiveStrength } from "../../rules/derived
 import { getOrBuildMoveRegistry } from "../rules/move-registry-cache";
 import { isEffectExpired, resolveEffectWindow } from "../../rules/effect-registry";
 import { resolveTurnOwnerId } from "../../core/runtime/turn-owner";
-import {
-  createStateScopedValueCache,
-  getOrBuildStateScopedValue,
-} from "../../core/runtime/state-scoped-value-cache";
 
 export type ReplacementContext = Pick<PlayCardExecutionContext, "G" | "framework" | "cards">;
 const MAX_REPLACEMENT_PASSES = 100;
@@ -31,10 +27,6 @@ type PrintedReplacementEntry = {
   controllerId: PlayerId;
   ability: ReplacementAbilityDefinition;
 };
-
-const printedReplacementCache = createStateScopedValueCache<Map<string, PrintedReplacementEntry[]>>(
-  { label: "printed-replacement-effects" },
-);
 
 function getPrintedAbilityEventKinds(
   ability: ReplacementAbilityDefinition,
@@ -58,24 +50,11 @@ function getPrintedAbilityEventKinds(
   return [];
 }
 
+/**
+ * Built for each event, never cached by state ID: cards enter and leave play within one
+ * move, and another engine can reach the same state ID for the same match.
+ */
 function buildPrintedReplacementIndex(
-  ctx: ReplacementContext,
-): Map<string, PrintedReplacementEntry[]> {
-  const stateID = (ctx.framework.state as { stateID?: number }).stateID;
-  if (typeof stateID !== "number" || !Number.isFinite(stateID)) {
-    return buildPrintedReplacementIndexFresh(ctx);
-  }
-  const matchID = (ctx.framework.state as { matchID?: string }).matchID ?? "__system__";
-  return getOrBuildStateScopedValue({
-    cache: printedReplacementCache,
-    stateID,
-    actorKey: matchID,
-    cardId: "__printed-replacement-index__",
-    build: () => buildPrintedReplacementIndexFresh(ctx),
-  });
-}
-
-function buildPrintedReplacementIndexFresh(
   ctx: ReplacementContext,
 ): Map<string, PrintedReplacementEntry[]> {
   const index = new Map<string, PrintedReplacementEntry[]>();
