@@ -1,7 +1,13 @@
 import { describe, expect, it } from "bun:test";
-import { LorcanaMultiplayerTestEngine, PLAYER_ONE, PLAYER_TWO } from "@tcg/lorcana-engine/testing";
+import {
+  LorcanaMultiplayerTestEngine,
+  PLAYER_ONE,
+  PLAYER_TWO,
+  createMockCharacter,
+} from "@tcg/lorcana-engine/testing";
 import { dragonFire } from "../../001/actions/130-dragon-fire";
 import { mickeyMouseTrueFriend } from "../../001/characters/012-mickey-mouse-true-friend";
+import { kristoffIcyExplorer } from "./051-kristoff-icy-explorer";
 import { mickeyMouseBobCratchit } from "./159-mickey-mouse-bob-cratchit";
 
 describe("Mickey Mouse - Bob Cratchit", () => {
@@ -107,6 +113,49 @@ describe("Mickey Mouse - Bob Cratchit", () => {
       // The ally should now have the 2 cards under it
       expect(testEngine.getCardsUnder(allyId)).toHaveLength(2);
     });
+
+    // Plan 309: the cards were in the discard, so they leave it.
+    for (const [cardsUnder, drawn] of [
+      [2, 1],
+      [0, 0],
+    ] as const) {
+      it(`Kristoff - Icy Explorer draws ${drawn} when ${cardsUnder} cards leave the discard this way`, () => {
+        const wall = createMockCharacter({
+          id: "bob-wall",
+          name: "Wall",
+          cost: 1,
+          strength: 5,
+          willpower: 9,
+        });
+        const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+          { play: [mickeyMouseBobCratchit, mickeyMouseTrueFriend, kristoffIcyExplorer], deck: 9 },
+          { play: [{ card: wall, exerted: true }], deck: 2 },
+        );
+        const player = testEngine.asPlayerOne();
+        const bobId = testEngine.findCardInstanceId(mickeyMouseBobCratchit, "play", PLAYER_ONE);
+        const allyId = testEngine.findCardInstanceId(mickeyMouseTrueFriend, "play", PLAYER_ONE);
+        for (const cardId of testEngine
+          .getCardInstanceIdsInZone("deck", PLAYER_ONE)
+          .slice(0, cardsUnder)) {
+          testEngine.putCardUnder(bobId, cardId);
+        }
+        const hand = player.getZonesCardCount(PLAYER_ONE).hand;
+        expect(player.challenge(mickeyMouseBobCratchit, wall)).toBeSuccessfulCommand();
+        if (cardsUnder > 0) {
+          expect(
+            player.resolvePendingByCard(mickeyMouseBobCratchit, {
+              resolveOptional: true,
+              targets: [allyId],
+            }),
+          ).toBeSuccessfulCommand();
+        }
+        expect(testEngine.getCardsUnder(allyId)).toHaveLength(cardsUnder);
+        for (let i = 0; i < 3 && player.getBagCount() > 0; i += 1) {
+          player.resolvePendingByCard(kristoffIcyExplorer);
+        }
+        expect(player.getZonesCardCount(PLAYER_ONE).hand).toBe(hand + drawn);
+      });
+    }
 
     it("should allow declining the optional transfer", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
