@@ -17,9 +17,11 @@ const LEGACY_DATABASES = [
 ] as const;
 let legacyMigration: Promise<void> | null = null;
 
+/** Stops as soon as the data expands beyond `maxBytes`, whatever size the file declares. */
 async function decompressBytes(
   data: BlobPart,
   format: CompressionFormat,
+  maxBytes: number = MAX_REPLAY_BYTES,
 ): Promise<Uint8Array<ArrayBuffer>> {
   const stream = new Blob([data])
     .stream()
@@ -29,7 +31,26 @@ async function decompressBytes(
         Uint8Array<ArrayBuffer>
       >,
     );
-  return new Uint8Array(await new Response(stream).arrayBuffer());
+  const reader = stream.getReader();
+  const chunks: Uint8Array<ArrayBuffer>[] = [];
+  let length = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    length += value.byteLength;
+    if (length > maxBytes) {
+      await reader.cancel();
+      throw new ReplayArchiveError("Replay file expands beyond the allowed size.");
+    }
+    chunks.push(value);
+  }
+  const bytes = new Uint8Array(length);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return bytes;
 }
 
 export interface SavedBrowserReplay {
@@ -178,6 +199,7 @@ async function migrateLegacyBrowserReplaysOnce(): Promise<void> {
       )) as Array<{ data?: ArrayBuffer }>;
       for (const record of records) {
         if (!(record.data instanceof ArrayBuffer)) continue;
+        // One unreadable old save must not hide the others; its original stays where it is.
         const playback = await decodeLegacyCanonicalPayload(record.data);
         if (!playback || playback.replay.gameType !== legacy.gameSlug) continue;
         await saveReplayOnDevice(legacy.gameSlug, playback);
@@ -197,11 +219,11 @@ function openNamedDatabase(name: string): Promise<IDBDatabase> {
 }
 
 async function decodeLegacyCanonicalPayload(buffer: ArrayBuffer): Promise<ReplayPlaybackV1 | null> {
-  let bytes = new Uint8Array(buffer);
-  if (bytes[0] === 0x1f && bytes[1] === 0x8b && typeof DecompressionStream !== "undefined") {
-    bytes = await decompressBytes(buffer, "gzip");
-  }
   try {
+    let bytes = new Uint8Array(buffer);
+    if (bytes[0] === 0x1f && bytes[1] === 0x8b && typeof DecompressionStream !== "undefined") {
+      bytes = await decompressBytes(buffer, "gzip");
+    }
     const parsed = ReplayPlaybackV1Schema.safeParse(JSON.parse(new TextDecoder().decode(bytes)));
     return parsed.success ? parsed.data : null;
   } catch {
@@ -409,7 +431,7 @@ async function unzipReplay(bytes: Uint8Array): Promise<Record<string, Uint8Array
     const compressed = bytes.slice(start, start + compressedSize);
     if (method === 0) files[name] = compressed;
     else if (method === 8 && typeof DecompressionStream !== "undefined") {
-      files[name] = await decompressBytes(compressed, "deflate-raw");
+      files[name] = await decompressBytes(compressed, "deflate-raw", uncompressedSize);
     } else throw new ReplayArchiveError("Replay ZIP uses unsupported compression.");
     cursor += 46 + nameLength + extraLength + commentLength;
   }
