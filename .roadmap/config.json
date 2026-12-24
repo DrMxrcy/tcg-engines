@@ -2550,7 +2550,7 @@
     "gitTagOnRelease": false,
     "requireAcceptance": true
   },
-  "last_seen_sha": "2e4de97706ddb4bcfcc0c1bde952df000a9d0a2c",
+  "last_seen_sha": "23b10f5cd19b54bb1cc2d329eff3dd85fc826c37",
   "versionDates": {
     "0.1.1": "2026-12-12",
     "0.1.0": "2026-12-12",

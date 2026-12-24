@@ -35,10 +35,10 @@ _Full work log — every item, including internal/dev work. The curated public c
 - (pending) Lorcana: five cards offer the wrong side or type of target (Promising Lead, Daisy Duck - Trendy Traveler, Ursula - Deal Maker, Tanana, Pluto - Rescue Dog)
 - (pending) Lorcana: "another" counts the card itself (Nick Wilde - Soggy Fox, Iago - Out of Reach)
 - (pending) Lorcana: three smaller card-text mismatches (Zipper, Louis, Sugar Rush Speedway - Starting Line)
-- (pending) Lorcana: "that character" effects still banish or damage a card that already left play (Kuzco - Temperamental Emperor, Merida, Queen of Hearts)
-- (pending) Lorcana: abilities with a chosen cost are offered while their card is exerted or drying, or the ink is missing (Hades - Double Dealer, The Queen - Disguised Peddler)
+- Lorcana: "that character" effects still banish or damage a card that already left play (Kuzco - Temperamental Emperor, Merida, Queen of Hearts)
+- Lorcana: abilities with a chosen cost are offered while their card is exerted or drying, or the ink is missing (Hades - Double Dealer, The Queen - Disguised Peddler)
 - (pending) Lorcana: undo on the server path reverts only the automatic trigger, not the move
-- (pending) Lorcana: MegaBot can be chosen as its own target
+- Lorcana: MegaBot can be chosen as its own target
 - (pending) Lorcana: undo after Merlin's Cottage or Roz - Always Watching has shown a top card
 - (pending) Lorcana: a player is sent their own hidden cards through G and prompts (The Fates - Only One Eye, One Jump Ahead, Boost)
 - (pending) Lorcana: the projected board gives every viewer the real ids of facedown ink

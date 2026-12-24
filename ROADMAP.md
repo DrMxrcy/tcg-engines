@@ -41,7 +41,7 @@
 
 ### [x] v0.8.3 — 100% · 28 items · shipped 2026-12-24 ([history](CHANGELOG.internal.md))
 
-### [ ] v0.8.4 — 0%
+### [ ] v0.8.4 — 10%
 - [ ] **#259 Lorcana: public logs name cards chosen from a hidden hand or facedown inkwell** `bug` — 0% ([plan](.roadmap/plans/259-lorcana-public-logs-name-cards-chosen-from-a-hidden-hand-or-facedown-inkwell.md))
 - [ ] **#260 Lorcana: facedown cards under a character can be identified by every viewer (Boost)** `bug` — 0% ([plan](.roadmap/plans/260-lorcana-facedown-cards-under-a-character-can-be-identified-by-every-viewer-boost.md))
 - [ ] **#261 Lorcana: Water Has Memory shows the deck's owner the names of their own top four cards** `bug` — 0% ([plan](.roadmap/plans/261-lorcana-water-has-memory-shows-the-deck-s-owner-the-names-of-their-own-top-four-cards.md))
@@ -62,10 +62,10 @@
 - [ ] **#276 Lorcana: five cards offer the wrong side or type of target (Promising Lead, Daisy Duck - Trendy Traveler, Ursula - Deal Maker, Tanana, Pluto - Rescue Dog)** `bug` — 0% ([plan](.roadmap/plans/276-lorcana-five-cards-offer-the-wrong-side-or-type-of-target-promising-lead-daisy-duck-trendy-traveler-ursula-deal-maker.md))
 - [ ] **#277 Lorcana: "another" counts the card itself (Nick Wilde - Soggy Fox, Iago - Out of Reach)** `bug` — 0% ([plan](.roadmap/plans/277-lorcana-another-counts-the-card-itself-nick-wilde-soggy-fox-iago-out-of-reach.md))
 - [ ] **#278 Lorcana: three smaller card-text mismatches (Zipper, Louis, Sugar Rush Speedway - Starting Line)** `bug` — 0% ([plan](.roadmap/plans/278-lorcana-three-smaller-card-text-mismatches-zipper-louis-sugar-rush-speedway-starting-line.md))
-- [ ] **#279 Lorcana: "that character" effects still banish or damage a card that already left play (Kuzco - Temperamental Emperor, Merida, Queen of Hearts)** `bug` — 0% ([plan](.roadmap/plans/279-lorcana-that-character-effects-still-banish-or-damage-a-card-that-already-left-play-kuzco-temperamental-emperor-merida.md))
-- [ ] **#280 Lorcana: abilities with a chosen cost are offered while their card is exerted or drying, or the ink is missing (Hades - Double Dealer, The Queen - Disguised Peddler)** `bug` — 0% ([plan](.roadmap/plans/280-lorcana-abilities-with-a-chosen-cost-are-offered-while-their-card-is-exerted-or-drying-or-the-ink-is-missing-hades.md))
+- [x] **#279 Lorcana: "that character" effects still banish or damage a card that already left play (Kuzco - Temperamental Emperor, Merida, Queen of Hearts)** `bug` — 100% ([plan](.roadmap/plans/279-lorcana-that-character-effects-still-banish-or-damage-a-card-that-already-left-play-kuzco-temperamental-emperor-merida.md))
+- [x] **#280 Lorcana: abilities with a chosen cost are offered while their card is exerted or drying, or the ink is missing (Hades - Double Dealer, The Queen - Disguised Peddler)** `bug` — 100% ([plan](.roadmap/plans/280-lorcana-abilities-with-a-chosen-cost-are-offered-while-their-card-is-exerted-or-drying-or-the-ink-is-missing-hades.md))
 - [ ] **#281 Lorcana: undo on the server path reverts only the automatic trigger, not the move** `bug` — 0% ([plan](.roadmap/plans/281-lorcana-undo-on-the-server-path-reverts-only-the-automatic-trigger-not-the-move.md))
-- [ ] **#282 Lorcana: MegaBot can be chosen as its own target** `bug` — 0% ([plan](.roadmap/plans/282-lorcana-megabot-can-be-chosen-as-its-own-target.md))
+- [x] **#282 Lorcana: MegaBot can be chosen as its own target** `bug` — 100% ([plan](.roadmap/plans/282-lorcana-megabot-can-be-chosen-as-its-own-target.md))
 - [ ] **#283 Lorcana: undo after Merlin's Cottage or Roz - Always Watching has shown a top card** `bug` — 0% ([plan](.roadmap/plans/283-lorcana-undo-after-merlin-s-cottage-or-roz-always-watching-has-shown-a-top-card.md))
 - [ ] **#284 Lorcana: a player is sent their own hidden cards through G and prompts (The Fates - Only One Eye, One Jump Ahead, Boost)** `bug` — 0% ([plan](.roadmap/plans/284-lorcana-a-player-is-sent-their-own-hidden-cards-through-g-and-prompts-the-fates-only-one-eye-one-jump-ahead-boost.md))
 - [ ] **#285 Lorcana: the projected board gives every viewer the real ids of facedown ink** `bug` — 0% ([plan](.roadmap/plans/285-lorcana-the-projected-board-gives-every-viewer-the-real-ids-of-facedown-ink.md))
