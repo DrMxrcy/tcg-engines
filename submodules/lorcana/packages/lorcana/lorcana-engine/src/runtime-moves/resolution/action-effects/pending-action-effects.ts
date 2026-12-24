@@ -109,6 +109,7 @@ function clonePendingActionEffectContinuation(
     remainingEffects: continuation.remainingEffects
       ? [...continuation.remainingEffects]
       : undefined,
+    afterDecline: continuation.afterDecline ? [...continuation.afterDecline] : undefined,
     stagedSequence: continuation.stagedSequence
       ? {
           sequenceEffect: continuation.stagedSequence.sequenceEffect,

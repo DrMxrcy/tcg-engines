@@ -2248,6 +2248,17 @@ const actionEffectResolvers: Record<SupportedActionEffectType, ActionEffectResol
         ...options,
         originatesFromOptional: true,
       });
+      const afterDecline = options?.continuation?.remainingEffects;
+      if (
+        result.status === "suspended" &&
+        afterDecline?.length &&
+        !result.pendingEffect.continuation?.afterDecline
+      ) {
+        result.pendingEffect.continuation = {
+          ...result.pendingEffect.continuation,
+          afterDecline: [...afterDecline],
+        };
+      }
       resolutionInput.effectType = inputWithChooser.effectType;
       resolutionInput.sourceZone = inputWithChooser.sourceZone;
       return result;
