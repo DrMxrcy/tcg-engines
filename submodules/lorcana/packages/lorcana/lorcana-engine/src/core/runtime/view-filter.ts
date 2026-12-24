@@ -166,10 +166,10 @@ function filterPublicZoneCards(
       const meta = zones.private.cardMeta[cardId];
       const identityVisible =
         (zoneDef.faceDown !== true && !isFacedownUnderCardMeta(meta)) ||
-        offeredCardIds.has(cardId) ||
         isRevealedToViewer(cardId, reveals, zones.private.cardIndex);
-      const projectedCardId = identityVisible ? cardId : hiddenProjectionCardId(zoneId, index);
-      if (!identityVisible) {
+      const keepsId = identityVisible || offeredCardIds.has(cardId);
+      const projectedCardId = keepsId ? cardId : hiddenProjectionCardId(zoneId, index);
+      if (!keepsId) {
         projectedIds.set(cardId, projectedCardId);
       }
       const indexEntry = zones.private.cardIndex[cardId];
