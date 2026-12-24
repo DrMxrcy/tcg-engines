@@ -57,7 +57,7 @@ export const loseTheWay: ActionCard = {
                   chosen: true,
                 },
                 {
-                  duration: "until-start-of-next-turn",
+                  duration: "their-next-turn",
                   restriction: "cant-ready",
                   target: {
                     reference: "selected-first",

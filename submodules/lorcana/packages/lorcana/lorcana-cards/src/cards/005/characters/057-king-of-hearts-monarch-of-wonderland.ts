@@ -46,7 +46,7 @@ export const kingOfHeartsMonarchOfWonderland: CharacterCard = {
         exert: true,
       },
       effect: {
-        duration: "until-start-of-next-turn",
+        duration: "their-next-turn",
         restriction: "cant-ready",
         target: {
           selector: "chosen",

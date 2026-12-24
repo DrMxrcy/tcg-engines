@@ -58,7 +58,7 @@ export const fragileAsAFlower: ActionCard = {
             type: "exert",
           },
           {
-            duration: "until-start-of-next-turn",
+            duration: "their-next-turn",
             restriction: "cant-ready",
             target: {
               ref: "previous-target",

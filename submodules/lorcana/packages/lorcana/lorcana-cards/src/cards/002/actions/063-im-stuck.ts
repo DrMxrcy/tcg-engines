@@ -35,7 +35,7 @@ export const imStuck: ActionCard = {
       type: "action",
       effect: {
         type: "restriction",
-        duration: "until-start-of-next-turn",
+        duration: "their-next-turn",
         restriction: "cant-ready",
         target: "CHOSEN_EXERTED_CHARACTER",
       },

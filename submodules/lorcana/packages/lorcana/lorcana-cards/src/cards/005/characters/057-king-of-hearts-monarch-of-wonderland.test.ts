@@ -33,11 +33,9 @@ describe("King of Hearts - Monarch of Wonderland", () => {
         }),
       ).toBeSuccessfulCommand();
 
-      // The opponent character should have the cant-ready restriction
-      expect(testEngine.hasRestriction(opponentCharacter, "cant-ready")).toBe(true);
-
       // Pass player one's turn — at start of player two's turn, the character should NOT ready
       expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+      expect(testEngine.hasRestriction(opponentCharacter, "cant-ready")).toBe(true);
       expect(testEngine.isExerted(opponentCharacter)).toBe(true);
     });
 

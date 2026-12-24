@@ -28,10 +28,10 @@ describe("Pot of Honey", () => {
     ).toBeSuccessfulCommand();
 
     expect(testEngine.asPlayerOne().getCardZone(potOfHoney)).toBe("discard");
-    expect(testEngine.hasRestriction(stickyTarget, "cant-ready")).toBe(true);
 
     expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
 
+    expect(testEngine.hasRestriction(stickyTarget, "cant-ready")).toBe(true);
     expect(testEngine.asPlayerTwo().isExerted(stickyTarget)).toBe(true);
   });
 });

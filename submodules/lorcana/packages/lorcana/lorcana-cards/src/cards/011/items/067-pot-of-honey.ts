@@ -47,7 +47,7 @@ export const potOfHoney: ItemCard = {
       effect: {
         type: "restriction",
         restriction: "cant-ready",
-        duration: "until-start-of-next-turn",
+        duration: "their-next-turn",
         target: {
           selector: "chosen",
           count: 1,
