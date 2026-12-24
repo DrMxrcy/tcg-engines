@@ -1,5 +1,10 @@
 import { describe, expect, it } from "bun:test";
-import { LorcanaMultiplayerTestEngine, createMockCharacter } from "@tcg/lorcana-engine/testing";
+import {
+  LorcanaMultiplayerTestEngine,
+  PLAYER_ONE,
+  createMockAction,
+  createMockCharacter,
+} from "@tcg/lorcana-engine/testing";
 import { sisuUnitingDragon } from "./054-sisu-uniting-dragon";
 
 const dragonOne = createMockCharacter({
@@ -139,6 +144,84 @@ describe("Sisu - Uniting Dragon", () => {
 
       // dragonOne is still in deck
       expect(testEngine.asPlayerOne().getCardZone(dragonOne)).toBe("deck");
+    });
+
+    // Plan 301: a repeat is a part of the effect, not a new effect after it.
+    it("the next trigger waits until the last repeat is answered", () => {
+      const watcher = createMockCharacter({
+        id: "sisu-quest-watcher",
+        name: "Quest Watcher",
+        cost: 1,
+        abilities: [
+          {
+            type: "triggered",
+            trigger: { event: "quest", on: "YOUR_CHARACTERS", timing: "whenever" },
+            effect: { type: "gain-lore", amount: 1, target: "CONTROLLER" },
+          },
+        ] as never,
+      });
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+        play: [sisuUnitingDragon, watcher],
+        deck: [nonDragon, dragonTwo, dragonOne],
+      });
+      const player = testEngine.asPlayerOne();
+      expect(player.quest(sisuUnitingDragon)).toBeSuccessfulCommand();
+      expect(player.getBagCount()).toBe(2);
+      expect(
+        player.resolvePendingByCard(sisuUnitingDragon, {
+          destinations: [{ zone: "hand", cards: [dragonOne] }],
+        }),
+      ).toBeSuccessfulCommand();
+      const answer = (zone: "hand" | "deck-bottom", card: typeof dragonOne) => {
+        const [waiting] = player.getBagEffects();
+        expect(player.resolveBag(waiting!.id)).not.toBeSuccessfulCommand();
+        expect(
+          player.resolveNextPending({ destinations: [{ zone, cards: [card] }] }),
+        ).toBeSuccessfulCommand();
+      };
+      answer("hand", dragonTwo);
+      answer("deck-bottom", nonDragon);
+      expect(player.getCardZone(dragonTwo)).toBe("hand");
+    });
+
+    it("the steps after it happen once, after the last repeat, also with an empty deck", () => {
+      const effect = sisuUnitingDragon.abilities![0] as { effect: object };
+      const action = createMockAction({
+        id: "sisu-then-lore",
+        name: "Repeat Then Lore",
+        cost: 0,
+        abilities: [
+          {
+            type: "action",
+            effect: {
+              type: "sequence",
+              steps: [effect.effect, { type: "gain-lore", amount: 1, target: "CONTROLLER" }],
+            },
+          },
+        ] as never,
+      });
+      for (const last of [nonDragon, undefined]) {
+        const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+          hand: [action],
+          deck: [...(last ? [last] : []), dragonTwo, dragonOne],
+        });
+        const player = testEngine.asPlayerOne();
+        expect(player.playCard(action)).toBeSuccessfulCommand();
+        for (const card of [dragonOne, dragonTwo]) {
+          expect(testEngine.getLore(PLAYER_ONE)).toBe(0);
+          expect(
+            player.resolveNextPending({ destinations: [{ zone: "hand", cards: [card] }] }),
+          ).toBeSuccessfulCommand();
+        }
+        if (last) {
+          expect(testEngine.getLore(PLAYER_ONE)).toBe(0);
+          expect(
+            player.resolveNextPending({ destinations: [{ zone: "deck-bottom", cards: [last] }] }),
+          ).toBeSuccessfulCommand();
+        }
+        expect(testEngine.getLore(PLAYER_ONE)).toBe(1);
+        expect(player.getCardZone(action)).toBe("discard");
+      }
     });
   });
 });

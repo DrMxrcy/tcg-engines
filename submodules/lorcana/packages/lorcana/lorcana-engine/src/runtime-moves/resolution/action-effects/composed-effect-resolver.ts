@@ -3019,50 +3019,6 @@ const actionEffectResolvers: Record<SupportedActionEffectType, ActionEffectResol
         : inspectedCards.length > 0,
     );
 
-    // Handle repeatOnHandMatch: if any card was placed into hand, re-queue this scry effect.
-    // Used for "repeat this effect" cards (e.g. Sisu - Uniting Dragon).
-    if (scryEffect.repeatOnHandMatch === true) {
-      const resolvedDestinations = Array.isArray(resolutionInput.destinations)
-        ? resolutionInput.destinations
-        : [];
-      const handSelection = resolvedDestinations.find((d) => d.zone === "hand");
-      const cardsMovedToHand = Array.isArray(handSelection?.cards) ? handSelection.cards : [];
-
-      if (cardsMovedToHand.length > 0) {
-        const deckPlayerId = resolveScryDeckPlayerId(cardPlayed, selectedPlayerIds);
-        const nextTopCards = getScryLookedAtCards(ctx, deckPlayerId, scryAmount ?? 1);
-
-        if (nextTopCards.length > 0) {
-          const defaultChooser = getCurrentActionActorId(ctx, cardPlayed);
-          const effectChooser = (scryEffect as { chooser?: unknown }).chooser;
-          const chooserId =
-            effectChooser != null
-              ? (resolveTargetPlayerIds(ctx, cardPlayed, effectChooser as never)[0] ??
-                defaultChooser)
-              : defaultChooser;
-          const revealWindowIds = [ctx.framework.zones.reveal(nextTopCards, [chooserId])];
-          const repeatPendingEffect = createPendingActionEffect(ctx, {
-            kind: "scry-selection",
-            sourceCardId: cardPlayed.cardId,
-            controllerId: cardPlayed.playerId,
-            chooserId,
-            abilityIndex: options?.sourceAbilityIndex,
-            cardPlayed,
-            effect: scryEffect,
-            resolutionInput: {
-              ...resolutionInput,
-              destinations: undefined,
-              eventSnapshot: {
-                revealedCardIds: nextTopCards,
-                revealWindowIds,
-              },
-            },
-          });
-          enqueuePendingActionEffect(ctx, repeatPendingEffect);
-        }
-      }
-    }
-
     // Execute any action cards that were sent to a "play" destination with cost: "free".
     // The scry resolver already moved them to the play zone; now run their effects and
     // finalize them to discard, matching the normal action-card play lifecycle.
@@ -3124,6 +3080,37 @@ const actionEffectResolvers: Record<SupportedActionEffectType, ActionEffectResol
       // CR 1.8.1.4: a character that entered play with lethal entry damage is banished by
       // the game state check after its play event is recorded.
       sweepLethalDamageInPlay(ctx, { reasonCardId: cardPlayed.cardId });
+    }
+
+    // "Repeat this effect" (Sisu - Uniting Dragon): look again as one more part of this
+    // effect, so the steps after it and the next trigger wait for the answer.
+    const cardsPutInHand = resolutionInput.destinations?.find(
+      (destination) => destination.zone === "hand",
+    )?.cards;
+    if (
+      scryEffect.repeatOnHandMatch === true &&
+      (cardsPutInHand?.length ?? 0) > 0 &&
+      getScryLookedAtCards(
+        ctx,
+        resolveScryDeckPlayerId(cardPlayed, selectedPlayerIds),
+        scryAmount ?? 1,
+      ).length > 0
+    ) {
+      return resolveActionEffect(
+        ctx,
+        cardPlayed,
+        scryEffect,
+        {
+          ...resolutionInput,
+          destinations: undefined,
+          eventSnapshot: {
+            ...resolutionInput.eventSnapshot,
+            revealedCardIds: undefined,
+            revealWindowIds: undefined,
+          },
+        },
+        options,
+      );
     }
 
     return RESOLVED_ACTION_EFFECT;
