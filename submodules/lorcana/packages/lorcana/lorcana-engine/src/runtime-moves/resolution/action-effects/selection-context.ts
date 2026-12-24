@@ -761,7 +761,7 @@ function deriveLegalChoiceIndices(
   });
 }
 
-export function startsWithDeckSearch(effect: unknown): boolean {
+function startsWithDeckSearch(effect: unknown): boolean {
   const record = asRecord(effect);
   const steps = record?.type === "sequence" ? (record.steps ?? record.effects) : undefined;
   return Array.isArray(steps) ? startsWithDeckSearch(steps[0]) : record?.type === "search-deck";

@@ -1322,7 +1322,9 @@ function buildTargetVariants(args: {
       });
     }
 
-    const minSelections = selectionContext.minSelections;
+    // Finding nothing is legal in a deck search, but never better than taking a card.
+    const minSelections =
+      effect.type === "search-deck" && pool.length > 0 ? 1 : selectionContext.minSelections;
     // Every combination of the capped pool is enumerated, so the search-cap diagnostic
     // below reports an exact count.
     const { combinations } = enumerateBoundedCombinations(

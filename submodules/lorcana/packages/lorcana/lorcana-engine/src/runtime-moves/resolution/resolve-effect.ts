@@ -15,6 +15,7 @@ import {
   getReusableChosenTargetSignature,
   resolveActionEffect,
 } from "./action-effects/composed-effect-resolver";
+import { isSearchDeckEffect } from "./action-effects/search-deck-effect";
 import { isScryEffect, validateScrySelection } from "./action-effects/scry-effect";
 import {
   getTargetedPlayCardEffect,
@@ -185,6 +186,7 @@ function buildContinuationResolutionInput(
       ? {
           ...inputWithoutOptional,
           targetSelectionResolved: undefined,
+          searchFoundNothing: undefined,
         }
       : inputWithoutOptional;
   // Clear destinations and scry-specific eventSnapshot fields so that the
@@ -1398,6 +1400,7 @@ export const resolveEffect: LorcanaMoveDefinition<"resolveEffect"> = {
         : mergeActionResolutionInput(pendingEffect.resolutionInput, normalizedParams);
     if (didResolveTargetSelectionWithoutTargets) {
       resolutionInput.targetSelectionResolved = true;
+      resolutionInput.searchFoundNothing = isSearchDeckEffect(pendingEffect.effect) || undefined;
     }
     let replayStagedSequence = pendingEffect.continuation?.stagedSequence;
 

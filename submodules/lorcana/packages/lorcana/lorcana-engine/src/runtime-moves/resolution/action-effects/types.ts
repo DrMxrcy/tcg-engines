@@ -36,6 +36,8 @@ type ActionResolutionInput = {
   currentTargets?: TargetSelectionInput;
   contextTargets?: TargetSelectionInput;
   targetSelectionResolved?: boolean;
+  /** The answer to a deck search prompt was no card (CR 7.1.4). */
+  searchFoundNothing?: boolean;
   amount?: Amount;
   namedCard?: string;
   resolveOptional?: boolean;
