@@ -60,6 +60,23 @@ describe("We Know the Way", () => {
     expect(testEngine.asPlayerOne()).toHaveZoneCounts({ discard: 1 });
   });
 
+  it("declined with the play itself, the revealed card also stays on top of the deck", () => {
+    // "Otherwise" is about a card with another name, not about declining.
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      hand: [weKnowTheWay],
+      inkwell: weKnowTheWay.cost,
+      discard: [simbaProtectiveCub],
+      deck: [simbaProtectiveCub],
+    });
+    expect(
+      testEngine.asPlayerOne().playCard(weKnowTheWay, {
+        targets: [simbaProtectiveCub],
+        resolveOptional: false,
+      }),
+    ).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne()).toHaveZoneCounts({ hand: 0, discard: 1, play: 0, deck: 2 });
+  });
+
   it("regression: cycling combo — outer card goes to discard once the free play is accepted so the inner card can target it", () => {
     // Two copies: A in hand, B in discard, empty deck.
     // After A's optional is accepted and B starts resolving its own effects, A must already

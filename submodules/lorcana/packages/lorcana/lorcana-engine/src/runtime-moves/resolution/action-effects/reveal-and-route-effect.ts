@@ -41,6 +41,19 @@ function isMultiDestinationFallback(
   );
 }
 
+/** The player puts the card on one of the fallback's places: a scry of that one card. */
+function buildFallbackChoice(
+  effect: RevealAndRouteEffect,
+  fallback: Extract<RevealAndRouteFallback, { destinations: unknown }>,
+) {
+  return {
+    type: "scry" as const,
+    amount: 1,
+    target: effect.target ?? "CONTROLLER",
+    destinations: fallback.destinations,
+  };
+}
+
 function applyRevealAndRouteFallback(
   ctx: PlayCardExecutionContext,
   cardPlayed: CardPlayedPayload,
@@ -66,12 +79,7 @@ function applyRevealAndRouteFallback(
     return resolveNestedEffect(
       ctx,
       cardPlayed,
-      {
-        type: "scry",
-        amount: 1,
-        target: effect.target ?? "CONTROLLER",
-        destinations: fallback.destinations,
-      },
+      buildFallbackChoice(effect, fallback),
       resolutionInput,
       options,
     );
@@ -174,11 +182,27 @@ export function resolveRevealAndRouteEffect(
               steps: [routeEffect, ...route.sideEffects],
             }
           : routeEffect;
-      const nestedEffect = {
+      const optional = {
         type: "optional" as const,
         effect: optionalEffect,
         chooser: "CONTROLLER" as const,
       };
+      // "Otherwise" is about the revealed card, so a declined card stays where it is. Only a
+      // card that offers top or bottom (Charles Muntz) still asks where it goes.
+      const fallback = effect.fallback ?? DEFAULT_FALLBACK;
+      const nestedEffect = isMultiDestinationFallback(fallback)
+        ? {
+            type: "sequence" as const,
+            steps: [
+              optional,
+              {
+                type: "conditional" as const,
+                condition: { type: "not" as const, condition: { type: "if-you-do" as const } },
+                then: buildFallbackChoice(effect, fallback),
+              },
+            ],
+          }
+        : optional;
 
       const result = resolveNestedEffect(ctx, cardPlayed, nestedEffect, resolutionInput, options);
 
@@ -188,19 +212,10 @@ export function resolveRevealAndRouteEffect(
         (currentZone === "deck" || currentZone.startsWith("deck:"));
 
       if (result.status === "resolved") {
-        // Player resolved the optional. Check if card was played or declined.
-        // If card is still in deck (not played), apply fallback (single dest or choose top/bottom).
+        // Declined, or it could not be played.
         if (stillOnDeck) {
-          return applyRevealAndRouteFallback(
-            ctx,
-            cardPlayed,
-            effect,
-            topCard,
-            targetPlayerId,
-            resolutionInput,
-            resolveNestedEffect,
-            options,
-          );
+          markLastEffectPerformed(resolutionInput.eventSnapshot, false);
+          return result;
         }
 
         markLastEffectPerformed(resolutionInput.eventSnapshot, true);

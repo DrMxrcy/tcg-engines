@@ -75,6 +75,32 @@ describe("Charles Muntz - Obsessive Explorer", () => {
     );
   });
 
+  it("lets you decline Kevin and put him on the bottom of your deck", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      play: [charlesMuntzObsessiveExplorer],
+      deck: [bottomCard, kevin],
+    });
+    const me = testEngine.asPlayerOne();
+    expect(me.quest(charlesMuntzObsessiveExplorer)).toBeSuccessfulCommand();
+    expect(
+      me.resolvePendingByCard(charlesMuntzObsessiveExplorer, { resolveOptional: false }),
+    ).toBeSuccessfulCommand();
+    expect(me.getPendingEffects()).toHaveLength(1);
+    expect(
+      me.resolveNextPending({
+        destinations: [
+          { zone: "deck-top", cards: [] },
+          { zone: "deck-bottom", cards: [kevin] },
+        ],
+      }),
+    ).toBeSuccessfulCommand();
+    expect(testEngine.getCardDefinitionIdsInZone("deck", PLAYER_ONE)).toEqual([
+      kevin.id,
+      bottomCard.id,
+    ]);
+    expect(me.getLore(PLAYER_ONE)).toBe(charlesMuntzObsessiveExplorer.lore);
+  });
+
   it("lets you put a non-Kevin top card on the bottom of your deck (FIND THAT BIRD)", () => {
     const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
       play: [charlesMuntzObsessiveExplorer],
