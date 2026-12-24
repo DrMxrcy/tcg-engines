@@ -1,5 +1,6 @@
 import type { CardInstanceId, PlayerId } from "#core";
 import type { CardPlayedPayload } from "../../../types";
+import { markLastEffectPerformed } from "./event-snapshot-utils";
 import { resolveTargetPlayerIds } from "./player-target-resolver";
 import type { ActionResolutionInput, PlayCardExecutionContext } from "./types";
 import { isDiscardZoneKey } from "../../state/turn-metrics";
@@ -82,6 +83,8 @@ export function resolvePutInHandEffect(
     effect.target,
     resolutionInput.targets,
   );
+  resolutionInput.eventSnapshot ??= {};
+  markLastEffectPerformed(resolutionInput.eventSnapshot, false);
   if (targetPlayerIds.length === 0) {
     return;
   }
@@ -109,7 +112,6 @@ export function resolvePutInHandEffect(
     });
   }
 
-  if (resolutionInput.eventSnapshot) {
-    resolutionInput.eventSnapshot.chosenCardId = chosenCardId;
-  }
+  resolutionInput.eventSnapshot.chosenCardId = chosenCardId;
+  markLastEffectPerformed(resolutionInput.eventSnapshot, true);
 }

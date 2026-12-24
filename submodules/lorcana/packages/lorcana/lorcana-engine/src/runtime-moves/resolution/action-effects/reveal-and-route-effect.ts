@@ -175,34 +175,34 @@ export function resolveRevealAndRouteEffect(
         return { status: "resolved" };
       }
 
-      const optionalEffect =
-        route.destination.zone !== "play" && route.sideEffects && route.sideEffects.length > 0
-          ? {
-              type: "sequence" as const,
-              steps: [routeEffect, ...route.sideEffects],
-            }
-          : routeEffect;
-      const optional = {
+      const sideEffects = route.destination.zone === "play" ? [] : (route.sideEffects ?? []);
+      const optionalOf = (inner: unknown) => ({
         type: "optional" as const,
-        effect: optionalEffect,
+        effect: inner,
         chooser: "CONTROLLER" as const,
-      };
+      });
       // "Otherwise" is about the revealed card, so a declined card stays where it is. Only a
-      // card that offers top or bottom (Charles Muntz) still asks where it goes.
+      // card that offers top or bottom (Charles Muntz) still asks where it goes. That depends
+      // on the card having moved, not on its side effects: a lore gain can be prevented.
       const fallback = effect.fallback ?? DEFAULT_FALLBACK;
       const nestedEffect = isMultiDestinationFallback(fallback)
         ? {
             type: "sequence" as const,
             steps: [
-              optional,
+              optionalOf(routeEffect),
               {
                 type: "conditional" as const,
-                condition: { type: "not" as const, condition: { type: "if-you-do" as const } },
-                then: buildFallbackChoice(effect, fallback),
+                condition: { type: "if-you-do" as const },
+                then: { type: "sequence" as const, steps: sideEffects },
+                else: buildFallbackChoice(effect, fallback),
               },
             ],
           }
-        : optional;
+        : optionalOf(
+            sideEffects.length > 0
+              ? { type: "sequence" as const, steps: [routeEffect, ...sideEffects] }
+              : routeEffect,
+          );
 
       const result = resolveNestedEffect(ctx, cardPlayed, nestedEffect, resolutionInput, options);
 
