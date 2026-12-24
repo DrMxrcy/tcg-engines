@@ -86,9 +86,7 @@ function applyRevealAndRouteFallback(
   }
 
   moveCardToDestination(ctx, topCard, fallback, targetPlayerId);
-  if (effect.visibility !== "controller") {
-    logRevealAndRouteFallback(ctx, cardPlayed, topCard, fallback, targetPlayerId);
-  }
+  logRevealAndRouteFallback(ctx, cardPlayed, topCard, fallback, targetPlayerId);
   markLastEffectPerformed(resolutionInput.eventSnapshot, false);
   return { status: "resolved" };
 }
@@ -107,7 +105,7 @@ export function resolveRevealAndRouteEffect(
   ) => ActionResolutionResult,
   options?: ActionEffectResolutionOptions,
 ): ActionResolutionResult {
-  // Step 1: Reveal the top card of the deck, or only look at it
+  // Step 1: Reveal the top card of the deck
   const targetPlayerIds = resolveTargetPlayerIds(
     ctx,
     cardPlayed,
@@ -130,12 +128,20 @@ export function resolveRevealAndRouteEffect(
   resolutionInput.eventSnapshot ??= {};
   resolutionInput.eventSnapshot.revealedCardIds = [topCard];
 
-  const onlyLooked = effect.visibility === "controller";
-  if (onlyLooked) {
-    ctx.framework.zones.reveal([topCard], [cardPlayed.playerId], revealWindowExpiry(ctx));
-  } else {
-    revealToEveryone(ctx, cardPlayed, topCard, targetPlayerId);
-  }
+  ctx.framework.zones.reveal([topCard], "all", revealWindowExpiry(ctx));
+
+  ctx.framework.log(
+    createLorcanaLogProjection(
+      "lorcana.effect.resolve.revealTopCard",
+      {
+        playerId: cardPlayed.playerId,
+        targetPlayerId,
+        revealedCardId: topCard,
+      },
+      { mode: "PUBLIC" },
+      "action",
+    ),
+  );
 
   // Step 2: Check routes in order
   for (const route of effect.routes) {
@@ -164,23 +170,15 @@ export function resolveRevealAndRouteEffect(
             : undefined;
 
       if (!routeEffect) {
-        if (onlyLooked) revealToEveryone(ctx, cardPlayed, topCard, targetPlayerId);
         moveCardToDestination(ctx, topCard, route.destination, targetPlayerId);
         markLastEffectPerformed(resolutionInput.eventSnapshot, true);
         return { status: "resolved" };
       }
 
       const sideEffects = route.destination.zone === "play" ? [] : (route.sideEffects ?? []);
-      // "You may reveal it and ...": taking a card that was only looked at shows it.
-      const takeSteps = onlyLooked
-        ? [
-            { type: "reveal-top-card" as const, target: effect.target ?? ("CONTROLLER" as const) },
-            routeEffect,
-          ]
-        : [routeEffect];
-      const optionalOf = (steps: readonly unknown[]) => ({
+      const optionalOf = (inner: unknown) => ({
         type: "optional" as const,
-        effect: steps.length > 1 ? { type: "sequence" as const, steps } : steps[0],
+        effect: inner,
         chooser: "CONTROLLER" as const,
       });
       // "Otherwise" is about the revealed card, so a declined card stays where it is. Only a
@@ -191,7 +189,7 @@ export function resolveRevealAndRouteEffect(
         ? {
             type: "sequence" as const,
             steps: [
-              optionalOf(takeSteps),
+              optionalOf(routeEffect),
               {
                 type: "conditional" as const,
                 condition: { type: "if-you-do" as const },
@@ -200,7 +198,11 @@ export function resolveRevealAndRouteEffect(
               },
             ],
           }
-        : optionalOf([...takeSteps, ...sideEffects]);
+        : optionalOf(
+            sideEffects.length > 0
+              ? { type: "sequence" as const, steps: [routeEffect, ...sideEffects] }
+              : routeEffect,
+          );
 
       const result = resolveNestedEffect(ctx, cardPlayed, nestedEffect, resolutionInput, options);
 
@@ -249,7 +251,6 @@ export function resolveRevealAndRouteEffect(
     }
 
     // Non-optional route or non-play destination: move card directly
-    if (onlyLooked) revealToEveryone(ctx, cardPlayed, topCard, targetPlayerId);
     moveCardToDestination(ctx, topCard, route.destination, targetPlayerId);
     // A route to the bottom of the deck logs like the bottom fallback does.
     logRevealAndRouteFallback(ctx, cardPlayed, topCard, route.destination, targetPlayerId);
@@ -278,28 +279,6 @@ export function resolveRevealAndRouteEffect(
     resolutionInput,
     resolveNestedEffect,
     options,
-  );
-}
-
-function revealToEveryone(
-  ctx: PlayCardExecutionContext,
-  cardPlayed: CardPlayedPayload,
-  cardId: CardInstanceId,
-  targetPlayerId: PlayerId,
-): void {
-  ctx.framework.zones.reveal([cardId], "all", revealWindowExpiry(ctx));
-
-  ctx.framework.log(
-    createLorcanaLogProjection(
-      "lorcana.effect.resolve.revealTopCard",
-      {
-        playerId: cardPlayed.playerId,
-        targetPlayerId,
-        revealedCardId: cardId,
-      },
-      { mode: "PUBLIC" },
-      "action",
-    ),
   );
 }
 

@@ -2957,11 +2957,18 @@ const actionEffectResolvers: Record<SupportedActionEffectType, ActionEffectResol
       enterPlayExerted: resolutionInput.enterPlayExerted,
     });
 
-    markLastEffectPerformed(resolutionInput.eventSnapshot, inspectedCards.length > 0);
+    const scryEffect = effect as ScryEffect;
+    markLastEffectPerformed(
+      resolutionInput.eventSnapshot,
+      scryEffect.performedIfPutInHand === true
+        ? inspectedCards.some(
+            (cardId) => ctx.framework.zones.getCardZone(cardId)?.split(":")[0] === "hand",
+          )
+        : inspectedCards.length > 0,
+    );
 
     // Handle repeatOnHandMatch: if any card was placed into hand, re-queue this scry effect.
     // Used for "repeat this effect" cards (e.g. Sisu - Uniting Dragon).
-    const scryEffect = effect as ScryEffect;
     if (scryEffect.repeatOnHandMatch === true) {
       const resolvedDestinations = Array.isArray(resolutionInput.destinations)
         ? resolutionInput.destinations
