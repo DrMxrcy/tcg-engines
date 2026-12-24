@@ -131,6 +131,7 @@ import {
 } from "../../rules/static-ability-utils";
 import { getOrBuildMoveRegistry } from "../../rules/move-registry-cache";
 import type { StaticEffectRegistry } from "../../../rules/static-effect-registry";
+import { discardCardsAsCost } from "../../effects/discard-cost";
 import { getActivePlayFromUnderPermissions } from "../../effects/play-from-under-permissions";
 import {
   consumePlayFromDiscardPermission,
@@ -2428,12 +2429,7 @@ export const playCard: LorcanaMoveDefinition<"playCard"> = {
             throw new Error("Shift discard cost not satisfied");
           }
           // Move each discarded card from hand to discard
-          for (const discardId of shiftDiscardCards) {
-            ctx.framework.zones.moveCard(discardId, {
-              zone: "discard",
-              playerId: currentPlayer,
-            });
-          }
+          discardCardsAsCost(ctx, currentPlayer, shiftDiscardCards);
           inkPaid = 0;
         } else if ("deckBottomTargets" in params && params.deckBottomTargets !== undefined) {
           const deckBottomTargets = params.deckBottomTargets;

@@ -7,6 +7,7 @@ import {
 import { flotsamJetsamEntanglingEels } from "./044-flotsam-jetsam-entangling-eels";
 import { flotsamUrsulasBaby } from "./043-flotsam-ursulas-baby";
 import { jetsamUrsulasBaby } from "./046-jetsam-ursulas-baby";
+import { sheriffOfNottinghamCorruptOfficial } from "../../003/characters/191-sheriff-of-nottingham-corrupt-official";
 import { flotsamRiffraff } from "../../003/characters/072-flotsam-riffraff";
 
 const handFodder1 = createMockCharacter({
@@ -73,6 +74,49 @@ describe("Flotsam & Jetsam - Entangling Eels", () => {
       expect(testEngine.asPlayerOne().getCardZone(flotsamJetsamEntanglingEels)).toBe("play");
       expect(testEngine.asPlayerOne().getCardZone(handFodder1)).toBe("discard");
       expect(testEngine.asPlayerOne().getCardZone(handFodder2)).toBe("discard");
+    });
+
+    it("each card discarded to pay for Shift triggers 'whenever you discard a card' once", () => {
+      const victim = createMockCharacter({
+        id: "flotsam-shift-victim",
+        name: "Victim",
+        cost: 3,
+        willpower: 5,
+      });
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          inkwell: 0,
+          play: [flotsamUrsulasBaby, sheriffOfNottinghamCorruptOfficial],
+          hand: [handFodder1, handFodder2, flotsamJetsamEntanglingEels],
+          deck: 2,
+        },
+        { play: [victim], deck: 2 },
+      );
+      const player = testEngine.asPlayerOne();
+
+      expect(
+        player.playCard(flotsamJetsamEntanglingEels, {
+          cost: {
+            cost: "shift",
+            shiftTarget: testEngine.findCardInstanceId(flotsamUrsulasBaby, "play", PLAYER_ONE),
+            discardCards: [
+              testEngine.findCardInstanceId(handFodder1, "hand", PLAYER_ONE),
+              testEngine.findCardInstanceId(handFodder2, "hand", PLAYER_ONE),
+            ],
+          },
+        }),
+      ).toBeSuccessfulCommand();
+      expect(player.getCardZone(flotsamJetsamEntanglingEels)).toBe("play");
+      expect(player.getBagCount()).toBe(2);
+
+      for (const damage of [1, 2]) {
+        const [trigger] = player.getBagEffects();
+        expect(
+          player.resolveBag(trigger!.id, { resolveOptional: true, targets: [victim] }),
+        ).toBeSuccessfulCommand();
+        expect(player.getDamage(victim)).toBe(damage);
+      }
+      expect(player.getBagCount()).toBe(0);
     });
 
     it("cannot shift without discarding 2 cards", () => {
