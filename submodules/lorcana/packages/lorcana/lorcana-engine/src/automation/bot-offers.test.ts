@@ -5,6 +5,7 @@ import {
   PLAYER_ONE,
   createMockCharacter,
   createMockItem,
+  createMockLocation,
 } from "../testing";
 import { AUTOMATED_ACTION_STRATEGIES } from "./strategy-registry";
 
@@ -123,6 +124,46 @@ describe("a quest that wins the game", () => {
         ).toMatchObject({ family: "quest" });
         expect(engine.getLore(PLAYER_ONE)).toBe(goal);
       }
+    });
+  }
+});
+
+// Plan 347
+describe("a quest that does not win the game", () => {
+  const quester = createMockCharacter({ id: "bot-one-lore", name: "One Lore", cost: 3, lore: 1 });
+  const playable = createMockCharacter({ id: "bot-next", name: "Next", cost: 1, lore: 1 });
+  const location = createMockLocation({
+    id: "bot-location",
+    name: "Bot Location",
+    cost: 1,
+    moveCost: 9,
+    lore: 1,
+  });
+  const reckless = createMockCharacter({
+    id: "bot-reckless",
+    name: "Reckless",
+    cost: 3,
+    lore: 1,
+    abilities: [{ id: "bot-reckless-1", type: "keyword", keyword: "Reckless", text: "Reckless" }],
+  });
+  for (const { id, strategy } of strategies) {
+    it(`is not put first because of a location or a Reckless character (${id})`, () => {
+      const firstFamily = (...others: (typeof location | typeof reckless)[]) =>
+        LorcanaMultiplayerTestEngine.createWithFixture(
+          {
+            hand: [playable],
+            inkwell: 3,
+            play: [quester, ...others].map((card) => ({ card, isDrying: false })),
+            lore: 18,
+            deck: 3,
+          },
+          { deck: 3 },
+        )
+          .asPlayerOne()
+          .enumerateAutomatedActions({ strategy }).candidates[0]?.family;
+      const usual = firstFamily();
+      expect(firstFamily(location)).toBe(usual);
+      expect(firstFamily(reckless)).toBe(usual);
     });
   }
 });

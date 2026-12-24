@@ -80,27 +80,26 @@ export function getPlayerLoreGoal(
   return context.board.players[playerId]?.loreToWin ?? DEFAULT_LORE_TO_WIN;
 }
 
+/** Lore a card in play gives if it quests now. Only characters quest (CR 4.5.1), never with Reckless. */
+function getQuestLore(context: AutomatedActionPlanningContext, cardId: string): number {
+  const card = getProjectedCard(context, cardId);
+  const canQuest =
+    card?.cardType === "character" &&
+    card.exerted !== true &&
+    card.drying !== true &&
+    card.hasReckless !== true &&
+    card.hasQuestRestriction !== true;
+
+  return canQuest ? Math.max(0, card.lore ?? 0) : 0;
+}
+
 export function getQuestPotentialForPlayer(
   context: AutomatedActionPlanningContext,
   playerId: string,
 ): number {
   const inPlay = context.board.players[playerId]?.play ?? [];
 
-  return inPlay.reduce((total, cardId) => {
-    const card = getProjectedCard(context, String(cardId));
-    if (!card) {
-      return total;
-    }
-
-    const lore = card.lore ?? 0;
-    const canQuest =
-      lore > 0 &&
-      card.exerted !== true &&
-      card.drying !== true &&
-      card.hasQuestRestriction !== true;
-
-    return canQuest ? total + lore : total;
-  }, 0);
+  return inPlay.reduce((total, cardId) => total + getQuestLore(context, String(cardId)), 0);
 }
 
 export function getQuestPotentialForPlayerExcluding(
@@ -108,27 +107,12 @@ export function getQuestPotentialForPlayerExcluding(
   playerId: string,
   excludeCardId: string,
 ): number {
+  const potential = getQuestPotentialForPlayer(context, playerId);
   const inPlay = context.board.players[playerId]?.play ?? [];
 
-  return inPlay.reduce((total, cardId) => {
-    if (String(cardId) === excludeCardId) {
-      return total;
-    }
-
-    const card = getProjectedCard(context, String(cardId));
-    if (!card) {
-      return total;
-    }
-
-    const lore = card.lore ?? 0;
-    const canQuest =
-      lore > 0 &&
-      card.exerted !== true &&
-      card.drying !== true &&
-      card.hasQuestRestriction !== true;
-
-    return canQuest ? total + lore : total;
-  }, 0);
+  return inPlay.some((cardId) => String(cardId) === excludeCardId)
+    ? potential - getQuestLore(context, excludeCardId)
+    : potential;
 }
 
 export function canActorReachLoreGoalByQuesting(context: AutomatedActionPlanningContext): boolean {
