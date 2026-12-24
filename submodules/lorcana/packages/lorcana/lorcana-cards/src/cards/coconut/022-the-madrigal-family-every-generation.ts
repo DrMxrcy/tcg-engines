@@ -23,6 +23,7 @@ export const theMadrigalFamilyEveryGenerationCoconut: CoconutDefinition = {
       text: "During your turn, whenever you remove 1 or more damage from one of your characters, you may ready them. If you do, they can't quest or challenge for the rest of this turn.",
       trigger: {
         event: "remove-damage",
+        sourceFilter: { sourceController: "you" },
         on: "YOUR_CHARACTERS",
         timing: "whenever",
         restrictions: [{ type: "during-turn", whose: "your" }],

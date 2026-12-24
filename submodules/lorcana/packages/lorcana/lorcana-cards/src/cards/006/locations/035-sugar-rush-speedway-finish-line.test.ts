@@ -5,6 +5,7 @@ import {
   PLAYER_ONE,
   createMockCharacter,
 } from "@tcg/lorcana-engine/testing";
+import { goofySetForAdventure } from "../../009/characters/074-goofy-set-for-adventure";
 import { sugarRushSpeedwayFinishLine } from "./035-sugar-rush-speedway-finish-line";
 
 const startingLineI18n = {
@@ -82,6 +83,40 @@ describe("Sugar Rush Speedway - Finish Line", () => {
     expect(testEngine.asPlayerOne().getCardZone(drawOne)).toBe("hand");
     expect(testEngine.asPlayerOne().getCardZone(drawTwo)).toBe("hand");
     expect(testEngine.asPlayerOne().getCardZone(drawThree)).toBe("hand");
+  });
+
+  it("pays out only once when two moves put two triggers in the bag", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      play: [
+        startingLine,
+        sugarRushSpeedwayFinishLine,
+        { card: goofySetForAdventure, atLocation: startingLine },
+        { card: racer, atLocation: startingLine },
+      ],
+      deck: 10,
+      inkwell: 7,
+    });
+    const player = testEngine.asPlayerOne();
+
+    expect(
+      player.moveCharacterToLocation(goofySetForAdventure, sugarRushSpeedwayFinishLine),
+    ).toBeSuccessfulCommand();
+    expect(
+      player.resolvePendingByCard(goofySetForAdventure, {
+        resolveOptional: true,
+        targets: [racer],
+      }),
+    ).toBeSuccessfulCommand();
+    // Goofy draws 1. Both Finish Line triggers wait in the bag.
+    expect(player.getBagCount()).toBe(2);
+
+    for (const { id } of player.getBagEffects()) {
+      player.resolveBag(id, { resolveOptional: true });
+    }
+
+    expect(player.getBagCount()).toBe(0);
+    expect(player.getLore(PLAYER_ONE)).toBe(3);
+    expect(player.getZonesCardCount().hand).toBe(4);
   });
 
   it("does not trigger when the character moves here from play instead of another location", () => {

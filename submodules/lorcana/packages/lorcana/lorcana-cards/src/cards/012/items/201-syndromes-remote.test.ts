@@ -1,5 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { LorcanaMultiplayerTestEngine, createMockCharacter } from "@tcg/lorcana-engine/testing";
+import { bePrepared } from "../../001/actions/128-be-prepared";
 import { syndromesRemote } from "./201-syndromes-remote";
 
 const zeroPointTarget = createMockCharacter({
@@ -201,6 +202,34 @@ describe("Syndrome's Remote", () => {
       expect(testEngine.asPlayerOne().getCardZone(nonRobotToBanish)).toBe("discard");
       expect(testEngine.asPlayerOne().getBagCount()).toBe(0);
       expect(testEngine.asPlayerOne().getCardZone(syndromesRemote)).toBe("play");
+    });
+
+    it("pays out only once when two Robots are banished at the same time", () => {
+      const robot = (n: number) =>
+        createMockCharacter({
+          id: `syndromes-remote-robot-${n}`,
+          name: `Robot ${n}`,
+          cost: 2,
+          classifications: ["Storyborn", "Robot"],
+        });
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+        play: [syndromesRemote, robot(1), robot(2)],
+        hand: [bePrepared],
+        inkwell: bePrepared.cost,
+        deck: 10,
+      });
+      const player = testEngine.asPlayerOne();
+
+      expect(player.playCard(bePrepared)).toBeSuccessfulCommand();
+      expect(player.getBagCount()).toBe(2);
+
+      for (const { id } of player.getBagEffects()) {
+        player.resolveBag(id, { resolveOptional: true });
+      }
+
+      expect(player.getBagCount()).toBe(0);
+      // The second trigger can't banish the item again, so it neither discards nor draws.
+      expect(player.getZonesCardCount()).toMatchObject({ hand: 2, deck: 8 });
     });
 
     it("triggers when an opposing Robot character is banished", () => {

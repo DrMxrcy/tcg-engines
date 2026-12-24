@@ -53,6 +53,7 @@ export const brunoMadrigalOasisOracle: CharacterCard = {
       type: "triggered",
       trigger: {
         event: "remove-damage",
+        sourceFilter: { sourceController: "you" },
         on: "YOUR_CHARACTERS",
         timing: "whenever",
         restrictions: [

@@ -39,6 +39,30 @@ describe("The Plank", () => {
     expect(testEngine.asPlayerOne().getCardZone(thePlank)).toBe("discard");
   });
 
+  it("refuses the Hero mode while only a Villain can be chosen", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      inkwell: 2,
+      play: [{ card: thePlank }, { card: schemingVillain, exerted: true, isDrying: false }],
+    });
+
+    expect(testEngine.asPlayerOne().activateAbility(thePlank, { choiceIndex: 0 }).success).toBe(
+      false,
+    );
+    expect(testEngine.asPlayerOne().getCardZone(thePlank)).toBe("play");
+  });
+
+  it("can be used with no legal mode and does nothing", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      inkwell: 2,
+      play: [thePlank],
+    });
+
+    expect(
+      testEngine.asPlayerOne().activateAbility(thePlank, { choiceIndex: 0 }),
+    ).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().getCardZone(thePlank)).toBe("discard");
+  });
+
   it("readies the chosen Villain and stops them from questing for the rest of the turn", () => {
     const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
       inkwell: 2,

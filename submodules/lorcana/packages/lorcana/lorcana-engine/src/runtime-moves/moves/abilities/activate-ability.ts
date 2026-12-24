@@ -27,7 +27,10 @@ import {
   getCardDefinition,
   validateNoPendingEffects,
 } from "../../../operations";
-import { resolveActionEffect } from "../../resolution/action-effects/composed-effect-resolver";
+import {
+  getLegalChoiceOptionIndices,
+  resolveActionEffect,
+} from "../../resolution/action-effects/composed-effect-resolver";
 import {
   getTargetedPlayCardEffect,
   validatePlayCardEffectSelection,
@@ -979,6 +982,30 @@ function validateAbilityTargeting(
   return { valid: true };
 }
 
+/**
+ * CR 1.7.7: a mode whose card can't be chosen isn't an option while another mode is legal.
+ * With no legal mode the ability can still be used; it resolves with no effect.
+ */
+function validateChosenMode(
+  ctx: ActivatedAbilityValidationContext,
+  effect: ActivatedAbilityDefinition["effect"],
+  cardPlayed: Parameters<typeof getLegalChoiceOptionIndices>[1],
+): RuntimeValidationResult {
+  const { choiceIndex } = ctx.args;
+  if (effect?.type !== "choice" || choiceIndex === undefined) {
+    return { valid: true };
+  }
+  const legal = getLegalChoiceOptionIndices(
+    ctx as unknown as Parameters<typeof getLegalChoiceOptionIndices>[0],
+    cardPlayed,
+    effect as Parameters<typeof getLegalChoiceOptionIndices>[2],
+    {},
+  );
+  return legal.length === 0 || legal.includes(choiceIndex)
+    ? { valid: true }
+    : createFailure("Selected choice option is not currently legal", "ILLEGAL_CHOICE_OPTION");
+}
+
 export const activateAbility: LorcanaMoveDefinition<"activateAbility"> = {
   validate: (ctx): RuntimeValidationResult => {
     const pendingFailure = validateNoPendingEffects(ctx, {
@@ -1204,8 +1231,17 @@ export const activateAbility: LorcanaMoveDefinition<"activateAbility"> = {
     const hasChosenCost =
       getRequiredBanishCharacterCostCount(ability) > 0 ||
       Object.values(ctx.args.costs ?? {}).some((chosen) => (chosen?.length ?? 0) > 0);
-    if (!targetingValidation.valid || !playCardEffect || hasChosenCost) {
+    if (!targetingValidation.valid || hasChosenCost) {
       return targetingValidation;
+    }
+    const choiceValidation = validateChosenMode(ctx, ability.effect, {
+      playerId: currentPlayer,
+      cardId: cardId as CardInstanceId,
+      cardType: cardDef.cardType,
+      costType: "free",
+    });
+    if (!choiceValidation.valid || !playCardEffect) {
+      return choiceValidation;
     }
     // Read-only use: the validator only inspects zones and card definitions.
     return validatePlayCardEffectSelection(
