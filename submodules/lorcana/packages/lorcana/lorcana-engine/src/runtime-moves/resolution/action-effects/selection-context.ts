@@ -761,7 +761,7 @@ function deriveLegalChoiceIndices(
   });
 }
 
-function startsWithDeckSearch(effect: unknown): boolean {
+export function startsWithDeckSearch(effect: unknown): boolean {
   const record = asRecord(effect);
   const steps = record?.type === "sequence" ? (record.steps ?? record.effects) : undefined;
   return Array.isArray(steps) ? startsWithDeckSearch(steps[0]) : record?.type === "search-deck";
@@ -922,7 +922,8 @@ function buildSearchDeckSelectionContext(
     cardCandidateIds: candidates,
     playerCandidateIds: [],
     allowedZones: ["deck"],
-    minSelections: 1,
+    // A player may fail to find a card in a private zone (CR 7.1.4).
+    minSelections: 0,
     maxSelections: 1,
     ordered: false,
     autoRejected: false,

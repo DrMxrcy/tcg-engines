@@ -95,10 +95,34 @@ describe("a deck search (plan 334)", () => {
     });
     expect(player.canUndo()).toBe(false);
 
-    // Seen cards can't be put back without the shuffle: the search has begun.
-    expect(player.resolveNextPending({ resolveOptional: false }).success).toBe(false);
     expect(player.resolveNextPending({ targets: [deckIds[1]!] })).toBeSuccessfulCommand();
     expect(player.getPendingEffects()).toHaveLength(0);
+  });
+
+  it("shuffles the deck when the player finds nothing (CR 7.1.4)", () => {
+    const filler = Array.from({ length: 30 }, () => deck[0]!);
+    // Once by choosing no card, once because there is none to find.
+    for (const finds of [[madrigal, madrigal], []]) {
+      const g = LorcanaMultiplayerTestEngine.createWithFixture({
+        hand: [almaMadrigalFamilyMatriarch],
+        inkwell: almaMadrigalFamilyMatriarch.cost,
+        deck: [...finds, ...filler],
+      });
+      const player = g.asPlayerOne();
+      const before = g.getCardInstanceIdsInZone("deck", PLAYER_ONE);
+      expect(player.playCard(almaMadrigalFamilyMatriarch)).toBeSuccessfulCommand();
+      expect(
+        player.resolvePendingByCard(almaMadrigalFamilyMatriarch, { resolveOptional: true }),
+      ).toBeSuccessfulCommand();
+      if (finds.length > 0) {
+        expect(player.resolveNextPending({ targets: [] })).toBeSuccessfulCommand();
+      }
+
+      const after = g.getCardInstanceIdsInZone("deck", PLAYER_ONE);
+      expect(player.getPendingEffects()).toHaveLength(0);
+      expect([...after].sort()).toEqual([...before].sort());
+      expect(after).not.toEqual(before);
+    }
   });
 
   it("of an action can't be undone once its finds are shown", () => {
@@ -109,7 +133,8 @@ describe("a deck search (plan 334)", () => {
       deck: [place, deck[0]!, place],
     });
     const player = g.asPlayerOne();
-    expect(player.playCard(theIslandsIPulledFromTheSea)).toBeSuccessfulCommand();
+    // Naming no card up front is not an answer: the finds were not shown yet.
+    expect(player.playCard(theIslandsIPulledFromTheSea, { targets: [] })).toBeSuccessfulCommand();
     expect(player.getPendingEffects()).toHaveLength(1);
     expect(player.canUndo()).toBe(false);
   });
