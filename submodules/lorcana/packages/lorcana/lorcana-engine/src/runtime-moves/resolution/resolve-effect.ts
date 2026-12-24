@@ -934,20 +934,13 @@ function validatePendingEffectParams(
           includeDeferredChosenSelections: true,
         },
       );
-      const scCardCandidates =
-        targetSelectionContext && targetSelectionContext.cardCandidateIds.length > 0
-          ? targetSelectionContext.cardCandidateIds
-          : undefined;
-      const scPlayerCandidates =
-        targetSelectionContext && targetSelectionContext.playerCandidateIds.length > 0
-          ? targetSelectionContext.playerCandidateIds
-          : undefined;
       const targetValidation = validateAndNormalizeTargetSelection(
         getTargetSelectionValidationInput(normalizedParams, targetSelectionContext),
         {
           ...analysis,
-          cardCandidates: scCardCandidates ?? analysis.cardCandidates,
-          playerCandidates: scPlayerCandidates ?? analysis.playerCandidates,
+          // The prompt's own lists, also when they are empty: then nothing is legal.
+          cardCandidates: targetSelectionContext?.cardCandidateIds ?? analysis.cardCandidates,
+          playerCandidates: targetSelectionContext?.playerCandidateIds ?? analysis.playerCandidates,
           minSelections: targetSelectionContext?.minSelections ?? analysis.minSelections,
           maxSelections: targetSelectionContext?.maxSelections ?? analysis.maxSelections,
         },
@@ -1066,9 +1059,9 @@ function validatePendingEffectParams(
           errorCode: "INVALID_ACTION_TARGET" as const,
         };
       }
-      // Validate targets against candidates when candidates exist.  When there
-      // are no candidates the optional effect simply cannot fire; the resolution
-      // itself is still allowed so the action completes normally.
+      // Validate targets against candidates when candidates exist or targets were
+      // sent. With no candidates and no targets the optional effect simply cannot
+      // fire; the resolution itself is still allowed so the action completes normally.
       // When the inner effect requires a target different from prior-step selections,
       // filter the context targets (previously selected cards) out of the candidate
       // list so the same card cannot be chosen for both steps.
@@ -1119,7 +1112,11 @@ function validatePendingEffectParams(
             ),
           }
         : contextualInnerAnalysis;
-      if (innerAnalysisForValidation.cardCandidates.length > 0) {
+      if (
+        innerAnalysisForValidation.cardCandidates.length > 0 ||
+        (normalizedTargetList.length > 0 &&
+          !(requiresDifferentTarget && contextualInnerAnalysis.cardCandidates.length > 0))
+      ) {
         const innerTargetValidation = validateAndNormalizeTargetSelection(
           normalizedTargets,
           innerAnalysisForValidation,
