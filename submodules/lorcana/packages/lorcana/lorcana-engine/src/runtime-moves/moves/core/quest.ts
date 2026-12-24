@@ -469,11 +469,19 @@ export const questWithAll: LorcanaMoveDefinition<"questWithAll"> = {
   },
 
   execute: (ctx) => {
-    const cardIds = getQuestableCharacterIds(ctx);
+    const cardIds: CardInstanceId[] = [];
     let loreGained = 0;
 
-    for (const cardId of cardIds) {
+    // Each quest is its own turn action, so every character is checked again when
+    // its turn comes: an earlier one may have used the ink it needs. A quest that
+    // puts a trigger in the bag ends the run, because that quest is complete only
+    // once the bag is empty (CR 1.7.2, 4.5.3).
+    for (const cardId of getQuestableCharacterIds(ctx)) {
+      if (!validateQuestCard(ctx, cardId).valid) {
+        continue;
+      }
       loreGained += executeQuestCard(ctx, cardId);
+      cardIds.push(cardId);
     }
 
     ctx.framework.log(

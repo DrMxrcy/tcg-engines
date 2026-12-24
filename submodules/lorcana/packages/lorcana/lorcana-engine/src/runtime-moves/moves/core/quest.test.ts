@@ -23,6 +23,44 @@ describe("quest", () => {
     expect(result.errorCode).toBe("CARD_DRYING");
   });
 
+  // CR 1.7.2 and 4.5.3: a quest is complete only once its effects resolved, so the
+  // next character can't quest before that. Quest with all stops there.
+  it("quest with all stops at the first quest that puts a trigger in the bag", () => {
+    const trigger = createMockCharacter({
+      id: "quest-all-trigger",
+      name: "Trigger",
+      cost: 2,
+      lore: 1,
+      abilities: [
+        {
+          id: "quest-all-trigger-1",
+          type: "triggered",
+          trigger: { event: "quest", timing: "whenever", on: "SELF" },
+          effect: {
+            type: "optional",
+            chooser: "CONTROLLER",
+            effect: { type: "draw", amount: 1, target: "CONTROLLER" },
+          },
+        } as never,
+      ],
+    });
+    const plain = createMockCharacter({ id: "quest-all-plain", name: "Plain", cost: 2, lore: 2 });
+    const engine = LorcanaMultiplayerTestEngine.createWithFixture({
+      play: [trigger, plain],
+      deck: 2,
+    });
+    const player = engine.asPlayerOne();
+
+    expect(player.questWithAll().success).toBe(true);
+    expect(player.getLore(PLAYER_ONE)).toBe(1);
+    expect(player.isExerted(plain)).toBe(false);
+    expect(player.getBagCount()).toBe(1);
+
+    expect(player.resolveNextBag({ resolveOptional: false }).success).toBe(true);
+    expect(player.questWithAll().success).toBe(true);
+    expect(player.getLore(PLAYER_ONE)).toBe(3);
+  });
+
   it("quests all eligible characters with one move", () => {
     const readyQuester = createMockCharacter({
       id: "ready-quester",
