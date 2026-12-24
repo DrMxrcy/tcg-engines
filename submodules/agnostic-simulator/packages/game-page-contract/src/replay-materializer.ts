@@ -61,7 +61,7 @@ function mutatePointer(
   if (segments.length === 0) return op === "remove" ? null : structuredClone(value);
   const parent = segments.slice(0, -1).reduce<unknown>((current, key) => {
     if (Array.isArray(current)) return current[Number(key)];
-    if (isRecord(current)) return current[key];
+    if (isRecord(current)) return Object.hasOwn(current, key) ? current[key] : undefined;
     throw new Error(`Invalid replay patch path: ${pointer}`);
   }, root);
   const key = segments.at(-1)!;
@@ -96,7 +96,7 @@ function mutatePointer(
 function readPointer(root: unknown, pointer: string): unknown {
   return parsePointer(pointer).reduce<unknown>((current, key) => {
     if (Array.isArray(current)) return current[Number(key)];
-    if (isRecord(current)) return current[key];
+    if (isRecord(current)) return Object.hasOwn(current, key) ? current[key] : undefined;
     throw new Error(`Invalid replay pointer: ${pointer}`);
   }, root);
 }
@@ -104,10 +104,13 @@ function readPointer(root: unknown, pointer: string): unknown {
 function parsePointer(pointer: string): string[] {
   if (pointer === "") return [];
   if (!pointer.startsWith("/")) throw new Error(`Invalid JSON pointer: ${pointer}`);
-  return pointer
+  const segments = pointer
     .slice(1)
     .split("/")
     .map((part) => part.replaceAll("~1", "/").replaceAll("~0", "~"));
+  // Replay files come from users: a patch must never reach an object's prototype.
+  if (segments.includes("__proto__")) throw new Error(`Invalid JSON pointer: ${pointer}`);
+  return segments;
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
