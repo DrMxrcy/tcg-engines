@@ -43,6 +43,7 @@ import type {
   EngineMoveExecutionResult,
   EngineMoveHistoryEntry,
 } from "./contracts";
+import { resetPlayerTimeAfterSkip } from "../runtime/time-control";
 import { getLogger } from "@logtape/logtape";
 import { resolveTurnOwnerId } from "../runtime/turn-owner";
 
@@ -365,6 +366,23 @@ export class ServerEngine implements GameEngine {
     } finally {
       this.extendingUndoStep = false;
     }
+  }
+
+  /**
+   * Gives a player whose turn was skipped a new clock. Nothing before it can be undone: that
+   * would bring the old clock back.
+   */
+  resetPlayerTimeAfterSkip(
+    playerId: string,
+    resetMs?: number,
+    options?: Parameters<typeof resetPlayerTimeAfterSkip>[3],
+  ): void {
+    this.runtime.updateClocks((state) =>
+      resetPlayerTimeAfterSkip(state, playerId, resetMs, options),
+    );
+    this.undoStack = [];
+    this.turnStartCheckpoint = null;
+    this.turnStartStateID = null;
   }
 
   canUndo(playerId: string): boolean {

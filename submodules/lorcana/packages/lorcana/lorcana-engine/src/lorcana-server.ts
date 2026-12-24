@@ -259,6 +259,11 @@ export class LorcanaServer extends LorcanaEngineBase {
     return this.engine.canUndo(playerId);
   }
 
+  /** Gives a player whose turn was skipped a new clock, and keeps the logs. */
+  resetPlayerTimeAfterSkip(...args: Parameters<typeof this.engine.resetPlayerTimeAfterSkip>): void {
+    this.engine.resetPlayerTimeAfterSkip(...args);
+  }
+
   canUndoToTurnStart(playerId: string): boolean {
     return this.engine.canUndoToTurnStart(playerId);
   }

@@ -8,6 +8,7 @@ import { describe, it, expect } from "bun:test";
 import {
   settleClocks,
   grantPriority,
+  openPriorityWindow,
   passPriority,
   pauseClock,
   resumeClock,
@@ -290,6 +291,63 @@ describe("Time Control", () => {
       expect(time.activeWindow?.deadlineMs).toBe(31_000);
     });
   });
+
+  // Plan 315
+  for (const mode of ["chess", "priority", "dynamic"] as const) {
+    describe(`${mode} clock hand-over`, () => {
+      const running = () => {
+        const state = createTestState(mode as "chess");
+        const time = state.ctx.time as ChessClockContext | PriorityClockContext;
+        time.running = true;
+        time.activePlayerID = "p1";
+        time.startedAtMs = 100_000;
+        if (time.mode === "priority") {
+          openPriorityWindow(time, "p1", 100_000);
+        }
+        return state as MatchState;
+      };
+      const clockOf = (state: MatchState) => state.ctx.time as ChessClockContext;
+      const consumed = (state: MatchState) => clockOf(state).players["p1"].totalConsumedMs;
+
+      it("an earlier time gives nothing back and is not charged later", () => {
+        const before = running();
+        const early = settleClocks(before, 90_000);
+        expect(clockOf(early).players).toEqual(clockOf(before).players);
+        expect(consumed(settleClocks(early, 101_000))).toBe(1_000);
+        const { time: granted } = grantPriority(before, "p2", 90_000).ctx;
+        expect(granted).toMatchObject({ startedAtMs: 100_000 });
+        if (granted.mode === "priority") {
+          expect(granted.activeWindow?.deadlineMs).toBe(
+            100_000 + granted.config.perPriorityWindowMs,
+          );
+        }
+      });
+
+      it("granting priority charges the player who was on the clock", () => {
+        const granted = grantPriority(running(), "p2", 110_000);
+        expect(consumed(granted)).toBe(10_000);
+        expect(clockOf(granted)).toMatchObject({ activePlayerID: "p2", startedAtMs: 110_000 });
+        expect(clockOf(granted).players["p2"].totalConsumedMs).toBe(0);
+        if (mode !== "priority") {
+          expect(clockOf(granted).activePlayerAccumulatedMs).toBe(0);
+        }
+      });
+
+      it("the player with a pending choice gets the clock and the window", () => {
+        const state = running();
+        state.ctx.priority.pendingChoice = {
+          type: "action-effect",
+          playerID: "p2",
+          requestID: "req-1",
+        };
+        const { time } = grantPriority(state, "p1", 110_000).ctx;
+        expect(time).toMatchObject({ activePlayerID: "p2" });
+        if (time.mode === "priority") {
+          expect(time.activeWindow?.playerID).toBe("p2");
+        }
+      });
+    });
+  }
 
   describe("pauseClock", () => {
     it("should pause clock with reason", () => {
