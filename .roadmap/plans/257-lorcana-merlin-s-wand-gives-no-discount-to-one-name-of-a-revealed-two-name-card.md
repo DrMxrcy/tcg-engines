@@ -3,7 +3,7 @@ id: 257
 title: Lorcana: Merlin's Wand gives no discount to one name of a revealed two-name card
 type: bug
 version: 0.8.3
-status: active
+status: done
 created: 2026-12-24
 foundIn: 224
 ---
@@ -22,7 +22,9 @@ foundIn: 224
 
 ## ✅ Acceptance
 - **Passes when:** the repro steps above no longer reproduce the symptom
+  > accepted: 2026-12-24 4 new tests in 066-merlins-wand.test.ts: the first-name and second-name cases fail on the old engine, all pass on the new one
 - **Passes when:** the regression test fails on the old code and passes on the fix
+  > accepted: 2026-12-24 4 new tests in 066-merlins-wand.test.ts: the first-name and second-name cases fail on the old engine, all pass on the new one
 - **Fails if:** a name only one of the revealed cards has gets the discount.
 
 ## 🛠️ Checklist
@@ -30,4 +32,5 @@ foundIn: 224
   > evidence: 4 new tests in 066-merlins-wand.test.ts: the first-name and second-name cases fail on the old engine, all pass on the new one (2026-12-24)
 - [x] Step 2: Apply the fix
   > evidence: ink/app 059163204 (2026-12-24)
-- [ ] Step 3: Verify suite is green
+- [x] Step 3: Verify suite is green
+  > evidence: full suites on fivem at 059163204: engine 1907 pass / 0 fail, cards 12069 / 0, adapter 53 / 0; types 0 errors; format and lint clean (2026-12-24)

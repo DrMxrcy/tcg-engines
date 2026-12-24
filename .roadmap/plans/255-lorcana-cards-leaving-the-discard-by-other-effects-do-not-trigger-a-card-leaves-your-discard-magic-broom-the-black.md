@@ -3,7 +3,7 @@ id: 255
 title: Lorcana: cards leaving the discard by other effects do not trigger "a card leaves your discard" (Magic Broom, The Black Cauldron with Kristoff - Icy Explorer)
 type: bug
 version: 0.8.3
-status: active
+status: done
 created: 2026-12-24
 foundIn: 225
 ---
@@ -22,7 +22,9 @@ foundIn: 225
 
 ## ✅ Acceptance
 - **Passes when:** the repro steps above no longer reproduce the symptom
+  > accepted: 2026-12-24 4 new tests in 051-kristoff-icy-explorer.test.ts (Magic Broom, The Black Cauldron, Revive, Pack Rush reshuffle): all 4 fail on the old engine, pass on the new one
 - **Passes when:** the regression test fails on the old code and passes on the fix
+  > accepted: 2026-12-24 4 new tests in 051-kristoff-icy-explorer.test.ts (Magic Broom, The Black Cauldron, Revive, Pack Rush reshuffle): all 4 fail on the old engine, pass on the new one
 - **Fails if:** one card leaving a discard triggers twice, or a reshuffle at the end of a turn skips the trigger.
 
 ## 🛠️ Checklist
@@ -30,4 +32,5 @@ foundIn: 225
   > evidence: 4 new tests in 051-kristoff-icy-explorer.test.ts (Magic Broom, The Black Cauldron, Revive, Pack Rush reshuffle): all 4 fail on the old engine, pass on the new one (2026-12-24)
 - [x] Step 2: Apply the fix
   > evidence: ink/app 3acf599c5 (2026-12-24)
-- [ ] Step 3: Verify suite is green
+- [x] Step 3: Verify suite is green
+  > evidence: full suites on fivem at 059163204: engine 1907 pass / 0 fail, cards 12069 / 0, adapter 53 / 0; types 0 errors; format and lint clean (2026-12-24)
