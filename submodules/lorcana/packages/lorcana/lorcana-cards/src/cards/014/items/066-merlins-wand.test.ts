@@ -3,6 +3,7 @@ import {
   LorcanaMultiplayerTestEngine,
   createMockCharacter,
   createMockItem,
+  PLAYER_ONE,
   PLAYER_TWO,
 } from "@tcg/lorcana-engine/testing";
 import { merlinsWand } from "./066-merlins-wand";
@@ -51,6 +52,43 @@ describe("Merlin's Wand", () => {
     expect(testEngine.asPlayerOne().playCard(twinB)).not.toBeSuccessfulCommand();
     expect(testEngine.asPlayerOne().getCardZone(twinB)).toBe("hand");
   });
+  describe("with a two-name card (CR 5.2.6.1)", () => {
+    const pair = createMockCharacter({ id: "wand-pair", name: "Flotsam & Jetsam", cost: 3 });
+    const flotsam = createMockCharacter({ id: "wand-flotsam", name: "Flotsam", cost: 3 });
+    const jetsam = createMockCharacter({ id: "wand-jetsam", name: "Jetsam", cost: 3 });
+    const reveal = (first: typeof pair, second: typeof pair, inHand: typeof pair) => {
+      const engine = LorcanaMultiplayerTestEngine.createWithFixture({
+        hand: [...new Set([first, inHand]), second],
+        inkwell: 2,
+        play: [merlinsWand],
+      });
+      const revealed = engine
+        .getCardInstanceIdsInZone("hand", PLAYER_ONE)
+        .filter((id) => [first.id, second.id].includes(engine.getCardDefinitionId(id) ?? ""))
+        .slice(0, 2);
+      const me = engine.asPlayerOne();
+      expect(
+        me.activateAbility(merlinsWand, { costs: { revealCards: revealed } }),
+      ).toBeSuccessfulCommand();
+      return me;
+    };
+
+    for (const [name, card] of [
+      ["both names", pair],
+      ["its first name", flotsam],
+      ["its second name", jetsam],
+    ] as const) {
+      it(`two of it discount a card with ${name}`, () => {
+        expect(reveal(pair, pair, card).playCard(card)).toBeSuccessfulCommand();
+      });
+    }
+
+    it("revealed with a one-name card, it discounts only the name they share", () => {
+      expect(reveal(pair, flotsam, flotsam).playCard(flotsam)).toBeSuccessfulCommand();
+      expect(reveal(pair, flotsam, jetsam).playCard(jetsam)).not.toBeSuccessfulCommand();
+    });
+  });
+
   it("rejects different names before exerting the Wand", () => {
     const different = createMockCharacter({ id: "wand-other", name: "Different Scholar", cost: 3 });
     const engine = LorcanaMultiplayerTestEngine.createWithFixture({

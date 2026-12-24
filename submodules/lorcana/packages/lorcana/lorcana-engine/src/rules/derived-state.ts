@@ -849,6 +849,7 @@ export type PendingCostReduction = {
     | readonly ("character" | "item" | "location" | "action" | "song")[];
   classification?: Classification | Classification[] | readonly Classification[];
   cardName?: string;
+  cardNames?: string[];
   playMethod?: "shift" | "standard" | "either";
   expiresAtTurn: number;
   consumeOnUse: boolean;
@@ -912,7 +913,11 @@ function matchesCostReductionClassification(
 function matchesCostReductionName(
   definition: LorcanaCardDefinition,
   name: string | undefined,
+  names?: readonly string[],
 ): boolean {
+  if (names) {
+    return names.some((entry) => cardHasName(definition, entry));
+  }
   if (!name) {
     return true;
   }
@@ -1109,7 +1114,7 @@ export function getMatchingPendingCostReductions(args: {
     if (!matchesCostReductionClassification(definition, reduction.classification)) {
       return;
     }
-    if (!matchesCostReductionName(definition, reduction.cardName)) {
+    if (!matchesCostReductionName(definition, reduction.cardName, reduction.cardNames)) {
       return;
     }
     if (

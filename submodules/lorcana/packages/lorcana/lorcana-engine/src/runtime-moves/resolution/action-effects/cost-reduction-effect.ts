@@ -1,5 +1,6 @@
-import type { CostReductionEffect } from "@tcg/lorcana-types";
-import type { PlayerId } from "#core";
+import type { CostReductionEffect, LorcanaCardDefinition } from "@tcg/lorcana-types";
+import type { CardInstanceId, PlayerId } from "#core";
+import { cardHasName, getCardNameVariants } from "../../../card-utils";
 import type { CardPlayedPayload } from "../../../types";
 import { resolveTurnOwnerId } from "../../../core/runtime/turn-owner";
 import { resolveTemporaryEffectExpiryTurn } from "../../effects/temporary-effects";
@@ -73,15 +74,30 @@ function normalizeCardType(
   }
 }
 
-function getChosenCardName(
+/**
+ * The names "that name" stands for: every name the chosen card shares with the other revealed
+ * cards. Two "Flotsam & Jetsam" share both names (CR 5.2.6.1); one revealed with a "Flotsam"
+ * shares only that one.
+ */
+function getChosenCardNames(
   ctx: PlayCardExecutionContext,
   resolutionInput: ActionResolutionInput,
-): string | undefined {
-  const chosenCardId = resolutionInput.eventSnapshot?.chosenCardId;
-  const definition = chosenCardId
-    ? (ctx.cards.getDefinition(chosenCardId) as { name?: string } | undefined)
-    : undefined;
-  return definition?.name;
+): string[] {
+  const { chosenCardId, revealedCardIds = [] } = resolutionInput.eventSnapshot ?? {};
+  const getDefinition = (cardId: CardInstanceId) =>
+    ctx.cards.getDefinition(cardId) as LorcanaCardDefinition | undefined;
+  const chosen = chosenCardId ? getDefinition(chosenCardId) : undefined;
+  if (!chosen) {
+    return [];
+  }
+
+  const others = revealedCardIds
+    .filter((cardId) => cardId !== chosenCardId)
+    .map(getDefinition)
+    .filter((definition) => definition !== undefined);
+  return getCardNameVariants(chosen).filter((name) =>
+    others.every((definition) => cardHasName(definition, name)),
+  );
 }
 
 export function resolveCostReductionEffect(
@@ -104,6 +120,11 @@ export function resolveCostReductionEffect(
   const consumeOnUse = effect.duration === "next-play-this-turn";
   const normalizedCardType = normalizeCardType(effect.cardType);
   const normalizedClassification = effect.classification;
+
+  const chosenCardNames =
+    effect.cardName === undefined && effect.cardNameFrom === "chosen-card"
+      ? getChosenCardNames(ctx, resolutionInput)
+      : [];
 
   const targetPlayerIds = resolveTargetPlayerIds(
     ctx,
@@ -131,11 +152,8 @@ export function resolveCostReductionEffect(
       sourceId: cardPlayed.cardId,
       cardType: normalizedCardType,
       classification: normalizedClassification,
-      cardName:
-        effect.cardName ??
-        (effect.cardNameFrom === "chosen-card"
-          ? getChosenCardName(ctx, resolutionInput)
-          : undefined),
+      cardName: effect.cardName ?? chosenCardNames[0],
+      ...(chosenCardNames.length > 1 ? { cardNames: chosenCardNames } : {}),
       playMethod: effect.playMethod,
       consumeOnUse,
       expiresAtTurn,
