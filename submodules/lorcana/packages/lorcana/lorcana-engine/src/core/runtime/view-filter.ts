@@ -288,12 +288,9 @@ function filterReveals(
 // =============================================================================
 
 function filterRandom(random: TCGCtx["random"]): TCGCtx["random"] {
-  // Remove server-private RNG state
-  return {
-    seed: random.seed,
-    draws: random.draws,
-    state: null, // Server-only, never transmitted
-  };
+  // The seed and the draw count predict every later shuffle and random pick, so
+  // no viewer gets either; the shape stays for clients that read it.
+  return { ...random, seed: "", draws: 0, state: null };
 }
 
 // =============================================================================

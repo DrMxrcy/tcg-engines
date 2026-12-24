@@ -156,4 +156,18 @@ describe("filterMatchView", () => {
     expect(playerTwo.ctx.zones.private?.zoneCards["inkwell:p1"]?.[0]).toBe("p1-ink-ready");
     expect(playerTwo.ctx.zones.private?.cardIndex["p1-ink-ready"]).toBeDefined();
   });
+
+  it("gives no viewer the seed or the draw count of the match's random numbers", () => {
+    const state = createState();
+    state.ctx.random = { ...state.ctx.random, seed: "secret-seed", draws: 7 };
+    const zoneRegistry = buildZoneRegistry(zoneDefinitions, state.ctx.playerIds);
+    for (const viewer of [
+      { role: "player", playerID: PLAYER_ONE },
+      { role: "spectator" },
+    ] as const) {
+      const { random } = filterMatchView(state, viewer, zoneRegistry).ctx;
+      expect(random).toEqual({ ...random, seed: "", draws: 0, state: null });
+      expect(JSON.stringify(random)).not.toContain("secret-seed");
+    }
+  });
 });
