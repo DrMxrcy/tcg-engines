@@ -1,0 +1,20 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/testing/bag-chooser-order.test.ts
+  s_e4c6f0cd410830::t_bd2ac76f5be24b 50-61,73
+  s_e4c6f0cd410830::t_2ea464800c3530 87-88
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "38f8510d8b7cfc9a775d4585832cf18c020c76db",
+  "prompts": {},
+  "sessions": {
+    "s_e4c6f0cd410830": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "38c89785-ec19-4d28-bb06-241dd59a7b1c",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
