@@ -3,7 +3,7 @@ id: 245
 title: Lorcana: the printings of Winnie the Pooh - Hunny Wizard have different traits
 type: bug
 version: 0.8.3
-status: planned
+status: done
 created: 2026-12-23
 ---
 
@@ -22,10 +22,19 @@ created: 2026-12-23
 
 ## ✅ Acceptance
 - **Passes when:** the repro steps above no longer reproduce the symptom
+  > accepted: 2026-12-24 all printings of Winnie the Pooh - Hunny Wizard now have the Hunny trait.
 - **Passes when:** the regression test fails on the old code and passes on the fix
+  > accepted: 2026-12-24 printings-share-classifications.test.ts reports the difference on the old card and passes on 0ed97b271.
 - **Fails if:** the trait is changed without a source.
 
 ## 🛠️ Checklist
-- [ ] Step 1: Write a reproduction test and see it fail; close the item if it cannot fail
-- [ ] Step 2: Find the official text, then align the printings.
-- [ ] Step 3: Run the engine, card and adapter suites, types and lint on fivem; no new failures
+- [x] Step 1: Write a reproduction test and see it fail; close the item if it cannot fail
+  > evidence: Reproduction test seen failing on the old code: printings-share-classifications.test.ts reports the difference on the old card and passes on 0ed97b271. (2026-12-24)
+- [x] Step 2: Find the official text, then align the printings.
+  > evidence: The set 2 printing now carries Hunny. A catalogue test covers every character with several printings. (2026-12-24)
+- [x] Step 3: Run the engine, card and adapter suites, types and lint on fivem; no new failures
+  > evidence: Full run of ink/app 3ed6ab535 on fivem 2026-12-24: engine 1906 pass / 0 fail, cards 12060 / 0, server adapter 53 / 0, check-types 0 errors, vp fmt and lint clean. (2026-12-24)
+
+## ⚖️ Rulings
+
+- **Ruling (2026-12-24, agent):** Source for the trait: Disney's Fabled release notes say printings with the same full name are copies of the same card, and CR 1.1.5 makes the most current card text the official one. The current printing (set 9) has Hunny.

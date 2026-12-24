@@ -29,12 +29,12 @@ _Full work log — every item, including internal/dev work. The curated public c
 - Lorcana: the deck validator accepts unknown cards and negative quantities
 - Lorcana: deck-list text parsing has no quantity limit and a slow pattern
 - Lorcana server adapter: restoring a snapshot without cardsMaps creates new random card IDs
-- (pending) Lorcana: Sir Pellinore gives Support to himself and Elisa Maza may count herself
-- (pending) Lorcana: "can't ready at the start of their next turn" ends too early on your own character (King of Hearts and three more)
-- (pending) Lorcana: the printings of Winnie the Pooh - Hunny Wizard have different traits
-- (pending) Lorcana: the live server keeps every past state in stateHistory, which nothing reads
-- (pending) Lorcana: bot planning rebuilds deck profiles on the fast path and lists every combination before cutting
-- (pending) Lorcana: Sing Together is offered while its player can't play actions
+- Lorcana: Sir Pellinore gives Support to himself and Elisa Maza may count herself
+- Lorcana: "can't ready at the start of their next turn" ends too early on your own character (King of Hearts and three more)
+- Lorcana: the printings of Winnie the Pooh - Hunny Wizard have different traits
+- Lorcana: the live server keeps every past state in stateHistory, which nothing reads
+- Lorcana: bot planning rebuilds deck profiles on the fast path and lists every combination before cutting
+- Lorcana: Sing Together is offered while its player can't play actions
 - (pending) Lorcana: a filtered player view still carries the match seed and draw count
 - Lorcana: 8 tests that have failed since the upstream baseline: a stale 2-seat check and 7 legacy-card-map tests that need a repo we do not have
 - (pending) Lorcana: cards leaving the discard by other effects do not trigger "a card leaves your discard" (Magic Broom, The Black Cauldron with Kristoff - Icy Explorer)
