@@ -7,6 +7,7 @@
 import type { Draft } from "mutative";
 import type {
   BoardSetupContext,
+  CardInstanceId,
   MoveExecutionContext,
   MoveRecord,
   PacketAnimationContext,
@@ -35,6 +36,7 @@ import {
   validateStartingInkwellRule,
 } from "../runtime-moves/state/match-rules";
 import { placeCoconuts, validateCoconutRule } from "../runtime-moves/state/coconut-source";
+import { getFaceupDeckTops } from "../runtime-moves/state/faceup-deck-tops";
 import { offerFacedownUnderCards } from "../runtime-moves/state/facedown-under-cards";
 import type { LorcanaMatchRulesInput } from "../types";
 
@@ -50,12 +52,21 @@ function isMoveToLocationBoardMoveAnimationPayload(
   );
 }
 
+function readFaceupDeckTops(context: MoveExecutionContext): string[] {
+  const { state } = context.framework;
+  return getFaceupDeckTops(state._zonesPrivate, state.playerIds, (cardId) =>
+    context.cards.getDefinition(cardId as CardInstanceId),
+  );
+}
+
 /**
  * Run each move, then the two rules that wait for the move to finish: owners
  * may keep facedown cards that went from under a card to their discard (Scrooge
  * McDuck Coconut), and the match's empty-deck rule once the move has settled
  * (Pack Rush, CR 10.2.5, `matchRules.emptyDeck: "reshuffle-discard"`). A no-op
  * without that Coconut or that rule.
+ *
+ * A move that turns a top card faceup (Merlin's Cottage, Roz) can't be undone (CR 1.7.6.2).
  */
 function withAfterMoveRules(moves: MoveRecord): MoveRecord {
   return Object.fromEntries(
@@ -64,9 +75,13 @@ function withAfterMoveRules(moves: MoveRecord): MoveRecord {
       {
         ...move,
         execute: (context: MoveExecutionContext) => {
+          const shownBefore = readFaceupDeckTops(context);
           move.execute(context);
           offerFacedownUnderCards(context);
           refillEmptyDecksAfterMove(context);
+          if (readFaceupDeckTops(context).some((cardId) => !shownBefore.includes(cardId))) {
+            context.framework.undo.markBarrier("reveal");
+          }
         },
       },
     ]),
