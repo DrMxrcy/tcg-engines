@@ -24,6 +24,12 @@ describe("deck-list-resolver", () => {
     );
   });
 
+  it("reports a line that names an object property as unresolved", async () => {
+    const result = await resolveLorcanaDeckListText("1 constructor\n1 toString");
+    expect(result.resolvedCards).toHaveLength(0);
+    expect(result.diagnostics.unresolvedNames).toEqual(["constructor", "toString"]);
+  });
+
   it("prefers latest set then lower rarity for ambiguous names", async () => {
     const result = await resolveLorcanaDeckListText("1 Under The Sea\n1 Into The Unknown");
 

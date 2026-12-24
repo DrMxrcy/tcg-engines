@@ -157,7 +157,7 @@ function resolveDisplayNameAliases(
   const aliases = options?.displayNameAliases ?? DEFAULT_LORCANA_DISPLAY_NAME_ALIASES;
   const trimmedName = cardName.trim();
   const normalized = normalizeDisplayNameForMatch(trimmedName);
-  return aliases[normalized] ?? trimmedName;
+  return (Object.hasOwn(aliases, normalized) ? aliases[normalized] : undefined) ?? trimmedName;
 }
 
 /**

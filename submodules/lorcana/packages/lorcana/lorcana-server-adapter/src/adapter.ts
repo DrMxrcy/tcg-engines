@@ -39,7 +39,8 @@ function isLorcanaFormatId(formatId: string): formatId is LorcanaFormatId {
 function getLorcanaCard(publicId: string) {
   const cardsById = getAllCardsByIdSync();
   return (
-    cardsById[publicId] ?? Object.values(cardsById).find((card) => card.canonicalId === publicId)
+    (Object.hasOwn(cardsById, publicId) ? cardsById[publicId] : undefined) ??
+    Object.values(cardsById).find((card) => card.canonicalId === publicId)
   );
 }
 
@@ -98,13 +99,14 @@ export const lorcanaServerAdapter: GameAdapter = {
 
   getPublicGameScore(spectatorView: unknown) {
     if (!spectatorView || typeof spectatorView !== "object") return undefined;
-    const players = (spectatorView as { players?: unknown }).players;
-    if (!players || typeof players !== "object" || Array.isArray(players)) return undefined;
+    // A projected board has `players`; the engine's own viewer state has `G.lore`.
+    const view = spectatorView as { players?: unknown; G?: { lore?: unknown } };
+    const source = view.players ?? view.G?.lore;
+    if (!source || typeof source !== "object" || Array.isArray(source)) return undefined;
 
     const loreByPlayer: Record<string, number> = {};
-    for (const [playerId, value] of Object.entries(players)) {
-      if (!value || typeof value !== "object") continue;
-      const lore = (value as { lore?: unknown }).lore;
+    for (const [playerId, value] of Object.entries(source)) {
+      const lore = value && typeof value === "object" ? (value as { lore?: unknown }).lore : value;
       if (typeof lore === "number" && Number.isFinite(lore) && lore >= 0) {
         loreByPlayer[playerId] = lore;
       }

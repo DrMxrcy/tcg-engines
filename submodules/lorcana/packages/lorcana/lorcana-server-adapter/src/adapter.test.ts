@@ -37,6 +37,8 @@ describe("lorcanaServerAdapter.getCanonicalCardId", () => {
 
   it("returns null for an unknown public id", () => {
     expect(lorcanaServerAdapter.getCanonicalCardId?.("does-not-exist-999")).toBeNull();
+    expect(lorcanaServerAdapter.getCanonicalCardId?.("constructor")).toBeNull();
+    expect(lorcanaServerAdapter.getCardById("constructor")).toBeNull();
   });
 
   it("returns null for the empty string", () => {
@@ -61,6 +63,14 @@ describe("lorcanaServerAdapter.getPublicGameScore", () => {
         player_1: 7,
         player_2: 11,
       },
+    });
+  });
+
+  it("reads the lore of the state the adapter's own engine gives a spectator", () => {
+    const viewerState = { G: { lore: { player_1: 7, player_2: 11 } }, ctx: {} };
+    expect(lorcanaServerAdapter.getPublicGameScore?.(viewerState)).toEqual({
+      kind: "lore",
+      players: { player_1: 7, player_2: 11 },
     });
   });
 
