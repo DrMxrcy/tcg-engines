@@ -1,0 +1,24 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/targeting/runtime/__tests__/card-slots.test.ts
+  s_e4c6f0cd410830::t_9bf2b370b2322d 1-81
+submodules/lorcana/packages/lorcana/lorcana-engine/src/targeting/runtime/target-analysis.ts
+  s_e4c6f0cd410830::t_69b183b357e3df 2143-2144,2150-2176,2179-2188,2195-2209,2218-2219,2221-2226
+submodules/lorcana/packages/lorcana/lorcana-engine/src/testing/bag-chooser-order.test.ts
+  s_e4c6f0cd410830::t_bd2ac76f5be24b 50-61,73
+  s_e4c6f0cd410830::t_2ea464800c3530 87-88
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e3b27712fab6544931e00109628a7437ea422e94",
+  "prompts": {},
+  "sessions": {
+    "s_e4c6f0cd410830": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "38c89785-ec19-4d28-bb06-241dd59a7b1c",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
