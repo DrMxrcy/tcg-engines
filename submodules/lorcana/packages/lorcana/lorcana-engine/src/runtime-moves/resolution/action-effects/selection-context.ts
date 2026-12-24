@@ -901,13 +901,14 @@ function buildSearchDeckSelectionContext(
     return undefined;
   }
 
+  const { targets: _unrelatedTargets, ...selectionWithoutTargets } = currentSelection;
   return {
     origin: args.origin,
     requestId: args.requestId,
     kind: "target-selection",
     sourceCardId: args.sourceCardId,
     chooserId: args.chooserId,
-    currentSelection,
+    currentSelection: selectionWithoutTargets,
     submitField: "targets",
     originatesFromOptional: args.originatesFromOptional,
     targetDsl: [],

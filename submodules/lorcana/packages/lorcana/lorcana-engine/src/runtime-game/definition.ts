@@ -28,10 +28,12 @@ import { withIdFieldChecks } from "../runtime-moves/move-input-ids";
 import { createLorcanaRuntimeCardDeriver } from "../runtime-moves/state/runtime-card-derived";
 import { lorcanaRuntimeFlow } from "../flow/runtime-flow-config";
 import {
+  collectChoiceCardIds,
   filterLorcanaGForViewer,
   getOfferedCardIds,
   projectLorcanaBoardView,
 } from "./project-board";
+import { isDeckZoneKey } from "./card-visibility";
 import { deriveLorcanaPacketAnimations } from "./lorcanaPacketAnimations";
 import { buildZoneRegistry } from "../core/runtime/zone-registry";
 import {
@@ -44,7 +46,7 @@ import {
 import { placeCoconuts, validateCoconutRule } from "../runtime-moves/state/coconut-source";
 import { getFaceupDeckTops } from "../runtime-moves/state/faceup-deck-tops";
 import { offerFacedownUnderCards } from "../runtime-moves/state/facedown-under-cards";
-import type { LorcanaMatchRulesInput } from "../types";
+import type { LorcanaG, LorcanaMatchRulesInput } from "../types";
 
 const DECK_ZONE_ID = "deck" as const;
 
@@ -90,6 +92,17 @@ function readFaceupDeckTops(context: MoveExecutionContext): string[] {
   );
 }
 
+/** Deck cards an open prompt shows its chooser, such as the finds of a search. */
+function readDeckCardsInPrompts(context: MoveExecutionContext): string[] {
+  const { cardIndex } = context.framework.state._zonesPrivate;
+  const { pendingEffects } = context.G as LorcanaG;
+  return (pendingEffects ?? []).flatMap((entry) =>
+    [...collectChoiceCardIds((entry as { selectionContext?: unknown }).selectionContext)].filter(
+      (cardId) => isDeckZoneKey(cardIndex[cardId]?.zoneKey),
+    ),
+  );
+}
+
 /**
  * Run each move, then the two rules that wait for the move to finish: owners
  * may keep facedown cards that went from under a card to their discard (Scrooge
@@ -97,7 +110,8 @@ function readFaceupDeckTops(context: MoveExecutionContext): string[] {
  * (Pack Rush, CR 10.2.5, `matchRules.emptyDeck: "reshuffle-discard"`). A no-op
  * without that Coconut or that rule.
  *
- * A move that turns a top card faceup (Merlin's Cottage, Roz) can't be undone (CR 1.7.6.2).
+ * A move that turns a top card faceup (Merlin's Cottage, Roz) or shows a player cards of a
+ * deck to choose from can't be undone (CR 1.7.6.2).
  */
 function withAfterMoveRules(moves: MoveRecord): MoveRecord {
   return Object.fromEntries(
@@ -107,11 +121,15 @@ function withAfterMoveRules(moves: MoveRecord): MoveRecord {
         ...move,
         execute: (context: MoveExecutionContext) => {
           const shownBefore = readFaceupDeckTops(context);
+          const offeredBefore = readDeckCardsInPrompts(context);
           move.execute(context);
           offerFacedownUnderCards(context);
           refillEmptyDecksAfterMove(context);
           if (readFaceupDeckTops(context).some((cardId) => !shownBefore.includes(cardId))) {
             context.framework.undo.markBarrier("reveal");
+          }
+          if (readDeckCardsInPrompts(context).some((cardId) => !offeredBefore.includes(cardId))) {
+            context.framework.undo.markBarrier("search-hidden-zone");
           }
         },
       },

@@ -1217,7 +1217,12 @@ function maybeSuspendForChosenTargets(
         ? currentSelection.filter((id) =>
             selectionContext.playerCandidateIds.some((playerId) => String(playerId) === String(id)),
           ).length
-        : currentSelection.length;
+        : effectRecord.type === "search-deck"
+          ? // The trigger can bring the card it is about (the singer of a song) as a target.
+            currentSelection.filter((id) =>
+              selectionContext.cardCandidateIds.some((cardId) => cardId === id),
+            ).length
+          : currentSelection.length;
     if (
       (selectionContext.chooserId === currentActorId || isResolvingPendingSelection) &&
       currentTargetCount > 0 &&

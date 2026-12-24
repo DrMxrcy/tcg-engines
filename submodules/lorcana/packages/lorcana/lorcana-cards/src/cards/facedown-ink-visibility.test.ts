@@ -7,6 +7,7 @@ import {
   PLAYER_TWO,
   createMockCharacter,
 } from "@tcg/lorcana-engine/testing";
+import { letItGo } from "./001/actions/163-let-it-go";
 import { oneJumpAhead } from "./001/actions/164-one-jump-ahead";
 import { theFatesOnlyOneEye } from "./004/characters/089-the-fates-only-one-eye";
 import { cheshireCatInexplicable } from "./010/characters/060-cheshire-cat-inexplicable";
@@ -153,6 +154,51 @@ describe("cards nobody can look at", () => {
 
     for (const viewer of VIEWERS) {
       expect(viewFor(g, viewer).G.turnMetadata.inkedThisTurn).toHaveLength(1);
+    }
+  });
+
+  it("a card played this turn stays counted once it is facedown in the inkwell", () => {
+    const free = createMockCharacter({ id: "facedown-ink-free", name: "Free", cost: 0 });
+    const g = LorcanaMultiplayerTestEngine.createWithFixture(
+      { hand: [secret, letItGo, free, free, free, free, free, free], inkwell: 9, deck: 1 },
+      { deck: 1 },
+    );
+    expect(g.asPlayerOne().playCard(secret)).toBeSuccessfulCommand();
+    const [secretId] = g.getCardInstanceIdsInZone("play", PLAYER_ONE);
+    expect(g.asPlayerOne().playCard(letItGo, { targets: [secret] })).toBeSuccessfulCommand();
+    for (const cardId of g.getCardInstanceIdsInZone("hand", PLAYER_ONE)) {
+      expect(g.asPlayerOne().playCard(cardId)).toBeSuccessfulCommand();
+    }
+
+    for (const viewer of VIEWERS) {
+      const { cardsPlayedThisTurn } = viewFor(g, viewer).G.turnMetadata;
+      expect(cardsPlayedThisTurn).toHaveLength(8);
+      expect(cardsPlayedThisTurn).not.toContain(secretId!);
+    }
+  });
+
+  it("an animation does not name the facedown card an action targets", () => {
+    const g = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        play: [{ card: jiminyCricketGhostOfChristmasPast, isDrying: false }],
+        hand: [visitingChristmasPast],
+        inkwell: 10,
+        deck: [secret],
+      },
+      { deck: 1 },
+    );
+    expect(
+      g.asPlayerOne().activateAbility(jiminyCricketGhostOfChristmasPast, { ability: "Boost" }),
+    ).toBeSuccessfulCommand();
+    const [underId] = g.getCardInstanceIdsInZone("limbo", PLAYER_ONE);
+    expect(
+      g.asPlayerOne().playCard(visitingChristmasPast, { targets: [underId!] }),
+    ).toBeSuccessfulCommand();
+
+    for (const player of [PLAYER_ONE, PLAYER_TWO]) {
+      const update = g.getClientEngine(player)!.getLastPacketUpdate();
+      expect(update).not.toBeNull();
+      expect(JSON.stringify(update!.animations)).not.toContain(`"${underId}"`);
     }
   });
 

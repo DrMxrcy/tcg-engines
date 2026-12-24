@@ -6,7 +6,10 @@ import {
   PLAYER_ONE,
   PLAYER_TWO,
   createMockCharacter,
+  createMockLocation,
 } from "@tcg/lorcana-engine/testing";
+import { almaMadrigalFamilyMatriarch } from "./004/characters/002-alma-madrigal-family-matriarch";
+import { theIslandsIPulledFromTheSea } from "./006/actions/130-the-islands-i-pulled-from-the-sea";
 import { waterHasMemory } from "./007/actions/177-water-has-memory";
 
 const P3 = "player_three";
@@ -59,3 +62,50 @@ for (const seats of [2, 3]) {
     }
   });
 }
+
+describe("a deck search (plan 334)", () => {
+  const madrigal = createMockCharacter({
+    id: "own-deck-madrigal",
+    name: "Madrigal",
+    cost: 1,
+    classifications: ["Storyborn", "Madrigal"],
+  });
+
+  it("shows no card before the player accepts it, and can't be undone after", () => {
+    const g = LorcanaMultiplayerTestEngine.createWithFixture({
+      hand: [almaMadrigalFamilyMatriarch],
+      inkwell: almaMadrigalFamilyMatriarch.cost,
+      deck: [deck[0]!, madrigal, deck[1]!, madrigal],
+    });
+    const player = g.asPlayerOne();
+    const deckIds = g.getCardInstanceIdsInZone("deck", PLAYER_ONE);
+    expect(player.playCard(almaMadrigalFamilyMatriarch)).toBeSuccessfulCommand();
+
+    const [waiting] = player.getBoard().bagEffects;
+    expect(waiting?.selectionContext).toMatchObject({ allowedZones: ["deck"] });
+    for (const id of deckIds) expect(JSON.stringify(waiting)).not.toContain(`"${id}"`);
+    expect(player.canUndo()).toBe(true);
+
+    expect(
+      player.resolvePendingByCard(almaMadrigalFamilyMatriarch, { resolveOptional: true }),
+    ).toBeSuccessfulCommand();
+    const [prompt] = player.getBoard().pendingEffects;
+    expect(prompt?.selectionContext).toMatchObject({
+      cardCandidateIds: expect.arrayContaining([deckIds[1], deckIds[3]]),
+    });
+    expect(player.canUndo()).toBe(false);
+  });
+
+  it("of an action can't be undone once its finds are shown", () => {
+    const place = createMockLocation({ id: "own-deck-place", name: "Place", cost: 1 });
+    const g = LorcanaMultiplayerTestEngine.createWithFixture({
+      hand: [theIslandsIPulledFromTheSea],
+      inkwell: theIslandsIPulledFromTheSea.cost,
+      deck: [place, deck[0]!, place],
+    });
+    const player = g.asPlayerOne();
+    expect(player.playCard(theIslandsIPulledFromTheSea)).toBeSuccessfulCommand();
+    expect(player.getPendingEffects()).toHaveLength(1);
+    expect(player.canUndo()).toBe(false);
+  });
+});

@@ -2,6 +2,7 @@ import type { PacketAnimation, PacketAnimationContext } from "#core";
 import type { LorcanaBoardZoneId, LorcanaCardMeta, LorcanaG } from "../types";
 import type { LorcanaCardDefinition } from "@tcg/lorcana-types";
 import { flattenSlottedTargets, isSlottedTargetInput } from "../targeting/slotted-targets";
+import { isCardVisibleToRole } from "./card-visibility";
 
 const BOARD_CENTER_ANCHOR_ID = "board:center";
 
@@ -789,7 +790,13 @@ export function deriveLorcanaPacketAnimations(
 
     // Keep play.action packet for action card spell effect overlay
     if (isActionPlay) {
-      const targetIds = getTargetIdsFromArgs(context, command.input.args);
+      // Every viewer gets the same animations: name only cards everybody could identify
+      // before or after the move.
+      const targetIds = getTargetIdsFromArgs(context, command.input.args).filter((targetId) =>
+        [context.previousState, context.nextState].some((state) =>
+          isCardVisibleToRole(state, targetId, { role: "spectator" }),
+        ),
+      );
       if (targetIds.length > 0) {
         animations.push({
           id: `${command.commandID}:action:${cardPlayedId}`,
