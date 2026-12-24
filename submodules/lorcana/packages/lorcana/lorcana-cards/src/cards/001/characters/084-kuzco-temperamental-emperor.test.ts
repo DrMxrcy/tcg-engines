@@ -2,6 +2,8 @@ import { describe, expect, it } from "bun:test";
 import { LorcanaMultiplayerTestEngine, PLAYER_ONE, PLAYER_TWO } from "@tcg/lorcana-engine/testing";
 import { kuzcoTemperamentalEmperor } from "./084-kuzco-temperamental-emperor";
 import { teKTheBurningOne } from "./126-te-ka-the-burning-one";
+import { lyleTiberiusRourkeCunningMercenary } from "../../003/characters/078-lyle-tiberius-rourke-cunning-mercenary";
+import { iagoReappearingParrot } from "../../006/characters/045-iago-reappearing-parrot";
 
 describe("Kuzco - Temperamental Emperor", () => {
   describe("NO TOUCHY! When this character is challenged and banished, you may banish the challenging character.", () => {
@@ -115,6 +117,33 @@ describe("Kuzco - Temperamental Emperor", () => {
       // NO TOUCHY! should NOT trigger
       expect(testEngine.asPlayerTwo().getBagCount()).toBe(0);
       expect(testEngine.asPlayerTwo().getCardZone(kuzcoTemperamentalEmperor)).toBe("play");
+    });
+
+    // CR 7.1.6: a card that left play is a new card, not "the challenging character".
+    it("does not take a challenging character that already returned to hand", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        { deck: 1, play: [iagoReappearingParrot, lyleTiberiusRourkeCunningMercenary] },
+        { deck: 1, lore: 5, play: [{ card: kuzcoTemperamentalEmperor, exerted: true, damage: 3 }] },
+      );
+      const one = testEngine.asPlayerOne();
+      const two = testEngine.asPlayerTwo();
+
+      expect(
+        one.challenge(iagoReappearingParrot, kuzcoTemperamentalEmperor),
+      ).toBeSuccessfulCommand();
+      while (one.getBagEffects().some((bag) => bag.controllerId === PLAYER_ONE)) {
+        const own = one.getBagEffects().find((bag) => bag.controllerId === PLAYER_ONE)!;
+        expect(one.resolveBag(own.id, {})).toBeSuccessfulCommand();
+      }
+      expect(one.getCardZone(iagoReappearingParrot)).toBe("hand");
+
+      expect(
+        two.resolvePendingByCard(kuzcoTemperamentalEmperor, { resolveOptional: true }),
+      ).toBeSuccessfulCommand();
+      expect(one.getCardZone(iagoReappearingParrot)).toBe("hand");
+      // Lyle saw one banishment, not two.
+      expect(one.getBagCount()).toBe(0);
+      expect(two.getLore(PLAYER_TWO)).toBe(4);
     });
   });
 });
