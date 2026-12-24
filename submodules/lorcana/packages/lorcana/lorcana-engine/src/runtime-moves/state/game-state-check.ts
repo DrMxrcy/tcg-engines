@@ -42,6 +42,7 @@
 
 import type { CardInstanceId, PlayerId } from "#core";
 import type { LorcanaG } from "../../types";
+import { getSeatOrder } from "../../types/runtime-state";
 import { sweepLethalDamageInPlay } from "./lethal-damage-sweep";
 import type { PlayCardExecutionContext } from "../resolution/action-effects/types";
 
@@ -116,13 +117,13 @@ export type LoreWinTurnOrder = {
  * set notes, Donald Duck – Flustered Sorcerer: "whichever is first in turn
  * order starting from the active player would be the winner"). Players are
  * therefore checked in turn order from `turnOrder.activePlayerId`; without
- * turn-order information the order of `G.lore` is used.
+ * turn-order information the seat order is used.
  *
  * Returns `{ winner, loreToWin }` for the first such player, or `undefined`
  * if no player has won yet.
  */
 export function checkLoreWinCondition(
-  G: Pick<LorcanaG, "lore" | "loreToWin" | "matchRules" | "removedPlayers">,
+  G: Pick<LorcanaG, "lore" | "seatOrder" | "loreToWin" | "matchRules" | "removedPlayers">,
   turnOrder: LoreWinTurnOrder = {},
 ): { winner: PlayerId; loreToWin: number } | undefined {
   const baseLoreToWin = G.matchRules?.loreToWin ?? DEFAULT_LORE_TO_WIN;
@@ -140,11 +141,10 @@ export function checkLoreWinCondition(
 }
 
 function playersInTurnOrder(
-  G: Pick<LorcanaG, "lore">,
+  G: Pick<LorcanaG, "lore" | "seatOrder">,
   { activePlayerId, playerIds }: LoreWinTurnOrder,
 ): PlayerId[] {
-  const seats =
-    playerIds && playerIds.length > 0 ? [...playerIds] : (Object.keys(G.lore) as PlayerId[]);
+  const seats = playerIds && playerIds.length > 0 ? [...playerIds] : getSeatOrder(G);
   for (const playerId of Object.keys(G.lore) as PlayerId[]) {
     if (!seats.includes(playerId)) seats.push(playerId);
   }
