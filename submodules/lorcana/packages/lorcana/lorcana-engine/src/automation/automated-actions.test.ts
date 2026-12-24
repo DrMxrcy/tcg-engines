@@ -5255,9 +5255,7 @@ describe("automated actions", () => {
     expect(engine.asServer().getState().G.pendingEffects).toHaveLength(0);
   });
 
-  function createStuckChoiceEngine(
-    options?: Parameters<typeof LorcanaMultiplayerTestEngine.createWithFixture>[2],
-  ): LorcanaMultiplayerTestEngine {
+  function createStuckChoiceEngine(): LorcanaMultiplayerTestEngine {
     const source = createMockCharacter({
       id: "stuck-choice-source",
       name: "Stuck Choice Source",
@@ -5271,7 +5269,6 @@ describe("automated actions", () => {
         play: [{ card: source, isDrying: false }],
         deck: 1,
       },
-      options,
     );
     const sourceId = engine.asPlayerTwo().getCard(source).id as CardInstanceId;
 
@@ -5346,15 +5343,26 @@ describe("automated actions", () => {
     expect(block().fallbackTaken).toBe("concede");
   });
 
-  it("starts counting a blocked prompt again after a move from a connected player", () => {
-    const third = "player_three";
-    const engine = createStuckChoiceEngine({ additionalPlayers: { [third]: { deck: 1 } } });
+  it("starts counting a blocked prompt again after a connected player's move", () => {
+    const engine = createStuckChoiceEngine();
     const block = () => engine.asServer().takeAutomatedActionForCurrentActor();
+    const stuck = structuredClone(engine.asServer().getState()) as LorcanaMatchState;
+    const loadWithoutClearing = (state: LorcanaMatchState) => {
+      engine.getServerEngine().getRuntime().loadState(structuredClone(state));
+      engine.getClientEngine("playerOne")?.loadState(structuredClone(state));
+    };
 
     expect(block().blocked).toBeDefined();
     expect(block().blocked).toBeDefined();
-    expect(engine.asLorcanaPlayer(third).concede(third as never)).toBeSuccessfulCommand();
+    // Loading through the engine would clear the count by itself.
+    const free = structuredClone(stuck);
+    free.G.pendingEffects = [];
+    free.ctx.priority.pendingChoice = undefined;
+    loadWithoutClearing(free);
+    expect(engine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
 
+    // The very same prompt comes back: this is the first time in a row, not the third.
+    loadWithoutClearing(stuck);
     expect(block().fallbackTaken).toBeUndefined();
     expect(block().fallbackTaken).toBeUndefined();
     expect(block().fallbackTaken).toBe("concede");
