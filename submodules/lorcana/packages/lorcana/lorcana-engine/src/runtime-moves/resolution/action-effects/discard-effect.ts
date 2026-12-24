@@ -1,5 +1,5 @@
 import type { CardInstanceId, PlayerId } from "#core";
-import type { CardSelectionFilter, DiscardEffect, LorcanaTargetDSL } from "@tcg/lorcana-types";
+import type { DiscardEffect, LorcanaTargetDSL } from "@tcg/lorcana-types";
 import type { CardPlayedPayload, TargetResolutionSelectionContext } from "../../../types";
 import {
   emitTriggeredLorcanaEvent,
@@ -11,7 +11,8 @@ import { isPlayerRemovedFromGame } from "../../state/player-removal";
 import { resolveTargetPlayerIds } from "./player-target-resolver";
 import { createPendingActionEffect, enqueuePendingActionEffect } from "./pending-action-effects";
 import { markLastEffectPerformed } from "./event-snapshot-utils";
-import { passesFilter, resolvePlayersInGame } from "../../../targeting/runtime/target-resolver";
+import { matchesDiscardFilter } from "./discard-option-legality";
+import { resolvePlayersInGame } from "../../../targeting/runtime/target-resolver";
 import type {
   ActionEffectResolutionOptions,
   ActionResolutionInput,
@@ -34,13 +35,6 @@ type ResolvedDiscardEffectInput = {
   selectionSubmitted?: boolean;
 };
 
-type CardDefinitionLike = {
-  cardType?: string;
-  actionSubtype?: string;
-  classifications?: string[];
-  cost?: number;
-};
-
 export function isDiscardEffect(effect: unknown): effect is DiscardEffect {
   return (
     typeof effect === "object" &&
@@ -48,86 +42,6 @@ export function isDiscardEffect(effect: unknown): effect is DiscardEffect {
     "type" in effect &&
     (effect as { type?: unknown }).type === "discard"
   );
-}
-
-function matchesDiscardFilter(
-  ctx: PlayCardExecutionContext,
-  cardId: CardInstanceId,
-  effect: DiscardEffect,
-  controllerId: PlayerId,
-): boolean {
-  // The plural `filters` list (e.g. ROYAL SUMMONS' Princess-or-Queen `or`
-  // filter) narrows the discardable cards on top of the singular `filter`.
-  if (
-    Array.isArray(effect.filters) &&
-    !effect.filters.every((entry) =>
-      passesFilter(ctx, cardId, entry as unknown as Record<string, unknown>, controllerId),
-    )
-  ) {
-    return false;
-  }
-
-  const rawFilter = effect.filter;
-  if (
-    rawFilter &&
-    typeof rawFilter === "object" &&
-    !Array.isArray(rawFilter) &&
-    "type" in rawFilter &&
-    typeof rawFilter.type === "string"
-  ) {
-    return passesFilter(ctx, cardId, rawFilter as Record<string, unknown>, controllerId);
-  }
-
-  const filter =
-    rawFilter &&
-    !Array.isArray(rawFilter) &&
-    !("type" in rawFilter && typeof rawFilter.type === "string")
-      ? (rawFilter as CardSelectionFilter)
-      : undefined;
-  if (!filter) {
-    return true;
-  }
-
-  const definition = ctx.cards.getDefinition(cardId) as CardDefinitionLike | undefined;
-  if (!definition) {
-    return false;
-  }
-
-  if (typeof filter.cardType === "string") {
-    if (filter.cardType === "song") {
-      if (definition.cardType !== "action" || definition.actionSubtype !== "song") {
-        return false;
-      }
-    } else if (definition.cardType !== filter.cardType) {
-      return false;
-    }
-  }
-
-  if (typeof filter.notCardType === "string") {
-    if (filter.notCardType === "song") {
-      if (definition.actionSubtype === "song") {
-        return false;
-      }
-    } else if (definition.cardType === filter.notCardType) {
-      return false;
-    }
-  }
-
-  if (typeof filter.maxCost === "number") {
-    const cost = Number(definition.cost ?? 0);
-    if (!Number.isFinite(cost) || cost > filter.maxCost) {
-      return false;
-    }
-  }
-
-  if (typeof filter.classification === "string") {
-    const classifications = definition.classifications ?? [];
-    if (!classifications.includes(filter.classification)) {
-      return false;
-    }
-  }
-
-  return true;
 }
 
 function pickRandomCards<T>(
