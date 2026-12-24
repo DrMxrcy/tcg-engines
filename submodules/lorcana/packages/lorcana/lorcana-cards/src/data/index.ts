@@ -531,6 +531,11 @@ for (const [printingId, shortId] of Object.entries(cardsAuxKv.printingIdToShortI
   }
 }
 
+/** The entry with this name, never one a plain object inherits ("toString"). */
+function readOwn<T>(record: Readonly<Record<string, T>>, key: string): T | undefined {
+  return Object.hasOwn(record, key) ? record[key] : undefined;
+}
+
 export type LorcanaShortIdResolution =
   | { kind: "current"; shortId: string }
   | {
@@ -634,9 +639,9 @@ export function resolveCurrentLorcanaShortId(shortId: string): string {
 
 export function resolveLorcanaDisplayShortId(
   cardId: string,
-  hasShortId: (shortId: string) => boolean = (shortId) => Boolean(canonicalCards[shortId]),
+  hasShortId: (shortId: string) => boolean = (shortId) => Boolean(readOwn(canonicalCards, shortId)),
 ): string {
-  const representativeShortId = cardsAuxKv.representativeShortIdByCanonicalId[cardId];
+  const representativeShortId = readOwn(cardsAuxKv.representativeShortIdByCanonicalId, cardId);
   if (representativeShortId && hasShortId(representativeShortId)) {
     return representativeShortId;
   }
@@ -650,7 +655,7 @@ export function resolveLorcanaDisplayShortId(
 }
 
 export function getLorcanaShortIdResolution(shortId: string): LorcanaShortIdResolution {
-  if (canonicalCards[shortId]) return { kind: "current", shortId };
+  if (readOwn(canonicalCards, shortId)) return { kind: "current", shortId };
 
   const legacyMapping = getLegacyShortIdToCurrentShortId().get(shortId);
   if (legacyMapping) {
@@ -677,12 +682,12 @@ export function getLorcanaShortIdResolution(shortId: string): LorcanaShortIdReso
     };
   }
 
-  if (canonicalCards[shortId]) return { kind: "current", shortId };
+  if (readOwn(canonicalCards, shortId)) return { kind: "current", shortId };
   return { kind: "unknown", shortId };
 }
 
 export function resolveLorcanaStableIdentity(id: string): LorcanaStableIdentityResolution {
-  const directPrinting = lorcanaCardIdentityRegistry[id];
+  const directPrinting = readOwn(lorcanaCardIdentityRegistry, id);
   if (directPrinting?.status === "active") {
     return {
       kind: "current",
@@ -693,7 +698,7 @@ export function resolveLorcanaStableIdentity(id: string): LorcanaStableIdentityR
   }
 
   const legacyMapping = getLegacyShortIdToCurrentShortId().get(id);
-  const currentPrintingId = cardsAuxKv.shortIdToPrintingId[id];
+  const currentPrintingId = readOwn(cardsAuxKv.shortIdToPrintingId, id);
   if (legacyMapping && currentPrintingId && currentPrintingId !== legacyMapping.printingId) {
     return {
       kind: "ambiguous",
@@ -706,7 +711,8 @@ export function resolveLorcanaStableIdentity(id: string): LorcanaStableIdentityR
 
   if (currentPrintingId) {
     const canonicalId =
-      cardsAuxKv.printingIdToCanonicalId[currentPrintingId] ?? cardsAuxKv.canonicalIdByShortId[id];
+      readOwn(cardsAuxKv.printingIdToCanonicalId, currentPrintingId) ??
+      readOwn(cardsAuxKv.canonicalIdByShortId, id);
     if (canonicalId) {
       return { kind: "current", shortId: id, printingId: currentPrintingId, canonicalId };
     }
@@ -772,7 +778,7 @@ export async function getLocalizedCard(
   shortId: string,
   locale: SupportedLocale,
 ): Promise<CanonicalCard | undefined> {
-  const card = canonicalCards[shortId];
+  const card = readOwn(canonicalCards, shortId);
 
   if (!card || locale === "en") {
     return card;
@@ -788,7 +794,7 @@ export async function getLocalizedCard(
  * Check if a card has localization available for a given locale
  */
 export function hasLocalization(shortId: string, localizationData: LocalizationData): boolean {
-  return shortId in localizationData;
+  return Object.hasOwn(localizationData, shortId);
 }
 
 /**
@@ -804,7 +810,7 @@ export function getLocalizedCardWithFallback(
   isLocalized: boolean;
   isFallback: boolean;
 } {
-  const card = canonicalCards[shortId];
+  const card = readOwn(canonicalCards, shortId);
 
   if (!card) {
     return { card: undefined, isLocalized: false, isFallback: false };
@@ -895,9 +901,12 @@ export function getLocalizedCardSync(
 
   // If we have the card but no localization, try canonicalId fallback
   if (result.card && !result.isLocalized) {
-    const canonicalId = cardsAuxKv.canonicalIdByShortId[shortId];
+    const canonicalId = readOwn(cardsAuxKv.canonicalIdByShortId, shortId);
     if (canonicalId) {
-      const representativeShortId = cardsAuxKv.representativeShortIdByCanonicalId[canonicalId];
+      const representativeShortId = readOwn(
+        cardsAuxKv.representativeShortIdByCanonicalId,
+        canonicalId,
+      );
       if (representativeShortId && representativeShortId !== shortId) {
         // Try looking up via representative shortId
         const representativeResult = getLocalizedCardWithFallback(
@@ -1014,7 +1023,7 @@ export function buildRavensburgerImageUrl(set: string, cardNumber: number, hash:
  * Get a canonical card by its short ID
  */
 export function getCanonicalCard(shortId: string): CanonicalCard | undefined {
-  return canonicalCards[shortId];
+  return readOwn(canonicalCards, shortId);
 }
 
 /**
@@ -1023,12 +1032,12 @@ export function getCanonicalCard(shortId: string): CanonicalCard | undefined {
 export function getPrintingIdsForCard(shortIdOrCanonicalId: string): string[] {
   // Check if it's a canonicalId (starts with ci_)
   if (shortIdOrCanonicalId.startsWith("ci_")) {
-    return cardsAuxKv.printingIdsByCanonicalId[shortIdOrCanonicalId] ?? [];
+    return readOwn(cardsAuxKv.printingIdsByCanonicalId, shortIdOrCanonicalId) ?? [];
   }
   // Otherwise treat as shortId
-  const canonicalId = cardsAuxKv.canonicalIdByShortId[shortIdOrCanonicalId];
+  const canonicalId = readOwn(cardsAuxKv.canonicalIdByShortId, shortIdOrCanonicalId);
   if (canonicalId) {
-    return cardsAuxKv.printingIdsByCanonicalId[canonicalId] ?? [];
+    return readOwn(cardsAuxKv.printingIdsByCanonicalId, canonicalId) ?? [];
   }
   return [];
 }
@@ -1037,7 +1046,7 @@ export function getPrintingIdsForCard(shortIdOrCanonicalId: string): string[] {
  * Get a printing by its ID (e.g., "set10-001")
  */
 export function getPrinting(printingId: string): CardPrintingMetadata | undefined {
-  return printings[printingId];
+  return readOwn(printings, printingId);
 }
 
 /**
@@ -1050,7 +1059,7 @@ export function getPrinting(printingId: string): CardPrintingMetadata | undefine
 export function getPrintingFoilPresentation(
   printingId: string,
 ): PrintingFoilPresentation | undefined {
-  const variant = legacyPrintings[printingId]?.variants.find(
+  const variant = readOwn(legacyPrintings, printingId)?.variants.find(
     (candidate) => candidate.foilType || candidate.foilMaskHash,
   );
   if (!variant) return undefined;
@@ -1066,7 +1075,7 @@ export function getPrintingFoilPresentation(
  */
 export function getPrintingsForCard(shortIdOrCanonicalId: string): CardPrintingMetadata[] {
   return getPrintingIdsForCard(shortIdOrCanonicalId)
-    .map((id) => printings[id])
+    .map((id) => readOwn(printings, id))
     .filter((p): p is CardPrintingMetadata => p !== undefined);
 }
 
@@ -1074,18 +1083,18 @@ export function getPrintingsForCard(shortIdOrCanonicalId: string): CardPrintingM
  * Get the canonical card for a printing
  */
 export function getCardForPrinting(printingId: string): CanonicalCard | undefined {
-  const shortId = cardsAuxKv.printingIdToShortId[printingId];
+  const shortId = readOwn(cardsAuxKv.printingIdToShortId, printingId);
   if (!shortId) {
     return undefined;
   }
-  return canonicalCards[shortId];
+  return readOwn(canonicalCards, shortId);
 }
 
 /**
  * Get a set by its ID
  */
 export function getSet(setId: string): SetDefinition | undefined {
-  return sets[setId];
+  return readOwn(sets, setId);
 }
 
 /**
@@ -1102,12 +1111,12 @@ export function getCardsInSet(setId: string): CardPrintingMetadata[] {
 export function getReprintIds(shortIdOrCanonicalId: string): string[] {
   // Check if it's a canonicalId (starts with ci_)
   if (shortIdOrCanonicalId.startsWith("ci_")) {
-    return cardsAuxKv.baseReprintIdsByCanonicalId[shortIdOrCanonicalId] ?? [];
+    return readOwn(cardsAuxKv.baseReprintIdsByCanonicalId, shortIdOrCanonicalId) ?? [];
   }
   // Otherwise treat as shortId
-  const canonicalId = cardsAuxKv.canonicalIdByShortId[shortIdOrCanonicalId];
+  const canonicalId = readOwn(cardsAuxKv.canonicalIdByShortId, shortIdOrCanonicalId);
   if (canonicalId) {
-    return cardsAuxKv.baseReprintIdsByCanonicalId[canonicalId] ?? [];
+    return readOwn(cardsAuxKv.baseReprintIdsByCanonicalId, canonicalId) ?? [];
   }
   return [];
 }

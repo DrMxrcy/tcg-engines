@@ -38,14 +38,18 @@ export function fromDeckToCardInstances(input: Array<{ deck: Deck; owner: string
   }
 
   input.forEach(({ deck, owner }) => {
-    if (!owners[owner]) {
+    if (!Object.hasOwn(owners, owner)) {
       owners[owner] = [];
     }
 
     deck.forEach(({ cardId, qty, cardName }) => {
-      const card = allCardsById[cardId];
-      if (!card) {
+      if (!Object.hasOwn(allCardsById, cardId)) {
         throw new Error(`Card ${cardName ?? ""} PublicId ${cardId} not found`);
+      }
+      if (!Number.isSafeInteger(qty) || qty < 0) {
+        throw new Error(
+          `Card ${cardName ?? ""} PublicId ${cardId} has an invalid quantity: ${qty}`,
+        );
       }
 
       for (let i = 0; i < qty; i++) {

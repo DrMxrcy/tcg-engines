@@ -66,7 +66,7 @@ export function getLorcanaCardFormatLookup(): (shortId: string) => CardFormatDat
 
   lookupCache = (shortId: string): CardFormatData | undefined => {
     const currentShortId = resolveCurrentLorcanaShortId(shortId);
-    const card = cardsById[currentShortId];
+    const card = Object.hasOwn(cardsById, currentShortId) ? cardsById[currentShortId] : undefined;
     if (!card) return undefined;
 
     const kvPrintingIds = cardsAuxKv.printingIdsByCanonicalId[card.canonicalId] ?? [];
