@@ -26,6 +26,9 @@ type PlayersInGameState = {
 /** Zones whose cards leave the game with their owner (CR 9.2.3). */
 const REMOVED_PLAYER_ZONES = ["play", "inkwell", "hand", "discard", "deck"] as const;
 
+/** Of those, the zones whose cards the other players could not see. */
+const HIDDEN_ZONES: readonly string[] = ["inkwell", "hand", "deck"];
+
 /** True when the player has left the game (CR 9.2.3). */
 export function isPlayerRemovedFromGame(
   G: { readonly removedPlayers?: readonly PlayerId[] },
@@ -78,6 +81,12 @@ export function removePlayerFromGame(ctx: PlayerRemovalContext, playerId: Player
     const cards = [...ctx.framework.zones.getCards({ zone, playerId })];
     if (cards.length > 0) {
       ctx.framework.zones.moveCards(cards, { zone: "limbo", playerId });
+      // Limbo is public: leaving the game must not show cards nobody had seen.
+      if (HIDDEN_ZONES.includes(zone)) {
+        for (const cardId of cards) {
+          ctx.cards.patchMeta(cardId, { publicFaceState: "faceDown" });
+        }
+      }
     }
   }
   // The player's Coconut leaves with them, which ends its abilities (Coconut ruling Q2).

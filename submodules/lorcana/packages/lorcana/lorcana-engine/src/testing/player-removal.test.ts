@@ -196,6 +196,45 @@ describe("CR 9.2.3: a player who leaves a multiplayer game", () => {
     expect(g.asServer().getWinner()).toBe(PLAYER_TWO);
   });
 
+  it("a player who leaves shows nobody the cards of their hand, inkwell and deck", () => {
+    const secret = createMockCharacter({ id: "removal-secret", name: "Secret", cost: 1 });
+    const g = LorcanaMultiplayerTestEngine.createWithFixture(
+      { deck: 3 },
+      { hand: [secret], inkwell: [secret], deck: [secret], play: [filler], discard: [freeAction] },
+      { additionalPlayers: { [third]: { deck: 3 } } },
+    );
+    const hidden = (["hand", "inkwell", "deck"] as const).flatMap((zone) =>
+      g.getCardInstanceIdsInZone(zone, PLAYER_TWO),
+    );
+    expect(hidden).toHaveLength(3);
+    const known = [
+      ...g.getCardInstanceIdsInZone("play", PLAYER_TWO),
+      ...g.getCardInstanceIdsInZone("discard", PLAYER_TWO),
+    ];
+
+    expect(g.asPlayerTwo().concede(PLAYER_TWO)).toBeSuccessfulCommand();
+    expect(removedPlayers(g)).toEqual([PLAYER_TWO]);
+
+    const runtime = g.getServerEngine().getRuntime();
+    for (const viewer of [
+      { role: "player", playerID: PLAYER_ONE },
+      { role: "player", playerID: third },
+      { role: "spectator" },
+    ] as const) {
+      const view = JSON.stringify(runtime.getFilteredView(viewer).ctx.zones);
+      const board = JSON.stringify(runtime.getProjectedBoardView(viewer, { serverTimestamp: 0 }));
+      for (const cardId of hidden) {
+        expect(view).not.toContain(`"${cardId}"`);
+        expect(board).not.toContain(`"${cardId}"`);
+      }
+      expect(board).not.toContain(secret.id);
+      // Cards everyone had seen stay known.
+      for (const cardId of known) {
+        expect(view).toContain(`"${cardId}"`);
+      }
+    }
+  });
+
   it("a 4-player concede removes the player's bag entries and turn order skips their seat", () => {
     const g = LorcanaMultiplayerTestEngine.createWithFixture(
       { deck: 6 },
