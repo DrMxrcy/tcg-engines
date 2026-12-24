@@ -32,4 +32,25 @@ describe("LorcanaMultiplayerTestEngine", () => {
     expect(state.G.lore[CANONICAL_PLAYER_ONE as keyof typeof state.G.lore]).toBe(3);
     expect(state.G.lore[CANONICAL_PLAYER_TWO as keyof typeof state.G.lore]).toBe(4);
   });
+
+  it("reports a move the server refuses as failed, and undoes it on the client", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({ deck: 2 }, { deck: 2 });
+    const serverRuntime = testEngine.getServerEngine().getRuntime();
+    const processCommand = serverRuntime.processCommand;
+    const stateID = testEngine.asPlayerOne().getStateID();
+    serverRuntime.processCommand = () => ({
+      success: false,
+      error: "Refused by the server",
+      errorCode: "TEST_REFUSED",
+      currentStateID: stateID,
+    });
+
+    const refused = testEngine.asPlayerOne().passTurn();
+    expect(refused).toMatchObject({ success: false, error: "Refused by the server" });
+    expect(testEngine.asPlayerOne().getStateID()).toBe(stateID);
+
+    // The refusal belongs to that one move.
+    serverRuntime.processCommand = processCommand;
+    expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+  });
 });
