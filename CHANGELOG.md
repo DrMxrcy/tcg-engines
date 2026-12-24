@@ -14,7 +14,15 @@ _Plus behind-the-scenes performance and reliability work._
 
 ## v0.8.3 — 2026-12-24
 
-_Plus behind-the-scenes performance and reliability work._
+A rules and fairness update for Lorcana games:
+
+- Maleficent - Formidable Queen now returns one card for each of your Maleficents.
+- "Can't ready at the start of their next turn" works on your own characters too, and Sir Pellinore no longer supports himself.
+- Cards that watch your discard notice more: cards discarded to pay for Shift, and cards taken out in other ways.
+- Merlin's Wand and Winnie the Pooh - Hunny Wizard now do what the card says in every case.
+- A move can't be undone once it has drawn you a card, and the game clock counts overtime only once.
+
+Thanks for playing!
 
 ## v0.8.2 — 2026-12-23
 
