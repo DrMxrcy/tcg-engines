@@ -59,7 +59,12 @@ interface MatchRuntimeConfigCore {
   flow: RuntimeFlowDefinition;
   timeControl?: TimeControlConfig;
   zones: ZoneDefinitions;
-  playerView: (state: MatchState, roleCtx: ViewRoleContext) => FilteredMatchView;
+  /** `staticResources` lets the view show cards that a card's text makes public. */
+  playerView: (
+    state: MatchState,
+    roleCtx: ViewRoleContext,
+    staticResources?: MatchStaticResources,
+  ) => FilteredMatchView;
   projectBoard: (
     state: MatchState,
     roleCtx: ViewRoleContext,

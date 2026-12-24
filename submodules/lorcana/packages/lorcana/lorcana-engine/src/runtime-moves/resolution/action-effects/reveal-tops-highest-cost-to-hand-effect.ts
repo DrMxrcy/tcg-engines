@@ -34,7 +34,7 @@ export function resolveRevealTopsHighestCostToHandEffect(
     const top = deck[deck.length - 1];
     if (!top) continue;
     if (typeof ctx.framework.zones.reveal === "function") {
-      ctx.framework.zones.reveal([top], [...playerIds], revealWindowExpiry(ctx));
+      ctx.framework.zones.reveal([top], "all", revealWindowExpiry(ctx));
     }
     const def = ctx.cards.getDefinition(top) as { cost?: number } | undefined;
     revealed.push({ playerId, cardId: top, cost: Number(def?.cost ?? 0) });

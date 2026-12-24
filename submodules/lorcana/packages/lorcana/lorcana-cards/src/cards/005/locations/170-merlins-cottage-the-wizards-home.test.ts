@@ -108,4 +108,24 @@ describe("Merlin's Cottage - The Wizard's Home", () => {
       expect(testEngine.asPlayerOne().canUndo()).toBe(true);
     });
   });
+
+  it("shows the top card of each deck to every viewer, and no other deck card", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      { play: [merlinsCottageTheWizardsHome], deck: [bottomCard, topCard] },
+      { deck: [bottomCard, opponentTop] },
+    );
+    const runtime = testEngine.getServerEngine().getRuntime();
+    for (const viewer of [
+      { role: "player", playerID: PLAYER_ONE },
+      { role: "player", playerID: PLAYER_TWO },
+      { role: "spectator" },
+    ] as const) {
+      const cardIndex = runtime.getFilteredView(viewer).ctx.zones.private!.cardIndex;
+      for (const playerId of [PLAYER_ONE, PLAYER_TWO]) {
+        const [bottom, top] = testEngine.getCardInstanceIdsInZone("deck", playerId);
+        expect(cardIndex[top!]).toMatchObject({ ownerID: playerId });
+        expect(cardIndex[bottom!]).toBeUndefined();
+      }
+    }
+  });
 });

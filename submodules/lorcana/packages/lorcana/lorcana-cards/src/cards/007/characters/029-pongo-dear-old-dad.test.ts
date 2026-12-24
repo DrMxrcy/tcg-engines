@@ -1,9 +1,14 @@
 import { describe, expect, it } from "bun:test";
-import { LorcanaMultiplayerTestEngine, createMockCharacter } from "@tcg/lorcana-engine/testing";
+import {
+  LorcanaMultiplayerTestEngine,
+  PLAYER_ONE,
+  createMockCharacter,
+} from "@tcg/lorcana-engine/testing";
 import { dragonFire, reflection } from "@tcg/lorcana-cards/cards/001";
 import { frecklesGoodBoy, luckyRuntOfTheLitter, perditaPlayfulMother } from "./index";
 import { pongoDearOldDad } from "./029-pongo-dear-old-dad";
 
+const freeCharacter = createMockCharacter({ id: "pongo-free", name: "Free", cost: 0 });
 const nonPuppyCharacter = createMockCharacter({
   id: "pongo-non-puppy",
   name: "Non-Puppy Character",
@@ -225,6 +230,40 @@ describe("Pongo - Dear Old Dad", () => {
       ).toBeSuccessfulCommand();
 
       expect(testEngine.asPlayerOne().getCardZone(luckyRuntOfTheLitter)).toBe("play");
+    });
+
+    it("stops showing the inkwell once the look is over", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          play: [pongoDearOldDad],
+          inkwell: [frecklesGoodBoy],
+          hand: Array(4).fill(freeCharacter),
+          deck: 5,
+        },
+        { deck: 5 },
+      );
+      const [inkId] = testEngine.getCardInstanceIdsInZone("inkwell", PLAYER_ONE);
+      const seesInk = () =>
+        inkId! in
+        testEngine
+          .getServerEngine()
+          .getRuntime()
+          .getFilteredView({ role: "player", playerID: PLAYER_ONE }).ctx.zones.private!.cardIndex;
+
+      expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerTwo().passTurn()).toBeSuccessfulCommand();
+      expect(seesInk()).toBe(false);
+      const [bagEffect] = testEngine.asPlayerOne().getBagEffects();
+      expect(testEngine.asPlayerOne().resolveBag(bagEffect!.id)).toBeSuccessfulCommand();
+      expect(seesInk()).toBe(true);
+      expect(
+        testEngine.asPlayerOne().resolvePendingByCard(pongoDearOldDad, { resolveOptional: false }),
+      ).toBeSuccessfulCommand();
+
+      for (const cardId of testEngine.getCardInstanceIdsInZone("hand", PLAYER_ONE).slice(0, 4)) {
+        expect(testEngine.asPlayerOne().playCard(cardId)).toBeSuccessfulCommand();
+      }
+      expect(seesInk()).toBe(false);
     });
 
     it("does not trigger at the start of the opponent's turn", () => {

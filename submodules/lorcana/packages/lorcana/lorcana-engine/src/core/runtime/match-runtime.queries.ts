@@ -20,7 +20,11 @@ export interface QueryContext<Moves extends MoveRecord = MoveRecord> {
     moves: Moves;
     zones?: ZoneDefinitions;
     flow?: RuntimeFlowDefinition;
-    playerView?: (state: MatchState, roleCtx: ViewRoleContext) => FilteredMatchView;
+    playerView?: (
+      state: MatchState,
+      roleCtx: ViewRoleContext,
+      staticResources?: MatchStaticResources,
+    ) => FilteredMatchView;
   };
   staticResources: MatchStaticResources;
   gameEnded: boolean;
@@ -37,7 +41,7 @@ export function getCurrentStateID(state: MatchState): number {
 
 export function getFilteredView(ctx: QueryContext, roleCtx: ViewRoleContext): FilteredMatchView {
   if (ctx.config.playerView) {
-    return ctx.config.playerView(ctx.state, roleCtx);
+    return ctx.config.playerView(ctx.state, roleCtx, ctx.staticResources);
   }
   return filterMatchView(
     ctx.state,
