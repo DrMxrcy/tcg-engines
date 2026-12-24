@@ -86,6 +86,57 @@ describe("Maleficent & Diablo - Evil Incarnate", () => {
     expect(testEngine.getCardsUnder(maleficentDiabloEvilIncarnate)).toEqual([shiftTarget]);
   });
 
+  // Plan 306: Shift 5 is offered whenever one of its two costs can be paid.
+  for (const [inDiscard, ink, offered] of [
+    [0, 5, true],
+    [4, 5, true],
+    [4, 4, false],
+    [5, 4, true],
+    [5, 5, true],
+  ] as const) {
+    it(`Shift is ${offered ? "" : "not "}offered with ${inDiscard} characters in the discard and ${ink} ink`, () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+        hand: [maleficentDiabloEvilIncarnate],
+        play: [maleficentExultantSpellcaster],
+        discard: discardCharacters.slice(0, inDiscard),
+        inkwell: ink,
+      });
+      const player = testEngine.asPlayerOne();
+      const cardId = testEngine.findCardInstanceId(
+        maleficentDiabloEvilIncarnate,
+        "hand",
+        PLAYER_ONE,
+      );
+      const shiftTarget = testEngine.findCardInstanceId(
+        maleficentExultantSpellcaster,
+        "play",
+        PLAYER_ONE,
+      );
+      const shiftMove = player.getAvailableMoves().find((move) => move.moveId === "shiftCard");
+      expect((shiftMove?.selectableCardIds ?? []).includes(cardId)).toBe(offered);
+      expect(player.getShiftPlayDisabledReason(cardId) === null).toBe(offered);
+      expect(player.getMoveOptions("shiftCard", cardId).some((option) => "cardId" in option)).toBe(
+        offered,
+      );
+
+      const botCosts = player
+        .enumerateAutomatedActions()
+        .candidates.flatMap((candidate) =>
+          candidate.family === "playCard" && typeof candidate.cost === "object"
+            ? [candidate.cost]
+            : [],
+        );
+      expect(botCosts.some((cost) => !("deckBottomTargets" in cost))).toBe(ink >= 5);
+      expect(botCosts.some((cost) => "deckBottomTargets" in cost)).toBe(inDiscard === 5);
+
+      const canPayInk = ink >= 5;
+      if (canPayInk || !offered) {
+        const paidWithInk = player.playCard(cardId, { cost: { cost: "shift", shiftTarget } });
+        expect(paidWithInk.success).toBe(canPayInk);
+      }
+    });
+  }
+
   it("cannot be one of the 5 character cards when it is played from the discard", () => {
     const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
       play: [maleficentExultantSpellcaster, { card: theHornedKingMercilessMaster, exerted: true }],

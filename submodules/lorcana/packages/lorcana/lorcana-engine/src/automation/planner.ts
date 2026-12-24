@@ -7,7 +7,7 @@ import type {
   CardInstanceId,
   PlayerId,
 } from "#core";
-import type { Effect, ScryDestination, ScryEffect } from "@tcg/lorcana-types";
+import type { Effect, LorcanaCard, ScryDestination, ScryEffect } from "@tcg/lorcana-types";
 import { toTwoSeatPlanningAdapter } from "./two-seat-chosen-opponent";
 import { filterPlayersInGame } from "../runtime-moves/state/player-removal";
 import { buildValidationContext } from "../core/runtime/match-runtime.utils";
@@ -21,6 +21,7 @@ import {
   isSongCard,
   resolveShiftTargetCandidates,
 } from "../runtime-moves/rules/play-card-rules";
+import { hasPutFiveCharactersOnDeckBottomShiftCost } from "../runtime-moves/moves/core/play-card";
 import {
   getGrantedActivatedAbilities,
   findUnmetSelfPlayCondition,
@@ -2429,8 +2430,25 @@ function enumeratePlayCostModes(args: {
       readyCharacters,
       (candidateId) => adapter.getDefinitionByInstanceId(candidateId),
     );
+    // Evil Incarnate may pay with 5 characters from the discard instead of ink.
+    // The cheapest go: the bot gives up as little as it can.
+    const deckBottomTargets = hasPutFiveCharactersOnDeckBottomShiftCost(cardDef as LorcanaCard)
+      ? getPlayerZoneCardIds(adapter.board, actorId, "discard")
+          .map((id) => ({ id, definition: adapter.getDefinitionByInstanceId(id) }))
+          .filter(({ id, definition }) => id !== cardId && definition?.cardType === "character")
+          .toSorted(
+            (left, right) =>
+              (left.definition?.cost ?? 0) - (right.definition?.cost ?? 0) ||
+              left.id.localeCompare(right.id),
+          )
+          .slice(0, 5)
+          .map(({ id }) => id)
+      : [];
     for (const shiftTarget of stableSortIds(adapter.board, shiftCandidates)) {
       costModes.push({ cost: "shift", shiftTarget });
+      if (deckBottomTargets.length === 5) {
+        costModes.push({ cost: "shift", shiftTarget, deckBottomTargets });
+      }
     }
   }
 
@@ -2561,8 +2579,10 @@ function enumeratePlayCardCandidates(args: {
       continue;
     }
 
+    // An alternative cost is written as an action ability, but nothing resolves.
     const actionAbilities = (cardDef.abilities ?? []).filter(
-      (ability): ability is ActionAbilityDefinition => ability.type === "action",
+      (ability): ability is ActionAbilityDefinition =>
+        ability.type === "action" && !("alternativeCost" in ability && ability.alternativeCost),
     );
     if (actionAbilities.length > 1) {
       diagnostics.push({
