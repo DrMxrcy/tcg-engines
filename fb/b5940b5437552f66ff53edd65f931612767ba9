@@ -1,0 +1,86 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/state/turn-metrics.ts
+  s_4f5aa90852799f::t_35e3763fa9c2bb 89-109
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/remove-damage-effect.ts
+  s_4f5aa90852799f::t_34838a54bcf835 98-103
+  s_4f5aa90852799f::t_59300f6986f868 11-14
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/008/characters/155-anita-radcliffe-dog-lover.ts
+  s_4f5aa90852799f::t_4b918c4a9f354a 63
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/006/characters/138-aunt-cass-biggest-fan.ts
+  s_4f5aa90852799f::t_19cfcc6bda6256 53
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/move-to-location-effect.ts
+  s_4f5aa90852799f::t_db9bfc18112b79 109,114
+  s_4f5aa90852799f::t_1f6603676b5e7f 6
+  s_4f5aa90852799f::t_739f67d21867ac 130-131
+  s_4f5aa90852799f::t_ad3cb7fc5c74e7 83-86
+submodules/lorcana/packages/lorcana/lorcana-engine/src/rules/condition-evaluator.ts
+  s_4f5aa90852799f::t_5580bc99b180c5 741-743
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/010/characters/092-little-john-impermanent-outlaw.ts
+  s_4f5aa90852799f::t_6b8f84bd5ebbaf 52-53
+submodules/lorcana/packages/lorcana/lorcana-types/src/abilities/condition-types.ts
+  s_4f5aa90852799f::t_7f8ff2aadb62a7 1021
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/010/characters/008-scrooge-mcduck-on-the-right-track.test.ts
+  s_4f5aa90852799f::t_120b2a4072efb2 106-112
+  s_4f5aa90852799f::t_aa92d66042e5f2 87
+  s_4f5aa90852799f::t_f68c9c3a8842e6 115
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/006/characters/125-hades-strong-arm.test.ts
+  s_4f5aa90852799f::t_7206ff0d275c65 45-61
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/013/characters/p4-012-tigger-hunny-barbarian-promo.ts
+  s_4f5aa90852799f::t_aacf0cf2241abf 78
+submodules/lorcana/packages/lorcana/lorcana-engine/src/types/runtime-state.ts
+  s_4f5aa90852799f::t_8136e723189db1 131-132
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/012/characters/239-mrs-incredible-determined-rescuer-enchanted.ts
+  s_4f5aa90852799f::t_87fa56bc13f74e 95
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/010/characters/092-little-john-impermanent-outlaw.test.ts
+  s_4f5aa90852799f::t_d41c8781a75936 160
+  s_4f5aa90852799f::t_e4be55629c292f 185
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/006/actions/165-prepare-your-bot.ts
+  s_4f5aa90852799f::t_7b76f5044d9f7a 61
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/moves/abilities/activate-ability.ts
+  s_4f5aa90852799f::t_1b6f8ff03965eb 1220-1226
+  s_4f5aa90852799f::t_1eb7f59b947b59 937-941
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/move-damage-effect.ts
+  s_4f5aa90852799f::t_6fce9cafab27f6 233,277
+  s_4f5aa90852799f::t_581201bdb89e93 24
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/004/characters/149-olaf-carrot-enthusiast.test.ts
+  s_4f5aa90852799f::t_9359579fd39a66 38-39,58-59,79-80
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/004/items/133-the-plank.test.ts
+  s_4f5aa90852799f::t_46ef580997b135 54-87
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/007/characters/022-fix-it-felix-jr-pint-sized-hero.ts
+  s_4f5aa90852799f::t_7199720e376f4a 55
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/010/characters/008-scrooge-mcduck-on-the-right-track.ts
+  s_4f5aa90852799f::t_58a56a79078f44 47-62,64
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/card-text-accuracy.test.ts
+  s_4f5aa90852799f::t_6a6249d73e1ec0 23,40,45-46,659-788
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/004/characters/149-olaf-carrot-enthusiast.ts
+  s_4f5aa90852799f::t_b3c4da578641f7 71-76,79-80
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/012/characters/207-isabela-madrigal-such-a-lovely-voice-epic.ts
+  s_4f5aa90852799f::t_a6d8627c53c2fb 66
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/013/characters/126-tigger-hunny-barbarian.ts
+  s_4f5aa90852799f::t_be45e2c1d9353e 77
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/012/characters/016-isabela-madrigal-such-a-lovely-voice.ts
+  s_4f5aa90852799f::t_c43c0cba033d5b 65
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/012/characters/195-mrs-incredible-determined-rescuer.ts
+  s_4f5aa90852799f::t_f6234b81787fb0 94
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/planner.ts
+  s_4f5aa90852799f::t_1d6ec254294cef 1671-1672,1674
+  s_4f5aa90852799f::t_0a2ba8f7115f47 2916-2919,2921-2923
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/coconut/022-the-madrigal-family-every-generation.test.ts
+  s_4f5aa90852799f::t_0b1af2da586ab5 140-160
+  s_4f5aa90852799f::t_aeeb2245e5bd24 65-80
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "fbb5940b5437552f66ff53edd65f931612767ba9",
+  "prompts": {},
+  "sessions": {
+    "s_4f5aa90852799f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "24834716-0d0c-400a-b31d-08311792286f",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
