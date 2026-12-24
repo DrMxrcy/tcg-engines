@@ -190,7 +190,7 @@ This replaces the current split where framework internals (`InternalState`) live
 - [x] **Security Hardening** (`security.ts`)
   - `InputValidator` for command validation
   - `RateLimiter` for request throttling
-  - `StateSanitizer` for safe logging
+  - `StateSanitizer` for safe command logging
   - `SecurityManager` for centralized security
 - [x] **Documentation**
   - [Runtime Migration Guide](../../docs/RUNTIME_MIGRATION_GUIDE.md)
