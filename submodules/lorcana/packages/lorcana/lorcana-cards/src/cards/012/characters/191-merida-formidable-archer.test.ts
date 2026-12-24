@@ -9,6 +9,8 @@ import { meridaFormidableArcher } from "./191-merida-formidable-archer";
 import { threeArrows } from "../actions/197-three-arrows";
 import { tianaCelebratingPrincess } from "../../002/characters/196-tiana-celebrating-princess";
 import { heHurledHisThunderbolt } from "../../010/actions/197-he-hurled-his-thunderbolt";
+import { fireTheCannons } from "../../001/actions/197-fire-the-cannons";
+import { lyleTiberiusRourkeCunningMercenary } from "../../003/characters/078-lyle-tiberius-rourke-cunning-mercenary";
 import { mosquitoBite } from "../../006/actions/096-mosquito-bite";
 
 const threeArrowsMock = createMockAction({
@@ -236,6 +238,40 @@ describe("Merida - Formidable Archer", () => {
       expect(testEngine.asPlayerTwo().getDamage(opposingCharacter)).toBe(1);
       expect(testEngine.asPlayerOne().getBagCount()).toBe(0);
     });
+  });
+
+  // CR 7.1.6: the banished character is a new card in the discard, so there is nothing to damage.
+  it("STEADY AIM does not banish a character that the action already banished", () => {
+    const victim = createMockCharacter({
+      id: "merida-fa-victim",
+      name: "Victim",
+      cost: 1,
+      strength: 1,
+      willpower: 2,
+    });
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        play: [meridaFormidableArcher],
+        hand: [fireTheCannons],
+        inkwell: fireTheCannons.cost,
+        lore: 5,
+        deck: 1,
+      },
+      { play: [victim, lyleTiberiusRourkeCunningMercenary], deck: 1 },
+    );
+
+    expect(
+      testEngine.asPlayerOne().playCard(fireTheCannons, { targets: [victim] }),
+    ).toBeSuccessfulCommand();
+    for (let i = 0; i < 4 && testEngine.asPlayerOne().getBagCount() > 0; i++) {
+      const [bag] = testEngine.asPlayerOne().getBagEffects();
+      const owner = bag!.controllerId === "player_one" ? "asPlayerOne" : "asPlayerTwo";
+      expect(testEngine[owner]().resolveBag(bag!.id, {})).toBeSuccessfulCommand();
+    }
+
+    expect(testEngine.asPlayerTwo().getCardZone(victim)).toBe("discard");
+    // Lyle saw one banishment, not two.
+    expect(testEngine.asPlayerOne().getLore("player_one")).toBe(4);
   });
 
   describe("STEADY AIM triggers on Song actions (BUG-13)", () => {

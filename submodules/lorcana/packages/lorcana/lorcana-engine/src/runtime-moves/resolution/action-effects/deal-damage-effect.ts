@@ -16,6 +16,7 @@ import {
 import { hasStaticCardRestriction } from "../../rules/static-ability-utils";
 import { getOrBuildMoveRegistry } from "../../rules/move-registry-cache";
 import { getKeywordsBeforeBanish } from "../../shared/banish-snapshot";
+import { isCardInPlayZone } from "../../../operations/zones";
 import { runGameStateCheck } from "../../state/game-state-check";
 import {
   emitTriggeredLorcanaEvent,
@@ -117,6 +118,9 @@ function applyDamage(
   let changed = false;
 
   for (const targetId of resolvedInput.targets) {
+    // A card that left play since is a new card, not the character this names (CR 7.1.6).
+    if (!isCardInPlayZone(ctx, targetId)) continue;
+
     const resolvedAmount = resolvedInput.amountByTarget?.[targetId];
     let amount =
       typeof resolvedAmount === "number" && Number.isFinite(resolvedAmount)

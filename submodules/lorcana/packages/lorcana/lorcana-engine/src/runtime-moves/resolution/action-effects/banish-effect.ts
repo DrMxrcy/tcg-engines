@@ -17,6 +17,7 @@ import { createProjectionState, getEffectiveStrength } from "../../../rules/deri
 import { projectLorcanaCardDerived } from "../../../projection/card-derived";
 import { getKeywordsBeforeBanish } from "../../shared/banish-snapshot";
 import { getOrBuildMoveRegistry } from "../../rules/move-registry-cache";
+import { isCardInPlayZone } from "../../../operations/zones";
 import { sweepLethalDamageInPlay } from "../../state/lethal-damage-sweep";
 
 type ResolvedBanishEffectInput = {
@@ -56,6 +57,8 @@ export function resolveBanishEffect(
       effectLogger.fatal(`Target card ${targetId} not found in card index`);
       continue;
     }
+    // Banishing takes a card from play. One that left play since is a new card (CR 7.1.6).
+    if (!isCardInPlayZone(ctx, targetId)) continue;
 
     const targetMeta = ctx.cards.require(targetId).meta ?? {};
     const cardsUnderIdsBeforeBanish = Array.isArray(targetMeta.cardsUnder)
