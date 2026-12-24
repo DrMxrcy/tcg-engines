@@ -21,10 +21,7 @@ import {
   cloneActionResolutionInput,
   clearPendingActionChoice,
 } from "./action-effects/pending-action-effects";
-import {
-  buildResolutionSelectionContext,
-  isSelectableChoice,
-} from "./action-effects/selection-context";
+import { buildResolutionSelectionContext } from "./action-effects/selection-context";
 import { unwrapTwoSeatChosenOpponent } from "./action-effects/chosen-opponent";
 import {
   getCurrentSelectionInput,
@@ -136,6 +133,47 @@ function getBagTargetSelectionValidationInput(
   }
 
   return explicitTargets;
+}
+
+/**
+ * A trigger that moves a character fixes one end of the move. A client may name that end
+ * too, but nothing else outside the candidates: execution moves every card it is given.
+ */
+function namesOnlyFixedMoveTargets(
+  ctx: ResolveBagValidationContext,
+  explicitTargets: ActionResolutionInput["targets"] | SlottedTargetInput,
+  bagSelectionContext: TargetResolutionSelectionContext | undefined,
+  bagEffect: NonNullable<ReturnType<typeof getBagEffect>>,
+  cardCandidateIds: readonly string[],
+): boolean {
+  const checked = getBagTargetSelectionValidationInput(
+    explicitTargets,
+    bagSelectionContext,
+    bagEffect.effect,
+    cardCandidateIds,
+  );
+  if (checked === explicitTargets) return true;
+
+  const { toZone, subjectCardId } = (bagEffect.resolutionInput?.eventSnapshot ?? {}) as {
+    toZone?: unknown;
+    subjectCardId?: unknown;
+  };
+  const isLocation = (cardId: unknown) =>
+    ctx.cards.getDefinition(cardId as CardInstanceId)?.cardType === "location";
+  const choosesLocation = cardCandidateIds.some(isLocation);
+  const fixed = [
+    typeof toZone === "string" && toZone.startsWith("location:")
+      ? toZone.slice("location:".length)
+      : undefined,
+    subjectCardId,
+    bagEffect.sourceId,
+  ].filter((cardId) => cardId !== undefined && isLocation(cardId) !== choosesLocation);
+  const submitted = isSlottedTargetInput(explicitTargets)
+    ? flattenSlottedTargets(explicitTargets)
+    : [explicitTargets].flat();
+  return submitted.every(
+    (target) => cardCandidateIds.includes(target as string) || fixed.includes(target),
+  );
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -794,7 +832,9 @@ export const resolveBag: LorcanaMoveDefinition<"resolveBag"> = {
     if (
       params?.choiceIndex !== undefined &&
       choiceValidationContext?.kind === "choice-selection" &&
-      !isSelectableChoice(choiceValidationContext.options, params.choiceIndex)
+      // A mode that can't be done is not refused here: the resolver takes the one that can
+      // ("[A] or [B]", CR 6.1.5.2).
+      !choiceValidationContext.options.some((option) => option.index === params.choiceIndex)
     ) {
       return {
         valid: false,
@@ -1008,7 +1048,25 @@ export const resolveBag: LorcanaMoveDefinition<"resolveBag"> = {
             minSelections: explicitTargetCount,
           }
         : currentSelectionAnalysis);
-    if (hasExplicitTargets && explicitTargets !== undefined && !isDecliningOptional) {
+    // Declining the whole ability ends it. Declining a "may" inside it does not: the rest
+    // still resolves with these targets, so they are checked, however few they are.
+    const isDecliningWholeEffect = isDecliningOptional && effectRecord?.type === "optional";
+    if (hasExplicitTargets && explicitTargets !== undefined && !isDecliningWholeEffect) {
+      if (
+        !namesOnlyFixedMoveTargets(
+          ctx,
+          explicitTargets,
+          targetSelectionContext,
+          bagEffect,
+          currentSelectionAnalysis.cardCandidates,
+        )
+      ) {
+        return {
+          valid: false,
+          error: "This move's destination or character is fixed by the trigger",
+          errorCode: "INVALID_ACTION_TARGET",
+        };
+      }
       const validationTargets = getBagTargetSelectionValidationInput(
         explicitTargets,
         targetSelectionContext,
@@ -1016,7 +1074,7 @@ export const resolveBag: LorcanaMoveDefinition<"resolveBag"> = {
         currentSelectionAnalysis.cardCandidates,
       );
       const targetSelectionAnalysisForValidation =
-        validationTargets !== explicitTargets
+        validationTargets !== explicitTargets || isDecliningOptional
           ? {
               ...selectionAnalysisForValidation,
               minSelections: Math.min(

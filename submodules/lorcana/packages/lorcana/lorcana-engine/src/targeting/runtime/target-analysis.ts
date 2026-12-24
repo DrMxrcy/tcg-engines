@@ -2081,7 +2081,9 @@ export function analyzeEffectTargets(
       })),
     movementTargetPairs,
     ...(damageMoveEndpoints ? { damageMoveEndpoints } : {}),
+    // Modes of a "choose one" are alternatives, not parts that are all filled.
     ...(chosenCardTargetDescriptors.length > 1 &&
+    !offersModes(printedEffect) &&
     explicitDescriptorCount === chosenCardTargetDescriptors.length + (chosenPlayerTarget ? 1 : 0)
       ? {
           cardSlots: chosenCardTargetDescriptors.map((descriptor) => ({
@@ -2125,6 +2127,14 @@ export function analyzeEffectTargets(
       chosenCardTargetDescriptors.length > 1 &&
       !chosenCardTargetDescriptors.some((d) => d.requireDifferentTargets === true),
   };
+}
+
+/** Whether the effect is, or contains, a "choose one" whose mode is still open. */
+function offersModes(effect: unknown): boolean {
+  if (Array.isArray(effect)) return effect.some(offersModes);
+  if (typeof effect !== "object" || effect === null) return false;
+  const { type } = effect as { type?: unknown };
+  return type === "or" || type === "choice" || Object.values(effect).some(offersModes);
 }
 
 /**

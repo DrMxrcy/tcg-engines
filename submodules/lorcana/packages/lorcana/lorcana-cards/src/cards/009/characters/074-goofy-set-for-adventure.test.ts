@@ -119,6 +119,35 @@ describe("Goofy - Set for Adventure", () => {
     expect(testEngine.asPlayerOne()).toHaveZoneCounts({ hand: 1, deck: 0 });
   });
 
+  it("refuses a card the ability can't move, and another destination", () => {
+    const theirs = createMockCharacter({ id: "goofy-theirs", name: "Theirs", cost: 1 });
+    const elsewhere = createMockLocation({ id: "goofy-elsewhere", name: "Elsewhere", cost: 1 });
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      { play: [goofySetForAdventure, vacationBuddy, vacationSpot, elsewhere], inkwell: 1, deck: 1 },
+      { play: [theirs] },
+    );
+    const player = testEngine.asPlayerOne();
+    expect(
+      player.moveCharacterToLocation(goofySetForAdventure, vacationSpot),
+    ).toBeSuccessfulCommand();
+
+    const buddyId = testEngine.findCardInstanceId(vacationBuddy, "play");
+    const spotId = testEngine.findCardInstanceId(vacationSpot, "play");
+    const elsewhereId = testEngine.findCardInstanceId(elsewhere, "play");
+    const theirsId = testEngine.findCardInstanceId(theirs, "play", "player_two");
+    const bagId = player.getBagEffects()[0]!.id;
+    const move = (subject: string[], location: string[]) =>
+      player.resolveBag(bagId, {
+        resolveOptional: true,
+        targets: { kind: "move-to-location", subject, location },
+      } as never);
+
+    expect(move([buddyId, theirsId], [spotId])).not.toBeSuccessfulCommand();
+    expect(move([buddyId], [elsewhereId])).not.toBeSuccessfulCommand();
+    expect(move([buddyId], [spotId])).toBeSuccessfulCommand();
+    expect(player).toBeAtLocation({ card: vacationBuddy, location: vacationSpot });
+  });
+
   it("regression: second character moved to Zootopia Police HQ via Goofy triggers the location ability", () => {
     const secondBuddy = createMockCharacter({
       id: "goofy-second-buddy",

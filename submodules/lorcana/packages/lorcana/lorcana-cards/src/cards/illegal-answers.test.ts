@@ -94,6 +94,56 @@ describe("illegal answers are refused", () => {
     });
   }
 
+  it('declining a later "may" does not let an illegal card through', () => {
+    const triggered = createMockCharacter({
+      id: "illegal-later-may",
+      name: "Later May",
+      cost: 1,
+      abilities: [
+        {
+          id: "illegal-later-may-1",
+          type: "triggered",
+          trigger: { event: "play", on: "SELF", timing: "when" },
+          effect: {
+            type: "sequence",
+            steps: [
+              {
+                type: "deal-damage",
+                amount: 1,
+                target: {
+                  selector: "chosen",
+                  count: 1,
+                  owner: "opponent",
+                  zones: ["play"],
+                  cardTypes: ["character"],
+                  filter: [{ type: "cost-comparison", comparison: "less-or-equal", value: 1 }],
+                },
+              },
+              {
+                type: "optional",
+                chooser: "CONTROLLER",
+                effect: { type: "draw", amount: 1, target: "CONTROLLER" },
+              },
+            ],
+          },
+        },
+      ],
+    });
+    const game = LorcanaMultiplayerTestEngine.createWithFixture(
+      { hand: [triggered], inkwell: 1, deck: 2 },
+      { play: [cheap, other], deck: 2 },
+    );
+    const cheapId = game.findCardInstanceId(cheap, "play", PLAYER_TWO);
+    const otherId = game.findCardInstanceId(other, "play", PLAYER_TWO);
+    expect(game.asPlayerOne().playCard(triggered)).toBeSuccessfulCommand();
+    expect(
+      answerBag(game, { resolveOptional: false, targets: [otherId] }),
+    ).not.toBeSuccessfulCommand();
+    expect(answerBag(game, { resolveOptional: false, targets: [cheapId] })).toBeSuccessfulCommand();
+    expect(game.asPlayerTwo().getDamage(cheap)).toBe(1);
+    expect(game.asPlayerTwo().getDamage(other)).toBe(0);
+  });
+
   it("Teeth and Ambitions: both characters can't be opposing", () => {
     const game = LorcanaMultiplayerTestEngine.createWithFixture(
       { hand: [teethAndAmbitions], play: [own], inkwell: teethAndAmbitions.cost, deck: 2 },
