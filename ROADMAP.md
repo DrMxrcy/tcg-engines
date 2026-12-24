@@ -39,7 +39,7 @@
 
 ### [x] v0.8.2 — 100% · 8 items · shipped 2026-12-23 ([history](CHANGELOG.internal.md))
 
-### [ ] v0.8.3 — 51%
+### [ ] v0.8.3 — 72%
 - [x] **#229 Lorcana: a hidden inkwell card carries its name and stats after a judge projection** `bug` — 100% ([plan](.roadmap/plans/229-lorcana-a-hidden-inkwell-card-carries-its-name-and-stats-after-a-judge-projection.md))
 - [x] **#230 Lorcana: a move stays undoable after its automatic trigger draws a card (client connection path)** `bug` — 100% ([plan](.roadmap/plans/230-lorcana-a-move-stays-undoable-after-its-automatic-trigger-draws-a-card-client-connection-path.md))
 - [x] **#231 Lorcana: declining a later target prompt cancels a mandatory effect or drops the steps after it** `bug` — 100% ([plan](.roadmap/plans/231-lorcana-declining-a-later-target-prompt-cancels-a-mandatory-effect-or-drops-the-steps-after-it.md))
@@ -54,12 +54,12 @@
 - [x] **#242 Lorcana server adapter: restoring a snapshot without cardsMaps creates new random card IDs** `bug` — 100% ([plan](.roadmap/plans/242-lorcana-server-adapter-restoring-a-snapshot-without-cardsmaps-creates-new-random-card-ids.md))
 - [x] **#234 Lorcana: the server move path accepts prevStateID and ignores it** `bug` — 100% ([plan](.roadmap/plans/234-lorcana-the-server-move-path-accepts-prevstateid-and-ignores-it.md))
 - [x] **#237 Lorcana: an expired window or a forfeit can end a game with no winner or with a player who already left** `bug` — 100% ([plan](.roadmap/plans/237-lorcana-an-expired-window-or-a-forfeit-can-end-a-game-with-no-winner-or-with-a-player-who-already-left.md))
-- [ ] **#243 Lorcana: Sir Pellinore gives Support to himself and Elisa Maza may count herself** `bug` — 0% ([plan](.roadmap/plans/243-lorcana-sir-pellinore-gives-support-to-himself-and-elisa-maza-may-count-herself.md))
-- [ ] **#244 Lorcana: "can't ready at the start of their next turn" ends too early on your own character (King of Hearts and three more)** `bug` — 0% ([plan](.roadmap/plans/244-lorcana-can-t-ready-at-the-start-of-their-next-turn-ends-too-early-on-your-own-character-king-of-hearts-and-three-more.md))
-- [ ] **#245 Lorcana: the printings of Winnie the Pooh - Hunny Wizard have different traits** `bug` — 0% ([plan](.roadmap/plans/245-lorcana-the-printings-of-winnie-the-pooh-hunny-wizard-have-different-traits.md))
-- [ ] **#246 Lorcana: the live server keeps every past state in stateHistory, which nothing reads** `bug` — 0% ([plan](.roadmap/plans/246-lorcana-the-live-server-keeps-every-past-state-in-statehistory-which-nothing-reads.md))
-- [ ] **#247 Lorcana: bot planning rebuilds deck profiles on the fast path and lists every combination before cutting** `bug` — 0% ([plan](.roadmap/plans/247-lorcana-bot-planning-rebuilds-deck-profiles-on-the-fast-path-and-lists-every-combination-before-cutting.md))
-- [ ] **#248 Lorcana: Sing Together is offered while its player can't play actions** `bug` — 0% ([plan](.roadmap/plans/248-lorcana-sing-together-is-offered-while-its-player-can-t-play-actions.md))
+- [x] **#243 Lorcana: Sir Pellinore gives Support to himself and Elisa Maza may count herself** `bug` — 100% ([plan](.roadmap/plans/243-lorcana-sir-pellinore-gives-support-to-himself-and-elisa-maza-may-count-herself.md))
+- [x] **#244 Lorcana: "can't ready at the start of their next turn" ends too early on your own character (King of Hearts and three more)** `bug` — 100% ([plan](.roadmap/plans/244-lorcana-can-t-ready-at-the-start-of-their-next-turn-ends-too-early-on-your-own-character-king-of-hearts-and-three-more.md))
+- [x] **#245 Lorcana: the printings of Winnie the Pooh - Hunny Wizard have different traits** `bug` — 100% ([plan](.roadmap/plans/245-lorcana-the-printings-of-winnie-the-pooh-hunny-wizard-have-different-traits.md))
+- [x] **#246 Lorcana: the live server keeps every past state in stateHistory, which nothing reads** `bug` — 100% ([plan](.roadmap/plans/246-lorcana-the-live-server-keeps-every-past-state-in-statehistory-which-nothing-reads.md))
+- [x] **#247 Lorcana: bot planning rebuilds deck profiles on the fast path and lists every combination before cutting** `bug` — 100% ([plan](.roadmap/plans/247-lorcana-bot-planning-rebuilds-deck-profiles-on-the-fast-path-and-lists-every-combination-before-cutting.md))
+- [x] **#248 Lorcana: Sing Together is offered while its player can't play actions** `bug` — 100% ([plan](.roadmap/plans/248-lorcana-sing-together-is-offered-while-its-player-can-t-play-actions.md))
 - [ ] **#249 Lorcana: review the engine parts the 2026-12-22 adversarial review did not cover** `chore` — 0% ([plan](.roadmap/plans/249-lorcana-review-the-engine-parts-the-2026-12-22-adversarial-review-did-not-cover.md))
 - [ ] **#252 Coconut: add the missing cases to six thin card tests** `chore` — 0% ([plan](.roadmap/plans/252-coconut-add-the-missing-cases-to-six-thin-card-tests.md))
 - [ ] **#253 Lorcana: a filtered player view still carries the match seed and draw count** `bug` — 0% ([plan](.roadmap/plans/253-lorcana-a-filtered-player-view-still-carries-the-match-seed-and-draw-count.md))
