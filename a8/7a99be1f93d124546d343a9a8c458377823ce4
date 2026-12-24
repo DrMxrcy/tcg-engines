@@ -1,0 +1,28 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/rules/derived-state.ts
+  s_4f5aa90852799f::t_7370ddfd5620b8 1203
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/move-to-location-effect.ts
+  s_4f5aa90852799f::t_8b1d29908bb4fd 164-165
+  s_4f5aa90852799f::t_9b5c2838ea05f9 14
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/rules/static-ability-utils.ts
+  s_4f5aa90852799f::t_273dd115821739 1803-1807
+  s_4f5aa90852799f::t_1948fa8f33024f 1784,1794
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/shuffle-into-deck-effect.ts
+  s_4f5aa90852799f::t_dea350eceaee2a 11
+  s_4f5aa90852799f::t_89e1a27ef5c6f2 60,62-68
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a87a99be1f93d124546d343a9a8c458377823ce4",
+  "prompts": {},
+  "sessions": {
+    "s_4f5aa90852799f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "24834716-0d0c-400a-b31d-08311792286f",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
