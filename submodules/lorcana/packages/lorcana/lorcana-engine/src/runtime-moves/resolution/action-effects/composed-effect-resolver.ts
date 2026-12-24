@@ -4,7 +4,7 @@ import type {
   ActionResolutionResult,
   PlayCardExecutionContext,
 } from "./types";
-import type { CardInstanceId, PlayerId } from "#core";
+import type { CardInstanceId, PlayerId, RuntimeValidationResult } from "#core";
 import type { Effect, LorcanaCardDefinition } from "@tcg/lorcana-types";
 import { createLorcanaLogProjection } from "../../../types";
 import type { CardRuntimeReadAPI, DeepReadonly, FrameworkReadAPI } from "../../../core/runtime";
@@ -227,7 +227,11 @@ import {
   getSourceAbilityName,
   removePendingActionEffect,
 } from "./pending-action-effects";
-import { buildResolutionSelectionContext, lacksRequiredChosenCard } from "./selection-context";
+import {
+  buildResolutionSelectionContext,
+  canModeDoNothing,
+  lacksRequiredChosenCard,
+} from "./selection-context";
 import { recordVanishChosenTargets } from "./vanish";
 import { resolveTargetPlayerIds } from "./player-target-resolver";
 import {
@@ -2340,6 +2344,23 @@ const actionEffectResolvers: Record<SupportedActionEffectType, ActionEffectResol
       resolutionInput,
     );
     if (!legalOptionIndices.includes(Math.min(rawChoiceIndex, choiceOptions.length - 1))) {
+      const mode = choiceOptions[Math.min(rawChoiceIndex, choiceOptions.length - 1)];
+      if (legalOptionIndices.length > 0 && !canModeDoNothing(mode)) {
+        // A mode sent ahead can turn out to be illegal here: ask for a legal one instead.
+        const pendingResolutionInput = { ...resolutionInput, choiceIndex: undefined };
+        const pendingEffect = createPendingActionEffect(ctx, {
+          kind: "choice-selection",
+          sourceCardId: cardPlayed.cardId,
+          controllerId: cardPlayed.playerId,
+          chooserId,
+          abilityIndex: options?.sourceAbilityIndex,
+          cardPlayed,
+          effect,
+          continuation: options?.continuation,
+          resolutionInput: pendingResolutionInput,
+        });
+        return suspendActionEffect(ctx, pendingEffect, resolutionInput);
+      }
       markLastEffectPerformed(resolutionInput.eventSnapshot, false);
       return RESOLVED_ACTION_EFFECT;
     }
@@ -2422,17 +2443,23 @@ const actionEffectResolvers: Record<SupportedActionEffectType, ActionEffectResol
       );
     }
 
+    // A mode sent ahead can turn out to be illegal here: ask for a legal one instead.
+    const isSentModeIllegal =
+      typeof rawChoiceIndex === "number" &&
+      !legalOptionIndices.includes(rawChoiceIndex) &&
+      !canModeDoNothing(orOptions[rawChoiceIndex]);
     if (
       actorId !== chooserId ||
       typeof rawChoiceIndex !== "number" ||
       !Number.isInteger(rawChoiceIndex) ||
-      rawChoiceIndex < 0
+      rawChoiceIndex < 0 ||
+      isSentModeIllegal
     ) {
       // When the chooser is not the current actor (e.g. OPPONENT must choose), clear any
       // choiceIndex from the automation strategy so that buildResolutionSelectionContext
       // correctly builds the "choice-selection" context for the pending effect.
       const pendingResolutionInput =
-        actorId !== chooserId && typeof rawChoiceIndex === "number"
+        (actorId !== chooserId || isSentModeIllegal) && typeof rawChoiceIndex === "number"
           ? { ...resolutionInput, choiceIndex: undefined }
           : resolutionInput;
       const pendingEffect = createPendingActionEffect(ctx, {
@@ -4273,6 +4300,70 @@ export function getLegalChoiceOptionIndices(
       ? [index]
       : [];
   });
+}
+
+type ModalEffect = ChoiceLikeEffect | OrLikeEffect;
+
+/** Every "choose one" in the effect. An "or" without options is a card filter. */
+function findModalEffects(effect: unknown): ModalEffect[] {
+  if (typeof effect !== "object" || effect === null) return [];
+  const modal = effect as ModalEffect;
+  const isModal =
+    (isChoiceLikeEffect(effect) || isOrLikeEffect(effect)) &&
+    Array.isArray(modal.options ?? modal.choices);
+  return [...(isModal ? [modal] : []), ...Object.values(effect).flatMap(findModalEffects)];
+}
+
+/**
+ * Checks a mode that is sent with the move that starts the effect. It must be a printed
+ * mode, and when the effect opens with the choice it must be legal now (CR 1.7.7). A choice
+ * further on is checked for legality when the effect gets there.
+ */
+export function validateInitialChoiceIndex(
+  ctx: EffectLegalityContext,
+  cardPlayed: CardPlayedPayload,
+  effect: unknown,
+  resolutionInput: ActionResolutionInput,
+): RuntimeValidationResult {
+  const { choiceIndex } = resolutionInput;
+  if (choiceIndex === undefined) return { valid: true };
+
+  const isPrinted = findModalEffects(effect).some(
+    (modal) => (modal.options ?? modal.choices ?? [])[choiceIndex] !== undefined,
+  );
+  if (!Number.isInteger(choiceIndex) || !isPrinted) {
+    return {
+      valid: false,
+      error: "choiceIndex is out of range",
+      errorCode: "INVALID_CHOICE_INDEX",
+    };
+  }
+
+  let first = effect;
+  while (isConditionalEffect(first)) {
+    first = evaluateActionCondition(first.condition, ctx, cardPlayed, resolutionInput)
+      ? (first.then ?? first.effect ?? first.ifTrue)
+      : (first.else ?? first.ifFalse);
+  }
+  const isOr = isOrLikeEffect(first);
+  if (!isOr && !isChoiceLikeEffect(first)) return { valid: true };
+  const legal = isOr
+    ? getLegalOrOptionIndices(ctx, cardPlayed, first as OrLikeEffect, resolutionInput)
+    : getLegalChoiceOptionIndices(ctx, cardPlayed, first as ChoiceLikeEffect, resolutionInput);
+  // With no legal mode the card or ability can still be used; it resolves with no effect
+  // (CR 1.7.7). Naming a target for such a mode stays an illegal answer. Of an "[A] or [B]"
+  // the resolver does the half that can be done (CR 6.1.5.2).
+  const isAllowed =
+    legal.includes(choiceIndex) ||
+    (legal.length === 0 && !normalizeSelectedTargets(resolutionInput.targets)?.length) ||
+    (isOr && legal.length === 1);
+  return isAllowed
+    ? { valid: true }
+    : {
+        valid: false,
+        error: "Selected choice option is not currently legal",
+        errorCode: "ILLEGAL_CHOICE_OPTION",
+      };
 }
 
 export function resolveActionEffect(
