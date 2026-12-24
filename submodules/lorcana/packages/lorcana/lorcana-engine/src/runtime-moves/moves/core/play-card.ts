@@ -2279,10 +2279,10 @@ export const playCard: LorcanaMoveDefinition<"playCard"> = {
                 ctx,
                 cardId as CardInstanceId,
               );
+              // Who has to be chosen is a question about both parts, answered below.
               const slotValidation = validateAndNormalizeTargetSelection(
                 params.targets[slot],
                 slotAnalysis,
-                { currentPlayer: currentPlayer as PlayerId, ctx },
               );
               if (!slotValidation.valid) {
                 return fail(
