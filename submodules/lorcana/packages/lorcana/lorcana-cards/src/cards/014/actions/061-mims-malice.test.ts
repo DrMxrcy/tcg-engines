@@ -5,6 +5,7 @@ import {
   createMockItem,
   PLAYER_TWO,
 } from "@tcg/lorcana-engine/testing";
+import { johnSmithUndauntedProtector } from "../../011/characters/193-john-smith-undaunted-protector";
 import { mimsMalice } from "./061-mims-malice";
 
 const myWounded = createMockCharacter({
@@ -204,4 +205,23 @@ it("Player Two resolves an undamaged source without adding destination damage", 
   expect(game.asPlayerTwo().getDamage(myWounded)).toBe(0);
   expect(game.asPlayerOne().getDamage(enemy)).toBe(2);
   expect(game.asPlayerTwo().getCardZone(mimsMalice)).toBe("discard");
+});
+
+// Plan 348 (CR 6.7.3.3)
+it("accepts John Smith as the character the damage moves to, and no other in his place", () => {
+  const engine = LorcanaMultiplayerTestEngine.createWithFixture(
+    { hand: [mimsMalice], inkwell: 2, play: [{ card: myWounded, damage: 3 }] },
+    { play: [enemy, johnSmithUndauntedProtector] },
+  );
+  const move = (to: typeof enemy) => ({
+    targets: { kind: "move-damage" as const, from: [myWounded], to: [to] },
+  });
+  expect(engine.asPlayerOne().playCard(mimsMalice, move(enemy))).toMatchObject({
+    success: false,
+    errorCode: "TARGET_DO_YOUR_WORST_RESTRICTION",
+  });
+  expect(
+    engine.asPlayerOne().playCard(mimsMalice, move(johnSmithUndauntedProtector)),
+  ).toBeSuccessfulCommand();
+  expect(engine.asPlayerOne()).toHaveDamage({ card: johnSmithUndauntedProtector, value: 3 });
 });
