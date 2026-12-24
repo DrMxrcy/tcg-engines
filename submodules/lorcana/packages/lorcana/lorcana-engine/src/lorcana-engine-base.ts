@@ -157,6 +157,8 @@ const PLAY_ROOT_CAUSE_CODES = new Set([
 type SongPlayOptions = {
   singleSingerIds: CardInstanceId[];
   eligibleSingleSingerIds: CardInstanceId[];
+  /** A big enough group of singers is ready, whether or not the song may be played now. */
+  hasSingTogetherGroup: boolean;
   singTogetherOption: MoveOptionSingTogether | null;
 };
 
@@ -3337,6 +3339,9 @@ export abstract class LorcanaEngineBase {
     if (songPlayOptions.singleSingerIds.length > 0 || songPlayOptions.singTogetherOption !== null) {
       return null;
     }
+    if (songPlayOptions.hasSingTogetherGroup && standardReason?.code === "PLAYER_PLAY_RESTRICTED") {
+      return standardReason;
+    }
     return { code: "SONG_NO_SINGER", params: { songCost: cardDef.cost } };
   }
 
@@ -5802,14 +5807,24 @@ export abstract class LorcanaEngineBase {
   private getSongPlayOptions(songCardId: CardInstanceId, playerId: string): SongPlayOptions {
     const playerBoard = this.getBoard().players[playerId];
     if (!playerBoard) {
-      return { singleSingerIds: [], eligibleSingleSingerIds: [], singTogetherOption: null };
+      return {
+        singleSingerIds: [],
+        eligibleSingleSingerIds: [],
+        hasSingTogetherGroup: false,
+        singTogetherOption: null,
+      };
     }
 
     const songDefinition = this.getCardDefinitionByInstanceId(songCardId) as
       | LorcanaCard
       | undefined;
     if (!songDefinition || !isSongCard(songDefinition)) {
-      return { singleSingerIds: [], eligibleSingleSingerIds: [], singTogetherOption: null };
+      return {
+        singleSingerIds: [],
+        eligibleSingleSingerIds: [],
+        hasSingTogetherGroup: false,
+        singTogetherOption: null,
+      };
     }
 
     const singTogetherThreshold = getSingTogetherThreshold(songDefinition);
@@ -5882,11 +5897,20 @@ export abstract class LorcanaEngineBase {
       0,
     );
 
+    const hasSingTogetherGroup =
+      singTogetherThreshold != null && singTogetherTotal >= singTogetherThreshold;
+
     return {
       singleSingerIds,
       eligibleSingleSingerIds,
+      hasSingTogetherGroup,
       singTogetherOption:
-        singTogetherThreshold != null && singTogetherTotal >= singTogetherThreshold
+        singTogetherThreshold != null &&
+        hasSingTogetherGroup &&
+        // The whole group singing is legal whenever some smaller group is.
+        this.canPlayCard(songCardId, {
+          cost: { cost: "singTogether", singers: singTogetherSingers.map(({ cardId }) => cardId) },
+        })
           ? {
               kind: "singTogether",
               requiredTotal: singTogetherThreshold,
