@@ -118,10 +118,7 @@ describe("Basil - Disguised Detective | TWISTS AND TURNS | UI prompt", () => {
     );
   });
 
-  it("exposes the opponent's hand as the candidate pool even from player_one's view", () => {
-    // Cross-view guard: whichever player reads the board, the candidate list
-    // and chooser should agree. A bug that projects the candidates onto the
-    // wrong player's hand would show here.
+  it("both players see the opponent as chooser, but only the opponent sees which cards they hold", () => {
     const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
       {
         inkwell: 1,
@@ -147,12 +144,10 @@ describe("Basil - Disguised Detective | TWISTS AND TURNS | UI prompt", () => {
     const fromP1 = snapshotPendingPrompt(testEngine, { playerId: PLAYER_ONE });
     const fromP2 = snapshotPendingPrompt(testEngine, { playerId: PLAYER_TWO });
 
-    for (const snapshot of [fromP1, fromP2]) {
-      expect(snapshot?.cardCandidateIds).toContain(oppCardAId);
-      expect(snapshot?.cardCandidateIds).toContain(oppCardBId);
-      // Both views must agree on the chooser — the opponent (player_two).
-      expect(snapshot?.chooserId).toBe(PLAYER_TWO);
-    }
+    expect(fromP1?.chooserId).toBe(PLAYER_TWO);
+    expect(fromP2?.chooserId).toBe(PLAYER_TWO);
+    expect([...(fromP2?.cardCandidateIds ?? [])].sort()).toEqual([oppCardAId, oppCardBId].sort());
+    expect(fromP1?.cardCandidateIds).toEqual([]);
   });
 
   it("does not open the discard prompt when the optional is declined", () => {

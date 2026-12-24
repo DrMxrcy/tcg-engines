@@ -74,9 +74,22 @@ describe("#### 8. KEYWORDS", () => {
       expect(testEngine.asServer().getCardZone(mickeyMouseTrueFriend)).toBe("deck");
     });
 
-    it.skip("8.4.2. No player can look at the front of a card put facedown under another card.", () => {
-      // TODO: Add this when the multiplayer harness exposes public/private face-visibility checks.
-      // Do not fake this rule by asserting against the known fixture definition object.
+    it("8.4.2. No player can look at the front of a card put facedown under another card.", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          play: [flynnRiderSpectralScoundrel],
+          inkwell: 4,
+          deck: [mickeyMouseTrueFriend, simbaProtectiveCub],
+        },
+        { deck: [mickeyMouseTrueFriend] },
+      );
+      expect(
+        testEngine.asPlayerOne().activateAbility(flynnRiderSpectralScoundrel),
+      ).toBeSuccessfulCommand();
+
+      for (const view of ["playerOne", "playerTwo", "spectator"] as const) {
+        expect(JSON.stringify(testEngine.getBoard(view))).not.toContain(simbaProtectiveCub.id);
+      }
     });
   });
 });

@@ -161,9 +161,27 @@ describe("Let's Get Dangerous", () => {
     expect(testEngine.asPlayerOne().getDamage(mulanInjuredSoldier)).toBe(2);
   });
 
-  it.todo("regression: Bodyguard characters should prompt to exert when played free via Let's Get Dangerous", () => {});
+  it("a Bodyguard character played for free may enter play exerted (CR 8.3.2)", () => {
+    for (const enterPlayExerted of [true, false]) {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          hand: [letsGetDangerous],
+          inkwell: letsGetDangerous.cost,
+          deck: [simbaProtectiveCub],
+        },
+        { deck: [] },
+      );
 
-  it.todo("card moved to hand before modal resolution (play mode) should not be played", () => {});
+      expect(testEngine.asPlayerOne().playCard(letsGetDangerous)).toBeSuccessfulCommand();
+      expect(
+        testEngine.asPlayerOne().resolveNextPending({
+          destinations: [{ zone: "play", cards: [simbaProtectiveCub] }],
+          enterPlayExerted,
+        }),
+      ).toBeSuccessfulCommand();
 
-  it.todo("card moved to hand before modal resolution (bottom mode) should not move it", () => {});
+      expect(testEngine.asPlayerOne().getCardZone(simbaProtectiveCub)).toBe("play");
+      expect(testEngine.isExerted(simbaProtectiveCub)).toBe(enterPlayExerted);
+    }
+  });
 });

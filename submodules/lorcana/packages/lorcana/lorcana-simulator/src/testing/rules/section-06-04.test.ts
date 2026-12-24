@@ -182,7 +182,7 @@ describe("# 6. ABILITIES, EFFECTS, AND RESOLVING", () => {
     });
 
     // Skipped as we don't have a way to simulate this behavior using real game moves
-    it.skip("6.4.5. Arthur skips future Draw steps, but not a Draw step that's already started.", () => {
+    it("6.4.5. Arthur skips future Draw steps, but not a Draw step that's already started.", () => {
       // Example: Arthur - Determined Squire has an ability called No More Books that reads, "Skip your turn's Draw step." If a player would start their Draw step with Arthur in play, they skip their Draw step and move immediately to the Main Phase of their turn. However, if a player finds a way to play Arthur during their Draw step, the current Draw step isn't skipped and proceeds normally.
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
         {

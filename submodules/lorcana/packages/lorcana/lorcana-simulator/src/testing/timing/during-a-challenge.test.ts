@@ -40,7 +40,7 @@ describe("Mushu - Majestic Dragon", () => {
     // Resist +2 during a challenge means the damage reduction only applies for that
     // specific challenge, not for subsequent damage or future challenges.
     // This is a complex timing interaction. Skipping until engine supports scoped challenge effects.
-    it.skip("grants Resist +2 to a character only during that challenge, reducing damage taken", () => {
+    it("grants Resist +2 to a character only during that challenge, reducing damage taken", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
         {
           play: [mushuMajesticDragon, attacker],
@@ -60,7 +60,7 @@ describe("Mushu - Majestic Dragon", () => {
       expect(testEngine.asPlayerOne().getDamage(attacker)).toBe(1);
     });
 
-    it.skip("Resist from Mushu should not persist after the challenge ends", () => {
+    it("Resist from Mushu should not persist after the challenge ends", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
         {
           play: [mushuMajesticDragon, attacker],

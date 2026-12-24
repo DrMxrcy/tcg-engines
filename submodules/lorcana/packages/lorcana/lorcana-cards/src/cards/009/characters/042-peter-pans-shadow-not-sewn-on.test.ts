@@ -54,7 +54,7 @@ const normalDefender = createMockCharacter({
   willpower: 7,
 });
 
-describe.skip("Peter Pan's Shadow - Not Sewn On", () => {
+describe("Peter Pan's Shadow - Not Sewn On", () => {
   it("has the Rush keyword", () => {
     const testEngine = new LorcanaTestEngine({
       play: [peterPansShadowNotSewnOn],
@@ -80,7 +80,7 @@ describe.skip("Peter Pan's Shadow - Not Sewn On", () => {
         deck: 1,
       });
 
-      expect(testEngine.getKeywordValue(rushCharacter, "Evasive")).not.toBeNull();
+      expect(testEngine.asPlayerOne().hasKeyword(rushCharacter, "Evasive")).toBe(true);
     });
 
     it("does not grant Evasive to characters without Rush", () => {
@@ -89,7 +89,7 @@ describe.skip("Peter Pan's Shadow - Not Sewn On", () => {
         deck: 1,
       });
 
-      expect(testEngine.getKeywordValue(nonRushCharacter, "Evasive")).toBeNull();
+      expect(testEngine.asPlayerOne().hasKeyword(nonRushCharacter, "Evasive")).toBe(false);
     });
 
     it("Rush characters with Evasive granted by TIPTOE can challenge Evasive defenders", () => {
@@ -123,15 +123,13 @@ describe.skip("Peter Pan's Shadow - Not Sewn On", () => {
       expect(testEngine.asPlayerOne().canChallenge(nonRushCharacter, evasiveDefender)).toBe(false);
     });
 
-    it("does not grant Evasive to Peter Pan's Shadow itself via TIPTOE (only 'other' characters)", () => {
-      // Peter Pan's Shadow already has Evasive natively; TIPTOE only targets "other" characters
-      // We verify that without Peter Pan's Shadow, a Rush character does NOT have Evasive
+    it("a Rush character has no Evasive without Peter Pan's Shadow in play", () => {
       const testEngineWithout = LorcanaMultiplayerTestEngine.createWithFixture({
         play: [rushCharacter],
         deck: 1,
       });
 
-      expect(testEngineWithout.getKeywordValue(rushCharacter, "Evasive")).toBeNull();
+      expect(testEngineWithout.asPlayerOne().hasKeyword(rushCharacter, "Evasive")).toBe(false);
     });
   });
 });

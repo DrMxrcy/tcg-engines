@@ -77,7 +77,22 @@ describe("Sarabi - Protecting the Pride", () => {
       expect(testEngine.asPlayerTwo().getCardStrength(opposingCharacter)).toBe(2);
     });
 
-    it.todo("strength reduction expires at the start of controller's next turn — requires engine support for 'until-start-of-next-turn' duration on modify-stat activated abilities", () => {});
+    it("strength reduction expires at the start of your next turn", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        { play: [sarabiProtectingThePride], deck: 3 },
+        { play: [opposingCharacter], deck: 3 },
+      );
+
+      expect(
+        testEngine.asPlayerOne().activateAbility(sarabiProtectingThePride, {
+          targets: [opposingCharacter],
+        }),
+      ).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerTwo().getCardStrength(opposingCharacter)).toBe(2);
+      expect(testEngine.asPlayerTwo().passTurn()).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerTwo().getCardStrength(opposingCharacter)).toBe(6);
+    });
 
     it("can reduce strength below base (floor handled by engine)", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(

@@ -133,7 +133,7 @@ describe("Lilo - Escape Artist", () => {
     );
   });
 
-  it.todo("regression: re-triggers after being banished and returned to discard", () => {
+  it("regression: re-triggers after being banished and returned to discard", () => {
     const banisher = createMockCharacter({
       id: "lilo-escape-banisher",
       name: "Banisher",
@@ -150,7 +150,7 @@ describe("Lilo - Escape Artist", () => {
       },
       {
         play: [banisher],
-        deck: [simbaProtectiveCub, simbaProtectiveCub],
+        deck: [simbaProtectiveCub, simbaProtectiveCub, simbaProtectiveCub, simbaProtectiveCub],
       },
     );
 

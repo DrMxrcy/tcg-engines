@@ -283,9 +283,7 @@ describe("drag-and-drop ink-only enforcement", () => {
     const songInstanceId = engine.findCardInstanceId(songCard, "hand", PLAYER_ONE);
 
     // Song must NOT appear in playCard (ink-based) moves
-    if (playCardMove) {
-      expect(playCardMove.selectableCardIds).not.toContain(songInstanceId);
-    }
+    expect(playCardMove?.selectableCardIds ?? []).not.toContain(songInstanceId);
 
     // Song SHOULD appear in singCard moves (singer-based)
     expect(singCardMove).toBeDefined();

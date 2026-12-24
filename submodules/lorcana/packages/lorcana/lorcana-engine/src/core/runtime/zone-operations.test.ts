@@ -806,6 +806,21 @@ describe("Zone Operations", () => {
       expect(revealIds).not.toContain("hand-reveal");
       expect(revealIds).toContain("deck-reveal");
     });
+
+    it("with respectExpiry keeps a public reveal until it expires, but ends a private look", () => {
+      const result = create(createTestState(), (draft) => {
+        const ops = createZoneOperations(draft);
+        ops.moveCard("card-1", { zone: "hand", playerId: "p1" });
+        const window = { cardIDs: ["card-1"], expiresAtStateID: draft.ctx._stateID + 4 };
+        draft.ctx.zones.reveals.active = [
+          { revealID: "public", visibleTo: "all", ...window },
+          { revealID: "private", visibleTo: ["p1"], ...window },
+        ];
+        ops.clearRevealsByZone({ zone: "hand", playerId: "p1" }, { respectExpiry: true });
+      });
+
+      expect(result.ctx.zones.reveals.active.map((r) => r.revealID)).toEqual(["public"]);
+    });
   });
 
   describe("performMulligan", () => {

@@ -125,10 +125,8 @@ describe("Hand-in-the-Box - Sid's Toy", () => {
 
       const availableMoves = testEngine.asPlayerOne().getAvailableMoves();
       const playCardMove = availableMoves.find((m) => m.moveId === "playCard");
-      if (playCardMove) {
-        const handintheboxId = testEngine.findCardInstanceId(handintheboxSidsToy, "hand");
-        expect(playCardMove.selectableCardIds).not.toContain(handintheboxId);
-      }
+      const handintheboxId = testEngine.findCardInstanceId(handintheboxSidsToy, "hand");
+      expect(playCardMove?.selectableCardIds ?? []).not.toContain(handintheboxId);
     });
   });
 });

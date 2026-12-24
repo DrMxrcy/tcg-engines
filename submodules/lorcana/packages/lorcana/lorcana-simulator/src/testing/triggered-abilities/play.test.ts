@@ -101,9 +101,7 @@ describe("IT'S BEAUTIFUL, NO? - Prince Naveen, Ukulele Player - When you play th
     expect(testEngine.asPlayerOne().getCardZone(cheapSong)).toBe("hand");
   });
 
-  it.skip("should enforce the cost cap - cannot play a song with cost 7+ for free", () => {
-    // QUESTION: Does the filter enforce the cost cap in the target selection,
-    // or does it fail at resolution time? The card says "cost 6 or less".
+  it("should enforce the cost cap - cannot play a song with cost 7+ for free", () => {
     const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
       hand: [princeNaveenUkulelePlayer, expensiveSong],
       inkwell: princeNaveenUkulelePlayer.cost,

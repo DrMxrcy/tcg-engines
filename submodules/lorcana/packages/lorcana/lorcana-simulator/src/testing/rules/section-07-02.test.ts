@@ -27,6 +27,6 @@ describe("#### 7. ZONES", () => {
       );
     });
 
-    it.skip("7.2.3. / 7.2.3.1. Top-or-bottom reordering of faceup cards needs a tighter real-card harness than this section file has today.", () => {});
+    it.todo("7.2.3. / 7.2.3.1. Top-or-bottom reordering of faceup cards needs a tighter real-card harness than this section file has today.", () => {});
   });
 });

@@ -1,7 +1,8 @@
 import { describe, expect, it } from "bun:test";
-import { LorcanaMultiplayerTestEngine } from "@tcg/lorcana-engine/testing";
+import { LorcanaMultiplayerTestEngine, PLAYER_ONE } from "@tcg/lorcana-engine/testing";
 import { heiheiBoatSnack } from "../../001/characters/007-heihei-boat-snack";
 import { jetsamUrsulasSpy } from "../../001/characters/046-jetsam-ursulas-spy";
+import { aliceGrowingGirl } from "../characters/137-alice-growing-girl";
 import { dragonGem } from "./033-dragon-gem";
 
 describe("Dragon Gem", () => {
@@ -36,8 +37,21 @@ describe("Dragon Gem", () => {
   });
 
   describe("Fabled Release Notes - Alice / Dragon Gem", () => {
-    it.todo("Dragon Gem cannot return Alice - Growing Girl (she doesn't have Support herself)", () => {});
+    it("cannot return Alice - Growing Girl, with or without another Alice in play", () => {
+      // Alice does not have Support, and GOOD ADVICE gives it only to characters in play.
+      for (const play of [[dragonGem], [dragonGem, aliceGrowingGirl]]) {
+        const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+          discard: [aliceGrowingGirl],
+          inkwell: 3,
+          play,
+        });
+        const aliceId = testEngine.getCardInstanceIdsInZone("discard", PLAYER_ONE)[0]!;
 
-    it.todo("Dragon Gem CAN return Alice if another Alice gives her Support", () => {});
+        expect(
+          testEngine.asPlayerOne().activateAbility(dragonGem, { targets: [aliceId] }).success,
+        ).toBe(false);
+        expect(testEngine.asPlayerOne().getCardZone(aliceId)).toBe("discard");
+      }
+    });
   });
 });

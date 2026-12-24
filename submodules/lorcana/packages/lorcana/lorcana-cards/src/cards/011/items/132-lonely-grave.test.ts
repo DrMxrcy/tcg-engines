@@ -37,7 +37,7 @@ describe("Lonely Grave", () => {
     expect(testEngine.asPlayerOne().getCardZone(restlessSpirit)).toBe("deck");
   });
 
-  it.todo("regression: not activable when no characters or locations with Boost are in play", () => {
+  it("can be used with no Boost card in play: the cost is paid and the deck stays as it is", () => {
     const noBoostCharacter = createMockCharacter({
       id: "lonely-grave-no-boost-char",
       name: "No Boost Character",
@@ -49,13 +49,15 @@ describe("Lonely Grave", () => {
       play: [lonelyGrave, noBoostCharacter, willingSacrifice],
     });
 
-    // No Boost targets in play, so ability should not be activable
+    // An activated ability needs only its cost (CR 6.3.1); an effect with nothing to choose does nothing (CR 1.7.7).
     const result = testEngine.asPlayerOne().activateAbility(lonelyGrave, {
       costs: {
         banishCharacters: [testEngine.findCardInstanceId(willingSacrifice, "play", "player_one")],
       },
     });
 
-    expect(result.success).toBe(false);
+    expect(result.success).toBe(true);
+    expect(testEngine.asPlayerOne().getCardZone(willingSacrifice)).toBe("discard");
+    expect(testEngine.asPlayerOne().getCardZone(restlessSpirit)).toBe("deck");
   });
 });

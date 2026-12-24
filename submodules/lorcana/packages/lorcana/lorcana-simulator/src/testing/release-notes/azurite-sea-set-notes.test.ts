@@ -137,7 +137,7 @@ describe("Azurite Sea Set Notes (Unofficial - LorcanaJudges.com)", () => {
     });
 
     describe("Simultaneous banishment triggers", () => {
-      it.skip("should trigger Hades' SOUL COLLECTOR when another character is banished on opponent's turn", () => {
+      it("should trigger Hades' SOUL COLLECTOR when another character is banished on opponent's turn", () => {
         // Hades: "SOUL COLLECTOR" - Whenever one of your other characters is banished
         // during the opponent's turn, gain 2 lore.
         const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
@@ -158,7 +158,11 @@ describe("Azurite Sea Set Notes (Unofficial - LorcanaJudges.com)", () => {
           testEngine.asPlayerOne().challenge(strongAttacker, fillerCharacter),
         ).toBeSuccessfulCommand();
 
-        // Resolve Hades' trigger via bounded bag draining if this assertion ever needs to inspect it.
+        expect(testEngine.asPlayerTwo().getCardZone(fillerCharacter)).toBe("discard");
+
+        expect(
+          testEngine.asPlayerTwo().resolvePendingByCard(hadesLordOfTheDead),
+        ).toBeSuccessfulCommand();
 
         // Hades should have gained 2 lore (one other character banished on opponent's turn)
         expect(testEngine.getLore(PLAYER_TWO)).toBe(loreBefore + 2);
@@ -309,7 +313,7 @@ describe("Azurite Sea Set Notes (Unofficial - LorcanaJudges.com)", () => {
     });
 
     describe("John Silver - Ferocious Friend", () => {
-      it.skip("should NOT ready a character with Resist +1 if the 1 damage is fully resisted", () => {
+      it("should NOT ready a character with Resist +1 if the 1 damage is fully resisted", () => {
         // John Silver: "YOU HAVE TO CHART YOUR OWN COURSE" - Whenever this character quests,
         // you may deal 1 damage to one of your other characters. If you do, ready that character.
         // "If you do" fails when Resist blocks all damage.
@@ -330,15 +334,12 @@ describe("Azurite Sea Set Notes (Unofficial - LorcanaJudges.com)", () => {
         expect(testEngine.asPlayerOne().quest(johnSilverFerociousFriend)).toBeSuccessfulCommand();
 
         // Resolve the bag effect: target the resist character
-        if (testEngine.asPlayerOne().getBagCount() > 0) {
-          const bagEffects = testEngine.asPlayerOne().getBagEffects();
-          testEngine.asPlayerOne().resolvePendingByCard(bagEffects[0]!.sourceId, {
+        expect(
+          testEngine.asPlayerOne().resolvePendingByCard(johnSilverFerociousFriend, {
             resolveOptional: true,
             targets: [resistCharacter],
-          });
-        }
-
-        // Resolve any remaining pending effects via bounded bag draining if this block is re-enabled.
+          }),
+        ).toBeSuccessfulCommand();
 
         // Resist +1 blocks the 1 damage → "if you do" fails → character stays exerted
         expect(testEngine.asPlayerOne().getDamage(resistCharacter)).toBe(0);

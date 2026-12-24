@@ -16,13 +16,14 @@ describe("Robin Hood - Sharpshooter: MY GREATEST PERFORMANCE - Whenever this cha
   it("When multiple triggers are in the bag, while an own effect is pending resolution. Action card's effect must be fully resolved first", () => {
     const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
       {
+        // The last card is the top card.
         deck: [
-          hakunaMatata,
-          reflection,
-          loseTheWay,
-          dragonFire,
-          suddenChill,
           julietaMadrigalExcellentCook,
+          suddenChill,
+          dragonFire,
+          loseTheWay,
+          reflection,
+          hakunaMatata,
         ],
         play: [
           robinHoodSharpshooter,
@@ -48,7 +49,6 @@ describe("Robin Hood - Sharpshooter: MY GREATEST PERFORMANCE - Whenever this cha
     expect(testEngine.asPlayerOne().getBagCount()).toBe(2);
 
     // Step 2: Resolve Robin Hood's trigger specifically (choose which bag trigger to resolve first)
-    // ENGINE GAP: resolvePendingByCard is NOT IMPLEMENTED (lorcana-engine-base.ts:1685-1693)
     expect(
       testEngine.asPlayerOne().resolvePendingByCard(robinHoodSharpshooter, {
         destinations: [
@@ -66,7 +66,6 @@ describe("Robin Hood - Sharpshooter: MY GREATEST PERFORMANCE - Whenever this cha
     // Step 3: Dragon Fire is played from scry — it needs a target (banish chosen character)
     // While Dragon Fire's target selection is pending, other bag triggers must NOT be resolvable
     // Rule 6.7.7: effects of a card played during resolution must fully resolve first
-    // ENGINE GAP: resolveBag.available does not check for active pending effects (resolve-bag.ts ~line 678)
     const aurelianBagEffects = testEngine
       .asPlayerOne()
       .getBagEffects()

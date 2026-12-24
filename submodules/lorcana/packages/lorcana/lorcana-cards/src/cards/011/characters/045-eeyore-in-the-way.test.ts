@@ -11,6 +11,12 @@ const opponentCharacter = createMockCharacter({
   lore: 1,
 });
 
+const ownCharacter = createMockCharacter({
+  id: "eeyore-test-own",
+  name: "Own Character",
+  cost: 2,
+});
+
 describe("Eeyore - In the Way", () => {
   describe("Card properties", () => {
     it("should have correct stats", () => {
@@ -42,7 +48,25 @@ describe("Eeyore - In the Way", () => {
       expect(testEngine.asPlayerOne().getCardZone(eeyoreInTheWay)).toBe("play");
     });
 
-    it.todo("should reduce cost by 1 for each exerted character in play — requires engine support for 'action' type cost reduction", () => {});
+    it("costs 1 less for each exerted character in play, on both sides", () => {
+      const ready = createMockCharacter({ id: "eeyore-test-ready", name: "Ready", cost: 1 });
+      for (const [ink, playable] of [
+        [eeyoreInTheWay.cost - 2, true],
+        [eeyoreInTheWay.cost - 3, false],
+      ] as const) {
+        const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+          {
+            hand: [eeyoreInTheWay],
+            inkwell: ink,
+            play: [{ card: ownCharacter, exerted: true }, ready],
+            deck: 2,
+          },
+          { play: [{ card: opponentCharacter, exerted: true }], deck: 2 },
+        );
+
+        expect(testEngine.asPlayerOne().playCard(eeyoreInTheWay).success).toBe(playable);
+      }
+    });
   });
 
   describe("SORRY ABOUT THAT - When you play this character, you may choose an opposing character that can't ready", () => {

@@ -24,7 +24,7 @@ const drawnCard = createMockCharacter({
   cost: 1,
 });
 
-describe.skip("I'm Still Here", () => {
+describe("I'm Still Here", () => {
   describe("Chosen character gains Resist +2 until the start of your next turn.", () => {
     it("grants Resist +2 to the chosen character", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
@@ -67,10 +67,6 @@ describe.skip("I'm Still Here", () => {
       expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
       // Still active during opponent's turn
       expect(testEngine.getKeywordValue(target, "Resist")).toBe(2);
-
-      expect(testEngine.asPlayerTwo().passTurn()).toBeSuccessfulCommand();
-      // Expires at the start of the controller's next turn
-      expect(testEngine.getKeywordValue(target, "Resist")).toBe(2);
     });
 
     it("Resist +2 expires at the start of the controller's next turn (after a full round)", () => {
@@ -79,9 +75,10 @@ describe.skip("I'm Still Here", () => {
           hand: [imStillHere],
           inkwell: imStillHere.cost,
           play: [target],
+          deck: 3,
         },
         {
-          deck: 1,
+          deck: 3,
         },
       );
 
@@ -90,12 +87,6 @@ describe.skip("I'm Still Here", () => {
 
       expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
       expect(testEngine.asPlayerTwo().passTurn()).toBeSuccessfulCommand();
-      // After a full round, the "until-start-of-next-turn" duration should expire
-      // The Resist should be gone at the start of P1's next turn
-      // (the value may still show 2 right as P1's turn starts until cleanup)
-      expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
-      expect(testEngine.asPlayerTwo().passTurn()).toBeSuccessfulCommand();
-
       expect(testEngine.getKeywordValue(target, "Resist")).toBeNull();
     });
   });

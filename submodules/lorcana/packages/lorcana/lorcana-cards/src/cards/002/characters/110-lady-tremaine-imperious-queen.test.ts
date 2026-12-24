@@ -52,7 +52,7 @@ describe("Lady Tremaine - Imperious Queen", () => {
   });
 
   describe("POWER TO RULE AT LAST - When you play this character, each opponent chooses and banishes one of their characters.", () => {
-    it.skip("triggers when played and opponent must choose and banish one of their characters", () => {
+    it("triggers when played and opponent must choose and banish one of their characters", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
         {
           hand: [ladyTremaineImperiousQueen],

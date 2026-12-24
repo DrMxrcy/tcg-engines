@@ -41,7 +41,7 @@ const exertOpponentInkAction = createMockAction({
   ],
 });
 
-describe.skip("Daisy Duck - Paranormal Investigator", () => {
+describe("Daisy Duck - Paranormal Investigator", () => {
   it("does not exert opponent cards entering inkwells while Daisy is ready", () => {
     const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
       {
@@ -62,12 +62,8 @@ describe.skip("Daisy Duck - Paranormal Investigator", () => {
     expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
     expect(testEngine.asPlayerTwo().ink(opponentInkwellCardId)).toBeSuccessfulCommand();
 
-    expect(testEngine.asPlayerOne().getBagCount()).toBe(1);
-    const [bagEffect] = testEngine.asPlayerOne().getBagEffects();
-    expect(bagEffect).toBeDefined();
-    expect(
-      testEngine.asPlayerOne().resolvePendingByCard(daisyDuckParanormalInvestigator),
-    ).toBeSuccessfulCommand();
+    // Her condition is false, so nothing triggers.
+    expect(testEngine.asPlayerOne().getBagCount()).toBe(0);
 
     expect(testEngine.asPlayerOne().getCardZone(opponentInkwellCardId)).toBe("inkwell");
     expect(testEngine.asServer().getCard(opponentInkwellCardId)).toEqual(

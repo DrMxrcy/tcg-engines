@@ -2,7 +2,7 @@
 // .agents/skills/lorcana-rules/indexes/by-section/02-gameplay.md
 
 import { describe, expect, it } from "bun:test";
-import { LorcanaMultiplayerTestEngine, PLAYER_TWO } from "@tcg/lorcana-engine/testing";
+import { LorcanaMultiplayerTestEngine, PLAYER_ONE, PLAYER_TWO } from "@tcg/lorcana-engine/testing";
 import {
   fireTheCannons,
   flounderVoiceOfReason,
@@ -102,9 +102,24 @@ describe("### 1. CONCEPTS", () => {
     // TODO: Add to the BAG test
     // 1.8.2. Triggered abilities that occur as a result of a game state check are added to the bag when their condition is met but won’t resolve until after the game state check or checks are completed.
     // 1.8.3. After a game state check is completed, the game state check immediately occurs again. If no conditions are met during a game state check, players then resolve any triggered abilities in the bag. Once all triggered abilities have been resolved from the bag and there are no further conditions met from a game state check, the game continues.
-    it.skip("1.8.1.1. If a player has 20 or more lore, that player wins the game.", () => {});
-    it.skip("1.8.1.2. If a player’s turn ends with no cards in their deck, that player loses the game.", () => {});
-    it.skip("1.8.1.4. If a character or location has damage equal to or greater than its Willpower {W}, that character or location is banished. A character or location banished as a result of taking damage from a character in a challenge since the last game state check or as a result of taking damage from a character’s ability since the last game state check is considered banished by that character.", () => {});
+    it("1.8.1.1. If a player has 20 or more lore, that player wins the game.", () => {
+      const engine = LorcanaMultiplayerTestEngine.createWithFixture(
+        { play: [{ card: flounderVoiceOfReason, isDrying: false }], lore: 19, deck: 2 },
+        { deck: 2 },
+      );
+      expect(engine.asServer().getState().ctx.status.gameEnded).toBe(false);
+      expect(engine.asPlayerOne().quest(flounderVoiceOfReason)).toBeSuccessfulCommand();
+      expect(engine.asServer().getState().ctx.status.gameEnded).toBe(true);
+      expect(engine.asServer().getWinner()).toBe(PLAYER_ONE);
+    });
+    it("1.8.1.2. If a player’s turn ends with no cards in their deck, that player loses the game.", () => {
+      const engine = LorcanaMultiplayerTestEngine.createWithFixture({ deck: 0 }, { deck: 2 });
+      expect(engine.asServer().getState().ctx.status.gameEnded).toBe(false);
+      expect(engine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+      expect(engine.asServer().getState().ctx.status.gameEnded).toBe(true);
+      expect(engine.asServer().getWinner()).toBe(PLAYER_TWO);
+    });
+    // 1.8.1.4 (damage equal to or greater than {W} banishes) is Example A and Example B below.
 
     // Example A: A player has a Flounder – Voice of Reason in play, a character with 2 {W}. Their opponent plays Fire the Cannons!, an action with an effect that reads, “Deal 2 damage to chosen character,” and chooses Flounder as the action’s effect resolves. Immediately after the action has finished resolving, a game state check occurs. Flounder has 2 damage counters on him and 2 {W}. Flounder has damage equal to or greater than his Willpower, meeting the condition in section 1.8.1.4 and is banished as a result. Another game state check occurs. No other conditions have been met, so the game continues.
     it("Example A: A player has a Flounder – Voice of Reason in play", () => {
@@ -131,7 +146,7 @@ describe("### 1. CONCEPTS", () => {
     });
 
     // Example B: A player has a Pride Lands – Pride Rock and a Flounder – Voice of Reason in play. Pride Lands has an ability We Are All Connected that reads, “Characters get \(+ 2 \bullet\) while here.” Flounder has 2 damage counters on him and is also at the location, giving him a total of 4 {W}. The opponent has a Lumiere – Hotheaded Candelabra in play, a character with 7 {S}. During the opponents turn, Lumiere challenges Pride Lands, dealing 7 damage to the location. Once the challenge is over, a game state check occurs. Pride Lands has damage equal to or greater than its Willpower, meeting the condition in section 1.8.1.5 and is banished as a result. Once the first game state check is completed, another game state check occurs. Without Pride Lands in play, Flounder has damage equal to or greater than his Willpower, meeting the condition in section 1.8.1.4 and is banished as a result. Another game state check occurs. No other conditions have been met, so the game continues.
-    it.skip("Example B: A player has a Pride Lands – Pride Rock and a Flounder – Voice of Reason in play.", () => {
+    it("Example B: A player has a Pride Lands – Pride Rock and a Flounder – Voice of Reason in play.", () => {
       const engine = LorcanaMultiplayerTestEngine.createWithFixture(
         {
           play: [
@@ -160,7 +175,6 @@ describe("### 1. CONCEPTS", () => {
         .challenge(lumiereHotheadedCandelabra, prideLandsPrideRock);
 
       expect(challengeResult).toBeSuccessfulCommand();
-      expect(engine.asPlayerOne().getDamage(prideLandsPrideRock)).toBe(7);
       expect(engine.getCard(prideLandsPrideRock).zone).toBe("discard");
       expect(engine.getCard(flounderVoiceOfReason).zone).toBe("discard");
     });

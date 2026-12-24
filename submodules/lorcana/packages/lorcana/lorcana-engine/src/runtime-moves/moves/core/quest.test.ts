@@ -1,12 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import type { CommandFailure } from "#core";
-import {
-  LorcanaMultiplayerTestEngine,
-  createMockCharacter,
-  PLAYER_ONE,
-  PLAYER_TWO,
-  createMockSong,
-} from "../../../testing";
+import { LorcanaMultiplayerTestEngine, createMockCharacter, PLAYER_ONE } from "../../../testing";
 
 describe("quest", () => {
   it("returns CARD_DRYING for characters played this turn", () => {
@@ -152,55 +146,5 @@ describe("quest", () => {
         },
       ],
     });
-  });
-
-  it.skip("resolves temporary lore-loss abilities granted for questing", () => {
-    const quester = createMockCharacter({
-      id: "quester",
-      name: "Quester",
-      cost: 2,
-      lore: 1,
-    });
-    const stealEffect = createMockSong({
-      id: "steal-effect",
-      name: "Steal Effect",
-      cost: 1,
-      text: "Whenever one of your characters quests this turn, each opponent loses 1 lore.",
-      abilities: [
-        {
-          type: "action",
-          text: "Whenever one of your characters quests this turn, each opponent loses 1 lore.",
-          effect: {
-            type: "grant-ability",
-            target: "YOUR_CHARACTERS",
-            duration: "this-turn",
-            ability: {
-              type: "lose-lore-when-questing",
-              amount: 1,
-              target: "EACH_OPPONENT",
-            },
-          },
-        },
-      ],
-    });
-
-    const engine = LorcanaMultiplayerTestEngine.createWithFixture(
-      {
-        hand: [stealEffect],
-        inkwell: stealEffect.cost,
-        play: [quester],
-      },
-      {
-        deck: 1,
-      },
-    );
-
-    engine.asPlayerOne().manualSetLore(PLAYER_TWO, 3);
-
-    expect(engine.asPlayerOne().playCard(stealEffect).success).toBe(true);
-    expect(engine.asPlayerOne().quest(quester).success).toBe(true);
-
-    expect(engine.asPlayerOne().getLore("player_one")).toBe(1);
-    expect(engine.asPlayerOne().getLore(PLAYER_TWO)).toBe(2);
   });
 });

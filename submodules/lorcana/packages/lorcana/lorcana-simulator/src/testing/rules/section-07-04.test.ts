@@ -54,6 +54,6 @@ describe("#### 7. ZONES", () => {
       expect(testEngine.asPlayerTwo().isExerted(arielOnHumanLegs)).toBe(true);
     });
 
-    it.skip("7.4.2.1. Facedown cards in play are a real exception, but this section file does not yet have a compact facedown-play fixture to assert against.", () => {});
+    it.todo("7.4.2.1. Facedown cards in play are a real exception, but this section file does not yet have a compact facedown-play fixture to assert against.", () => {});
   });
 });

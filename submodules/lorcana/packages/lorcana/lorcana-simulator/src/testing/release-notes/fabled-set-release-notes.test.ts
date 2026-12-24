@@ -679,7 +679,7 @@ describe("Fabled Set Release Notes — Card-Specific Rulings", () => {
       expect(testEngine.getLore(PLAYER_ONE)).toBe(loreBefore + 2);
     });
 
-    it.skip("healing 3 damaged characters simultaneously triggers Ancient Insight 3 times = 6 lore (engine gap: remove-damage targeting 'all' characters doesn't trigger per-character Ancient Insight)", () => {
+    it("healing 3 damaged characters simultaneously triggers Ancient Insight 3 times = 6 lore", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
         {
           play: [grandPabbieOldestAndWisest, genericCharacter, princessCharacter, jumboPop],

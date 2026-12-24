@@ -9,6 +9,8 @@ import { grammaTalaStoryteller } from "../../001/characters/146-gramma-tala-stor
 
 const topCard = createMockCharacter({ id: "dawson-top-card", name: "Top Card", cost: 1 });
 const secondCard = createMockCharacter({ id: "dawson-second-card", name: "Second Card", cost: 2 });
+const nextCard = createMockCharacter({ id: "dawson-next-card", name: "Next Card", cost: 1 });
+const bottomCard = createMockCharacter({ id: "dawson-bottom-card", name: "Bottom Card", cost: 1 });
 const inkCard = createMockCharacter({ id: "dawson-ink-card", name: "Ink Card", cost: 1 });
 
 describe("Dawson - Puzzling Sleuth", () => {
@@ -52,37 +54,27 @@ describe("Dawson - Puzzling Sleuth", () => {
     expect(testEngine.asPlayerOne().getCardZone(inkCard)).toBe("inkwell");
   });
 
-  it.todo("regression: card placed on top via scry should stay on top after drawing (engine: scry deck-top ordering bug)", () => {
-    // Bug: Card placed on top of deck via Dawson's scry was not staying after inking/drawing.
-    // When you scry and put a card on top, subsequent draws should draw that card.
-    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
-      hand: [inkCard],
-      deck: [topCard, secondCard],
-      play: [dawsonPuzzlingSleuth],
-    });
+  it("a card kept on top is the next card you draw", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      { hand: [inkCard], deck: [bottomCard, nextCard, topCard], play: [dawsonPuzzlingSleuth] },
+      { deck: 3 },
+    );
 
     expect(testEngine.asPlayerOne().ink(inkCard)).toBeSuccessfulCommand();
+    expect(
+      testEngine.asPlayerOne().resolvePendingByCard(dawsonPuzzlingSleuth),
+    ).toBeSuccessfulCommand();
+    expect(
+      testEngine.asPlayerOne().resolveNextPending({
+        resolveOptional: true,
+        destinations: [{ zone: "deck-top", cards: [topCard] }],
+      }),
+    ).toBeSuccessfulCommand();
 
-    // If the trigger fires, resolve to keep topCard on top
-    if (testEngine.asPlayerOne().getBagCount() > 0) {
-      const [bagEffect] = testEngine.asPlayerOne().getBagEffects();
-      expect(
-        testEngine.asPlayerOne().resolvePendingByCard(dawsonPuzzlingSleuth),
-      ).toBeSuccessfulCommand();
-      expect(
-        testEngine.asPlayerOne().resolveNextPending({
-          resolveOptional: true,
-          destinations: [
-            { zone: "deck-top", cards: [topCard] },
-            { zone: "deck-bottom", cards: [] },
-          ],
-        }),
-      ).toBeSuccessfulCommand();
-
-      // Verify topCard is on top of deck
-      const deckIds = testEngine.getCardDefinitionIdsInZone("deck", PLAYER_ONE);
-      expect(deckIds[0]).toBe(topCard.id);
-    }
+    expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerTwo().passTurn()).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().getCardZone(topCard)).toBe("hand");
+    expect(testEngine.asPlayerOne().getCardZone(nextCard)).toBe("deck");
   });
 });
 

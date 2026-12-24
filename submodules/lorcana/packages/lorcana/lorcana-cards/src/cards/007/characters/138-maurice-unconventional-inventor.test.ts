@@ -2,6 +2,7 @@ import { describe, expect, it } from "bun:test";
 import {
   LorcanaMultiplayerTestEngine,
   PLAYER_ONE,
+  createMockCharacter,
   createMockItem,
 } from "@tcg/lorcana-engine/testing";
 import { mauriceUnconventionalInventor } from "./138-maurice-unconventional-inventor";
@@ -119,6 +120,49 @@ describe("Maurice - Unconventional Inventor", () => {
       );
     });
 
-    it.todo("if the banished item is named Maurice's Machine, may also banish chosen character with 2 strength or less - needs engine support for checking banished card name", () => {});
+    it("after Maurice's Machine is banished, may banish a character with 2 strength or less", () => {
+      const weak = createMockCharacter({ id: "maurice-weak", name: "Weak", cost: 1, strength: 2 });
+      const strong = createMockCharacter({
+        id: "maurice-strong",
+        name: "Strong",
+        cost: 3,
+        strength: 3,
+      });
+      for (const item of [mauricesMachine, otherItem]) {
+        const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+          {
+            hand: [mauriceUnconventionalInventor],
+            inkwell: mauriceUnconventionalInventor.cost,
+            play: [item],
+            deck: 5,
+          },
+          { play: [weak, strong], deck: 5 },
+        );
+        const player = testEngine.asPlayerOne();
+
+        expect(player.playCard(mauriceUnconventionalInventor)).toBeSuccessfulCommand();
+        expect(
+          player.resolvePendingByCard(mauriceUnconventionalInventor, {
+            resolveOptional: true,
+            targets: [item],
+          }),
+        ).toBeSuccessfulCommand();
+
+        if (item === otherItem) {
+          expect(player.getPendingEffects()).toHaveLength(0);
+          expect(testEngine.asPlayerTwo().getCardZone(weak)).toBe("play");
+          continue;
+        }
+        expect(player.getPendingEffects()).toHaveLength(1);
+        expect(
+          player.resolveNextPending({ resolveOptional: true, targets: [strong] }).success,
+        ).toBe(false);
+        expect(
+          player.resolveNextPending({ resolveOptional: true, targets: [weak] }),
+        ).toBeSuccessfulCommand();
+        expect(testEngine.asPlayerTwo().getCardZone(weak)).toBe("discard");
+        expect(testEngine.asPlayerTwo().getCardZone(strong)).toBe("play");
+      }
+    });
   });
 });
