@@ -28,7 +28,7 @@ import {
   validateNoPendingEffects,
 } from "../../../operations";
 import {
-  getLegalChoiceOptionIndices,
+  validateInitialChoiceIndex,
   resolveActionEffect,
 } from "../../resolution/action-effects/composed-effect-resolver";
 import {
@@ -1016,30 +1016,6 @@ function validateAbilityTargeting(
   return { valid: true };
 }
 
-/**
- * CR 1.7.7: a mode whose card can't be chosen isn't an option while another mode is legal.
- * With no legal mode the ability can still be used; it resolves with no effect.
- */
-function validateChosenMode(
-  ctx: ActivatedAbilityValidationContext,
-  effect: ActivatedAbilityDefinition["effect"],
-  cardPlayed: Parameters<typeof getLegalChoiceOptionIndices>[1],
-): RuntimeValidationResult {
-  const { choiceIndex } = ctx.args;
-  if (effect?.type !== "choice" || choiceIndex === undefined) {
-    return { valid: true };
-  }
-  const legal = getLegalChoiceOptionIndices(
-    ctx as unknown as Parameters<typeof getLegalChoiceOptionIndices>[0],
-    cardPlayed,
-    effect as Parameters<typeof getLegalChoiceOptionIndices>[2],
-    {},
-  );
-  return legal.length === 0 || legal.includes(choiceIndex)
-    ? { valid: true }
-    : createFailure("Selected choice option is not currently legal", "ILLEGAL_CHOICE_OPTION");
-}
-
 export const activateAbility: LorcanaMoveDefinition<"activateAbility"> = {
   validate: (ctx): RuntimeValidationResult => {
     const pendingFailure = validateNoPendingEffects(ctx, {
@@ -1272,6 +1248,21 @@ export const activateAbility: LorcanaMoveDefinition<"activateAbility"> = {
       return createFailure("Choose a mode before its targets", "CHOICE_INDEX_REQUIRED");
     }
 
+    const choiceValidation = validateInitialChoiceIndex(
+      ctx as unknown as Parameters<typeof validateInitialChoiceIndex>[0],
+      {
+        playerId: currentPlayer,
+        cardId: cardId as CardInstanceId,
+        cardType: cardDef.cardType,
+        costType: "free",
+      },
+      ability.effect,
+      { choiceIndex: ctx.args.choiceIndex },
+    );
+    if (!choiceValidation.valid) {
+      return choiceValidation;
+    }
+
     const targetingValidation = validateAbilityTargeting(
       ctx,
       cardId as CardInstanceId,
@@ -1282,20 +1273,10 @@ export const activateAbility: LorcanaMoveDefinition<"activateAbility"> = {
     if (!targetingValidation.valid) {
       return targetingValidation;
     }
-    const choiceValidation = validateChosenMode(ctx, ability.effect, {
-      playerId: currentPlayer,
-      cardId: cardId as CardInstanceId,
-      cardType: cardDef.cardType,
-      costType: "free",
-    });
     // "The same name as that character" is known only once the cost is paid, so
     // such an effect is checked by its resolution.
-    if (
-      !choiceValidation.valid ||
-      !playCardEffect ||
-      isContextDependentPlayCardFilter(playCardEffect)
-    ) {
-      return choiceValidation;
+    if (!playCardEffect || isContextDependentPlayCardFilter(playCardEffect)) {
+      return targetingValidation;
     }
     // Read-only use: the validator only inspects zones and card definitions.
     return validatePlayCardEffectSelection(

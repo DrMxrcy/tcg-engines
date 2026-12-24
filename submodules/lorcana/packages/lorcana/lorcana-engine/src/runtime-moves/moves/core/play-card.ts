@@ -147,7 +147,7 @@ import {
 } from "../../effects/play-from-discard-permissions";
 import { banishAsAbilityCost } from "../../../operations";
 import { countExplicitTargetSelections } from "../../../targeting/runtime/resolution-requirements";
-import { getLegalChoiceOptionIndices } from "../../resolution/action-effects/composed-effect-resolver";
+import { validateInitialChoiceIndex } from "../../resolution/action-effects/composed-effect-resolver";
 
 function validateInitialActionTargetSelection(
   effectOrAbility: unknown,
@@ -2096,37 +2096,25 @@ export const playCard: LorcanaMoveDefinition<"playCard"> = {
               ) || undefined,
           };
 
-          for (const ability of actionEffects) {
-            const effectRecord = ability.effect as unknown as Record<string, unknown> | undefined;
-            if (!effectRecord || effectRecord.type !== "choice") {
-              continue;
-            }
-            const options = Array.isArray(effectRecord.options)
-              ? effectRecord.options
-              : Array.isArray(effectRecord.choices)
-                ? effectRecord.choices
-                : [];
-            if (params.choiceIndex >= options.length) {
-              return fail("choiceIndex is out of range", "INVALID_CHOICE_INDEX", cardDef);
-            }
-            const legalChoiceIndices = getLegalChoiceOptionIndices(
+          const modeResults = actionEffects.map((ability) =>
+            validateInitialChoiceIndex(
               ctx,
               cardPlayedPayload,
-              effectRecord as never,
+              ability.effect,
               actionResolutionInput,
+            ),
+          );
+          // The mode belongs to one of the effects, so it may be unknown to the others.
+          const failure =
+            modeResults.find(
+              (result) => !result.valid && result.errorCode === "ILLEGAL_CHOICE_OPTION",
+            ) ?? (modeResults.some((result) => result.valid) ? undefined : modeResults[0]);
+          if (failure && !failure.valid) {
+            return fail(
+              failure.error ?? "Selected choice option is not currently legal",
+              failure.errorCode ?? "ILLEGAL_CHOICE_OPTION",
+              cardDef,
             );
-            // With no legal mode the action still can be played; it resolves with no effect
-            // (CR 1.7.7). Naming a target for such a mode stays an illegal answer.
-            const canResolveWithNoEffect =
-              legalChoiceIndices.length === 0 &&
-              countExplicitTargetSelections(params.targets) === 0;
-            if (!canResolveWithNoEffect && !legalChoiceIndices.includes(params.choiceIndex)) {
-              return fail(
-                "Selected choice option is not currently legal",
-                "ILLEGAL_CHOICE_OPTION",
-                cardDef,
-              );
-            }
           }
         }
       }

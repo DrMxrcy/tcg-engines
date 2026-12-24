@@ -479,7 +479,11 @@ export function isSelectableChoice(
   const modal = findModalEffect(effect);
   if (modal?.type === "or" && legalCount === 1) return true;
   const modes = modal?.options ?? modal?.choices;
-  const mode = Array.isArray(modes) ? modes[choice.index] : undefined;
+  return canModeDoNothing(Array.isArray(modes) ? modes[choice.index] : undefined);
+}
+
+/** A mode against each opponent may be chosen although none of them can do it. */
+export function canModeDoNothing(mode: unknown): boolean {
   return (mode as { target?: unknown } | undefined)?.target === "EACH_OPPONENT";
 }
 
