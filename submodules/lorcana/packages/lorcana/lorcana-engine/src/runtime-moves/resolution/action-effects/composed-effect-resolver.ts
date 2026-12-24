@@ -2562,7 +2562,8 @@ const actionEffectResolvers: Record<SupportedActionEffectType, ActionEffectResol
         cardPlayed,
         effect.effect,
         nestedResolutionInput,
-        continuation ? { continuation } : {},
+        // A target chosen before the first repeat is not one for the others.
+        { ...options, continuation, ...(index > 0 ? { reusableChosenTargets: undefined } : {}) },
       );
       if (result.status === "suspended") {
         return result;
@@ -4015,9 +4016,26 @@ function isOrLikeEffect(effect: unknown): effect is OrLikeEffect {
   return isTypedEffect(effect, "or");
 }
 
+/** Whether an effect, or one inside it, asks a player to choose a target. */
 function hasChosenTarget(effect: unknown): boolean {
-  const target = (effect as { target?: unknown } | undefined)?.target;
-  return (target as { selector?: unknown } | undefined)?.selector === "chosen";
+  if (Array.isArray(effect)) {
+    return effect.some(hasChosenTarget);
+  }
+  if (typeof effect !== "object" || effect === null) {
+    return false;
+  }
+  const { target } = effect as { target?: unknown };
+  if (
+    typeof target === "string"
+      ? target.startsWith("CHOSEN_")
+      : (target as { selector?: unknown } | undefined)?.selector === "chosen"
+  ) {
+    return true;
+  }
+  const nested = effect as Record<string, unknown>;
+  return ["effect", "effects", "steps", "options", "then", "else", "ifTrue", "ifFalse"].some(
+    (key) => hasChosenTarget(nested[key]),
+  );
 }
 
 function isForEachLikeEffect(effect: unknown): effect is ForEachLikeEffect {
