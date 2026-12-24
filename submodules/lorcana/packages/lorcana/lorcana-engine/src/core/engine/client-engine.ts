@@ -655,6 +655,7 @@ export class ClientEngine implements GameEngine {
     };
 
     this.pendingUndo = true;
+    this.lastRejection = null;
     this.transport.send({
       type: "UNDO_REQUEST",
       prevStateID: prevStateID ?? this.stateID,
@@ -664,7 +665,8 @@ export class ClientEngine implements GameEngine {
       playerID: this.config.playerId,
     });
 
-    return true;
+    // A server that answers at once may have refused.
+    return this.takeRejection() === null;
   }
 
   getActorContext(): EngineActorContext {

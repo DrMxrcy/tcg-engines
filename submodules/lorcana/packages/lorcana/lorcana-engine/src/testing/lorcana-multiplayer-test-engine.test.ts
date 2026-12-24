@@ -4,6 +4,7 @@ import {
   CANONICAL_PLAYER_TWO,
   LorcanaMultiplayerTestEngine,
 } from "./lorcana-multiplayer-test-engine";
+import { createMockCharacter } from "./card-mocks";
 import { buildFixtureSeedBundle } from "./lorcana-multiplayer-test-engine-helpers";
 
 describe("LorcanaMultiplayerTestEngine", () => {
@@ -52,5 +53,23 @@ describe("LorcanaMultiplayerTestEngine", () => {
     // The refusal belongs to that one move.
     serverRuntime.processCommand = processCommand;
     expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+  });
+
+  // Plan 351
+  it("reports an undo the server refuses as failed", () => {
+    const card = createMockCharacter({ id: "refused-undo", name: "Refused Undo", cost: 1 });
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      { hand: [card], inkwell: 1, deck: 2 },
+      { deck: 2 },
+    );
+    const player = testEngine.asPlayerOne();
+    expect(player.playCard(card)).toBeSuccessfulCommand();
+    expect(player.canUndo()).toBe(true);
+    // A new clock after a skip ends the undo history, and the client is not told.
+    testEngine.getServerEngine().resetPlayerTimeAfterSkip(CANONICAL_PLAYER_ONE);
+    expect(player.canUndo()).toBe(true);
+    expect(player.undo().success).toBe(false);
+    expect(player.getCardZone(card)).toBe("play");
+    expect(player.passTurn()).toBeSuccessfulCommand();
   });
 });
