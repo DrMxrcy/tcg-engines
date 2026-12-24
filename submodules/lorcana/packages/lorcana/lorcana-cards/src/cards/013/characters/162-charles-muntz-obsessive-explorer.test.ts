@@ -2,6 +2,7 @@ import { describe, expect, it } from "bun:test";
 import {
   LorcanaMultiplayerTestEngine,
   PLAYER_ONE,
+  PLAYER_TWO,
   createMockCharacter,
   createMockItem,
 } from "@tcg/lorcana-engine/testing";
@@ -171,4 +172,88 @@ describe("Charles Muntz - Obsessive Explorer", () => {
     ]);
     expect(testEngine.asPlayerOne().getLore(PLAYER_ONE)).toBe(charlesMuntzObsessiveExplorer.lore);
   });
+
+  for (const seats of [2, 3]) {
+    const others = seats === 2 ? [PLAYER_TWO] : [PLAYER_TWO, "player_three"];
+    const viewers = [...others, undefined];
+
+    describe(`FIND THAT BIRD! looks before it reveals, ${seats} players`, () => {
+      function questWithTop(top: typeof kevin) {
+        const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+          { play: [charlesMuntzObsessiveExplorer], deck: [bottomCard, top] },
+          { deck: 5 },
+          seats === 3 ? { additionalPlayers: { player_three: { deck: 5 } } } : {},
+        );
+        const topId = testEngine.findCardInstanceId(top, "deck", PLAYER_ONE);
+        expect(
+          testEngine.asPlayerOne().quest(charlesMuntzObsessiveExplorer),
+        ).toBeSuccessfulCommand();
+        // Everything a viewer gets: the game state and the log, public and their own.
+        const seenBy = (playerID: string | undefined) =>
+          JSON.stringify([
+            testEngine
+              .getServerEngine()
+              .getRuntime()
+              .getFilteredView(playerID ? { role: "player", playerID } : { role: "spectator" }),
+            testEngine
+              .asServer()
+              .getMoveLogHistory()
+              .map((log) => [log.public, log.privateByPlayerId?.[playerID as never]]),
+          ]);
+        return { testEngine, me: testEngine.asPlayerOne(), id: `"${topId}"`, seenBy };
+      }
+
+      it("shows a card that is not Kevin only to the controller", () => {
+        const { me, id, seenBy } = questWithTop(topCard);
+        expect(me.getPendingEffects()).toHaveLength(1);
+        expect(seenBy(PLAYER_ONE)).toContain(id);
+        for (const viewer of viewers) expect(seenBy(viewer)).not.toContain(id);
+
+        expect(
+          me.resolvePendingByCard(charlesMuntzObsessiveExplorer, {
+            destinations: [
+              { zone: "deck-top", cards: [] },
+              { zone: "deck-bottom", cards: [topCard] },
+            ],
+          }),
+        ).toBeSuccessfulCommand();
+        for (const viewer of viewers) expect(seenBy(viewer)).not.toContain(id);
+      });
+
+      it("shows nobody else a Kevin that is not taken", () => {
+        const { me, id, seenBy } = questWithTop(kevin);
+        expect(seenBy(PLAYER_ONE)).toContain(id);
+        for (const viewer of viewers) expect(seenBy(viewer)).not.toContain(id);
+
+        expect(
+          me.resolvePendingByCard(charlesMuntzObsessiveExplorer, { resolveOptional: false }),
+        ).toBeSuccessfulCommand();
+        expect(
+          me.resolveNextPending({
+            destinations: [
+              { zone: "deck-top", cards: [kevin] },
+              { zone: "deck-bottom", cards: [] },
+            ],
+          }),
+        ).toBeSuccessfulCommand();
+        for (const viewer of viewers) expect(seenBy(viewer)).not.toContain(id);
+      });
+
+      it("reveals Kevin to everyone when he is taken", () => {
+        const { testEngine, me, id, seenBy } = questWithTop(kevin);
+        expect(
+          me.resolvePendingByCard(charlesMuntzObsessiveExplorer, { resolveOptional: true }),
+        ).toBeSuccessfulCommand();
+        expect(me.getCardZone(kevin)).toBe("hand");
+        expect(me.getLore(PLAYER_ONE)).toBe(charlesMuntzObsessiveExplorer.lore + 3);
+        for (const viewer of viewers) expect(seenBy(viewer)).toContain(id);
+        const messages = testEngine
+          .asServer()
+          .getMoveLogHistory()
+          .flatMap((log) => log.public)
+          .filter((message) => message.key === "lorcana.effect.resolve.revealTopCard");
+        expect(messages).toHaveLength(1);
+      });
+    });
+  }
 });

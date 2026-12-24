@@ -89,6 +89,7 @@ export const charlesMuntzObsessiveExplorer: CharacterCard = {
       effect: {
         type: "reveal-and-route",
         target: "CONTROLLER",
+        visibility: "controller",
         routes: [
           {
             condition: {
