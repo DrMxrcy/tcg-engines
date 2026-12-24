@@ -5,6 +5,7 @@ type: bug
 version: 0.8.5
 status: done
 created: 2026-12-24
+bugsFound: 347
 ---
 
 # 🐛 Plan 313: Lorcana: the deck-aware bot can play a card before a quest that wins the game

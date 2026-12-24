@@ -1,5 +1,7 @@
 # Pin handoff for the app: 24716f4c5 -> e78bcd69e (engine v0.8.5, not released yet)
 
+**Superseded by [the handoff for 3682057ca](2026-12-24-app-pin-handoff-3682057ca.md). Do not pin this commit.**
+
 Date: 2026-12-24. From the engine roadmap to illumineer.ink. No app file was changed.
 
 | | |

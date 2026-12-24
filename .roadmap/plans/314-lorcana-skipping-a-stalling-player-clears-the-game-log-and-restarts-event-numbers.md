@@ -5,6 +5,7 @@ type: bug
 version: 0.8.5
 status: done
 created: 2026-12-24
+bugsFound: 350
 ---
 
 # 🐛 Plan 314: Lorcana: skipping a stalling player clears the game log and restarts event numbers

@@ -5,6 +5,7 @@ type: bug
 version: 0.8.5
 status: done
 created: 2026-12-24
+bugsFound: 348
 ---
 
 # 🐛 Plan 304: Lorcana: John Smith - Undaunted Protector blocks choosing him together with another character

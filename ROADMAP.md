@@ -43,7 +43,7 @@
 
 ### [x] v0.8.4 — 100% · 37 items · shipped 2026-12-24 ([history](CHANGELOG.internal.md))
 
-### [x] v0.8.5 — 100% · 39 items · shipped 2026-12-24 ([history](CHANGELOG.internal.md))
+### [x] v0.8.5 — 100% · 45 items · shipped 2026-12-24 ([history](CHANGELOG.internal.md))
 
 ### [ ] v0.8.6 — 0%
 - [ ] **#320 Shared: a crafted replay file can use up all memory on import** `bug` — 0% ([plan](.roadmap/plans/320-shared-a-crafted-replay-file-can-use-up-all-memory-on-import.md))
@@ -58,6 +58,11 @@
 - [ ] **#344 Lorcana: a static strength bonus that is dropped once is not given back in the same calculation** `bug` — 0% ([plan](.roadmap/plans/344-lorcana-a-static-strength-bonus-that-is-dropped-once-is-not-given-back-in-the-same-calculation.md))
 - [ ] **#345 Lorcana: the simulator marks an opponent as able to act before the controller picks the trigger order** `bug` — 0% ([plan](.roadmap/plans/345-lorcana-the-simulator-marks-an-opponent-as-able-to-act-before-the-controller-picks-the-trigger-order.md))
 - [ ] **#346 Lorcana: the bot may not plan a chosen exert cost when there are more cards than needed, or a Shift with several targets** `bug` — 0% ([plan](.roadmap/plans/346-lorcana-the-bot-may-not-plan-a-chosen-exert-cost-when-there-are-more-cards-than-needed-or-a-shift-with-several-targets.md))
+- [ ] **#352 Lorcana: a prompt to choose facedown ink names cards the chooser never saw** `bug` — 0% ([plan](.roadmap/plans/352-lorcana-a-prompt-to-choose-facedown-ink-names-cards-the-chooser-never-saw.md))
+- [ ] **#353 Lorcana: a "you may choose one" prompt accepts a mode that does not exist and uses the last one** `bug` — 0% ([plan](.roadmap/plans/353-lorcana-a-you-may-choose-one-prompt-accepts-a-mode-that-does-not-exist-and-uses-the-last-one.md))
+- [ ] **#354 Lorcana: a host clock that jumps far back charges nobody until it catches up** `bug` — 0% ([plan](.roadmap/plans/354-lorcana-a-host-clock-that-jumps-far-back-charges-nobody-until-it-catches-up.md))
+- [ ] **#355 Lorcana: the bot never moves to a location when it has to pay with ink drops** `bug` — 0% ([plan](.roadmap/plans/355-lorcana-the-bot-never-moves-to-a-location-when-it-has-to-pay-with-ink-drops.md))
+- [ ] **#357 Lorcana: small leftovers of the v0.8.5 release review** `chore` — 0% ([plan](.roadmap/plans/357-lorcana-small-leftovers-of-the-v0-8-5-release-review.md))
 
 ### [ ] v0.9.0 — 0%
 - [ ] **#251 Bot: quest with Support first when it makes a strength-based removal lethal** `feature` — 0% ([plan](.roadmap/plans/251-bot-quest-with-support-first-when-it-makes-a-strength-based-removal-lethal.md))

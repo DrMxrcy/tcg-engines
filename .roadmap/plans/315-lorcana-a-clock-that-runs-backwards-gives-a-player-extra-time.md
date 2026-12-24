@@ -5,6 +5,7 @@ type: bug
 version: 0.8.5
 status: done
 created: 2026-12-24
+bugsFound: 354
 ---
 
 # 🐛 Plan 315: Lorcana: a clock that runs backwards gives a player extra time

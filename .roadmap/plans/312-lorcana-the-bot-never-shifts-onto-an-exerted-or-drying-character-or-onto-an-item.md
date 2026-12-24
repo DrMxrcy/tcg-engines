@@ -5,7 +5,7 @@ type: bug
 version: 0.8.5
 status: done
 created: 2026-12-24
-bugsFound: 346
+bugsFound: 346, 355
 ---
 
 # 🐛 Plan 312: Lorcana: the bot never shifts onto an exerted or drying character, or onto an item

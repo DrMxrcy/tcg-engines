@@ -28,6 +28,7 @@ created: 2026-12-24
 
 ## 🛠️ Checklist
 - [x] Step 1: Find the printed cards this reaches; if there are none, record that and keep only the guard
+  > evidence: Corrected on 2026-12-24 by the release review: all 3376 cards were checked and 13 for-each effects found. The change alters none of them, so no printed card is affected and the fix is a guard for new cards. The earlier list of 17 cards was a text search and was wrong. (2026-12-24)
   > evidence: rg over the card files: 17 cards combine a for-each with a chosen target, for example Royal Tantrum and Light the Fuse (2026-12-24)
 - [x] Step 2: Write a reproduction test; if the bug does not reproduce, record that with the test and stop
   > evidence: bun test of the item's test files on fivem: 2 fail on the v0.8.4 code (24716f4c5), 5 pass and 0 fail at ink/app e78bcd69e (2026-12-24)
