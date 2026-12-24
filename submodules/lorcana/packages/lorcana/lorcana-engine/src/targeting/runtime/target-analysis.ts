@@ -2140,35 +2140,73 @@ function offersModes(effect: unknown): boolean {
 /**
  * Whether the chosen cards can be shared out so that each fills a part of the effect it is
  * legal for. Each being legal for some part is not enough: two opposing characters must not
- * answer "chosen character of yours, then chosen opposing character".
+ * answer "chosen character of yours, then chosen opposing character". Nor may a required
+ * part that could be filled stay empty while a later one is.
  */
 function fitsCardSlots(
   cardIds: readonly CardInstanceId[],
   slots: NonNullable<TargetAnalysis["cardSlots"]>,
 ): boolean {
-  const assigned: CardInstanceId[][] = slots.map(() => []);
-  const place = (cardId: CardInstanceId, tried: Set<number>): boolean => {
-    for (const [index, slot] of slots.entries()) {
-      if (tried.has(index) || !slot.candidateIds.includes(cardId)) continue;
-      tried.add(index);
-      const taken = assigned[index]!;
-      if (taken.length < slot.maxSelections) {
-        taken.push(cardId);
+  // A card no part lists was allowed by the prompt itself (a later step's own candidates).
+  const cards = cardIds.filter((cardId) =>
+    slots.some((slot) => slot.candidateIds.includes(cardId)),
+  );
+  // One seat per card a part can take, the required ones first within each part.
+  const seats = slots.flatMap((slot, slotIndex) =>
+    Array.from({ length: Math.min(slot.maxSelections, cards.length) }, (_, index) => ({
+      slotIndex,
+      required: index < slot.minSelections,
+    })),
+  );
+  const seatOfCard = new Map<number, number>();
+  const cardOfSeat = new Map<number, number>();
+  const fits = (card: number, seat: number) =>
+    slots[seats[seat]!.slotIndex]!.candidateIds.includes(cards[card]!);
+  const assign = (card: number, seat: number) => {
+    seatOfCard.set(card, seat);
+    cardOfSeat.set(seat, card);
+  };
+  // Both searches move cards that are already seated, and never empty a filled seat.
+  const fillSeat = (seat: number, tried: Set<number>): boolean => {
+    for (const card of cards.keys()) {
+      if (tried.has(card) || !fits(card, seat)) continue;
+      tried.add(card);
+      const current = seatOfCard.get(card);
+      if (current === undefined || fillSeat(current, tried)) {
+        assign(card, seat);
         return true;
       }
-      const moved = taken.findIndex((other) => place(other, tried));
-      if (moved >= 0) {
-        taken[moved] = cardId;
+    }
+    return false;
+  };
+  const placeCard = (card: number, tried: Set<number>): boolean => {
+    for (const seat of seats.keys()) {
+      if (tried.has(seat) || !fits(card, seat)) continue;
+      tried.add(seat);
+      const current = cardOfSeat.get(seat);
+      if (current === undefined || placeCard(current, tried)) {
+        assign(card, seat);
         return true;
       }
     }
     return false;
   };
 
-  // A card no part lists was allowed by the prompt itself (a later step's own candidates).
-  return cardIds
-    .filter((cardId) => slots.some((slot) => slot.candidateIds.includes(cardId)))
-    .every((cardId) => place(cardId, new Set()));
+  for (const [index, seat] of seats.entries()) {
+    if (seat.required) fillSeat(index, new Set());
+  }
+  for (const card of cards.keys()) {
+    if (!seatOfCard.has(card) && !placeCard(card, new Set())) return false;
+  }
+
+  const taken = slots.map(() => 0);
+  for (const seat of seatOfCard.values()) taken[seats[seat]!.slotIndex]! += 1;
+  const lastFilled = taken.findLastIndex((count) => count > 0);
+  return slots.every((slot, index) => {
+    if (index >= lastFilled) return true;
+    const stillFree = slot.candidateIds.filter((cardId) => !cards.includes(cardId)).length;
+    return taken[index]! >= Math.min(slot.minSelections, taken[index]! + stillFree);
+  });
 }
 
 /**
@@ -2177,11 +2215,15 @@ function fitsCardSlots(
  * filled are, so a payment can't be left out ("[A] to [B]", CR 6.1.5.1).
  */
 export function allowPartialSelection(analysis: TargetAnalysis, targets: unknown): TargetAnalysis {
-  const count = isSlottedTargetInput(targets)
-    ? flattenSlottedTargets(targets).length
+  const sent = isSlottedTargetInput(targets)
+    ? flattenSlottedTargets(targets)
     : targets === undefined
-      ? 0
-      : [targets].flat().length;
+      ? []
+      : [targets].flat();
+  // A chosen player fills no card part.
+  const count = sent.filter(
+    (target) => !(analysis.playerCandidates as readonly unknown[]).includes(target),
+  ).length;
   let needed = 0;
   const cardSlots = analysis.cardSlots?.map((slot) => {
     const reached = needed < count;
