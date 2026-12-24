@@ -42,7 +42,7 @@
     "format": "bun x oxfmt --write ./src",
     "lint": "vp lint ./src",
     "test": "bun test src",
-    "check": "bun run format && bun run lint && bun run check-types"
+    "check": "bun run format && bun run lint && bun run check-types && bun run test"
   },
   "dependencies": {
     "@tcg/card-model": "link:../../../../agnostic-simulator/packages/card-model",

@@ -6,6 +6,6 @@ it("engine code emits custom events only through emitLorcanaDomainEvent", () => 
     cwd: join(import.meta.dir, "../.."),
   });
 
-  expect(check.stderr.toString()).toBe("");
+  expect(check.stderr?.toString()).toBe("");
   expect(check.exitCode).toBe(0);
 });

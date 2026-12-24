@@ -115,7 +115,7 @@ describe("Ares - God of War", () => {
     // CR 6.1.13.2: a "once" ability is used up only when it has fully resolved.
     it.each(["in the bag", "at the target prompt"])(
       "can trigger again after a decline %s",
-      (where) => {
+      (where: string) => {
         const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
           play: [aresGodOfWar, megaraSecretKeeper, anotherCharacter],
           hand: [blessedBagpipes, blessedBagpipes],

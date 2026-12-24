@@ -120,7 +120,7 @@ describe("Retro Evolution Device - paying for TURN INTO DINOSAUR", () => {
   it.each([
     { name: "without 1 ink", inkwell: 0, exerted: false },
     { name: "while already exerted", inkwell: 1, exerted: true },
-  ])("cannot be used $name", ({ inkwell, exerted }) => {
+  ])("cannot be used $name", ({ inkwell, exerted }: { inkwell: number; exerted: boolean }) => {
     const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
       play: [{ card: retroEvolutionDevice, exerted }, sacrificialIntern],
       hand: [evolvedChampion],

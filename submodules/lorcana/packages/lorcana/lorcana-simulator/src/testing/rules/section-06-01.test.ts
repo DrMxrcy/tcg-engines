@@ -290,9 +290,19 @@ describe("# 6. ABILITIES, EFFECTS, AND RESOLVING", () => {
 
     it("Genie - Supportive Friend", () => {
       // Example B: Genie - Supportive Friend "Whenever this character quests, you may shuffle this card into your deck to draw 3 cards." This triggered ability is added to the bag when the character quests. When the player resolves the ability from the bag, they can choose the sequential effect of shuffling the card into their deck [A]. If they do, they draw three cards from part [B]. If the player chooses not to do [A] or is unable to do part of [A] for any reason, they don't draw three cards from part [B].
-      LorcanaMultiplayerTestEngine.createWithFixture({
-        play: [genieSupportiveFriend],
-      });
+      for (const resolveOptional of [true, false]) {
+        const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+          play: [genieSupportiveFriend],
+          deck: 5,
+        });
+        expect(testEngine.asPlayerOne().quest(genieSupportiveFriend)).toBeSuccessfulCommand();
+        expect(
+          testEngine.asPlayerOne().resolvePendingByCard(genieSupportiveFriend, { resolveOptional }),
+        ).toBeSuccessfulCommand();
+        expect(testEngine.asPlayerOne().getZonesCardCount()).toMatchObject(
+          resolveOptional ? { play: 0, hand: 3, deck: 3 } : { play: 1, hand: 0, deck: 5 },
+        );
+      }
     });
 
     it("6.1.6. 'other' excludes Mulan from both the banish target and the reward.", () => {
