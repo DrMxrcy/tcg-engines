@@ -94,6 +94,11 @@ describe("a deck search (plan 334)", () => {
       cardCandidateIds: expect.arrayContaining([deckIds[1], deckIds[3]]),
     });
     expect(player.canUndo()).toBe(false);
+
+    // Seen cards can't be put back without the shuffle: the search has begun.
+    expect(player.resolveNextPending({ resolveOptional: false }).success).toBe(false);
+    expect(player.resolveNextPending({ targets: [deckIds[1]!] })).toBeSuccessfulCommand();
+    expect(player.getPendingEffects()).toHaveLength(0);
   });
 
   it("of an action can't be undone once its finds are shown", () => {

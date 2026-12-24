@@ -680,7 +680,7 @@ describe("the whole catalog (plan 333)", () => {
     // "Up to" lets a player choose 0, which is the same as declining.
     const wrong = catalogAbilities().filter(
       ({ text, effect }) =>
-        !/\b(may|can|choose|up to)\b/i.test(text) &&
+        !/\b(may|can(?!'t)|choose|up to)\b/i.test(text) &&
         effectNodes(effect).some((node) => node.type === "optional"),
     );
     expect(wrong.map(({ name }) => name)).toEqual([]);
@@ -692,7 +692,10 @@ describe("the whole catalog (plan 333)", () => {
         /chosen [A-Z]\w+ character/.test(text) &&
         !/\byours?\b/i.test(text.replace(/during your turn|your (next turn|discard|hand)/gi, "")) &&
         effectNodes(effect).some(
-          (node) => node.selector === "chosen" && node.owner === "you" && node.filter !== undefined,
+          (node) =>
+            node.selector === "chosen" &&
+            node.owner === "you" &&
+            (node.filter ?? node.filters) !== undefined,
         ),
     );
     expect(wrong.map(({ name }) => name)).toEqual([]);

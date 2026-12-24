@@ -57,6 +57,15 @@ describe("Hades - Strong Arm", () => {
       }),
     ).toMatchObject({ success: false, errorCode: "INVALID_ACTION_TARGET" });
     expect(testEngine.asPlayerOne().getCardZone(sacrificialAlly)).toBe("play");
+
+    // The same when the engine picks the only character that can pay.
+    const alone = LorcanaMultiplayerTestEngine.createWithFixture({
+      inkwell: hadesStrongArm.cost,
+      play: [hadesStrongArm],
+    });
+    expect(
+      alone.asPlayerOne().activateAbility(hadesStrongArm, { targets: [hadesStrongArm] }),
+    ).toMatchObject({ success: false, errorCode: "INVALID_ACTION_TARGET" });
   });
 
   it("regression: activated ability should be usable when all costs can be paid", () => {

@@ -1220,11 +1220,20 @@ export const activateAbility: LorcanaMoveDefinition<"activateAbility"> = {
     // itself or another card as the cost is gone by then.
     const banishedAsCost = [
       ...(cost.banishSelf ? [cardId] : []),
-      ...(ctx.args.costs?.banishCharacters ?? []),
-      ...(ctx.args.costs?.banishItems ?? []),
+      ...resolveBanishCharacterCostCards(ctx, currentPlayer, ability, cardId as CardInstanceId),
+      ...resolveBanishItemCostCards(ctx, currentPlayer, ability, cardId as CardInstanceId),
     ] as CardInstanceId[];
     if (banishedAsCost.some((paidId) => effectiveTargets?.includes(paidId))) {
       return createFailure("A card banished as the cost can't be chosen", "INVALID_ACTION_TARGET");
+    }
+
+    // Which targets are legal depends on the mode, so it is chosen first (CR 1.7.7).
+    if (
+      (ability.effect?.type === "or" || ability.effect?.type === "choice") &&
+      ctx.args.choiceIndex === undefined &&
+      (effectiveTargets?.length ?? 0) > 0
+    ) {
+      return createFailure("Choose a mode before its targets", "CHOICE_INDEX_REQUIRED");
     }
 
     const targetingValidation = validateAbilityTargeting(

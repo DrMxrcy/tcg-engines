@@ -61,6 +61,8 @@ describe("The Plank", () => {
       [0, [schemingVillain]],
       [1, [doomedHero]],
       [0, [schemingVillain, doomedHero]],
+      // The mode comes first: a target alone does not say which one.
+      [undefined, [schemingVillain]],
     ] as const) {
       const testEngine = board();
       expect(
