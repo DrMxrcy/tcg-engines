@@ -1,0 +1,91 @@
+.roadmap/plans/239-lorcana-the-bot-s-repeated-state-counter-survives-undo-and-could-make-it-concede.md
+  s_4f5aa90852799f::t_379745c9e5417b 27
+  s_4f5aa90852799f::t_6e9d54fc3abb17 31-32
+  s_4f5aa90852799f::t_c560f0c60ad55b 33-34
+  s_4f5aa90852799f::t_c41b24c030a23d 25
+  s_4f5aa90852799f::t_36ac630d1e8fcc 6,35-36
+.roadmap/plans/241-lorcana-deck-list-text-parsing-has-no-quantity-limit-and-a-slow-pattern.md
+  s_4f5aa90852799f::t_acbfc0b76592ed 6,35-36
+  s_4f5aa90852799f::t_772d060c783122 31-32
+  s_4f5aa90852799f::t_dcad6f118cc062 33-34
+  s_4f5aa90852799f::t_76d7845b012f5f 37-39
+.roadmap/plans/233-lorcana-remove-up-to-n-damage-accepts-a-fractional-amount.md
+  s_4f5aa90852799f::t_d5abb5499ff29b 25
+  s_4f5aa90852799f::t_6a3ffa5baa976a 27
+  s_4f5aa90852799f::t_aece7f4f807039 6,35-36
+  s_4f5aa90852799f::t_e749247c89b657 31-34
+.roadmap/plans/237-lorcana-an-expired-window-or-a-forfeit-can-end-a-game-with-no-winner-or-with-a-player-who-already-left.md
+  s_4f5aa90852799f::t_321ff5d762ab7a 25
+  s_197d8f1a8ea386::t_b0ea5c4f53dc08 6,27,31-36
+.roadmap/plans/235-lorcana-cards-discarded-to-pay-for-shift-fire-no-discard-triggers.md
+  s_4f5aa90852799f::t_e989e321fd0150 31-34
+  s_4f5aa90852799f::t_f40e71d10cfd0c 27
+  s_4f5aa90852799f::t_247a2ce366204a 6,35-36
+  s_4f5aa90852799f::t_9252a6701f52e0 25
+ROADMAP.md
+  s_4f5aa90852799f::t_247a2ce366204a 48
+  s_4f5aa90852799f::t_aece7f4f807039 47
+  s_4f5aa90852799f::t_9b1234c10902c5 42,54
+  s_4f5aa90852799f::t_6e9d54fc3abb17 50
+  s_4f5aa90852799f::t_f9ef3612416e90 49
+  s_4f5aa90852799f::t_e989e321fd0150 55
+  s_4f5aa90852799f::t_acbfc0b76592ed 53
+  s_4f5aa90852799f::t_7666fd9eaa2a99 51-52,56
+CHANGELOG.internal.md
+  s_4f5aa90852799f::t_247a2ce366204a 23-24
+  s_4f5aa90852799f::t_acbfc0b76592ed 30
+  s_4f5aa90852799f::t_aece7f4f807039 22
+  s_4f5aa90852799f::t_f9ef3612416e90 25
+  s_4f5aa90852799f::t_9b1234c10902c5 31
+  s_4f5aa90852799f::t_2a958e5a8d2f8e 26-29
+.roadmap/plans/242-lorcana-server-adapter-restoring-a-snapshot-without-cardsmaps-creates-new-random-card-ids.md
+  s_4f5aa90852799f::t_e950d003e8321c 27
+  s_4f5aa90852799f::t_4d8096629cc0b3 31-32
+  s_4f5aa90852799f::t_3869ae06a5e1aa 33-34
+  s_4f5aa90852799f::t_9b1234c10902c5 6,35-36
+  s_4f5aa90852799f::t_d479de30d2ba67 25
+.roadmap/plans/238-lorcana-multiplayer-number-like-player-ids-change-the-turn-order.md
+  s_4f5aa90852799f::t_664515dd707e58 26,28
+  s_4f5aa90852799f::t_efe88caa928bea 32-33
+  s_4f5aa90852799f::t_86e586dbf14f14 34-35
+  s_4f5aa90852799f::t_0087d2b5cc97bb 6,36-41
+.roadmap/plans/234-lorcana-the-server-move-path-accepts-prevstateid-and-ignores-it.md
+  s_4f5aa90852799f::t_d0511e45c16612 6,31-32
+  s_4f5aa90852799f::t_f8a39d48ce4510 33-34
+  s_4f5aa90852799f::t_15892c510f31ca 25
+  s_4f5aa90852799f::t_7ba865a6ee532f 27
+  s_4f5aa90852799f::t_9828944ac3bbbb 35-36
+.roadmap/plans/236-lorcana-the-priority-clock-charges-the-same-overtime-again-on-every-command.md
+  s_4f5aa90852799f::t_87397951348d90 26,28
+  s_4f5aa90852799f::t_8e081e43badf56 34-35
+  s_4f5aa90852799f::t_f9ef3612416e90 6,36-37
+  s_4f5aa90852799f::t_601ffe71013a0f 32-33
+.roadmap/config.json
+  s_4f5aa90852799f::t_28469f5bc625bc 2283
+.roadmap/plans/240-lorcana-the-deck-validator-accepts-unknown-cards-and-negative-quantities.md
+  s_4f5aa90852799f::t_04d67b404895f9 6,25,27,31-40
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "92172ac9ef1367e0e622c03acd508c4577f40021",
+  "prompts": {},
+  "sessions": {
+    "s_197d8f1a8ea386": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "059172d2-321f-48a8-8e64-e5a2d71dec98",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    },
+    "s_4f5aa90852799f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "24834716-0d0c-400a-b31d-08311792286f",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
