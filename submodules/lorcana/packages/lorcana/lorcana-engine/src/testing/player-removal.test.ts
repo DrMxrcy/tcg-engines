@@ -212,10 +212,17 @@ describe("CR 9.2.3: a player who leaves a multiplayer game", () => {
       ...g.getCardInstanceIdsInZone("discard", PLAYER_TWO),
     ];
 
+    const runtime = g.getServerEngine().getRuntime();
+    const shown = new Set<string>();
+    runtime.onGameEvents((events) => {
+      for (const { event } of events) {
+        if (event.kind === "CARD_MOVED" && event.faceDown !== true) shown.add(event.cardId);
+      }
+    });
     expect(g.asPlayerTwo().concede(PLAYER_TWO)).toBeSuccessfulCommand();
     expect(removedPlayers(g)).toEqual([PLAYER_TWO]);
+    expect([...shown].sort()).toEqual([...known].sort());
 
-    const runtime = g.getServerEngine().getRuntime();
     for (const viewer of [
       { role: "player", playerID: PLAYER_ONE },
       { role: "player", playerID: third },
