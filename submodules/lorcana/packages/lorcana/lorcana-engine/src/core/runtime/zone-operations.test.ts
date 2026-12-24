@@ -434,6 +434,22 @@ describe("Zone Operations", () => {
     });
   });
 
+  describe("undo barrier of a shuffle", () => {
+    for (const kind of ["shuffle", "shuffleBottom"] as const) {
+      it(`${kind} blocks undo`, () => {
+        const reasons: string[] = [];
+        create(createTestState(), (draft) => {
+          const ops = createZoneOperations(draft, undefined, {
+            onUndoBarrier: (reason) => reasons.push(reason),
+          });
+          if (kind === "shuffle") ops.shuffle({ zone: "deck", playerId: "p1" });
+          else ops.shuffleBottom({ zone: "deck", playerId: "p1" }, 3);
+        });
+        expect(reasons).toEqual(["random"]);
+      });
+    }
+  });
+
   describe("shuffle", () => {
     it("keeps card positions aligned after a deterministic shuffle", () => {
       const next = create(createTestState(), (draft) => {

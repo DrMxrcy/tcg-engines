@@ -514,6 +514,8 @@ export function createZoneOperations(
       const playerId = zone.playerId;
       const zoneDef = getZoneDef(resolvedZoneId);
       const cards = getZoneCards(resolvedZoneId);
+      // The order a shuffle gave is final: undoing it would allow another try (CR 1.7.6.2).
+      markUndoBarrier?.("random");
 
       if (zoneDef?.ownerScoped && playerId) {
         const ownedCardIndexes: number[] = [];
@@ -554,6 +556,7 @@ export function createZoneOperations(
       const zoneId = resolveZoneId(zone);
       const cards = getZoneCards(zoneId);
       const bottomCards = cards.slice(0, Math.min(count, cards.length));
+      markUndoBarrier?.("random");
 
       shuffleArrayInPlace(bottomCards);
       for (let i = 0; i < bottomCards.length; i++) {
