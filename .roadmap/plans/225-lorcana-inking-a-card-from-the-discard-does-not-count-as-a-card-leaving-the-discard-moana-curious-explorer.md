@@ -5,6 +5,7 @@ type: bug
 version: 0.8.2
 status: done
 created: 2026-12-23
+bugsFound: 255
 ---
 
 # 🐛 Plan 225: Lorcana: inking a card from the discard does not count as a card leaving the discard (Moana - Curious Explorer)

@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "1.0.0",
-  "nextId": 254,
+  "nextId": 259,
   "items": [
     {
       "id": 1,
@@ -2232,6 +2232,47 @@
       "type": "bug",
       "version": "0.8.3",
       "file": "plans/253-lorcana-a-filtered-player-view-still-carries-the-match-seed-and-draw-count.md"
+    },
+    {
+      "id": 254,
+      "slug": "lorcana-8-tests-that-have-failed-since-the-upstream-baseline-a-stale-2-seat-check-and-7-legacy-card-map-tests-that-need",
+      "title": "Lorcana: 8 tests that have failed since the upstream baseline: a stale 2-seat check and 7 legacy-card-map tests that need a repo we do not have",
+      "type": "bug",
+      "version": "0.8.3",
+      "file": "plans/254-lorcana-8-tests-that-have-failed-since-the-upstream-baseline-a-stale-2-seat-check-and-7-legacy-card-map-tests-that-need.md"
+    },
+    {
+      "id": 255,
+      "slug": "lorcana-cards-leaving-the-discard-by-other-effects-do-not-trigger-a-card-leaves-your-discard-magic-broom-the-black",
+      "title": "Lorcana: cards leaving the discard by other effects do not trigger \"a card leaves your discard\" (Magic Broom, The Black Cauldron with Kristoff - Icy Explorer)",
+      "type": "bug",
+      "version": "0.8.3",
+      "file": "plans/255-lorcana-cards-leaving-the-discard-by-other-effects-do-not-trigger-a-card-leaves-your-discard-magic-broom-the-black.md"
+    },
+    {
+      "id": 256,
+      "slug": "lorcana-the-printed-replacement-index-is-cached-by-state-id-and-match-id-so-another-engine-with-the-same-match-id-can",
+      "title": "Lorcana: the printed replacement index is cached by state ID and match ID, so another engine with the same match ID can serve a stale one",
+      "type": "bug",
+      "version": "0.8.3",
+      "file": "plans/256-lorcana-the-printed-replacement-index-is-cached-by-state-id-and-match-id-so-another-engine-with-the-same-match-id-can.md"
+    },
+    {
+      "id": 257,
+      "slug": "lorcana-merlin-s-wand-gives-no-discount-to-one-name-of-a-revealed-two-name-card",
+      "title": "Lorcana: Merlin's Wand gives no discount to one name of a revealed two-name card",
+      "type": "bug",
+      "version": "0.8.3",
+      "file": "plans/257-lorcana-merlin-s-wand-gives-no-discount-to-one-name-of-a-revealed-two-name-card.md"
+    },
+    {
+      "id": 258,
+      "slug": "shared-code-review-the-packages-lorcana-depends-on-and-fix-the-proven-bugs",
+      "title": "Shared code: review the packages Lorcana depends on and fix the proven bugs",
+      "type": "chore",
+      "version": "0.8.3",
+      "file": "plans/258-shared-code-review-the-packages-lorcana-depends-on-and-fix-the-proven-bugs.md",
+      "audience": "internal"
     }
   ],
   "settings": {
@@ -2262,6 +2303,7 @@
     "0.6.0": "Format Coconut has arrived! Every player brings a Coconut that sits outside the game and bends the rules in their favor.\n\n- All 31 Coconuts are ready, each at its newest official wording.\n- A new Coconut game for 3 or 4 players: first to 25 lore wins.\n- Deck checks for the format: one copy of each card, up to 4 of your Coconut's card, and up to 3 inks.\n- You can now concede while the game is still being set up.\n- When a player leaves in the middle of a challenge, the game carries on smoothly for everyone else.\n\nThanks for playing, and have fun going nuts!",
     "0.7.0": "Smoother turns and a smarter computer opponent.\n\n- Cards that let you play another card for free now only accept cards you can really play, so an ability is never wasted on the wrong pick.\n- Flynn Rider, Tiana and Source of the Vine ask the right player straight away, without an extra click.\n- The computer opponent holds on to its Shift cards when it is ready to use them.\n\nThanks for playing!",
     "0.8.0": "Fairer card plays and steadier games for three and four players.\n\n- When a player leaves a three or four player game, cards that were waiting for their answer no longer hold up everyone else.\n- Prince John, Lady Tremaine, Woody and Buzz only accept cards they can really play, so you never lose an ability to the wrong pick.\n- \"Takes no damage from the challenge\" now lasts for that one challenge only.\n- Retro Evolution Device needs a character to banish before you can use it.\n- The computer opponent saves its free-play cards until it has something to play with them.\n\nThanks for playing!",
-    "0.8.1": "A small fix for three and four player games: if a player agrees to discard a card for Flynn Rider and leaves before doing it, Flynn's player now gains the 2 lore.\n\nThanks for playing!"
+    "0.8.1": "A small fix for three and four player games: if a player agrees to discard a card for Flynn Rider and leaves before doing it, Flynn's player now gains the 2 lore.\n\nThanks for playing!",
+    "0.8.2": "A fairness and accuracy update for Lorcana games:\n\n- Once a hidden card has been shown, that move can't be undone.\n- Cards that care about names now recognize characters with two names, such as Woody & Buzz Lightyear.\n- When an opponent stops you from playing a type of card, \"play for free\" abilities respect that and only offer cards you can play.\n- Costs that ask for several cards now need different cards, and a card can't pay for itself.\n- Isabela Madrigal - Golden Child gives the right amount of lore, and putting a card from your discard into your inkwell now counts as it leaving your discard.\n\nThanks for playing!"
   }
 }

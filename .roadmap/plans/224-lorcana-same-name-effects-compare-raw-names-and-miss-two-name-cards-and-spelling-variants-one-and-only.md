@@ -5,6 +5,7 @@ type: bug
 version: 0.8.2
 status: done
 created: 2026-12-23
+bugsFound: 257
 ---
 
 # 🐛 Plan 224: Lorcana: "same name" effects compare raw names and miss two-name cards and spelling variants (One and Only)
