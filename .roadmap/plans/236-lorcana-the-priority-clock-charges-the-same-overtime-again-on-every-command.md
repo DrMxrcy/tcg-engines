@@ -3,7 +3,7 @@ id: 236
 title: Lorcana: the priority clock charges the same overtime again on every command
 type: bug
 version: 0.8.3
-status: planned
+status: done
 created: 2026-12-23
 ---
 
@@ -23,10 +23,15 @@ created: 2026-12-23
 
 ## ✅ Acceptance
 - **Passes when:** the repro steps above no longer reproduce the symptom
+  > accepted: 2026-12-24 10 seconds over the limit costs 10 seconds of reserve however often the clock is settled.
 - **Passes when:** the regression test fails on the old code and passes on the fix
+  > accepted: 2026-12-24 priority-clock-double-charge.test.ts fails on the old engine and passes on 677bb7135.
 - **Fails if:** chess or dynamic clocks change.
 
 ## 🛠️ Checklist
-- [ ] Step 1: Add the saved repro test and see it fail
-- [ ] Step 2: Charge only the time since the last settlement and renew the window when the active player changes.
-- [ ] Step 3: Run the engine, card and adapter suites, types and lint on fivem; no new failures
+- [x] Step 1: Add the saved repro test and see it fail
+  > evidence: Reproduction test seen failing on the old code: priority-clock-double-charge.test.ts fails on the old engine and passes on 677bb7135. (2026-12-24)
+- [x] Step 2: Charge only the time since the last settlement and renew the window when the active player changes.
+  > evidence: openPriorityWindow renews the window; only time since the last settlement is charged. Chess and dynamic clock tests are unchanged and pass. (2026-12-24)
+- [x] Step 3: Run the engine, card and adapter suites, types and lint on fivem; no new failures
+  > evidence: Full run of ink/app b339323fa on fivem 2026-12-24: engine 1902 pass / 0 fail, cards 12051 / 0, server adapter 53 / 0, check-types 0 errors, vp fmt and lint clean. (2026-12-24)
