@@ -18,7 +18,7 @@
  */
 
 import type { Draft } from "mutative";
-import type { MatchState, PlayerId } from "#core";
+import type { CardInstanceId, MatchState, PlayerId } from "#core";
 import type { DrawCardsArgs, ZoneOperationsAPI } from "../../core/runtime/zone-operations";
 import type {
   LorcanaG,
@@ -27,7 +27,8 @@ import type {
   LorcanaStartingInkwellRule,
 } from "../../types";
 import { DEFAULT_LORE_TO_WIN } from "./game-state-check";
-import { recordDiscardExitThisTurn } from "./turn-metrics";
+import { flushTriggeredEventsToBag } from "../../triggered-abilities";
+import { recordCardLeftDiscard } from "./discard-exit";
 
 export { isInkwellZoneKey, isLockedInkwellCardMeta } from "./locked-inkwell";
 
@@ -248,12 +249,7 @@ export function placeStartingInkwell(
   }
 }
 
-type DeckRefillCtx = {
-  G: MatchRulesG & Pick<LorcanaG, "turnMetadata">;
-  framework: {
-    zones: Pick<ZoneOperationsAPI, "getCards" | "moveCards" | "shuffle">;
-  };
-};
+type DeckRefillCtx = Parameters<typeof recordCardLeftDiscard>[0];
 
 /**
  * CR 10.2.5: when a player has run out of cards in their deck, they shuffle the
@@ -288,7 +284,13 @@ export function refillDeckFromDiscard(ctx: DeckRefillCtx, playerId: PlayerId): b
 
   zones.moveCards([...discard], { zone: "deck", playerId });
   zones.shuffle({ zone: "deck", playerId });
-  recordDiscardExitThisTurn(ctx, discard.length);
+  for (const cardId of discard) {
+    recordCardLeftDiscard(ctx, {
+      cardId: cardId as CardInstanceId,
+      ownerId: playerId,
+      toZone: "deck",
+    });
+  }
   return true;
 }
 
@@ -347,7 +349,12 @@ export function refillEmptyDecksAfterMove(
     return;
   }
 
+  let refilled = false;
   for (const playerId of state.playerIds) {
-    refillDeckFromDiscard(ctx, playerId);
+    refilled = refillDeckFromDiscard(ctx, playerId) || refilled;
+  }
+  // The move already put its own triggered abilities in the bag; add the refill's.
+  if (refilled) {
+    flushTriggeredEventsToBag(ctx);
   }
 }

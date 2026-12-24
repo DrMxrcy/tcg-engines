@@ -5,7 +5,8 @@ import { moveCardOutOfPlayWithStack } from "../../state/shift-stack";
 import type { ActionResolutionInput, PlayCardExecutionContext } from "./types";
 import { resolveTargetPlayerIds } from "./player-target-resolver";
 import { resolveEffectTargets } from "../../../targeting/runtime";
-import { isDiscardZoneKey, recordDiscardExitThisTurn } from "../../state/turn-metrics";
+import { isDiscardZoneKey } from "../../state/turn-metrics";
+import { recordCardLeftDiscard } from "../../state/discard-exit";
 import { isCardInPlayZone } from "../../../operations/zones";
 import { markLastEffectPerformed } from "./event-snapshot-utils";
 
@@ -78,7 +79,11 @@ export function resolveShuffleIntoDeckEffect(
 
     moveCardIntoDeck(ctx, targetId, deckPlayerId);
     if (isDiscardZoneKey(sourceZoneKey)) {
-      recordDiscardExitThisTurn(ctx);
+      recordCardLeftDiscard(ctx, {
+        cardId: targetId,
+        ownerId: ownerId ?? cardPlayed.playerId,
+        toZone: "deck",
+      });
     }
     shuffledPlayerIds.add(deckPlayerId);
   }

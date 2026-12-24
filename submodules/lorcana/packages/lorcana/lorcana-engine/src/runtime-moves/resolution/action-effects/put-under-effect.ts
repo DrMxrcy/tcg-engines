@@ -7,7 +7,8 @@ import { resolveEffectTargets } from "../../../targeting/runtime";
 import { markLastEffectPerformed } from "./event-snapshot-utils";
 import { emitTriggeredLorcanaEvent } from "../../effects/triggered-abilities";
 import { releaseDelayedTriggersBoundTo } from "../../state/shift-stack";
-import { recordCardPutUnderThisTurn, recordDiscardExitThisTurn } from "../../state/turn-metrics";
+import { recordCardPutUnderThisTurn } from "../../state/turn-metrics";
+import { recordCardLeftDiscard } from "../../state/discard-exit";
 import { getEffectTargetSelectionInput } from "./selection-state";
 
 export function isPutUnderEffect(effect: unknown): effect is PutUnderEffect {
@@ -256,7 +257,7 @@ export function resolvePutUnderEffect(
       );
       if (moved) {
         movedCardId = selectedCardId;
-        recordDiscardExitThisTurn(ctx);
+        recordCardLeftDiscard(ctx, { cardId: selectedCardId, ownerId, toZone: "limbo" });
       }
     }
   } else if (effect.source === "trigger-subject") {
@@ -274,7 +275,11 @@ export function resolvePutUnderEffect(
       moveDiscardCardUnderTarget(ctx, subjectCardId, subjectOwnerId, targetId, effect.faceup)
     ) {
       movedCardId = subjectCardId;
-      recordDiscardExitThisTurn(ctx);
+      recordCardLeftDiscard(ctx, {
+        cardId: subjectCardId,
+        ownerId: subjectOwnerId,
+        toZone: "limbo",
+      });
     }
   }
 

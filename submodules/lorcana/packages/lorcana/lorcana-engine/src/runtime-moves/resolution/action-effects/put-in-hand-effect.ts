@@ -1,8 +1,9 @@
-import type { CardInstanceId } from "#core";
+import type { CardInstanceId, PlayerId } from "#core";
 import type { CardPlayedPayload } from "../../../types";
 import { resolveTargetPlayerIds } from "./player-target-resolver";
 import type { ActionResolutionInput, PlayCardExecutionContext } from "./types";
-import { isDiscardZoneKey, recordDiscardExitThisTurn } from "../../state/turn-metrics";
+import { isDiscardZoneKey } from "../../state/turn-metrics";
+import { recordCardLeftDiscard } from "../../state/discard-exit";
 
 export interface PutInHandEffectLike {
   type: "put-in-hand";
@@ -100,7 +101,12 @@ export function resolvePutInHandEffect(
     });
   }
   if (isDiscardZoneKey(sourceZoneKey)) {
-    recordDiscardExitThisTurn(ctx);
+    const ownerId = ctx.framework.zones.getCardOwner(chosenCardId) as PlayerId | undefined;
+    recordCardLeftDiscard(ctx, {
+      cardId: chosenCardId,
+      ownerId: ownerId ?? cardPlayed.playerId,
+      toZone: "hand",
+    });
   }
 
   if (resolutionInput.eventSnapshot) {

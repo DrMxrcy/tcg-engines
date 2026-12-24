@@ -672,7 +672,11 @@ export function continuePendingTurnTransition(ctx: PassTurnExecutionContext): vo
         // A player who already left mid-turn (concede, forfeit) has no deck to check.
         if (!isPlayerRemovedFromGame(ctx.G, transitionState.previousPlayer)) {
           if (reshufflesDiscardOnEmptyDeck(ctx.G)) {
-            refillDeckFromDiscard(ctx, transitionState.previousPlayer);
+            if (refillDeckFromDiscard(ctx, transitionState.previousPlayer)) {
+              // Abilities that saw cards leave the discard resolve before the turn moves on.
+              finalizeResolutionBoundary(ctx, { playerId: transitionState.previousPlayer });
+              if (hasPendingBagItems(ctx)) return;
+            }
           } else if (checkDeckEmptyForPlayer(ctx, transitionState.previousPlayer)) {
             const losingPlayer = transitionState.previousPlayer;
             const remainingPlayers = getPlayersRemainingAfter(ctx.G, losingPlayer);
