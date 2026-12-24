@@ -19,3 +19,14 @@ it("does not interpret malformed array lengths as a valid replay transition", ()
     applyReplayPatch({ hand: ["a"] }, [{ op: "replace", path: "/hand/length", value: 10 }]),
   ).toThrow("Invalid replay array path");
 });
+
+it("a patch from a replay file can't write to an object's prototype", () => {
+  for (const path of [
+    "/__proto__/polluted",
+    "/a/__proto__/polluted",
+    "/constructor/prototype/polluted",
+  ]) {
+    expect(() => applyReplayPatch({ a: {} }, [{ op: "add", path, value: true }])).toThrow();
+  }
+  expect(({} as { polluted?: boolean }).polluted).toBeUndefined();
+});
