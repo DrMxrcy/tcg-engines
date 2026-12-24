@@ -1,0 +1,57 @@
+.roadmap/plans/244-lorcana-can-t-ready-at-the-start-of-their-next-turn-ends-too-early-on-your-own-character-king-of-hearts-and-three-more.md
+  s_4f5aa90852799f::t_28357ce0d3a59c 27
+  s_4f5aa90852799f::t_b87885a71fe296 25
+  s_4f5aa90852799f::t_9267a50fb0b442 6,33-36
+  s_4f5aa90852799f::t_97a66e94e9ad81 31-32
+  s_4f5aa90852799f::t_506344530f8ca5 37-40
+.roadmap/plans/245-lorcana-the-printings-of-winnie-the-pooh-hunny-wizard-have-different-traits.md
+  s_4f5aa90852799f::t_c5059f9ce1c5d5 31-34
+  s_4f5aa90852799f::t_6cffc9293334ba 25
+  s_4f5aa90852799f::t_c50877acab0d18 37-40
+  s_4f5aa90852799f::t_5383bea518e78c 6,27,35-36
+.roadmap/plans/243-lorcana-sir-pellinore-gives-support-to-himself-and-elisa-maza-may-count-herself.md
+  s_4f5aa90852799f::t_c4571c535df840 33-34
+  s_4f5aa90852799f::t_5fd1471b9e6e5e 25
+  s_4f5aa90852799f::t_77bd7bee8a70c4 27
+  s_4f5aa90852799f::t_a19bc9f5c4d3b8 6,31-32,35-36
+CHANGELOG.internal.md
+  s_4f5aa90852799f::t_9267a50fb0b442 33
+  s_4f5aa90852799f::t_6f6ca51b129d84 32
+  s_4f5aa90852799f::t_4567351c89de85 35
+  s_4f5aa90852799f::t_0d3b2ade57c093 34,36-37
+.roadmap/plans/246-lorcana-the-live-server-keeps-every-past-state-in-statehistory-which-nothing-reads.md
+  s_4f5aa90852799f::t_5f1b892260ccaa 31-32
+  s_4f5aa90852799f::t_8bc6c912c04ccf 6,33-36
+  s_4f5aa90852799f::t_9c9cf7748cc87a 25,27
+.roadmap/plans/247-lorcana-bot-planning-rebuilds-deck-profiles-on-the-fast-path-and-lists-every-combination-before-cutting.md
+  s_4f5aa90852799f::t_b8e0a0c8a285e2 25
+  s_4f5aa90852799f::t_62d584fe51a616 33-34
+  s_4f5aa90852799f::t_4899218d4f617e 27,31-32
+  s_4f5aa90852799f::t_ace279d906af4d 6,35-40
+ROADMAP.md
+  s_4f5aa90852799f::t_8bc6c912c04ccf 60
+  s_4f5aa90852799f::t_9267a50fb0b442 58
+  s_4f5aa90852799f::t_e1a97ff31e3fd2 42,57,59,61-62
+.roadmap/plans/248-lorcana-sing-together-is-offered-while-its-player-can-t-play-actions.md
+  s_4f5aa90852799f::t_d3fb77676bb575 25
+  s_4f5aa90852799f::t_570b91a68b3497 6,27,31-32
+  s_4f5aa90852799f::t_8a1879676ca332 33-36
+.roadmap/config.json
+  s_4f5aa90852799f::t_1112d65e894225 2283
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4f649aa720564ec21004444da195e0c72fbd4af4",
+  "prompts": {},
+  "sessions": {
+    "s_4f5aa90852799f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "24834716-0d0c-400a-b31d-08311792286f",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
