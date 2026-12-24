@@ -7,7 +7,7 @@ import type {
   TemporaryRestrictionPayload,
   TemporaryPlayerRestrictionsState,
 } from "../../types";
-import type { TemporaryKeywordGrant } from "../../types/runtime-state";
+import type { LaterTemporaryEffect, TemporaryKeywordGrant } from "../../types/runtime-state";
 
 import {
   isEffectExpired,
@@ -287,6 +287,163 @@ function normalizeTemporaryKey(raw: unknown): string | undefined {
   return normalized.length > 0 ? normalized : undefined;
 }
 
+/** The maps of one kind of temporary effect: per key the window that ends first. */
+interface TemporaryWindowMaps<Payload> {
+  ends: Record<string, number>;
+  starts: Record<string, number>;
+  payloads?: Record<string, Payload>;
+}
+
+function normalizeLaterEffects(raw: unknown): LaterTemporaryEffect[] {
+  if (!Array.isArray(raw)) {
+    return [];
+  }
+  return (raw as (LaterTemporaryEffect | undefined)[]).filter(
+    (effect): effect is LaterTemporaryEffect =>
+      typeof effect?.key === "string" &&
+      Number.isFinite(effect.startsAtTurn) &&
+      Number.isFinite(effect.expiresAtTurn),
+  );
+}
+
+/**
+ * Adds one window (CR 6.1.13: each effect ends with its own duration). The maps hold
+ * the window of a key that ends first; the windows after it are returned as later
+ * effects and take its place once it has ended (see {@link promoteLaterEffects}).
+ * Where two windows overlap, `mergePayloads` picks the payload.
+ */
+function addTemporaryWindow<Payload>(
+  maps: TemporaryWindowMaps<Payload>,
+  later: readonly LaterTemporaryEffect[],
+  kind: LaterTemporaryEffect["kind"],
+  key: string,
+  added: { startsAtTurn: number; expiresAtTurn: number; payload?: Payload },
+  mergePayloads: (added: Payload | undefined, existing: Payload | undefined) => Payload | undefined,
+): LaterTemporaryEffect[] {
+  type Window = typeof added;
+  const isSameEffect = (effect: LaterTemporaryEffect) => effect.kind === kind && effect.key === key;
+  const existing = later.filter(isSameEffect) as Window[];
+  const firstEnd = maps.ends[key];
+  if (firstEnd !== undefined) {
+    existing.push({
+      startsAtTurn: maps.starts[key] ?? 1,
+      expiresAtTurn: firstEnd,
+      payload: maps.payloads?.[key],
+    });
+  }
+
+  const covers = (window: Window, turn: number) =>
+    window.startsAtTurn <= turn && turn <= window.expiresAtTurn;
+  // Every turn where the active windows change: a start, or the turn after an end.
+  const turns = [...existing, added].flatMap((window) => [
+    window.startsAtTurn,
+    window.expiresAtTurn + 1,
+  ]);
+  const changes = [...new Set(turns)].sort((left, right) => left - right);
+  const windows: Window[] = [];
+  for (const [index, startsAtTurn] of changes.slice(0, -1).entries()) {
+    const current = existing.find((window) => covers(window, startsAtTurn));
+    const isAdded = covers(added, startsAtTurn);
+    if (!current && !isAdded) {
+      continue;
+    }
+    const payload = !isAdded
+      ? current?.payload
+      : current
+        ? mergePayloads(added.payload, current.payload)
+        : added.payload;
+    const expiresAtTurn = changes[index + 1]! - 1;
+    const previous = windows.at(-1);
+    if (
+      previous?.expiresAtTurn === startsAtTurn - 1 &&
+      JSON.stringify(previous.payload) === JSON.stringify(payload)
+    ) {
+      previous.expiresAtTurn = expiresAtTurn;
+    } else {
+      windows.push({ startsAtTurn, expiresAtTurn, payload });
+    }
+  }
+
+  const [first, ...rest] = windows;
+  setFirstWindow(maps, key, first!);
+  return [
+    ...later.filter((effect) => !isSameEffect(effect)),
+    ...rest.map(({ payload, ...window }) => ({
+      kind,
+      key,
+      ...window,
+      ...(payload ? { payload: payload as unknown as LaterTemporaryEffect["payload"] } : {}),
+    })),
+  ];
+}
+
+function setFirstWindow<Payload>(
+  maps: TemporaryWindowMaps<Payload>,
+  key: string,
+  window: { startsAtTurn: number; expiresAtTurn: number; payload?: Payload },
+): void {
+  maps.ends[key] = window.expiresAtTurn;
+  maps.starts[key] = window.startsAtTurn;
+  if (window.payload && maps.payloads) {
+    maps.payloads[key] = window.payload;
+  } else {
+    delete maps.payloads?.[key];
+  }
+}
+
+/**
+ * Puts the next window of a key into the maps when the one before it has ended, and
+ * drops the later windows that have ended. Returns the effects that are still later.
+ */
+function promoteLaterEffects(
+  mapsByKind: Partial<Record<LaterTemporaryEffect["kind"], TemporaryWindowMaps<any>>>,
+  later: readonly LaterTemporaryEffect[],
+  currentTurn: number,
+): LaterTemporaryEffect[] {
+  return later
+    .filter((effect) => !isEffectExpired(effect, currentTurn))
+    .sort((left, right) => left.startsAtTurn - right.startsAtTurn)
+    .filter((effect) => {
+      const maps = mapsByKind[effect.kind];
+      if (!maps || effect.key in maps.ends) {
+        return true;
+      }
+      setFirstWindow(maps, effect.key, effect);
+      return false;
+    });
+}
+
+function usePayloadOfLatest<Payload>(
+  added: Payload | undefined,
+  existing: Payload | undefined,
+): Payload | undefined {
+  return added ?? existing;
+}
+
+/** Copies of a triggered ability granted by several cards each trigger. */
+function mergeAbilityPayloads(
+  added: TemporaryGrantedAbilityPayload | undefined,
+  existing: TemporaryGrantedAbilityPayload | undefined,
+): TemporaryGrantedAbilityPayload | undefined {
+  if (!added || !existing) {
+    return added ?? existing;
+  }
+  const [addedIds, existingIds] = [added.instanceSourceIds, existing.instanceSourceIds];
+  return Array.isArray(addedIds) && Array.isArray(existingIds)
+    ? { ...added, instanceSourceIds: [...new Set([...existingIds, ...addedIds])] }
+    : added;
+}
+
+/** A restriction with a condition does not weaken one that always applies. */
+function mergeRestrictionPayloads(
+  added: TemporaryRestrictionPayload | undefined,
+  existing: TemporaryRestrictionPayload | undefined,
+): TemporaryRestrictionPayload | undefined {
+  const isConditional = (payload: TemporaryRestrictionPayload | undefined) =>
+    !!payload?.activeWhileSourceInPlay || !!payload?.condition;
+  return isConditional(added) && !isConditional(existing) ? existing : (added ?? existing);
+}
+
 export function resolveTemporaryEffectWindow(
   currentTurn: number,
   duration: unknown,
@@ -396,22 +553,21 @@ export function addTemporaryLostKeyword(
 
   const lostKeywordMap = normalizeEffectMap(meta.temporaryLostKeywords);
   const lostKeywordStarts = normalizeEffectMap(meta.temporaryLostKeywordStarts);
-  const currentExpiry = lostKeywordMap[normalizedKeyword] ?? 0;
-  if (normalizedExpiresAtTurn > currentExpiry) {
-    lostKeywordMap[normalizedKeyword] = normalizedExpiresAtTurn;
-    lostKeywordStarts[normalizedKeyword] = normalizedStartsAtTurn;
-  } else if (normalizedExpiresAtTurn === currentExpiry) {
-    lostKeywordStarts[normalizedKeyword] = Math.min(
-      lostKeywordStarts[normalizedKeyword] ?? normalizedStartsAtTurn,
-      normalizedStartsAtTurn,
-    );
-  }
+  const later = addTemporaryWindow(
+    { ends: lostKeywordMap, starts: lostKeywordStarts },
+    normalizeLaterEffects(meta.laterTemporaryEffects),
+    "lost-keyword",
+    normalizedKeyword,
+    { startsAtTurn: normalizedStartsAtTurn, expiresAtTurn: normalizedExpiresAtTurn },
+    usePayloadOfLatest,
+  );
 
   return {
     ...meta,
     temporaryLostKeywords: Object.keys(lostKeywordMap).length > 0 ? lostKeywordMap : undefined,
     temporaryLostKeywordStarts:
       Object.keys(lostKeywordStarts).length > 0 ? lostKeywordStarts : undefined,
+    laterTemporaryEffects: later.length > 0 ? later : undefined,
   };
 }
 
@@ -462,16 +618,14 @@ export function addTemporaryClassification(
 
   const classificationMap = normalizeEffectMap(meta.temporaryClassifications);
   const classificationStarts = normalizeEffectMap(meta.temporaryClassificationStarts);
-  const currentExpiry = classificationMap[normalizedClassification] ?? 0;
-  if (normalizedExpiresAtTurn > currentExpiry) {
-    classificationMap[normalizedClassification] = normalizedExpiresAtTurn;
-    classificationStarts[normalizedClassification] = normalizedStartsAtTurn;
-  } else if (normalizedExpiresAtTurn === currentExpiry) {
-    classificationStarts[normalizedClassification] = Math.min(
-      classificationStarts[normalizedClassification] ?? normalizedStartsAtTurn,
-      normalizedStartsAtTurn,
-    );
-  }
+  const later = addTemporaryWindow(
+    { ends: classificationMap, starts: classificationStarts },
+    normalizeLaterEffects(meta.laterTemporaryEffects),
+    "classification",
+    normalizedClassification,
+    { startsAtTurn: normalizedStartsAtTurn, expiresAtTurn: normalizedExpiresAtTurn },
+    usePayloadOfLatest,
+  );
 
   return {
     ...meta,
@@ -479,6 +633,7 @@ export function addTemporaryClassification(
       Object.keys(classificationMap).length > 0 ? classificationMap : undefined,
     temporaryClassificationStarts:
       Object.keys(classificationStarts).length > 0 ? classificationStarts : undefined,
+    laterTemporaryEffects: later.length > 0 ? later : undefined,
   };
 }
 
@@ -587,26 +742,25 @@ export function addTemporaryAbility(
   const abilityMap = normalizeEffectMap(meta.temporaryAbilities);
   const abilityStarts = normalizeEffectMap(meta.temporaryAbilityStarts);
   const abilityPayloads = normalizePayloadMap(meta.temporaryAbilityPayloads);
-  const currentExpiry = abilityMap[normalizedAbility] ?? 0;
-  if (normalizedExpiresAtTurn > currentExpiry) {
-    abilityMap[normalizedAbility] = normalizedExpiresAtTurn;
-    abilityStarts[normalizedAbility] = normalizedStartsAtTurn;
-  } else if (normalizedExpiresAtTurn === currentExpiry) {
-    abilityStarts[normalizedAbility] = Math.min(
-      abilityStarts[normalizedAbility] ?? normalizedStartsAtTurn,
-      normalizedStartsAtTurn,
-    );
-  }
-
-  if (payload && typeof payload.type === "string" && payload.type.trim().length > 0) {
-    abilityPayloads[normalizedAbility] = payload;
-  }
+  const later = addTemporaryWindow(
+    { ends: abilityMap, starts: abilityStarts, payloads: abilityPayloads },
+    normalizeLaterEffects(meta.laterTemporaryEffects),
+    "ability",
+    normalizedAbility,
+    {
+      startsAtTurn: normalizedStartsAtTurn,
+      expiresAtTurn: normalizedExpiresAtTurn,
+      payload: payload?.type?.trim() ? payload : undefined,
+    },
+    mergeAbilityPayloads,
+  );
 
   return {
     ...meta,
     temporaryAbilities: abilityMap,
     temporaryAbilityStarts: Object.keys(abilityStarts).length > 0 ? abilityStarts : undefined,
     temporaryAbilityPayloads: Object.keys(abilityPayloads).length > 0 ? abilityPayloads : undefined,
+    laterTemporaryEffects: later.length > 0 ? later : undefined,
   };
 }
 
@@ -676,20 +830,18 @@ export function addTemporaryRestriction(
   const restrictionMap = normalizeEffectMap(meta.temporaryRestrictions);
   const restrictionStarts = normalizeEffectMap(meta.temporaryRestrictionStarts);
   const restrictionPayloads = normalizeRestrictionPayloadMap(meta.temporaryRestrictionPayloads);
-  const currentExpiry = restrictionMap[normalizedRestriction] ?? 0;
-  if (normalizedExpiresAtTurn > currentExpiry) {
-    restrictionMap[normalizedRestriction] = normalizedExpiresAtTurn;
-    restrictionStarts[normalizedRestriction] = normalizedStartsAtTurn;
-  } else if (normalizedExpiresAtTurn === currentExpiry) {
-    restrictionStarts[normalizedRestriction] = Math.min(
-      restrictionStarts[normalizedRestriction] ?? normalizedStartsAtTurn,
-      normalizedStartsAtTurn,
-    );
-  }
-
-  if (payload && typeof payload.type === "string" && payload.type.trim().length > 0) {
-    restrictionPayloads[normalizedRestriction] = payload;
-  }
+  const later = addTemporaryWindow(
+    { ends: restrictionMap, starts: restrictionStarts, payloads: restrictionPayloads },
+    normalizeLaterEffects(meta.laterTemporaryEffects),
+    "restriction",
+    normalizedRestriction,
+    {
+      startsAtTurn: normalizedStartsAtTurn,
+      expiresAtTurn: normalizedExpiresAtTurn,
+      payload: payload?.type?.trim() ? payload : undefined,
+    },
+    mergeRestrictionPayloads,
+  );
 
   return {
     ...meta,
@@ -698,6 +850,7 @@ export function addTemporaryRestriction(
       Object.keys(restrictionStarts).length > 0 ? restrictionStarts : undefined,
     temporaryRestrictionPayloads:
       Object.keys(restrictionPayloads).length > 0 ? restrictionPayloads : undefined,
+    laterTemporaryEffects: later.length > 0 ? later : undefined,
   };
 }
 
@@ -768,6 +921,8 @@ export function pruneExpiredTemporaryEffects(
   const temporaryKeywords = normalizeEffectMap(meta.temporaryKeywords);
   const temporaryKeywordStarts = normalizeEffectMap(meta.temporaryKeywordStarts);
   const temporaryKeywordPayloads = normalizeKeywordPayloadMap(meta.temporaryKeywordPayloads);
+  const temporaryLostKeywords = normalizeEffectMap(meta.temporaryLostKeywords);
+  const temporaryLostKeywordStarts = normalizeEffectMap(meta.temporaryLostKeywordStarts);
   const temporaryClassifications = normalizeEffectMap(meta.temporaryClassifications);
   const temporaryClassificationStarts = normalizeEffectMap(meta.temporaryClassificationStarts);
   const temporaryAbilities = normalizeEffectMap(meta.temporaryAbilities);
@@ -830,6 +985,19 @@ export function pruneExpiredTemporaryEffects(
     }
   }
 
+  for (const [keyword, expiryTurn] of Object.entries(temporaryLostKeywords)) {
+    if (isEffectExpired({ expiresAtTurn: expiryTurn }, currentTurn)) {
+      delete temporaryLostKeywords[keyword];
+      changed = true;
+    }
+  }
+  for (const keyword of Object.keys(temporaryLostKeywordStarts)) {
+    if (!(keyword in temporaryLostKeywords)) {
+      delete temporaryLostKeywordStarts[keyword];
+      changed = true;
+    }
+  }
+
   for (const [classification, expiryTurn] of Object.entries(temporaryClassifications)) {
     if (isEffectExpired({ expiresAtTurn: expiryTurn }, currentTurn)) {
       delete temporaryClassifications[classification];
@@ -881,6 +1049,29 @@ export function pruneExpiredTemporaryEffects(
     }
   }
 
+  const laterEffects = normalizeLaterEffects(meta.laterTemporaryEffects);
+  const stillLater = promoteLaterEffects(
+    {
+      "lost-keyword": { ends: temporaryLostKeywords, starts: temporaryLostKeywordStarts },
+      classification: { ends: temporaryClassifications, starts: temporaryClassificationStarts },
+      ability: {
+        ends: temporaryAbilities,
+        starts: temporaryAbilityStarts,
+        payloads: temporaryAbilityPayloads,
+      },
+      restriction: {
+        ends: temporaryRestrictions,
+        starts: temporaryRestrictionStarts,
+        payloads: temporaryRestrictionPayloads,
+      },
+    },
+    laterEffects,
+    currentTurn,
+  );
+  if (stillLater.length !== laterEffects.length) {
+    changed = true;
+  }
+
   if (!changed) {
     return meta;
   }
@@ -896,6 +1087,10 @@ export function pruneExpiredTemporaryEffects(
       Object.keys(temporaryKeywordPayloads).length > 0 ? temporaryKeywordPayloads : undefined,
     temporaryKeywordGrants:
       Object.keys(temporaryKeywordGrants).length > 0 ? temporaryKeywordGrants : undefined,
+    temporaryLostKeywords:
+      Object.keys(temporaryLostKeywords).length > 0 ? temporaryLostKeywords : undefined,
+    temporaryLostKeywordStarts:
+      Object.keys(temporaryLostKeywordStarts).length > 0 ? temporaryLostKeywordStarts : undefined,
     temporaryClassifications:
       Object.keys(temporaryClassifications).length > 0 ? temporaryClassifications : undefined,
     temporaryClassificationStarts:
@@ -915,6 +1110,7 @@ export function pruneExpiredTemporaryEffects(
       Object.keys(temporaryRestrictionPayloads).length > 0
         ? temporaryRestrictionPayloads
         : undefined,
+    laterTemporaryEffects: stillLater.length > 0 ? stillLater : undefined,
   };
 }
 
@@ -1028,29 +1224,31 @@ export function addTemporaryPlayerRestriction(
   const nextStartsByPlayer = { ...state.startsByPlayer };
   const nextPayloadsByPlayer = { ...state.payloadsByPlayer };
   const { restrictions, starts, payloads } = getPlayerRestrictionMaps(state, playerId);
-  const currentExpiry = restrictions[normalizedRestriction] ?? 0;
-
-  if (normalizedExpiresAtTurn > currentExpiry) {
-    restrictions[normalizedRestriction] = normalizedExpiresAtTurn;
-    starts[normalizedRestriction] = normalizedStartsAtTurn;
-  } else if (normalizedExpiresAtTurn === currentExpiry) {
-    starts[normalizedRestriction] = Math.min(
-      starts[normalizedRestriction] ?? normalizedStartsAtTurn,
-      normalizedStartsAtTurn,
-    );
-  }
+  const later = addTemporaryWindow(
+    { ends: restrictions, starts, payloads },
+    normalizeLaterEffects(state.laterByPlayer?.[playerId]),
+    "player-restriction",
+    normalizedRestriction,
+    {
+      startsAtTurn: normalizedStartsAtTurn,
+      expiresAtTurn: normalizedExpiresAtTurn,
+      payload: payload?.type?.trim() ? payload : undefined,
+    },
+    usePayloadOfLatest,
+  );
 
   nextRestrictionsByPlayer[playerId] = restrictions;
   nextStartsByPlayer[playerId] = starts;
-  if (payload && typeof payload.type === "string" && payload.type.trim().length > 0) {
-    payloads[normalizedRestriction] = payload;
-  }
   nextPayloadsByPlayer[playerId] = payloads;
+  const { [playerId]: _replaced, ...otherLater } = state.laterByPlayer ?? {};
+  const nextLaterByPlayer: TemporaryPlayerRestrictionsState["laterByPlayer"] =
+    later.length > 0 ? { ...otherLater, [playerId]: later } : otherLater;
 
   return {
     restrictionsByPlayer: nextRestrictionsByPlayer,
     startsByPlayer: nextStartsByPlayer,
     payloadsByPlayer: nextPayloadsByPlayer,
+    ...(Object.keys(nextLaterByPlayer).length > 0 ? { laterByPlayer: nextLaterByPlayer } : {}),
   };
 }
 
@@ -1086,11 +1284,13 @@ export function pruneExpiredTemporaryPlayerRestrictions(
   const restrictionsByPlayer: Record<PlayerId, Record<string, number>> = {};
   const startsByPlayer: Record<PlayerId, Record<string, number>> = {};
   const payloadsByPlayer: Record<PlayerId, Record<string, TemporaryPlayerRestrictionPayload>> = {};
+  const laterByPlayer: Record<PlayerId, LaterTemporaryEffect[]> = {};
 
   for (const playerId of new Set<PlayerId>([
     ...(Object.keys(state.restrictionsByPlayer) as PlayerId[]),
     ...(Object.keys(state.startsByPlayer) as PlayerId[]),
     ...(Object.keys(state.payloadsByPlayer ?? {}) as PlayerId[]),
+    ...(Object.keys(state.laterByPlayer ?? {}) as PlayerId[]),
   ])) {
     const { restrictions, starts, payloads } = getPlayerRestrictionMaps(state, playerId);
 
@@ -1110,6 +1310,14 @@ export function pruneExpiredTemporaryPlayerRestrictions(
         delete payloads[restriction];
       }
     }
+    const later = promoteLaterEffects(
+      { "player-restriction": { ends: restrictions, starts, payloads } },
+      normalizeLaterEffects(state.laterByPlayer?.[playerId]),
+      currentTurn,
+    );
+    if (later.length > 0) {
+      laterByPlayer[playerId] = later;
+    }
 
     if (Object.keys(restrictions).length > 0) {
       restrictionsByPlayer[playerId] = restrictions;
@@ -1126,5 +1334,6 @@ export function pruneExpiredTemporaryPlayerRestrictions(
     restrictionsByPlayer,
     startsByPlayer,
     payloadsByPlayer,
+    ...(Object.keys(laterByPlayer).length > 0 ? { laterByPlayer } : {}),
   };
 }

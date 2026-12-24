@@ -3,7 +3,7 @@ import type { RestrictionEffect } from "@tcg/lorcana-types";
 import { normalizeLorcanaTarget } from "@tcg/lorcana-types/targeting";
 import type { CardPlayedPayload } from "../../../types";
 import { createLorcanaLogProjection } from "../../../types";
-import type { LorcanaCardMeta } from "../../../types";
+import type { LorcanaCardMeta, LorcanaG } from "../../../types";
 import {
   addTemporaryPlayerRestriction,
   addTemporaryRestriction,
@@ -53,7 +53,7 @@ export function resolveRestrictionEffect(
       return;
     }
 
-    let nextState = ctx.G.temporaryPlayerRestrictions;
+    let nextState: LorcanaG["temporaryPlayerRestrictions"] = ctx.G.temporaryPlayerRestrictions;
     for (const playerId of targetPlayerIds) {
       const { startsAtTurn, expiresAtTurn } = resolveTemporaryEffectWindow(
         currentTurn,
@@ -83,7 +83,7 @@ export function resolveRestrictionEffect(
         },
       );
     }
-    ctx.G.temporaryPlayerRestrictions = nextState;
+    ctx.G.temporaryPlayerRestrictions = nextState as typeof ctx.G.temporaryPlayerRestrictions;
     // Static abilities and `hasStaticPlayerRestriction` checks key off the registry,
     // which is cached by `staticEffectsVersion`. Bump it so the new player restrictions
     // become visible immediately within the same move.

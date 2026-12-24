@@ -521,22 +521,24 @@ export function advanceTurnToNextPlayer(ctx: PassTurnExecutionContext): AdvanceT
   ctx.framework.status.setPhase("beginning");
   ctx.framework.priority.openWindow(nextPlayer);
 
-  const readyChoicePending = readyCardsForPlayer(ctx, nextPlayer, turnNumber);
-  cleanupExpiredEffects(ctx, turnNumber);
-  cleanupDanglingTargetEffects(ctx);
+  // Before the ready step: effects of an earlier turn may hand over to a later window.
   pruneExpiredTemporaryCardMeta(ctx, turnNumber);
-  pruneExpiredTriggerRegistrations(ctx.G, turnNumber);
-  pruneExpiredReplacementEffects(ctx.G, turnNumber);
-  clearActivatedAbilityUsageMeta(ctx, previousPlayer as PlayerId);
-  clearHandRevealsForPlayer(ctx, previousPlayer as PlayerId);
-  clearInkwellRevealsForAllPlayers(ctx, players);
-  ctx.G.temporaryPlayerRestrictions = pruneExpiredTemporaryPlayerRestrictions(
+  ctx.G.temporaryPlayerRestrictions = (pruneExpiredTemporaryPlayerRestrictions(
     ctx.G.temporaryPlayerRestrictions,
     turnNumber,
   ) ?? {
     restrictionsByPlayer: {},
     startsByPlayer: {},
-  };
+  }) as typeof ctx.G.temporaryPlayerRestrictions;
+
+  const readyChoicePending = readyCardsForPlayer(ctx, nextPlayer, turnNumber);
+  cleanupExpiredEffects(ctx, turnNumber);
+  cleanupDanglingTargetEffects(ctx);
+  pruneExpiredTriggerRegistrations(ctx.G, turnNumber);
+  pruneExpiredReplacementEffects(ctx.G, turnNumber);
+  clearActivatedAbilityUsageMeta(ctx, previousPlayer as PlayerId);
+  clearHandRevealsForPlayer(ctx, previousPlayer as PlayerId);
+  clearInkwellRevealsForAllPlayers(ctx, players);
   pruneExpiredPlayFromUnderPermissions(ctx.G.playFromUnderPermissions, turnNumber);
   pruneExpiredPlayFromDiscardPermissions(ctx.G.playFromDiscardPermissions, turnNumber);
 
