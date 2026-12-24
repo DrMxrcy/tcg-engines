@@ -926,6 +926,15 @@ function validateRevealCardCostSelections(
   return { valid: true };
 }
 
+/** With a mode of "Choose one" already picked, only that mode's targets are legal. */
+function getEffectOfChosenMode(
+  effect: ActivatedAbilityDefinition["effect"],
+  choiceIndex: number | undefined,
+): ActivatedAbilityDefinition["effect"] {
+  if (effect?.type !== "or" || typeof choiceIndex !== "number") return effect;
+  return (effect.options?.[choiceIndex] as ActivatedAbilityDefinition["effect"]) ?? effect;
+}
+
 function validateAbilityTargeting(
   ctx: ActivatedAbilityValidationContext,
   cardId: CardInstanceId,
@@ -937,7 +946,12 @@ function validateAbilityTargeting(
     return createFailure("No active player", "PLAYER_CONTEXT_MISSING");
   }
 
-  const analysis = analyzeEffectTargets(ability.effect, currentPlayer, ctx, cardId);
+  const analysis = analyzeEffectTargets(
+    getEffectOfChosenMode(ability.effect, ctx.args.choiceIndex),
+    currentPlayer,
+    ctx,
+    cardId,
+  );
   const targets = targetsOverride ?? normalizeActivateAbilityTargets(ctx.args.targets);
   const selectionValidation = validateAndNormalizeTargetSelection(targets, analysis, {
     currentPlayer,
@@ -1170,6 +1184,12 @@ export const activateAbility: LorcanaMoveDefinition<"activateAbility"> = {
       if (merged !== undefined) {
         effectiveTargets = merged;
       }
+    }
+
+    // CR 4.4.3: the cost is paid before targets are chosen, so a card that banishes
+    // itself as the cost is gone by then.
+    if (cost.banishSelf && effectiveTargets?.includes(cardId as CardInstanceId)) {
+      return createFailure("A card banished as the cost can't be chosen", "INVALID_ACTION_TARGET");
     }
 
     const targetingValidation = validateAbilityTargeting(
@@ -1465,7 +1485,7 @@ export const activateAbility: LorcanaMoveDefinition<"activateAbility"> = {
     }
 
     const analysis = analyzeEffectTargets(
-      ability.effect,
+      getEffectOfChosenMode(ability.effect, ctx.args.choiceIndex),
       currentPlayer,
       ctx,
       cardId as CardInstanceId,

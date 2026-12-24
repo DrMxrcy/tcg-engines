@@ -5791,7 +5791,15 @@ export abstract class LorcanaEngineBase {
       cardId,
     );
 
-    return { slots };
+    // A card that banishes itself as the cost is gone before targets are chosen (CR 4.4.3).
+    return {
+      slots: ability.cost?.banishSelf
+        ? slots.map((slot) => ({
+            ...slot,
+            cardCandidates: slot.cardCandidates.filter((candidateId) => candidateId !== cardId),
+          }))
+        : slots,
+    };
   }
 
   /**
