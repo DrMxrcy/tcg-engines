@@ -1,0 +1,79 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/011/items/168-darkwings-chair-set.test.ts
+  s_e4c6f0cd410830::t_a783d58362b860 47
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/facedown-ink-visibility.test.ts
+  s_e4c6f0cd410830::t_5915d020f4bbda 62-63,66-68,159
+  s_e4c6f0cd410830::t_5a6dac57724f65 78-91,93-158,160
+  s_e4c6f0cd410830::t_f722c6b049d74a 8
+  s_e4c6f0cd410830::t_b9aad54da1ef5b 92
+  s_e4c6f0cd410830::t_ad09a6df748a49 14-15
+  s_197d8f1a8ea386::t_0848eb070c6ed6 161
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/014/characters/160-clarabelle-out-for-a-stroll.test.ts
+  s_e4c6f0cd410830::t_8f59475f9d1136 266
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/move-cards-from-under-effect.ts
+  s_e4c6f0cd410830::t_3733b71d07d741 80
+  s_e4c6f0cd410830::t_3e1f0d350831cb 7
+  s_e4c6f0cd410830::t_d6ef660f030741 91
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/moves/core/resources.ts
+  s_e4c6f0cd410830::t_676ccdc02ce65f 110-114
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/003/actions/160-friend-like-me.test.ts
+  s_e4c6f0cd410830::t_f5707b4d52cacf 39
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/014/characters/158-baymax-amped-up.test.ts
+  s_e4c6f0cd410830::t_fef49a948ae329 162,206
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-game/definition.ts
+  s_e4c6f0cd410830::t_c90134a6ecdd7d 215-220
+  s_e4c6f0cd410830::t_8211d47d9f930f 32,34
+  s_197d8f1a8ea386::t_f2f122ddd7b2ff 221
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/008/characters/159-go-go-tomago-mechanical-engineer.test.ts
+  s_e4c6f0cd410830::t_8a4b576e3538df 59,114
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/002/characters/153-mrs-judson-housekeeper.test.ts
+  s_e4c6f0cd410830::t_5e398c357d4dab 57,111
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/state/match-rules.ts
+  s_e4c6f0cd410830::t_30a41730f1bd09 243
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-game/project-board.ts
+  s_e4c6f0cd410830::t_167c7b97910465 1103-1104
+  s_e4c6f0cd410830::t_5821f362469082 1083
+  s_e4c6f0cd410830::t_121aed5f42578e 1055-1062
+  s_e4c6f0cd410830::t_489c13aa7a187f 533
+  s_e4c6f0cd410830::t_6f7465f2745bde 1193
+  s_e4c6f0cd410830::t_42112661f79d85 736,739-742
+  s_e4c6f0cd410830::t_8886bd12b15ae6 1210
+  s_e4c6f0cd410830::t_03f76f4ca37d77 445-481
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/014/characters/154-judy-hopps-day-camp-instructor.test.ts
+  s_e4c6f0cd410830::t_1251908b5dfdee 65,213,320
+submodules/lorcana/packages/lorcana/lorcana-engine/src/types/runtime-state.ts
+  s_e4c6f0cd410830::t_4d2330ab91ae2f 601-602
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/scry-effect.ts
+  s_e4c6f0cd410830::t_b94fac16424c92 606
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/put-into-inkwell-effect.ts
+  s_e4c6f0cd410830::t_76844d571c0dfa 19
+  s_e4c6f0cd410830::t_1e5c96e1a054bc 126-130
+  s_e4c6f0cd410830::t_da41323fad8659 175
+  s_e4c6f0cd410830::t_56434e6f2f78c5 107,112-113
+  s_e4c6f0cd410830::t_1178b383f4b5c4 83-92
+  s_e4c6f0cd410830::t_80f4314141b48f 106
+  s_e4c6f0cd410830::t_6a2994b4d0b3f1 108-111
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "17da602a36d2e91fb2ce60c5348632acb4e2c1f9",
+  "prompts": {},
+  "sessions": {
+    "s_197d8f1a8ea386": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "059172d2-321f-48a8-8e64-e5a2d71dec98",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    },
+    "s_e4c6f0cd410830": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "38c89785-ec19-4d28-bb06-241dd59a7b1c",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
