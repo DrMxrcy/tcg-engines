@@ -542,7 +542,7 @@ describe("Zone Operations", () => {
       expect(newState.ctx.zones.reveals.active[0].expiresAtStateID).toBe(10);
     });
 
-    it("binds a reveal to all of a hand card to its hand, but not deck reveals or private looks", () => {
+    it("binds a revealed or looked-at hand card to its hand, but not a deck reveal to all", () => {
       const state = createTestState();
 
       // Owner-scoped zone keys (hand:p1) as the runtime registry builds them.
@@ -558,7 +558,7 @@ describe("Zone Operations", () => {
       // card-1 is in a hand (identity hidden): bound. card-2 is in the secret deck: not bound,
       // so a deck reveal still follows the card to its destination (scry).
       expect(publicReveal?.revealedInZone).toEqual({ "card-1": "hand:p1" });
-      expect(privateLook?.revealedInZone).toBeUndefined();
+      expect(privateLook?.revealedInZone).toEqual({ "card-1": "hand:p1" });
 
       const moved = create(newState, (draft) => {
         createRawZoneOperations(draft, registry).moveCard("card-1", {
@@ -572,11 +572,11 @@ describe("Zone Operations", () => {
       ).toBe(true);
       expect(revealWindowCoversCard(publicReveal!, "card-1", cardIndex)).toBe(false);
       expect(revealWindowCoversCard(publicReveal!, "card-2", cardIndex)).toBe(true);
-      expect(revealWindowCoversCard(privateLook!, "card-1", cardIndex)).toBe(true);
+      expect(revealWindowCoversCard(privateLook!, "card-1", cardIndex)).toBe(false);
       // Leaving the bound zone ends the card's coverage in the stored window itself.
       expect(moved.ctx.zones.reveals.active[0]?.cardIDs).toEqual(["card-2"]);
       expect(moved.ctx.zones.reveals.active[0]?.revealedInZone).toBeUndefined();
-      expect(moved.ctx.zones.reveals.active[1]?.cardIDs).toEqual(["card-1"]);
+      expect(moved.ctx.zones.reveals.active[1]?.cardIDs).toEqual([]);
 
       // Coming back to the same hand while the window is open does not re-cover it.
       const returned = create(moved, (draft) => {
@@ -613,6 +613,26 @@ describe("Zone Operations", () => {
         ),
       ).toBe(true);
     });
+  });
+
+  describe("a shuffle and the cards seen before it", () => {
+    for (const kind of ["shuffle", "shuffleBottom"] as const) {
+      for (const visibleTo of ["all", ["p2"]] as const) {
+        it(`${kind} ends what ${visibleTo} saw of the shuffled cards only`, () => {
+          const next = create(createTestState(), (draft) => {
+            const ops = createZoneOperations(draft);
+            const deck = { zone: "deck", playerId: "p1" };
+            const cards = ops.getCards(deck);
+            ops.reveal([cards[0]!, cards.at(-1)!], visibleTo === "all" ? "all" : [...visibleTo]);
+            if (kind === "shuffle") ops.shuffle(deck);
+            else ops.shuffleBottom(deck, 2);
+          });
+          const before = createTestState().ctx.zones.private.zoneCards.deck!;
+          // The last card belongs to p2, so p1's shuffle leaves it alone.
+          expect(next.ctx.zones.reveals.active[0]?.cardIDs).toEqual([before.at(-1)!]);
+        });
+      }
+    }
   });
 
   describe("revealTop", () => {

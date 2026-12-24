@@ -1,6 +1,7 @@
 import type { CardInstanceId } from "#core";
 import type { RevealUntilMatchEffect } from "@tcg/lorcana-types";
 import type { CardPlayedPayload } from "../../../types";
+import { createLorcanaLogProjection } from "../../../types";
 import { markLastEffectPerformed } from "./event-snapshot-utils";
 import { resolveTargetPlayerIds } from "./player-target-resolver";
 import type { ActionResolutionInput, PlayCardExecutionContext } from "./types";
@@ -86,6 +87,15 @@ export function resolveRevealUntilMatchEffect(
       const cardId = deckCards[index]!;
       revealedCardIds.push(cardId);
       ctx.framework.zones.reveal([cardId], "all", revealWindowExpiry(ctx));
+      // The shuffle below ends the reveal; the log keeps what everyone saw.
+      ctx.framework.log(
+        createLorcanaLogProjection(
+          "lorcana.outcome.revealedCard",
+          { playerId: targetPlayerId, revealedCardId: cardId },
+          { mode: "PUBLIC" },
+          "action",
+        ),
+      );
 
       if (matchesRevealFilter(ctx, cardId, effect)) {
         matchingCardId = cardId;

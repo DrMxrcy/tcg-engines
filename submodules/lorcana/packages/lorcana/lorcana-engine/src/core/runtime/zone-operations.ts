@@ -153,7 +153,7 @@ export function createZoneOperations(
   }
 
   /**
-   * A card leaving the zone a reveal to all bound it to (revealedInZone) is no
+   * A card leaving the zone a reveal or look bound it to (revealedInZone) is no
    * longer covered by that window, permanently: returning to the same zone
    * while the window is open (hand -> deck -> drawn) must not re-identify it.
    * Arrays and maps are replaced, not mutated, because callers may still hold
@@ -166,12 +166,26 @@ export function createZoneOperations(
       if (reveal.revealedInZone?.[cardId] !== fromZone) {
         continue;
       }
-      reveal.cardIDs = reveal.cardIDs.filter((id) => id !== cardId);
-      const { [cardId]: _left, ...stillBound } = reveal.revealedInZone;
-      if (Object.keys(stillBound).length > 0) {
-        reveal.revealedInZone = stillBound;
-      } else {
-        delete reveal.revealedInZone;
+      dropFromReveal(reveal, new Set([cardId]));
+    }
+  }
+
+  function dropFromReveal(reveal: ZoneRevealWindow, gone: ReadonlySet<string>): void {
+    reveal.cardIDs = reveal.cardIDs.filter((id) => !gone.has(id));
+    const stillBound = Object.entries(reveal.revealedInZone ?? {}).filter(([id]) => !gone.has(id));
+    if (stillBound.length > 0) {
+      reveal.revealedInZone = Object.fromEntries(stillBound);
+    } else {
+      delete reveal.revealedInZone;
+    }
+  }
+
+  /** Nobody can tell where a shuffled card went, whoever saw it before. */
+  function endRevealsOfShuffledCards(cardIds: readonly string[]): void {
+    const shuffled = new Set(cardIds);
+    for (const reveal of zones.reveals.active) {
+      if (reveal.cardIDs.some((id) => shuffled.has(id))) {
+        dropFromReveal(reveal, shuffled);
       }
     }
   }
@@ -528,6 +542,7 @@ export function createZoneOperations(
         }
 
         shuffleArrayInPlace(ownedCards);
+        endRevealsOfShuffledCards(ownedCards);
         for (let i = 0; i < ownedCardIndexes.length; i++) {
           cards[ownedCardIndexes[i]] = ownedCards[i];
         }
@@ -542,6 +557,7 @@ export function createZoneOperations(
       }
 
       shuffleArrayInPlace(cards);
+      endRevealsOfShuffledCards(cards);
       updateZoneSummary(resolvedZoneId);
 
       emitEvent?.({
@@ -559,6 +575,7 @@ export function createZoneOperations(
       markUndoBarrier?.("random");
 
       shuffleArrayInPlace(bottomCards);
+      endRevealsOfShuffledCards(bottomCards);
       for (let i = 0; i < bottomCards.length; i++) {
         cards[i] = bottomCards[i];
       }
@@ -587,20 +604,21 @@ export function createZoneOperations(
       }
       const revealId = allocateRevealId();
 
-      // A reveal to all of a card in a zone that hides its identity (hand,
-      // face-down inkwell) is bound to that zone: see revealWindowCoversCard.
+      // A card in a zone that hides its identity (hand, face-down inkwell) is
+      // bound to that zone: see revealWindowCoversCard. So is a card in a deck
+      // that only some players look at; a deck card shown to all stays covered
+      // where the effect puts it.
       let revealedInZone: Record<string, string> | undefined;
-      if (visibleTo === "all") {
-        for (const cardId of cardIds) {
-          const zoneKey = zones.private.cardIndex[cardId]?.zoneKey;
-          const zoneDef = zoneKey ? getZoneDef(zoneKey) : undefined;
-          const hidesIdentity =
-            zoneDef?.visibility === "private" ||
-            (zoneDef?.visibility === "public" && zoneDef.faceDown === true);
-          if (zoneKey && hidesIdentity) {
-            revealedInZone ??= {};
-            revealedInZone[cardId] = zoneKey;
-          }
+      for (const cardId of cardIds) {
+        const zoneKey = zones.private.cardIndex[cardId]?.zoneKey;
+        const zoneDef = zoneKey ? getZoneDef(zoneKey) : undefined;
+        const hidesIdentity =
+          zoneDef?.visibility === "private" ||
+          (zoneDef?.visibility === "public" && zoneDef.faceDown === true) ||
+          (zoneDef?.visibility === "secret" && visibleTo !== "all");
+        if (zoneKey && hidesIdentity) {
+          revealedInZone ??= {};
+          revealedInZone[cardId] = zoneKey;
         }
       }
 
