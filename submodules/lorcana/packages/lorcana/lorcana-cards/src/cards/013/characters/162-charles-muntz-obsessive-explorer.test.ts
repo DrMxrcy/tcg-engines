@@ -5,6 +5,7 @@ import {
   createMockCharacter,
   createMockItem,
 } from "@tcg/lorcana-engine/testing";
+import { peterPanNeverLandPrankster } from "../../006/characters/085-peter-pan-never-land-prankster";
 import { charlesMuntzObsessiveExplorer } from "./162-charles-muntz-obsessive-explorer";
 
 const usefulItem = createMockItem({
@@ -99,6 +100,25 @@ describe("Charles Muntz - Obsessive Explorer", () => {
       bottomCard.id,
     ]);
     expect(me.getLore(PLAYER_ONE)).toBe(charlesMuntzObsessiveExplorer.lore);
+  });
+
+  it("asks nothing more about the next card when Kevin is taken but no lore can be gained", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      { play: [charlesMuntzObsessiveExplorer], deck: [bottomCard, topCard, kevin] },
+      { play: [{ card: peterPanNeverLandPrankster, exerted: true }] },
+    );
+    const me = testEngine.asPlayerOne();
+    expect(me.quest(charlesMuntzObsessiveExplorer)).toBeSuccessfulCommand();
+    expect(
+      me.resolvePendingByCard(charlesMuntzObsessiveExplorer, { resolveOptional: true }),
+    ).toBeSuccessfulCommand();
+    expect(me.getCardZone(kevin)).toBe("hand");
+    expect(me.getLore(PLAYER_ONE)).toBe(0);
+    expect(me.getPendingEffects()).toHaveLength(0);
+    expect(testEngine.getCardDefinitionIdsInZone("deck", PLAYER_ONE)).toEqual([
+      bottomCard.id,
+      topCard.id,
+    ]);
   });
 
   it("lets you put a non-Kevin top card on the bottom of your deck (FIND THAT BIRD)", () => {
