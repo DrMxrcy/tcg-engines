@@ -69,6 +69,9 @@ describe("cards are not placed before a nested look showed them", () => {
       if (bagItem) {
         const result = player.resolveBag(bagItem.id, { ...answers[shape], destinations: early });
         expect(result.success).toBe(false);
+        // A decline flag does not let them through either.
+        const withDecline = { ...answers[shape], resolveOptional: false, destinations: early };
+        expect(player.resolveBag(bagItem.id, withDecline).success).toBe(false);
         expectNothingPlaced(engine);
         expect(player.resolveBag(bagItem.id, answers[shape])).toBeSuccessfulCommand();
       }
