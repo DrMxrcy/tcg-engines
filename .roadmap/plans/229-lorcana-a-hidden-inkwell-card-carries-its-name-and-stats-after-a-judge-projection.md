@@ -3,7 +3,7 @@ id: 229
 title: Lorcana: a hidden inkwell card carries its name and stats after a judge projection
 type: bug
 version: 0.8.3
-status: planned
+status: done
 created: 2026-12-23
 ---
 
@@ -23,10 +23,15 @@ created: 2026-12-23
 
 ## ✅ Acceptance
 - **Passes when:** the repro steps above no longer reproduce the symptom
+  > accepted: 2026-12-24 48d89f8de: a hidden card holds only id, owner, zone, index, hidden and exerted; the test compares the whole object
 - **Passes when:** the regression test fails on the old code and passes on the fix
+  > accepted: 2026-12-24 hidden-inkwell-derived-cache-leak.test.ts: 2 fail on fc559e28b (name and stats on the hidden card; judge board without its data), 2 pass on 48d89f8de
 - **Fails if:** the judge board loses card data.
 
 ## 🛠️ Checklist
-- [ ] Step 1: Add the saved repro test and see it fail
-- [ ] Step 2: Do not use the shared derived cache for hidden cards.
-- [ ] Step 3: Run the engine, card and adapter suites, types and lint on fivem; no new failures
+- [x] Step 1: Add the saved repro test and see it fail
+  > evidence: Saved repro added; fails on the old code with "Secret Ink Card" (2026-12-24)
+- [x] Step 2: Do not use the shared derived cache for hidden cards.
+  > evidence: 48d89f8de: hidden cards no longer use the derived-card cache at all. The second test proves the judge board keeps its data in the reverse order. Self-review: spec and quality pass (2026-12-24)
+- [x] Step 3: Run the engine, card and adapter suites, types and lint on fivem; no new failures
+  > evidence: fivem on ink/app eaa5c6bb1: engine 1884 pass 0 fail, cards 12050 pass 0 fail, adapter 52 pass 0 fail, types 0 errors, format clean, lint clean except one older warning in lorcana-server.ts (2026-12-24)

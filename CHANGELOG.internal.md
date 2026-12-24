@@ -15,8 +15,8 @@ _Full work log — every item, including internal/dev work. The curated public c
 ## v0.8.3 — (in progress)
 
 ### 🐛 Fixed
-- (pending) Lorcana: a hidden inkwell card carries its name and stats after a judge projection
-- (pending) Lorcana: a move stays undoable after its automatic trigger draws a card (client connection path)
+- Lorcana: a hidden inkwell card carries its name and stats after a judge projection
+- Lorcana: a move stays undoable after its automatic trigger draws a card (client connection path)
 - (pending) Lorcana: declining a later target prompt cancels a mandatory effect or drops the steps after it
 - (pending) Lorcana: malformed move input makes a validator throw instead of refusing the move
 - (pending) Lorcana: "remove up to N damage" accepts a fractional amount
@@ -36,7 +36,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 - (pending) Lorcana: bot planning rebuilds deck profiles on the fast path and lists every combination before cutting
 - (pending) Lorcana: Sing Together is offered while its player can't play actions
 - (pending) Lorcana: a filtered player view still carries the match seed and draw count
-- (pending) Lorcana: 8 tests that have failed since the upstream baseline: a stale 2-seat check and 7 legacy-card-map tests that need a repo we do not have
+- Lorcana: 8 tests that have failed since the upstream baseline: a stale 2-seat check and 7 legacy-card-map tests that need a repo we do not have
 - (pending) Lorcana: cards leaving the discard by other effects do not trigger "a card leaves your discard" (Magic Broom, The Black Cauldron with Kristoff - Icy Explorer)
 - (pending) Lorcana: the printed replacement index is cached by state ID and match ID, so another engine with the same match ID can serve a stale one
 - (pending) Lorcana: Merlin's Wand gives no discount to one name of a revealed two-name card
