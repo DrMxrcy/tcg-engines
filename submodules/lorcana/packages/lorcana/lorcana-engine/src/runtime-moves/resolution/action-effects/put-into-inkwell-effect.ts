@@ -54,7 +54,9 @@ function isPlayerTargetLike(target: unknown): target is PlayerTargetLike {
     target === "EACH_PLAYER" ||
     target === "EACH_OPPONENT" ||
     target === "ALL_PLAYERS" ||
-    target === "CURRENT_TURN"
+    target === "CURRENT_TURN" ||
+    // One seat named by the engine (see the "seat" player filter).
+    (target as { selector?: unknown } | undefined)?.selector === "each-player"
   );
 }
 
