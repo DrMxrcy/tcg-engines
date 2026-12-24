@@ -34,3 +34,7 @@ foundIn: 225
   > evidence: ink/app 3acf599c5 (2026-12-24)
 - [x] Step 3: Verify suite is green
   > evidence: full suites on fivem at 059163204: engine 1907 pass / 0 fail, cards 12069 / 0, adapter 53 / 0; types 0 errors; format and lint clean (2026-12-24)
+
+## ⚖️ Rulings
+
+- **Ruling (2026-12-24, agent):** v0.8.3 release review: Gyro Gearloose - Gadget Whiz was missed (put-on-top-effect.ts did not record the exit). Fixed in ink/app 1e6fcf161, with a test that fails on 890e74980. A walk over all cards with put-on-top, move-card, scry and search effects found no other.

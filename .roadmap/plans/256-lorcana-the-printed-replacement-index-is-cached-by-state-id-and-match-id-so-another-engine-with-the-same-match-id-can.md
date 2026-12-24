@@ -34,3 +34,7 @@ foundIn: 221
   > evidence: ink/app f6fe46f17 (2026-12-24)
 - [x] Step 3: Verify suite is green
   > evidence: full suites on fivem at 059163204: engine 1907 pass / 0 fail, cards 12069 / 0, adapter 53 / 0; types 0 errors; format and lint clean (2026-12-24)
+
+## ⚖️ Rulings
+
+- **Ruling (2026-12-24, agent):** v0.8.3 release review: speed was measured on 2026-12-24. 14 games, two runs each: 42.7 and 43.2 ms per bot action before (a9f70f0f2), 33.8 and 39.3 ms after (3d2f35f09). Not slower.

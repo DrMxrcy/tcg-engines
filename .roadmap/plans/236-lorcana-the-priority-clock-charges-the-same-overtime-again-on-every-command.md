@@ -35,3 +35,7 @@ created: 2026-12-23
   > evidence: openPriorityWindow renews the window; only time since the last settlement is charged. Chess and dynamic clock tests are unchanged and pass. (2026-12-24)
 - [x] Step 3: Run the engine, card and adapter suites, types and lint on fivem; no new failures
   > evidence: Full run of ink/app b339323fa on fivem 2026-12-24: engine 1902 pass / 0 fail, cards 12051 / 0, server adapter 53 / 0, check-types 0 errors, vp fmt and lint clean. (2026-12-24)
+
+## ⚖️ Rulings
+
+- **Ruling (2026-12-24, agent):** v0.8.3 release review, read only: a host that uses priority clocks and never calls grantPriority now sees reserve time run, because a command opens a window when there is none. Chess and dynamic clocks are not affected. Kept, and named in the pin handoff.

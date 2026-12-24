@@ -38,3 +38,7 @@ created: 2026-12-23
   > evidence: 029: put on top and decline pass, and both fail when the trigger is broken (2026-12-24)
 - [x] Step 5: Run the card suite, types and lint on fivem -> target: suites
   > evidence: fivem, ink/app 3d2f35f09: engine 1907 pass 0 fail, cards 12093 pass 0 fail, adapter 54 pass 0 fail, types 0 errors, format and lint clean (2026-12-24)
+
+## ⚖️ Rulings
+
+- **Ruling (2026-12-24, agent):** v0.8.3 release review: 3 of the 7 new cases fail with no abilities at all; the other 4 are negative cases (limits and opponent turns), which fail only when their own qualifier is removed, as the evidence says.

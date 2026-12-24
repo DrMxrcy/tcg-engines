@@ -34,3 +34,7 @@ created: 2026-12-23
   > evidence: The tracker is cleared after a successful move or undo; the endless-loop tests still pass. (2026-12-24)
 - [x] Step 3: Run the engine, card and adapter suites, types and lint on fivem; no new failures
   > evidence: Full run of ink/app b339323fa on fivem 2026-12-24: engine 1902 pass / 0 fail, cards 12051 / 0, server adapter 53 / 0, check-types 0 errors, vp fmt and lint clean. (2026-12-24)
+
+## ⚖️ Rulings
+
+- **Ruling (2026-12-24, agent):** v0.8.3 release review: the count was cleared only for direct server calls, not for a connected player's move or undo. It now restarts on every recorded move and undo. Fixed in ink/app 781820abf, test in d7105382a, which fails on 890e74980 (the first test, in 781820abf, did not prove it and was replaced).

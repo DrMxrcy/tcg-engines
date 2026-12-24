@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "1.0.0",
-  "nextId": 268,
+  "nextId": 279,
   "items": [
     {
       "id": 1,
@@ -2383,6 +2383,94 @@
       "type": "bug",
       "version": "0.8.4",
       "file": "plans/267-lorcana-choose-one-offers-modes-that-have-no-legal-target-jasmine-royal-seafarer-little-john-sir-reginald.md"
+    },
+    {
+      "id": 268,
+      "slug": "lorcana-challenges-another-character-also-triggers-on-a-location-minnie-mouse-dazzling-dancer-and-16-more",
+      "title": "Lorcana: \"challenges another character\" also triggers on a location (Minnie Mouse - Dazzling Dancer and 16 more)",
+      "type": "bug",
+      "version": "0.8.4",
+      "file": "plans/268-lorcana-challenges-another-character-also-triggers-on-a-location-minnie-mouse-dazzling-dancer-and-16-more.md"
+    },
+    {
+      "id": 269,
+      "slug": "lorcana-belle-mechanic-extraordinaire-gets-her-shift-discount-on-a-normal-play",
+      "title": "Lorcana: Belle - Mechanic Extraordinaire gets her Shift discount on a normal play",
+      "type": "bug",
+      "version": "0.8.4",
+      "file": "plans/269-lorcana-belle-mechanic-extraordinaire-gets-her-shift-discount-on-a-normal-play.md"
+    },
+    {
+      "id": 270,
+      "slug": "lorcana-sudden-scare-can-target-your-own-character",
+      "title": "Lorcana: Sudden Scare can target your own character",
+      "type": "bug",
+      "version": "0.8.4",
+      "file": "plans/270-lorcana-sudden-scare-can-target-your-own-character.md"
+    },
+    {
+      "id": 271,
+      "slug": "lorcana-the-second-half-of-do-a-to-do-b-happens-when-a-cannot-be-done-hades-ruthless-tyrant-and-three-more",
+      "title": "Lorcana: the second half of \"do A to do B\" happens when A cannot be done (Hades - Ruthless Tyrant and three more)",
+      "type": "bug",
+      "version": "0.8.4",
+      "file": "plans/271-lorcana-the-second-half-of-do-a-to-do-b-happens-when-a-cannot-be-done-hades-ruthless-tyrant-and-three-more.md"
+    },
+    {
+      "id": 272,
+      "slug": "lorcana-whenever-you-remove-damage-looks-at-the-turn-or-at-nothing-instead-of-who-removed-it-rapunzel-gifted-artist",
+      "title": "Lorcana: \"whenever you remove damage\" looks at the turn or at nothing instead of who removed it (Rapunzel - Gifted Artist, Grand Pabbie, Isabela Madrigal - Caring Cultivator)",
+      "type": "bug",
+      "version": "0.8.4",
+      "file": "plans/272-lorcana-whenever-you-remove-damage-looks-at-the-turn-or-at-nothing-instead-of-who-removed-it-rapunzel-gifted-artist.md"
+    },
+    {
+      "id": 273,
+      "slug": "lorcana-declining-uses-up-once-during-your-turn-goofy-set-for-adventure-the-bitterwood-zootopia-police-headquarters",
+      "title": "Lorcana: declining uses up \"once during your turn\" (Goofy - Set for Adventure, The Bitterwood, Zootopia Police Headquarters, Lenny)",
+      "type": "bug",
+      "version": "0.8.4",
+      "file": "plans/273-lorcana-declining-uses-up-once-during-your-turn-goofy-set-for-adventure-the-bitterwood-zootopia-police-headquarters.md"
+    },
+    {
+      "id": 274,
+      "slug": "lorcana-winter-camp-medical-tent-heals-a-hero-twice-instead-of-once-for-4",
+      "title": "Lorcana: Winter Camp - Medical Tent heals a Hero twice instead of once for 4",
+      "type": "bug",
+      "version": "0.8.4",
+      "file": "plans/274-lorcana-winter-camp-medical-tent-heals-a-hero-twice-instead-of-once-for-4.md"
+    },
+    {
+      "id": 275,
+      "slug": "lorcana-belle-s-favorite-book-can-banish-itself-as-its-own-cost",
+      "title": "Lorcana: Belle's Favorite Book can banish itself as its own cost",
+      "type": "bug",
+      "version": "0.8.4",
+      "file": "plans/275-lorcana-belle-s-favorite-book-can-banish-itself-as-its-own-cost.md"
+    },
+    {
+      "id": 276,
+      "slug": "lorcana-five-cards-offer-the-wrong-side-or-type-of-target-promising-lead-daisy-duck-trendy-traveler-ursula-deal-maker",
+      "title": "Lorcana: five cards offer the wrong side or type of target (Promising Lead, Daisy Duck - Trendy Traveler, Ursula - Deal Maker, Tanana, Pluto - Rescue Dog)",
+      "type": "bug",
+      "version": "0.8.4",
+      "file": "plans/276-lorcana-five-cards-offer-the-wrong-side-or-type-of-target-promising-lead-daisy-duck-trendy-traveler-ursula-deal-maker.md"
+    },
+    {
+      "id": 277,
+      "slug": "lorcana-another-counts-the-card-itself-nick-wilde-soggy-fox-iago-out-of-reach",
+      "title": "Lorcana: \"another\" counts the card itself (Nick Wilde - Soggy Fox, Iago - Out of Reach)",
+      "type": "bug",
+      "version": "0.8.4",
+      "file": "plans/277-lorcana-another-counts-the-card-itself-nick-wilde-soggy-fox-iago-out-of-reach.md"
+    },
+    {
+      "id": 278,
+      "slug": "lorcana-three-smaller-card-text-mismatches-zipper-louis-sugar-rush-speedway-starting-line",
+      "title": "Lorcana: three smaller card-text mismatches (Zipper, Louis, Sugar Rush Speedway - Starting Line)",
+      "type": "bug",
+      "version": "0.8.4",
+      "file": "plans/278-lorcana-three-smaller-card-text-mismatches-zipper-louis-sugar-rush-speedway-starting-line.md"
     }
   ],
   "settings": {

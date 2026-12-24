@@ -24,6 +24,17 @@ _Full work log — every item, including internal/dev work. The curated public c
 - (pending) Lorcana: checks that cannot fail or never run (i18n, custom events, frozen lockfile)
 - (pending) Lorcana: declining a chosen player's "you may" drops the later steps of the ability
 - (pending) Lorcana: "choose one" offers modes that have no legal target (Jasmine - Royal Seafarer, Little John - Sir Reginald)
+- (pending) Lorcana: "challenges another character" also triggers on a location (Minnie Mouse - Dazzling Dancer and 16 more)
+- (pending) Lorcana: Belle - Mechanic Extraordinaire gets her Shift discount on a normal play
+- (pending) Lorcana: Sudden Scare can target your own character
+- (pending) Lorcana: the second half of "do A to do B" happens when A cannot be done (Hades - Ruthless Tyrant and three more)
+- (pending) Lorcana: "whenever you remove damage" looks at the turn or at nothing instead of who removed it (Rapunzel - Gifted Artist, Grand Pabbie, Isabela Madrigal - Caring Cultivator)
+- (pending) Lorcana: declining uses up "once during your turn" (Goofy - Set for Adventure, The Bitterwood, Zootopia Police Headquarters, Lenny)
+- (pending) Lorcana: Winter Camp - Medical Tent heals a Hero twice instead of once for 4
+- (pending) Lorcana: Belle's Favorite Book can banish itself as its own cost
+- (pending) Lorcana: five cards offer the wrong side or type of target (Promising Lead, Daisy Duck - Trendy Traveler, Ursula - Deal Maker, Tanana, Pluto - Rescue Dog)
+- (pending) Lorcana: "another" counts the card itself (Nick Wilde - Soggy Fox, Iago - Out of Reach)
+- (pending) Lorcana: three smaller card-text mismatches (Zipper, Louis, Sugar Rush Speedway - Starting Line)
 
 ## v0.8.3 — 2026-12-24
 
