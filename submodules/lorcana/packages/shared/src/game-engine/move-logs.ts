@@ -143,27 +143,34 @@ function splitPrivateValue(value: unknown): {
   if (isPrivateFieldLike(value)) {
     const privateValue = toMessageValue(value.value);
     const privateValueByPlayerId: Record<string, EngineLogMessageValue> = {};
-    for (const playerId of value.visibleTo) {
+    for (const playerId of getAllowedViewers(value)) {
       privateValueByPlayerId[playerId] = privateValue;
     }
     return { publicValue: undefined, privateValueByPlayerId };
   }
 
   if (Array.isArray(value)) {
-    const publicItems: EngineLogMessageValue[] = [];
-    const privateItemsByPlayerId: Record<string, EngineLogMessageValue[]> = {};
-    for (const item of value) {
-      const split = splitPrivateValue(item);
-      if (split.publicValue !== undefined) publicItems.push(split.publicValue);
-      for (const [playerId, privateItem] of Object.entries(split.privateValueByPlayerId)) {
-        privateItemsByPlayerId[playerId] ??= [];
-        privateItemsByPlayerId[playerId].push(privateItem);
-      }
+    const items = value.map((item) => splitPrivateValue(item));
+    const playerIds = new Set(items.flatMap((item) => Object.keys(item.privateValueByPlayerId)));
+    const privateValueByPlayerId: Record<string, EngineLogMessageValue> = {};
+    for (const playerId of playerIds) {
+      // The whole list as this player sees it, in its own order: it replaces the public one.
+      privateValueByPlayerId[playerId] = items.flatMap(
+        ({ publicValue, privateValueByPlayerId }) => {
+          const privateItem = privateValueByPlayerId[playerId];
+          if (privateItem === undefined) return publicValue === undefined ? [] : [publicValue];
+          return [
+            publicValue === undefined ? privateItem : mergeMessageValue(publicValue, privateItem),
+          ];
+        },
+      );
     }
 
     return {
-      publicValue: publicItems,
-      privateValueByPlayerId: privateItemsByPlayerId,
+      publicValue: items.flatMap(({ publicValue }) =>
+        publicValue === undefined ? [] : [publicValue],
+      ),
+      privateValueByPlayerId,
     };
   }
 
@@ -197,7 +204,9 @@ function stripPrivateFieldsForViewer(value: unknown, viewerId: string | null): u
   }
 
   if (isPrivateFieldLike(value)) {
-    return viewerId !== null && value.visibleTo.includes(viewerId) ? value.value : undefined;
+    return viewerId !== null && getAllowedViewers(value).includes(viewerId)
+      ? value.value
+      : undefined;
   }
 
   if (Array.isArray(value)) {
@@ -213,16 +222,21 @@ function stripPrivateFieldsForViewer(value: unknown, viewerId: string | null): u
   return out;
 }
 
+/** Anything marked private counts as private, even when the rest of it is malformed. */
 function isPrivateFieldLike(value: unknown): value is PrivateFieldLike {
-  const candidate = value as { __private?: unknown; visibleTo?: unknown };
   return (
     typeof value === "object" &&
     value !== null &&
-    candidate.__private === true &&
-    "value" in value &&
-    Array.isArray(candidate.visibleTo) &&
-    candidate.visibleTo.every((entry) => typeof entry === "string")
+    (value as { __private?: unknown }).__private === true
   );
+}
+
+/** Who may see a private field: nobody when its list of viewers is malformed. */
+function getAllowedViewers(value: { visibleTo?: unknown }): readonly string[] {
+  return Array.isArray(value.visibleTo) &&
+    value.visibleTo.every((entry): entry is string => typeof entry === "string")
+    ? value.visibleTo
+    : [];
 }
 
 function toMessageValues(values: Record<string, unknown>): Record<string, EngineLogMessageValue> {
@@ -274,33 +288,9 @@ function mergeMessageValue(
   publicValue: EngineLogMessageValue,
   privateValue: EngineLogMessageValue,
 ): EngineLogMessageValue {
-  if (Array.isArray(publicValue) && Array.isArray(privateValue)) {
-    const mergedItems: EngineLogMessageValue[] = [];
-    const length = Math.max(publicValue.length, privateValue.length);
-    for (let index = 0; index < length; index += 1) {
-      const publicItem = publicValue[index];
-      const privateItem = privateValue[index];
-      if (publicItem !== undefined && privateItem !== undefined) {
-        mergedItems.push(mergeMessageValue(publicItem, privateItem));
-      } else if (index in privateValue) {
-        mergedItems.push(privateItem as EngineLogMessageValue);
-      } else {
-        mergedItems.push(publicItem as EngineLogMessageValue);
-      }
-    }
-    return mergedItems;
-  }
-
-  if (isMessageObject(publicValue) && isMessageObject(privateValue)) {
-    const merged: Record<string, EngineLogMessageValue> = { ...publicValue };
-    for (const [key, value] of Object.entries(privateValue)) {
-      merged[key] =
-        key in merged ? mergeMessageValue(merged[key] as EngineLogMessageValue, value) : value;
-    }
-    return merged;
-  }
-
-  return privateValue;
+  return isMessageObject(publicValue) && isMessageObject(privateValue)
+    ? mergeMessageValues(publicValue, privateValue)
+    : privateValue;
 }
 
 function isMessageObject(

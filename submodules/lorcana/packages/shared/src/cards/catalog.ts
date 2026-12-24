@@ -21,11 +21,11 @@ class RecordCardCatalog<
   }
 
   get(definitionId: string): TCardDefinition | undefined {
-    return this.#definitions[definitionId];
+    return this.has(definitionId) ? this.#definitions[definitionId] : undefined;
   }
 
   has(definitionId: string): boolean {
-    return definitionId in this.#definitions;
+    return Object.hasOwn(this.#definitions, definitionId);
   }
 }
 
