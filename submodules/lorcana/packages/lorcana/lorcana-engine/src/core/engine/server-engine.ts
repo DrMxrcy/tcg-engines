@@ -124,6 +124,7 @@ export class ServerEngine implements GameEngine {
   private undoStack: UndoStackEntry[] = [];
   private turnStartCheckpoint: UndoStackEntry | null = null;
   private turnStartStateID: number | null = null;
+  private extendingUndoStep = false;
   private readonly headless: boolean;
   private static readonly UNDO_STACK_MAX_ENTRIES = 25;
 
@@ -350,6 +351,20 @@ export class ServerEngine implements GameEngine {
   /** True when the engine runs in headless simulation mode (see ServerEngineConfig.headless). */
   isHeadless(): boolean {
     return this.headless;
+  }
+
+  /**
+   * Run commands that belong to the player's last move, such as its automatic triggers.
+   * They join that move's undo step: one undo takes all of them back, and none of them can
+   * be undone alone. A command that cannot be undone closes the step as usual.
+   */
+  extendUndoStep<T>(run: () => T): T {
+    this.extendingUndoStep = true;
+    try {
+      return run();
+    } finally {
+      this.extendingUndoStep = false;
+    }
   }
 
   canUndo(playerId: string): boolean {
@@ -835,19 +850,27 @@ export class ServerEngine implements GameEngine {
       newStateID,
     });
 
-    this.updateUndoStackAfterMove({
-      actorRole,
-      moveId,
-      newStateID,
-      playerId,
-      previousState,
-      previousStateID,
-      runtimeSnapshotBeforeMove,
-      undoable,
-    });
+    const joinsLastMove = this.extendingUndoStep && actorRole === "player" && undoable;
+    if (!joinsLastMove) {
+      this.updateUndoStackAfterMove({
+        actorRole,
+        moveId,
+        newStateID,
+        playerId,
+        previousState,
+        previousStateID,
+        runtimeSnapshotBeforeMove,
+        undoable,
+      });
+    }
     if (newState.ctx.status.turn !== previousState.ctx.status.turn) {
       this.turnStartStateID = newStateID;
       this.turnStartCheckpoint = null;
+    } else if (joinsLastMove) {
+      // Automatic triggers at the start of a turn come before the player's first move.
+      if (previousStateID === this.turnStartStateID) {
+        this.turnStartStateID = newStateID;
+      }
     } else if (
       actorRole !== "player" ||
       !undoable ||

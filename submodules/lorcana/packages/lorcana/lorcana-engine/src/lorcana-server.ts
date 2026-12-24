@@ -251,6 +251,10 @@ export class LorcanaServer extends LorcanaEngineBase {
     return this.engine.getRuntime().getMoveLogHistory();
   }
 
+  protected override extendUndoStep<T>(run: () => T): T {
+    return this.engine.extendUndoStep(run);
+  }
+
   canUndo(playerId: string): boolean {
     return this.engine.canUndo(playerId);
   }
