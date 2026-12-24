@@ -1,0 +1,90 @@
+
+import { it } from "bun:test";
+import { LorcanaMultiplayerTestEngine } from "@tcg/lorcana-engine/testing";
+import { all001Cards } from "../cards/001";
+import { all002Cards } from "../cards/002";
+import { all003Cards } from "../cards/003";
+import { all004Cards } from "../cards/004";
+import { all005Cards } from "../cards/005";
+import { all006Cards } from "../cards/006";
+import { all007Cards } from "../cards/007";
+import { all008Cards } from "../cards/008";
+import { all009Cards } from "../cards/009";
+import { all010Cards } from "../cards/010";
+import { all011Cards } from "../cards/011";
+import { all012Cards } from "../cards/012";
+import { all013Cards } from "../cards/013";
+import { all014Cards } from "../cards/014";
+const POOL: any[] = [...all001Cards, ...all002Cards, ...all003Cards, ...all004Cards, ...all005Cards, ...all006Cards, ...all007Cards, ...all008Cards, ...all009Cards, ...all010Cards, ...all011Cards, ...all012Cards, ...all013Cards, ...all014Cards].filter((c: any) => c?.name);
+const card = (n: string, v?: string) => { const c = POOL.find((c) => c.name === n && (v === undefined || c.version === v)); if (!c) throw new Error("no " + n + " " + v); return c; };
+const vanillaW = (w: number) => POOL.find((c) => c.cardType === "character" && c.willpower === w && !c.abilities?.length && c.inkable && !(c.classifications ?? []).includes("Toy"));
+const P1 = "player_one", P2 = "player_two";
+function mk(me: any, opp: any) {
+  const e: any = LorcanaMultiplayerTestEngine.createWithFixture({ deck: 10, ...me }, { deck: 10, ...opp });
+  const s = e.asServer();
+  const id = (c: any, p: string, z = "play", n = 0) => e.getCardInstanceIdsInZone(z, p).filter((i: string) => e.getCardDefinitionId(i) === c.id)[n];
+  const nm = (i: string) => { const d: any = e.getCardDefinition(i); return d.name + (d.version ? " - " + d.version : ""); };
+  const st = () => s.getState() as any;
+  const meta = (i: string) => { const x = st().ctx.zones.private.cardMeta[i] ?? {}; return { zone: st().ctx.zones.private.cardIndex[i].zoneKey, damage: x.damage ?? 0, state: x.state }; };
+  const bag = () => (st().G.triggeredAbilities.bag.items ?? []).map((b: any) => ({ id: b.id, src: nm(b.sourceId), ch: b.chooserId, ab: b.abilityName }));
+  const drain = (label: string) => { for (let i = 0; i < 10 && bag().length; i++) { const actor = s.getCurrentActorId(); const b = bag().find((x: any) => x.ch === actor) ?? bag()[0]; const r = s.dispatch("resolveBag", b.ch, { bagId: b.id, resolveOptional: true }); console.log(label, "resolve", b.src, b.ab, r.success, r.error ?? "", "lore", JSON.stringify(st().G.lore)); } };
+  return { e, s, id, nm, st, meta, bag, drain };
+}
+const fire = card("Fire the Cannons!");
+const lyle = card("Lyle Tiberius Rourke", "Cunning Mercenary");
+const v2 = vanillaW(2), v1 = vanillaW(1);
+it("R1 Merida Formidable + Fire the Cannons", () => {
+  for (const withMerida of [false, true]) {
+    const t = mk({ play: withMerida ? [card("Merida", "Formidable Archer")] : [], hand: [fire], inkwell: 5, lore: 5 }, { play: [v2, lyle] });
+    const victim = t.id(v2, P2);
+    console.log("R1 merida=" + withMerida, "victim", t.nm(victim), t.s.dispatch("playCard", P1, { cardId: t.id(fire, P1, "hand"), cost: "standard", targets: [victim] }).success, "bag", JSON.stringify(t.bag()), JSON.stringify(t.st().G.lore));
+    t.drain("R1");
+    console.log("R1 end victim", JSON.stringify(t.meta(victim)), "lore", JSON.stringify(t.st().G.lore));
+  }
+});
+it("R2 two Meridas, one challenger", () => {
+  const g = card("Merida", "Gifted Archer");
+  for (const n of [1, 2]) {
+    const meridas = [{ card: g, exerted: true }, ...(n === 2 ? [{ card: g, exerted: true }] : [])];
+    const t = mk({ play: [v1, lyle], lore: 0 }, { play: meridas, lore: 5 });
+    const att = t.id(v1, P1); const def = t.id(g, P2);
+    console.log("R2 n=" + n, "attacker", t.nm(att), t.s.dispatch("challenge", P1, { attackerId: att, defenderId: def }).success, "bag", t.bag().length, JSON.stringify(t.st().G.lore));
+    t.drain("R2");
+    console.log("R2 end attacker", JSON.stringify(t.meta(att)), "lore", JSON.stringify(t.st().G.lore));
+  }
+});
+it("R3 Queen of Hearts Bully + subject gone", () => {
+  console.log("R3 skip");
+});
+it("R4 Hades Double Dealer listed while exerted / drying", () => {
+  const h = card("Hades", "Double Dealer");
+  for (const [label, entry] of [["exerted", { card: h, exerted: true }], ["drying", { card: h, isDrying: true }]] as any) {
+    const t = mk({ play: [entry, v1, v2], hand: [v1] }, {});
+    const me: any = t.e.asPlayerOne(); const hid = t.id(h, P1);
+    const listed = me.getAvailableMoves().find((m: any) => m.moveId === "activateAbility")?.selectableCardIds.map(t.nm);
+    const opts = me.getMoveOptions("activateAbility", hid);
+    const cost = opts[0]?.selectableCosts?.[0];
+    const res = cost ? t.s.dispatch("activateAbility", P1, { cardId: hid, abilityIndex: 0, costs: { banishCharacters: [cost.candidateCardIds[0]] } }) : undefined;
+    console.log("R4", label, "listed", JSON.stringify(listed), "options", opts.length, "cost", cost?.kind, "result", res?.success, res?.errorCode, res?.error);
+  }
+});
+it("R5 MegaBot choosing itself", () => {
+  const mb = card("MegaBot");
+  const t = mk({ play: [mb] }, { play: [v2] });
+  const id = t.id(mb, P1);
+  const v = t.s.validateMoveForPlayer(P1, "activateAbility", { args: { cardId: id, abilityIndex: 0, choiceIndex: 0, targets: [id] } });
+  const cands = t.e.asPlayerOne().enumerateAutomatedActions().candidates.filter((c: any) => c.family === "activateAbility");
+  const res = t.s.dispatch("activateAbility", P1, { cardId: id, abilityIndex: 0, choiceIndex: 0, targets: [id] });
+  console.log("R5 validate", v.valid, "enumerated", JSON.stringify(cands.map((c: any) => [c.choiceIndex, c.targets?.map(t.nm)])), "execute", res.success, res.errorCode, res.error);
+});
+it("R6 undo on the server dispatch path after a quest with an automatic trigger", () => {
+  const q = POOL.find((c) => c.cardType === "character" && (c.abilities ?? []).length === 1 && c.abilities[0].type === "triggered" && c.abilities[0].trigger?.event === "quest" && c.abilities[0].trigger?.on === "SELF" && c.abilities[0].effect?.type === "gain-lore");
+  if (!q) { console.log("R6 no card"); return; }
+  const t = mk({ play: [q] }, {});
+  const id = t.id(q, P1);
+  const snap = () => ({ lore: t.st().G.lore.player_one ?? 0, state: t.meta(id).state ?? "ready", bag: t.bag().length, canUndo: t.s.canUndo(P1) });
+  console.log("R6 card", q.name, q.version, "before", JSON.stringify(snap()));
+  t.s.dispatch("quest", P1, { cardId: id }); console.log("R6 after quest", JSON.stringify(snap()));
+  t.s.dispatch("undo", P1, {}); console.log("R6 after undo 1", JSON.stringify(snap()));
+  t.s.dispatch("undo", P1, {}); console.log("R6 after undo 2", JSON.stringify(snap()));
+});
