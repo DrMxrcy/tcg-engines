@@ -4248,13 +4248,19 @@ export function getLegalChoiceOptionIndices(
   resolutionInput: ActionResolutionInput,
 ): number[] {
   const options = effect.options ?? effect.choices ?? [];
-  return options.flatMap((option, index) =>
-    isEffectCurrentlyLegal(ctx, cardPlayed, option, resolutionInput, {
-      allowPartialDiscard: true,
-    })
+  return options.flatMap((option, index) => {
+    // A mode whose "if" is false is legal and does nothing (CR 6.1.2).
+    const hasNoEffect =
+      isConditionalEffect(option) &&
+      !(option.else ?? option.ifFalse) &&
+      !evaluateActionCondition(option.condition, ctx, cardPlayed, resolutionInput);
+    return hasNoEffect ||
+      isEffectCurrentlyLegal(ctx, cardPlayed, option, resolutionInput, {
+        allowPartialDiscard: true,
+      })
       ? [index]
-      : [],
-  );
+      : [];
+  });
 }
 
 export function resolveActionEffect(
