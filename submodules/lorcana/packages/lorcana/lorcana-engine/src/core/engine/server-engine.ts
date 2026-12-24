@@ -80,6 +80,8 @@ export interface ServerEngineConfig {
     playerId: string,
     command: CommandEnvelope,
   ) => boolean;
+  /** Runs after each recorded move and undo, whether it came from a client or the host. */
+  onStateTransition?: () => void;
   /** Evaluated against the pre-command state. */
   shouldPostProcessClientCommand?: (playerId: string, command: CommandEnvelope) => boolean;
   /**
@@ -118,6 +120,7 @@ export class ServerEngine implements GameEngine {
   private staticResources: MatchStaticResources;
   private postProcessClientCommand?: ServerEngineConfig["postProcessClientCommand"];
   private shouldPostProcessClientCommand?: ServerEngineConfig["shouldPostProcessClientCommand"];
+  private onStateTransition?: ServerEngineConfig["onStateTransition"];
   private undoStack: UndoStackEntry[] = [];
   private turnStartCheckpoint: UndoStackEntry | null = null;
   private turnStartStateID: number | null = null;
@@ -130,6 +133,7 @@ export class ServerEngine implements GameEngine {
     this.staticResources = config.staticResources;
     this.postProcessClientCommand = config.postProcessClientCommand;
     this.shouldPostProcessClientCommand = config.shouldPostProcessClientCommand;
+    this.onStateTransition = config.onStateTransition;
 
     if (config._skipInitialization) {
       // Fast path: skip game initialization and static resource round-trip.
@@ -476,6 +480,7 @@ export class ServerEngine implements GameEngine {
       "player",
     );
 
+    this.onStateTransition?.();
     this.broadcastStateUpdate(result, nextStateID);
 
     return true;
@@ -800,6 +805,7 @@ export class ServerEngine implements GameEngine {
     undoable: boolean;
     actorRole: RuntimeActorRole;
   }): void {
+    this.onStateTransition?.();
     const {
       actorRole,
       input,

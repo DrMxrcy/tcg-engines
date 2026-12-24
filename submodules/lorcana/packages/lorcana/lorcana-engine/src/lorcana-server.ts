@@ -168,6 +168,7 @@ export class LorcanaServer extends LorcanaEngineBase {
       },
       postProcessClientCommand: (runtime, playerId) =>
         this.drainDeterministicBagEffectsInRuntime(runtime, playerId),
+      onStateTransition: () => this.#automatedActionBlockedStateTracker.clear(),
     };
 
     this.engine = new ServerEngine(serverEngineConfig);
@@ -324,7 +325,6 @@ export class LorcanaServer extends LorcanaEngineBase {
         currentStateID: this.getStateID(),
       };
     }
-    this.#automatedActionBlockedStateTracker.clear();
 
     return {
       success: true,
@@ -423,7 +423,6 @@ export class LorcanaServer extends LorcanaEngineBase {
         currentStateID: this.getStateID(),
       };
     }
-    this.#automatedActionBlockedStateTracker.clear();
     const commandEnvelope: CommandEnvelope = {
       commandID: "commandID",
       move: "move",

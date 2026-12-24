@@ -5255,7 +5255,9 @@ describe("automated actions", () => {
     expect(engine.asServer().getState().G.pendingEffects).toHaveLength(0);
   });
 
-  function createStuckChoiceEngine(): LorcanaMultiplayerTestEngine {
+  function createStuckChoiceEngine(
+    options?: Parameters<typeof LorcanaMultiplayerTestEngine.createWithFixture>[2],
+  ): LorcanaMultiplayerTestEngine {
     const source = createMockCharacter({
       id: "stuck-choice-source",
       name: "Stuck Choice Source",
@@ -5269,6 +5271,7 @@ describe("automated actions", () => {
         play: [{ card: source, isDrying: false }],
         deck: 1,
       },
+      options,
     );
     const sourceId = engine.asPlayerTwo().getCard(source).id as CardInstanceId;
 
@@ -5340,6 +5343,20 @@ describe("automated actions", () => {
     expect(block().fallbackTaken).toBeUndefined();
     expect(server.isGameOver()).toBe(false);
     // Still a dead end: the third time in a row it gives up.
+    expect(block().fallbackTaken).toBe("concede");
+  });
+
+  it("starts counting a blocked prompt again after a move from a connected player", () => {
+    const third = "player_three";
+    const engine = createStuckChoiceEngine({ additionalPlayers: { [third]: { deck: 1 } } });
+    const block = () => engine.asServer().takeAutomatedActionForCurrentActor();
+
+    expect(block().blocked).toBeDefined();
+    expect(block().blocked).toBeDefined();
+    expect(engine.asLorcanaPlayer(third).concede(third as never)).toBeSuccessfulCommand();
+
+    expect(block().fallbackTaken).toBeUndefined();
+    expect(block().fallbackTaken).toBeUndefined();
     expect(block().fallbackTaken).toBe("concede");
   });
 
