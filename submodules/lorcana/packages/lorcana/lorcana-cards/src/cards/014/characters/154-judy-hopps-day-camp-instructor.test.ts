@@ -62,7 +62,7 @@ describe("Judy Hopps - Day Camp Instructor", () => {
     ).toBeSuccessfulCommand();
     expect(g.asPlayerOne().getCardZone(nonInkable)).toBe("inkwell");
     expect(g.isCardFaceDown(nonInkable, "inkwell", PLAYER_ONE)).toBe(true);
-    expect(g.asPlayerOne().isExerted(nonInkable)).toBe(true);
+    expect(g.isExerted(nonInkable)).toBe(true);
     expect(g.asPlayerOne().playCard(third!)).toBeSuccessfulCommand();
     expect(
       g.asPlayerOne().resolvePendingByCard(third!, { resolveOptional: false }),
@@ -210,7 +210,7 @@ describe("Judy Hopps - Day Camp Instructor", () => {
     ).toBeSuccessfulCommand();
     expect(g.getCardInstanceIdsInZone("deck", PLAYER_ONE)).toEqual(ownDeck);
     expect(g.getCardInstanceIdsInZone("inkwell", PLAYER_TWO)).toContain(topId!);
-    expect(g.asPlayerTwo().isExerted(topId!)).toBe(true);
+    expect(g.isExerted(topId!)).toBe(true);
     expect(g.asServer().getAvailableInk(PLAYER_TWO)).toBe(0);
   });
 
@@ -317,7 +317,7 @@ describe("Judy Hopps - Day Camp Instructor", () => {
     ).toBeSuccessfulCommand();
 
     expect(testEngine.asPlayerOne().getCardZone(deckTopCard)).toBe("inkwell");
-    expect(testEngine.asPlayerOne().getCard(deckTopCard).exerted).toBe(true);
+    expect(testEngine.isExerted(deckTopCard)).toBe(true);
     expect(testEngine.isCardFaceDown(deckTopCard, "inkwell", PLAYER_ONE)).toBe(true);
     expect(testEngine.asPlayerOne().getZonesCardCount().deck).toBe(0);
     expect(testEngine.asServer().getAvailableInk(PLAYER_ONE)).toBe(0);

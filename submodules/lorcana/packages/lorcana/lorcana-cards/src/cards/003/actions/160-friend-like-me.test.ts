@@ -36,6 +36,6 @@ describe("Friend Like Me", () => {
     expect(testEngine.asPlayerTwo().getCardZone(tinkerBellPeterPansAlly)).toBe("inkwell");
     expect(testEngine.asPlayerTwo().getCardZone(goofyKnightForADay)).toBe("inkwell");
     expect(testEngine.isExerted(aladdinPrinceAli)).toBe(true);
-    expect(testEngine.asPlayerTwo().isExerted(simbaProtectiveCub)).toBe(true);
+    expect(testEngine.isExerted(simbaProtectiveCub)).toBe(true);
   });
 });

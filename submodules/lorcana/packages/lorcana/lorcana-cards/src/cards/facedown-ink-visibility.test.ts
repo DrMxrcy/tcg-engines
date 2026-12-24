@@ -5,11 +5,15 @@ import {
   LorcanaMultiplayerTestEngine,
   PLAYER_ONE,
   PLAYER_TWO,
+  createMockAction,
   createMockCharacter,
+  createMockItem,
 } from "@tcg/lorcana-engine/testing";
 import { letItGo } from "./001/actions/163-let-it-go";
 import { oneJumpAhead } from "./001/actions/164-one-jump-ahead";
 import { theFatesOnlyOneEye } from "./004/characters/089-the-fates-only-one-eye";
+import { kuzcoTemporaryWhale } from "./007/characters/045-kuzco-temporary-whale";
+import { trainingStaff } from "./007/items/204-training-staff";
 import { cheshireCatInexplicable } from "./010/characters/060-cheshire-cat-inexplicable";
 import { visitingChristmasPast } from "./011/actions/162-visiting-christmas-past";
 import { jiminyCricketGhostOfChristmasPast } from "./011/characters/146-jiminy-cricket-ghost-of-christmas-past";
@@ -56,15 +60,199 @@ describe("cards nobody can look at", () => {
       expect(ctx.zones.private?.cardIndex[countedId!]).toMatchObject({ ownerID: PLAYER_ONE });
       expect(JSON.stringify(boardFor(g, viewer))).not.toContain(secret.id);
     }
-    for (const viewer of VIEWERS.slice(1)) {
+    // Its owner never saw it either.
+    for (const viewer of VIEWERS) {
       const board = boardFor(g, viewer);
       expect(JSON.stringify(board)).not.toContain(`"${inkedId}"`);
+    }
+    for (const viewer of VIEWERS.slice(1)) {
+      const board = boardFor(g, viewer);
       const slots = board.players[PLAYER_ONE]!.inkwell;
       expect(slots).toEqual(
         slots.map((_, index) => `hidden:inkwell:${PLAYER_ONE}:${index}`) as typeof slots,
       );
       // Which ink is exerted stays public.
       expect(slots.map((id) => board.cards[id]?.exerted)).toContain(true);
+    }
+  });
+
+  it("a player finds the ink they saw on their board, and all of it once the game is over", () => {
+    const g = LorcanaMultiplayerTestEngine.createWithFixture(
+      { hand: [oneJumpAhead, secret], inkwell: oneJumpAhead.cost, deck: [secret, secret] },
+      { deck: 1 },
+    );
+    const [handId] = g.getCardInstanceIdsInZone("hand", PLAYER_ONE).slice(-1);
+    expect(g.asPlayerOne().ink(handId!)).toBeSuccessfulCommand();
+    expect(g.asPlayerOne().playCard(oneJumpAhead)).toBeSuccessfulCommand();
+    const blindId = g.getCardInstanceIdsInZone("inkwell", PLAYER_ONE).at(-1)!;
+
+    const during = boardFor(g, VIEWERS[0]!).players[PLAYER_ONE]!.inkwell;
+    expect(during).toContain(handId!);
+    expect(during).not.toContain(blindId);
+
+    expect(g.asPlayerOne().concede(PLAYER_ONE)).toBeSuccessfulCommand();
+    expect(boardFor(g, VIEWERS[0]!).players[PLAYER_ONE]!.inkwell).toContain(blindId);
+  });
+
+  it("a card revealed on its way into the inkwell is known to its owner, whatever it was before", () => {
+    const effects = {
+      back: { type: "return-random-from-inkwell", count: 9 },
+      top: {
+        type: "put-on-top",
+        target: {
+          selector: "chosen",
+          count: 1,
+          owner: "you",
+          zones: ["hand"],
+          cardTypes: ["character"],
+        },
+      },
+      route: {
+        type: "reveal-and-route",
+        target: "CONTROLLER",
+        routes: [],
+        fallback: { zone: "inkwell" },
+      },
+    };
+    const [back, top, route] = Object.entries(effects).map(([name, effect]) =>
+      createMockAction({
+        id: `facedown-ink-${name}`,
+        name,
+        cost: 0,
+        abilities: [{ type: "action", text: name, effect }] as never,
+      }),
+    );
+    const g = LorcanaMultiplayerTestEngine.createWithFixture(
+      { hand: [oneJumpAhead, back!, top!, route!], inkwell: oneJumpAhead.cost, deck: [secret] },
+      { deck: 1 },
+    );
+    const [secretId] = g.getCardInstanceIdsInZone("deck", PLAYER_ONE);
+    const ownInk = () => boardFor(g, VIEWERS[0]!).players[PLAYER_ONE]!.inkwell;
+    expect(g.asPlayerOne().playCard(oneJumpAhead)).toBeSuccessfulCommand();
+    expect(ownInk()).not.toContain(secretId!);
+
+    expect(g.asPlayerOne().playCard(back!)).toBeSuccessfulCommand();
+    expect(g.asPlayerOne().playCard(top!, { targets: [secretId!] })).toBeSuccessfulCommand();
+    expect(g.getCardInstanceIdsInZone("deck", PLAYER_ONE)).toEqual([secretId!]);
+    expect(g.asPlayerOne().playCard(route!)).toBeSuccessfulCommand();
+    expect(g.getCardInstanceIdsInZone("inkwell", PLAYER_ONE)).toEqual([secretId!]);
+    expect(ownInk()).toContain(secretId!);
+  });
+
+  it("a lasting effect does not name its source once that is back in a hidden zone", () => {
+    const shuffleItem = createMockAction({
+      id: "facedown-ink-shuffle-item",
+      name: "Shuffle Item",
+      cost: 0,
+      abilities: [
+        {
+          type: "action",
+          text: "Shuffle chosen item into its player's deck.",
+          effect: {
+            type: "shuffle-into-deck",
+            target: {
+              selector: "chosen",
+              count: 1,
+              owner: "any",
+              zones: ["play"],
+              cardTypes: ["item"],
+            },
+          },
+        },
+      ],
+    });
+    const cases = [
+      { hand: [secret], zone: "hand", hiddenFrom: VIEWERS.slice(1) },
+      { hand: [shuffleItem], zone: "deck", hiddenFrom: VIEWERS },
+    ] as const;
+    // An ability granted for the turn names the card that granted it.
+    const grantItem = createMockItem({
+      id: "facedown-ink-grant-item",
+      name: "Grant Item",
+      cost: 0,
+      abilities: [
+        {
+          type: "activated",
+          cost: { exert: true },
+          text: "Chosen character gains an ability this turn.",
+          effect: {
+            type: "grant-ability",
+            duration: "this-turn",
+            ability: {
+              type: "activated",
+              name: "GRANTED",
+              text: "Gain 1 lore.",
+              cost: { exert: true },
+              effect: { type: "gain-lore", amount: 1, target: "CONTROLLER" },
+            } as never,
+            target: {
+              selector: "chosen",
+              count: 1,
+              owner: "you",
+              zones: ["play"],
+              cardTypes: ["character"],
+            },
+          },
+        },
+      ],
+    });
+    {
+      const g = LorcanaMultiplayerTestEngine.createWithFixture(
+        { play: [{ card: secret, isDrying: false }, grantItem], hand: [shuffleItem], deck: 5 },
+        { deck: 1 },
+      );
+      const secretId = g.findCardInstanceId(secret, "play", PLAYER_ONE);
+      const itemId = g.findCardInstanceId(grantItem, "play", PLAYER_ONE);
+      expect(
+        g.asPlayerOne().activateAbility(grantItem, { targets: [secret] }),
+      ).toBeSuccessfulCommand();
+      expect(
+        g.asPlayerOne().playCard(shuffleItem, { targets: [grantItem] }),
+      ).toBeSuccessfulCommand();
+      for (const viewer of VIEWERS) {
+        const board = boardFor(g, viewer);
+        expect(board.cards[secretId]!.grantedAbilityTextEntries).toHaveLength(1);
+        expect(JSON.stringify(board)).not.toContain(`"${itemId}"`);
+        expect(JSON.stringify(viewFor(g, viewer))).not.toContain(`"${itemId}"`);
+      }
+    }
+    for (const { hand, zone, hiddenFrom } of cases) {
+      const g = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          play: [{ card: kuzcoTemporaryWhale, isDrying: false }, trainingStaff],
+          hand: [...hand],
+          inkwell: 5,
+          deck: 5,
+        },
+        { deck: 1 },
+      );
+      const kuzcoId = g.findCardInstanceId(kuzcoTemporaryWhale, "play", PLAYER_ONE);
+      const staffId = g.findCardInstanceId(trainingStaff, "play", PLAYER_ONE);
+      expect(
+        g.asPlayerOne().activateAbility(trainingStaff, { targets: [kuzcoTemporaryWhale] }),
+      ).toBeSuccessfulCommand();
+      if (zone === "hand") {
+        expect(g.asPlayerOne().ink(secret)).toBeSuccessfulCommand();
+        expect(
+          g.asPlayerOne().resolvePendingByCard(kuzcoTemporaryWhale, {
+            resolveOptional: true,
+            targets: [trainingStaff],
+          }),
+        ).toBeSuccessfulCommand();
+      } else {
+        expect(
+          g.asPlayerOne().playCard(shuffleItem, { targets: [trainingStaff] }),
+        ).toBeSuccessfulCommand();
+      }
+      expect(g.getCardInstanceIdsInZone(zone, PLAYER_ONE)).toContain(staffId);
+
+      for (const viewer of hiddenFrom) {
+        const board = boardFor(g, viewer);
+        expect(board.cards[kuzcoId]!.keywords).toContain("Challenger");
+        expect(board.activeEffects.map((effect) => effect.targetCardId)).toContain(kuzcoId);
+        expect(JSON.stringify(board)).not.toContain(`"${staffId}"`);
+        expect(JSON.stringify(viewFor(g, viewer))).not.toContain(`"${staffId}"`);
+      }
     }
   });
 

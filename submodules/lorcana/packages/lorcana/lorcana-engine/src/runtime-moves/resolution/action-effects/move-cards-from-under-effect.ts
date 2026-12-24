@@ -4,6 +4,7 @@ import type { CardPlayedPayload } from "../../../types";
 import type { LorcanaCardMeta } from "../../../types";
 import type { ActionResolutionInput, PlayCardExecutionContext } from "./types";
 import { emitTriggeredLorcanaEvent } from "../../effects/triggered-abilities";
+import { isFacedownUnderCardMeta } from "../../state/facedown-under-meta";
 import { recordCardLeftDiscard } from "../../state/discard-exit";
 import {
   isDiscardZoneKey,
@@ -76,6 +77,7 @@ function moveUnderCard(
   switch (destination) {
     case "inkwell-facedown-exerted": {
       const sourceZoneKey = ctx.framework.zones.getCardZone(cardId);
+      const unseenInk = isFacedownUnderCardMeta(ctx.cards.getMeta(cardId)) ? true : undefined;
       ctx.framework.zones.moveCard(cardId, {
         zone: "inkwell",
         playerId: ownerId,
@@ -86,6 +88,7 @@ function moveUnderCard(
         state: "exerted",
         publicFaceState: "faceDown",
         underFacedown: undefined,
+        unseenInk,
       });
       emitTriggeredLorcanaEvent(
         ctx,

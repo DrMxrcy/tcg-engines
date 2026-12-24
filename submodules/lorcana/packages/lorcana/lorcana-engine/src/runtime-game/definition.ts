@@ -29,7 +29,9 @@ import { createLorcanaRuntimeCardDeriver } from "../runtime-moves/state/runtime-
 import { lorcanaRuntimeFlow } from "../flow/runtime-flow-config";
 import {
   collectChoiceCardIds,
+  createHiddenIdCheck,
   filterLorcanaGForViewer,
+  maskHiddenIds,
   getOfferedCardIds,
   projectLorcanaBoardView,
 } from "./project-board";
@@ -209,6 +211,13 @@ export const lorcanaRuntimeConfig: MatchRuntimeConfig = {
     );
     if (staticResources && roleCtx.role !== "judge") {
       addFaceupDeckTops(view, state, staticResources);
+    }
+    if (roleCtx.role !== "judge" && view.ctx.zones.private) {
+      // A card in play keeps effects whose source may be back in a hidden hand or deck.
+      view.ctx.zones.private.cardMeta = maskHiddenIds(
+        view.ctx.zones.private.cardMeta,
+        createHiddenIdCheck(state, roleCtx, offeredCardIds),
+      );
     }
     return { ...view, G: filterLorcanaGForViewer(state, roleCtx, offeredCardIds) };
   },

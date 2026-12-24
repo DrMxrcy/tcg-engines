@@ -598,6 +598,8 @@ export interface LorcanaCardMeta extends Record<string, unknown> {
   isDrying?: boolean;
   /** Public face state for cards that can stay visible in an otherwise face-down zone */
   publicFaceState?: "faceUp" | "faceDown";
+  /** In an inkwell, put there without its owner seeing it (from the deck, or facedown under a card). */
+  unseenInk?: true;
   /** Location this character is at (if any) */
   atLocationId?: CardInstanceId;
   /** IDs of cards stacked under this top card (Shift stack) */

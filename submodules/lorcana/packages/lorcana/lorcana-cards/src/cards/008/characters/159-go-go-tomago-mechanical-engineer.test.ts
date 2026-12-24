@@ -56,7 +56,7 @@ describe("Go Go Tomago - Mechanical Engineer", () => {
       ).toBeSuccessfulCommand();
 
       expect(testEngine.asPlayerOne().getCardZone(deckCard)).toBe("inkwell");
-      expect(testEngine.asPlayerOne().isExerted(deckCard)).toBe(true);
+      expect(testEngine.isExerted(deckCard)).toBe(true);
     });
 
     it("does not put a card into inkwell when the optional is declined", () => {
@@ -111,7 +111,7 @@ describe("Go Go Tomago - Mechanical Engineer", () => {
 
       // The deck card should be in the inkwell, exerted
       expect(testEngine.asPlayerOne().getCardZone(deckCard)).toBe("inkwell");
-      expect(testEngine.asPlayerOne().isExerted(deckCard)).toBe(true);
+      expect(testEngine.isExerted(deckCard)).toBe(true);
       // The deck should be empty now
       expect(testEngine.asPlayerOne().getZonesCardCount().deck).toBe(0);
     });

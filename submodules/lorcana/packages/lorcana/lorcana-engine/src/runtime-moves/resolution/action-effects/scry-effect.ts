@@ -603,6 +603,7 @@ function moveDestinationCards(
         ctx.cards.patchMeta(cardId, {
           publicFaceState: isFaceUp ? "faceUp" : "faceDown",
           state,
+          unseenInk: undefined,
         });
         emitTriggeredLorcanaEvent(
           ctx,
