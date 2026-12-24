@@ -43,6 +43,30 @@ describe("Lilo - Bundled Up", () => {
     expect(testEngine.asPlayerOne().getCardZone(liloBundledUp)).toBe("play");
   });
 
+  it("prevents the damage even after another engine read the same state of the same match", () => {
+    const setup = (defender: typeof liloBundledUp | typeof heiheiBoatSnack) => {
+      const game = LorcanaMultiplayerTestEngine.createWithFixture(
+        { play: [{ card: defender, exerted: true, isDrying: false }] },
+        { play: [{ card: bagheeraGuardianJaguar, isDrying: false }] },
+      );
+      expect(game.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+      const state = structuredClone(game.asServer().getState());
+      game.loadState({ ...state, ctx: { ...state.ctx, matchID: "lilo-same-match" } } as never);
+      return game;
+    };
+    const other = setup(heiheiBoatSnack);
+    const game = setup(liloBundledUp);
+
+    expect(
+      other.asPlayerTwo().challenge(bagheeraGuardianJaguar, heiheiBoatSnack),
+    ).toBeSuccessfulCommand();
+    expect(
+      game.asPlayerTwo().challenge(bagheeraGuardianJaguar, liloBundledUp),
+    ).toBeSuccessfulCommand();
+    expect(game.asPlayerOne().getCardZone(liloBundledUp)).toBe("play");
+    expect(game.asPlayerOne().getDamage(liloBundledUp)).toBe(0);
+  });
+
   it("does not prevent damage on your own turn while the opponent holds priority", () => {
     const challenger = createMockCharacter({
       id: "lilo-bundled-up-own-turn-challenger",
