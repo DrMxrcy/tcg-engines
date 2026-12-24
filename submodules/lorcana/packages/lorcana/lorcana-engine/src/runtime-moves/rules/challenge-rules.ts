@@ -633,7 +633,7 @@ function getBodyguardCandidatesForOwner(
       return false;
     }
 
-    if (cantBeChallenged(ctx, candidateId)) {
+    if (cantBeChallenged(ctx, candidateId, attackerId)) {
       return false;
     }
 
