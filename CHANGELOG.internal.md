@@ -20,54 +20,60 @@ _Full work log — every item, including internal/dev work. The curated public c
 - (pending) Shared: a replay step with a bad list position breaks playback
 - (pending) Shared: after one failed refresh the game connection can drop for good
 - (pending) Shared: one storage error hides the saved replays until the page is reloaded
+- (pending) Lorcana: Shift does not carry over keywords lost and classifications gained for the turn
+- (pending) Lorcana: Sisu - Uniting Dragon can keep a Dragon out of hand and does not reveal the card to everyone
+- (pending) Lorcana: Ursula - Deceiver of All can replay any song in the discard, not only the one she sang
+- (pending) Lorcana: a static strength bonus that is dropped once is not given back in the same calculation
+- (pending) Lorcana: the simulator marks an opponent as able to act before the controller picks the trigger order
+- (pending) Lorcana: the bot may not plan a chosen exert cost when there are more cards than needed, or a Shift with several targets
 
 ### ⚡ Improved
 - (pending) Lorcana: measure the speed and small-gap findings of the review and file only the proven ones
 
-## v0.8.5 — (in progress)
+## v0.8.5 — 2026-12-24
 
 ### 🐛 Fixed
-- (pending) Lorcana: a "you may" look at the deck accepts an answer sent before the cards are shown (Priscilla - Efficient Clerk, Cinderella - Unintentional Icon)
-- (pending) Lorcana: "quest with all" lets a second character quest without paying its ink (RC - Remote-Controlled Car)
-- (pending) Lorcana: an opponent who has to choose can resolve a trigger before its controller picks the order
-- (pending) Lorcana: a finished game can be undone after a concede or a winning quest
-- (pending) Lorcana: a shuffle can be undone
-- (pending) Lorcana: keeping the whole hand as the last mulligan can be undone after turn 1 has started
-- (pending) Lorcana: a required target can be left out when another part of the effect is filled
-- (pending) Lorcana: the check on which card an effect may play can be skipped
-- (pending) Lorcana: an activated ability accepts a choose-one mode that does not exist
-- (pending) Lorcana: targets are accepted unchecked when a prompt has no legal card
-- (pending) Lorcana: a looked-at or revealed card can still be located after it moves or the deck is shuffled
-- (pending) Lorcana: a "next turn" effect ends the same effect that is active this turn
-- (pending) Lorcana: in a 3 or 4 player game the Supercharge choice goes to the wrong opponent
-- (pending) Lorcana: Sisu - Uniting Dragon finishes before her repeat is answered
-- (pending) Lorcana: a strength bonus stays after its "while this has N strength" condition stops being true
-- (pending) Lorcana: a Bodyguard this attacker cannot challenge still protects the others
-- (pending) Lorcana: John Smith - Undaunted Protector blocks choosing him together with another character
-- (pending) Lorcana: Merlin's Wand discounts every card when no name was chosen
-- (pending) Lorcana: Maleficent & Diablo - Evil Incarnate is not offered her ink Shift with fewer than five characters in the discard
-- (pending) Lorcana: "for each" repeats keep the first target when the target is written another way
-- (pending) Lorcana: a discard mode is offered when no card fits its filter
-- (pending) Lorcana: cards put under Mickey Mouse - Bob Cratchit from the discard may not count as leaving it (Kristoff - Icy Explorer)
-- (pending) Lorcana: one card may pay two exert costs of the same ability
-- (pending) Lorcana: the bot reads its real deck before a look at the top cards
-- (pending) Lorcana: the bot never shifts onto an exerted or drying character, or onto an item
-- (pending) Lorcana: the deck-aware bot can play a card before a quest that wins the game
-- (pending) Lorcana: skipping a stalling player clears the game log and restarts event numbers
-- (pending) Lorcana: a clock that runs backwards gives a player extra time
-- (pending) Lorcana: a deck entry or player named like a built-in ("toString") is read as a card or crashes
-- (pending) Lorcana: a private value inside another private value reaches a player who may not see it
-- (pending) Lorcana: the state prepared for logging still holds every hand and deck
-- (pending) Lorcana: 11 simulator tests fail and nobody runs the simulator suite (animation packets, Lady, Mulan, The Mob Song)
-- (pending) Lorcana: the owner's board keeps the id of ink they never saw, and lasting effects keep the id of a card that went back to a hidden hand
-- (pending) Lorcana: Hades - Ruthless Tyrant and Scar - Heartless Hunter draw when the damage they deal is prevented (needs a ruling)
-- (pending) Lorcana: a player replay that starts mid-game may leave out the top card shown by Merlin's Cottage
-- (pending) Lorcana: Graveyard of Christmas Future banishes itself with no card under it (needs a ruling)
-- (pending) Lorcana: the bot never accepts Antonio Madrigal's deck search, and the one-step answer fails when only one card matches
-- (pending) Lorcana: the test client reports success when a move fails while it executes
+- Lorcana: a "you may" look at the deck accepts an answer sent before the cards are shown (Priscilla - Efficient Clerk, Cinderella - Unintentional Icon)
+- Lorcana: "quest with all" lets a second character quest without paying its ink (RC - Remote-Controlled Car)
+- Lorcana: an opponent who has to choose can resolve a trigger before its controller picks the order
+- Lorcana: a finished game can be undone after a concede or a winning quest
+- Lorcana: a shuffle can be undone
+- Lorcana: keeping the whole hand as the last mulligan can be undone after turn 1 has started
+- Lorcana: a required target can be left out when another part of the effect is filled
+- Lorcana: the check on which card an effect may play can be skipped
+- Lorcana: an activated ability accepts a choose-one mode that does not exist
+- Lorcana: targets are accepted unchecked when a prompt has no legal card
+- Lorcana: a looked-at or revealed card can still be located after it moves or the deck is shuffled
+- Lorcana: a "next turn" effect ends the same effect that is active this turn
+- Lorcana: in a 3 or 4 player game the Supercharge choice goes to the wrong opponent
+- Lorcana: Sisu - Uniting Dragon finishes before her repeat is answered
+- Lorcana: a strength bonus stays after its "while this has N strength" condition stops being true
+- Lorcana: a Bodyguard this attacker cannot challenge still protects the others
+- Lorcana: John Smith - Undaunted Protector blocks choosing him together with another character
+- Lorcana: Merlin's Wand discounts every card when no name was chosen
+- Lorcana: Maleficent & Diablo - Evil Incarnate is not offered her ink Shift with fewer than five characters in the discard
+- Lorcana: "for each" repeats keep the first target when the target is written another way
+- Lorcana: a discard mode is offered when no card fits its filter
+- Lorcana: cards put under Mickey Mouse - Bob Cratchit from the discard may not count as leaving it (Kristoff - Icy Explorer)
+- Lorcana: one card may pay two exert costs of the same ability
+- Lorcana: the bot reads its real deck before a look at the top cards
+- Lorcana: the bot never shifts onto an exerted or drying character, or onto an item
+- Lorcana: the deck-aware bot can play a card before a quest that wins the game
+- Lorcana: skipping a stalling player clears the game log and restarts event numbers
+- Lorcana: a clock that runs backwards gives a player extra time
+- Lorcana: a deck entry or player named like a built-in ("toString") is read as a card or crashes
+- Lorcana: a private value inside another private value reaches a player who may not see it
+- Lorcana: the state prepared for logging still holds every hand and deck
+- Lorcana: 11 simulator tests fail and nobody runs the simulator suite (animation packets, Lady, Mulan, The Mob Song)
+- Lorcana: the owner's board keeps the id of ink they never saw, and lasting effects keep the id of a card that went back to a hidden hand
+- Lorcana: Hades - Ruthless Tyrant and Scar - Heartless Hunter draw when the damage they deal is prevented (needs a ruling)
+- Lorcana: a player replay that starts mid-game may leave out the top card shown by Merlin's Cottage
+- Lorcana: Graveyard of Christmas Future banishes itself with no card under it (needs a ruling)
+- Lorcana: the bot never accepts Antonio Madrigal's deck search, and the one-step answer fails when only one card matches
+- Lorcana: the test client reports success when a move fails while it executes
 
 ### ⚡ Improved
-- (pending) Lorcana: replay the review cases on the v0.8.4 fixes and replace the tests that check nothing
+- Lorcana: replay the review cases on the v0.8.4 fixes and replace the tests that check nothing
 
 ## v0.8.4 — 2026-12-24
 

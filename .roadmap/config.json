@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "1.0.0",
-  "nextId": 341,
+  "nextId": 347,
   "items": [
     {
       "id": 1,
@@ -2986,6 +2986,54 @@
       "type": "bug",
       "version": "0.8.5",
       "file": "plans/340-lorcana-the-test-client-reports-success-when-a-move-fails-while-it-executes.md"
+    },
+    {
+      "id": 341,
+      "slug": "lorcana-shift-does-not-carry-over-keywords-lost-and-classifications-gained-for-the-turn",
+      "title": "Lorcana: Shift does not carry over keywords lost and classifications gained for the turn",
+      "type": "bug",
+      "version": "0.8.6",
+      "file": "plans/341-lorcana-shift-does-not-carry-over-keywords-lost-and-classifications-gained-for-the-turn.md"
+    },
+    {
+      "id": 342,
+      "slug": "lorcana-sisu-uniting-dragon-can-keep-a-dragon-out-of-hand-and-does-not-reveal-the-card-to-everyone",
+      "title": "Lorcana: Sisu - Uniting Dragon can keep a Dragon out of hand and does not reveal the card to everyone",
+      "type": "bug",
+      "version": "0.8.6",
+      "file": "plans/342-lorcana-sisu-uniting-dragon-can-keep-a-dragon-out-of-hand-and-does-not-reveal-the-card-to-everyone.md"
+    },
+    {
+      "id": 343,
+      "slug": "lorcana-ursula-deceiver-of-all-can-replay-any-song-in-the-discard-not-only-the-one-she-sang",
+      "title": "Lorcana: Ursula - Deceiver of All can replay any song in the discard, not only the one she sang",
+      "type": "bug",
+      "version": "0.8.6",
+      "file": "plans/343-lorcana-ursula-deceiver-of-all-can-replay-any-song-in-the-discard-not-only-the-one-she-sang.md"
+    },
+    {
+      "id": 344,
+      "slug": "lorcana-a-static-strength-bonus-that-is-dropped-once-is-not-given-back-in-the-same-calculation",
+      "title": "Lorcana: a static strength bonus that is dropped once is not given back in the same calculation",
+      "type": "bug",
+      "version": "0.8.6",
+      "file": "plans/344-lorcana-a-static-strength-bonus-that-is-dropped-once-is-not-given-back-in-the-same-calculation.md"
+    },
+    {
+      "id": 345,
+      "slug": "lorcana-the-simulator-marks-an-opponent-as-able-to-act-before-the-controller-picks-the-trigger-order",
+      "title": "Lorcana: the simulator marks an opponent as able to act before the controller picks the trigger order",
+      "type": "bug",
+      "version": "0.8.6",
+      "file": "plans/345-lorcana-the-simulator-marks-an-opponent-as-able-to-act-before-the-controller-picks-the-trigger-order.md"
+    },
+    {
+      "id": 346,
+      "slug": "lorcana-the-bot-may-not-plan-a-chosen-exert-cost-when-there-are-more-cards-than-needed-or-a-shift-with-several-targets",
+      "title": "Lorcana: the bot may not plan a chosen exert cost when there are more cards than needed, or a Shift with several targets",
+      "type": "bug",
+      "version": "0.8.6",
+      "file": "plans/346-lorcana-the-bot-may-not-plan-a-chosen-exert-cost-when-there-are-more-cards-than-needed-or-a-shift-with-several-targets.md"
     }
   ],
   "settings": {
@@ -2993,7 +3041,7 @@
     "gitTagOnRelease": false,
     "requireAcceptance": true
   },
-  "last_seen_sha": "613ff4b3dcb4772f9dc2b2cc98660accf43cd5cf",
+  "last_seen_sha": "a38def7c32cce85272d0673ac39371bebb7b10d5",
   "versionDates": {
     "0.1.1": "2026-12-12",
     "0.1.0": "2026-12-12",
@@ -3009,7 +3057,8 @@
     "0.8.1": "2026-12-22",
     "0.8.2": "2026-12-23",
     "0.8.3": "2026-12-24",
-    "0.8.4": "2026-12-24"
+    "0.8.4": "2026-12-24",
+    "0.8.5": "2026-12-24"
   },
   "releaseNotes": {
     "0.3.0": "A big round of rules accuracy for Lorcana games. Several cards now match their printed text exactly, multi-player effects resolve in the right order, revealed cards stay hidden once they move, and the computer opponent no longer gets stuck shuffling characters between locations. Saved games now reload exactly as they were, the Hyperia City ban list and set rules are in place, and two new promo cards are playable. Thanks for playing!",
