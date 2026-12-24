@@ -34,3 +34,7 @@ created: 2026-12-23
   > evidence: 41852c6d8: the prompt inherits whether it can be declined, and each prompt of a "you may" stores the steps after it (continuation.afterDecline), without the ones inside it. Self-review: spec and quality pass; the independent review of the shared resolver is done with the version review (2026-12-24)
 - [x] Step 3: Run the engine, card and adapter suites, types and lint on fivem; no new failures
   > evidence: fivem on ink/app c25335595: engine 1891 pass 0 fail, cards 12050 pass 0 fail, adapter 52 pass 0 fail, types 0 errors, format and lint clean (2026-12-24)
+
+## ⚖️ Rulings
+
+- **Ruling (2026-12-24, agent):** v0.8.3 release review: declining at the target prompt used up a "once" ability (Ares - God of War), because the steps after the decline counted as a full resolution (CR 6.1.13.2). Fixed in ink/app 715b65ace, with a test that fails on 890e74980.
