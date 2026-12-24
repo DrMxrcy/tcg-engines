@@ -5,6 +5,7 @@ type: bug
 version: 0.8.4
 status: done
 created: 2026-12-24
+bugsFound: 329
 ---
 
 # 🐛 Plan 260: Lorcana: facedown cards under a character can be identified by every viewer (Boost)

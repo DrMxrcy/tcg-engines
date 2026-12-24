@@ -5,6 +5,7 @@ type: bug
 version: 0.8.4
 status: done
 created: 2026-12-24
+bugsFound: 330
 ---
 
 # 🐛 Plan 285: Lorcana: the projected board gives every viewer the real ids of facedown ink

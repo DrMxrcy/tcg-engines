@@ -59,6 +59,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 - (pending) Lorcana: a private value inside another private value reaches a player who may not see it
 - (pending) Lorcana: the state prepared for logging still holds every hand and deck
 - (pending) Lorcana: 11 simulator tests fail and nobody runs the simulator suite (animation packets, Lady, Mulan, The Mob Song)
+- (pending) Lorcana: the owner's board keeps the id of ink they never saw, and lasting effects keep the id of a card that went back to a hidden hand
 
 ### ⚡ Improved
 - (pending) Lorcana: replay the review cases on the v0.8.4 fixes and replace the tests that check nothing
@@ -97,6 +98,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 - Lorcana: some viewers miss a public reveal, and a private look at the inkwell lasts too long
 - Lorcana: an activated "choose one" ability accepts a mode with no legal card while another mode has one
 - Lorcana: a cost you can no longer pay still pays out, and damage an opponent removes counts as yours (Finish Line, Syndrome's Remote, Bruno, Aurora)
+- Lorcana: your own view shows the id of your facedown Boost card, loses which offered card is under which character, and forgets that you already inked
 
 ## v0.8.3 — 2026-12-24
 

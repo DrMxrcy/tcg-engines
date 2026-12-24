@@ -18,7 +18,15 @@ _Plus behind-the-scenes performance and reliability work._
 
 ## v0.8.4 — 2026-12-24
 
-_Plus behind-the-scenes performance and reliability work._
+A fairness and card accuracy update for Lorcana games:
+
+- Hidden cards stay hidden: cards under a Boost character, cards chosen from a hidden hand, and cards you look at in private are no longer given away in the log or on the board.
+- Around 70 cards now follow their printed text more closely, including Minnie Mouse - Dazzling Dancer, Belle - Mechanic Extraordinaire and Sudden Scare.
+- "Choose one" cards no longer let you pick a mode that can't do anything while the other one can.
+- "You may do this to get that" now pays out only when you really did it, for example with Sugar Rush Speedway - Finish Line.
+- One undo takes back your move and what it set off.
+
+Thanks for playing!
 
 ## v0.8.3 — 2026-12-24
 
