@@ -1,0 +1,47 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/core/runtime/time-control.ts
+  s_e4c6f0cd410830::t_9c84f15dc195a9 262
+  s_e4c6f0cd410830::t_bfcc23238161cf 243
+  s_e4c6f0cd410830::t_58f46ec298430b 57-58
+  s_e4c6f0cd410830::t_780deafcf95a35 238-239
+  s_e4c6f0cd410830::t_f0e26f244aa4a7 210-217
+  s_e4c6f0cd410830::t_eebefd17132a7b 253-255,257
+  s_e4c6f0cd410830::t_1c1a62da0a8f24 630,633-636
+  s_e4c6f0cd410830::t_cfa4f6b0d5b1a8 605,607
+submodules/lorcana/packages/lorcana/lorcana-engine/src/core/runtime/time-control.test.ts
+  s_e4c6f0cd410830::t_918a4f4006ba06 295-303,306-316,324-351
+  s_e4c6f0cd410830::t_65d9ab76a35417 304-305
+  s_e4c6f0cd410830::t_2f007f05bd87bc 11
+submodules/lorcana/packages/lorcana/lorcana-engine/src/core/engine/server-engine.ts
+  s_e4c6f0cd410830::t_003b8300a873bb 46
+  s_e4c6f0cd410830::t_23de961070eb8f 371-387
+submodules/lorcana/packages/lorcana/lorcana-engine/src/core/runtime/match-runtime.ts
+  s_e4c6f0cd410830::t_77e21e626defc0 336-344
+submodules/lorcana/packages/lorcana/lorcana-engine/src/lorcana-server.ts
+  s_e4c6f0cd410830::t_546b448b38b4f8 262,264-266
+  s_e4c6f0cd410830::t_20359db3f3fe57 263
+submodules/lorcana/packages/lorcana/lorcana-server-adapter/src/lorcana-server-engine.ts
+  s_e4c6f0cd410830::t_20359db3f3fe57 248-252
+  s_e4c6f0cd410830::t_b64f86ce4762df 212
+submodules/lorcana/packages/lorcana/lorcana-server-adapter/src/lorcana-server-engine.timeout.test.ts
+  s_e4c6f0cd410830::t_f0247a942ab5aa 2-13,82-112,114-122,124-132,134
+submodules/lorcana/packages/lorcana/lorcana-engine/src/core/runtime/match-runtime.commands.ts
+  s_e4c6f0cd410830::t_59d34f1b3387bd 27
+  s_e4c6f0cd410830::t_f7b9a212470bd7 201
+  s_e4c6f0cd410830::t_c50b61ff6c2142 189
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6c4d374da9b2260d3c701352d2611234d3ded018",
+  "prompts": {},
+  "sessions": {
+    "s_e4c6f0cd410830": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "38c89785-ec19-4d28-bb06-241dd59a7b1c",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}

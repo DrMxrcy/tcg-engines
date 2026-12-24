@@ -1,0 +1,23 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/composed-effect-resolver.ts
+  s_e4c6f0cd410830::t_48375df71d826a 2565-2566,4019,4021-4035,4038
+  s_e4c6f0cd410830::t_88f185d0a8fb06 4036-4037
+submodules/lorcana/packages/lorcana/lorcana-engine/src/testing/for-each-chosen-target.test.ts
+  s_e4c6f0cd410830::t_88f185d0a8fb06 10-16,57-59,77-83
+  s_e4c6f0cd410830::t_29292e1f2376a5 1-9,17-56,60-76,84-93
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "78eef15ad306c201b1e22200c65defd55f70d350",
+  "prompts": {},
+  "sessions": {
+    "s_e4c6f0cd410830": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "38c89785-ec19-4d28-bb06-241dd59a7b1c",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}

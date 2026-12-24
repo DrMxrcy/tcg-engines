@@ -1,0 +1,19 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/011/locations/135-graveyard-of-christmas-future-lonely-resting-place.test.ts
+  s_e4c6f0cd410830::t_8e10bdfa07a524 117-139
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "348580c691d468b64e2a75ffc03429625f8ff278",
+  "prompts": {},
+  "sessions": {
+    "s_e4c6f0cd410830": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "38c89785-ec19-4d28-bb06-241dd59a7b1c",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}

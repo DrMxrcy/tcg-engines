@@ -1,0 +1,31 @@
+submodules/agnostic-simulator/packages/shared/src/game-engine/move-logs.ts
+  s_e4c6f0cd410830::t_c0ef56c10db55a 162
+  s_e4c6f0cd410830::t_791f28b0236e24 216,267,295,306,327
+  s_e4c6f0cd410830::t_7756fdfcf4cd32 293-294
+  s_e4c6f0cd410830::t_1f41496fa5dec4 356
+  s_e4c6f0cd410830::t_28f48e0db23034 297-298
+  s_e4c6f0cd410830::t_59f50e5eb9eda3 436-440,443-445
+  s_e4c6f0cd410830::t_fd71ddfb268d9d 171-185
+  s_e4c6f0cd410830::t_20c39085ffbb79 441-442
+  s_e4c6f0cd410830::t_b851fc1dcd56b6 311-312
+  s_e4c6f0cd410830::t_6f9a64865c5a2d 152,346
+submodules/agnostic-simulator/packages/shared/src/game-engine/move-logs.test.ts
+  s_e4c6f0cd410830::t_dca3d7dfab4745 223-225,231-290
+  s_e4c6f0cd410830::t_61ce1106c61b3f 226-230
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "69cef24d9db5c14aef92e7bf9135054ac1a7709f",
+  "prompts": {},
+  "sessions": {
+    "s_e4c6f0cd410830": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "38c89785-ec19-4d28-bb06-241dd59a7b1c",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
