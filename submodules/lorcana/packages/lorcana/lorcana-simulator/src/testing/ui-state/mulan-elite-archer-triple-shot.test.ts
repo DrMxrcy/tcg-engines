@@ -72,7 +72,9 @@ describe("Mulan - Elite Archer | TRIPLE SHOT | UI prompt", () => {
       "Deal damage to",
       "Deal damage to",
     ]);
-    expect(snapshot?.message).toBe("Choose the character to deal damage to.");
+    // A flat prompt has no active slot; the UI then shows the session's own copy.
+    expect(snapshot?.prompt?.activeSlotIndex).toBeNull();
+    expect(snapshot?.message).toBeNull();
   });
 
   it("allows selecting between 0 and 2 targets (count.upTo: 2)", () => {

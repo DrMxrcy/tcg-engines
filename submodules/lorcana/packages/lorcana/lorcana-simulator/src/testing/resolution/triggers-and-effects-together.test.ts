@@ -96,9 +96,12 @@ describe("Robin Hood - Sharpshooter: MY GREATEST PERFORMANCE - Whenever this cha
 
     // Aurelian's trigger: look at top card, put on top or bottom
     // Top of deck after scry discard: suddenChill, julietaMadrigalExcellentCook
+    // The card is placed only after the look showed it
     expect(
-      testEngine.asPlayerOne().resolveOnlyBag({
-        resolveOptional: true,
+      testEngine.asPlayerOne().resolveOnlyBag({ resolveOptional: true }),
+    ).toBeSuccessfulCommand();
+    expect(
+      testEngine.asPlayerOne().resolveNextPending({
         destinations: [{ zone: "deck-top", cards: [suddenChill] }],
       }),
     ).toBeSuccessfulCommand();

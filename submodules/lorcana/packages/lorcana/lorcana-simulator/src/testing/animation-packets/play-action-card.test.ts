@@ -5,9 +5,10 @@ import {
   mickeyMouseTrueFriend,
   minnieMouseAlwaysClassy,
 } from "@tcg/lorcana-cards/cards/001";
+import { animationsOf } from "./derived-animations";
 
 describe("Play Action Card Animation", () => {
-  it("emits boardMove and play.action packets for action cards", () => {
+  it("derives boardMove and play.action packets for action cards", () => {
     const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
       hand: [developYourBrain],
       inkwell: developYourBrain.cost,
@@ -15,9 +16,9 @@ describe("Play Action Card Animation", () => {
     });
 
     const card = testEngine.asServer().getCard(developYourBrain);
-    testEngine.asLorcanaPlayerOne().playCard(developYourBrain);
-    const packet = testEngine.asLorcanaPlayerOne().getLastPacketUpdate();
-    const animations = packet?.animations ?? [];
+    const { derived: animations } = animationsOf(testEngine, () =>
+      testEngine.asLorcanaPlayerOne().playCard(developYourBrain),
+    );
 
     const boardMoveAnimation = animations.find((a) => a.kind === "lorcana.boardMove");
     expect(boardMoveAnimation).toBeDefined();

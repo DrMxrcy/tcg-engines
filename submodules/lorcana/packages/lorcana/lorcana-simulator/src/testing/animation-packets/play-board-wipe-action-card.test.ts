@@ -6,9 +6,10 @@ import {
   mickeyMouseTrueFriend,
 } from "@tcg/lorcana-cards/cards/001";
 import { mufasaBetrayedLeader } from "@tcg/lorcana-cards/cards/002";
+import { animationsOf } from "./derived-animations";
 
 describe("Play Board Wipe Action Card Animation", () => {
-  it("emits banish boardMove packets for characters removed by Be Prepared", () => {
+  it("derives banish boardMove packets for characters removed by Be Prepared", () => {
     const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
       {
         hand: [bePrepared],
@@ -21,9 +22,9 @@ describe("Play Board Wipe Action Card Animation", () => {
       },
     );
 
-    testEngine.asLorcanaPlayerOne().playCard(bePrepared);
-    const packet = testEngine.asLorcanaPlayerOne().getLastPacketUpdate();
-    const animations = packet?.animations ?? [];
+    const { derived: animations } = animationsOf(testEngine, () =>
+      testEngine.asLorcanaPlayerOne().playCard(bePrepared),
+    );
 
     const banishAnimations = animations.filter(
       (animation) =>

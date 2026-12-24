@@ -133,7 +133,7 @@ describe("The Mob Song | UI prompt", () => {
     expect(candidateIds).toContain(p2bId);
   });
 
-  it("excludes already-selected cards from subsequent slot candidates", () => {
+  it("excludes already-selected cards from the remaining candidates", () => {
     const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
       {
         hand: [theMobSong],
@@ -153,19 +153,19 @@ describe("The Mob Song | UI prompt", () => {
     const p1aId = testEngine.asPlayerOne().getCard(p1CharA).id;
     const p2aId = testEngine.asPlayerTwo().getCard(p2CharA).id;
 
-    // Simulate: user has selected p1CharA in slot 0, now viewing slot 1.
+    // Simulate: user has selected p1CharA and picks the next target.
     const snapshot = snapshotPendingPrompt(testEngine, {
       playerId: PLAYER_ONE,
       selectedTargets: [p1aId],
     });
 
-    // Slot 0 is filled; slot 1 is now active.
-    expect(snapshot?.prompt?.activeSlotIndex).toBe(1);
+    // A flat prompt has no active slot: the chooser toggles cards in any order.
+    expect(snapshot?.prompt?.activeSlotIndex).toBeNull();
 
-    // p1CharA (already in slot 0) must not appear in slot 1's candidates.
-    const slot1Candidates = snapshot?.prompt?.candidateEntries.map((e) => e.cardId) ?? [];
-    expect(slot1Candidates).not.toContain(p1aId);
-    expect(slot1Candidates).toContain(p2aId);
+    // p1CharA (already selected) must not be offered again.
+    const remainingCandidates = snapshot?.prompt?.candidateEntries.map((e) => e.cardId) ?? [];
+    expect(remainingCandidates).not.toContain(p1aId);
+    expect(remainingCandidates).toContain(p2aId);
   });
 
   it("does not open any prompt when there are no valid targets", () => {

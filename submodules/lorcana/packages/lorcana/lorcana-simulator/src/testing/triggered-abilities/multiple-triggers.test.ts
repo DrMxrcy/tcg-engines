@@ -305,9 +305,9 @@ describe("Multiple Triggers Scenario", () => {
       | {
           family: "resolveBag";
           bagId: string;
-          destinations?: Array<{ zone: string; cards: string[] }>;
         }
       | undefined;
+    let mufasaDestinations: Array<{ zone: string; cards: string[] }> | undefined;
     let stepsTaken = 0;
     const maxSteps = 40;
 
@@ -328,6 +328,12 @@ describe("Multiple Triggers Scenario", () => {
         result.selectedCandidate.bagId === mufasaBagId
       ) {
         mufasaResolutionCandidate = result.selectedCandidate;
+        // The top card is still unseen, so nothing can be placed yet.
+        expect(result.selectedCandidate.destinations).toBeUndefined();
+      }
+
+      if (result.selectedCandidate?.family === "resolveEffect") {
+        mufasaDestinations ??= result.selectedCandidate.destinations;
       }
 
       if (sawTriggerWindow && bagCount === 0 && pendingEffectCount === 0) {
@@ -339,9 +345,7 @@ describe("Multiple Triggers Scenario", () => {
     expect(sawTriggerWindow).toBe(true);
     expect(mufasaResolutionCandidate?.family).toBe("resolveBag");
     expect(mufasaResolutionCandidate?.bagId).toBe(mufasaBagId);
-    expect(
-      mufasaResolutionCandidate?.destinations?.some((destination) => destination.zone === "play"),
-    ).toBe(true);
+    expect(mufasaDestinations?.some((destination) => destination.zone === "play")).toBe(true);
     expect(stepsTaken).toBeLessThan(maxSteps);
     expect(testEngine.asServer().isGameOver()).toBe(false);
     expect(testEngine.asPlayerOne().getBagCount()).toBe(0);
