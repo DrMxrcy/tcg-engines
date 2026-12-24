@@ -1,0 +1,33 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/flow/runtime-flow-config.ts
+  s_4f5aa90852799f::t_e482cc35644e05 7,289
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/moves/setup/leave-during-setup.ts
+  s_4f5aa90852799f::t_a34f07fe655926 8,66
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/moves/turn/leave-game.ts
+  s_4f5aa90852799f::t_c3d8722d24ea56 7,185
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/moves/turn/pass-turn.ts
+  s_4f5aa90852799f::t_ba4740f3849b81 33,487
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/state/game-state-check.ts
+  s_4f5aa90852799f::t_64aa017474e828 45,120,126,144,147
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/state/player-removal.ts
+  s_4f5aa90852799f::t_71bf8d36432ff2 12,22,50
+submodules/lorcana/packages/lorcana/lorcana-engine/src/types/runtime-state.ts
+  s_4f5aa90852799f::t_dd36c74aeca3a2 692-698,764-771,781-782,784-785
+submodules/lorcana/packages/lorcana/lorcana-engine/src/types/seat-order-integer-ids.test.ts
+  s_4f5aa90852799f::t_778986abf94d53 1-44
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "58e0564a5f138ee960271812242aa0e44662bd84",
+  "prompts": {},
+  "sessions": {
+    "s_4f5aa90852799f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "24834716-0d0c-400a-b31d-08311792286f",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
