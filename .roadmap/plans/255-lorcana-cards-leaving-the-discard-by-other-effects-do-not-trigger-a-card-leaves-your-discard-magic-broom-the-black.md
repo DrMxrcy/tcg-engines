@@ -3,7 +3,7 @@ id: 255
 title: Lorcana: cards leaving the discard by other effects do not trigger "a card leaves your discard" (Magic Broom, The Black Cauldron with Kristoff - Icy Explorer)
 type: bug
 version: 0.8.3
-status: planned
+status: active
 created: 2026-12-24
 foundIn: 225
 ---
@@ -13,19 +13,21 @@ foundIn: 225
 
 ## 🔍 Symptom & Reproduction
 - **Observed:** shuffle-into-deck-effect.ts:81 and put-under-effect.ts:259, :277 record the discard exit but emit no leave-discard event; both reproduced by the v0.8.2 release review. Same shape, traced only: put-in-hand-effect.ts:103, play-card-effect.ts:1209, :1345, :1403, state/match-rules.ts:291.
-- **Expected:**
-- **Repro steps:**
+- **Expected:** Every card that leaves a discard triggers "a card leaves your discard" once.
+- **Repro steps:** With Kristoff - Icy Explorer in play, move a card out of your discard with Magic Broom - Bucket Brigade, The Black Cauldron, Revive or a Pack Rush reshuffle.
 
 ## 🩺 Root Cause
-- **Culprit:**
-- **Why:**
+- **Culprit:** shuffle-into-deck, put-under, put-in-hand and play-card effects, and `refillDeckFromDiscard`
+- **Why:** Each counted the exit but only some paths also sent the event. `recordCardLeftDiscard` (state/discard-exit.ts) now does both.
 
 ## ✅ Acceptance
 - **Passes when:** the repro steps above no longer reproduce the symptom
 - **Passes when:** the regression test fails on the old code and passes on the fix
-- **Fails if:** <previously green test or adjacent behavior breaks>
+- **Fails if:** one card leaving a discard triggers twice, or a reshuffle at the end of a turn skips the trigger.
 
 ## 🛠️ Checklist
-- [ ] Step 1: Write a reproduction test
-- [ ] Step 2: Apply the fix
+- [x] Step 1: Write a reproduction test
+  > evidence: 4 new tests in 051-kristoff-icy-explorer.test.ts (Magic Broom, The Black Cauldron, Revive, Pack Rush reshuffle): all 4 fail on the old engine, pass on the new one (2026-12-24)
+- [x] Step 2: Apply the fix
+  > evidence: ink/app 3acf599c5 (2026-12-24)
 - [ ] Step 3: Verify suite is green

@@ -34,3 +34,7 @@ created: 2026-12-23
   > evidence: Targets now say other characters; the Fabled and enchanted printings share the same encoding. (2026-12-24)
 - [x] Step 3: Run the engine, card and adapter suites, types and lint on fivem; no new failures
   > evidence: Full run of ink/app 3ed6ab535 on fivem 2026-12-24: engine 1906 pass / 0 fail, cards 12060 / 0, server adapter 53 / 0, check-types 0 errors, vp fmt and lint clean. (2026-12-24)
+
+## ⚖️ Rulings
+
+- **Ruling (2026-12-24, agent):** Correction to the step 2 evidence: each of the two cards has only one printing in the catalogue, so there is no other printing to compare.
