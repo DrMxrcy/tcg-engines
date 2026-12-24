@@ -43,6 +43,19 @@ describe("alterHand", () => {
     engine?.dispose();
   });
 
+  // Plan 293: keeping the whole hand draws and shuffles nothing, but is final too.
+  it("keeping the whole hand can't be undone, before or after turn 1 starts", () => {
+    expect(engine.asPlayerOne().mulligan([]).success).toBe(true);
+    for (const player of [PLAYER_ONE, PLAYER_TWO]) {
+      expect(engine.asServer().canUndo(player)).toBe(false);
+    }
+    expect(engine.asPlayerTwo().mulligan([]).success).toBe(true);
+    expect(engine.asServer().getState().ctx.status.turn).toBe(1);
+    for (const player of [PLAYER_ONE, PLAYER_TWO]) {
+      expect(engine.asServer().canUndo(player)).toBe(false);
+    }
+  });
+
   it("validates false for players outside runtime playerIds", () => {
     const validationContext = createValidationContext({
       playerId: createPlayerId("not-a-player"),
