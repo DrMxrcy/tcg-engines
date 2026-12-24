@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "1.0.0",
-  "nextId": 288,
+  "nextId": 326,
   "items": [
     {
       "id": 1,
@@ -2543,6 +2543,316 @@
       "type": "bug",
       "version": "0.8.4",
       "file": "plans/287-lorcana-some-viewers-miss-a-public-reveal-and-a-private-look-at-the-inkwell-lasts-too-long.md"
+    },
+    {
+      "id": 288,
+      "slug": "lorcana-a-you-may-look-at-the-deck-accepts-an-answer-sent-before-the-cards-are-shown-priscilla-efficient-clerk",
+      "title": "Lorcana: a \"you may\" look at the deck accepts an answer sent before the cards are shown (Priscilla - Efficient Clerk, Cinderella - Unintentional Icon)",
+      "type": "bug",
+      "version": "0.8.5",
+      "file": "plans/288-lorcana-a-you-may-look-at-the-deck-accepts-an-answer-sent-before-the-cards-are-shown-priscilla-efficient-clerk.md"
+    },
+    {
+      "id": 289,
+      "slug": "lorcana-quest-with-all-lets-a-second-character-quest-without-paying-its-ink-rc-remote-controlled-car",
+      "title": "Lorcana: \"quest with all\" lets a second character quest without paying its ink (RC - Remote-Controlled Car)",
+      "type": "bug",
+      "version": "0.8.5",
+      "file": "plans/289-lorcana-quest-with-all-lets-a-second-character-quest-without-paying-its-ink-rc-remote-controlled-car.md"
+    },
+    {
+      "id": 290,
+      "slug": "lorcana-an-opponent-who-has-to-choose-can-resolve-a-trigger-before-its-controller-picks-the-order",
+      "title": "Lorcana: an opponent who has to choose can resolve a trigger before its controller picks the order",
+      "type": "bug",
+      "version": "0.8.5",
+      "file": "plans/290-lorcana-an-opponent-who-has-to-choose-can-resolve-a-trigger-before-its-controller-picks-the-order.md"
+    },
+    {
+      "id": 291,
+      "slug": "lorcana-a-finished-game-can-be-undone-after-a-concede-or-a-winning-quest",
+      "title": "Lorcana: a finished game can be undone after a concede or a winning quest",
+      "type": "bug",
+      "version": "0.8.5",
+      "file": "plans/291-lorcana-a-finished-game-can-be-undone-after-a-concede-or-a-winning-quest.md"
+    },
+    {
+      "id": 292,
+      "slug": "lorcana-a-shuffle-can-be-undone",
+      "title": "Lorcana: a shuffle can be undone",
+      "type": "bug",
+      "version": "0.8.5",
+      "file": "plans/292-lorcana-a-shuffle-can-be-undone.md"
+    },
+    {
+      "id": 293,
+      "slug": "lorcana-keeping-the-whole-hand-as-the-last-mulligan-can-be-undone-after-turn-1-has-started",
+      "title": "Lorcana: keeping the whole hand as the last mulligan can be undone after turn 1 has started",
+      "type": "bug",
+      "version": "0.8.5",
+      "file": "plans/293-lorcana-keeping-the-whole-hand-as-the-last-mulligan-can-be-undone-after-turn-1-has-started.md"
+    },
+    {
+      "id": 294,
+      "slug": "lorcana-a-required-target-can-be-left-out-when-another-part-of-the-effect-is-filled",
+      "title": "Lorcana: a required target can be left out when another part of the effect is filled",
+      "type": "bug",
+      "version": "0.8.5",
+      "file": "plans/294-lorcana-a-required-target-can-be-left-out-when-another-part-of-the-effect-is-filled.md"
+    },
+    {
+      "id": 295,
+      "slug": "lorcana-the-check-on-which-card-an-effect-may-play-can-be-skipped",
+      "title": "Lorcana: the check on which card an effect may play can be skipped",
+      "type": "bug",
+      "version": "0.8.5",
+      "file": "plans/295-lorcana-the-check-on-which-card-an-effect-may-play-can-be-skipped.md"
+    },
+    {
+      "id": 296,
+      "slug": "lorcana-an-activated-ability-accepts-a-choose-one-mode-that-does-not-exist",
+      "title": "Lorcana: an activated ability accepts a choose-one mode that does not exist",
+      "type": "bug",
+      "version": "0.8.5",
+      "file": "plans/296-lorcana-an-activated-ability-accepts-a-choose-one-mode-that-does-not-exist.md",
+      "dependsOn": [
+        267
+      ]
+    },
+    {
+      "id": 297,
+      "slug": "lorcana-targets-are-accepted-unchecked-when-a-prompt-has-no-legal-card",
+      "title": "Lorcana: targets are accepted unchecked when a prompt has no legal card",
+      "type": "bug",
+      "version": "0.8.5",
+      "file": "plans/297-lorcana-targets-are-accepted-unchecked-when-a-prompt-has-no-legal-card.md"
+    },
+    {
+      "id": 298,
+      "slug": "lorcana-a-looked-at-or-revealed-card-can-still-be-located-after-it-moves-or-the-deck-is-shuffled",
+      "title": "Lorcana: a looked-at or revealed card can still be located after it moves or the deck is shuffled",
+      "type": "bug",
+      "version": "0.8.5",
+      "file": "plans/298-lorcana-a-looked-at-or-revealed-card-can-still-be-located-after-it-moves-or-the-deck-is-shuffled.md"
+    },
+    {
+      "id": 299,
+      "slug": "lorcana-a-next-turn-effect-ends-the-same-effect-that-is-active-this-turn",
+      "title": "Lorcana: a \"next turn\" effect ends the same effect that is active this turn",
+      "type": "bug",
+      "version": "0.8.5",
+      "file": "plans/299-lorcana-a-next-turn-effect-ends-the-same-effect-that-is-active-this-turn.md"
+    },
+    {
+      "id": 300,
+      "slug": "lorcana-in-a-3-or-4-player-game-the-supercharge-choice-goes-to-the-wrong-opponent",
+      "title": "Lorcana: in a 3 or 4 player game the Supercharge choice goes to the wrong opponent",
+      "type": "bug",
+      "version": "0.8.5",
+      "file": "plans/300-lorcana-in-a-3-or-4-player-game-the-supercharge-choice-goes-to-the-wrong-opponent.md"
+    },
+    {
+      "id": 301,
+      "slug": "lorcana-sisu-uniting-dragon-finishes-before-her-repeat-is-answered",
+      "title": "Lorcana: Sisu - Uniting Dragon finishes before her repeat is answered",
+      "type": "bug",
+      "version": "0.8.5",
+      "file": "plans/301-lorcana-sisu-uniting-dragon-finishes-before-her-repeat-is-answered.md"
+    },
+    {
+      "id": 302,
+      "slug": "lorcana-a-strength-bonus-stays-after-its-while-this-has-n-strength-condition-stops-being-true",
+      "title": "Lorcana: a strength bonus stays after its \"while this has N strength\" condition stops being true",
+      "type": "bug",
+      "version": "0.8.5",
+      "file": "plans/302-lorcana-a-strength-bonus-stays-after-its-while-this-has-n-strength-condition-stops-being-true.md"
+    },
+    {
+      "id": 303,
+      "slug": "lorcana-a-bodyguard-this-attacker-cannot-challenge-still-protects-the-others",
+      "title": "Lorcana: a Bodyguard this attacker cannot challenge still protects the others",
+      "type": "bug",
+      "version": "0.8.5",
+      "file": "plans/303-lorcana-a-bodyguard-this-attacker-cannot-challenge-still-protects-the-others.md"
+    },
+    {
+      "id": 304,
+      "slug": "lorcana-john-smith-undaunted-protector-blocks-choosing-him-together-with-another-character",
+      "title": "Lorcana: John Smith - Undaunted Protector blocks choosing him together with another character",
+      "type": "bug",
+      "version": "0.8.5",
+      "file": "plans/304-lorcana-john-smith-undaunted-protector-blocks-choosing-him-together-with-another-character.md"
+    },
+    {
+      "id": 305,
+      "slug": "lorcana-merlin-s-wand-discounts-every-card-when-no-name-was-chosen",
+      "title": "Lorcana: Merlin's Wand discounts every card when no name was chosen",
+      "type": "bug",
+      "version": "0.8.5",
+      "file": "plans/305-lorcana-merlin-s-wand-discounts-every-card-when-no-name-was-chosen.md"
+    },
+    {
+      "id": 306,
+      "slug": "lorcana-maleficent-diablo-evil-incarnate-is-not-offered-her-ink-shift-with-fewer-than-five-characters-in-the-discard",
+      "title": "Lorcana: Maleficent & Diablo - Evil Incarnate is not offered her ink Shift with fewer than five characters in the discard",
+      "type": "bug",
+      "version": "0.8.5",
+      "file": "plans/306-lorcana-maleficent-diablo-evil-incarnate-is-not-offered-her-ink-shift-with-fewer-than-five-characters-in-the-discard.md"
+    },
+    {
+      "id": 307,
+      "slug": "lorcana-for-each-repeats-keep-the-first-target-when-the-target-is-written-another-way",
+      "title": "Lorcana: \"for each\" repeats keep the first target when the target is written another way",
+      "type": "bug",
+      "version": "0.8.5",
+      "file": "plans/307-lorcana-for-each-repeats-keep-the-first-target-when-the-target-is-written-another-way.md"
+    },
+    {
+      "id": 308,
+      "slug": "lorcana-a-discard-mode-is-offered-when-no-card-fits-its-filter",
+      "title": "Lorcana: a discard mode is offered when no card fits its filter",
+      "type": "bug",
+      "version": "0.8.5",
+      "file": "plans/308-lorcana-a-discard-mode-is-offered-when-no-card-fits-its-filter.md"
+    },
+    {
+      "id": 309,
+      "slug": "lorcana-cards-put-under-mickey-mouse-bob-cratchit-from-the-discard-may-not-count-as-leaving-it-kristoff-icy-explorer",
+      "title": "Lorcana: cards put under Mickey Mouse - Bob Cratchit from the discard may not count as leaving it (Kristoff - Icy Explorer)",
+      "type": "bug",
+      "version": "0.8.5",
+      "file": "plans/309-lorcana-cards-put-under-mickey-mouse-bob-cratchit-from-the-discard-may-not-count-as-leaving-it-kristoff-icy-explorer.md"
+    },
+    {
+      "id": 310,
+      "slug": "lorcana-one-card-may-pay-two-exert-costs-of-the-same-ability",
+      "title": "Lorcana: one card may pay two exert costs of the same ability",
+      "type": "bug",
+      "version": "0.8.5",
+      "file": "plans/310-lorcana-one-card-may-pay-two-exert-costs-of-the-same-ability.md"
+    },
+    {
+      "id": 311,
+      "slug": "lorcana-the-bot-reads-its-real-deck-before-a-look-at-the-top-cards",
+      "title": "Lorcana: the bot reads its real deck before a look at the top cards",
+      "type": "bug",
+      "version": "0.8.5",
+      "file": "plans/311-lorcana-the-bot-reads-its-real-deck-before-a-look-at-the-top-cards.md",
+      "dependsOn": [
+        288
+      ]
+    },
+    {
+      "id": 312,
+      "slug": "lorcana-the-bot-never-shifts-onto-an-exerted-or-drying-character-or-onto-an-item",
+      "title": "Lorcana: the bot never shifts onto an exerted or drying character, or onto an item",
+      "type": "bug",
+      "version": "0.8.5",
+      "file": "plans/312-lorcana-the-bot-never-shifts-onto-an-exerted-or-drying-character-or-onto-an-item.md"
+    },
+    {
+      "id": 313,
+      "slug": "lorcana-the-deck-aware-bot-can-play-a-card-before-a-quest-that-wins-the-game",
+      "title": "Lorcana: the deck-aware bot can play a card before a quest that wins the game",
+      "type": "bug",
+      "version": "0.8.5",
+      "file": "plans/313-lorcana-the-deck-aware-bot-can-play-a-card-before-a-quest-that-wins-the-game.md"
+    },
+    {
+      "id": 314,
+      "slug": "lorcana-skipping-a-stalling-player-clears-the-game-log-and-restarts-event-numbers",
+      "title": "Lorcana: skipping a stalling player clears the game log and restarts event numbers",
+      "type": "bug",
+      "version": "0.8.5",
+      "file": "plans/314-lorcana-skipping-a-stalling-player-clears-the-game-log-and-restarts-event-numbers.md"
+    },
+    {
+      "id": 315,
+      "slug": "lorcana-a-clock-that-runs-backwards-gives-a-player-extra-time",
+      "title": "Lorcana: a clock that runs backwards gives a player extra time",
+      "type": "bug",
+      "version": "0.8.5",
+      "file": "plans/315-lorcana-a-clock-that-runs-backwards-gives-a-player-extra-time.md"
+    },
+    {
+      "id": 316,
+      "slug": "lorcana-a-deck-entry-or-player-named-like-a-built-in-tostring-is-read-as-a-card-or-crashes",
+      "title": "Lorcana: a deck entry or player named like a built-in (\"toString\") is read as a card or crashes",
+      "type": "bug",
+      "version": "0.8.5",
+      "file": "plans/316-lorcana-a-deck-entry-or-player-named-like-a-built-in-tostring-is-read-as-a-card-or-crashes.md"
+    },
+    {
+      "id": 317,
+      "slug": "lorcana-a-private-value-inside-another-private-value-reaches-a-player-who-may-not-see-it",
+      "title": "Lorcana: a private value inside another private value reaches a player who may not see it",
+      "type": "bug",
+      "version": "0.8.5",
+      "file": "plans/317-lorcana-a-private-value-inside-another-private-value-reaches-a-player-who-may-not-see-it.md"
+    },
+    {
+      "id": 318,
+      "slug": "lorcana-the-state-prepared-for-logging-still-holds-every-hand-and-deck",
+      "title": "Lorcana: the state prepared for logging still holds every hand and deck",
+      "type": "bug",
+      "version": "0.8.5",
+      "file": "plans/318-lorcana-the-state-prepared-for-logging-still-holds-every-hand-and-deck.md"
+    },
+    {
+      "id": 319,
+      "slug": "lorcana-replay-the-review-cases-on-the-v0-8-4-fixes-and-replace-the-tests-that-check-nothing",
+      "title": "Lorcana: replay the review cases on the v0.8.4 fixes and replace the tests that check nothing",
+      "type": "chore",
+      "version": "0.8.5",
+      "file": "plans/319-lorcana-replay-the-review-cases-on-the-v0-8-4-fixes-and-replace-the-tests-that-check-nothing.md"
+    },
+    {
+      "id": 320,
+      "slug": "shared-a-crafted-replay-file-can-use-up-all-memory-on-import",
+      "title": "Shared: a crafted replay file can use up all memory on import",
+      "type": "bug",
+      "version": "0.8.6",
+      "file": "plans/320-shared-a-crafted-replay-file-can-use-up-all-memory-on-import.md"
+    },
+    {
+      "id": 321,
+      "slug": "shared-deck-text-with-a-very-long-line-or-millions-of-blank-lines-is-slow-to-read",
+      "title": "Shared: deck text with a very long line or millions of blank lines is slow to read",
+      "type": "bug",
+      "version": "0.8.6",
+      "file": "plans/321-shared-deck-text-with-a-very-long-line-or-millions-of-blank-lines-is-slow-to-read.md"
+    },
+    {
+      "id": 322,
+      "slug": "shared-a-replay-step-with-a-bad-list-position-breaks-playback",
+      "title": "Shared: a replay step with a bad list position breaks playback",
+      "type": "bug",
+      "version": "0.8.6",
+      "file": "plans/322-shared-a-replay-step-with-a-bad-list-position-breaks-playback.md"
+    },
+    {
+      "id": 323,
+      "slug": "shared-after-one-failed-refresh-the-game-connection-can-drop-for-good",
+      "title": "Shared: after one failed refresh the game connection can drop for good",
+      "type": "bug",
+      "version": "0.8.6",
+      "file": "plans/323-shared-after-one-failed-refresh-the-game-connection-can-drop-for-good.md"
+    },
+    {
+      "id": 324,
+      "slug": "shared-one-storage-error-hides-the-saved-replays-until-the-page-is-reloaded",
+      "title": "Shared: one storage error hides the saved replays until the page is reloaded",
+      "type": "bug",
+      "version": "0.8.6",
+      "file": "plans/324-shared-one-storage-error-hides-the-saved-replays-until-the-page-is-reloaded.md"
+    },
+    {
+      "id": 325,
+      "slug": "lorcana-measure-the-speed-and-small-gap-findings-of-the-review-and-file-only-the-proven-ones",
+      "title": "Lorcana: measure the speed and small-gap findings of the review and file only the proven ones",
+      "type": "chore",
+      "version": "0.8.6",
+      "file": "plans/325-lorcana-measure-the-speed-and-small-gap-findings-of-the-review-and-file-only-the-proven-ones.md"
     }
   ],
   "settings": {

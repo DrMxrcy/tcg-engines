@@ -1,0 +1,30 @@
+---
+id: 313
+title: Lorcana: the deck-aware bot can play a card before a quest that wins the game
+type: bug
+version: 0.8.5
+status: planned
+created: 2026-12-24
+---
+
+# 🐛 Plan 313: Lorcana: the deck-aware bot can play a card before a quest that wins the game
+> Type: bug · Target: v0.8.5
+
+## 🔍 Symptom & Reproduction
+- **Observed:** Adversarial review of 2026-12-24, finding 20 ([triage](../notes/2026-12-24-adversarial-review-890e74980-triage.md)). Read in the code at ink/app 35bdfceb1, not reproduced yet; paths under lorcana-engine/src unless noted. deck-aware-strategy.ts:1398 sorts by move type first and has no check for a winning quest; the other strategy has one (strategy/composer.ts:230).
+- **Expected:** A quest that reaches the lore goal comes first.
+- **Repro steps:** A board with lethal lore and a playable card.
+
+## 🩺 Root Cause
+- **Culprit:** automation/deck-aware-strategy.ts:1398-1412.
+- **Why:** To be confirmed by the reproduction test.
+
+## ✅ Acceptance
+- **Passes when:** every deck-aware strategy quests for the win, also with a custom lore goal
+- **Passes when:** the regression test fails on the old code and passes on the fix
+- **Fails if:** the order changes when no win is available
+
+## 🛠️ Checklist
+- [ ] Step 1: Write a reproduction test; if the bug does not reproduce, record that with the test and stop
+- [ ] Step 2: Apply the fix
+- [ ] Step 3: Verify the engine, card and adapter suites and check-types are green on fivem

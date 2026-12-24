@@ -1,0 +1,53 @@
+# Triage: adversarial review of 890e74980 (2026-12-24)
+
+The review covered ink/app 890e74980. It was checked by reading the code at 35bdfceb1; no test was run. A plan marked "not reproduced yet" starts with a reproduction test, and a finding that does not reproduce is closed with that test.
+
+## No fix planned
+- Finding 1 (manual moves through the server dispatch): not a regression. Plan 195 tried serverOnly and reverted it because the app's forced boards use dispatch. Its ruling stands: in-process calls are trusted and the app allow-lists client moves.
+- Findings 2 and 3, and the replay and save part of 19: fixed in v0.8.4 by plans 259 to 263 and 284 to 287. The review's exact cases are replayed in v0.8.5.
+- Finding 8: plan 281 in v0.8.4.
+
+## Filed
+- #288 (v0.8.5), finding 4: Lorcana: a "you may" look at the deck accepts an answer sent before the cards are shown (Priscilla - Efficient Clerk, Cinderella - Unintentional Icon)
+- #289 (v0.8.5), finding 5: Lorcana: "quest with all" lets a second character quest without paying its ink (RC - Remote-Controlled Car)
+- #290 (v0.8.5), finding 6: Lorcana: an opponent who has to choose can resolve a trigger before its controller picks the order
+- #291 (v0.8.5), finding 7: Lorcana: a finished game can be undone after a concede or a winning quest
+- #292 (v0.8.5), finding 22: Lorcana: a shuffle can be undone
+- #293 (v0.8.5), finding 22: Lorcana: keeping the whole hand as the last mulligan can be undone after turn 1 has started
+- #294 (v0.8.5), finding 17: Lorcana: a required target can be left out when another part of the effect is filled
+- #295 (v0.8.5), finding 17: Lorcana: the check on which card an effect may play can be skipped
+- #296 (v0.8.5), finding 17: Lorcana: an activated ability accepts a choose-one mode that does not exist
+- #297 (v0.8.5), finding 17: Lorcana: targets are accepted unchecked when a prompt has no legal card
+- #298 (v0.8.5), finding 10: Lorcana: a looked-at or revealed card can still be located after it moves or the deck is shuffled
+- #299 (v0.8.5), finding 18: Lorcana: a "next turn" effect ends the same effect that is active this turn
+- #300 (v0.8.5), finding 18: Lorcana: in a 3 or 4 player game the Supercharge choice goes to the wrong opponent
+- #301 (v0.8.5), finding 18: Lorcana: Sisu - Uniting Dragon finishes before her repeat is answered
+- #302 (v0.8.5), finding 21: Lorcana: a strength bonus stays after its "while this has N strength" condition stops being true
+- #303 (v0.8.5), finding 21: Lorcana: a Bodyguard this attacker cannot challenge still protects the others
+- #304 (v0.8.5), finding 21: Lorcana: John Smith - Undaunted Protector blocks choosing him together with another character
+- #305 (v0.8.5), finding 21: Lorcana: Merlin's Wand discounts every card when no name was chosen
+- #306 (v0.8.5), finding 21: Lorcana: Maleficent & Diablo - Evil Incarnate is not offered her ink Shift with fewer than five characters in the discard
+- #307 (v0.8.5), finding 21: Lorcana: "for each" repeats keep the first target when the target is written another way
+- #308 (v0.8.5), finding 21: Lorcana: a discard mode is offered when no card fits its filter
+- #309 (v0.8.5), finding 21: Lorcana: cards put under Mickey Mouse - Bob Cratchit from the discard may not count as leaving it (Kristoff - Icy Explorer)
+- #310 (v0.8.5), finding 21: Lorcana: one card may pay two exert costs of the same ability
+- #311 (v0.8.5), finding 20: Lorcana: the bot reads its real deck before a look at the top cards
+- #312 (v0.8.5), finding 20: Lorcana: the bot never shifts onto an exerted or drying character, or onto an item
+- #313 (v0.8.5), finding 20: Lorcana: the deck-aware bot can play a card before a quest that wins the game
+- #314 (v0.8.5), finding 9: Lorcana: skipping a stalling player clears the game log and restarts event numbers
+- #315 (v0.8.5), finding 22: Lorcana: a clock that runs backwards gives a player extra time
+- #316 (v0.8.5), finding 13: Lorcana: a deck entry or player named like a built-in ("toString") is read as a card or crashes
+- #317 (v0.8.5), finding 12: Lorcana: a private value inside another private value reaches a player who may not see it
+- #318 (v0.8.5), finding 19: Lorcana: the state prepared for logging still holds every hand and deck
+- #319 (v0.8.5), finding 2, 3, 8, 19 and 25: Lorcana: replay the review cases on the v0.8.4 fixes and replace the tests that check nothing
+- #320 (v0.8.6), finding 11: Shared: a crafted replay file can use up all memory on import
+- #321 (v0.8.6), finding 14: Shared: deck text with a very long line or millions of blank lines is slow to read
+- #322 (v0.8.6), finding 15: Shared: a replay step with a bad list position breaks playback
+- #323 (v0.8.6), finding 16: Shared: after one failed refresh the game connection can drop for good
+- #324 (v0.8.6), finding 24: Shared: one storage error hides the saved replays until the page is reloaded
+- #325 (v0.8.6), finding 23 and 26: Lorcana: measure the speed and small-gap findings of the review and file only the proven ones
+
+## Order
+- v0.8.5 is in build order: legal play and hidden information first, then card rules, the bot, the clock and bad input. The items for findings 4, 5, 6, 7, 10, 17 and 22 (undo) should be in the next app pin.
+- The "choose-one mode that does not exist" item comes after plan 267.
+- v0.8.6 is shared code the app does not import (replay files, gateway) plus the deck text limits, so it does not hold a pin.

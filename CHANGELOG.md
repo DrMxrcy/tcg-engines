@@ -8,6 +8,14 @@ _Plus behind-the-scenes performance and reliability work._
 
 _Plus behind-the-scenes performance and reliability work._
 
+## v0.8.6 — (in progress)
+
+_Plus behind-the-scenes performance and reliability work._
+
+## v0.8.5 — (in progress)
+
+_Plus behind-the-scenes performance and reliability work._
+
 ## v0.8.4 — (in progress)
 
 _Plus behind-the-scenes performance and reliability work._
