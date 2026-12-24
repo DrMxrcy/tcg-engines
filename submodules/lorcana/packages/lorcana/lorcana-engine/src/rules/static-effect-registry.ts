@@ -321,6 +321,87 @@ export function buildStaticEffectRegistry(
       : 0;
   };
 
+  interface StatModifierSource {
+    sourceId: CardInstanceId;
+    sourceDef: LorcanaCardDefinition;
+    controllerId: PlayerId | undefined;
+    ability: NonNullable<LorcanaCardDefinition["abilities"]>[number];
+    abilityIdx: number;
+    effect: ModifyStatEffect;
+    /** Condition of a "conditional" effect around the modifier. */
+    extraCondition: unknown;
+  }
+  /** Modifiers whose condition reads a strength; decided in pass 1.5. */
+  const strengthConditionalModifiers: StatModifierSource[] = [];
+
+  const statModifierConditionHolds = (
+    modifier: StatModifierSource,
+    getCardStrengthByInstanceId: (cardId: CardInstanceId) => number,
+  ): boolean =>
+    [(modifier.ability as { condition?: unknown }).condition, modifier.extraCondition].every(
+      (condition) =>
+        !condition ||
+        evaluateStaticCondition({
+          condition: condition as Parameters<typeof evaluateStaticCondition>[0]["condition"],
+          state: flatState,
+          controllerId: modifier.controllerId,
+          sourceId: modifier.sourceId,
+          getDefinitionByInstanceId,
+          getCardStrengthByInstanceId,
+        }),
+    );
+
+  const addStatModifier = (modifier: StatModifierSource): void => {
+    const { sourceId, controllerId, effect } = modifier;
+    for (const targetId of inPlayIds) {
+      if (
+        !matchesDerivedStateTarget(
+          state,
+          flatState,
+          effect.target,
+          sourceId,
+          targetId,
+          controllerId,
+          getDefinitionByInstanceId,
+        )
+      )
+        continue;
+
+      const amount = resolveStaticStatModifierAmount({
+        state,
+        effect,
+        sourceId,
+        targetId,
+        controllerId,
+        getDefinitionByInstanceId,
+      });
+
+      addToTarget(byTarget, targetId, {
+        sourceId,
+        sourceControllerId: controllerId!,
+        abilityIndex: modifier.abilityIdx,
+        abilityName: modifier.ability.name,
+        sourceDefinitionId: modifier.sourceDef.id,
+        kind: "modify-stat",
+        payload: { stat: effect.stat, modifier: amount },
+      });
+    }
+  };
+
+  const removeStatModifier = (modifier: StatModifierSource): void => {
+    for (const [targetId, effects] of byTarget) {
+      byTarget.set(
+        targetId,
+        effects.filter(
+          (entry) =>
+            entry.kind !== "modify-stat" ||
+            entry.sourceId !== modifier.sourceId ||
+            entry.abilityIndex !== modifier.abilityIdx,
+        ),
+      );
+    }
+  };
+
   for (const sourceId of sourceIds) {
     const sourceDef = getDefinitionByInstanceId(sourceId);
     if (!sourceDef) continue;
@@ -347,63 +428,24 @@ export function buildStaticEffectRegistry(
       }
 
       if (modifyStatEffect) {
-        if (
-          !evaluateStaticCondition({
-            condition: ability.condition,
-            state: flatState,
-            controllerId,
-            sourceId,
-            getDefinitionByInstanceId,
-            getCardStrengthByInstanceId: getBaseStrength,
-          })
-        )
-          continue;
-
-        if (
-          extraCondition &&
-          !evaluateStaticCondition({
-            condition: extraCondition as Parameters<typeof evaluateStaticCondition>[0]["condition"],
-            state: flatState,
-            controllerId,
-            sourceId,
-            getDefinitionByInstanceId,
-            getCardStrengthByInstanceId: getBaseStrength,
-          })
-        )
-          continue;
-
-        for (const targetId of inPlayIds) {
-          if (
-            !matchesDerivedStateTarget(
-              state,
-              flatState,
-              modifyStatEffect.target,
-              sourceId,
-              targetId,
-              controllerId,
-              getDefinitionByInstanceId,
-            )
-          )
-            continue;
-
-          const amount = resolveStaticStatModifierAmount({
-            state,
-            effect: modifyStatEffect,
-            sourceId,
-            targetId,
-            controllerId,
-            getDefinitionByInstanceId,
-          });
-
-          addToTarget(byTarget, targetId, {
-            sourceId,
-            sourceControllerId: controllerId!,
-            abilityIndex: abilityIdx,
-            abilityName: ability.name,
-            sourceDefinitionId: sourceDef.id,
-            kind: "modify-stat",
-            payload: { stat: modifyStatEffect.stat, modifier: amount },
-          });
+        const modifier: StatModifierSource = {
+          sourceId,
+          sourceDef,
+          controllerId,
+          ability,
+          abilityIdx,
+          effect: modifyStatEffect,
+          extraCondition,
+        };
+        let readsStrength = false;
+        const holds = statModifierConditionHolds(modifier, (cardId) => {
+          readsStrength = true;
+          return getBaseStrength(cardId);
+        });
+        if (readsStrength) {
+          strengthConditionalModifiers.push(modifier);
+        } else if (holds) {
+          addStatModifier(modifier);
         }
         continue;
       }
@@ -549,132 +591,9 @@ export function buildStaticEffectRegistry(
   }
 
   // ------------------------------------------------------------------
-  // Pass 1.5 — Re-evaluate conditional stat modifiers whose conditions
-  // depend on derived stats (e.g. "while this character has strength >= N").
-  // Pass 1 used getBaseStrength which misses external buffs; now that all
-  // unconditional strength modifiers are in byTarget we can re-check with
-  // accurate post-Pass-1 strength.
-  // ------------------------------------------------------------------
-  const getPartialRegistryStrength = (cardId: CardInstanceId): number => {
-    const def = getDefinitionByInstanceId(cardId);
-    if (!def || def.cardType !== "character") return 0;
-    const base = (def.strength as number | undefined) ?? 0;
-    const staticMod = getEffectsForCard(
-      { byTarget, byPlayer, global, bySource: new Map() },
-      cardId,
-      "modify-stat",
-    )
-      .filter((e) => e.payload.stat === "strength")
-      .reduce((sum, e) => sum + (e.payload.modifier as number), 0);
-    const activeStatMod = getActiveStatModifierTotal(
-      state,
-      cardId,
-      "strength",
-      getDefinitionByInstanceId,
-    );
-    return Math.max(0, base + staticMod + activeStatMod);
-  };
-
-  for (const sourceId of sourceIds) {
-    const sourceDef = getDefinitionByInstanceId(sourceId);
-    if (!sourceDef) continue;
-    const controllerId = cardIndex[sourceId]?.controllerID as PlayerId | undefined;
-
-    for (let abilityIdx = 0; abilityIdx < (sourceDef.abilities ?? []).length; abilityIdx++) {
-      const ability = (sourceDef.abilities ?? [])[abilityIdx];
-      if (ability.type !== "static") continue;
-      const effect = ability.effect as unknown as Record<string, unknown>;
-      const effectType = effect.type as string;
-
-      let modifyStatEffect: ModifyStatEffect | undefined;
-      let extraCondition: unknown;
-
-      if (effectType === "modify-stat") {
-        modifyStatEffect = effect as unknown as ModifyStatEffect;
-      } else if (
-        effectType === "conditional" &&
-        (effect.then as Record<string, unknown> | undefined)?.type === "modify-stat"
-      ) {
-        modifyStatEffect = effect.then as ModifyStatEffect;
-        extraCondition = effect.condition;
-      }
-
-      if (!modifyStatEffect) continue;
-
-      // Re-evaluate using post-Pass-1 strength — if the condition now passes
-      // (when it may have failed with getBaseStrength in Pass 1), add the modifier.
-      const condOk = evaluateStaticCondition({
-        condition: ability.condition,
-        state: flatState,
-        controllerId,
-        sourceId,
-        getDefinitionByInstanceId,
-        getCardStrengthByInstanceId: getPartialRegistryStrength,
-      });
-      if (!condOk) continue;
-
-      if (
-        extraCondition &&
-        !evaluateStaticCondition({
-          condition: extraCondition as Parameters<typeof evaluateStaticCondition>[0]["condition"],
-          state: flatState,
-          controllerId,
-          sourceId,
-          getDefinitionByInstanceId,
-          getCardStrengthByInstanceId: getPartialRegistryStrength,
-        })
-      )
-        continue;
-
-      for (const targetId of inPlayIds) {
-        if (
-          !matchesDerivedStateTarget(
-            state,
-            flatState,
-            modifyStatEffect.target,
-            sourceId,
-            targetId,
-            controllerId,
-            getDefinitionByInstanceId,
-          )
-        )
-          continue;
-
-        // Skip if Pass 1 already added this exact modifier (sourceId+abilityIdx on targetId)
-        const existing = byTarget.get(targetId);
-        const alreadyAdded =
-          existing?.some(
-            (e) =>
-              e.sourceId === sourceId && e.abilityIndex === abilityIdx && e.kind === "modify-stat",
-          ) ?? false;
-        if (alreadyAdded) continue;
-
-        const amount = resolveStaticStatModifierAmount({
-          state,
-          effect: modifyStatEffect,
-          sourceId,
-          targetId,
-          controllerId,
-          getDefinitionByInstanceId,
-        });
-
-        addToTarget(byTarget, targetId, {
-          sourceId,
-          sourceControllerId: controllerId!,
-          abilityIndex: abilityIdx,
-          abilityName: ability.name,
-          sourceDefinitionId: sourceDef.id,
-          kind: "modify-stat",
-          payload: { stat: modifyStatEffect.stat, modifier: amount },
-        });
-      }
-    }
-  }
-
-  // ------------------------------------------------------------------
   // After Pass 1 we can compute derived strength from the partial registry.
-  // This is used for conditions in Pass 2 that check "while this character
-  // has strength ≥ N".
+  // This is used for conditions that check "while this character has
+  // strength ≥ N", here and in Pass 2.
   // ------------------------------------------------------------------
   const getRegistryStrength = (cardId: CardInstanceId): number => {
     const def = getDefinitionByInstanceId(cardId);
@@ -704,6 +623,33 @@ export function buildStaticEffectRegistry(
     const derived = base + staticMod + activeStatMod;
     return Math.max(0, floor !== undefined ? Math.max(derived, floor) : derived);
   };
+
+  // ------------------------------------------------------------------
+  // Pass 1.5 — Modifiers whose condition reads a strength ("while this
+  // character has 5 {S} or more"). They follow the current strength, which
+  // one of them may change for another, so they are checked until nothing
+  // changes. One that was switched off stays off: characters that switch each
+  // other on and off would never settle.
+  // ------------------------------------------------------------------
+  const appliedModifiers = new Set<StatModifierSource>();
+  const droppedModifiers = new Set<StatModifierSource>();
+  for (let changed = strengthConditionalModifiers.length > 0; changed; ) {
+    changed = false;
+    for (const modifier of strengthConditionalModifiers) {
+      if (droppedModifiers.has(modifier)) continue;
+      const applied = appliedModifiers.has(modifier);
+      if (statModifierConditionHolds(modifier, getRegistryStrength) === applied) continue;
+      changed = true;
+      if (applied) {
+        removeStatModifier(modifier);
+        appliedModifiers.delete(modifier);
+        droppedModifiers.add(modifier);
+      } else {
+        addStatModifier(modifier);
+        appliedModifiers.add(modifier);
+      }
+    }
+  }
 
   const getRegistryWillpower = (cardId: CardInstanceId): number => {
     const def = getDefinitionByInstanceId(cardId);
