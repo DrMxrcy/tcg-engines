@@ -146,16 +146,8 @@ describe("Prince Naveen - Ukulele Player (Regressions)", () => {
     // Player two plays Prince Naveen
     expect(testEngine.asPlayerTwo().playCard(princeNaveenUkulelePlayer)).toBeSuccessfulCommand();
 
-    // The optional ability should still appear in the bag
-    expect(testEngine.asPlayerTwo().getBagCount()).toBe(1);
-
-    const cheapSongId = testEngine.findCardInstanceId(cheapSong, "hand", PLAYER_TWO);
-    const [bagEffect] = testEngine.asPlayerTwo().getBagEffects();
-
-    // Resolve the bag effect — the cant-play-actions restriction should prevent playing the song
-    testEngine
-      .asPlayerTwo()
-      .resolvePendingByCard(princeNaveenUkulelePlayer, { targets: [cheapSongId] });
+    // The only song in hand can't be played, so the player is not asked about it
+    expect(testEngine.asPlayerTwo().getBagCount()).toBe(0);
 
     // Song stays in hand because cant-play-actions blocks it
     expect(testEngine.asPlayerTwo().getCardZone(cheapSong)).toBe("hand");

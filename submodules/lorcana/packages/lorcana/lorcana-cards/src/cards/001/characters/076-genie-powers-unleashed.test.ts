@@ -6,6 +6,7 @@ import {
   CANONICAL_PLAYER_ONE,
 } from "@tcg/lorcana-engine/testing";
 import { tianaCelebratingPrincess } from "../../002/characters/196-tiana-celebrating-princess";
+import { gizmoduckDuckburgDefender } from "../../012/characters/193-gizmoduck-duckburg-defender";
 import { geniePowersUnleashed } from "./076-genie-powers-unleashed";
 
 const cheapAction = createMockAction({
@@ -74,6 +75,57 @@ describe("Genie - Powers Unleashed", () => {
       });
 
       expect(testEngine.asPlayerOne().getCardZone(cheapAction)).toBe("hand");
+    });
+
+    // Gizmoduck: opponents can't play actions with cost 4 or more.
+    const smallAction = createMockAction({
+      id: "genie-test-small-action",
+      name: "Small Action",
+      cost: 2,
+      text: "A small action for testing.",
+      abilities: [],
+    });
+    const questAgainstGizmoduck = () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          play: [{ card: geniePowersUnleashed, isDrying: false }],
+          hand: [cheapAction, smallAction],
+          deck: 1,
+        },
+        { play: [gizmoduckDuckburgDefender], deck: 1 },
+      );
+      expect(testEngine.asPlayerOne().quest(geniePowersUnleashed)).toBeSuccessfulCommand();
+      return testEngine;
+    };
+
+    it("refuses an action its player can't play and still lets them pick a legal one", () => {
+      const player = questAgainstGizmoduck().asPlayerOne();
+
+      expect(
+        player.resolvePendingByCard(geniePowersUnleashed, {
+          resolveOptional: true,
+          targets: [cheapAction],
+        }),
+      ).not.toBeSuccessfulCommand();
+      expect(player.getBagCount()).toBe(1);
+
+      expect(
+        player.resolvePendingByCard(geniePowersUnleashed, {
+          resolveOptional: true,
+          targets: [smallAction],
+        }),
+      ).toBeSuccessfulCommand();
+      expect(player.getCardZone(smallAction)).toBe("discard");
+      expect(player.getCardZone(cheapAction)).toBe("hand");
+    });
+
+    it("the bot plays the legal action, not the one it can't play", () => {
+      const player = questAgainstGizmoduck().asPlayerOne();
+
+      player.takeAutomatedAction();
+
+      expect(player.getCardZone(smallAction)).toBe("discard");
+      expect(player.getCardZone(cheapAction)).toBe("hand");
     });
 
     it("plays an action with cost 5 or less for free when questing", () => {

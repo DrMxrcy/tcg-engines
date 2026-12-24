@@ -20,6 +20,8 @@ import {
 import type { TargetDescriptor } from "./target-resolver";
 import { flattenSlottedTargets, isSlottedTargetInput } from "../slotted-targets";
 import { hideChosenOpponentChildren } from "../../runtime-moves/resolution/action-effects/chosen-opponent";
+import { getOrBuildMoveRegistry } from "../../runtime-moves/rules/move-registry-cache";
+import { isCardPlayRestricted } from "../../runtime-moves/rules/play-restrictions";
 
 type DiscardTargetSourceZone = "deck" | "hand" | "play" | "discard" | "inkwell";
 type ActionSelectionZone = "deck" | "hand" | "play" | "discard" | "inkwell" | "limbo";
@@ -1636,6 +1638,28 @@ function matchesPlayCardSelectionCriteria(
   return true;
 }
 
+/** "Opponents can't play actions": a card the player can't play is no choice for a free play. */
+function isPlayCardSelectionRestricted(
+  ctx: ActionTargetRuntimeContext,
+  definition: ActionTargetCardDefinition,
+  playerId: PlayerId,
+): boolean {
+  const { G } = ctx as { G?: LorcanaG };
+  if (!G) {
+    return false;
+  }
+  return isCardPlayRestricted({
+    definition: definition as LorcanaCardDefinition,
+    playerId,
+    currentTurn: ctx.framework.state.status.turn ?? 1,
+    temporaryPlayerRestrictions: G.temporaryPlayerRestrictions,
+    getStaticRegistry: () => ({
+      registry: getOrBuildMoveRegistry({ framework: ctx.framework, cards: ctx.cards, G }),
+      state: { ...ctx.framework.state, G },
+    }),
+  });
+}
+
 function extractRequestedChosenCardId(ctx: ActionTargetRuntimeContext): CardInstanceId | undefined {
   const args = ctx.args as { costs?: { banishCharacters?: string[] } } | undefined;
   const banishCharacters = args?.costs?.banishCharacters;
@@ -1693,7 +1717,8 @@ function resolveActionPlayCardSelectionCandidates(
               sourceDefinition,
               chosenDefinition,
               eventSnapshot,
-            )
+            ) ||
+            isPlayCardSelectionRestricted(ctx, definition, playerId)
           ) {
             continue;
           }
