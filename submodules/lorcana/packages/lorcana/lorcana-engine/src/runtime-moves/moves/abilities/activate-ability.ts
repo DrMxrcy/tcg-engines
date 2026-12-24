@@ -264,11 +264,24 @@ function getRequiredExertItemCostCount(ability: ActivatedAbilityDefinition): num
   return 0;
 }
 
+/** The {E} of the ability itself: that card can't be exerted for another part of the cost. */
+function isExertedAsSource(
+  ctx: ActivatedAbilityReadableContext,
+  ability: ActivatedAbilityDefinition,
+  cardId: CardInstanceId | string,
+): boolean {
+  return ability.cost?.exert === true && cardId === ctx.args.cardId;
+}
+
 function getEligibleExertItemCostCards(
   ctx: ActivatedAbilityReadableContext,
   currentPlayer: PlayerId,
+  ability: ActivatedAbilityDefinition,
 ): CardInstanceId[] {
   return getControlledCardsInPlay(ctx, currentPlayer).filter((cardId) => {
+    if (isExertedAsSource(ctx, ability, cardId)) {
+      return false;
+    }
     const definition = getCardDefinition(ctx, cardId);
     if (!definition || definition.cardType !== "item") {
       return false;
@@ -296,7 +309,7 @@ function validateExertItemCostSelections(
     return { valid: true };
   }
 
-  const eligibleCosts = getEligibleExertItemCostCards(ctx, currentPlayer);
+  const eligibleCosts = getEligibleExertItemCostCards(ctx, currentPlayer, ability);
   if (eligibleCosts.length < requiredCount) {
     return createFailure(
       "Not enough eligible items in play to pay the exert cost",
@@ -353,7 +366,7 @@ function resolveExertItemCostCards(
     return [];
   }
 
-  return getEligibleExertItemCostCards(ctx, currentPlayer).slice(0, requiredCount);
+  return getEligibleExertItemCostCards(ctx, currentPlayer, ability).slice(0, requiredCount);
 }
 
 function getRequestedBanishItemCosts(ctx: ActivatedAbilityReadableContext): CardInstanceId[] {
@@ -749,6 +762,12 @@ function validateExertCharacterCostSelections(
 
   const controlledCardsInPlay = new Set(getControlledCardsInPlay(ctx, currentPlayer));
   for (const cardId of requestedCosts) {
+    if (isExertedAsSource(ctx, ability, cardId)) {
+      return createFailure(
+        "The card whose ability is used can't be exerted twice for its cost",
+        "ABILITY_COST_CARD_INVALID",
+      );
+    }
     if (!controlledCardsInPlay.has(cardId)) {
       return createFailure(
         "Additional exerted character cost must be one of your characters in play",

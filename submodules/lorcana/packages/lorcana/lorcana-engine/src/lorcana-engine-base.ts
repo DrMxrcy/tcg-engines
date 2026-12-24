@@ -678,6 +678,9 @@ export abstract class LorcanaEngineBase {
         : 0;
     if (exertItemCount > 0) {
       const candidateCardIds = playableCards.filter((cardId) => {
+        if (ability.cost?.exert === true && cardId === sourceCardId) {
+          return false;
+        }
         const definition = this.getCardDefinitionByInstanceId(cardId);
         return definition?.cardType === "item" && !this.isExerted(cardId);
       });
