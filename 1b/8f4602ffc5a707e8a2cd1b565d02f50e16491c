@@ -1,0 +1,31 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/core/runtime/replay.ts
+  s_e4c6f0cd410830::t_6a2994b4d0b3f1 303
+submodules/lorcana/packages/lorcana/lorcana-engine/src/core/runtime/replay.test.ts
+  s_e4c6f0cd410830::t_6913954607ce15 12-24
+  s_e4c6f0cd410830::t_6a2994b4d0b3f1 3-7
+  s_e4c6f0cd410830::t_d5dcbca3f322d9 109-132
+  s_e4c6f0cd410830::t_5be90710cfe098 133-134
+submodules/lorcana/packages/lorcana/lorcana-engine/src/core/runtime/persistence.ts
+  s_e4c6f0cd410830::t_032d4850afa9c7 3
+  s_e4c6f0cd410830::t_42a7f1b4b89bd6 96
+  s_e4c6f0cd410830::t_d3772c54d4307e 364
+  s_e4c6f0cd410830::t_42f17458a13c50 55-59
+  s_e4c6f0cd410830::t_10d25f30ddc647 101-105
+  s_e4c6f0cd410830::t_4d4d70ebde722d 63-69
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1b8f4602ffc5a707e8a2cd1b565d02f50e16491c",
+  "prompts": {},
+  "sessions": {
+    "s_e4c6f0cd410830": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "38c89785-ec19-4d28-bb06-241dd59a7b1c",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
