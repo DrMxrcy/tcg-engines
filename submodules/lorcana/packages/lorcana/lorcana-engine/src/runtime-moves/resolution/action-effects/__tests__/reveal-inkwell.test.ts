@@ -36,11 +36,9 @@ describe("reveal-inkwell", () => {
         resolutionInput,
       );
 
-      // A public reveal expires (stateID + 4); the private look keeps its old call.
+      // Both expire (stateID + 4).
       expect(reveals).toEqual([
-        visibility === "all"
-          ? [["ink1", "ink2"], "all", { stateID: 4 }]
-          : [["ink1", "ink2"], [PLAYER_ONE]],
+        [["ink1", "ink2"], visibility === "all" ? "all" : [PLAYER_ONE], { stateID: 4 }],
       ]);
       expect(resolutionInput.eventSnapshot?.revealedCardIds).toEqual(["ink1", "ink2"]);
       expect(resolutionInput.eventSnapshot?.lastEffectPerformed).toBe(true);
