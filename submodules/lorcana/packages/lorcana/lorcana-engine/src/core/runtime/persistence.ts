@@ -1,4 +1,5 @@
-import type { FilteredMatchView, MatchState, ViewRoleContext } from "./types";
+import type { MoveLog } from "../../types/move-log";
+import type { FilteredMatchView, MatchState, PlayerId, ViewRoleContext } from "./types";
 import type { StaticResourceRefs } from "./static-resources";
 
 // =============================================================================
@@ -15,7 +16,8 @@ export interface MatchConfig {
 export interface ReplayStepEntry {
   moveNumber: number;
   patches: unknown[];
-  logs: unknown[];
+  /** Finished move logs (`projectGameLog`), in which public messages name no hidden card. */
+  logs: MoveLog[];
   turnNumber: number;
   actorId: string;
   timestamp: number;
@@ -64,34 +66,14 @@ export interface AuditLogEntry {
   details: Record<string, unknown>;
 }
 
-function isLogVisibleToPlayer(log: unknown, playerID: string): boolean {
-  const visibility = (log as { visibility?: { mode?: unknown; visibleTo?: unknown } } | null)
-    ?.visibility;
-  return (
-    visibility?.mode === "PUBLIC" ||
-    (visibility?.mode === "PRIVATE" &&
-      Array.isArray(visibility.visibleTo) &&
-      visibility.visibleTo.includes(playerID))
-  );
-}
-
-/** An entry with one message per player keeps only the message this player was shown. */
-function pickLogMessageForPlayer(log: unknown, playerID: string): unknown[] {
-  const entry = log as {
-    visibility?: { mode?: unknown; overrides?: Record<string, unknown> };
-    defaultMessage?: unknown;
-  } | null;
-  if (entry?.visibility?.mode !== "PUBLIC_WITH_OVERRIDES") {
-    return isLogVisibleToPlayer(log, playerID) ? [log] : [];
+/** The finished move log as this player got it. Anything else may name hidden cards. */
+function filterMoveLogForPlayer(log: MoveLog, playerID: string): MoveLog[] {
+  if (!Array.isArray(log?.public)) {
+    return [];
   }
-  const { typedEntry: _typedEntry, ...rest } = entry as Record<string, unknown>;
-  return [
-    {
-      ...rest,
-      visibility: { mode: "PUBLIC" },
-      defaultMessage: entry.visibility.overrides?.[playerID] ?? entry.defaultMessage,
-    },
-  ];
+  const { privateByPlayerId, ...publicLog } = log;
+  const own = privateByPlayerId?.[playerID as PlayerId];
+  return [{ ...publicLog, ...(own ? { privateByPlayerId: { [playerID]: own } } : {}) }];
 }
 
 /**
@@ -114,7 +96,7 @@ export function filterReplayForPlayer(
     steps: data.steps.map((step) => ({
       ...step,
       patches: [],
-      logs: step.logs.flatMap((log) => pickLogMessageForPlayer(log, playerID)),
+      logs: step.logs.flatMap((log) => filterMoveLogForPlayer(log, playerID)),
     })),
   };
 }
