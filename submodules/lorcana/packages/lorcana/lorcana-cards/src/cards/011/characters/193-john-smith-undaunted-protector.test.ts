@@ -5,6 +5,7 @@ import {
   createMockAction,
   LorcanaMultiplayerTestEngine,
   LorcanaTestEngine,
+  PLAYER_ONE,
   PLAYER_TWO,
 } from "@tcg/lorcana-engine/testing";
 import { mickeyMouseTrueFriend } from "../../001";
@@ -316,6 +317,75 @@ describe("John Smith - Undaunted Protector", () => {
         }),
       ).toBeSuccessfulCommand();
       expect(testEngine.asPlayerTwo().getCardZone(johnSmithUndauntedProtector)).toBe("discard");
+    });
+  });
+
+  // CR 6.7.3.3 (examples A and B): plan 304.
+  describe("several choices, and characters of your own", () => {
+    const banish = (id: string, target: object) =>
+      createMockAction({
+        id,
+        name: id,
+        cost: 1,
+        abilities: [
+          {
+            type: "action",
+            effect: {
+              type: "banish",
+              target: { selector: "chosen", owner: "any", zones: ["play"], ...target },
+            },
+          },
+        ] as never,
+      });
+    const banishTwo = banish("banish-two", { count: 2, cardTypes: ["character"] });
+    const banishAny = banish("banish-any", { count: 1, cardTypes: ["character", "item"] });
+    const banishYours = banish("banish-yours", {
+      count: 1,
+      owner: "you",
+      cardTypes: ["character"],
+    });
+
+    const setup = (johns: number) => {
+      const engine = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          hand: [banishTwo, banishAny, banishYours],
+          inkwell: 3,
+          play: [goliathClanLeader, plasmaBlaster],
+        },
+        {
+          play: [
+            ...Array.from({ length: johns }, () => johnSmithUndauntedProtector),
+            mickeyMouseTrueFriend,
+            goliathClanLeader,
+          ],
+        },
+      );
+      const theirs = engine.getCardInstanceIdsInZone("play", PLAYER_TWO);
+      const mine = engine.getCardInstanceIdsInZone("play", PLAYER_ONE);
+      const play = (card: typeof banishTwo, targets: string[]) =>
+        engine.asPlayerOne().playCard(card, { targets } as never).success;
+      return { theirs, mine, play };
+    };
+
+    it("leaves the second choice free once John Smith is chosen", () => {
+      const { theirs, play } = setup(1);
+      const [john, mickey, goliath] = theirs as unknown as [string, string, string];
+      expect(play(banishTwo, [mickey, goliath])).toBe(false);
+      expect(play(banishTwo, [mickey, john])).toBe(true);
+    });
+
+    it("asks for both copies when two characters are chosen", () => {
+      const { theirs, play } = setup(2);
+      const [first, second, mickey] = theirs as unknown as [string, string, string];
+      expect(play(banishTwo, [first, mickey])).toBe(false);
+      expect(play(banishTwo, [first, second])).toBe(true);
+    });
+
+    it("can't be avoided with a card of your own, unless only yours can be chosen", () => {
+      const { theirs, mine, play } = setup(1);
+      for (const own of mine) expect(play(banishAny, [own])).toBe(false);
+      expect(play(banishYours, [mine[0]!])).toBe(true);
+      expect(play(banishAny, [theirs[0]!])).toBe(true);
     });
   });
 });

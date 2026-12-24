@@ -234,47 +234,36 @@ function getCardControllerId(
     | undefined;
 }
 
-function getForcedEffectTargetCandidates(args: {
-  analysis: TargetAnalysis;
-  context: TargetSelectionRestrictionContext;
-}): Map<PlayerId, Set<CardInstanceId>> {
-  const { analysis, context } = args;
-  const forcedTargetsByController = new Map<PlayerId, Set<CardInstanceId>>();
-
-  for (const candidateId of analysis.cardCandidates) {
+/** Opposing characters in play that this player must choose if able (John Smith - Undaunted Protector). */
+function getForcedEffectTargetCandidates(
+  analysis: TargetAnalysis,
+  context: TargetSelectionRestrictionContext,
+): CardInstanceId[] {
+  return analysis.cardCandidates.filter((candidateId) => {
     if (getCardZone(context.ctx, candidateId) !== "play") {
-      continue;
+      return false;
     }
-
     const candidateDefinition = getCardDefinition(context.ctx, candidateId);
-    if (candidateDefinition?.cardType !== "character") {
-      continue;
-    }
-
     const controllerId = getCardControllerId(context.ctx, candidateId);
-    if (!controllerId || controllerId === context.currentPlayer) {
-      continue;
-    }
-
-    const hasDoYourWorstRestriction = (candidateDefinition.abilities ?? []).some(
-      (ability) =>
-        ability.type === "static" &&
-        ability.effect.type === "restriction" &&
-        ability.effect.target === "SELF" &&
-        ability.effect.restriction === "must-be-chosen-for-effects",
+    return (
+      candidateDefinition?.cardType === "character" &&
+      controllerId !== undefined &&
+      controllerId !== context.currentPlayer &&
+      (candidateDefinition.abilities ?? []).some(
+        (ability) =>
+          ability.type === "static" &&
+          ability.effect.type === "restriction" &&
+          ability.effect.target === "SELF" &&
+          ability.effect.restriction === "must-be-chosen-for-effects",
+      )
     );
-    if (!hasDoYourWorstRestriction) {
-      continue;
-    }
-
-    const forcedTargets = forcedTargetsByController.get(controllerId) ?? new Set<CardInstanceId>();
-    forcedTargets.add(candidateId);
-    forcedTargetsByController.set(controllerId, forcedTargets);
-  }
-
-  return forcedTargetsByController;
+  });
 }
 
+/**
+ * CR 6.7.3.3: a character that must be chosen if able is left out only when no other choice
+ * could name it. Once it is chosen, the remaining choices are free.
+ */
 function validateForcedEffectTargetSelection(args: {
   analysis: TargetAnalysis;
   selection: NormalizedTargetSelection;
@@ -285,42 +274,25 @@ function validateForcedEffectTargetSelection(args: {
     return undefined;
   }
 
-  const forcedTargetsByController = getForcedEffectTargetCandidates({
-    analysis,
-    context,
-  });
-  if (forcedTargetsByController.size === 0) {
-    return undefined;
-  }
-
-  for (const selectedCardId of selection.cardIds) {
-    if (getCardZone(context.ctx, selectedCardId) !== "play") {
-      continue;
-    }
-
-    const selectedDefinition = getCardDefinition(context.ctx, selectedCardId);
-    if (selectedDefinition?.cardType !== "character") {
-      continue;
-    }
-
-    const controllerId = getCardControllerId(context.ctx, selectedCardId);
-    if (!controllerId) {
-      continue;
-    }
-
-    const forcedTargets = forcedTargetsByController.get(controllerId);
-    if (!forcedTargets || forcedTargets.has(selectedCardId)) {
-      continue;
-    }
-
-    return {
-      valid: false,
-      error: "A different character must be chosen for this action or ability if able",
-      errorCode: "TARGET_DO_YOUR_WORST_RESTRICTION",
-    };
-  }
-
-  return undefined;
+  const forced = getForcedEffectTargetCandidates(analysis, context);
+  const leftOut = forced.filter((cardId) => !selection.cardIds.includes(cardId));
+  const { cardSlots } = analysis;
+  const couldBeChosenInstead = selection.cardIds.some(
+    (selectedCardId, index) =>
+      !forced.includes(selectedCardId) &&
+      getCardZone(context.ctx, selectedCardId) === "play" &&
+      leftOut.some(
+        (forcedCardId) =>
+          !cardSlots || fitsCardSlots(selection.cardIds.with(index, forcedCardId), cardSlots),
+      ),
+  );
+  return couldBeChosenInstead
+    ? {
+        valid: false,
+        error: "A different character must be chosen for this action or ability if able",
+        errorCode: "TARGET_DO_YOUR_WORST_RESTRICTION",
+      }
+    : undefined;
 }
 
 function normalizeTargetOwner(target: unknown): "you" | "opponent" | "any" {
