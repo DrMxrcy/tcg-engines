@@ -60,6 +60,7 @@ export const elisaMazaIntrepidInvestigator: CharacterCard = {
           owner: "you",
           zones: ["play"],
           cardType: "character",
+          excludeSelf: true,
           filters: [
             {
               type: "strength-comparison",

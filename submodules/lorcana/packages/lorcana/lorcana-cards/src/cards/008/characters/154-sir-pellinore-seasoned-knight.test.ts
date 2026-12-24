@@ -37,6 +37,8 @@ describe("Sir Pellinore - Seasoned Knight", () => {
 
       expect(testEngine.asPlayerOne().getCard(allyCharacter)?.hasSupport).toBe(true);
       expect(testEngine.asPlayerOne().getCard(anotherAlly)?.hasSupport).toBe(true);
+      // "Your other characters": not Sir Pellinore himself.
+      expect(testEngine.asPlayerOne().getCard(sirPellinoreSeasonedKnight)?.hasSupport).toBe(false);
     });
 
     it("Support gained from CODE OF HONOR expires at the end of the turn", () => {
