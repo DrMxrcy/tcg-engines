@@ -1,0 +1,57 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/006/locations/035-sugar-rush-speedway-finish-line.ts
+  s_4f5aa90852799f::t_18bf673c6b78c1 72-80
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/006/characters/143-yokai-enigmatic-inventor.ts
+  s_4f5aa90852799f::t_56cf7cc0c13fbf 62-70
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/coconut/022-the-madrigal-family-every-generation.ts
+  s_4f5aa90852799f::t_76249add7d3d99 26
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/moves/abilities/activate-ability.ts
+  s_4f5aa90852799f::t_e6f4683ae0a138 985-1008
+  s_4f5aa90852799f::t_016bfba8b7f027 1234,1237-1244
+  s_4f5aa90852799f::t_a0484d472effda 30-33
+  s_4f5aa90852799f::t_1d960665e27c4c 1245
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/012/characters/154-bruno-madrigal-oasis-oracle.test.ts
+  s_4f5aa90852799f::t_46106a55bffef8 52
+  s_4f5aa90852799f::t_f4102e1a827e0a 258-273
+  s_4f5aa90852799f::t_38a6eb364c48ff 41-51,53-56
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/006/locations/207-sugar-rush-speedway-finish-line-enchanted.ts
+  s_4f5aa90852799f::t_5dfddf6f2261a3 73-81
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/012/characters/154-bruno-madrigal-oasis-oracle.ts
+  s_4f5aa90852799f::t_5bb2131b56a7c5 56
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/007/characters/014-aurora-waking-beauty.test.ts
+  s_4f5aa90852799f::t_759871c08cb5d2 66-85,88-89
+  s_4f5aa90852799f::t_4b9cb88de6f944 13-23,25-28
+  s_4f5aa90852799f::t_8af77cc4d12cd5 24
+  s_4f5aa90852799f::t_96c32bc3e325bc 86-87
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/012/items/201-syndromes-remote.ts
+  s_4f5aa90852799f::t_3be75feae7bf06 83-91
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/012/characters/218-bruno-madrigal-oasis-oracle-epic.ts
+  s_4f5aa90852799f::t_cadd67949c2b56 57
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/012/items/201-syndromes-remote.test.ts
+  s_4f5aa90852799f::t_c05fdce1195d90 3
+  s_4f5aa90852799f::t_77b2901e6f7e94 225-227
+  s_4f5aa90852799f::t_e02defad241e8e 207-224,228-234
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/006/characters/143-yokai-enigmatic-inventor.test.ts
+  s_4f5aa90852799f::t_ed4529967431e8 39-55
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/006/locations/035-sugar-rush-speedway-finish-line.test.ts
+  s_4f5aa90852799f::t_8ccd1d537a1948 89-92,94-95,98,112,120-121
+  s_4f5aa90852799f::t_cc2c38e2a92949 8,88,93,96-97,99-111,115-119
+  s_4f5aa90852799f::t_04d9d2a7bfde2b 113-114
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/004/items/133-the-plank.test.ts
+  s_4f5aa90852799f::t_531d364ff9deea 42-65
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "83e2a7130e0de30e9cd1ea41f458723bc9e792f8",
+  "prompts": {},
+  "sessions": {
+    "s_4f5aa90852799f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "24834716-0d0c-400a-b31d-08311792286f",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
