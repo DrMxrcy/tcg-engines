@@ -7,13 +7,17 @@
  */
 
 import type { MatchState } from "./types";
-import type { MatchReplayData, ReplayExportOptions, ReplayStepEntry } from "./persistence";
+import {
+  filterReplayForPlayer,
+  type MatchReplayData,
+  type ReplayExportOptions,
+  type ReplayStepEntry,
+} from "./persistence";
 import {
   getStaticResourceRefs,
   type MatchStaticResources,
   type StaticResourceRefs,
 } from "./static-resources";
-import { StateSanitizer } from "./security";
 
 // =============================================================================
 // Replay Types
@@ -295,39 +299,10 @@ export class ReplayExporter {
     return new ReplayEngine(ReplayExporter.fromCompressed(data), options);
   }
 
-  static filterForRole(
-    replayData: MatchReplayData,
-    role: "player" | "judge",
-    _playerID?: string,
-  ): MatchReplayData {
-    if (role === "judge") {
-      return replayData;
-    }
-
-    const filtered: MatchReplayData = {
-      matchID: replayData.matchID,
-      metadata: replayData.metadata,
-      initialState: replayData.initialState,
-      steps: replayData.steps,
-    };
-
-    if (filtered.initialState) {
-      filtered.initialState = ReplayExporter.sanitizeState(filtered.initialState);
-    }
-
-    if (filtered.finalState) {
-      filtered.finalState = ReplayExporter.sanitizeState(filtered.finalState);
-    }
-
-    return filtered;
-  }
-
-  private static sanitizeState(state: MatchState): MatchState {
-    const sanitized = JSON.parse(JSON.stringify(state));
-    if (sanitized.ctx.random) {
-      sanitized.ctx.random.state = null;
-    }
-    return sanitized;
+  static filterForRole(replayData: MatchReplayData, options: ReplayExportOptions): MatchReplayData {
+    return options.role === "judge"
+      ? replayData
+      : filterReplayForPlayer(replayData, options.playerID, options.playerView);
   }
 }
 
