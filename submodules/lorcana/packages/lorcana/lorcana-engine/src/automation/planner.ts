@@ -2111,6 +2111,38 @@ function getBaseResolutionInputAttempts(
   return (base.targets?.length ?? 0) > 0 ? [base, { ...base, targets: undefined }] : [base];
 }
 
+/**
+ * Runs the attempts until one finds an answer. A lone "no" is not enough: the leftover targets
+ * may be what made every "yes" illegal (Antonio Madrigal - Friend to All keeps the song that
+ * triggered him). It is kept only when the next attempt finds nothing at all.
+ */
+function runResolutionAttempts(
+  entry: BagOrPendingEntry,
+  candidates: AutomatedActionCandidate[],
+  attempt: (baseResolutionInput: BagOrPendingEntry["baseResolutionInput"]) => void,
+): void {
+  const countBefore = candidates.length;
+  let declines: AutomatedActionCandidate[] = [];
+  for (const baseResolutionInput of getBaseResolutionInputAttempts(entry)) {
+    const found = candidates.slice(countBefore);
+    if (
+      found.some(
+        (candidate) => !("resolveOptional" in candidate) || candidate.resolveOptional !== false,
+      )
+    ) {
+      return;
+    }
+    if (found.length > 0) {
+      declines = found;
+      candidates.length = countBefore;
+    }
+    attempt(baseResolutionInput);
+  }
+  if (candidates.length === countBefore) {
+    candidates.push(...declines);
+  }
+}
+
 function getActorCharactersInPlay(
   adapter: AutomatedActionPlannerAdapter,
   actorId: PlayerId,
@@ -2271,11 +2303,7 @@ function enumerateResolveBagCandidates(args: {
 
   for (const bagEntry of bagEntries) {
     const extracted = extractBagEntry(bagEntry);
-    const candidateCountBefore = candidates.length;
-    for (const baseResolutionInput of getBaseResolutionInputAttempts(extracted)) {
-      if (candidates.length > candidateCountBefore) {
-        break;
-      }
+    runResolutionAttempts(extracted, candidates, (baseResolutionInput) => {
       const variants = buildResolutionVariants({
         adapter,
         analysisPlayerId: bagEntry.controllerId,
@@ -2288,7 +2316,7 @@ function enumerateResolveBagCandidates(args: {
         sourceCardId: extracted.sourceCardId,
       });
       if (!variants) {
-        continue;
+        return;
       }
 
       for (const variant of variants) {
@@ -2304,7 +2332,7 @@ function enumerateResolveBagCandidates(args: {
           ...(variant.targets && variant.targets.length > 0 ? { targets: variant.targets } : {}),
         });
       }
-    }
+    });
   }
 }
 
@@ -2348,11 +2376,7 @@ function enumerateResolveEffectCandidates(args: {
 
   for (const pendingEffect of pendingEffects) {
     const extracted = extractPendingEntry(pendingEffect);
-    const candidateCountBefore = candidates.length;
-    for (const baseResolutionInput of getBaseResolutionInputAttempts(extracted)) {
-      if (candidates.length > candidateCountBefore) {
-        break;
-      }
+    runResolutionAttempts(extracted, candidates, (baseResolutionInput) => {
       const variants = buildResolutionVariants({
         adapter,
         analysisPlayerId:
@@ -2367,7 +2391,7 @@ function enumerateResolveEffectCandidates(args: {
         sourceCardId: extracted.sourceCardId,
       });
       if (!variants) {
-        continue;
+        return;
       }
 
       for (const variant of variants) {
@@ -2383,7 +2407,7 @@ function enumerateResolveEffectCandidates(args: {
           ...(variant.targets && variant.targets.length > 0 ? { targets: variant.targets } : {}),
         });
       }
-    }
+    });
   }
 }
 

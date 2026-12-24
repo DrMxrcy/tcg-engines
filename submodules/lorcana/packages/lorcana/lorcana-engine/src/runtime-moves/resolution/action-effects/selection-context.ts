@@ -765,8 +765,11 @@ function deriveLegalChoiceIndices(
   });
 }
 
-function startsWithDeckSearch(effect: unknown): boolean {
+export function startsWithDeckSearch(effect: unknown): boolean {
   const record = asRecord(effect);
+  if (record?.type === "conditional") {
+    return startsWithDeckSearch(record.then ?? record.effect ?? record.ifTrue);
+  }
   const steps = record?.type === "sequence" ? (record.steps ?? record.effects) : undefined;
   return Array.isArray(steps) ? startsWithDeckSearch(steps[0]) : record?.type === "search-deck";
 }
@@ -906,8 +909,8 @@ function buildSearchDeckSelectionContext(
     return undefined;
   }
 
-  // 0 or 1 candidate: auto-resolve (no selection needed)
-  if (candidates.length <= 1) {
+  // A single find is still a choice: the player may fail to find it (CR 7.1.4).
+  if (candidates.length === 0) {
     return undefined;
   }
 

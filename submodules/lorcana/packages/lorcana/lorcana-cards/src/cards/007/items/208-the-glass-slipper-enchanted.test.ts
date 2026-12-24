@@ -34,6 +34,8 @@ describe("The Glass Slipper Enchanted", () => {
 
     expect(testEngine.asPlayerOne().getCardZone(theGlassSlipperEnchanted)).toBe("discard");
     expect(testEngine.asPlayerOne().isExerted(princeCharacter)).toBe(true);
+    // A single match is still offered: the player may fail to find it (CR 7.1.4).
+    expect(testEngine.asPlayerOne().respondWith(princessCard)).toBeSuccessfulCommand();
     expect(testEngine.asPlayerOne().getCardZone(princessCard)).toBe("hand");
   });
 });
