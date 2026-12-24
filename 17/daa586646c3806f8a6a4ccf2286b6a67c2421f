@@ -1,0 +1,28 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/resolve-bag.ts
+  s_e4c6f0cd410830::t_982740a8eef102 661-677,740-741,1739-1742
+submodules/lorcana/packages/lorcana/lorcana-engine/src/testing/bag-chooser-order.test.ts
+  s_e4c6f0cd410830::t_51bea0cf562e03 1-4,5-49,62-70,71-72,74-86,89-90,138
+submodules/lorcana/packages/lorcana/lorcana-engine/src/core/runtime/match-runtime.commands.ts
+  s_e4c6f0cd410830::t_49bb63c5eb680e 319
+submodules/lorcana/packages/lorcana/lorcana-engine/src/testing/undo-finished-game.test.ts
+  s_e4c6f0cd410830::t_55c1798818a764 1-72
+submodules/lorcana/packages/lorcana/lorcana-engine/src/core/engine/server-engine.ts
+  s_e4c6f0cd410830::t_4e13dcc3ab9a56 389
+  s_e4c6f0cd410830::t_59c16298d3f3ee 374-377
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "17daa586646c3806f8a6a4ccf2286b6a67c2421f",
+  "prompts": {},
+  "sessions": {
+    "s_e4c6f0cd410830": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "38c89785-ec19-4d28-bb06-241dd59a7b1c",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/008/characters/048-hades-ruthless-tyrant.test.ts
+  s_e4c6f0cd410830::t_3a34a36cc16970 55-91
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4d5e94ccbaa186bbcc1cae472a9db47d3e4d0150",
+  "prompts": {},
+  "sessions": {
+    "s_e4c6f0cd410830": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "38c89785-ec19-4d28-bb06-241dd59a7b1c",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}

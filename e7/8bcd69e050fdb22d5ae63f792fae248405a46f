@@ -1,0 +1,113 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/011/items/168-darkwings-chair-set.test.ts
+  s_e4c6f0cd410830::t_a783d58362b860 47
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/facedown-ink-visibility.test.ts
+  s_e4c6f0cd410830::t_5915d020f4bbda 63-64,67-69,256
+  s_e4c6f0cd410830::t_5a6dac57724f65 79-92,94-96,142-167,219-255,257
+  s_e4c6f0cd410830::t_f722c6b049d74a 8
+  s_e4c6f0cd410830::t_b9aad54da1ef5b 93
+  s_e4c6f0cd410830::t_ad09a6df748a49 15-16
+  s_197d8f1a8ea386::t_0848eb070c6ed6 258
+  s_e4c6f0cd410830::t_c4725aaa3c13d4 168-175,177-186,188-218
+  s_e4c6f0cd410830::t_d701a07722b69c 10
+  s_e4c6f0cd410830::t_c189632e6d1e73 187
+  s_e4c6f0cd410830::t_25e16da2964b04 176
+  s_e4c6f0cd410830::t_f96a2f5bfc4aaa 102-108,110-115
+  s_e4c6f0cd410830::t_36ef64a16f8e39 99
+  s_e4c6f0cd410830::t_4a290af8197bff 97-98,100-101,109,116-141
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/014/characters/160-clarabelle-out-for-a-stroll.test.ts
+  s_e4c6f0cd410830::t_8f59475f9d1136 266
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/move-cards-from-under-effect.ts
+  s_e4c6f0cd410830::t_3733b71d07d741 80
+  s_e4c6f0cd410830::t_3e1f0d350831cb 7
+  s_e4c6f0cd410830::t_d6ef660f030741 91
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/moves/core/resources.ts
+  s_e4c6f0cd410830::t_676ccdc02ce65f 110-114
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/003/actions/160-friend-like-me.test.ts
+  s_e4c6f0cd410830::t_f5707b4d52cacf 39
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/014/characters/158-baymax-amped-up.test.ts
+  s_e4c6f0cd410830::t_fef49a948ae329 162,206
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-game/definition.ts
+  s_e4c6f0cd410830::t_c90134a6ecdd7d 215-220
+  s_e4c6f0cd410830::t_8211d47d9f930f 32,34
+  s_197d8f1a8ea386::t_f2f122ddd7b2ff 221
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/008/characters/159-go-go-tomago-mechanical-engineer.test.ts
+  s_e4c6f0cd410830::t_8a4b576e3538df 59,114
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/002/characters/153-mrs-judson-housekeeper.test.ts
+  s_e4c6f0cd410830::t_5e398c357d4dab 57,111
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/state/match-rules.ts
+  s_e4c6f0cd410830::t_30a41730f1bd09 243
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-game/project-board.ts
+  s_e4c6f0cd410830::t_167c7b97910465 1106-1107
+  s_e4c6f0cd410830::t_5821f362469082 1086
+  s_e4c6f0cd410830::t_121aed5f42578e 1055-1059,1063-1065
+  s_e4c6f0cd410830::t_489c13aa7a187f 533
+  s_e4c6f0cd410830::t_6f7465f2745bde 1196
+  s_e4c6f0cd410830::t_42112661f79d85 736,739-742
+  s_e4c6f0cd410830::t_8886bd12b15ae6 1213
+  s_e4c6f0cd410830::t_03f76f4ca37d77 445-481
+  s_e4c6f0cd410830::t_6aa31e39e2ab38 1060,1062
+  s_e4c6f0cd410830::t_e59d0573b9a691 1061
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/014/characters/154-judy-hopps-day-camp-instructor.test.ts
+  s_e4c6f0cd410830::t_1251908b5dfdee 65,213,320
+submodules/lorcana/packages/lorcana/lorcana-engine/src/types/runtime-state.ts
+  s_e4c6f0cd410830::t_4d2330ab91ae2f 601-602
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/scry-effect.ts
+  s_e4c6f0cd410830::t_b94fac16424c92 606
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/put-into-inkwell-effect.ts
+  s_e4c6f0cd410830::t_76844d571c0dfa 19
+  s_e4c6f0cd410830::t_1e5c96e1a054bc 126-130
+  s_e4c6f0cd410830::t_da41323fad8659 175
+  s_e4c6f0cd410830::t_56434e6f2f78c5 107,112-113
+  s_e4c6f0cd410830::t_1178b383f4b5c4 83-92
+  s_e4c6f0cd410830::t_80f4314141b48f 106
+  s_e4c6f0cd410830::t_6a2994b4d0b3f1 108-111
+submodules/lorcana/packages/lorcana/lorcana-simulator/src/testing/ui-state/dark-age-blind-ink-privacy.test.ts
+  s_e4c6f0cd410830::t_88a8c610f043a6 29-30
+submodules/lorcana/packages/lorcana/lorcana-simulator/src/testing/ui-state/baymax-blind-ink-privacy.test.ts
+  s_e4c6f0cd410830::t_081947be8767a7 40-42
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/initial-choice-index.test.ts
+  s_e4c6f0cd410830::t_c61b1fe9077ddc 109-125
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/composed-effect-resolver.ts
+  s_e4c6f0cd410830::t_01c57e02f5fb23 2350-2364
+  s_e4c6f0cd410830::t_19a102ce0e0e93 2447-2448,2456-2457,2463
+  s_e4c6f0cd410830::t_f9c8c72bcb8c39 2449-2451
+  s_e4c6f0cd410830::t_f19470452caa28 2348-2349
+  s_e4c6f0cd410830::t_278794872cac06 231-235
+submodules/lorcana/packages/lorcana/lorcana-engine/src/core/runtime/time-control.ts
+  s_e4c6f0cd410830::t_736d50f35c9652 230-231
+submodules/lorcana/packages/lorcana/lorcana-engine/src/core/runtime/time-control.test.ts
+  s_e4c6f0cd410830::t_58693316f88475 317-318
+  s_e4c6f0cd410830::t_223a2981a3443c 319-323
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/selection-context.ts
+  s_e4c6f0cd410830::t_9e34793ca2d82a 482-486
+submodules/lorcana/packages/lorcana/lorcana-engine/src/testing/bag-chooser-order.test.ts
+  s_e4c6f0cd410830::t_4cda7eaf7fd038 93,97-116,119-120,123
+  s_e4c6f0cd410830::t_9fb8120356e82c 94-96
+  s_e4c6f0cd410830::t_2e89123eea9d98 134
+  s_e4c6f0cd410830::t_48c4e84945bdc7 136
+  s_e4c6f0cd410830::t_12a07d08707c0f 91-92,117-118,121-122,124-133,135,137
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e78bcd69e050fdb22d5ae63f792fae248405a46f",
+  "prompts": {},
+  "sessions": {
+    "s_197d8f1a8ea386": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "059172d2-321f-48a8-8e64-e5a2d71dec98",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    },
+    "s_e4c6f0cd410830": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "38c89785-ec19-4d28-bb06-241dd59a7b1c",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}

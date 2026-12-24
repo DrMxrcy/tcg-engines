@@ -1,0 +1,29 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/utils/fromDeckToCardInstances.ts
+  s_e4c6f0cd410830::t_9ec06f3fbf662f 41,46,49
+  s_e4c6f0cd410830::t_43c326706f36dc 50-52
+  s_e4c6f0cd410830::t_6bc217dd271f32 53
+submodules/lorcana/packages/lorcana/lorcana-server-adapter/src/adapter.test.ts
+  s_e4c6f0cd410830::t_f05fd0845b1101 59-98
+  s_e4c6f0cd410830::t_ca710d3338de58 3-9,11
+submodules/lorcana/packages/lorcana/lorcana-cards/src/data/index.ts
+  s_e4c6f0cd410830::t_428326941d5656 534-538,642,644,658,685,690,701,781,797,813,904,1026,1035,1038,1040,1049,1062,1078,1086,1090,1097,1114,1117,1119
+  s_e4c6f0cd410830::t_43c326706f36dc 714-715,906-909
+submodules/lorcana/packages/lorcana/lorcana-server-adapter/src/card-format-lookup.ts
+  s_e4c6f0cd410830::t_b9c28c9d5d3cd1 69
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "285c58bdb2130f9493a222775c3dea475aa8f25e",
+  "prompts": {},
+  "sessions": {
+    "s_e4c6f0cd410830": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "38c89785-ec19-4d28-bb06-241dd59a7b1c",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}

@@ -1,0 +1,49 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/testing/optional-conditional-deck-search.test.ts
+  s_e4c6f0cd410830::t_6a2994b4d0b3f1 19-25
+  s_e4c6f0cd410830::t_4545cc89dcd171 1-18,26-63
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/006/actions/006-action-happy-paths.test.ts
+  s_e4c6f0cd410830::t_2d3faf0d2ca905 251-252
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/004/characters/002-alma-madrigal-family-matriarch.test.ts
+  s_e4c6f0cd410830::t_1c44e74f8cd3b1 105
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/resolve-bag.ts
+  s_e4c6f0cd410830::t_ae059efadaf0f8 825-826
+  s_e4c6f0cd410830::t_4e6c5c681bfa9c 30
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/008/characters/068-yzma-on-edge.test.ts
+  s_e4c6f0cd410830::t_b83c33b4a0f56a 28-29
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/013/characters/061-christopher-robin-hunny-sage.test.ts
+  s_e4c6f0cd410830::t_6068701c6d3cc1 109-110,129-130
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/007/items/208-the-glass-slipper-enchanted.test.ts
+  s_e4c6f0cd410830::t_82612e2f02931f 37-38
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/006/actions/130-the-islands-i-pulled-from-the-sea.test.ts
+  s_e4c6f0cd410830::t_7000c075fdb366 34,43-44
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/008/characters/005-antonio-madrigal-friend-to-all.test.ts
+  s_e4c6f0cd410830::t_5013f61588f1f8 68-69,110-111,153-204,266
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/selection-context.ts
+  s_e4c6f0cd410830::t_6351d42a70a8c7 768,770-772
+  s_e4c6f0cd410830::t_f28dac685611c0 912-913
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/007/items/044-the-glass-slipper.test.ts
+  s_e4c6f0cd410830::t_e04962f83615d7 55-56,131-132
+submodules/lorcana/packages/lorcana/lorcana-engine/src/testing/promotion-review-boundaries.test.ts
+  s_e4c6f0cd410830::t_894015ecaded23 132-134
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/planner.ts
+  s_e4c6f0cd410830::t_bff5cfd4594752 2114,2118,2121,2144-2145
+  s_e4c6f0cd410830::t_f5610e7dd84333 2115-2117,2119-2120,2122-2143,2306,2319,2335,2379,2394,2410
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/012/actions/065-dont-be-nervous.test.ts
+  s_e4c6f0cd410830::t_eb2237f542c0dd 82-83,109-110,139-140
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7c0d94956f771260d1dc0e9857d3808b33256ee9",
+  "prompts": {},
+  "sessions": {
+    "s_e4c6f0cd410830": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "38c89785-ec19-4d28-bb06-241dd59a7b1c",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
