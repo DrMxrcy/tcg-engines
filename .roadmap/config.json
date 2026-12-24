@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "1.0.0",
-  "nextId": 331,
+  "nextId": 341,
   "items": [
     {
       "id": 1,
@@ -2896,6 +2896,96 @@
       "type": "bug",
       "version": "0.8.5",
       "file": "plans/330-lorcana-the-owner-s-board-keeps-the-id-of-ink-they-never-saw-and-lasting-effects-keep-the-id-of-a-card-that-went-back.md"
+    },
+    {
+      "id": 331,
+      "slug": "lorcana-a-banished-character-is-still-moved-to-a-location-and-a-character-banished-as-the-cost-can-be-chosen-as-the",
+      "title": "Lorcana: a banished character is still moved to a location, and a character banished as the cost can be chosen as the target (Starting Line, Hades - Strong Arm)",
+      "type": "bug",
+      "version": "0.8.4",
+      "file": "plans/331-lorcana-a-banished-character-is-still-moved-to-a-location-and-a-character-banished-as-the-cost-can-be-chosen-as-the.md",
+      "audience": "public",
+      "note": "A banished character is no longer moved to a location, and you can no longer pick the character you banished as the cost."
+    },
+    {
+      "id": 332,
+      "slug": "lorcana-an-activated-choose-one-ability-accepts-the-other-mode-s-target-and-does-nothing-the-plank",
+      "title": "Lorcana: an activated \"choose one\" ability accepts the other mode's target and does nothing (The Plank)",
+      "type": "bug",
+      "version": "0.8.4",
+      "file": "plans/332-lorcana-an-activated-choose-one-ability-accepts-the-other-mode-s-target-and-does-nothing-the-plank.md",
+      "audience": "public",
+      "note": "The Plank only accepts a target that fits the option you chose."
+    },
+    {
+      "id": 333,
+      "slug": "lorcana-six-more-cards-miss-printed-targets-or-let-you-skip-a-mandatory-effect-aunt-cass-tigger-hunny-barbarian-scrooge",
+      "title": "Lorcana: six more cards miss printed targets or let you skip a mandatory effect (Aunt Cass, Tigger - Hunny Barbarian, Scrooge McDuck and more)",
+      "type": "bug",
+      "version": "0.8.4",
+      "file": "plans/333-lorcana-six-more-cards-miss-printed-targets-or-let-you-skip-a-mandatory-effect-aunt-cass-tigger-hunny-barbarian-scrooge.md",
+      "audience": "public",
+      "note": "Ten more cards follow their printed text, including Aunt Cass - Biggest Fan, Tigger - Hunny Barbarian and Scrooge McDuck - On the Right Track."
+    },
+    {
+      "id": 334,
+      "slug": "lorcana-a-waiting-deck-search-shows-cards-before-you-accept-it-can-be-undone-after-you-saw-them-and-an-animation-names",
+      "title": "Lorcana: a waiting deck search shows cards before you accept it, can be undone after you saw them, and an animation names a facedown card",
+      "type": "bug",
+      "version": "0.8.4",
+      "file": "plans/334-lorcana-a-waiting-deck-search-shows-cards-before-you-accept-it-can-be-undone-after-you-saw-them-and-an-animation-names.md",
+      "audience": "public",
+      "note": "\"You may search your deck\" asks yes or no first and shows the cards only after you say yes. You may also take nothing, and your deck is shuffled either way."
+    },
+    {
+      "id": 335,
+      "slug": "lorcana-your-own-view-drops-a-card-you-played-from-the-per-turn-lists-once-it-is-facedown-in-your-inkwell",
+      "title": "Lorcana: your own view drops a card you played from the per-turn lists once it is facedown in your inkwell",
+      "type": "bug",
+      "version": "0.8.4",
+      "file": "plans/335-lorcana-your-own-view-drops-a-card-you-played-from-the-per-turn-lists-once-it-is-facedown-in-your-inkwell.md",
+      "audience": "public",
+      "note": "Cards you played this turn still count after you put them facedown into your inkwell."
+    },
+    {
+      "id": 336,
+      "slug": "lorcana-hades-ruthless-tyrant-and-scar-heartless-hunter-draw-when-the-damage-they-deal-is-prevented-needs-a-ruling",
+      "title": "Lorcana: Hades - Ruthless Tyrant and Scar - Heartless Hunter draw when the damage they deal is prevented (needs a ruling)",
+      "type": "bug",
+      "version": "0.8.5",
+      "file": "plans/336-lorcana-hades-ruthless-tyrant-and-scar-heartless-hunter-draw-when-the-damage-they-deal-is-prevented-needs-a-ruling.md"
+    },
+    {
+      "id": 337,
+      "slug": "lorcana-a-player-replay-that-starts-mid-game-may-leave-out-the-top-card-shown-by-merlin-s-cottage",
+      "title": "Lorcana: a player replay that starts mid-game may leave out the top card shown by Merlin's Cottage",
+      "type": "bug",
+      "version": "0.8.5",
+      "file": "plans/337-lorcana-a-player-replay-that-starts-mid-game-may-leave-out-the-top-card-shown-by-merlin-s-cottage.md"
+    },
+    {
+      "id": 338,
+      "slug": "lorcana-graveyard-of-christmas-future-banishes-itself-with-no-card-under-it-needs-a-ruling",
+      "title": "Lorcana: Graveyard of Christmas Future banishes itself with no card under it (needs a ruling)",
+      "type": "bug",
+      "version": "0.8.5",
+      "file": "plans/338-lorcana-graveyard-of-christmas-future-banishes-itself-with-no-card-under-it-needs-a-ruling.md"
+    },
+    {
+      "id": 339,
+      "slug": "lorcana-the-bot-never-accepts-antonio-madrigal-s-deck-search-and-the-one-step-answer-fails-when-only-one-card-matches",
+      "title": "Lorcana: the bot never accepts Antonio Madrigal's deck search, and the one-step answer fails when only one card matches",
+      "type": "bug",
+      "version": "0.8.5",
+      "file": "plans/339-lorcana-the-bot-never-accepts-antonio-madrigal-s-deck-search-and-the-one-step-answer-fails-when-only-one-card-matches.md"
+    },
+    {
+      "id": 340,
+      "slug": "lorcana-the-test-client-reports-success-when-a-move-fails-while-it-executes",
+      "title": "Lorcana: the test client reports success when a move fails while it executes",
+      "type": "bug",
+      "version": "0.8.5",
+      "file": "plans/340-lorcana-the-test-client-reports-success-when-a-move-fails-while-it-executes.md"
     }
   ],
   "settings": {
@@ -2903,7 +2993,7 @@
     "gitTagOnRelease": false,
     "requireAcceptance": true
   },
-  "last_seen_sha": "1cd1caa1467433c5d4b4c0bbf3927ff73fa0aa6a",
+  "last_seen_sha": "613ff4b3dcb4772f9dc2b2cc98660accf43cd5cf",
   "versionDates": {
     "0.1.1": "2026-12-12",
     "0.1.0": "2026-12-12",
@@ -2931,6 +3021,6 @@
     "0.8.1": "A small fix for three and four player games: if a player agrees to discard a card for Flynn Rider and leaves before doing it, Flynn's player now gains the 2 lore.\n\nThanks for playing!",
     "0.8.2": "A fairness and accuracy update for Lorcana games:\n\n- Once a hidden card has been shown, that move can't be undone.\n- Cards that care about names now recognize characters with two names, such as Woody & Buzz Lightyear.\n- When an opponent stops you from playing a type of card, \"play for free\" abilities respect that and only offer cards you can play.\n- Costs that ask for several cards now need different cards, and a card can't pay for itself.\n- Isabela Madrigal - Golden Child gives the right amount of lore, and putting a card from your discard into your inkwell now counts as it leaving your discard.\n\nThanks for playing!",
     "0.8.3": "A rules and fairness update for Lorcana games:\n\n- Maleficent - Formidable Queen now returns one card for each of your Maleficents.\n- \"Can't ready at the start of their next turn\" works on your own characters too, and Sir Pellinore no longer supports himself.\n- Cards that watch your discard notice more: cards discarded to pay for Shift, and cards taken out in other ways.\n- Merlin's Wand and Winnie the Pooh - Hunny Wizard now do what the card says in every case.\n- A move can't be undone once it has drawn you a card, and the game clock counts overtime only once.\n\nThanks for playing!",
-    "0.8.4": "A fairness and card accuracy update for Lorcana games:\n\n- Hidden cards stay hidden: cards under a Boost character, cards chosen from a hidden hand, and cards you look at in private are no longer given away in the log or on the board.\n- Around 70 cards now follow their printed text more closely, including Minnie Mouse - Dazzling Dancer, Belle - Mechanic Extraordinaire and Sudden Scare.\n- \"Choose one\" cards no longer let you pick a mode that can't do anything while the other one can.\n- \"You may do this to get that\" now pays out only when you really did it, for example with Sugar Rush Speedway - Finish Line.\n- One undo takes back your move and what it set off.\n\nThanks for playing!"
+    "0.8.4": "A fairness and card accuracy update for Lorcana games:\n\n- Hidden cards stay hidden: cards under a Boost character, cards chosen from a hidden hand, and cards you look at in private are no longer given away in the log or on the board.\n- \"You may search your deck\" asks you first, shows the cards only after you say yes, and lets you take nothing.\n- Around 80 cards now follow their printed text more closely, including Minnie Mouse - Dazzling Dancer, Belle - Mechanic Extraordinaire and Aunt Cass - Biggest Fan.\n- \"Choose one\" cards no longer let you pick a mode that can't do anything while the other one can.\n- \"You may do this to get that\" now pays out only when you really did it, for example with Sugar Rush Speedway - Finish Line.\n- One undo takes back your move and what it set off.\n\nThanks for playing!"
   }
 }
