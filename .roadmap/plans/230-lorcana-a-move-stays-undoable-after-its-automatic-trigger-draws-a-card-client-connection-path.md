@@ -3,7 +3,7 @@ id: 230
 title: Lorcana: a move stays undoable after its automatic trigger draws a card (client connection path)
 type: bug
 version: 0.8.3
-status: planned
+status: done
 created: 2026-12-23
 ---
 
@@ -23,10 +23,15 @@ created: 2026-12-23
 
 ## ✅ Acceptance
 - **Passes when:** the repro steps above no longer reproduce the symptom
+  > accepted: 2026-12-24 eaa5c6bb1: canUndo is false after a play whose automatic trigger drew a card
 - **Passes when:** the regression test fails on the old code and passes on the fix
+  > accepted: 2026-12-24 undo-autodrain-draw-barrier.test.ts: canUndo true on the old code (expected false); 2 pass on eaa5c6bb1, including that a play with a harmless trigger is still undoable
 - **Fails if:** moves without a barrier stop being undoable.
 
 ## 🛠️ Checklist
-- [ ] Step 1: Add the saved repro test and see it fail
-- [ ] Step 2: Return the barrier from the post-process hook and combine it.
-- [ ] Step 3: Run the engine, card and adapter suites, types and lint on fivem; no new failures
+- [x] Step 1: Add the saved repro test and see it fail
+  > evidence: Saved repro added; fails on the old code (2026-12-24)
+- [x] Step 2: Return the barrier from the post-process hook and combine it.
+  > evidence: eaa5c6bb1: the drain returns whether everything it did can be undone, combined with the move itself. Self-review: spec and quality pass (2026-12-24)
+- [x] Step 3: Run the engine, card and adapter suites, types and lint on fivem; no new failures
+  > evidence: fivem on ink/app eaa5c6bb1: engine 1884 pass 0 fail, cards 12050 pass 0 fail, adapter 52 pass 0 fail, types 0 errors, format clean, lint clean except one older warning in lorcana-server.ts (2026-12-24)

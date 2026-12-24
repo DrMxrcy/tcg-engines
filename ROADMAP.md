@@ -39,9 +39,9 @@
 
 ### [x] v0.8.2 — 100% · 8 items · shipped 2026-12-23 ([history](CHANGELOG.internal.md))
 
-### [ ] v0.8.3 — 0%
-- [ ] **#229 Lorcana: a hidden inkwell card carries its name and stats after a judge projection** `bug` — 0% ([plan](.roadmap/plans/229-lorcana-a-hidden-inkwell-card-carries-its-name-and-stats-after-a-judge-projection.md))
-- [ ] **#230 Lorcana: a move stays undoable after its automatic trigger draws a card (client connection path)** `bug` — 0% ([plan](.roadmap/plans/230-lorcana-a-move-stays-undoable-after-its-automatic-trigger-draws-a-card-client-connection-path.md))
+### [ ] v0.8.3 — 10%
+- [x] **#229 Lorcana: a hidden inkwell card carries its name and stats after a judge projection** `bug` — 100% ([plan](.roadmap/plans/229-lorcana-a-hidden-inkwell-card-carries-its-name-and-stats-after-a-judge-projection.md))
+- [x] **#230 Lorcana: a move stays undoable after its automatic trigger draws a card (client connection path)** `bug` — 100% ([plan](.roadmap/plans/230-lorcana-a-move-stays-undoable-after-its-automatic-trigger-draws-a-card-client-connection-path.md))
 - [ ] **#231 Lorcana: declining a later target prompt cancels a mandatory effect or drops the steps after it** `bug` — 0% ([plan](.roadmap/plans/231-lorcana-declining-a-later-target-prompt-cancels-a-mandatory-effect-or-drops-the-steps-after-it.md))
 - [ ] **#232 Lorcana: malformed move input makes a validator throw instead of refusing the move** `bug` — 0% ([plan](.roadmap/plans/232-lorcana-malformed-move-input-makes-a-validator-throw-instead-of-refusing-the-move.md))
 - [ ] **#233 Lorcana: "remove up to N damage" accepts a fractional amount** `bug` — 0% ([plan](.roadmap/plans/233-lorcana-remove-up-to-n-damage-accepts-a-fractional-amount.md))
@@ -63,7 +63,7 @@
 - [ ] **#249 Lorcana: review the engine parts the 2026-12-22 adversarial review did not cover** `chore` — 0% ([plan](.roadmap/plans/249-lorcana-review-the-engine-parts-the-2026-12-22-adversarial-review-did-not-cover.md))
 - [ ] **#252 Coconut: add the missing cases to six thin card tests** `chore` — 0% ([plan](.roadmap/plans/252-coconut-add-the-missing-cases-to-six-thin-card-tests.md))
 - [ ] **#253 Lorcana: a filtered player view still carries the match seed and draw count** `bug` — 0% ([plan](.roadmap/plans/253-lorcana-a-filtered-player-view-still-carries-the-match-seed-and-draw-count.md))
-- [ ] **#254 Lorcana: 8 tests that have failed since the upstream baseline: a stale 2-seat check and 7 legacy-card-map tests that need a repo we do not have** `bug` — 0% ([plan](.roadmap/plans/254-lorcana-8-tests-that-have-failed-since-the-upstream-baseline-a-stale-2-seat-check-and-7-legacy-card-map-tests-that-need.md))
+- [x] **#254 Lorcana: 8 tests that have failed since the upstream baseline: a stale 2-seat check and 7 legacy-card-map tests that need a repo we do not have** `bug` — 100% ([plan](.roadmap/plans/254-lorcana-8-tests-that-have-failed-since-the-upstream-baseline-a-stale-2-seat-check-and-7-legacy-card-map-tests-that-need.md))
 - [ ] **#255 Lorcana: cards leaving the discard by other effects do not trigger "a card leaves your discard" (Magic Broom, The Black Cauldron with Kristoff - Icy Explorer)** `bug` — 0% ([plan](.roadmap/plans/255-lorcana-cards-leaving-the-discard-by-other-effects-do-not-trigger-a-card-leaves-your-discard-magic-broom-the-black.md))
 - [ ] **#256 Lorcana: the printed replacement index is cached by state ID and match ID, so another engine with the same match ID can serve a stale one** `bug` — 0% ([plan](.roadmap/plans/256-lorcana-the-printed-replacement-index-is-cached-by-state-id-and-match-id-so-another-engine-with-the-same-match-id-can.md))
 - [ ] **#257 Lorcana: Merlin's Wand gives no discount to one name of a revealed two-name card** `bug` — 0% ([plan](.roadmap/plans/257-lorcana-merlin-s-wand-gives-no-discount-to-one-name-of-a-revealed-two-name-card.md))
