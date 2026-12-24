@@ -1,0 +1,22 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/core/runtime/time-control.ts
+  s_e4c6f0cd410830::t_736d50f35c9652 230-231
+submodules/lorcana/packages/lorcana/lorcana-engine/src/core/runtime/time-control.test.ts
+  s_e4c6f0cd410830::t_58693316f88475 317-318
+  s_e4c6f0cd410830::t_223a2981a3443c 319-323
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "edd1f79974b4d5cbd3e15a78a5ed6f60d74538b5",
+  "prompts": {},
+  "sessions": {
+    "s_e4c6f0cd410830": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "38c89785-ec19-4d28-bb06-241dd59a7b1c",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
