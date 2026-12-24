@@ -128,6 +128,7 @@ export class ClientEngine implements GameEngine {
   private runtime: MatchRuntime;
   private canUndoState: boolean = false;
   private pendingUndo: boolean = false;
+  private lastRejection: { reason: string; code: string } | null = null;
   private projectionMode: ProjectionMode = "eager";
   private projectionDirty: boolean = false;
   private viewRevision: number = 0;
@@ -285,6 +286,7 @@ export class ClientEngine implements GameEngine {
    * permission / validation errors that do not indicate stale state).
    */
   private handleProtocolErrorMessage(msg: ErrorMessage): void {
+    this.lastRejection = { reason: msg.message, code: msg.code };
     this.rollbackOptimisticToConfirmed();
 
     const resyncRequired = msg.resyncRequired !== false;
@@ -307,6 +309,13 @@ export class ClientEngine implements GameEngine {
       message: msg.message,
       resyncRequired,
     });
+  }
+
+  /** The server's refusal of the command that was just sent, if it has already arrived. */
+  private takeRejection(): { reason: string; code: string } | null {
+    const rejection = this.lastRejection;
+    this.lastRejection = null;
+    return rejection;
   }
 
   private handleFatalSyncError(message: string, details?: Record<string, unknown>): void {
@@ -563,6 +572,7 @@ export class ClientEngine implements GameEngine {
       });
     }
 
+    this.lastRejection = null;
     this.transport.send({
       type: "UPDATE_ACTION",
       command,
@@ -570,6 +580,12 @@ export class ClientEngine implements GameEngine {
       protocolVersion: PROTOCOL_VERSION,
       matchID: this.getMatchID(),
     });
+    // A synchronous transport has the server's answer by now; others report it later through
+    // onProtocolError.
+    const rejection = this.takeRejection();
+    if (rejection) {
+      return { success: false, ...rejection };
+    }
 
     this.moveHistory.push({
       moveId,
