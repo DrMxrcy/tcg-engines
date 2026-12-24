@@ -52,6 +52,44 @@ describe("Stitch - Rock Star", () => {
       expect(deckAfter).toBe(deckBefore - 1);
     });
 
+    it("does not draw when the played character already left play", () => {
+      const selfBanisher = createMockCharacter({
+        id: "stitch-self-banisher",
+        name: "Self Banisher",
+        cost: 2,
+        strength: 1,
+        willpower: 1,
+        abilities: [
+          {
+            id: "stitch-self-banisher-1",
+            type: "triggered",
+            trigger: { event: "play", on: "SELF", timing: "when" },
+            effect: {
+              type: "optional",
+              chooser: "CONTROLLER",
+              effect: { type: "banish", target: { ref: "self" } },
+            },
+          },
+        ],
+      });
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        { hand: [selfBanisher], inkwell: selfBanisher.cost, play: [stitchRockStar], deck: 3 },
+        { deck: 2 },
+      );
+      const player = testEngine.asPlayerOne();
+
+      expect(player.playCard(selfBanisher)).toBeSuccessfulCommand();
+      expect(
+        player.resolvePendingByCard(selfBanisher, { resolveOptional: true }),
+      ).toBeSuccessfulCommand();
+      expect(player.getCardZone(selfBanisher)).toBe("discard");
+
+      expect(
+        player.resolvePendingByCard(stitchRockStar, { resolveOptional: true }),
+      ).toBeSuccessfulCommand();
+      expect(player.getCardsInZone("deck", PLAYER_ONE).count).toBe(3);
+    });
+
     it("does not exert or draw when the optional is declined", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
         {
