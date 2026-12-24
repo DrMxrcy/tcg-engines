@@ -70,7 +70,11 @@ import {
 import { recomputeLoreToWin } from "../../effects/win-condition-effects";
 import { recordDiscardExitThisTurn } from "../../state/turn-metrics";
 import { resolveActionCardEffects } from "../../resolution/action-effect-resolver";
-import { isScryEffect, validateScrySelection } from "../../resolution/action-effects/scry-effect";
+import {
+  EARLY_SCRY_DESTINATIONS,
+  isScryEffect,
+  validateScrySelection,
+} from "../../resolution/action-effects/scry-effect";
 import { isConditionalEffect } from "../../resolution/action-effects/conditional-effect";
 import { evaluateActionCondition } from "../../resolution/action-effects/action-condition-evaluator";
 import { isValidActionResolutionAmount } from "../../resolution/action-effects/resolution-amount";
@@ -2161,6 +2165,7 @@ export const playCard: LorcanaMoveDefinition<"playCard"> = {
             cardDef,
           );
         }
+        let hasDirectScry = false;
         for (const ability of cardDef.abilities ?? []) {
           if (ability.type !== "action") continue;
           const cardPlayed: CardPlayedPayload = {
@@ -2187,6 +2192,7 @@ export const playCard: LorcanaMoveDefinition<"playCard"> = {
               : (effect.else ?? effect.ifFalse);
           }
           if (!isScryEffect(effect)) continue;
+          hasDirectScry = true;
           const validation = validateScrySelection(
             ctx,
             {
@@ -2202,6 +2208,9 @@ export const playCard: LorcanaMoveDefinition<"playCard"> = {
             },
           );
           if (!validation.valid) return validation;
+        }
+        if (!hasDirectScry) {
+          return fail(EARLY_SCRY_DESTINATIONS.error, EARLY_SCRY_DESTINATIONS.errorCode, cardDef);
         }
       }
 

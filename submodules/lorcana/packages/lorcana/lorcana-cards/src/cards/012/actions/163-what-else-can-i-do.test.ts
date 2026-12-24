@@ -40,8 +40,9 @@ describe("What Else Can I Do?", () => {
       deck: [deckCardOne, deckCardTwo],
     });
 
+    expect(testEngine.asPlayerOne().playCard(whatElseCanIDo)).toBeSuccessfulCommand();
     expect(
-      testEngine.asPlayerOne().playCard(whatElseCanIDo, {
+      testEngine.asPlayerOne().resolveNextPending({
         destinations: [
           { zone: "hand", cards: [deckCardTwo] },
           { zone: "inkwell", cards: [deckCardOne] },
@@ -62,8 +63,9 @@ describe("What Else Can I Do?", () => {
       play: [yourCharacterOne, yourCharacterTwo],
     });
 
+    expect(testEngine.asPlayerOne().playCard(whatElseCanIDo)).toBeSuccessfulCommand();
     expect(
-      testEngine.asPlayerOne().playCard(whatElseCanIDo, {
+      testEngine.asPlayerOne().resolveNextPending({
         destinations: [
           { zone: "hand", cards: [deckCardTwo] },
           { zone: "inkwell", cards: [deckCardOne] },

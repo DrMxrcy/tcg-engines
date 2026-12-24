@@ -42,11 +42,16 @@ describe("The Fates - Only One Eye", () => {
       if (bagCount > 0) {
         // Resolve the scry by putting card(s) back on top
         expect(
-          testEngine.asPlayerOne().resolvePendingByCard(theFatesOnlyOneEye, {
-            destinations: [
-              { zone: "deck-top", cards: [opponentDeckBefore[opponentDeckBefore.length - 1]] },
-            ],
-          }),
+          testEngine.asPlayerOne().resolvePendingByCard(theFatesOnlyOneEye),
+        ).toBeSuccessfulCommand();
+        expect(
+          testEngine
+            .asPlayerOne()
+            .resolveNextPending({
+              destinations: [
+                { zone: "deck-top", cards: [opponentDeckBefore[opponentDeckBefore.length - 1]] },
+              ],
+            }),
         ).toBeSuccessfulCommand();
       }
 

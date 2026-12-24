@@ -522,6 +522,17 @@ export function validateScrySelection(
 }
 
 /**
+ * A look inside another effect ("you may look", a choice, a sequence) shows its
+ * cards only once that effect gets there. An answer that already places cards was
+ * made without seeing them, and its minimums cannot be checked yet.
+ */
+export const EARLY_SCRY_DESTINATIONS = {
+  valid: false,
+  error: "Cards can only be placed after they were looked at",
+  errorCode: "SCRY_CARDS_NOT_LOOKED_AT",
+} as const satisfies RuntimeValidationResult;
+
+/**
  * Moves scry cards to their chosen destination zone.
  *
  * Deck ordering convention: index 0 = bottom, last index = top.

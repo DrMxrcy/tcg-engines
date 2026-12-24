@@ -23,8 +23,9 @@ describe("The Boss Is on a Roll", () => {
       ],
     });
 
+    expect(testEngine.asPlayerOne().playCard(theBossIsOnARoll)).toBeSuccessfulCommand();
     expect(
-      testEngine.asPlayerOne().playCard(theBossIsOnARoll, {
+      testEngine.asPlayerOne().resolveNextPending({
         destinations: [
           {
             zone: "deck-bottom",
@@ -37,8 +38,8 @@ describe("The Boss Is on a Roll", () => {
             ],
           },
         ],
-      }).success,
-    ).toBe(true);
+      }),
+    ).toBeSuccessfulCommand();
 
     expect(testEngine.getLore(PLAYER_ONE)).toBe(1);
     expect(testEngine.getCardDefinitionIdsInZone("deck", PLAYER_ONE).slice(0, 5)).toEqual([

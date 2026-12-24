@@ -84,6 +84,10 @@ describe("Cinderella - Resourceful Traveler", () => {
     expect(
       playerOne.resolvePendingByCard(simbaKingInTheMaking, {
         resolveOptional: true,
+      }),
+    ).toBeSuccessfulCommand();
+    expect(
+      playerOne.resolveNextPending({
         destinations: [{ zone: "play", cards: [timelyAllianceCharacter] }],
       }),
     ).toBeSuccessfulCommand();

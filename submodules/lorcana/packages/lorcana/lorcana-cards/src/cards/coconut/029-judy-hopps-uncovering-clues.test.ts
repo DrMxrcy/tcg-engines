@@ -32,9 +32,11 @@ type Answer = Parameters<
 /** Resolves player one's triggered abilities and choices with the same answer. */
 function answer(game: LorcanaMultiplayerTestEngine, opts: Answer = {}) {
   const p1 = game.asPlayerOne();
+  // The cards are placed only once the look has shown them.
+  const { destinations: _placed, ...accept } = opts ?? {};
   for (let i = 0; i < 10; i += 1) {
     if (p1.getBagEffects().some((bag) => bag.controllerId === PLAYER_ONE)) {
-      expect(p1.resolveNextBag(opts)).toBeSuccessfulCommand();
+      expect(p1.resolveNextBag(accept)).toBeSuccessfulCommand();
     } else if (p1.getPendingEffects().length > 0) {
       expect(p1.resolveNextPending(opts)).toBeSuccessfulCommand();
     } else {

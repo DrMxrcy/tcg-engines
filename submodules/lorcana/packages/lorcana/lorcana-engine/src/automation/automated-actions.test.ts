@@ -1301,17 +1301,12 @@ describe("automated actions", () => {
       bagId: "bag:scry:1",
       resolveOptional: false,
     });
-    expect(bagCandidates).toContainEqual(
-      expect.objectContaining({
-        family: "resolveBag",
-        bagId: "bag:scry:1",
-        resolveOptional: true,
-        destinations: expect.arrayContaining([
-          expect.objectContaining({ zone: "deck-top" }),
-          expect.objectContaining({ zone: "deck-bottom" }),
-        ]),
-      }),
-    );
+    // The card is unseen until the player accepts, so no destination is planned yet.
+    expect(bagCandidates).toContainEqual({
+      family: "resolveBag",
+      bagId: "bag:scry:1",
+      resolveOptional: true,
+    });
   });
 
   it("enumerates resolveEffect destinations for look-at-the-top pending effects", () => {

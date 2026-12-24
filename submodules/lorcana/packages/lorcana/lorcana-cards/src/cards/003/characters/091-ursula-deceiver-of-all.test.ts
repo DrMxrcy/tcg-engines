@@ -105,6 +105,10 @@ describe("Ursula - Deceiver of All", () => {
     expect(
       testEngine.asPlayerOne().playCard(theBossIsOnARoll, {
         cost: { cost: "sing", singer: ursulaId },
+      }),
+    ).toBeSuccessfulCommand();
+    expect(
+      testEngine.asPlayerOne().resolveNextPending({
         destinations: [
           {
             zone: "deck-top",
@@ -119,6 +123,10 @@ describe("Ursula - Deceiver of All", () => {
     expect(
       testEngine.asPlayerOne().resolveOnlyBag({
         resolveOptional: true,
+      }),
+    ).toBeSuccessfulCommand();
+    expect(
+      testEngine.asPlayerOne().resolveNextPending({
         destinations: [
           {
             zone: "deck-top",

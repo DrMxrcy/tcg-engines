@@ -75,6 +75,10 @@ describe("Simba - King in the Making", () => {
       expect(
         playerOne.resolvePendingByCard(simbaKingInTheMaking, {
           resolveOptional: true,
+        }),
+      ).toBeSuccessfulCommand();
+      expect(
+        playerOne.resolveNextPending({
           destinations: [{ zone: "play", cards: [topDeckCharacter] }],
         }),
       ).toBeSuccessfulCommand();
@@ -88,7 +92,7 @@ describe("Simba - King in the Making", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
         play: [simbaKingInTheMaking],
         inkwell: 3,
-        deck: [topDeckAction, deckFiller, deckFiller],
+        deck: [deckFiller, topDeckAction, deckFiller],
       });
 
       const playerOne = testEngine.asPlayerOne();
@@ -106,6 +110,10 @@ describe("Simba - King in the Making", () => {
       expect(
         playerOne.resolvePendingByCard(simbaKingInTheMaking, {
           resolveOptional: true,
+        }),
+      ).toBeSuccessfulCommand();
+      expect(
+        playerOne.resolveNextPending({
           destinations: [{ zone: "deck-bottom", cards: [topDeckAction] }],
         }),
       ).toBeSuccessfulCommand();

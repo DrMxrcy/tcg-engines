@@ -300,6 +300,10 @@ describe("Brain Trust - automated actor", () => {
     expect(game.asPlayerOne().playCard(fredAssemblingTheTeam)).toBeSuccessfulCommand();
     expect(game.asPlayerOne().getBagCount()).toBe(1);
 
+    // First the actor looks, then it places what it saw.
+    expect(game.getServerEngine().takeAutomatedActionForCurrentActor().finalResult.success).toBe(
+      true,
+    );
     const result = game.getServerEngine().takeAutomatedActionForCurrentActor();
 
     expect(result.blocked).toBeUndefined();

@@ -17,19 +17,15 @@ describe("The Cold Never Bothered Me", () => {
       ],
     });
 
+    expect(testEngine.asPlayerOne().playCard(theColdNeverBotheredMe)).toBeSuccessfulCommand();
     expect(
-      testEngine.asPlayerOne().playCardWithDestinations(
-        theColdNeverBotheredMe,
-        {
-          zone: "hand",
-          cards: theFrozenVineMonstrousPlant,
-        },
-        {
-          zone: "discard",
-          cards: [simbaProtectiveCub, mickeyMouseTrueFriend, heiheiBoatSnack],
-        },
-      ).success,
-    ).toBe(true);
+      testEngine.asPlayerOne().resolveNextPending({
+        destinations: [
+          { zone: "hand", cards: [theFrozenVineMonstrousPlant] },
+          { zone: "discard", cards: [simbaProtectiveCub, mickeyMouseTrueFriend, heiheiBoatSnack] },
+        ],
+      }),
+    ).toBeSuccessfulCommand();
 
     expect(testEngine.asPlayerOne().getCardZone(theFrozenVineMonstrousPlant)).toBe("hand");
     expect(testEngine.asPlayerOne().playCard(theFrozenVineMonstrousPlant)).toBeSuccessfulCommand();

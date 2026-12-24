@@ -93,8 +93,12 @@ describe("Oswald - The Lucky Rabbit", () => {
       expect(
         testEngine.asPlayerOne().resolvePendingByCard(oswaldTheLuckyRabbit, {
           resolveOptional: true,
-          destinations: [{ zone: "play", cards: [mockItem] }],
         }),
+      ).toBeSuccessfulCommand();
+      expect(
+        testEngine
+          .asPlayerOne()
+          .resolveNextPending({ destinations: [{ zone: "play", cards: [mockItem] }] }),
       ).toBeSuccessfulCommand();
 
       // Item should be in play and exerted
@@ -116,7 +120,7 @@ describe("Oswald - The Lucky Rabbit", () => {
         {
           hand: [inkCard],
           play: [oswaldTheLuckyRabbit],
-          deck: [mockItem, anotherCharacter],
+          deck: [anotherCharacter, mockItem],
         },
         {
           deck: 3,
@@ -131,8 +135,12 @@ describe("Oswald - The Lucky Rabbit", () => {
       expect(
         testEngine.asPlayerOne().resolvePendingByCard(oswaldTheLuckyRabbit, {
           resolveOptional: true,
-          destinations: [{ zone: "deck-bottom", cards: [mockItem] }],
         }),
+      ).toBeSuccessfulCommand();
+      expect(
+        testEngine
+          .asPlayerOne()
+          .resolveNextPending({ destinations: [{ zone: "deck-bottom", cards: [mockItem] }] }),
       ).toBeSuccessfulCommand();
 
       // Item should be on bottom of deck (deck still has 2 cards)
@@ -151,7 +159,7 @@ describe("Oswald - The Lucky Rabbit", () => {
         {
           hand: [inkCard],
           play: [oswaldTheLuckyRabbit],
-          deck: [mockCharacter, anotherCharacter],
+          deck: [anotherCharacter, mockCharacter],
         },
         {
           deck: 3,
@@ -166,8 +174,12 @@ describe("Oswald - The Lucky Rabbit", () => {
       expect(
         testEngine.asPlayerOne().resolvePendingByCard(oswaldTheLuckyRabbit, {
           resolveOptional: true,
-          destinations: [{ zone: "deck-bottom", cards: [mockCharacter] }],
         }),
+      ).toBeSuccessfulCommand();
+      expect(
+        testEngine
+          .asPlayerOne()
+          .resolveNextPending({ destinations: [{ zone: "deck-bottom", cards: [mockCharacter] }] }),
       ).toBeSuccessfulCommand();
 
       // Non-item card should be on the bottom of the deck

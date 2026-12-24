@@ -40,8 +40,9 @@ describe("What Else Can I Do? (Enchanted)", () => {
       deck: [deckCardOne, deckCardTwo],
     });
 
+    expect(testEngine.asPlayerOne().playCard(whatElseCanIDoEnchanted)).toBeSuccessfulCommand();
     expect(
-      testEngine.asPlayerOne().playCard(whatElseCanIDoEnchanted, {
+      testEngine.asPlayerOne().resolveNextPending({
         destinations: [
           { zone: "hand", cards: [deckCardTwo] },
           { zone: "inkwell", cards: [deckCardOne] },
@@ -62,8 +63,9 @@ describe("What Else Can I Do? (Enchanted)", () => {
       play: [yourCharacterOne, yourCharacterTwo],
     });
 
+    expect(testEngine.asPlayerOne().playCard(whatElseCanIDoEnchanted)).toBeSuccessfulCommand();
     expect(
-      testEngine.asPlayerOne().playCard(whatElseCanIDoEnchanted, {
+      testEngine.asPlayerOne().resolveNextPending({
         destinations: [
           { zone: "hand", cards: [deckCardTwo] },
           { zone: "inkwell", cards: [deckCardOne] },
