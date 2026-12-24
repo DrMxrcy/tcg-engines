@@ -1947,6 +1947,13 @@ export const playCard: LorcanaMoveDefinition<"playCard"> = {
             cardDef,
           );
         }
+        if (deckBottomTargetId === cardId) {
+          return fail(
+            "The card being played can't be put on the deck bottom to pay for it",
+            "PUT_ON_DECK_BOTTOM_TARGET_SELF",
+            cardDef,
+          );
+        }
 
         const discardCard = ctx.cards.get(deckBottomTargetId);
         if (!discardCard) {
