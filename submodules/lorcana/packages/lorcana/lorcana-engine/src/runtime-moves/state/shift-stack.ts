@@ -145,6 +145,7 @@ export function attachShiftStack(
     temporaryRestrictions: cloneRecord(inherited?.temporaryRestrictions),
     temporaryRestrictionStarts: cloneRecord(inherited?.temporaryRestrictionStarts),
     temporaryRestrictionPayloads: cloneRecord(inherited?.temporaryRestrictionPayloads),
+    laterTemporaryEffects: inherited?.laterTemporaryEffects?.map((effect) => ({ ...effect })),
     replacementAbilities: Array.isArray(inherited?.replacementAbilities)
       ? [...inherited.replacementAbilities]
       : undefined,
@@ -407,6 +408,7 @@ export function detachTemporaryShiftTopCard(
     temporaryRestrictions: cloneRecord(topMeta?.temporaryRestrictions),
     temporaryRestrictionStarts: cloneRecord(topMeta?.temporaryRestrictionStarts),
     temporaryRestrictionPayloads: cloneRecord(topMeta?.temporaryRestrictionPayloads),
+    laterTemporaryEffects: topMeta?.laterTemporaryEffects?.map((effect) => ({ ...effect })),
     replacementAbilities: Array.isArray(topMeta?.replacementAbilities)
       ? [...topMeta.replacementAbilities]
       : undefined,

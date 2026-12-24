@@ -478,6 +478,24 @@ export interface TemporaryPlayerRestrictionsState {
   restrictionsByPlayer: Record<PlayerId, Record<string, number>>;
   startsByPlayer: Record<PlayerId, Record<string, number>>;
   payloadsByPlayer?: Record<PlayerId, Record<string, TemporaryPlayerRestrictionPayload>>;
+  /** Windows that start after the one in the maps above; see {@link LaterTemporaryEffect}. */
+  laterByPlayer?: Record<PlayerId, readonly LaterTemporaryEffect[]>;
+}
+
+/**
+ * A temporary effect that waits for an earlier window of the same effect to end, e.g.
+ * "can't quest during its next turn" on a character that can't quest this turn. When a
+ * turn begins it moves into the maps of its kind.
+ */
+export interface LaterTemporaryEffect {
+  kind: "lost-keyword" | "classification" | "ability" | "restriction" | "player-restriction";
+  key: string;
+  startsAtTurn: number;
+  expiresAtTurn: number;
+  payload?:
+    | TemporaryGrantedAbilityPayload
+    | TemporaryRestrictionPayload
+    | TemporaryPlayerRestrictionPayload;
 }
 
 export type PendingActionEffectKind =
@@ -630,6 +648,8 @@ export interface LorcanaCardMeta extends Record<string, unknown> {
   temporaryRestrictionStarts?: Record<string, number>;
   /** Structured payloads for temporary restrictions keyed by restriction id */
   temporaryRestrictionPayloads?: Record<string, TemporaryRestrictionPayload>;
+  /** Lost keywords, classifications, abilities and restrictions that apply later again */
+  laterTemporaryEffects?: readonly LaterTemporaryEffect[];
   /** Activated ability usage count keyed by ability id */
   activatedAbilityUses?: Record<string, number>;
   /** Turn number for the current activated ability usage count */
@@ -875,6 +895,7 @@ export function createDefaultCardMeta(): LorcanaCardMeta {
     temporaryRestrictions: undefined,
     temporaryRestrictionPayloads: undefined,
     temporaryRestrictionStarts: undefined,
+    laterTemporaryEffects: undefined,
     activatedAbilityUses: undefined,
     activatedAbilityUseTurns: undefined,
     replacementAbilities: undefined,

@@ -87,28 +87,13 @@ export function resolveGrantAbilityEffect(
     );
     const currentMeta = (ctx.cards.require(targetId).meta ?? {}) as LorcanaCardMeta;
 
-    // For triggered abilities: accumulate the source card ID in instanceSourceIds
-    // so the trigger scanner can emit one candidate per granting instance.
-    let instanceSourceIds: string[] | undefined;
-    if (isStructuredTriggeredAbility) {
-      const existingPayloads = currentMeta.temporaryAbilityPayloads as
-        | Record<string, unknown>
-        | undefined;
-      const existingPayload = existingPayloads?.[ability] as Record<string, unknown> | undefined;
-      const existingIds: string[] = Array.isArray(existingPayload?.instanceSourceIds)
-        ? [...(existingPayload.instanceSourceIds as string[])]
-        : [];
-      instanceSourceIds = existingIds.includes(cardPlayed.cardId)
-        ? existingIds
-        : [...existingIds, cardPlayed.cardId];
-    }
-
     ctx.cards.patchMeta(
       targetId,
       addTemporaryAbility(currentMeta, ability, expiresAtTurn, startsAtTurn, {
         ...(structuredAbility ?? { type: ability }),
         sourceId: cardPlayed.cardId,
-        ...(instanceSourceIds !== undefined ? { instanceSourceIds } : {}),
+        // addTemporaryAbility collects the ids of the grants that apply at the same time.
+        ...(isStructuredTriggeredAbility ? { instanceSourceIds: [cardPlayed.cardId] } : {}),
         duration: effect.duration,
       }),
     );
