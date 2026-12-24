@@ -123,7 +123,7 @@ describe("Tinker Bell - Insistent Fairy", () => {
       expect(testEngine.asPlayerOne().getLore(PLAYER_ONE)).toBe(loreBefore);
     });
 
-    it("triggers twice when two Tinker Bells are in play and both trigger independently", () => {
+    it("two Tinker Bells both trigger, but only the first can exert the character for lore", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
         {
           hand: [strongCharacter],
@@ -153,8 +153,8 @@ describe("Tinker Bell - Insistent Fairy", () => {
         testEngine.asPlayerOne().resolveBag(bagEffects2[0]!.id, { resolveOptional: true }),
       ).toBeSuccessfulCommand();
 
-      // Each Tinker Bell triggers independently for 2 lore each = 4 total
-      expect(testEngine.asPlayerOne().getLore(PLAYER_ONE)).toBe(loreBefore + 4);
+      // CR 6.1.5.1: "exert them to gain 2 lore" pays nothing for an already exerted character.
+      expect(testEngine.asPlayerOne().getLore(PLAYER_ONE)).toBe(loreBefore + 2);
     });
   });
 

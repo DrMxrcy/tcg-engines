@@ -86,7 +86,7 @@ describe("Louis - Endearing Alligator", () => {
       expect(testEngine.hasKeyword(opposingCharacter, "Reckless")).toBe(false);
     });
 
-    it("ability is optional and can be declined", () => {
+    it('has no "may", so it can\'t be declined', () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
         {
           inkwell: louisEndearingAlligator.cost,
@@ -105,10 +105,15 @@ describe("Louis - Endearing Alligator", () => {
         .asPlayerOne()
         .resolvePendingByCard(louisEndearingAlligator, { resolveOptional: false });
 
-      expect(testEngine.hasKeyword(opposingCharacter, "Reckless")).toBe(false);
+      expect(testEngine.asPlayerOne().passTurn().success).toBe(false);
+      expect(
+        testEngine
+          .asPlayerOne()
+          .resolvePendingByCard(louisEndearingAlligator, { targets: [opposingCharacter] }),
+      ).toBeSuccessfulCommand();
 
       expect(testEngine.asServer().passTurn()).toBeSuccessfulCommand();
-      expect(testEngine.hasKeyword(opposingCharacter, "Reckless")).toBe(false);
+      expect(testEngine.hasKeyword(opposingCharacter, "Reckless")).toBe(true);
     });
   });
 

@@ -97,9 +97,9 @@ describe("Ursula - Deal Maker", () => {
 
       // Quest with Ursula so she is exerted at end of turn.
       expect(playerOne.quest(ursulaDealMaker)).toBeSuccessfulCommand();
-      // Decline QUITE THE BARGAIN so only BY THE WAY remains for end of turn handling.
+      // Resolve QUITE THE BARGAIN (no "may") so only BY THE WAY remains for the end of the turn.
       expect(
-        playerOne.resolvePendingByCard(ursulaDealMaker, { resolveOptional: false }),
+        playerOne.resolvePendingByCard(ursulaDealMaker, { targets: [allyCharacter] }),
       ).toBeSuccessfulCommand();
 
       expect(playerOne.passTurn()).toBeSuccessfulCommand();
