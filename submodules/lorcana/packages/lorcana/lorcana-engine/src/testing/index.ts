@@ -595,3 +595,6 @@ export type {
   MatchStaticResources,
   Player,
 } from "./serialization";
+
+/** What the engine derives for a move, before the runtime drops the kinds it doesn't send. */
+export { deriveLorcanaPacketAnimations } from "../runtime-game";

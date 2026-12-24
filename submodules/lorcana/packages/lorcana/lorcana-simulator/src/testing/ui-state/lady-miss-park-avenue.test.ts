@@ -51,10 +51,9 @@ describe("Lady - Miss Park Avenue | UI prompt", () => {
       selectedTargets: [firstCardId],
     });
 
-    expect(afterFirstSelection?.prompt?.activeSlotIndex).toBe(1);
-    expect(afterFirstSelection?.message).toBe(
-      "Choose the character to return to its player's hand.",
-    );
+    // A flat prompt has no active slot; the UI then shows the session's own copy.
+    expect(afterFirstSelection?.prompt?.activeSlotIndex).toBeNull();
+    expect(afterFirstSelection?.message).toBeNull();
     expect(afterFirstSelection?.prompt?.candidateEntries.map((entry) => entry.cardId)).toEqual([
       secondCardId,
     ]);

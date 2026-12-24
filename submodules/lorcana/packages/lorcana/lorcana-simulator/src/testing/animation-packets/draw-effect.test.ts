@@ -2,9 +2,10 @@ import { describe, expect, it } from "bun:test";
 import { LorcanaMultiplayerTestEngine } from "@tcg/lorcana-engine/testing";
 import { pawpsicle } from "@tcg/lorcana-cards/cards/002";
 import { mickeyMouseTrueFriend } from "@tcg/lorcana-cards/cards/001";
+import { animationsOf } from "./derived-animations";
 
 describe("Draw Effect Animation", () => {
-  it("emits a deck-to-hand draw animation when a draw effect resolves", () => {
+  it("derives a deck-to-hand draw animation when a draw effect resolves", () => {
     const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
       hand: [pawpsicle],
       inkwell: pawpsicle.cost,
@@ -15,11 +16,12 @@ describe("Draw Effect Animation", () => {
     const bagEffect = testEngine.asPlayerOne().getBagEffects()[0];
     expect(bagEffect).toBeDefined();
 
-    expect(testEngine.asPlayerOne().resolvePendingByCard(bagEffect!.sourceId).success).toBe(true);
-
-    const packet = testEngine.asPlayerOne().getLastPacketUpdate();
-    const animations = packet?.animations ?? [];
-    const drawAnimation = animations.find(
+    const { derived, sent } = animationsOf(testEngine, () =>
+      expect(testEngine.asPlayerOne().resolvePendingByCard(bagEffect!.sourceId).success).toBe(true),
+    );
+    // Draw animations are turned off in the packets.
+    expect(sent).toEqual([]);
+    const drawAnimation = derived.find(
       (animation) =>
         animation.kind === "lorcana.boardMove" &&
         (animation.payload as { variant?: string }).variant === "draw",

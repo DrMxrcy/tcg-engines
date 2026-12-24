@@ -1,9 +1,10 @@
 import { describe, expect, it } from "bun:test";
 import { LorcanaMultiplayerTestEngine } from "@tcg/lorcana-engine/testing";
 import { mickeyMouseTrueFriend, minnieMouseAlwaysClassy } from "@tcg/lorcana-cards/cards/001";
+import { animationsOf } from "./derived-animations";
 
 describe("Pass Turn Draw Animation", () => {
-  it("emits a turn-change overlay and a deck-to-hand draw animation for the next player", () => {
+  it("sends a turn-change overlay and derives a deck-to-hand draw animation for the next player", () => {
     const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
       {
         deck: [mickeyMouseTrueFriend],
@@ -13,16 +14,12 @@ describe("Pass Turn Draw Animation", () => {
       },
     );
 
-    testEngine.asLorcanaPlayerOne().passTurn();
-    const packet = testEngine.asLorcanaPlayerOne().getLastPacketUpdate();
-    const animations = packet?.animations ?? [];
-
-    const turnChangeAnimation = animations.find(
-      (animation) => animation.kind === "lorcana.turnChange",
+    const { derived, sent } = animationsOf(testEngine, () =>
+      testEngine.asLorcanaPlayerOne().passTurn(),
     );
-    expect(turnChangeAnimation).toBeDefined();
+    expect(sent.map((animation) => animation.kind)).toEqual(["lorcana.turnChange"]);
 
-    const drawAnimation = animations.find(
+    const drawAnimation = derived.find(
       (animation) =>
         animation.kind === "lorcana.boardMove" &&
         (animation.payload as { variant?: string }).variant === "draw",

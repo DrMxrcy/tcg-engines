@@ -59,7 +59,8 @@
     "test:strategy:replay": "RUN_STRATEGY_REPLAY=1 AGENT=1 bun test --silent src/testing/ai-strategy/simulate-game.test.ts",
     "test:strategy:benchmark": "RUN_STRATEGY_BENCHMARK=1 STRATEGY_GAME_COUNT=100 AGENT=1 bun test --silent src/testing/ai-strategy/*.test.ts",
     "test:card-log-token": "vp test run --environment jsdom vitest/card-log-token.vitest.test.ts",
-    "test": "bun run test:regressions && bun run test:rules && bun run test:unit && bun run test:card-log-token"
+    "test:each-file": "pnpm run i18n:compile && svelte-kit sync && find src -name '*.test.ts' ! -name '*.vitest.test.ts' -print0 | xargs -0 -n 1 -P 4 env AGENT=1 bun test --silent",
+    "test": "bun run test:each-file && bun run test:card-log-token"
   },
   "dependencies": {
     "@better-auth/infra": "catalog:",

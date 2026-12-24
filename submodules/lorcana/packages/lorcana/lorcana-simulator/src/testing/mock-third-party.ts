@@ -7,6 +7,11 @@ mock.module("svelte-sonner", () => ({
   toast,
 }));
 
+mock.module("$app/paths", () => ({
+  base: "",
+  assets: "",
+}));
+
 mock.module("$app/environment", () => ({
   dev: false,
   browser: false,
