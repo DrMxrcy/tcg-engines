@@ -4,7 +4,9 @@ import type { CardPlayedPayload } from "../../../types";
 import type { LorcanaCardMeta } from "../../../types";
 import type { ActionResolutionInput, PlayCardExecutionContext } from "./types";
 import { emitTriggeredLorcanaEvent } from "../../effects/triggered-abilities";
+import { recordCardLeftDiscard } from "../../state/discard-exit";
 import {
+  isDiscardZoneKey,
   recordCardPutIntoInkwellThisTurn,
   recordCardPutUnderThisTurn,
 } from "../../state/turn-metrics";
@@ -119,6 +121,8 @@ function moveUnderCard(
       return;
     case "under-chosen":
       if (underTargetId) {
+        // The cards of a banished parent are in the discard by now.
+        const leavesDiscard = isDiscardZoneKey(ctx.framework.zones.getCardZone(cardId));
         ctx.framework.zones.moveCard(
           cardId,
           { zone: "limbo", playerId: ownerId },
@@ -137,6 +141,9 @@ function moveUnderCard(
           playedViaShift: undefined,
           playedCostType: undefined,
         });
+        if (leavesDiscard) {
+          recordCardLeftDiscard(ctx, { cardId, ownerId, toZone: "limbo" });
+        }
         if (playerId) {
           recordCardPutUnderThisTurn(ctx, underTargetId, cardId);
           emitTriggeredLorcanaEvent(
