@@ -13,7 +13,7 @@ import { merlinIntellectualVisionary } from "@tcg/lorcana-cards/cards/005";
  * and should not search when hard-cast.
  */
 describe("THE-958 — Merlin shift entry search trigger", () => {
-  it("exposes deck card candidates and lets the player decline the shift trigger", () => {
+  it("asks before it shows deck cards and lets the player decline the shift trigger", () => {
     const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
       inkwell: 5,
       hand: [merlinIntellectualVisionary],
@@ -35,19 +35,14 @@ describe("THE-958 — Merlin shift entry search trigger", () => {
 
     const [bagEffect] = testEngine.asPlayerOne().getBoard().bagEffects;
     expect(bagEffect).toBeDefined();
+    // The deck cards are not shown before the player agrees to search.
     expect(bagEffect?.selectionContext).toMatchObject({
-      kind: "target-selection",
-      submitField: "targets",
-      canDeclineSelection: true,
-      minSelections: 1,
-      maxSelections: 1,
-      allowedZones: ["deck"],
+      kind: "optional-selection",
+      submitField: "resolveOptional",
     });
-    if (!bagEffect?.selectionContext || bagEffect.selectionContext.kind !== "target-selection") {
-      throw new Error("Expected a target-selection bag context");
-    }
-
-    expect(bagEffect.selectionContext.cardCandidateIds).toHaveLength(2);
+    expect(JSON.stringify(bagEffect)).not.toContain(
+      testEngine.findCardInstanceId(arielOnHumanLegs, "deck", PLAYER_ONE),
+    );
     expect(
       testEngine
         .asPlayerOne()
@@ -87,6 +82,40 @@ describe("THE-958 — Merlin shift entry search trigger", () => {
 
     expect(testEngine.asPlayerOne().getCardZone(arielOnHumanLegs)).toBe("hand");
     expect(testEngine.asPlayerOne()).toHaveZoneCounts({ hand: 1, deck: 1 });
+  });
+
+  it("shows the deck cards to choose from once the player accepts", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      inkwell: 5,
+      hand: [merlinIntellectualVisionary],
+      play: [merlinSelfappointedMentor],
+      deck: [simbaProtectiveCub, arielOnHumanLegs],
+    });
+    const shiftTarget = testEngine.findCardInstanceId(
+      merlinSelfappointedMentor,
+      "play",
+      PLAYER_ONE,
+    );
+    expect(
+      testEngine.asPlayerOne().playCard(merlinIntellectualVisionary, {
+        cost: { cost: "shift", shiftTarget },
+      }),
+    ).toBeSuccessfulCommand();
+    expect(
+      testEngine
+        .asPlayerOne()
+        .resolvePendingByCard(merlinIntellectualVisionary, { resolveOptional: true }),
+    ).toBeSuccessfulCommand();
+
+    const [prompt] = testEngine.asPlayerOne().getBoard().pendingEffects;
+    if (prompt?.selectionContext?.kind !== "target-selection") {
+      throw new Error("Expected a target-selection prompt");
+    }
+    expect(prompt.selectionContext.cardCandidateIds).toHaveLength(2);
+    expect(
+      testEngine.asPlayerOne().resolveNextPending({ targets: [arielOnHumanLegs] }),
+    ).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().getCardZone(arielOnHumanLegs)).toBe("hand");
   });
 
   it("does not search the deck when Merlin is hard-cast", () => {

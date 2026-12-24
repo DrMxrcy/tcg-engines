@@ -82,7 +82,7 @@ describe("a deck search (plan 334)", () => {
     expect(player.playCard(almaMadrigalFamilyMatriarch)).toBeSuccessfulCommand();
 
     const [waiting] = player.getBoard().bagEffects;
-    expect(waiting?.selectionContext).toMatchObject({ allowedZones: ["deck"] });
+    expect(waiting?.selectionContext).toMatchObject({ kind: "optional-selection" });
     for (const id of deckIds) expect(JSON.stringify(waiting)).not.toContain(`"${id}"`);
     expect(player.canUndo()).toBe(true);
 

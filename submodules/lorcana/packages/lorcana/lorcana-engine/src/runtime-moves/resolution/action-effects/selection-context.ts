@@ -761,6 +761,12 @@ function deriveLegalChoiceIndices(
   });
 }
 
+function startsWithDeckSearch(effect: unknown): boolean {
+  const record = asRecord(effect);
+  const steps = record?.type === "sequence" ? (record.steps ?? record.effects) : undefined;
+  return Array.isArray(steps) ? startsWithDeckSearch(steps[0]) : record?.type === "search-deck";
+}
+
 function buildOptionalSelectionContext(
   args: ResolutionSelectionBuildBase,
 ): OptionalResolutionSelectionContext {
@@ -2144,9 +2150,9 @@ function buildImmediateSelectionContext(
     return childContext;
   }
 
-  // Optional "you may": when the inner effect's first prompt is already target-selection
-  // (e.g. search-deck), merge into one context with originatesFromOptional instead of
-  // optional-selection. Inner prompts that are not target-selection (name-a-card, choice,
+  // Optional "you may": when the inner effect's first prompt is already target-selection,
+  // merge into one context with originatesFromOptional instead of optional-selection. A
+  // deck search asks first: its cards are shown only once it has begun (CR 7.2.2). Inner prompts that are not target-selection (name-a-card, choice,
   // scry, optional nested inside optional, etc.) still surface optional-selection first.
   if (effectRecord.type === "optional") {
     if (isChosenPlayerTarget(effectRecord.chooser)) {
@@ -2180,13 +2186,14 @@ function buildImmediateSelectionContext(
       return undefined;
     }
     if (typeof args.resolutionInput.resolveOptional !== "boolean") {
-      const immediateContext = effectRecord.effect
-        ? buildImmediateSelectionContext({
-            ...args,
-            effect: effectRecord.effect,
-            chooserId,
-          })
-        : undefined;
+      const immediateContext =
+        effectRecord.effect && !startsWithDeckSearch(effectRecord.effect)
+          ? buildImmediateSelectionContext({
+              ...args,
+              effect: effectRecord.effect,
+              chooserId,
+            })
+          : undefined;
       if (
         immediateContext &&
         immediateContext.kind === "target-selection" &&
