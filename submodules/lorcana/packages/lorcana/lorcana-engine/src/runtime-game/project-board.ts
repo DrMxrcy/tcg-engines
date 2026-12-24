@@ -230,24 +230,30 @@ function buildVisibleCard(args: {
 }
 
 /**
- * A card this viewer may not identify. It carries only its position and, when it
- * has a stable id, whether it is exerted; never a value derived from its definition.
+ * A card this viewer may not identify: its position and, in play areas where that is
+ * public, whether it is exerted; never its real id unless `keepsId`, nor a value derived
+ * from its definition.
  */
 function buildHiddenCard(args: {
   zone: LorcanaProjectedCard["zone"];
   ownerId: PlayerId;
   slotIndex: number;
   rawCardId?: string;
+  keepsId?: boolean;
   rawBoard: LorcanaBoardProjection;
 }): LorcanaProjectedCard {
-  const { zone, ownerId, slotIndex, rawCardId, rawBoard } = args;
-  const position = { ownerId, zone, zoneIndex: slotIndex, hidden: true };
+  const { zone, ownerId, slotIndex, rawCardId, keepsId, rawBoard } = args;
+  const id =
+    keepsId && rawCardId
+      ? (rawCardId as CardInstanceId)
+      : (`hidden:${zone}:${ownerId}:${slotIndex}` as const);
+  const position = { id, ownerId, zone, zoneIndex: slotIndex, hidden: true };
   if (!rawCardId) {
-    return { id: `hidden:${zone}:${ownerId}:${slotIndex}`, ...position };
+    return position;
   }
 
   const meta = rawBoard.cards[rawCardId]?.meta as LorcanaCardMeta | undefined;
-  return { id: rawCardId as CardInstanceId, ...position, exerted: meta?.state === "exerted" };
+  return { ...position, exerted: meta?.state === "exerted" };
 }
 
 function projectTimerView(
@@ -475,10 +481,39 @@ export function filterLorcanaGForViewer(
     return redactHiddenIdsInG(sanitized, (id) => !shown.has(id) && isHidden(id)) as T;
   };
 
-  const { pendingEffects, triggeredAbilities, ...rest } = state.G;
+  // Conditions count these cards ("if you've put a card under her this turn"), so a hidden one
+  // stays under the id of its slot in the filtered zones, which has an owner but no name. In a
+  // deck the slot would tell its position. The parents in the second list are cards in play.
+  const { cardIndex, zoneCards } = state.ctx.zones.private;
+  const nameless = (cardIds: readonly CardInstanceId[]): CardInstanceId[] =>
+    cardIds.map((id, index) => {
+      if (!isHidden(id)) return id;
+      const zoneKey = cardIndex[id]!.zoneKey;
+      const slot = /^(inkwell|limbo):/.test(zoneKey)
+        ? `${zoneKey}:${zoneCards[zoneKey]?.indexOf(id)}`
+        : `card:${index}`;
+      return `hidden:${slot}` as CardInstanceId;
+    });
+
+  const { pendingEffects, triggeredAbilities, turnMetadata, ...rest } = state.G;
   const { bag, registrations, ...triggerState } = triggeredAbilities;
   return {
     ...redact(rest),
+    turnMetadata: {
+      ...redact(turnMetadata),
+      ...(turnMetadata?.cardsPutIntoInkwellThisTurn
+        ? { cardsPutIntoInkwellThisTurn: nameless(turnMetadata.cardsPutIntoInkwellThisTurn) }
+        : {}),
+      ...(turnMetadata?.cardsUnderThisTurn
+        ? {
+            cardsUnderThisTurn: Object.fromEntries(
+              Object.entries(turnMetadata.cardsUnderThisTurn)
+                .filter(([parentId]) => !isHidden(parentId))
+                .map(([parentId, cardIds]) => [parentId, nameless(cardIds)]),
+            ),
+          }
+        : {}),
+    },
     triggeredAbilities: {
       ...redact(triggerState),
       registrations: redact(
@@ -635,6 +670,9 @@ function projectPlayerBoard(args: {
         ownerId: playerId,
         slotIndex: index,
         rawCardId: cardId,
+        // No name for anyone (CR 7.5.4). The owner keeps the id: the bot remembers what it
+        // inked, and a client can show the owner their inkwell once the game is over.
+        keepsId: roleCtx.role === "judge" || actorPlayerId === playerId,
         rawBoard,
       }),
     );
@@ -678,7 +716,7 @@ function projectPlayerBoard(args: {
   // Limbo is projected for card lookup and previews, even though it is not rendered as a board lane.
   // Cards with publicFaceState "faceUp" (e.g. Black Cauldron under-cards) are visible;
   // cards without it (e.g. Boost cards) are hidden from the opponent.
-  for (const cardId of limboZone?.cards ?? []) {
+  for (const [index, cardId] of (limboZone?.cards ?? []).entries()) {
     const limboCardMeta = rawBoard.cards[cardId]?.meta as LorcanaCardMeta | undefined;
     const isFaceUp = limboCardMeta?.publicFaceState === "faceUp";
     if (isFaceUp) {
@@ -695,8 +733,9 @@ function projectPlayerBoard(args: {
         buildHiddenCard({
           zone: "limbo",
           ownerId: playerId,
-          slotIndex: 0,
+          slotIndex: index,
           rawCardId: cardId,
+          keepsId: isCardVisibleToRole(state, cardId, roleCtx),
           rawBoard,
         }),
       );
@@ -929,6 +968,19 @@ export function projectLorcanaBoardView(
       }),
     ]),
   );
+  // A card names the cards under it: name the ones this viewer can't identify by their slot.
+  const slotIdOf = (cardId: CardInstanceId): CardInstanceId => {
+    const zoneKey = state.ctx.zones.private.cardIndex[cardId]?.zoneKey;
+    if (cards[cardId] || !zoneKey || isCardVisibleToRole(state, cardId, roleCtx)) {
+      return cardId;
+    }
+    return `hidden:${zoneKey}:${rawBoard.zones[zoneKey]?.cards.indexOf(cardId)}` as CardInstanceId;
+  };
+  for (const card of Object.values(cards)) {
+    if (card.cardsUnder) {
+      card.cardsUnder = card.cardsUnder.map(slotIdOf);
+    }
+  }
   const pendingChoice = state.ctx.priority.pendingChoice;
 
   return {
