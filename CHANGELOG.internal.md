@@ -12,7 +12,20 @@ _Full work log — every item, including internal/dev work. The curated public c
 ### ✨ New
 - (pending) Bot: quest with Support first when it makes a strength-based removal lethal
 
-## v0.8.3 — (in progress)
+## v0.8.4 — (in progress)
+
+### 🐛 Fixed
+- (pending) Lorcana: public logs name cards chosen from a hidden hand or facedown inkwell
+- (pending) Lorcana: facedown cards under a character can be identified by every viewer (Boost)
+- (pending) Lorcana: Water Has Memory shows the deck's owner the names of their own top four cards
+- (pending) Lorcana: Charles Muntz - Obsessive Explorer shows the looked-at card to every player
+- (pending) Lorcana: the player filters for saves and replays keep every hand and deck
+- (pending) Lorcana: 28 skipped card and engine tests and 123 assertions that never run
+- (pending) Lorcana: checks that cannot fail or never run (i18n, custom events, frozen lockfile)
+- (pending) Lorcana: declining a chosen player's "you may" drops the later steps of the ability
+- (pending) Lorcana: "choose one" offers modes that have no legal target (Jasmine - Royal Seafarer, Little John - Sir Reginald)
+
+## v0.8.3 — 2026-12-24
 
 ### 🐛 Fixed
 - Lorcana: a hidden inkwell card carries its name and stats after a judge projection
@@ -42,9 +55,9 @@ _Full work log — every item, including internal/dev work. The curated public c
 - Lorcana: Merlin's Wand gives no discount to one name of a revealed two-name card
 
 ### ⚡ Improved
-- (pending) Lorcana: review the engine parts the 2026-12-22 adversarial review did not cover
-- (pending) Coconut: add the missing cases to six thin card tests
-- (pending) Shared code: review the packages Lorcana depends on and fix the proven bugs
+- Lorcana: review the engine parts the 2026-12-22 adversarial review did not cover
+- Coconut: add the missing cases to six thin card tests
+- Shared code: review the packages Lorcana depends on and fix the proven bugs
 
 ## v0.8.2 — 2026-12-23
 
