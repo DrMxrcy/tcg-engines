@@ -1,6 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import {
   LorcanaMultiplayerTestEngine,
+  createMockAction,
   createMockCharacter,
   createMockItem,
   PLAYER_ONE,
@@ -87,6 +88,23 @@ describe("Merlin's Wand", () => {
       expect(reveal(pair, flotsam, flotsam).playCard(flotsam)).toBeSuccessfulCommand();
       expect(reveal(pair, flotsam, jetsam).playCard(jetsam)).not.toBeSuccessfulCommand();
     });
+  });
+
+  // Plan 305: "that name" of no card is not "any card".
+  it("without a revealed card there is no discount", () => {
+    const { effect } = merlinsWand.abilities![0] as { effect: object };
+    const discount = createMockAction({
+      id: "wand-effect-alone",
+      name: "Wand Effect Alone",
+      cost: 0,
+      abilities: [{ type: "action", effect }] as never,
+    });
+    const engine = LorcanaMultiplayerTestEngine.createWithFixture({
+      hand: [discount, twinA],
+      inkwell: 2,
+    });
+    expect(engine.asPlayerOne().playCard(discount)).toBeSuccessfulCommand();
+    expect(engine.asPlayerOne().playCard(twinA)).not.toBeSuccessfulCommand();
   });
 
   it("rejects different names before exerting the Wand", () => {
