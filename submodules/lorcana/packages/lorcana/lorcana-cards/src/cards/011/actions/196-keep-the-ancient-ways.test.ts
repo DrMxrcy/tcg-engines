@@ -69,14 +69,8 @@ describe("Keep the Ancient Ways", () => {
     // Opponent quests with Tamatoa, which triggers "I'M BEAUTIFUL, BABY!" (play item for free)
     expect(testEngine.asPlayerTwo().quest(tamatoaHappyAsAClam)).toBeSuccessfulCommand();
 
-    expect(testEngine.asPlayerTwo().getBagEffects()).toHaveLength(1);
-
-    expect(
-      testEngine.asPlayerTwo().resolvePendingByCard(tamatoaHappyAsAClam, {
-        resolveOptional: true,
-        targets: [sapphireCoil],
-      }),
-    ).toBeSuccessfulCommand();
+    // The only item in hand can't be played, so the player is not asked about it.
+    expect(testEngine.asPlayerTwo().getBagEffects()).toHaveLength(0);
 
     // The item should still be in hand - the restriction prevents playing it
     expect(testEngine.asPlayerTwo().getCardZone(sapphireCoil)).toBe("hand");

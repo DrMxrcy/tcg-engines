@@ -496,6 +496,24 @@ export function matchesPlayableCardCriteria(
     return false;
   }
 
+  // "Opponents can't play actions" also stops a play through a triggered or activated
+  // ability. Checked here so the picker, the validator and the resolver agree.
+  if (
+    ctx.G &&
+    isCardPlayRestricted({
+      definition: definition as LorcanaCardDefinition,
+      playerId,
+      currentTurn: ctx.framework.state.status.turn ?? 1,
+      temporaryPlayerRestrictions: ctx.G.temporaryPlayerRestrictions,
+      getStaticRegistry: () => ({
+        registry: getOrBuildMoveRegistry(ctx),
+        state: { ...ctx.framework.state, G: ctx.G },
+      }),
+    })
+  ) {
+    return false;
+  }
+
   if (effect.costRestriction) {
     const restriction = effect.costRestriction;
     if (
@@ -1088,23 +1106,6 @@ export function resolvePlayCardEffect(
     const cardType = definition?.cardType;
 
     if (!cardType) {
-      continue;
-    }
-
-    // Respect play restrictions ("opponents can't play actions") even when a triggered or
-    // activated ability plays the card.
-    if (
-      isCardPlayRestricted({
-        definition: definition as LorcanaCardDefinition,
-        playerId: playerId as PlayerId,
-        currentTurn: ctx.framework.state.status.turn ?? 1,
-        temporaryPlayerRestrictions: ctx.G.temporaryPlayerRestrictions,
-        getStaticRegistry: () => ({
-          registry: getOrBuildMoveRegistry(ctx),
-          state: { ...ctx.framework.state, G: ctx.G },
-        }),
-      })
-    ) {
       continue;
     }
 
