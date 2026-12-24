@@ -1,0 +1,37 @@
+submodules/lorcana/packages/lorcana/lorcana-types/src/decks/validate-coconut-deck.test.ts
+  s_4f5aa90852799f::t_ccd00c5e4a5530 88-92,94-98,123-125,129-132,139,147-150,166-168,172-179,184-187,189-192,195-197,201-204,215-217,231-235,243-251,274-277,280-283,290-293,325
+  s_4f5aa90852799f::t_22947cfcf63d9c 153-165
+  s_4f5aa90852799f::t_0c431b0769173c 151-152
+submodules/lorcana/packages/lorcana/lorcana-types/src/decks/validate-deck.ts
+  s_4f5aa90852799f::t_f0f1b469617866 409-414
+  s_4f5aa90852799f::t_2506b2ca6588f8 642-647,650,652
+  s_4f5aa90852799f::t_51bf831835664c 607
+  s_4f5aa90852799f::t_18796ba1d27d88 596-600,865-867
+  s_4f5aa90852799f::t_3cf47e7422c579 402-406,408,415-469
+  s_4f5aa90852799f::t_be549f678ad163 613-622
+  s_4f5aa90852799f::t_9723c9004ba91c 851
+  s_4f5aa90852799f::t_945b2fb250d38b 407
+  s_4f5aa90852799f::t_ccd00c5e4a5530 877
+  s_4f5aa90852799f::t_0e6b8f844b6a52 856-857
+  s_4f5aa90852799f::t_48c6999fd09dde 604
+  s_4f5aa90852799f::t_87bd5ec462c18b 862
+submodules/lorcana/packages/lorcana/lorcana-types/src/decks/validate-deck.test.ts
+  s_4f5aa90852799f::t_ccd00c5e4a5530 515-518
+  s_4f5aa90852799f::t_b98473f7092cb5 485-514,519-523
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "15b0a9ea3089e20519d1413946ab7d05b44ffd6c",
+  "prompts": {},
+  "sessions": {
+    "s_4f5aa90852799f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "24834716-0d0c-400a-b31d-08311792286f",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
