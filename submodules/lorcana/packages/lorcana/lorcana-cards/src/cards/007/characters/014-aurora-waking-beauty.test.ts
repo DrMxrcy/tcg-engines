@@ -10,6 +10,22 @@ const damagedAlly = createMockCharacter({
   willpower: 5,
 });
 
+const opposingHealer = createMockCharacter({
+  id: "aurora-test-opposing-healer",
+  name: "Opposing Healer",
+  cost: 2,
+  willpower: 5,
+  abilities: [
+    {
+      id: "aurora-test-opposing-healer-1",
+      type: "triggered",
+      text: "Whenever an opposing character quests, remove up to 2 damage from chosen character.",
+      trigger: { event: "quest", on: "OPPONENT_CHARACTERS", timing: "whenever" },
+      effect: { type: "remove-damage", amount: 2, target: "CHOSEN_CHARACTER" },
+    },
+  ],
+});
+
 describe("Aurora - Waking Beauty", () => {
   it("has Singer 5 keyword", () => {
     const keyword = auroraWakingBeauty.abilities?.find(
@@ -45,6 +61,30 @@ describe("Aurora - Waking Beauty", () => {
 
       // Aurora should have quest and challenge restrictions for this turn
       expect(testEngine.hasRestriction(auroraWakingBeauty, "cant-quest-or-challenge")).toBe(true);
+    });
+
+    it("does not ready Aurora when an opponent removes the damage, and does when you do it on their turn", () => {
+      const heal = (auroraIsYours: boolean) => {
+        const aurora = { card: auroraWakingBeauty, exerted: true };
+        const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+          {
+            play: [{ card: damagedAlly, damage: 3 }, ...(auroraIsYours ? [aurora] : [])],
+            deck: 2,
+          },
+          { play: [opposingHealer, ...(auroraIsYours ? [] : [aurora])], deck: 2 },
+        );
+        expect(testEngine.asPlayerOne().quest(damagedAlly)).toBeSuccessfulCommand();
+        expect(
+          testEngine
+            .asPlayerTwo()
+            .resolvePendingByCard(opposingHealer, { targets: [damagedAlly], amount: 2 }),
+        ).toBeSuccessfulCommand();
+        expect(testEngine.asPlayerOne()).toHaveDamage({ card: damagedAlly, value: 1 });
+        return testEngine;
+      };
+
+      expect(heal(true).asPlayerOne().isExerted(auroraWakingBeauty)).toBe(true);
+      expect(heal(false).asPlayerTwo().isExerted(auroraWakingBeauty)).toBe(false);
     });
 
     it("should not ready Aurora when no damage is actually removed", () => {

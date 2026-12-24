@@ -38,6 +38,22 @@ const secondCard = createMockCharacter({
   cost: 2,
 });
 
+const opposingHealer = createMockCharacter({
+  id: "bruno-oasis-opposing-healer",
+  name: "Opposing Healer",
+  cost: 2,
+  willpower: 5,
+  abilities: [
+    {
+      id: "bruno-oasis-opposing-healer-1",
+      type: "triggered",
+      text: "Whenever an opposing character quests, remove up to 2 damage from chosen character.",
+      trigger: { event: "quest", on: "OPPONENT_CHARACTERS", timing: "whenever" },
+      effect: { type: "remove-damage", amount: 2, target: "CHOSEN_CHARACTER" },
+    },
+  ],
+});
+
 describe("Bruno Madrigal - Oasis Oracle", () => {
   it("is no longer marked as missing executable coverage", () => {
     expect(brunoMadrigalOasisOracle.missingImplementation).toBeUndefined();
@@ -237,6 +253,22 @@ describe("Bruno Madrigal - Oasis Oracle", () => {
 
       expect(testEngine.asPlayerOne()).toHaveDamage({ card: damagedAlly, value: 3 });
     });
+  });
+
+  it("Find That Vision does not trigger when an opponent removes the damage", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      { play: [brunoMadrigalOasisOracle, { card: damagedAlly, damage: 2 }], deck: 4 },
+      { play: [opposingHealer], deck: 4 },
+    );
+
+    expect(testEngine.asPlayerOne().quest(damagedAlly)).toBeSuccessfulCommand();
+    expect(
+      testEngine
+        .asPlayerTwo()
+        .resolvePendingByCard(opposingHealer, { targets: [damagedAlly], amount: 2 }),
+    ).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne()).toHaveDamage({ card: damagedAlly, value: 0 });
+    expect(testEngine.asPlayerOne().getBagCount()).toBe(0);
   });
 
   describe("release notes ruling", () => {

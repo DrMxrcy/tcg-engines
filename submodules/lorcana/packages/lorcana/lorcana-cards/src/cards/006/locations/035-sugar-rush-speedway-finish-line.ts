@@ -69,13 +69,15 @@ export const sugarRushSpeedwayFinishLine: LocationCard = {
               type: "banish",
             },
             {
-              amount: 3,
-              type: "gain-lore",
-            },
-            {
-              amount: 3,
-              target: "CONTROLLER",
-              type: "draw",
+              type: "conditional",
+              condition: { type: "if-you-do" },
+              then: {
+                type: "sequence",
+                steps: [
+                  { type: "gain-lore", amount: 3 },
+                  { type: "draw", amount: 3, target: "CONTROLLER" },
+                ],
+              },
             },
           ],
           type: "sequence",

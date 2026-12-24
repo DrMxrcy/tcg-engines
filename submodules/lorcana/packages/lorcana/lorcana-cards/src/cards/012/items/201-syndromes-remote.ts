@@ -80,14 +80,15 @@ export const syndromesRemote: ItemCard = {
               target: "THIS_ITEM",
             },
             {
-              type: "discard",
-              amount: "all",
-              target: "CONTROLLER",
-            },
-            {
-              type: "draw",
-              amount: 2,
-              target: "CONTROLLER",
+              type: "conditional",
+              condition: { type: "if-you-do" },
+              then: {
+                type: "sequence",
+                steps: [
+                  { type: "discard", amount: "all", target: "CONTROLLER" },
+                  { type: "draw", amount: 2, target: "CONTROLLER" },
+                ],
+              },
             },
           ],
         },

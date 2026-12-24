@@ -36,6 +36,23 @@ describe("Yokai - Enigmatic Inventor", () => {
       expect(testEngine.asPlayerOne().getCardZone(pixieDust)).toBe("play");
     });
 
+    it("does not reduce the cost when you have no item to return", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+        play: [{ card: yokaiEnigmaticInventor, isDrying: false }],
+        hand: [pixieDust],
+        inkwell: pixieDust.cost - 2,
+        deck: 5,
+      });
+
+      expect(testEngine.asPlayerOne().quest(yokaiEnigmaticInventor)).toBeSuccessfulCommand();
+      for (const { id } of testEngine.asPlayerOne().getBagEffects()) {
+        testEngine.asPlayerOne().resolveBag(id, { resolveOptional: true });
+      }
+
+      expect(testEngine.asPlayerOne().getBagCount()).toBe(0);
+      expect(testEngine.asPlayerOne().canPlayCard(pixieDust)).toBe(false);
+    });
+
     it("does not reduce cost when the optional is declined", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
         play: [{ card: yokaiEnigmaticInventor, isDrying: false }, poohPirateShip],
