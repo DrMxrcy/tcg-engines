@@ -3,6 +3,7 @@ import type { ReplayPlaybackV1 } from "@tcg/game-page-contract";
 import { materializeReplayFrameAtCursor } from "@tcg/game-page-contract/replay-materializer";
 import {
   createReplayArchive,
+  listDeviceReplays,
   loadReplayWithSource,
   parseReplayArchive,
   replayArchiveFilename,
@@ -134,6 +135,49 @@ describe("canonical replay archive", () => {
     await expect(parseReplayArchive(new File([bytes], "tampered.replay.zip"))).rejects.toThrow(
       "Replay manifest does not match replay.json",
     );
+  });
+});
+
+describe("replay size limits and old saves", () => {
+  const gzip = async (bytes: BlobPart) =>
+    new Response(new Blob([bytes]).stream().pipeThrough(new CompressionStream("gzip")));
+
+  it("stops unpacking a small file that expands beyond the limit", async () => {
+    const bomb = await (await gzip(new Uint8Array(40 * 1024 * 1024))).arrayBuffer();
+    expect(bomb.byteLength).toBeLessThan(1024 * 1024);
+    await expect(parseReplayArchive(new File([bomb], "bomb.json.gz"))).rejects.toThrow(
+      "expands beyond the allowed size",
+    );
+  });
+
+  it("one corrupt old save does not stop saved replays from being listed", async () => {
+    // Gzip header, then nonsense.
+    const corrupt = new Uint8Array([0x1f, 0x8b, 8, 0, 0, 0, 0, 0, 0, 0, 255, 255, 255]).buffer;
+    const answer = <T>(result: T) => {
+      const request = { result, onsuccess: null as null | (() => void), onerror: null };
+      queueMicrotask(() => request.onsuccess?.());
+      return request;
+    };
+    const legacyNames = ["lorcana-replays", "cyberpunk-replays", "gundam-replays"];
+    vi.stubGlobal("indexedDB", {
+      databases: async () => legacyNames.map((name) => ({ name })),
+      open: (name: string) =>
+        answer({
+          close: () => {},
+          objectStoreNames: { contains: () => true },
+          transaction: () => ({
+            objectStore: () => ({
+              index: () => ({ getAll: () => answer([]) }),
+              getAll: () => answer(legacyNames.includes(name) ? [{ data: corrupt }] : []),
+            }),
+          }),
+        }),
+    });
+    try {
+      await expect(listDeviceReplays()).resolves.toEqual([]);
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 });
 
