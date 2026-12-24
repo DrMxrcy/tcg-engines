@@ -30,6 +30,7 @@ import {
   cleanupExpiredEffects,
 } from "../../effects/continuous-effects";
 import type { LorcanaCardDerived } from "../../../types/projected-board";
+import { getSeatOrder } from "../../../types/runtime-state";
 import {
   emitTriggeredLorcanaEvent,
   finalizeResolutionBoundary,
@@ -483,7 +484,7 @@ function gainLoreFromLocations(ctx: PassTurnExecutionContext, playerId: PlayerId
 }
 
 export function advanceTurnToNextPlayer(ctx: PassTurnExecutionContext): AdvanceTurnResult {
-  const players = Object.keys(ctx.G.lore) as PlayerId[];
+  const players = getSeatOrder(ctx.G);
   // Use pendingTurnTransition.previousPlayer when available — finalizeResolutionBoundary
   // transfers priority to the bag resolver, which may be a different player than the one
   // who ended their turn, so ctx.framework.state.currentPlayer (= priority.holder) is

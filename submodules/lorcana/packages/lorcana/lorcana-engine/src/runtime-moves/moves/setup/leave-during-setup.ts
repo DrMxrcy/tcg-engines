@@ -5,6 +5,7 @@
 
 import type { MoveExecutionContext, PlayerId } from "#core";
 import { createLorcanaLogProjection } from "../../../types";
+import { getSeatOrder } from "../../../types/runtime-state";
 import { getPlayersInGame, removePlayerFromGame } from "../../state/player-removal";
 
 type LeaveDuringSetupContext = Pick<
@@ -62,7 +63,7 @@ function nextPlayerInGameAfter(
   ctx: LeaveDuringSetupContext,
   playerId: PlayerId,
 ): PlayerId | undefined {
-  const seats = Object.keys(ctx.G.lore) as PlayerId[];
+  const seats = getSeatOrder(ctx.G);
   const inGame = getPlayersInGame(ctx.G);
   const start = seats.indexOf(playerId);
   for (let offset = 1; offset <= seats.length; offset += 1) {

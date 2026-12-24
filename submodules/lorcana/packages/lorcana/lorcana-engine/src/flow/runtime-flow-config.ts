@@ -4,6 +4,7 @@ import { hasStaticCardRestriction } from "../runtime-moves/rules/static-ability-
 import { getOrBuildMoveRegistry } from "../runtime-moves/rules/move-registry-cache";
 import { resolveTurnOwnerId } from "../core/runtime/turn-owner";
 import { checkLoreWinCondition } from "../runtime-moves/state/game-state-check";
+import { getSeatOrder } from "../types/runtime-state";
 import { getOpeningHandSize } from "../runtime-moves/state/match-rules";
 import { getPlayerCoconutIds } from "../runtime-moves/state/coconut-source";
 import { finalizeResolutionBoundary, openWindow } from "../triggered-abilities";
@@ -285,7 +286,7 @@ export const lorcanaRuntimeFlow: RuntimeFlowDefinition = {
         // Concession or other game end set on ctx by moves
         if (state.ctx.status.gameEnded) {
           return {
-            winner: state.ctx.status.winner ?? Object.keys(state.G.lore)[0],
+            winner: state.ctx.status.winner ?? getSeatOrder(state.G)[0],
             reason: state.ctx.status.reason ?? "Game ended",
           };
         }

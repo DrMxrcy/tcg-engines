@@ -4,6 +4,7 @@
 
 import type { MoveExecutionContext, PlayerId } from "#core";
 import type { PendingActionEffect } from "../../../types";
+import { getSeatOrder } from "../../../types/runtime-state";
 import { resolveTurnOwnerId } from "../../../core/runtime/turn-owner";
 import { getNextBagResolver, hasPendingBagItems } from "../../effects/triggered-abilities";
 import { getOptionWithoutChooser } from "../../resolution/action-effects/composed-effect-resolver";
@@ -181,7 +182,7 @@ function nextPriorityHolder(
     return turnOwner;
   }
   // The turn owner left: the next player still in the game, in seat order.
-  const seats = Object.keys(ctx.G.lore) as PlayerId[];
+  const seats = getSeatOrder(ctx.G);
   const inGame = getPlayersInGame(ctx.G);
   const start = seats.indexOf(removedPlayerId);
   for (let offset = 1; offset <= seats.length; offset += 1) {

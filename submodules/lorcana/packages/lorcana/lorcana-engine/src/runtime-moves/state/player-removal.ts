@@ -9,6 +9,7 @@
 import type { MoveExecutionContext, PlayerId } from "#core";
 import { cleanupDanglingTargetEffects } from "../effects/continuous-effects";
 import { invalidateStaticEffects } from "../rules/static-effects-invalidation";
+import { getSeatOrder } from "../../types/runtime-state";
 import { getPlayerCoconutIds, getPlayerCollectionIds } from "./coconut-source";
 
 type PlayerRemovalContext = Pick<
@@ -18,6 +19,7 @@ type PlayerRemovalContext = Pick<
 
 type PlayersInGameState = {
   readonly lore: Readonly<Record<PlayerId, number>>;
+  readonly seatOrder?: readonly PlayerId[];
   readonly removedPlayers?: readonly PlayerId[];
 };
 
@@ -45,7 +47,7 @@ export function filterPlayersInGame<T extends string>(
 
 /** Players still in the game, in seat order. */
 export function getPlayersInGame(G: PlayersInGameState): PlayerId[] {
-  const players = Object.keys(G.lore) as PlayerId[];
+  const players = getSeatOrder(G);
   const removed = G.removedPlayers;
   return removed?.length ? players.filter((playerId) => !removed.includes(playerId)) : players;
 }

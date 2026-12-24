@@ -690,6 +690,13 @@ export interface LorcanaG {
   pendingTurnTransition?: PendingTurnTransitionState;
 
   /**
+   * The seats in turn order. Only present when a player id looks like an
+   * integer: JavaScript lists such keys first, so the keys of `lore` don't
+   * keep the order. Read it with {@link getSeatOrder}.
+   */
+  seatOrder?: PlayerId[];
+
+  /**
    * Players who left a multiplayer game (CR 9.2.3), in the order they left.
    * Absent until a player leaves a game that goes on; a two-player game ends
    * instead (CR 1.8.1.3), so it never has this field.
@@ -754,6 +761,14 @@ export interface LorcanaG {
  */
 export type LorcanaMatchState = MatchState;
 
+/** Every player of the match in turn order, players who left included. */
+export function getSeatOrder(G: {
+  readonly lore: Readonly<Record<PlayerId, number>>;
+  readonly seatOrder?: readonly PlayerId[];
+}): PlayerId[] {
+  return G.seatOrder ? [...G.seatOrder] : (Object.keys(G.lore) as PlayerId[]);
+}
+
 /**
  * Create initial Lorcana G state
  */
@@ -763,8 +778,11 @@ export function createInitialLorcanaG(
   ...additionalPlayerIds: PlayerId[]
 ): LorcanaG {
   const playerIds = [player1Id, player2Id, ...additionalPlayerIds];
+  const lore = Object.fromEntries(playerIds.map((id) => [id, 0])) as Record<PlayerId, number>;
+  const loreKeepsSeatOrder = Object.keys(lore).every((id, index) => id === playerIds[index]);
   return {
-    lore: Object.fromEntries(playerIds.map((id) => [id, 0])),
+    lore,
+    ...(loreKeepsSeatOrder ? {} : { seatOrder: playerIds }),
     inkDrops: Object.fromEntries(playerIds.map((id) => [id, 0])),
     turnMetadata: {
       cardsPlayedThisTurn: [],
