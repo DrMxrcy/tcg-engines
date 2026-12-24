@@ -1,0 +1,26 @@
+submodules/lorcana/packages/lorcana/lorcana-simulator/src/lib/features/simulator/model/event-log-formatting.ts
+  s_e4c6f0cd410830::t_42d4808cd8dc58 130-133
+submodules/lorcana/packages/shared/src/game-engine/move-logs.test.ts
+  s_e4c6f0cd410830::t_9e2ad232f45783 103-107
+  s_e4c6f0cd410830::t_a3c25dcabb0d7a 100-102,108-167
+submodules/lorcana/packages/shared/src/game-engine/move-logs.ts
+  s_e4c6f0cd410830::t_9e2ad232f45783 19-20,26-58,74-157,162,171-185,187-199,211,216,234,267,293-295,297-298,306,311-312,327,356,420-421,436-444
+  s_e4c6f0cd410830::t_64e5b2e6f44833 346
+  s_e4c6f0cd410830::t_640376d7362dca 445
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0f25f877c8fafd8b4dd8df4fa3406755c2c61794",
+  "prompts": {},
+  "sessions": {
+    "s_e4c6f0cd410830": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "38c89785-ec19-4d28-bb06-241dd59a7b1c",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
