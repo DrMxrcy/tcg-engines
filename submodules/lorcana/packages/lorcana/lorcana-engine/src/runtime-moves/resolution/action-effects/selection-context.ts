@@ -916,7 +916,8 @@ function buildSearchDeckSelectionContext(
     chooserId: args.chooserId,
     currentSelection: selectionWithoutTargets,
     submitField: "targets",
-    originatesFromOptional: args.originatesFromOptional,
+    // "You may search" was answered before the cards were shown, so it can't be declined now.
+    originatesFromOptional: undefined,
     targetDsl: [],
     cardCandidateIds: candidates,
     playerCandidateIds: [],
