@@ -486,6 +486,11 @@ export type PendingActionEffectKind =
 
 export interface PendingActionEffectContinuation {
   remainingEffects?: unknown[];
+  /**
+   * What still happens when the "you may" this prompt belongs to is declined:
+   * the steps after it, without the ones inside it.
+   */
+  afterDecline?: unknown[];
   stagedSequence?: {
     sequenceEffect: unknown;
     collectedTargets: Array<CardInstanceId | PlayerId>;

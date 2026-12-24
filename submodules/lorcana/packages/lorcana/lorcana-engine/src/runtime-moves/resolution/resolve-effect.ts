@@ -20,6 +20,7 @@ import {
   getTargetedPlayCardEffect,
   validatePlayCardEffectSelection,
 } from "./action-effects/play-card-effect";
+import { markLastEffectPerformed } from "./action-effects/event-snapshot-utils";
 import { scopeResolutionToOpponent } from "./action-effects/for-each-opponent-effect";
 import { buildResolutionSelectionContext } from "./action-effects/selection-context";
 import { resolveRecordedVanishTargets } from "./action-effects/vanish";
@@ -1346,14 +1347,18 @@ export const resolveEffect: LorcanaMoveDefinition<"resolveEffect"> = {
     // `resolveOptional: false` is a clean decline — short-circuit the
     // resolution rather than running the inner effect (which would just
     // re-suspend asking for a target the player already declined).
-    if (
-      normalizedParams.resolveOptional === false &&
-      pendingEffect.kind === "target-selection" &&
-      pendingEffect.selectionContext?.kind === "target-selection" &&
-      (pendingEffect.selectionContext.canDeclineSelection === true ||
-        pendingEffect.selectionContext.originatesFromOptional === true)
-    ) {
+    if (normalizedParams.resolveOptional === false && canDeclineTargetSelection(pendingEffect)) {
       logMergedOptionalTargetDecline(ctx, pendingEffect);
+      const afterDecline = pendingEffect.continuation?.afterDecline ?? [];
+      if (afterDecline.length > 0) {
+        const eventSnapshot = { ...pendingEffect.resolutionInput.eventSnapshot };
+        markLastEffectPerformed(eventSnapshot, false);
+        resolveRemainingEffects(ctx, pendingEffect, sourceCardName, afterDecline, {
+          ...pendingEffect.resolutionInput,
+          eventSnapshot,
+        });
+        return;
+      }
       finalizeResolvedActionCard(ctx, pendingEffect.cardPlayed);
       traceLorcanaRuntimeStep({
         kind: "effect.resolution.completed",
@@ -1429,6 +1434,9 @@ export const resolveEffect: LorcanaMoveDefinition<"resolveEffect"> = {
             ...(pendingEffect.continuation.remainingEffects
               ? { remainingEffects: [...pendingEffect.continuation.remainingEffects] }
               : {}),
+            ...(pendingEffect.continuation.afterDecline
+              ? { afterDecline: [...pendingEffect.continuation.afterDecline] }
+              : {}),
             stagedSequence: {
               sequenceEffect: pendingEffect.continuation.stagedSequence.sequenceEffect,
               collectedTargets: combinedTargets,
@@ -1446,7 +1454,7 @@ export const resolveEffect: LorcanaMoveDefinition<"resolveEffect"> = {
             effect: nextStep,
             resolutionInput: nextResolutionInput,
             ctx,
-            originatesFromOptional: resolutionInput.resolveOptional === true,
+            originatesFromOptional: canDeclineTargetSelection(pendingEffect),
           }),
         });
         stagedPendingEffect.bagUsage = pendingEffect.bagUsage;
@@ -1561,85 +1569,7 @@ export const resolveEffect: LorcanaMoveDefinition<"resolveEffect"> = {
       return;
     }
 
-    const continuationResolutionInput = buildContinuationResolutionInput(
-      pendingEffect,
-      resolutionInput,
-    );
-    // The answer to this prompt is also the answer for any later step of the
-    // same sequence that names the same chosen target (Dodge!: Ward and
-    // Evasive go to one chosen character), as when targets come up front.
-    const answeredTargets =
-      pendingEffect.kind === "target-selection" ? getCurrentSelectionTargets(resolutionInput) : [];
-    const answeredSignature =
-      answeredTargets.length > 0
-        ? getReusableChosenTargetSignature(
-            ctx,
-            pendingEffect.cardPlayed,
-            pendingEffect.effect,
-            pendingEffect.resolutionInput,
-          )
-        : undefined;
-    const continuationResult = resolveActionEffect(
-      ctx,
-      pendingEffect.cardPlayed,
-      {
-        type: "sequence",
-        steps: remainingEffects,
-      },
-      continuationResolutionInput,
-      {
-        allowPromptForExistingChosenTargets: true,
-        sourceAbilityIndex: pendingEffect.abilityIndex,
-        ...(answeredSignature
-          ? {
-              reusableChosenTargets: [{ signature: answeredSignature, targets: answeredTargets }],
-            }
-          : {}),
-        ...(pendingEffect.allowSuspendWithZeroTargetCandidates === true
-          ? { allowSuspendWithZeroTargetCandidates: true as const }
-          : {}),
-      },
-    );
-    if (continuationResult.status === "suspended") {
-      continuationResult.pendingEffect.bagUsage = pendingEffect.bagUsage;
-      traceLorcanaRuntimeStep({
-        kind: "effect.resolution.suspended",
-        moveId: "resolveEffect",
-        playerId: pendingEffect.chooserId,
-        effectId,
-        cardId: pendingEffect.sourceCardId,
-        cardName: sourceCardName,
-        message: "Effect resolution is waiting for further input",
-      });
-      return;
-    }
-
-    if (
-      pendingEffect.bagUsage &&
-      continuationResolutionInput.eventSnapshot?.abilityFullyResolved !== false
-    ) {
-      recordBagEffectResolution(ctx, pendingEffect.bagUsage);
-    }
-    resolveRecordedVanishTargets(ctx, pendingEffect.cardPlayed, resolutionInput);
-    finalizeResolvedActionCard(ctx, pendingEffect.cardPlayed);
-    traceLorcanaRuntimeStep({
-      kind: "effect.resolution.completed",
-      moveId: "resolveEffect",
-      playerId: pendingEffect.chooserId,
-      effectId,
-      cardId: pendingEffect.sourceCardId,
-      cardName: sourceCardName,
-      message: "Effect resolution completes",
-    });
-    removeBagItemMatchingPendingSource(ctx, pendingEffect);
-    flushTriggeredEventsToBag(ctx);
-
-    if (ctx.G.pendingTurnTransition && !hasPendingBagItems(ctx)) {
-      continuePendingTurnTransition(ctx);
-    } else if (ctx.G.challengeState && !hasPendingBagItems(ctx)) {
-      continuePendingChallengeResolution(ctx);
-    }
-    restorePriorityToTurnPlayer(ctx);
+    resolveRemainingEffects(ctx, pendingEffect, sourceCardName, remainingEffects, resolutionInput);
   },
 
   available: (ctx) => {
@@ -1663,6 +1593,107 @@ export const resolveEffect: LorcanaMoveDefinition<"resolveEffect"> = {
     return true;
   },
 };
+
+/** The player may answer this target prompt with "no": it belongs to a "you may". */
+function canDeclineTargetSelection(pendingEffect: PendingActionEffect): boolean {
+  const { kind, selectionContext } = pendingEffect;
+  return (
+    kind === "target-selection" &&
+    selectionContext?.kind === "target-selection" &&
+    (selectionContext.canDeclineSelection === true ||
+      selectionContext.originatesFromOptional === true)
+  );
+}
+
+/** Resolve the steps that follow an answered prompt, then complete the effect. */
+function resolveRemainingEffects(
+  ctx: ResolveEffectExecutionContext,
+  pendingEffect: PendingActionEffect,
+  sourceCardName: string | undefined,
+  remainingEffects: readonly unknown[],
+  resolutionInput: PendingActionResolutionInput,
+): void {
+  const effectId = pendingEffect.id;
+  const continuationResolutionInput = buildContinuationResolutionInput(
+    pendingEffect,
+    resolutionInput,
+  );
+  // The answer to this prompt is also the answer for any later step of the
+  // same sequence that names the same chosen target (Dodge!: Ward and
+  // Evasive go to one chosen character), as when targets come up front.
+  const answeredTargets =
+    pendingEffect.kind === "target-selection" ? getCurrentSelectionTargets(resolutionInput) : [];
+  const answeredSignature =
+    answeredTargets.length > 0
+      ? getReusableChosenTargetSignature(
+          ctx,
+          pendingEffect.cardPlayed,
+          pendingEffect.effect,
+          pendingEffect.resolutionInput,
+        )
+      : undefined;
+  const continuationResult = resolveActionEffect(
+    ctx,
+    pendingEffect.cardPlayed,
+    {
+      type: "sequence",
+      steps: [...remainingEffects],
+    },
+    continuationResolutionInput,
+    {
+      allowPromptForExistingChosenTargets: true,
+      sourceAbilityIndex: pendingEffect.abilityIndex,
+      ...(answeredSignature
+        ? {
+            reusableChosenTargets: [{ signature: answeredSignature, targets: answeredTargets }],
+          }
+        : {}),
+      ...(pendingEffect.allowSuspendWithZeroTargetCandidates === true
+        ? { allowSuspendWithZeroTargetCandidates: true as const }
+        : {}),
+    },
+  );
+  if (continuationResult.status === "suspended") {
+    continuationResult.pendingEffect.bagUsage = pendingEffect.bagUsage;
+    traceLorcanaRuntimeStep({
+      kind: "effect.resolution.suspended",
+      moveId: "resolveEffect",
+      playerId: pendingEffect.chooserId,
+      effectId,
+      cardId: pendingEffect.sourceCardId,
+      cardName: sourceCardName,
+      message: "Effect resolution is waiting for further input",
+    });
+    return;
+  }
+
+  if (
+    pendingEffect.bagUsage &&
+    continuationResolutionInput.eventSnapshot?.abilityFullyResolved !== false
+  ) {
+    recordBagEffectResolution(ctx, pendingEffect.bagUsage);
+  }
+  resolveRecordedVanishTargets(ctx, pendingEffect.cardPlayed, resolutionInput);
+  finalizeResolvedActionCard(ctx, pendingEffect.cardPlayed);
+  traceLorcanaRuntimeStep({
+    kind: "effect.resolution.completed",
+    moveId: "resolveEffect",
+    playerId: pendingEffect.chooserId,
+    effectId,
+    cardId: pendingEffect.sourceCardId,
+    cardName: sourceCardName,
+    message: "Effect resolution completes",
+  });
+  removeBagItemMatchingPendingSource(ctx, pendingEffect);
+  flushTriggeredEventsToBag(ctx);
+
+  if (ctx.G.pendingTurnTransition && !hasPendingBagItems(ctx)) {
+    continuePendingTurnTransition(ctx);
+  } else if (ctx.G.challengeState && !hasPendingBagItems(ctx)) {
+    continuePendingChallengeResolution(ctx);
+  }
+  restorePriorityToTurnPlayer(ctx);
+}
 
 function assertNever(value: never): never {
   throw new Error(`Unhandled pending action effect kind: ${String(value)}`);
