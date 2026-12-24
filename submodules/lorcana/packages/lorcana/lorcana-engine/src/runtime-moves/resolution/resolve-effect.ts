@@ -16,7 +16,11 @@ import {
   resolveActionEffect,
 } from "./action-effects/composed-effect-resolver";
 import { isSearchDeckEffect } from "./action-effects/search-deck-effect";
-import { isScryEffect, validateScrySelection } from "./action-effects/scry-effect";
+import {
+  EARLY_SCRY_DESTINATIONS,
+  isScryEffect,
+  validateScrySelection,
+} from "./action-effects/scry-effect";
 import {
   getTargetedPlayCardEffect,
   validatePlayCardEffectSelection,
@@ -1156,6 +1160,14 @@ function validatePendingEffectParams(
         }
       }
     }
+  }
+
+  if (
+    pendingEffect.kind !== "scry-selection" &&
+    normalizedParams.destinations !== undefined &&
+    normalizedParams.resolveOptional !== false
+  ) {
+    return EARLY_SCRY_DESTINATIONS;
   }
 
   if (pendingEffect.kind === "scry-selection" && !Array.isArray(normalizedParams.destinations)) {

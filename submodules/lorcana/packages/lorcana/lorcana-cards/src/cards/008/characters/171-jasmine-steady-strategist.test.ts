@@ -197,6 +197,10 @@ describe("Jasmine - Steady Strategist", () => {
     expect(testEngine.asPlayerOne().quest(jasmineSteadyStrategist)).toBeSuccessfulCommand();
     expect(testEngine.asPlayerOne().getBagEffects()).toHaveLength(1);
 
+    // First the actor looks, then it places what it saw.
+    expect(
+      testEngine.getServerEngine().takeAutomatedActionForCurrentActor().finalResult.success,
+    ).toBe(true);
     const result = testEngine.getServerEngine().takeAutomatedActionForCurrentActor();
 
     expect(result.blocked).toBeUndefined();

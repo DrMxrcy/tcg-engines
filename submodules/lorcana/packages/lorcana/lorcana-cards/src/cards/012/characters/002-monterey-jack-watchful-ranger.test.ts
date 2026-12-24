@@ -48,6 +48,10 @@ describe("Monterey Jack - Watchful Ranger", () => {
       expect(
         playerOne.resolvePendingByCard(montereyJackWatchfulRanger, {
           resolveOptional: true,
+        }),
+      ).toBeSuccessfulCommand();
+      expect(
+        playerOne.resolveNextPending({
           destinations: [{ zone: "hand", cards: [topDeckCharacter] }],
         }),
       ).toBeSuccessfulCommand();
@@ -70,6 +74,10 @@ describe("Monterey Jack - Watchful Ranger", () => {
       expect(
         playerOne.resolvePendingByCard(montereyJackWatchfulRanger, {
           resolveOptional: true,
+        }),
+      ).toBeSuccessfulCommand();
+      expect(
+        playerOne.resolveNextPending({
           destinations: [{ zone: "deck-bottom", cards: [topDeckItem] }],
         }),
       ).toBeSuccessfulCommand();

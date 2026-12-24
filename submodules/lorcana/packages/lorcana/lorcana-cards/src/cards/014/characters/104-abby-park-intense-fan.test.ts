@@ -433,6 +433,10 @@ it("DREAM COME TRUE - the automated actor puts a non-matching revealed card on t
   expect(game.asPlayerOne().playCard(abbyParkIntenseFan)).toBeSuccessfulCommand();
   expect(game.asPlayerOne().getBagCount()).toBe(1);
 
+  // First the actor looks, then it places what it saw.
+  expect(game.getServerEngine().takeAutomatedActionForCurrentActor().finalResult.success).toBe(
+    true,
+  );
   const result = game.getServerEngine().takeAutomatedActionForCurrentActor();
 
   expect(result.blocked).toBeUndefined();

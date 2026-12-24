@@ -47,29 +47,14 @@ export const ursulaDeceiverOfAllEnchanted: CharacterCard = {
       effect: {
         chooser: "CONTROLLER",
         effect: {
-          steps: [
-            {
-              cost: "free",
-              filter: {
-                cardType: "song",
-              },
-              from: "discard",
-              type: "play-card",
-            },
-            {
-              condition: {
-                type: "if-you-do",
-              },
-              then: {
-                target: {
-                  ref: "previous-target",
-                },
-                type: "put-on-bottom",
-              },
-              type: "conditional",
-            },
-          ],
-          type: "sequence",
+          // The song goes under the deck once it has fully resolved.
+          afterPlay: "bottom-of-deck",
+          cost: "free",
+          filter: {
+            cardType: "song",
+          },
+          from: "discard",
+          type: "play-card",
         },
         type: "optional",
       },

@@ -9,7 +9,11 @@ import { createLorcanaLogProjection, type LorcanaMoveDefinition } from "../../ty
 import type { LogTargetId, ResolveBagCancelledCause } from "../../types/log-messages";
 import { continuePendingChallengeResolution } from "../moves/core/challenge";
 import { continuePendingTurnTransition } from "../moves/turn/pass-turn";
-import { isScryEffect, validateScrySelection } from "./action-effects/scry-effect";
+import {
+  EARLY_SCRY_DESTINATIONS,
+  isScryEffect,
+  validateScrySelection,
+} from "./action-effects/scry-effect";
 import { resolveActionEffect } from "./action-effects/composed-effect-resolver";
 import {
   getTargetedPlayCardEffect,
@@ -767,6 +771,13 @@ export const resolveBag: LorcanaMoveDefinition<"resolveBag"> = {
     const hasExplicitTargets = hasExplicitTargetSelectionInput(explicitTargets);
     const explicitTargetCount = countExplicitTargetSelections(explicitTargets);
     const sourceCardDefinition = ctx.cards.getDefinition(bagEffect.sourceId as CardInstanceId);
+    if (
+      params?.destinations !== undefined &&
+      params.resolveOptional !== false &&
+      !isScryEffect(effectForRequirements)
+    ) {
+      return EARLY_SCRY_DESTINATIONS;
+    }
     if (params?.destinations && isScryEffect(effectForRequirements)) {
       const amount = effectForRequirements.amount;
       const scryValidation = validateScrySelection(

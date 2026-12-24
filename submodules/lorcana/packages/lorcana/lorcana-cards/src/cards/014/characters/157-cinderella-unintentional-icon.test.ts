@@ -475,6 +475,10 @@ it("BESPOKE DESIGN - the automated actor resolves the end-of-turn look without s
   expect(game.asPlayerOne().passTurn()).toBeSuccessfulCommand();
   expect(game.asPlayerOne().getBagCount()).toBe(1);
 
+  // First the actor looks, then it places what it saw.
+  expect(game.getServerEngine().takeAutomatedActionForCurrentActor().finalResult.success).toBe(
+    true,
+  );
   const result = game.getServerEngine().takeAutomatedActionForCurrentActor();
 
   expect(result.blocked).toBeUndefined();

@@ -1767,8 +1767,11 @@ function buildResolutionVariants(args: {
     rawScryEffect != null &&
     family !== "resolveEffect" &&
     scryEffectDelegatesToOtherPlayer(rawScryEffect);
-  const scryEffect = scryDelegatesToOtherPlayer ? undefined : rawScryEffect;
-  if (shape.requiresDestinations && !scryEffect && !scryDelegatesToOtherPlayer) {
+  // Plan destinations only at the look itself. Before that the cards are unseen:
+  // the actor accepts or plays first, then places what was shown.
+  const scryEffect =
+    pendingKind === "scry-selection" && !scryDelegatesToOtherPlayer ? rawScryEffect : undefined;
+  if (shape.requiresDestinations && !rawScryEffect) {
     diagnostics.push({
       kind: "unsupported-shape",
       family,

@@ -66,9 +66,12 @@ describe("Charles Muntz - Obsessive Explorer", () => {
 
     expect(testEngine.asPlayerOne().quest(charlesMuntzObsessiveExplorer)).toBeSuccessfulCommand();
     expect(
-      testEngine.asPlayerOne().resolvePendingByCard(charlesMuntzObsessiveExplorer, {
-        destinations: [{ zone: "hand", cards: [kevin] }],
-      }),
+      testEngine.asPlayerOne().resolvePendingByCard(charlesMuntzObsessiveExplorer),
+    ).toBeSuccessfulCommand();
+    expect(
+      testEngine
+        .asPlayerOne()
+        .resolveNextPending({ destinations: [{ zone: "hand", cards: [kevin] }] }),
     ).toBeSuccessfulCommand();
 
     expect(testEngine.asPlayerOne().getCardZone(kevin)).toBe("hand");
@@ -108,10 +111,9 @@ describe("Charles Muntz - Obsessive Explorer", () => {
     );
     const me = testEngine.asPlayerOne();
     expect(me.quest(charlesMuntzObsessiveExplorer)).toBeSuccessfulCommand();
+    expect(me.resolvePendingByCard(charlesMuntzObsessiveExplorer)).toBeSuccessfulCommand();
     expect(
-      me.resolvePendingByCard(charlesMuntzObsessiveExplorer, {
-        destinations: [{ zone: "hand", cards: [kevin] }],
-      }),
+      me.resolveNextPending({ destinations: [{ zone: "hand", cards: [kevin] }] }),
     ).toBeSuccessfulCommand();
     expect(me.getCardZone(kevin)).toBe("hand");
     expect(me.getLore(PLAYER_ONE)).toBe(0);

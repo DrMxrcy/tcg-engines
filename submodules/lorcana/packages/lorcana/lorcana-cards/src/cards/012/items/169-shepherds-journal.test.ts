@@ -38,6 +38,10 @@ describe("Shepherd's Journal", () => {
     expect(
       testEngine.asPlayerOne().resolvePendingByCard(shepherdsJournal, {
         resolveOptional: true,
+      }),
+    ).toBeSuccessfulCommand();
+    expect(
+      testEngine.asPlayerOne().resolveNextPending({
         destinations: [
           { zone: "deck-top", cards: [deckTopCard] },
           { zone: "discard", cards: [] },
@@ -61,6 +65,10 @@ describe("Shepherd's Journal", () => {
     expect(
       testEngine.asPlayerOne().resolvePendingByCard(shepherdsJournal, {
         resolveOptional: true,
+      }),
+    ).toBeSuccessfulCommand();
+    expect(
+      testEngine.asPlayerOne().resolveNextPending({
         destinations: [
           { zone: "deck-top", cards: [] },
           { zone: "discard", cards: [deckTopCard] },
