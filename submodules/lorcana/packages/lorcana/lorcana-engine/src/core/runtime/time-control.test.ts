@@ -477,7 +477,14 @@ describe("Time Control", () => {
       expect(reserve.ctx.status.gameEnded).toBe(true);
       expect(reserve.ctx.status.winner).toBe("p2");
       expect(window.state.ctx.status.gameEnded).toBe(true);
+      expect(window.state.ctx.status.winner).toBe("p2");
       expect(window.state.ctx.status.reason).toBe("forfeit-window-expired");
+    });
+
+    it("an expired window ends the game for the last player remaining", () => {
+      const result = handleWindowExpiry(createSeatedState(3, ["p2"]), "p1", false);
+
+      expect(result.state.ctx.status.winner).toBe("p3");
     });
   });
 
