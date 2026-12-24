@@ -227,7 +227,7 @@ import {
   getSourceAbilityName,
   removePendingActionEffect,
 } from "./pending-action-effects";
-import { buildResolutionSelectionContext } from "./selection-context";
+import { buildResolutionSelectionContext, lacksRequiredChosenCard } from "./selection-context";
 import { recordVanishChosenTargets } from "./vanish";
 import { resolveTargetPlayerIds } from "./player-target-resolver";
 import {
@@ -1317,7 +1317,11 @@ function maybeSuspendForChosenPlayerSelection(
     abilityIndex: options?.sourceAbilityIndex,
     cardPlayed,
     effect,
-    continuation: options?.continuation,
+    // Declining here skips the "may", not the steps after it.
+    continuation:
+      isOptionalLikeEffect(effect) && options?.continuation?.remainingEffects?.length
+        ? { ...options.continuation, afterDecline: [...options.continuation.remainingEffects] }
+        : options?.continuation,
     resolutionInput,
   });
   return suspendActionEffect(ctx, pendingEffect, resolutionInput);
@@ -4186,7 +4190,7 @@ function isEffectCurrentlyLegal(
     return targets.length > 0;
   }
 
-  return true;
+  return !lacksRequiredChosenCard(ctx, cardPlayed, effect, resolutionInput);
 }
 
 /**
