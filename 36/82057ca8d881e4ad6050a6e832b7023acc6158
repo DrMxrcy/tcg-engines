@@ -1,0 +1,33 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/testing/empty-candidate-targets.test.ts
+  s_e4c6f0cd410830::t_3018f6eec6c87a 20-27
+  s_e4c6f0cd410830::t_0ae75f768405db 66-72
+  s_e4c6f0cd410830::t_fea41f8b538e4e 73-74
+submodules/lorcana/packages/lorcana/lorcana-engine/src/testing/undo-autodrain-draw-barrier.test.ts
+  s_e4c6f0cd410830::t_430a64543a51c9 62-71
+  s_e4c6f0cd410830::t_9352cb56fa99bc 34-39
+  s_e4c6f0cd410830::t_0154707204d972 72-74
+submodules/lorcana/packages/lorcana/lorcana-simulator/src/testing/release-notes/archazias-island-set-007.test.ts
+  s_e4c6f0cd410830::t_cdb17f4b7a131b 582
+  s_e4c6f0cd410830::t_b83d3338a448cf 602-605,620-623,740-743
+  s_e4c6f0cd410830::t_2fdcc1e056aa62 193
+  s_e4c6f0cd410830::t_7bd4e271cc5ff4 18
+  s_e4c6f0cd410830::t_f805d9722027aa 580
+  s_e4c6f0cd410830::t_04905abe4ac2a3 569-574,577
+  s_e4c6f0cd410830::t_94a09c8f9c4fb6 563-568,575-576,578-579,581,583-584
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3682057ca8d881e4ad6050a6e832b7023acc6158",
+  "prompts": {},
+  "sessions": {
+    "s_e4c6f0cd410830": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "38c89785-ec19-4d28-bb06-241dd59a7b1c",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
