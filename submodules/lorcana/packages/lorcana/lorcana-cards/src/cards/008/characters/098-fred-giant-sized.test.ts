@@ -58,7 +58,7 @@ function definitionIdsVisible(board: {
 }
 
 describe("Fred - Giant-Sized - reveal window", () => {
-  it("hides revealed cards shuffled back into the deck once the reveal window ends", () => {
+  it("logs the revealed cards and hides the ones shuffled back into the deck", () => {
     const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
       play: [
         { card: fredGiantsized, isDrying: false },
@@ -71,10 +71,15 @@ describe("Fred - Giant-Sized - reveal window", () => {
     expect(testEngine.asPlayerOne().getCardZone(floodbornHit)).toBe("hand");
     expect(testEngine.asPlayerOne().getCardZone(nonFloodbornTopCard)).toBe("deck");
 
-    // Right after the effect, the opponent still sees the revealed card left in the deck.
+    // Everyone saw both cards; nobody can tell where the shuffled one went.
+    const [logEntry] = testEngine.getServerEngine().getRuntime().getMoveLogHistory().slice(-1);
+    const revealed = logEntry?.public.filter(
+      (message) => message.key === "lorcana.outcome.revealedCard",
+    );
+    expect(revealed).toHaveLength(2);
     const boardAfterReveal = testEngine.getBoard("playerTwo");
-    const revealedTop = boardAfterReveal.players[PLAYER_ONE].deckTop as string;
-    expect(boardAfterReveal.cards[revealedTop]?.definitionId).toBe(nonFloodbornTopCard.id);
+    expect(boardAfterReveal.players[PLAYER_ONE].deckTop).toBeUndefined();
+    expect(definitionIdsVisible(boardAfterReveal)).not.toContain(nonFloodbornTopCard.id);
 
     for (const filler of revealWindowFillers) {
       expect(testEngine.asPlayerOne().quest(filler)).toBeSuccessfulCommand();

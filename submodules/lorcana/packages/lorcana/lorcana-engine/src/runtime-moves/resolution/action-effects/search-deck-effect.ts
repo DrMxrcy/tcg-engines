@@ -186,6 +186,11 @@ export function resolveSearchDeckEffect(
       break;
   }
 
+  // The shuffle ended the reveal, but everyone sees this card go on top.
+  if (shuffleBeforeMove && effect.reveal) {
+    ctx.framework.zones.reveal([chosenCardId], "all", revealWindowExpiry(ctx));
+  }
+
   if (effect.shuffle && !shuffleBeforeMove) {
     ctx.framework.zones.shuffle({
       zone: "deck",
