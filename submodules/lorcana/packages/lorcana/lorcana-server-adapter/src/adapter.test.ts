@@ -1,6 +1,14 @@
 import { describe, expect, it } from "bun:test";
 import { resolveLorcanaDeckListText } from "@tcg/lorcana-cards/deck-list-resolver";
+import {
+  getCanonicalCard,
+  getLorcanaShortIdResolution,
+  getPrintingIdsForCard,
+  lorcanaLegacyShortIdAliases,
+  resolveLorcanaStableIdentity,
+} from "@tcg/lorcana-cards/data";
 import { lorcanaServerAdapter } from "./adapter";
+import { getLorcanaCardFormatLookup } from "./card-format-lookup";
 
 /**
  * Focused tests for the Lorcana GameAdapter's identity-resolution method.
@@ -45,6 +53,46 @@ describe("lorcanaServerAdapter.getCanonicalCardId", () => {
     // No card is keyed by "" — treat it as unknown so callers fall back to the
     // raw publicId per the GameAdapter contract.
     expect(lorcanaServerAdapter.getCanonicalCardId?.("")).toBeNull();
+  });
+});
+
+// Plan 316: names every object inherits are not cards or players of the deck.
+describe("names a plain object inherits", () => {
+  const BUILT_IN = ["toString", "constructor", "__proto__"];
+
+  it("are unknown cards", () => {
+    const lookup = getLorcanaCardFormatLookup();
+    for (const name of BUILT_IN) {
+      expect(lookup(name)).toBeUndefined();
+      expect(getLorcanaShortIdResolution(name).kind).toBe("unknown");
+      expect(resolveLorcanaStableIdentity(name).kind).toBe("unknown");
+      expect(getCanonicalCard(name)).toBeUndefined();
+      expect(getPrintingIdsForCard(name)).toEqual([]);
+      expect(() =>
+        lorcanaServerAdapter.buildCardInstances([
+          { owner: "p1", deck: [{ cardId: name, qty: 1 }] },
+        ]),
+      ).toThrow(`PublicId ${name} not found`);
+    }
+    expect(lookup("0Tb")?.canonicalId).toBe("ci_0Tb");
+    for (const legacyId of Object.keys(lorcanaLegacyShortIdAliases)) {
+      expect(lookup(legacyId)).toBeDefined();
+    }
+  });
+
+  it("can be the name of a player", () => {
+    const { owners } = lorcanaServerAdapter.buildCardInstances([
+      { owner: "constructor", deck: [{ cardId: "0Tb", qty: 2 }] },
+    ]);
+    expect(owners["constructor"]).toHaveLength(2);
+  });
+
+  it("refuses a quantity that is not a whole number of cards", () => {
+    for (const qty of [1.5, -1, Number.NaN, Number.POSITIVE_INFINITY]) {
+      expect(() =>
+        lorcanaServerAdapter.buildCardInstances([{ owner: "p1", deck: [{ cardId: "0Tb", qty }] }]),
+      ).toThrow("invalid quantity");
+    }
   });
 });
 
