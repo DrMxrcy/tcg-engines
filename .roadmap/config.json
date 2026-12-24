@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "1.0.0",
-  "nextId": 347,
+  "nextId": 358,
   "items": [
     {
       "id": 1,
@@ -3034,6 +3034,94 @@
       "type": "bug",
       "version": "0.8.6",
       "file": "plans/346-lorcana-the-bot-may-not-plan-a-chosen-exert-cost-when-there-are-more-cards-than-needed-or-a-shift-with-several-targets.md"
+    },
+    {
+      "id": 347,
+      "slug": "lorcana-the-bot-counts-locations-and-reckless-characters-when-it-checks-for-a-winning-quest",
+      "title": "Lorcana: the bot counts locations and Reckless characters when it checks for a winning quest",
+      "type": "bug",
+      "version": "0.8.5",
+      "file": "plans/347-lorcana-the-bot-counts-locations-and-reckless-characters-when-it-checks-for-a-winning-quest.md"
+    },
+    {
+      "id": 348,
+      "slug": "lorcana-mim-s-malice-is-refused-when-john-smith-is-the-character-the-damage-moves-to",
+      "title": "Lorcana: Mim's Malice is refused when John Smith is the character the damage moves to",
+      "type": "bug",
+      "version": "0.8.5",
+      "file": "plans/348-lorcana-mim-s-malice-is-refused-when-john-smith-is-the-character-the-damage-moves-to.md"
+    },
+    {
+      "id": 349,
+      "slug": "lorcana-ink-its-owner-has-seen-turns-nameless-again-after-a-reveal-or-a-look",
+      "title": "Lorcana: ink its owner has seen turns nameless again after a reveal or a look",
+      "type": "bug",
+      "version": "0.8.5",
+      "file": "plans/349-lorcana-ink-its-owner-has-seen-turns-nameless-again-after-a-reveal-or-a-look.md"
+    },
+    {
+      "id": 350,
+      "slug": "lorcana-after-a-skipped-turn-the-next-player-cannot-undo-to-the-start-of-their-turn",
+      "title": "Lorcana: after a skipped turn the next player cannot undo to the start of their turn",
+      "type": "bug",
+      "version": "0.8.5",
+      "file": "plans/350-lorcana-after-a-skipped-turn-the-next-player-cannot-undo-to-the-start-of-their-turn.md"
+    },
+    {
+      "id": 351,
+      "slug": "lorcana-the-client-reports-success-when-the-server-refuses-an-undo",
+      "title": "Lorcana: the client reports success when the server refuses an undo",
+      "type": "bug",
+      "version": "0.8.5",
+      "file": "plans/351-lorcana-the-client-reports-success-when-the-server-refuses-an-undo.md"
+    },
+    {
+      "id": 352,
+      "slug": "lorcana-a-prompt-to-choose-facedown-ink-names-cards-the-chooser-never-saw",
+      "title": "Lorcana: a prompt to choose facedown ink names cards the chooser never saw",
+      "type": "bug",
+      "version": "0.8.6",
+      "file": "plans/352-lorcana-a-prompt-to-choose-facedown-ink-names-cards-the-chooser-never-saw.md"
+    },
+    {
+      "id": 353,
+      "slug": "lorcana-a-you-may-choose-one-prompt-accepts-a-mode-that-does-not-exist-and-uses-the-last-one",
+      "title": "Lorcana: a \"you may choose one\" prompt accepts a mode that does not exist and uses the last one",
+      "type": "bug",
+      "version": "0.8.6",
+      "file": "plans/353-lorcana-a-you-may-choose-one-prompt-accepts-a-mode-that-does-not-exist-and-uses-the-last-one.md"
+    },
+    {
+      "id": 354,
+      "slug": "lorcana-a-host-clock-that-jumps-far-back-charges-nobody-until-it-catches-up",
+      "title": "Lorcana: a host clock that jumps far back charges nobody until it catches up",
+      "type": "bug",
+      "version": "0.8.6",
+      "file": "plans/354-lorcana-a-host-clock-that-jumps-far-back-charges-nobody-until-it-catches-up.md"
+    },
+    {
+      "id": 355,
+      "slug": "lorcana-the-bot-never-moves-to-a-location-when-it-has-to-pay-with-ink-drops",
+      "title": "Lorcana: the bot never moves to a location when it has to pay with ink drops",
+      "type": "bug",
+      "version": "0.8.6",
+      "file": "plans/355-lorcana-the-bot-never-moves-to-a-location-when-it-has-to-pay-with-ink-drops.md"
+    },
+    {
+      "id": 356,
+      "slug": "lorcana-close-the-test-gaps-the-v0-8-5-release-review-found",
+      "title": "Lorcana: close the test gaps the v0.8.5 release review found",
+      "type": "chore",
+      "version": "0.8.5",
+      "file": "plans/356-lorcana-close-the-test-gaps-the-v0-8-5-release-review-found.md"
+    },
+    {
+      "id": 357,
+      "slug": "lorcana-small-leftovers-of-the-v0-8-5-release-review",
+      "title": "Lorcana: small leftovers of the v0.8.5 release review",
+      "type": "chore",
+      "version": "0.8.6",
+      "file": "plans/357-lorcana-small-leftovers-of-the-v0-8-5-release-review.md"
     }
   ],
   "settings": {
@@ -3041,7 +3129,7 @@
     "gitTagOnRelease": false,
     "requireAcceptance": true
   },
-  "last_seen_sha": "a38def7c32cce85272d0673ac39371bebb7b10d5",
+  "last_seen_sha": "c2b0a7d28c0b5512fba92acf169fb7552f8e6456",
   "versionDates": {
     "0.1.1": "2026-12-12",
     "0.1.0": "2026-12-12",
@@ -3070,6 +3158,7 @@
     "0.8.1": "A small fix for three and four player games: if a player agrees to discard a card for Flynn Rider and leaves before doing it, Flynn's player now gains the 2 lore.\n\nThanks for playing!",
     "0.8.2": "A fairness and accuracy update for Lorcana games:\n\n- Once a hidden card has been shown, that move can't be undone.\n- Cards that care about names now recognize characters with two names, such as Woody & Buzz Lightyear.\n- When an opponent stops you from playing a type of card, \"play for free\" abilities respect that and only offer cards you can play.\n- Costs that ask for several cards now need different cards, and a card can't pay for itself.\n- Isabela Madrigal - Golden Child gives the right amount of lore, and putting a card from your discard into your inkwell now counts as it leaving your discard.\n\nThanks for playing!",
     "0.8.3": "A rules and fairness update for Lorcana games:\n\n- Maleficent - Formidable Queen now returns one card for each of your Maleficents.\n- \"Can't ready at the start of their next turn\" works on your own characters too, and Sir Pellinore no longer supports himself.\n- Cards that watch your discard notice more: cards discarded to pay for Shift, and cards taken out in other ways.\n- Merlin's Wand and Winnie the Pooh - Hunny Wizard now do what the card says in every case.\n- A move can't be undone once it has drawn you a card, and the game clock counts overtime only once.\n\nThanks for playing!",
-    "0.8.4": "A fairness and card accuracy update for Lorcana games:\n\n- Hidden cards stay hidden: cards under a Boost character, cards chosen from a hidden hand, and cards you look at in private are no longer given away in the log or on the board.\n- \"You may search your deck\" asks you first, shows the cards only after you say yes, and lets you take nothing.\n- Around 80 cards now follow their printed text more closely, including Minnie Mouse - Dazzling Dancer, Belle - Mechanic Extraordinaire and Aunt Cass - Biggest Fan.\n- \"Choose one\" cards no longer let you pick a mode that can't do anything while the other one can.\n- \"You may do this to get that\" now pays out only when you really did it, for example with Sugar Rush Speedway - Finish Line.\n- One undo takes back your move and what it set off.\n\nThanks for playing!"
+    "0.8.4": "A fairness and card accuracy update for Lorcana games:\n\n- Hidden cards stay hidden: cards under a Boost character, cards chosen from a hidden hand, and cards you look at in private are no longer given away in the log or on the board.\n- \"You may search your deck\" asks you first, shows the cards only after you say yes, and lets you take nothing.\n- Around 80 cards now follow their printed text more closely, including Minnie Mouse - Dazzling Dancer, Belle - Mechanic Extraordinaire and Aunt Cass - Biggest Fan.\n- \"Choose one\" cards no longer let you pick a mode that can't do anything while the other one can.\n- \"You may do this to get that\" now pays out only when you really did it, for example with Sugar Rush Speedway - Finish Line.\n- One undo takes back your move and what it set off.\n\nThanks for playing!",
+    "0.8.5": "A fairness and polish update for Lorcana games:\n\n- A finished game, a shuffle and a mulligan decision can't be undone.\n- Cards you haven't seen stay hidden: a card that goes from your deck straight into your inkwell isn't named until the game ends.\n- Cards that search your deck always ask you first, even when only one card fits.\n- When several abilities trigger at once, their player picks the order before anyone else has to choose.\n- Several cards now follow their printed text more closely, including John Smith - Undaunted Protector, Merlin's Wand and Sisu - Uniting Dragon.\n- The computer opponent uses Shift more often and takes a winning quest when it has one.\n\nThanks for playing!"
   }
 }

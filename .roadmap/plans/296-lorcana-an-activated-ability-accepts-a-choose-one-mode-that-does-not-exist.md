@@ -5,6 +5,7 @@ type: bug
 version: 0.8.5
 status: done
 created: 2026-12-24
+bugsFound: 353
 ---
 
 # 🐛 Plan 296: Lorcana: an activated ability accepts a choose-one mode that does not exist

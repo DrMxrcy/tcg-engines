@@ -6,6 +6,7 @@ version: 0.8.5
 status: done
 created: 2026-12-24
 foundIn: 285
+bugsFound: 349, 352
 ---
 
 # 🐛 Plan 330: Lorcana: the owner's board keeps the id of ink they never saw, and lasting effects keep the id of a card that went back to a hidden hand

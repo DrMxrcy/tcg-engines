@@ -6,6 +6,7 @@ version: 0.8.5
 status: done
 created: 2026-12-24
 foundIn: 331
+bugsFound: 351
 ---
 
 # 🐛 Plan 340: Lorcana: the test client reports success when a move fails while it executes

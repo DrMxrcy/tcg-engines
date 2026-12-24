@@ -14,7 +14,16 @@ _Plus behind-the-scenes performance and reliability work._
 
 ## v0.8.5 — 2026-12-24
 
-_Plus behind-the-scenes performance and reliability work._
+A fairness and polish update for Lorcana games:
+
+- A finished game, a shuffle and a mulligan decision can't be undone.
+- Cards you haven't seen stay hidden: a card that goes from your deck straight into your inkwell isn't named until the game ends.
+- Cards that search your deck always ask you first, even when only one card fits.
+- When several abilities trigger at once, their player picks the order before anyone else has to choose.
+- Several cards now follow their printed text more closely, including John Smith - Undaunted Protector, Merlin's Wand and Sisu - Uniting Dragon.
+- The computer opponent uses Shift more often and takes a winning quest when it has one.
+
+Thanks for playing!
 
 ## v0.8.4 — 2026-12-24
 

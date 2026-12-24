@@ -26,9 +26,14 @@ _Full work log — every item, including internal/dev work. The curated public c
 - (pending) Lorcana: a static strength bonus that is dropped once is not given back in the same calculation
 - (pending) Lorcana: the simulator marks an opponent as able to act before the controller picks the trigger order
 - (pending) Lorcana: the bot may not plan a chosen exert cost when there are more cards than needed, or a Shift with several targets
+- (pending) Lorcana: a prompt to choose facedown ink names cards the chooser never saw
+- (pending) Lorcana: a "you may choose one" prompt accepts a mode that does not exist and uses the last one
+- (pending) Lorcana: a host clock that jumps far back charges nobody until it catches up
+- (pending) Lorcana: the bot never moves to a location when it has to pay with ink drops
 
 ### ⚡ Improved
 - (pending) Lorcana: measure the speed and small-gap findings of the review and file only the proven ones
+- (pending) Lorcana: small leftovers of the v0.8.5 release review
 
 ## v0.8.5 — 2026-12-24
 
@@ -71,9 +76,15 @@ _Full work log — every item, including internal/dev work. The curated public c
 - Lorcana: Graveyard of Christmas Future banishes itself with no card under it (needs a ruling)
 - Lorcana: the bot never accepts Antonio Madrigal's deck search, and the one-step answer fails when only one card matches
 - Lorcana: the test client reports success when a move fails while it executes
+- Lorcana: the bot counts locations and Reckless characters when it checks for a winning quest
+- Lorcana: Mim's Malice is refused when John Smith is the character the damage moves to
+- Lorcana: ink its owner has seen turns nameless again after a reveal or a look
+- Lorcana: after a skipped turn the next player cannot undo to the start of their turn
+- Lorcana: the client reports success when the server refuses an undo
 
 ### ⚡ Improved
 - Lorcana: replay the review cases on the v0.8.4 fixes and replace the tests that check nothing
+- Lorcana: close the test gaps the v0.8.5 release review found
 
 ## v0.8.4 — 2026-12-24
 
