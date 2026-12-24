@@ -35,14 +35,8 @@ describe("Olaf - Carrot Enthusiast", () => {
       // Quest with Olaf
       expect(testEngine.asPlayerOne().quest(olafCarrotEnthusiast)).toBeSuccessfulCommand();
 
-      // Resolve the optional ability (accept it)
-      const [bagEffect] = testEngine.asPlayerOne().getBagEffects();
-      expect(bagEffect).toBeDefined();
-      expect(
-        testEngine
-          .asPlayerOne()
-          .resolvePendingByCard(olafCarrotEnthusiast, { resolveOptional: true }),
-      ).toBeSuccessfulCommand();
+      // The text has no "may": there is nothing to accept.
+      expect(testEngine.asPlayerOne().getBagCount()).toBe(0);
 
       // After resolving, each other character should have +1 strength (Olaf's strength is 1)
       expect(testEngine.asPlayerOne().getCardStrength(allyA)).toBe(
@@ -53,26 +47,6 @@ describe("Olaf - Carrot Enthusiast", () => {
       );
     });
 
-    it("is optional - can decline the ability", () => {
-      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
-        play: [{ card: olafCarrotEnthusiast, isDrying: false }, allyA],
-        deck: 2,
-      });
-
-      expect(testEngine.asPlayerOne().quest(olafCarrotEnthusiast)).toBeSuccessfulCommand();
-
-      const [bagEffect] = testEngine.asPlayerOne().getBagEffects();
-      expect(bagEffect).toBeDefined();
-      expect(
-        testEngine
-          .asPlayerOne()
-          .resolvePendingByCard(olafCarrotEnthusiast, { resolveOptional: false }),
-      ).toBeSuccessfulCommand();
-
-      // Strength should remain at base
-      expect(testEngine.asPlayerOne().getCardStrength(allyA)).toBe(allyA.strength);
-    });
-
     it("strength bonus expires at end of turn", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
         play: [{ card: olafCarrotEnthusiast, isDrying: false }, allyA],
@@ -81,13 +55,8 @@ describe("Olaf - Carrot Enthusiast", () => {
 
       expect(testEngine.asPlayerOne().quest(olafCarrotEnthusiast)).toBeSuccessfulCommand();
 
-      const [bagEffect] = testEngine.asPlayerOne().getBagEffects();
-      expect(bagEffect).toBeDefined();
-      expect(
-        testEngine
-          .asPlayerOne()
-          .resolvePendingByCard(olafCarrotEnthusiast, { resolveOptional: true }),
-      ).toBeSuccessfulCommand();
+      // The text has no "may": there is nothing to accept.
+      expect(testEngine.asPlayerOne().getBagCount()).toBe(0);
 
       // Bonus active
       expect(testEngine.asPlayerOne().getCardStrength(allyA)).toBe(
@@ -107,13 +76,8 @@ describe("Olaf - Carrot Enthusiast", () => {
 
       expect(testEngine.asPlayerOne().quest(olafCarrotEnthusiast)).toBeSuccessfulCommand();
 
-      const [bagEffect] = testEngine.asPlayerOne().getBagEffects();
-      expect(bagEffect).toBeDefined();
-      expect(
-        testEngine
-          .asPlayerOne()
-          .resolvePendingByCard(olafCarrotEnthusiast, { resolveOptional: true }),
-      ).toBeSuccessfulCommand();
+      // The text has no "may": there is nothing to accept.
+      expect(testEngine.asPlayerOne().getBagCount()).toBe(0);
 
       // Olaf should still have his base strength
       expect(testEngine.asPlayerOne().getCardStrength(olafCarrotEnthusiast)).toBe(

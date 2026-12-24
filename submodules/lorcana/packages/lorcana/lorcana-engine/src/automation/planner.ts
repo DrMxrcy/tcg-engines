@@ -1668,9 +1668,10 @@ function expandOrderedTargetVariants(args: {
 function buildActivationVariants(
   args: Parameters<typeof buildResolutionVariants>[0],
 ): AutomatedActionResolutionVariant[] | null {
-  const modes = (args.effect as { type?: string; options?: Effect[] } | undefined)?.options;
+  const chooseOne = args.effect as { options?: Effect[]; choices?: Effect[] } | undefined;
+  const modes = chooseOne?.options ?? chooseOne?.choices;
   if (
-    args.effect?.type !== "or" ||
+    (args.effect?.type !== "or" && args.effect?.type !== "choice") ||
     !modes ||
     modes.length > args.searchCaps.choiceIndices ||
     modes.some((mode) => inspectImmediateResolutionShape(mode).choiceCount > 0)
@@ -2912,7 +2913,14 @@ function enumerateActivateAbilityCandidates(args: {
         : resolutionVariants;
 
       for (const costSelection of costSelections) {
+        const banishedAsCost: readonly string[] = [
+          ...(costSelection.banishCharacters ?? []),
+          ...(costSelection.banishItems ?? []),
+        ];
         for (const variant of activations) {
+          if (variant.targets?.some((targetId) => banishedAsCost.includes(targetId))) {
+            continue;
+          }
           addValidatedCandidate(adapter, diagnostics, actorId, candidates, {
             family: "activateAbility",
             cardId,

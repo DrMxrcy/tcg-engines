@@ -1018,6 +1018,7 @@ export interface TurnMetricCondition {
   type: "turn-metric";
   metric: TurnMetric;
   playerScope?: "you" | "opponent" | "any";
+  /** On `damage-removed-by-player`, "you" counts only damage removed from your own characters. */
   ownerScope?: "you" | "opponent" | "any";
   classification?: Classification;
   /**

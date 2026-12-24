@@ -63,6 +63,7 @@ export const isabelaMadrigalSuchALovelyVoiceEpic: CharacterCard = {
         type: "turn-metric",
         metric: "damage-removed-by-player",
         playerScope: "you",
+        ownerScope: "you",
         comparison: {
           operator: "gte",
           value: 1,

@@ -8,7 +8,10 @@ import type { DynamicAmountEventSnapshot } from "../../../types/domain-events";
 import { queueTriggeredEvent } from "../../../triggered-abilities";
 import { emitTriggeredLorcanaEvent } from "../../effects/triggered-abilities";
 import { markLastEffectPerformed } from "./event-snapshot-utils";
-import { recordDamageRemovedThisTurn } from "../../state/turn-metrics";
+import {
+  recordDamageRemovedFromOwnCharacterThisTurn,
+  recordDamageRemovedThisTurn,
+} from "../../state/turn-metrics";
 
 type ResolvedRemoveDamageEffectInput = {
   targets: CardInstanceId[];
@@ -92,6 +95,12 @@ export function resolveRemoveDamageEffect(
     });
 
     if (resolvedHealAmount > 0) {
+      recordDamageRemovedFromOwnCharacterThisTurn(
+        ctx,
+        cardPlayed.playerId,
+        targetId,
+        resolvedHealAmount,
+      );
       emitTriggeredLorcanaEvent(ctx, "damageRemoved", { targetId, amount: resolvedHealAmount });
       queueTriggeredEvent(ctx, {
         event: "remove-damage",

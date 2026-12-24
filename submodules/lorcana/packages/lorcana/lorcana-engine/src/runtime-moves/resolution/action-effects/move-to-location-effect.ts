@@ -3,6 +3,7 @@ import type { CardInstanceId } from "#core";
 import type { CardPlayedPayload } from "../../../types";
 import type { ActionResolutionInput, PlayCardExecutionContext } from "./types";
 import { normalizeSelectedTargets, resolveEffectTargets } from "../../../targeting/runtime";
+import { isCardInPlayZone } from "../../../operations/zones";
 import { getEffectTargetSelectionInput } from "./selection-state";
 import {
   emitTriggeredLorcanaEvent,
@@ -79,7 +80,10 @@ function resolveLocationAndCharacters(
     isSelfLocationTarget && selfCardType === "location" ? cardPlayed.cardId : undefined;
   const locationId =
     selfLocationId ??
-    candidateCards.find((cardId) => asCardType(ctx.cards.getDefinition(cardId)) === "location");
+    candidateCards.find(
+      (cardId) =>
+        asCardType(ctx.cards.getDefinition(cardId)) === "location" && isCardInPlayZone(ctx, cardId),
+    );
 
   const characterIds = [...new Set([...characterTargetCards, ...characterSelection])].filter(
     (cardId) => asCardType(ctx.cards.getDefinition(cardId)) === "character",
@@ -102,10 +106,12 @@ export function resolveMoveToLocationEffect(
   );
 
   if (!locationId) {
+    markLastEffectPerformed(resolutionInput.eventSnapshot, false);
     return;
   }
 
   if (characterIds.length === 0 && !effect.includeSelf) {
+    markLastEffectPerformed(resolutionInput.eventSnapshot, false);
     return;
   }
 
@@ -121,7 +127,8 @@ export function resolveMoveToLocationEffect(
   let movedCount = 0;
   for (const characterId of allCharacterIds) {
     const cardType = asCardType(ctx.cards.getDefinition(characterId));
-    if (cardType !== "character") {
+    // One that left play since is a new card (CR 7.1.6) and can't move.
+    if (cardType !== "character" || !isCardInPlayZone(ctx, characterId)) {
       continue;
     }
 

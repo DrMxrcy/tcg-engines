@@ -934,8 +934,11 @@ function getEffectOfChosenMode(
   effect: ActivatedAbilityDefinition["effect"],
   choiceIndex: number | undefined,
 ): ActivatedAbilityDefinition["effect"] {
-  if (effect?.type !== "or" || typeof choiceIndex !== "number") return effect;
-  return (effect.options?.[choiceIndex] as ActivatedAbilityDefinition["effect"]) ?? effect;
+  if ((effect?.type !== "or" && effect?.type !== "choice") || typeof choiceIndex !== "number") {
+    return effect;
+  }
+  const modes = effect.options ?? (effect as { choices?: typeof effect.options }).choices;
+  return (modes?.[choiceIndex] as ActivatedAbilityDefinition["effect"]) ?? effect;
 }
 
 function validateAbilityTargeting(
@@ -1214,8 +1217,13 @@ export const activateAbility: LorcanaMoveDefinition<"activateAbility"> = {
     }
 
     // CR 4.4.3: the cost is paid before targets are chosen, so a card that banishes
-    // itself as the cost is gone by then.
-    if (cost.banishSelf && effectiveTargets?.includes(cardId as CardInstanceId)) {
+    // itself or another card as the cost is gone by then.
+    const banishedAsCost = [
+      ...(cost.banishSelf ? [cardId] : []),
+      ...(ctx.args.costs?.banishCharacters ?? []),
+      ...(ctx.args.costs?.banishItems ?? []),
+    ] as CardInstanceId[];
+    if (banishedAsCost.some((paidId) => effectiveTargets?.includes(paidId))) {
       return createFailure("A card banished as the cost can't be chosen", "INVALID_ACTION_TARGET");
     }
 

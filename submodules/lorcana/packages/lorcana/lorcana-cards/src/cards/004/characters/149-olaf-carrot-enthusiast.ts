@@ -68,20 +68,16 @@ export const olafCarrotEnthusiast: CharacterCard = {
         timing: "whenever",
       },
       effect: {
-        type: "optional",
-        chooser: "CONTROLLER",
-        effect: {
-          type: "modify-stat",
-          stat: "strength",
-          modifier: {
-            type: "strength-of",
-            target: {
-              ref: "self",
-            },
+        type: "modify-stat",
+        stat: "strength",
+        modifier: {
+          type: "strength-of",
+          target: {
+            ref: "self",
           },
-          target: "YOUR_OTHER_CHARACTERS",
-          duration: "this-turn",
         },
+        target: "YOUR_OTHER_CHARACTERS",
+        duration: "this-turn",
       },
     },
   ],

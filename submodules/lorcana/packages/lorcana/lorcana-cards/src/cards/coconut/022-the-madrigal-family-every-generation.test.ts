@@ -62,6 +62,22 @@ const heal = createMockAction({
   ],
 });
 
+const opposingHealer = createMockCharacter({
+  id: "coco-madrigal-opposing-healer",
+  name: "Opposing Healer",
+  cost: 2,
+  strength: 0,
+  willpower: 9,
+  abilities: [
+    {
+      id: "coco-madrigal-opposing-healer-1",
+      type: "triggered",
+      trigger: { event: "challenged", on: "SELF", timing: "whenever" },
+      effect: { type: "remove-damage", amount: 2, target: "CHOSEN_CHARACTER" },
+    },
+  ],
+});
+
 const attacker = createMockCharacter({
   id: "coco-madrigal-attacker",
   name: "Attacker",
@@ -119,6 +135,27 @@ describe("Coconut: The Madrigal Family - Every Generation", () => {
     expect(game.asPlayerOne().playCard(heal, { targets: [opposingId!] })).toBeSuccessfulCommand();
     nothingWaiting(game);
     expect(game.isExertedByInstance(opposingId!)).toBe(true);
+  });
+
+  it("an opponent removes damage from your character on your turn: they stay exerted", () => {
+    const game = threePlayers(
+      {
+        coconut: madrigals,
+        play: [
+          { card: hurt, isDrying: false, exerted: true, damage: 2 },
+          { card: attacker, isDrying: false },
+        ],
+      },
+      undefined,
+      { play: [{ card: opposingHealer, isDrying: false, exerted: true }] },
+    );
+    const [hurtId, attackerId] = game.getCardInstanceIdsInZone("play", PLAYER_ONE);
+    const [healerId] = game.getCardInstanceIdsInZone("play", P3);
+    expect(game.asPlayerOne().challenge(attackerId!, healerId!)).toBeSuccessfulCommand();
+    expect(game.asLorcanaPlayer(P3).resolveNextBag({ targets: [hurtId!] })).toBeSuccessfulCommand();
+    expect(game.asPlayerOne().getDamage(hurt)).toBe(0);
+    nothingWaiting(game);
+    expect(game.isExerted(hurt)).toBe(true);
   });
 
   it("you remove damage from your character on an opponent's turn: they stay exerted", () => {

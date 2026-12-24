@@ -88,9 +88,6 @@ describe("Candy Drift", () => {
     ).toBeSuccessfulCommand();
     expect(playerOne.getCardZone(rooLittleHelper)).toBe("limbo");
     expect(testEngine.asServer().getState().G.triggeredAbilities.registrations).toHaveLength(0);
-    expect(
-      playerOne.resolvePendingByCard(littleJohnImpermanentOutlaw, { resolveOptional: true }),
-    ).toBeSuccessfulCommand();
 
     expect(playerOne.passTurn()).toBeSuccessfulCommand();
     expect(playerOne.getCardZone(rooLittleHelper)).toBe("limbo");

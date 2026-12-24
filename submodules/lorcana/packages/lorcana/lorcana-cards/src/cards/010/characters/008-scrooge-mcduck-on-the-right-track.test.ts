@@ -84,7 +84,7 @@ describe("Scrooge McDuck - On the Right Track", () => {
       expect(targetCard.lore).toBe(baseLore + 1);
     });
 
-    it("does not give lore bonus when declining the optional trigger", () => {
+    it('cannot be declined: the text has no "may"', () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
         inkwell: scroogeMcduckOnTheRightTrack.cost,
         hand: [scroogeMcduckOnTheRightTrack],
@@ -103,9 +103,16 @@ describe("Scrooge McDuck - On the Right Track", () => {
           resolveOptional: false,
         }),
       ).toBeSuccessfulCommand();
+      // The answer is ignored and the ability still waits for its target.
+      expect(testEngine.asPlayerOne().getBagCount()).toBe(1);
+      expect(
+        testEngine.asPlayerOne().resolvePendingByCard(scroogeMcduckOnTheRightTrack, {
+          targets: [characterWithCardUnder],
+        }),
+      ).toBeSuccessfulCommand();
 
       const targetCard = testEngine.asPlayerOne().getCard(characterWithCardUnder);
-      expect(targetCard.lore).toBe(baseLore);
+      expect(targetCard.lore).toBe(baseLore + 1);
     });
 
     it("lore bonus expires at end of turn", () => {

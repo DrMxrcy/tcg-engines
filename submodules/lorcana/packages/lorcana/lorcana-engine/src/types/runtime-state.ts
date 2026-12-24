@@ -128,6 +128,8 @@ export interface TurnMetadata {
   damagedCharactersByOwnerThisTurn: Record<PlayerId, number>;
   /** Total damage removed from characters this turn, grouped by the player who caused the heal */
   damageRemovedByPlayerThisTurn: Record<PlayerId, number>;
+  /** The part of it that a player removed from their own characters */
+  damageRemovedFromOwnCharactersThisTurn?: Record<PlayerId, number>;
   /** Character instance IDs that were challenged this turn */
   challengedCharactersThisTurn: CardInstanceId[];
   /** Character instance IDs banished this turn */
