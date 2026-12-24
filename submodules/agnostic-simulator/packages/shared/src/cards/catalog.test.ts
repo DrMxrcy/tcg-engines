@@ -26,5 +26,8 @@ describe("createRecordCardCatalog", () => {
     expect(catalog.has("alpha")).toBe(true);
     expect(catalog.get("alpha")?.canonicalId).toBe("ci_alpha");
     expect(catalog.get("beta")).toBeUndefined();
+    // Names every object inherits are not cards.
+    expect(catalog.has("constructor")).toBe(false);
+    expect(catalog.get("constructor")).toBeUndefined();
   });
 });
