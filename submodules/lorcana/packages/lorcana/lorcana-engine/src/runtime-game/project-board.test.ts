@@ -1206,11 +1206,19 @@ describe("private selection is hidden from players who are not choosing (BUG-71)
     expect(testEngine.asPlayerOne().playCard(searcher)).toBeSuccessfulCommand();
     expect(testEngine.asPlayerOne().getBagCount()).toBeGreaterThan(0);
 
-    const chooserJson = JSON.stringify(testEngine.asPlayerOne().getBoard().bagEffects);
+    // Nobody has searched yet, so the searcher sees no candidate either.
+    const waitingJson = JSON.stringify(testEngine.asPlayerOne().getBoard().bagEffects);
+    expect(deckIds.some((id) => waitingJson.includes(id))).toBe(false);
+    const [bag] = testEngine.asPlayerOne().getBagEffects();
+    expect(
+      testEngine.asPlayerOne().resolveBag(bag!.id, { resolveOptional: true }),
+    ).toBeSuccessfulCommand();
+
+    const chooserJson = JSON.stringify(testEngine.asPlayerOne().getBoard().pendingEffects);
     expect(deckIds.some((id) => chooserJson.includes(id))).toBe(true);
 
     const opponentBoard = testEngine.asPlayerTwo().getBoard();
-    expect(opponentBoard.bagEffects.length).toBeGreaterThan(0);
+    expect(opponentBoard.pendingEffects.length).toBeGreaterThan(0);
     const opponentJson = JSON.stringify(opponentBoard);
     for (const id of deckIds) {
       expect(opponentJson).not.toContain(id);

@@ -126,8 +126,14 @@ describe("Antonio Madrigal - Friend to All", () => {
     const alternateId = testEngine.findCardInstanceId(alternateSearchableCharacter, "deck");
 
     expect(testEngine.asPlayerOne().singSong(songToSing, singer)).toBeSuccessfulCommand();
-    const [bagEffect] = testEngine.asPlayerOne().getBagEffects();
-    expect(bagEffect?.selectionContext).toMatchObject({
+    // The matching cards are shown once the player accepts the search.
+    expect(
+      testEngine
+        .asPlayerOne()
+        .resolvePendingByCard(antonioMadrigalFriendToAll, { resolveOptional: true }),
+    ).toBeSuccessfulCommand();
+    const [prompt] = testEngine.asPlayerOne().getPendingEffects();
+    expect(prompt?.selectionContext).toMatchObject({
       cardCandidateIds: expect.arrayContaining([searchableId, alternateId]),
       allowedZones: ["deck"],
       minSelections: 1,
@@ -135,10 +141,7 @@ describe("Antonio Madrigal - Friend to All", () => {
     });
 
     expect(
-      testEngine.asPlayerOne().resolvePendingByCard(antonioMadrigalFriendToAll, {
-        resolveOptional: true,
-        targets: [alternateId],
-      }),
+      testEngine.asPlayerOne().resolveNextPending({ targets: [alternateId] }),
     ).toBeSuccessfulCommand();
     expect(testEngine.asPlayerOne().getCardZone(alternateSearchableCharacter)).toBe("hand");
     expect(testEngine.asPlayerOne().getCardZone(searchableCharacter)).toBe("deck");

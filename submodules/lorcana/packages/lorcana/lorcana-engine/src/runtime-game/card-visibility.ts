@@ -49,7 +49,7 @@ export function isPublicProjectionZone(zoneKey: string | undefined): boolean {
   );
 }
 
-function isDeckZoneKey(zoneKey: string | undefined): boolean {
+export function isDeckZoneKey(zoneKey: string | undefined): boolean {
   return zoneKey === "deck" || zoneKey?.startsWith("deck:") === true;
 }
 

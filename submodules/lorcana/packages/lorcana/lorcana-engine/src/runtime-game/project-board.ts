@@ -45,7 +45,7 @@ import type { StateScopedValueCache } from "../core/runtime/state-scoped-value-c
 import { getOrBuildCommittedStateRegistry } from "../rules/static-effect-registry-cache";
 import { buildZoneRegistry } from "../core/runtime/zone-registry";
 import { lorcanaRuntimeZones } from "../zones";
-import { isCardVisibleToRole, isCardVisibleViaReveal } from "./card-visibility";
+import { isCardVisibleToRole, isCardVisibleViaReveal, isDeckZoneKey } from "./card-visibility";
 
 export type LorcanaBoardProjection = EngineBoardProjection;
 
@@ -443,7 +443,10 @@ function redactHiddenIdsInG(value: unknown, isHidden: (id: string) => boolean): 
 }
 
 /** Card ids a pending choice shows its chooser (the looked-at or candidate cards). */
-function collectChoiceCardIds(selectionContext: unknown, ids = new Set<string>()): Set<string> {
+export function collectChoiceCardIds(
+  selectionContext: unknown,
+  ids = new Set<string>(),
+): Set<string> {
   if (typeof selectionContext === "string") {
     ids.add(selectionContext);
   } else if (Array.isArray(selectionContext)) {
@@ -517,12 +520,12 @@ export function filterLorcanaGForViewer(
     ...redact(rest),
     turnMetadata: {
       ...redact(turnMetadata),
-      ...(turnMetadata?.inkedThisTurn
-        ? { inkedThisTurn: nameless(turnMetadata.inkedThisTurn) }
-        : {}),
-      ...(turnMetadata?.cardsPutIntoInkwellThisTurn
-        ? { cardsPutIntoInkwellThisTurn: nameless(turnMetadata.cardsPutIntoInkwellThisTurn) }
-        : {}),
+      // Every list here holds card ids and is counted by some condition or limit.
+      ...Object.fromEntries(
+        Object.entries(turnMetadata ?? {})
+          .filter(([, cardIds]) => Array.isArray(cardIds))
+          .map(([list, cardIds]) => [list, nameless(cardIds as CardInstanceId[])]),
+      ),
       ...(turnMetadata?.cardsUnderThisTurn
         ? {
             cardsUnderThisTurn: Object.fromEntries(
@@ -1123,6 +1126,15 @@ export function projectLorcanaBoardView(
       const redactForViewer =
         roleCtx.role !== "judge" && !isViewerTheChooser(roleCtx, chooserId ?? entry.controllerId);
       const payload = sanitizeProjectedBagPayload(entry, state, roleCtx);
+      // Nobody has searched yet while the ability waits: its deck cards are shown by the
+      // prompt that follows (CR 7.2.2).
+      const offeredByEntry = new Set(
+        redactForViewer
+          ? []
+          : [...collectChoiceCardIds(selectionContext)].filter(
+              (id) => !isDeckZoneKey(state.ctx.zones.private.cardIndex[id]?.zoneKey),
+            ),
+      );
       return {
         id: entry.id,
         type: entry.kind,
@@ -1133,19 +1145,16 @@ export function projectLorcanaBoardView(
         payload:
           roleCtx.role === "judge"
             ? payload
-            : redactHiddenCardReferences(
-                payload,
+            : redactHiddenCardReferences(payload, state, roleCtx, offeredByEntry),
+        selectionContext:
+          roleCtx.role === "judge"
+            ? selectionContext
+            : (redactHiddenCardReferences(
+                selectionContext,
                 state,
                 roleCtx,
-                redactForViewer ? undefined : collectChoiceCardIds(selectionContext),
-              ),
-        selectionContext: redactForViewer
-          ? (redactHiddenCardReferences(
-              selectionContext,
-              state,
-              roleCtx,
-            ) as typeof selectionContext)
-          : selectionContext,
+                offeredByEntry,
+              ) as typeof selectionContext),
       };
     }),
     playerEffectSourceIds: projectPlayerEffectSourceIds(state),
