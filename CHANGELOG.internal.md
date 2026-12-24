@@ -17,8 +17,8 @@ _Full work log — every item, including internal/dev work. The curated public c
 ### 🐛 Fixed
 - Lorcana: a hidden inkwell card carries its name and stats after a judge projection
 - Lorcana: a move stays undoable after its automatic trigger draws a card (client connection path)
-- (pending) Lorcana: declining a later target prompt cancels a mandatory effect or drops the steps after it
-- (pending) Lorcana: malformed move input makes a validator throw instead of refusing the move
+- Lorcana: declining a later target prompt cancels a mandatory effect or drops the steps after it
+- Lorcana: malformed move input makes a validator throw instead of refusing the move
 - (pending) Lorcana: "remove up to N damage" accepts a fractional amount
 - (pending) Lorcana: the server move path accepts prevStateID and ignores it
 - (pending) Lorcana: cards discarded to pay for Shift fire no discard triggers
