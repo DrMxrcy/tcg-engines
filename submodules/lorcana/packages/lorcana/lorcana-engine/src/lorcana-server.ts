@@ -166,9 +166,8 @@ export class LorcanaServer extends LorcanaEngineBase {
         const input = command.input as LorcanaRuntimeMoveInputs[typeof moveId];
         return !this.shouldSkipImmediateAutoBagDrain(moveId, input);
       },
-      postProcessClientCommand: (runtime, playerId) => {
-        this.drainDeterministicBagEffectsInRuntime(runtime, playerId);
-      },
+      postProcessClientCommand: (runtime, playerId) =>
+        this.drainDeterministicBagEffectsInRuntime(runtime, playerId),
     };
 
     this.engine = new ServerEngine(serverEngineConfig);

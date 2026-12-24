@@ -72,13 +72,14 @@ export interface ServerEngineConfig {
   _skipInitialization?: boolean;
   /**
    * Optional hook called after a client command succeeds and before its
-   * authoritative state is recorded and broadcast.
+   * authoritative state is recorded and broadcast. Returns whether everything
+   * it did can be undone; the client command and the hook are undone as one move.
    */
   postProcessClientCommand?: (
     runtime: MatchRuntime,
     playerId: string,
     command: CommandEnvelope,
-  ) => void;
+  ) => boolean;
   /** Evaluated against the pre-command state. */
   shouldPostProcessClientCommand?: (playerId: string, command: CommandEnvelope) => boolean;
   /**
@@ -239,11 +240,12 @@ export class ServerEngine implements GameEngine {
       );
 
       if (result.success) {
-        if (shouldPostProcess) {
-          this.postProcessClientCommand?.(this.runtime, playerId, message.command);
-        }
+        const postProcessUndoable = shouldPostProcess
+          ? (this.postProcessClientCommand?.(this.runtime, playerId, message.command) ?? true)
+          : true;
+        const undoable = result.undoable && postProcessUndoable;
         const processedResult = this.withPacketAnimations(
-          result,
+          { ...result, undoable },
           previousState,
           message.command,
           playerId,
@@ -262,7 +264,7 @@ export class ServerEngine implements GameEngine {
           runtimeSnapshotBeforeMove,
           timestamp: commandTimestamp,
           transitionType: "move",
-          undoable: result.undoable,
+          undoable,
           actorRole: "player",
         });
 

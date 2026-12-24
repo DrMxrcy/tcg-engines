@@ -1308,15 +1308,20 @@ export abstract class LorcanaEngineBase {
     this.drainDeterministicBagEffectsInRuntime(sandboxRuntime, playerId);
   }
 
-  protected drainDeterministicBagEffectsInRuntime(runtime: MatchRuntime, playerId: string): void {
+  /** Returns whether every command it ran can be undone (true when it ran none). */
+  protected drainDeterministicBagEffectsInRuntime(
+    runtime: MatchRuntime,
+    playerId: string,
+  ): boolean {
     const maxAttempts = 25;
+    let undoable = true;
 
     for (let i = 0; i < maxAttempts; i++) {
       const state = runtime.getState() as LorcanaMatchState;
       const bagId = this.getAutoResolvableBagIdFromState(state, playerId);
 
       if (!bagId) {
-        return;
+        return undoable;
       }
 
       const currentStateID = runtime.getCurrentStateID();
@@ -1336,11 +1341,13 @@ export abstract class LorcanaEngineBase {
         logger.warning(`Sandbox auto-drain of bag effect '${bagId}' failed`, {
           error: result.error ?? "unknown",
         });
-        return;
+        return undoable;
       }
+      undoable &&= result.undoable;
     }
 
     logger.warning(`Auto-drain stopped after ${maxAttempts} attempts for player '${playerId}'`);
+    return undoable;
   }
 
   protected validateMoveForPlayer<K extends keyof LorcanaRuntimeMoveInputs & string>(
