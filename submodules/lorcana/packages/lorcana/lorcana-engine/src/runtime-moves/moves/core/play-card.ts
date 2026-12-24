@@ -855,10 +855,10 @@ function getControlledCharactersInPlay(
   ) as CardInstanceId[];
 }
 
-function getControlledShiftTargetsInPlay(
+export function getControlledShiftTargetsInPlay(
   playCards: readonly string[],
   shiftRules: ShiftRules | null,
-  getCardDefinition: (cardId: string) => LorcanaCard | undefined,
+  getCardDefinition: (cardId: string) => LorcanaCardDefinition | undefined,
 ): CardInstanceId[] {
   const targetCardType = shiftRules?.targetCardType ?? "character";
   return playCards.filter((cardId) => {

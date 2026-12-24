@@ -90,6 +90,8 @@ export type AutomatedActionCandidate =
       cardId: CardInstanceId;
       cost: PlayCardCostInput;
       choiceIndex?: number;
+      /** Ink drops spent on ink the player does not have. */
+      inkDrops?: number;
       resolveOptional?: boolean;
       targets?: AutomatedActionTargetId[];
     }
@@ -99,6 +101,7 @@ export type AutomatedActionCandidate =
       abilityIndex: number;
       choiceIndex?: number;
       costs?: AutomatedActionCostSelections;
+      inkDrops?: number;
       targets?: AutomatedActionTargetId[];
     }
   | {
@@ -115,6 +118,7 @@ export type AutomatedActionCandidate =
       family: "moveCharacterToLocation";
       characterId: CardInstanceId;
       locationId: CardInstanceId;
+      inkDrops?: number;
     };
 
 export type AutomatedActionDiagnostic =

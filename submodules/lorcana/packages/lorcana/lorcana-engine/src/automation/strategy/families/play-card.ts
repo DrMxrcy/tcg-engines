@@ -82,13 +82,26 @@ function isSimpleDevelopmentPlay(
   return getPlayCardComplexity(candidate) === 0;
 }
 
+/** The shifted card would enter exerted or drying: a ready base goes first. */
+function shiftsOntoUnreadyCard(
+  context: AutomatedActionPlanningContext,
+  candidate: PlayCardCandidate,
+): boolean {
+  if (typeof candidate.cost !== "object" || candidate.cost.cost !== "shift") {
+    return false;
+  }
+  const base = getProjectedCard(context, candidate.cost.shiftTarget);
+  return base?.exerted === true || base?.drying === true;
+}
+
 export const evaluatePlayCard: FamilyEvaluator<PlayCardCandidate> = (
   context,
   candidate,
   preferences,
 ): FamilyEvaluation => ({
   ranking: {
-    playCardComplexity: getPlayCardComplexity(candidate),
+    playCardComplexity:
+      getPlayCardComplexity(candidate) + (shiftsOntoUnreadyCard(context, candidate) ? 1 : 0),
     playCardNetCost: getPlayCardNetCost(context, candidate),
     printedLore: getPrintedLore(context, candidate.cardId),
     simpleDevelopmentPlay:

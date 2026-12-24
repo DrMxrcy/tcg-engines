@@ -21,7 +21,10 @@ import {
   isSongCard,
   resolveShiftTargetCandidates,
 } from "../runtime-moves/rules/play-card-rules";
-import { hasPutFiveCharactersOnDeckBottomShiftCost } from "../runtime-moves/moves/core/play-card";
+import {
+  getControlledShiftTargetsInPlay,
+  hasPutFiveCharactersOnDeckBottomShiftCost,
+} from "../runtime-moves/moves/core/play-card";
 import {
   getGrantedActivatedAbilities,
   findUnmetSelfPlayCondition,
@@ -1010,11 +1013,42 @@ function addValidatedCandidate(
 ): void {
   const validation = adapter.validateCandidate(actorId, candidate);
   if (!validation.valid) {
+    const paidWithDrops =
+      validation.code === "INSUFFICIENT_INK"
+        ? withInkDropPayment(adapter, actorId, candidate)
+        : undefined;
+    if (paidWithDrops) {
+      candidates.push(paidWithDrops);
+      return;
+    }
     pushValidationDiagnostic(diagnostics, candidate, validation);
     return;
   }
 
   candidates.push(candidate);
+}
+
+/** The same action, with the fewest ink drops that make up for the missing ink. */
+function withInkDropPayment(
+  adapter: AutomatedActionPlannerAdapter,
+  actorId: PlayerId,
+  candidate: AutomatedActionCandidate,
+): AutomatedActionCandidate | undefined {
+  if (
+    candidate.family !== "playCard" &&
+    candidate.family !== "activateAbility" &&
+    candidate.family !== "moveCharacterToLocation"
+  ) {
+    return undefined;
+  }
+  const heldDrops = adapter.board.players[actorId]?.inkDrops ?? 0;
+  for (let inkDrops = 1; inkDrops <= heldDrops; inkDrops += 1) {
+    const paid = { ...candidate, inkDrops };
+    if (adapter.validateCandidate(actorId, paid).valid) {
+      return paid;
+    }
+  }
+  return undefined;
 }
 
 function selectZoneCards(
@@ -2404,7 +2438,8 @@ function enumeratePlayCostModes(args: {
   const projectedPlayCost = getProjectedCard(adapter.board, cardId)?.playCost ?? cardDef.cost;
   const availableInk = getAvailableInkForPlayer(adapter.board, actorId);
   const costModes: PlayCardCostInput[] = [];
-  if (projectedPlayCost <= availableInk + standardCostReductionTolerance) {
+  const heldInkDrops = adapter.board.players[actorId]?.inkDrops ?? 0;
+  if (projectedPlayCost <= availableInk + heldInkDrops + standardCostReductionTolerance) {
     costModes.push("standard");
   }
   if (projectedPlayCost === 0) {
@@ -2416,6 +2451,21 @@ function enumeratePlayCostModes(args: {
     return isReadyAndNotDrying(meta);
   });
 
+  // Exerted and drying characters, and items, can be shifted onto as well.
+  const getShiftCandidates = (rules: ReturnType<typeof getShiftRules>): CardInstanceId[] =>
+    stableSortIds(
+      adapter.board,
+      resolveShiftTargetCandidates(
+        rules,
+        getControlledShiftTargetsInPlay(
+          getPlayerZoneCardIds(adapter.board, actorId, "play"),
+          rules,
+          (candidateId) => adapter.getDefinitionByInstanceId(candidateId as CardInstanceId),
+        ),
+        (candidateId) => adapter.getDefinitionByInstanceId(candidateId),
+      ),
+    );
+
   const shiftRules = getShiftRules(cardDef);
   if (shiftRules?.unsupportedReason) {
     diagnostics.push({
@@ -2425,11 +2475,6 @@ function enumeratePlayCostModes(args: {
       sourceCardId: cardId,
     });
   } else if (shiftRules) {
-    const shiftCandidates = resolveShiftTargetCandidates(
-      shiftRules,
-      readyCharacters,
-      (candidateId) => adapter.getDefinitionByInstanceId(candidateId),
-    );
     // Evil Incarnate may pay with 5 characters from the discard instead of ink.
     // The cheapest go: the bot gives up as little as it can.
     const deckBottomTargets = hasPutFiveCharactersOnDeckBottomShiftCost(cardDef as LorcanaCard)
@@ -2444,7 +2489,7 @@ function enumeratePlayCostModes(args: {
           .slice(0, 5)
           .map(({ id }) => id)
       : [];
-    for (const shiftTarget of stableSortIds(adapter.board, shiftCandidates)) {
+    for (const shiftTarget of getShiftCandidates(shiftRules)) {
       costModes.push({ cost: "shift", shiftTarget });
       if (deckBottomTargets.length === 5) {
         costModes.push({ cost: "shift", shiftTarget, deckBottomTargets });
@@ -2468,12 +2513,7 @@ function enumeratePlayCostModes(args: {
       ? null
       : getShiftRules(withGrantedShift(cardDef, grantedShiftInk));
   if (grantedShiftRules) {
-    const grantedShiftCandidates = resolveShiftTargetCandidates(
-      grantedShiftRules,
-      readyCharacters,
-      (candidateId) => adapter.getDefinitionByInstanceId(candidateId),
-    );
-    for (const shiftTarget of stableSortIds(adapter.board, grantedShiftCandidates)) {
+    for (const shiftTarget of getShiftCandidates(grantedShiftRules)) {
       costModes.push({ cost: "shift", shiftTarget, grantedShift: true });
     }
   }
