@@ -114,4 +114,27 @@ describe("Graveyard of Christmas Future - Lonely Resting Place", () => {
       "play",
     );
   });
+
+  // "All cards" can be none: a player may also discard a hand of 0 cards (CR glossary, "discard").
+  it("may be banished with no card under it", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      { play: [graveyardOfChristmasFutureLonelyRestingPlace], deck: 3 },
+      { deck: 3 },
+    );
+
+    expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerTwo().passTurn()).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().getCardZone(graveyardOfChristmasFutureLonelyRestingPlace)).toBe(
+      "play",
+    );
+    expect(
+      testEngine.asPlayerOne().resolvePendingByCard(graveyardOfChristmasFutureLonelyRestingPlace, {
+        resolveOptional: true,
+      }),
+    ).toBeSuccessfulCommand();
+
+    expect(testEngine.asPlayerOne().getCardZone(graveyardOfChristmasFutureLonelyRestingPlace)).toBe(
+      "discard",
+    );
+  });
 });
