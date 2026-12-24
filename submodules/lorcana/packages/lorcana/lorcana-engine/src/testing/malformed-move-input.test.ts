@@ -83,7 +83,7 @@ describe("malformed move input", () => {
     try {
       expect(send(game, "quest", {})).toMatchObject({
         success: false,
-        errorCode: "VALIDATION_ERROR",
+        errorCode: "EXECUTION_ERROR",
       });
     } finally {
       quest.validate = validate;

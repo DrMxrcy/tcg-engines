@@ -57,10 +57,11 @@ export function validateCommand(
       move: command.move,
       error: error instanceof Error ? (error.stack ?? error.message) : String(error),
     });
+    // The code hosts already treat as an engine fault, so they log it and hide the text.
     return {
       valid: false,
-      reason: `Move '${command.move}' could not be validated`,
-      code: "VALIDATION_ERROR",
+      reason: error instanceof Error ? error.message : `Move '${command.move}' failed`,
+      code: "EXECUTION_ERROR",
     };
   }
 }
