@@ -1,0 +1,21 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/facedown-ink-visibility.test.ts
+  s_e4c6f0cd410830::t_f96a2f5bfc4aaa 102-108,110-115
+  s_e4c6f0cd410830::t_36ef64a16f8e39 99
+  s_e4c6f0cd410830::t_4a290af8197bff 97-98,100-101,109,116-141
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "469480faf2e96b8b8d797f1481a027827b6eb241",
+  "prompts": {},
+  "sessions": {
+    "s_e4c6f0cd410830": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "38c89785-ec19-4d28-bb06-241dd59a7b1c",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
