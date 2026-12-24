@@ -86,6 +86,9 @@
   "lorcana.outcome.cardsPutOnBottom": "Hat {cardIds} unter ihr Deck gelegt.",
   "lorcana.move.playCard.shift": "Spielte {cardId} durch Verwandlung auf {shiftTargetId}.",
   "lorcana.move.playCard.sing": "Spielte {cardId} durch Singen mit {singerIds}.",
+  "lorcana.outcome.privateCardsPutOnBottom": "Hat {amount} Karte(n) unter ihr Deck gelegt.",
+  "lorcana.outcome.privateCardReturnedToHand": "Eine Karte wurde auf die Hand zurueckgelegt.",
+  "lorcana.effect.resolve.privateCardsChosen": "Waehlte {amount} Karte(n) fuer {sourceCardId}.",
   "lorcana.outcome.privateCardInked": "Eine verdeckte Karte wurde in {playerId}s Tintenfass gelegt.",
   "lorcana.outcome.privateCardInkedExerted": "Eine verdeckte Karte wurde erschoepft in {playerId}s Tintenfass gelegt.",
   "lorcana.outcome.cardInked": "{cardId} wurde ins Tintenfass gelegt.",
@@ -94,6 +97,7 @@
   "lorcana.private.setup.mulligan.detail": "Mulliganed {mulliganed}. Zog {drawn}.",
   "lorcana.private.effect.lookAtInkwell.detail": "Sah {cardIds}.",
   "lorcana.private.effect.resolve.scrySelection.detail": "Beendete das Sortieren der Karten fuer {sourceCardId}: {selection}.",
+  "lorcana.private.effect.resolve.cardsChosen.detail": "Waehlte {cardIds} fuer {sourceCardId}.",
   "lorcana.outcome.revealedCardToHand": "{revealedCardId} aufgedeckt und auf die Hand von {targetPlayerId} genommen.",
   "lorcana.effect.resolve.optionalSelection.freePlay.named": "Loeste {abilityName} von {sourceCardId} auf und spielte {targets} kostenlos."
 }

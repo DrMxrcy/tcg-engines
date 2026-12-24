@@ -68,7 +68,11 @@ export function resolveReadyEffect(
         emitTriggeredLorcanaEvent(
           ctx,
           "cardReadied",
-          { cardId: targetId },
+          {
+            cardId: targetId,
+            // An inkwell card is facedown: the log counts it instead of naming it.
+            zone: ctx.framework.zones.getCardZone(targetId)?.split(":")[0],
+          },
           { event: "ready", playerId, subjectCardId: targetId },
         );
       }

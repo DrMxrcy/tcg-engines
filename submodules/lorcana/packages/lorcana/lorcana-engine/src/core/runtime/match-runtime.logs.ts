@@ -13,10 +13,13 @@ import { MoveOutcomeAccumulator } from "../../runtime-game/move-outcome-accumula
 import { buildMoveLog, buildSystemMoveLog } from "../../runtime-game/move-log-factory";
 import type { CardsDrawnPayload, CardReadiedPayload } from "../../types/domain-events";
 import type { LorcanaLogMessage } from "../../types/log-messages";
+import { createMoveVisibility, withholdHiddenCards } from "../../runtime-game/public-log-privacy";
 
 export interface ProjectGameLogInput {
   publishedGameEvents: PublishedGameEvent[];
   state: MatchState;
+  /** The state the move was made in: what every player could already identify. */
+  previousState?: MatchState;
   moveLogEntries?: readonly ProjectedLogEntry[];
 }
 
@@ -34,7 +37,7 @@ export interface ProjectGameLogOutput {
 }
 
 export function projectGameLog(input: ProjectGameLogInput): ProjectGameLogOutput {
-  const { publishedGameEvents, state, moveLogEntries = [] } = input;
+  const { publishedGameEvents, state, previousState, moveLogEntries = [] } = input;
 
   const moveLogs: MoveLog[] = [];
   const accumulator = new MoveOutcomeAccumulator();
@@ -180,8 +183,10 @@ export function projectGameLog(input: ProjectGameLogInput): ProjectGameLogOutput
     mandatoryDraws = [...byPlayer.entries()].map(([playerId, cardIds]) => ({ playerId, cardIds }));
   }
 
+  const visibility = createMoveVisibility({ previousState, state, events: publishedGameEvents });
+
   return {
-    moveLogs,
+    moveLogs: moveLogs.map((log) => withholdHiddenCards(log, visibility)),
     ...(mandatoryDraws ? { mandatoryDraws } : {}),
     ...(pendingStartOfTurnReadiedCards.length > 0
       ? { startOfTurnReadiedCards: pendingStartOfTurnReadiedCards }

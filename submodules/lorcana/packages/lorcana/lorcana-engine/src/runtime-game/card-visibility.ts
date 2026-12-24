@@ -1,0 +1,79 @@
+/**
+ * Who can identify a card: the one rule the projected board, the filtered game
+ * state and the public move logs share.
+ */
+
+import type { ViewRoleContext } from "#core";
+import { revealWindowCoversCard } from "../core/runtime/reveal-window-coverage";
+import { isCoconutZoneKey, isCollectionZoneKey } from "../runtime-moves/state/coconut-source";
+import type { LorcanaMatchState } from "../types";
+
+/** Whether an open reveal window shows this viewer the card. */
+export function isCardVisibleViaReveal(
+  state: LorcanaMatchState,
+  cardId: string,
+  roleCtx: ViewRoleContext,
+): boolean {
+  if (roleCtx.role === "judge") {
+    return true;
+  }
+
+  return state.ctx.zones.reveals.active.some((reveal) => {
+    // A card revealed in a hand or face-down inkwell stops being covered once it
+    // leaves that zone (revealWindowCoversCard), so it is not identifiable in a
+    // new hidden zone even while the window is open.
+    if (!revealWindowCoversCard(reveal, cardId, state.ctx.zones.private.cardIndex)) {
+      return false;
+    }
+
+    if (reveal.visibleTo === "all") {
+      return true;
+    }
+
+    return (
+      roleCtx.role === "player" && !!roleCtx.playerID && reveal.visibleTo.includes(roleCtx.playerID)
+    );
+  });
+}
+
+/** Zones whose cards every viewer can identify. */
+export function isPublicProjectionZone(zoneKey: string | undefined): boolean {
+  return (
+    zoneKey === "play" ||
+    zoneKey?.startsWith("play:") === true ||
+    zoneKey === "discard" ||
+    zoneKey?.startsWith("discard:") === true ||
+    isCoconutZoneKey(zoneKey) ||
+    isCollectionZoneKey(zoneKey)
+  );
+}
+
+/** Whether this viewer can identify the card in this state. */
+export function isCardVisibleToRole(
+  state: LorcanaMatchState,
+  cardId: string,
+  roleCtx: ViewRoleContext,
+): boolean {
+  if (roleCtx.role === "judge") {
+    return true;
+  }
+
+  const indexEntry = state.ctx.zones.private.cardIndex[cardId];
+  if (!indexEntry) {
+    return false;
+  }
+
+  if (state.ctx.zones.private.cardMeta[cardId]?.publicFaceState === "faceUp") {
+    return true;
+  }
+
+  if (isPublicProjectionZone(indexEntry.zoneKey)) {
+    return true;
+  }
+
+  if (roleCtx.role === "player" && roleCtx.playerID === indexEntry.ownerID) {
+    return true;
+  }
+
+  return isCardVisibleViaReveal(state, cardId, roleCtx);
+}

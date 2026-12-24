@@ -86,6 +86,9 @@
   "lorcana.outcome.cardsPutOnBottom": "Colocou {cardIds} no fundo do deck.",
   "lorcana.move.playCard.shift": "Jogou {cardId} mudando sobre {shiftTargetId}.",
   "lorcana.move.playCard.sing": "Jogou {cardId} cantando com {singerIds}.",
+  "lorcana.outcome.privateCardsPutOnBottom": "Colocou {amount} carta(s) no fundo do deck.",
+  "lorcana.outcome.privateCardReturnedToHand": "Uma carta voltou para a mao.",
+  "lorcana.effect.resolve.privateCardsChosen": "Escolheu {amount} carta(s) para {sourceCardId}.",
   "lorcana.outcome.privateCardInked": "Uma carta virada para baixo foi colocada no tinteiro de {playerId}.",
   "lorcana.outcome.privateCardInkedExerted": "Uma carta virada para baixo foi colocada virada no tinteiro de {playerId}.",
   "lorcana.outcome.cardInked": "{cardId} foi colocado no tinteiro.",
@@ -94,6 +97,7 @@
   "lorcana.private.setup.mulligan.detail": "Mulliganed {mulliganed}. Comprou {drawn}.",
   "lorcana.private.effect.lookAtInkwell.detail": "Viu {cardIds}.",
   "lorcana.private.effect.resolve.scrySelection.detail": "Terminou de ordenar as cartas de {sourceCardId}: {selection}.",
+  "lorcana.private.effect.resolve.cardsChosen.detail": "Escolheu {cardIds} para {sourceCardId}.",
   "lorcana.outcome.revealedCardToHand": "{revealedCardId} revelado e colocado na mão de {targetPlayerId}.",
   "lorcana.effect.resolve.optionalSelection.freePlay.named": "Resolveu {abilityName} de {sourceCardId}, jogando {targets} de graça."
 }

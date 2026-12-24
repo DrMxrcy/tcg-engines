@@ -422,6 +422,25 @@ export interface CardsPutOnBottomLogValues {
   cardIds: CardInstanceId[];
 }
 
+/** Cards put on the bottom of a deck that not every player may identify. */
+export interface PrivateCardsPutOnBottomLogValues {
+  playerId: PlayerId;
+  amount: number;
+}
+
+/** Chosen cards that not every player may identify: the public count. */
+export interface PrivateCardsChosenLogValues {
+  playerId: PlayerId;
+  sourceCardId: CardInstanceId;
+  amount: number;
+}
+
+export interface PrivateCardsChosenDetailLogValues {
+  playerId: PlayerId;
+  sourceCardId: CardInstanceId;
+  cardIds: CardInstanceId[];
+}
+
 export interface PlayCardShiftLogValues {
   playerId: PlayerId;
   cardId: CardInstanceId;
@@ -552,6 +571,9 @@ export interface LorcanaLogMessageMap {
   "lorcana.outcome.cardsPutOnBottom": CardsPutOnBottomLogValues;
   "lorcana.move.playCard.shift": PlayCardShiftLogValues;
   "lorcana.move.playCard.sing": PlayCardSingLogValues;
+  "lorcana.outcome.privateCardsPutOnBottom": PrivateCardsPutOnBottomLogValues;
+  "lorcana.outcome.privateCardReturnedToHand": { playerId: PlayerId };
+  "lorcana.effect.resolve.privateCardsChosen": PrivateCardsChosenLogValues;
   "lorcana.outcome.privateCardInked": { playerId: PlayerId };
   "lorcana.outcome.privateCardInkedExerted": { playerId: PlayerId };
   "lorcana.outcome.cardInked": OutcomeCardInkedLogValues;
@@ -560,6 +582,7 @@ export interface LorcanaLogMessageMap {
   "lorcana.private.setup.mulligan.detail": PrivateMulliganDetailLogValues;
   "lorcana.private.effect.lookAtInkwell.detail": PrivateLookAtInkwellDetailLogValues;
   "lorcana.private.effect.resolve.scrySelection.detail": PrivateScrySelectionDetailLogValues;
+  "lorcana.private.effect.resolve.cardsChosen.detail": PrivateCardsChosenDetailLogValues;
 }
 
 export type LorcanaLogMessageKey = keyof LorcanaLogMessageMap & string;
@@ -740,6 +763,9 @@ export const LORCANA_LOG_TRANSLATION_KEYS = {
   "lorcana.outcome.cardsPutOnBottom": "lorcana.outcome.cardsPutOnBottom",
   "lorcana.move.playCard.shift": "lorcana.move.playCard.shift",
   "lorcana.move.playCard.sing": "lorcana.move.playCard.sing",
+  "lorcana.outcome.privateCardsPutOnBottom": "lorcana.outcome.privateCardsPutOnBottom",
+  "lorcana.outcome.privateCardReturnedToHand": "lorcana.outcome.privateCardReturnedToHand",
+  "lorcana.effect.resolve.privateCardsChosen": "lorcana.effect.resolve.privateCardsChosen",
   "lorcana.outcome.privateCardInked": "lorcana.outcome.privateCardInked",
   "lorcana.outcome.privateCardInkedExerted": "lorcana.outcome.privateCardInkedExerted",
   "lorcana.outcome.cardInked": "lorcana.outcome.cardInked",
@@ -749,6 +775,8 @@ export const LORCANA_LOG_TRANSLATION_KEYS = {
   "lorcana.private.effect.lookAtInkwell.detail": "lorcana.private.effect.lookAtInkwell.detail",
   "lorcana.private.effect.resolve.scrySelection.detail":
     "lorcana.private.effect.resolve.scrySelection.detail",
+  "lorcana.private.effect.resolve.cardsChosen.detail":
+    "lorcana.private.effect.resolve.cardsChosen.detail",
 } as const satisfies Record<LorcanaLogMessageKey, LorcanaParaglideMessageKey>;
 
 export const LORCANA_LOG_TRANSLATION_VALUE_KEYS = {
@@ -852,6 +880,9 @@ export const LORCANA_LOG_TRANSLATION_VALUE_KEYS = {
   "lorcana.outcome.cardsPutOnBottom": ["cardIds"],
   "lorcana.move.playCard.shift": ["cardId", "shiftTargetId"],
   "lorcana.move.playCard.sing": ["cardId", "singerIds"],
+  "lorcana.outcome.privateCardsPutOnBottom": ["amount"],
+  "lorcana.outcome.privateCardReturnedToHand": [],
+  "lorcana.effect.resolve.privateCardsChosen": ["sourceCardId", "amount"],
   "lorcana.outcome.privateCardInked": ["playerId"],
   "lorcana.outcome.privateCardInkedExerted": ["playerId"],
   "lorcana.outcome.cardInked": ["cardId"],
@@ -860,6 +891,7 @@ export const LORCANA_LOG_TRANSLATION_VALUE_KEYS = {
   "lorcana.private.setup.mulligan.detail": ["mulliganed", "drawn"],
   "lorcana.private.effect.lookAtInkwell.detail": ["cardIds"],
   "lorcana.private.effect.resolve.scrySelection.detail": ["sourceCardId", "selection"],
+  "lorcana.private.effect.resolve.cardsChosen.detail": ["sourceCardId", "cardIds"],
 } as const satisfies {
   [K in LorcanaLogMessageKey]: readonly (keyof LorcanaLogMessageMap[K] & string)[];
 };

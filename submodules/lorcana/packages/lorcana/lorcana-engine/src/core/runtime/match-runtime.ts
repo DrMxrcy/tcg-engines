@@ -241,6 +241,7 @@ export class MatchRuntime {
     }
 
     const pendingGameEvents: GameEvent[] = [];
+    const previousState = this.state;
 
     const execResult = executeCommand(command, playerId, prevStateID, timestamp, {
       actorRole,
@@ -270,6 +271,7 @@ export class MatchRuntime {
     const projectedLogResult = projectGameLog({
       publishedGameEvents,
       state: execResult.newState,
+      previousState,
       moveLogEntries,
     });
 

@@ -86,6 +86,9 @@
   "lorcana.outcome.cardsPutOnBottom": "Puso {cardIds} en el fondo de su(s) mazo(s).",
   "lorcana.move.playCard.shift": "Jugó {cardId} mediante Cambio sobre {shiftTargetId}.",
   "lorcana.move.playCard.sing": "Jugó {cardId} cantando con {singerIds}.",
+  "lorcana.outcome.privateCardsPutOnBottom": "Puso {amount} carta(s) en el fondo de su(s) mazo(s).",
+  "lorcana.outcome.privateCardReturnedToHand": "Una carta volvió a la mano.",
+  "lorcana.effect.resolve.privateCardsChosen": "Eligió {amount} carta(s) para {sourceCardId}.",
   "lorcana.outcome.privateCardInked": "Una carta boca abajo fue puesta en el tintero de {playerId}.",
   "lorcana.outcome.privateCardInkedExerted": "Una carta boca abajo fue puesta agotada en el tintero de {playerId}.",
   "lorcana.outcome.cardInked": "{cardId} fue puesta en el tintero.",
@@ -94,6 +97,7 @@
   "lorcana.private.setup.mulligan.detail": "Cambió {mulliganed}. Robó {drawn}.",
   "lorcana.private.effect.lookAtInkwell.detail": "Vio {cardIds}.",
   "lorcana.private.effect.resolve.scrySelection.detail": "Terminó de ordenar las cartas de {sourceCardId}: {selection}.",
+  "lorcana.private.effect.resolve.cardsChosen.detail": "Eligió {cardIds} para {sourceCardId}.",
   "lorcana.outcome.revealedCardToHand": "{revealedCardId} revelada y puesta en la mano de {targetPlayerId}.",
   "lorcana.effect.resolve.optionalSelection.freePlay.named": "Resolvió {abilityName} de {sourceCardId}, jugando {targets} gratis."
 }
