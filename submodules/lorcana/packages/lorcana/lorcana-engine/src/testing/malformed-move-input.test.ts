@@ -70,6 +70,17 @@ describe("malformed move input", () => {
     expect(game.asServer().getLore(PLAYER_ONE)).toBe(1);
   });
 
+  it("a move without a payload is refused on the server, not thrown", () => {
+    const game = LorcanaMultiplayerTestEngine.createWithFixture({ deck: 2 }, { deck: 2 });
+    for (const move of ["playCard", "activateAbility", "resolveEffect", "resolveBag", "quest"]) {
+      for (const payload of [null, undefined]) {
+        expect(
+          game.asServer().dispatch(move as never, PLAYER_ONE as never, payload as never).success,
+        ).toBe(false);
+      }
+    }
+  });
+
   it("missing arguments and a validator that throws refuse the move", () => {
     const game = LorcanaMultiplayerTestEngine.createWithFixture({ deck: 2 }, { deck: 2 });
     expect(send(game, "quest", undefined).success).toBe(false);

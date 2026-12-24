@@ -980,20 +980,20 @@ export abstract class LorcanaEngineBase {
   ): boolean {
     if (moveId === "playCard") {
       return (
-        (input as LorcanaRuntimeMoveInputs["playCard"]).args.preventAutoResolveTriggeredEffects ===
-        true
+        (input as LorcanaRuntimeMoveInputs["playCard"])?.args
+          ?.preventAutoResolveTriggeredEffects === true
       );
     }
 
     if (moveId === "activateAbility") {
       return (
-        (input as LorcanaRuntimeMoveInputs["activateAbility"]).args
-          .preventAutoResolveTriggeredEffects === true
+        (input as LorcanaRuntimeMoveInputs["activateAbility"])?.args
+          ?.preventAutoResolveTriggeredEffects === true
       );
     }
 
     if (moveId === "resolveEffect") {
-      const effectId = (input as LorcanaRuntimeMoveInputs["resolveEffect"]).args.effectId;
+      const effectId = (input as LorcanaRuntimeMoveInputs["resolveEffect"])?.args?.effectId;
       const pendingEffect = (this.getState().G.pendingEffects ?? []).find(
         (effect) => effect.id === effectId,
       );
