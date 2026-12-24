@@ -4249,8 +4249,10 @@ export function getLegalChoiceOptionIndices(
 ): number[] {
   const options = effect.options ?? effect.choices ?? [];
   return options.flatMap((option, index) => {
-    // A mode whose "if" is false is legal and does nothing (CR 6.1.2).
+    // A mode whose "if" is false is legal and does nothing (CR 6.1.2). Naming a target for
+    // it stays an illegal answer.
     const hasNoEffect =
+      !normalizeSelectedTargets(resolutionInput.targets)?.length &&
       isConditionalEffect(option) &&
       !(option.else ?? option.ifFalse) &&
       !evaluateActionCondition(option.condition, ctx, cardPlayed, resolutionInput);
