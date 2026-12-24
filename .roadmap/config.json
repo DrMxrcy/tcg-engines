@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "1.0.0",
-  "nextId": 329,
+  "nextId": 331,
   "items": [
     {
       "id": 1,
@@ -2358,7 +2358,8 @@
       "title": "Lorcana: 28 skipped card and engine tests and 123 assertions that never run",
       "type": "bug",
       "version": "0.8.4",
-      "file": "plans/264-lorcana-28-skipped-card-and-engine-tests-and-123-assertions-that-never-run.md"
+      "file": "plans/264-lorcana-28-skipped-card-and-engine-tests-and-123-assertions-that-never-run.md",
+      "audience": "internal"
     },
     {
       "id": 265,
@@ -2366,7 +2367,8 @@
       "title": "Lorcana: checks that cannot fail or never run (i18n, custom events, frozen lockfile)",
       "type": "bug",
       "version": "0.8.4",
-      "file": "plans/265-lorcana-checks-that-cannot-fail-or-never-run-i18n-custom-events-frozen-lockfile.md"
+      "file": "plans/265-lorcana-checks-that-cannot-fail-or-never-run-i18n-custom-events-frozen-lockfile.md",
+      "audience": "internal"
     },
     {
       "id": 266,
@@ -2878,6 +2880,22 @@
       "version": "0.8.5",
       "file": "plans/328-lorcana-11-simulator-tests-fail-and-nobody-runs-the-simulator-suite-animation-packets-lady-mulan-the-mob-song.md",
       "audience": "internal"
+    },
+    {
+      "id": 329,
+      "slug": "lorcana-your-own-view-shows-the-id-of-your-facedown-boost-card-loses-which-offered-card-is-under-which-character-and",
+      "title": "Lorcana: your own view shows the id of your facedown Boost card, loses which offered card is under which character, and forgets that you already inked",
+      "type": "bug",
+      "version": "0.8.4",
+      "file": "plans/329-lorcana-your-own-view-shows-the-id-of-your-facedown-boost-card-loses-which-offered-card-is-under-which-character-and.md"
+    },
+    {
+      "id": 330,
+      "slug": "lorcana-the-owner-s-board-keeps-the-id-of-ink-they-never-saw-and-lasting-effects-keep-the-id-of-a-card-that-went-back",
+      "title": "Lorcana: the owner's board keeps the id of ink they never saw, and lasting effects keep the id of a card that went back to a hidden hand",
+      "type": "bug",
+      "version": "0.8.5",
+      "file": "plans/330-lorcana-the-owner-s-board-keeps-the-id-of-ink-they-never-saw-and-lasting-effects-keep-the-id-of-a-card-that-went-back.md"
     }
   ],
   "settings": {
@@ -2885,7 +2903,7 @@
     "gitTagOnRelease": false,
     "requireAcceptance": true
   },
-  "last_seen_sha": "990a8aaa7e3c61c5b32383dd97eae5f04272ada4",
+  "last_seen_sha": "1cd1caa1467433c5d4b4c0bbf3927ff73fa0aa6a",
   "versionDates": {
     "0.1.1": "2026-12-12",
     "0.1.0": "2026-12-12",
@@ -2912,6 +2930,7 @@
     "0.8.0": "Fairer card plays and steadier games for three and four players.\n\n- When a player leaves a three or four player game, cards that were waiting for their answer no longer hold up everyone else.\n- Prince John, Lady Tremaine, Woody and Buzz only accept cards they can really play, so you never lose an ability to the wrong pick.\n- \"Takes no damage from the challenge\" now lasts for that one challenge only.\n- Retro Evolution Device needs a character to banish before you can use it.\n- The computer opponent saves its free-play cards until it has something to play with them.\n\nThanks for playing!",
     "0.8.1": "A small fix for three and four player games: if a player agrees to discard a card for Flynn Rider and leaves before doing it, Flynn's player now gains the 2 lore.\n\nThanks for playing!",
     "0.8.2": "A fairness and accuracy update for Lorcana games:\n\n- Once a hidden card has been shown, that move can't be undone.\n- Cards that care about names now recognize characters with two names, such as Woody & Buzz Lightyear.\n- When an opponent stops you from playing a type of card, \"play for free\" abilities respect that and only offer cards you can play.\n- Costs that ask for several cards now need different cards, and a card can't pay for itself.\n- Isabela Madrigal - Golden Child gives the right amount of lore, and putting a card from your discard into your inkwell now counts as it leaving your discard.\n\nThanks for playing!",
-    "0.8.3": "A rules and fairness update for Lorcana games:\n\n- Maleficent - Formidable Queen now returns one card for each of your Maleficents.\n- \"Can't ready at the start of their next turn\" works on your own characters too, and Sir Pellinore no longer supports himself.\n- Cards that watch your discard notice more: cards discarded to pay for Shift, and cards taken out in other ways.\n- Merlin's Wand and Winnie the Pooh - Hunny Wizard now do what the card says in every case.\n- A move can't be undone once it has drawn you a card, and the game clock counts overtime only once.\n\nThanks for playing!"
+    "0.8.3": "A rules and fairness update for Lorcana games:\n\n- Maleficent - Formidable Queen now returns one card for each of your Maleficents.\n- \"Can't ready at the start of their next turn\" works on your own characters too, and Sir Pellinore no longer supports himself.\n- Cards that watch your discard notice more: cards discarded to pay for Shift, and cards taken out in other ways.\n- Merlin's Wand and Winnie the Pooh - Hunny Wizard now do what the card says in every case.\n- A move can't be undone once it has drawn you a card, and the game clock counts overtime only once.\n\nThanks for playing!",
+    "0.8.4": "A fairness and card accuracy update for Lorcana games:\n\n- Hidden cards stay hidden: cards under a Boost character, cards chosen from a hidden hand, and cards you look at in private are no longer given away in the log or on the board.\n- Around 70 cards now follow their printed text more closely, including Minnie Mouse - Dazzling Dancer, Belle - Mechanic Extraordinaire and Sudden Scare.\n- \"Choose one\" cards no longer let you pick a mode that can't do anything while the other one can.\n- \"You may do this to get that\" now pays out only when you really did it, for example with Sugar Rush Speedway - Finish Line.\n- One undo takes back your move and what it set off.\n\nThanks for playing!"
   }
 }

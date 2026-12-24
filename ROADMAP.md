@@ -41,7 +41,7 @@
 
 ### [x] v0.8.3 — 100% · 28 items · shipped 2026-12-24 ([history](CHANGELOG.internal.md))
 
-### [x] v0.8.4 — 100% · 31 items · shipped 2026-12-24 ([history](CHANGELOG.internal.md))
+### [x] v0.8.4 — 100% · 32 items · shipped 2026-12-24 ([history](CHANGELOG.internal.md))
 
 ### [ ] v0.8.5 — 0%
 - [ ] **#288 Lorcana: a "you may" look at the deck accepts an answer sent before the cards are shown (Priscilla - Efficient Clerk, Cinderella - Unintentional Icon)** `bug` — 0% ([plan](.roadmap/plans/288-lorcana-a-you-may-look-at-the-deck-accepts-an-answer-sent-before-the-cards-are-shown-priscilla-efficient-clerk.md))
@@ -77,6 +77,7 @@
 - [ ] **#318 Lorcana: the state prepared for logging still holds every hand and deck** `bug` — 0% ([plan](.roadmap/plans/318-lorcana-the-state-prepared-for-logging-still-holds-every-hand-and-deck.md))
 - [ ] **#319 Lorcana: replay the review cases on the v0.8.4 fixes and replace the tests that check nothing** `chore` — 0% ([plan](.roadmap/plans/319-lorcana-replay-the-review-cases-on-the-v0-8-4-fixes-and-replace-the-tests-that-check-nothing.md))
 - [ ] **#328 Lorcana: 11 simulator tests fail and nobody runs the simulator suite (animation packets, Lady, Mulan, The Mob Song)** `bug` — 0% ([plan](.roadmap/plans/328-lorcana-11-simulator-tests-fail-and-nobody-runs-the-simulator-suite-animation-packets-lady-mulan-the-mob-song.md))
+- [ ] **#330 Lorcana: the owner's board keeps the id of ink they never saw, and lasting effects keep the id of a card that went back to a hidden hand** `bug` — 0% ([plan](.roadmap/plans/330-lorcana-the-owner-s-board-keeps-the-id-of-ink-they-never-saw-and-lasting-effects-keep-the-id-of-a-card-that-went-back.md))
 
 ### [ ] v0.8.6 — 0%
 - [ ] **#320 Shared: a crafted replay file can use up all memory on import** `bug` — 0% ([plan](.roadmap/plans/320-shared-a-crafted-replay-file-can-use-up-all-memory-on-import.md))
