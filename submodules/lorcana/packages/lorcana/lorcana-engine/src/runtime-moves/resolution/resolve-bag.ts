@@ -11,7 +11,6 @@ import { continuePendingChallengeResolution } from "../moves/core/challenge";
 import { continuePendingTurnTransition } from "../moves/turn/pass-turn";
 import { isScryEffect, validateScrySelection } from "./action-effects/scry-effect";
 import { resolveActionEffect } from "./action-effects/composed-effect-resolver";
-import { isValidActionResolutionAmount } from "./action-effects/resolution-amount";
 import {
   getTargetedPlayCardEffect,
   validatePlayCardEffectSelection,
@@ -672,10 +671,11 @@ export const resolveBag: LorcanaMoveDefinition<"resolveBag"> = {
         errorCode: "INVALID_RESOLVE_BAG_CHOICE_INDEX",
       };
     }
-    if (params?.amount !== undefined && !isValidActionResolutionAmount(params.amount)) {
+    // A whole number outside the printed range is capped when the effect resolves.
+    if (typeof params?.amount === "number" && !Number.isInteger(params.amount)) {
       return {
         valid: false,
-        error: "resolveBag amount must be a valid Amount value",
+        error: "resolveBag amount must be a whole number",
         errorCode: "INVALID_RESOLVE_BAG_AMOUNT",
       };
     }
