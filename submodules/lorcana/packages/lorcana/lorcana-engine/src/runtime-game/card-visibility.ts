@@ -49,6 +49,10 @@ export function isPublicProjectionZone(zoneKey: string | undefined): boolean {
   );
 }
 
+function isDeckZoneKey(zoneKey: string | undefined): boolean {
+  return zoneKey === "deck" || zoneKey?.startsWith("deck:") === true;
+}
+
 /** Where action cards being played, and cards under another card, are kept. */
 export function isLimboZoneKey(zoneKey: string | undefined): boolean {
   return zoneKey === "limbo" || zoneKey?.startsWith("limbo:") === true;
@@ -83,7 +87,12 @@ export function isCardVisibleToRole(
     return true;
   }
 
-  if (roleCtx.role === "player" && roleCtx.playerID === indexEntry.ownerID) {
+  // Nobody can look at a deck, not even its owner (CR 7.2.2): only a reveal shows its cards.
+  if (
+    roleCtx.role === "player" &&
+    roleCtx.playerID === indexEntry.ownerID &&
+    !isDeckZoneKey(indexEntry.zoneKey)
+  ) {
     return true;
   }
 
