@@ -19,16 +19,16 @@ _Full work log — every item, including internal/dev work. The curated public c
 - Lorcana: a move stays undoable after its automatic trigger draws a card (client connection path)
 - Lorcana: declining a later target prompt cancels a mandatory effect or drops the steps after it
 - Lorcana: malformed move input makes a validator throw instead of refusing the move
-- (pending) Lorcana: "remove up to N damage" accepts a fractional amount
-- (pending) Lorcana: the server move path accepts prevStateID and ignores it
-- (pending) Lorcana: cards discarded to pay for Shift fire no discard triggers
-- (pending) Lorcana: the priority clock charges the same overtime again on every command
-- (pending) Lorcana: an expired window or a forfeit can end a game with no winner or with a player who already left
-- (pending) Lorcana multiplayer: number-like player IDs change the turn order
-- (pending) Lorcana: the bot's repeated-state counter survives undo and could make it concede
-- (pending) Lorcana: the deck validator accepts unknown cards and negative quantities
-- (pending) Lorcana: deck-list text parsing has no quantity limit and a slow pattern
-- (pending) Lorcana server adapter: restoring a snapshot without cardsMaps creates new random card IDs
+- Lorcana: "remove up to N damage" accepts a fractional amount
+- Lorcana: the server move path accepts prevStateID and ignores it
+- Lorcana: cards discarded to pay for Shift fire no discard triggers
+- Lorcana: the priority clock charges the same overtime again on every command
+- Lorcana: an expired window or a forfeit can end a game with no winner or with a player who already left
+- Lorcana multiplayer: number-like player IDs change the turn order
+- Lorcana: the bot's repeated-state counter survives undo and could make it concede
+- Lorcana: the deck validator accepts unknown cards and negative quantities
+- Lorcana: deck-list text parsing has no quantity limit and a slow pattern
+- Lorcana server adapter: restoring a snapshot without cardsMaps creates new random card IDs
 - (pending) Lorcana: Sir Pellinore gives Support to himself and Elisa Maza may count herself
 - (pending) Lorcana: "can't ready at the start of their next turn" ends too early on your own character (King of Hearts and three more)
 - (pending) Lorcana: the printings of Winnie the Pooh - Hunny Wizard have different traits
