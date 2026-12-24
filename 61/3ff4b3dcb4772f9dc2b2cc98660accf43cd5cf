@@ -1,0 +1,50 @@
+.roadmap/plans/329-lorcana-your-own-view-shows-the-id-of-your-facedown-boost-card-loses-which-offered-card-is-under-which-character-and.md
+  s_4f5aa90852799f::t_8ccd5b03f72108 6,25,27,31-32
+  s_4f5aa90852799f::t_7a20049f25254f 16-17,20-21,24,26,28
+  s_4f5aa90852799f::t_9ecbb7299a0e71 1-4,7-15,18-19,22-23,29-30,35
+  s_4f5aa90852799f::t_9de1ca53f31b5d 5
+  s_4f5aa90852799f::t_78da4894ef53f1 33-34
+  s_4f5aa90852799f::t_e43a8eecf3f96f 36
+CHANGELOG.internal.md
+  s_4f5aa90852799f::t_f1f3ea0bd3f9fb 62
+  s_4f5aa90852799f::t_779a999b34fb2f 101
+ROADMAP.md
+  s_4f5aa90852799f::t_f1f3ea0bd3f9fb 80
+  s_4f5aa90852799f::t_78da4894ef53f1 44
+.roadmap/notes/2026-12-24-app-pin-handoff-4af072e49.md
+  s_4f5aa90852799f::t_b86425389cd9b0 1-44
+.roadmap/plans/330-lorcana-the-owner-s-board-keeps-the-id-of-ink-they-never-saw-and-lasting-effects-keep-the-id-of-a-card-that-went-back.md
+  s_4f5aa90852799f::t_f1f3ea0bd3f9fb 5
+  s_4f5aa90852799f::t_8721af5a63d7e5 1-4,6-31
+.roadmap/plans/260-lorcana-facedown-cards-under-a-character-can-be-identified-by-every-viewer-boost.md
+  s_4f5aa90852799f::t_9ecbb7299a0e71 8
+.roadmap/plans/285-lorcana-the-projected-board-gives-every-viewer-the-real-ids-of-facedown-ink.md
+  s_4f5aa90852799f::t_8721af5a63d7e5 8
+.roadmap/config.json
+  s_4f5aa90852799f::t_f1f3ea0bd3f9fb 2897
+  s_4f5aa90852799f::t_8ccd5b03f72108 2906
+  s_4f5aa90852799f::t_a5378b3bc7c040 2361-2362
+  s_4f5aa90852799f::t_9ecbb7299a0e71 2883-2888,2890
+  s_4f5aa90852799f::t_9de1ca53f31b5d 2889
+  s_4f5aa90852799f::t_a7a56433f7465c 2370-2371
+  s_4f5aa90852799f::t_8721af5a63d7e5 4,2891-2896,2898
+  s_4f5aa90852799f::t_553f91e81be6c0 2933-2934
+CHANGELOG.md
+  s_4f5aa90852799f::t_bf25836a526e2b 21-29
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "613ff4b3dcb4772f9dc2b2cc98660accf43cd5cf",
+  "prompts": {},
+  "sessions": {
+    "s_4f5aa90852799f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "24834716-0d0c-400a-b31d-08311792286f",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
