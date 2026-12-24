@@ -346,12 +346,8 @@ export class StateSanitizer {
       ctx: {
         ...state.ctx,
         // Remove sensitive fields
-        random: {
-          seed: state.ctx.random.seed,
-          draws: state.ctx.random.draws,
-          // Remove RNG state
-          state: undefined,
-        },
+        // The seed and draw count predict every later shuffle and random pick.
+        random: { seed: "", draws: 0, state: undefined },
       } as MatchState["ctx"],
     };
   }
