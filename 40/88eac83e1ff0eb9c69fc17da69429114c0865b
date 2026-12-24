@@ -1,0 +1,101 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/010/characters/020-simba-king-in-the-making.test.ts
+  s_e4c6f0cd410830::t_760bf9a994766b 95
+  s_e4c6f0cd410830::t_8b3dc12da6e8fc 78-81,113-116
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/011/actions/130-the-cold-never-bothered-me.test.ts
+  s_e4c6f0cd410830::t_6326743d73b115 22-28
+  s_e4c6f0cd410830::t_8b3dc12da6e8fc 20
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/006/characters/142-oswald-the-lucky-rabbit.test.ts
+  s_e4c6f0cd410830::t_8b3dc12da6e8fc 98-102,140-144,179-183
+  s_e4c6f0cd410830::t_0ef37fa2bb41c5 123,162
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/008/characters/171-jasmine-steady-strategist.test.ts
+  s_e4c6f0cd410830::t_8dd9b60c50b804 200
+  s_e4c6f0cd410830::t_8b3dc12da6e8fc 201-203
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/coconut/029-judy-hopps-uncovering-clues.test.ts
+  s_e4c6f0cd410830::t_afdfac3e369343 39
+  s_e4c6f0cd410830::t_7fe161a35591b3 35-36
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/resolve-effect.ts
+  s_e4c6f0cd410830::t_9cc09d6511f7e3 1165-1172
+  s_e4c6f0cd410830::t_79829c6075c094 19-23
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/moves/core/play-card.ts
+  s_e4c6f0cd410830::t_ca82d3de72e98e 73-77
+  s_e4c6f0cd410830::t_8b3dc12da6e8fc 2213
+  s_e4c6f0cd410830::t_b290d9e995962c 2168
+  s_e4c6f0cd410830::t_d153f81429271d 2212,2214
+  s_e4c6f0cd410830::t_a632a79882bfac 2195
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/003/actions/063-the-boss-is-on-a-roll.test.ts
+  s_e4c6f0cd410830::t_8b3dc12da6e8fc 26,28,41-42
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/012/characters/002-monterey-jack-watchful-ranger.test.ts
+  s_e4c6f0cd410830::t_8b3dc12da6e8fc 51-54,77-80
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/014/characters/076-fred-assembling-the-team.test.ts
+  s_e4c6f0cd410830::t_28defd0b7f8a09 303
+  s_e4c6f0cd410830::t_8b3dc12da6e8fc 304-306
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/resolve-bag.ts
+  s_e4c6f0cd410830::t_fae989d2410661 774-780
+  s_e4c6f0cd410830::t_f98d13222ef0d3 12-16
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/automated-actions.test.ts
+  s_e4c6f0cd410830::t_4f2df76b5e3473 1304-1309
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/planner.ts
+  s_e4c6f0cd410830::t_7b019ee25512cc 1770-1774
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/012/actions/163-what-else-can-i-do.test.ts
+  s_e4c6f0cd410830::t_8b3dc12da6e8fc 43,45,66,68
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/scry-effect.ts
+  s_e4c6f0cd410830::t_16037986a3bfec 525-528,530-532,534
+  s_e4c6f0cd410830::t_3536b807780c2f 529,533
+  s_4f156490baa8a5::t_12fe04d8e6afda 524
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/003/characters/212-ursula-deceiver-of-all-enchanted.ts
+  s_e4c6f0cd410830::t_9d35b49c77a032 50-57
+submodules/lorcana/packages/lorcana/lorcana-engine/src/testing/early-scry-destinations.test.ts
+  s_e4c6f0cd410830::t_8f5bb8dba3ddd8 1-124,128-129,133-134
+  s_e4c6f0cd410830::t_5aa27b95b36c1a 130-132
+  s_e4c6f0cd410830::t_8b3dc12da6e8fc 125-127
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/014/characters/157-cinderella-unintentional-icon.test.ts
+  s_e4c6f0cd410830::t_f59634e56cbf61 478
+  s_e4c6f0cd410830::t_8b3dc12da6e8fc 479-481
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/012/actions/237-what-else-can-i-do-enchanted.test.ts
+  s_e4c6f0cd410830::t_8b3dc12da6e8fc 43,45,66,68
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/003/characters/091-ursula-deceiver-of-all.test.ts
+  s_e4c6f0cd410830::t_9cf44548ff6936 109,127
+  s_e4c6f0cd410830::t_8b3dc12da6e8fc 108,110-111,126,128-129
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/012/items/169-shepherds-journal.test.ts
+  s_e4c6f0cd410830::t_f18508a5defdf6 42,69
+  s_e4c6f0cd410830::t_8b3dc12da6e8fc 41,43-44,68,70-71
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/004/characters/089-the-fates-only-one-eye.test.ts
+  s_e4c6f0cd410830::t_8b3dc12da6e8fc 47-54
+  s_e4c6f0cd410830::t_7a65ad72cda38a 45
+  s_e4c6f0cd410830::t_1c18ea02e30a83 46
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/014/characters/104-abby-park-intense-fan.test.ts
+  s_e4c6f0cd410830::t_8b3dc12da6e8fc 437-439
+  s_e4c6f0cd410830::t_53c5cafd049d2a 436
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/013/characters/162-charles-muntz-obsessive-explorer.test.ts
+  s_e4c6f0cd410830::t_054c0914afddc7 69
+  s_e4c6f0cd410830::t_8b3dc12da6e8fc 71-74,114,116
+  s_e4c6f0cd410830::t_e81e746ed95ab0 70
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/003/characters/091-ursula-deceiver-of-all.ts
+  s_e4c6f0cd410830::t_b21a4782d78547 49-56
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/012/characters/155-cinderella-resourceful-traveler.test.ts
+  s_e4c6f0cd410830::t_8b3dc12da6e8fc 87-90
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4088eac83e1ff0eb9c69fc17da69429114c0865b",
+  "prompts": {},
+  "sessions": {
+    "s_4f156490baa8a5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "44fe45b2-2bd4-413b-a1c3-89dc90befe94",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    },
+    "s_e4c6f0cd410830": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "38c89785-ec19-4d28-bb06-241dd59a7b1c",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
