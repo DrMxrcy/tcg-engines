@@ -384,6 +384,10 @@ function getPutToyOnDeckBottomAlternativeCostAbility(
  * Modeled as: action ability with
  * `alternativeCost: "put-5-character-cards-on-deck-bottom-to-shift"` property.
  */
+export function hasPutFiveCharactersOnDeckBottomShiftCost(cardDef: LorcanaCard): boolean {
+  return getPutFiveCharactersOnDeckBottomShiftAlternativeCostAbility(cardDef) !== undefined;
+}
+
 function getPutFiveCharactersOnDeckBottomShiftAlternativeCostAbility(
   cardDef: LorcanaCard,
 ): ActionAbilityDefinition | undefined {
@@ -1565,7 +1569,12 @@ export const playCard: LorcanaMoveDefinition<"playCard"> = {
         } else if (
           shiftDeckBottomTargets !== undefined ||
           (isPreflight &&
-            getPutFiveCharactersOnDeckBottomShiftAlternativeCostAbility(cardDef) !== undefined)
+            hasPutFiveCharactersOnDeckBottomShiftCost(cardDef) &&
+            hasEnoughCharactersInDiscardForDeckBottomShiftCost(
+              ctx,
+              currentPlayer as PlayerId,
+              cardId as CardInstanceId,
+            ))
         ) {
           const deckBottomValidation = validateDeckBottomShiftCostTargets(
             ctx,
