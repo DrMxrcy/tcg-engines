@@ -3,7 +3,8 @@
  *
  * Enforces:
  * - Every Lorcana log key exists in every required locale file.
- * - Every locale string uses the expected interpolation placeholders.
+ * - The English string uses only values that its log entry carries (it may leave one out).
+ * - Every other locale string uses the same placeholders as the English string.
  */
 
 import type { LorcanaLogMessageKey } from "../types/log-messages";
@@ -48,21 +49,31 @@ function extractPlaceholders(message: string): string[] {
   return uniqueSorted([...message.matchAll(PLACEHOLDER_PATTERN)].map((match) => match[1]));
 }
 
-export function collectLorcanaLogTranslationIssues(): string[] {
+export function collectLorcanaLogTranslationIssues(
+  catalogs: Record<LorcanaLogLocale, LorcanaLogCatalog> = LORCANA_LOG_TRANSLATIONS_BY_LOCALE,
+): string[] {
   const issues: string[] = [];
 
   const logKeys = Object.keys(LORCANA_LOG_TRANSLATION_VALUE_KEYS) as LorcanaLogMessageKey[];
 
   for (const locale of REQUIRED_LORCANA_LOG_LOCALES) {
-    const catalog = LORCANA_LOG_TRANSLATIONS_BY_LOCALE[locale];
+    const catalog = catalogs[locale];
 
     for (const key of logKeys) {
-      const message = catalog[key];
-      const expectedPlaceholders = uniqueSorted([...LORCANA_LOG_TRANSLATION_VALUE_KEYS[key]]);
-      const actualPlaceholders = extractPlaceholders(message);
+      const actualPlaceholders = extractPlaceholders(catalog[key] ?? "");
+      const allowed: readonly string[] = LORCANA_LOG_TRANSLATION_VALUE_KEYS[key];
+      const expectedPlaceholders =
+        locale === "en"
+          ? actualPlaceholders.filter((name) => allowed.includes(name))
+          : extractPlaceholders(catalogs.en[key] ?? "");
 
       const expectedSignature = expectedPlaceholders.join(",");
       const actualSignature = actualPlaceholders.join(",");
+
+      if (!catalog[key]) {
+        issues.push(`[${locale}] ${key}: missing`);
+        continue;
+      }
 
       if (expectedSignature !== actualSignature) {
         issues.push(

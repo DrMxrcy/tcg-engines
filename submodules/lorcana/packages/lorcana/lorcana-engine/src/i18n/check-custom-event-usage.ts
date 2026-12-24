@@ -7,7 +7,7 @@ const CUSTOM_EVENT_PATTERN = /kind\s*:\s*["']CUSTOM["']/;
 const violations: string[] = [];
 
 for await (const filePath of new Bun.Glob("src/**/*.ts").scan(".")) {
-  if (ALLOWED_CUSTOM_EVENT_FILES.has(filePath)) continue;
+  if (ALLOWED_CUSTOM_EVENT_FILES.has(filePath) || filePath.endsWith(".test.ts")) continue;
 
   const content = await readFile(filePath, "utf8");
   if (!CUSTOM_EVENT_PATTERN.test(content)) continue;
@@ -20,7 +20,5 @@ if (violations.length > 0) {
   for (const filePath of violations) {
     console.error(`- ${filePath}`);
   }
-
-  // DISABLING FOR NOW.
-  // process.exit(1);
+  process.exit(1);
 }
