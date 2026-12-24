@@ -5,7 +5,9 @@ import type { ProjectedLogEntry } from "./match-runtime.types";
 import { projectGameLog, appendStartOfTurnReadyMessages } from "./match-runtime.logs";
 import { createLorcanaGameLogEntry } from "../../types/log-messages";
 
-const state = {} as MatchState;
+const state = {
+  ctx: { playerIds: [], zones: { private: { cardIndex: {}, cardMeta: {} } } },
+} as unknown as MatchState;
 const playerOneId = "player_one" as PlayerId;
 const playerTwoId = "player_two" as PlayerId;
 const threeArrowsId = "three-arrows" as CardInstanceId;

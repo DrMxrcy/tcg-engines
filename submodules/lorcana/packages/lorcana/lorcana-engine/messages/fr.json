@@ -86,6 +86,9 @@
   "lorcana.outcome.cardsPutOnBottom": "A mis {cardIds} sous son deck.",
   "lorcana.move.playCard.shift": "A joue {cardId} en changeant sur {shiftTargetId}.",
   "lorcana.move.playCard.sing": "A joue {cardId} en chantant avec {singerIds}.",
+  "lorcana.outcome.privateCardsPutOnBottom": "A mis {amount} carte(s) sous son deck.",
+  "lorcana.outcome.privateCardReturnedToHand": "Une carte est retournee en main.",
+  "lorcana.effect.resolve.privateCardsChosen": "A choisi {amount} carte(s) pour {sourceCardId}.",
   "lorcana.outcome.privateCardInked": "Une carte face cachee a ete mise dans le puits d'encre de {playerId}.",
   "lorcana.outcome.privateCardInkedExerted": "Une carte face cachee a ete mise inclinee dans le puits d'encre de {playerId}.",
   "lorcana.outcome.cardInked": "{cardId} a ete mis dans le puits d'encre.",
@@ -94,6 +97,7 @@
   "lorcana.private.setup.mulligan.detail": "Mulliganed {mulliganed}. A pioche {drawn}.",
   "lorcana.private.effect.lookAtInkwell.detail": "A vu {cardIds}.",
   "lorcana.private.effect.resolve.scrySelection.detail": "A termine l'ordre des cartes pour {sourceCardId} : {selection}.",
+  "lorcana.private.effect.resolve.cardsChosen.detail": "A choisi {cardIds} pour {sourceCardId}.",
   "lorcana.outcome.revealedCardToHand": "{revealedCardId} révélé et mis dans la main de {targetPlayerId}.",
   "lorcana.effect.resolve.optionalSelection.freePlay.named": "A résolu {abilityName} de {sourceCardId}, jouant {targets} gratuitement."
 }

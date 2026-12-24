@@ -86,6 +86,9 @@
   "lorcana.outcome.cardsPutOnBottom": "Put {cardIds} on the bottom of their deck(s).",
   "lorcana.move.playCard.shift": "Played {cardId} by shifting onto {shiftTargetId}.",
   "lorcana.move.playCard.sing": "Played {cardId} by singing with {singerIds}.",
+  "lorcana.outcome.privateCardsPutOnBottom": "Put {amount} card(s) on the bottom of their deck(s).",
+  "lorcana.outcome.privateCardReturnedToHand": "A card was returned to hand.",
+  "lorcana.effect.resolve.privateCardsChosen": "Chose {amount} card(s) for {sourceCardId}.",
   "lorcana.outcome.privateCardInked": "A facedown card was put into the inkwell of {playerId}.",
   "lorcana.outcome.privateCardInkedExerted": "A facedown card was put into the inkwell of {playerId}, exerted.",
   "lorcana.outcome.cardInked": "{cardId} was put in the inkwell.",
@@ -94,6 +97,7 @@
   "lorcana.private.setup.mulligan.detail": "Mulliganed {mulliganed}. Drew {drawn}.",
   "lorcana.private.effect.lookAtInkwell.detail": "Saw {cardIds}.",
   "lorcana.private.effect.resolve.scrySelection.detail": "Finished ordering cards for {sourceCardId}: {selection}.",
+  "lorcana.private.effect.resolve.cardsChosen.detail": "Chose {cardIds} for {sourceCardId}.",
   "lorcana.outcome.revealedCardToHand": "Revealed {revealedCardId} — put into the hand of {targetPlayerId}.",
   "lorcana.effect.resolve.optionalSelection.freePlay.named": "Resolved {abilityName} from {sourceCardId}, playing {targets} for free."
 }

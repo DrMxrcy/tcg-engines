@@ -39,12 +39,12 @@ import {
 } from "../runtime-moves/state/runtime-card-derived";
 import { DEFAULT_LORE_TO_WIN } from "../runtime-moves/state/game-state-check";
 import { getBaseLoreToWin } from "../runtime-moves/state/match-rules";
-import { isCoconutZoneKey, isCollectionZoneKey } from "../runtime-moves/state/coconut-source";
+import { isCoconutZoneKey } from "../runtime-moves/state/coconut-source";
 import type { StateScopedValueCache } from "../core/runtime/state-scoped-value-cache";
 import { getOrBuildCommittedStateRegistry } from "../rules/static-effect-registry-cache";
 import { buildZoneRegistry } from "../core/runtime/zone-registry";
-import { revealWindowCoversCard } from "../core/runtime/reveal-window-coverage";
 import { lorcanaRuntimeZones } from "../zones";
+import { isCardVisibleToRole, isCardVisibleViaReveal } from "./card-visibility";
 
 export type LorcanaBoardProjection = EngineBoardProjection;
 
@@ -290,73 +290,6 @@ function projectTimerView(
     serverTimestamp,
     players,
   };
-}
-
-function isCardVisibleViaReveal(
-  state: LorcanaMatchState,
-  cardId: string,
-  roleCtx: ViewRoleContext,
-): boolean {
-  if (roleCtx.role === "judge") {
-    return true;
-  }
-
-  return state.ctx.zones.reveals.active.some((reveal) => {
-    // A card revealed in a hand or face-down inkwell stops being covered once it
-    // leaves that zone (revealWindowCoversCard), so it is not identifiable in a
-    // new hidden zone even while the window is open.
-    if (!revealWindowCoversCard(reveal, cardId, state.ctx.zones.private.cardIndex)) {
-      return false;
-    }
-
-    if (reveal.visibleTo === "all") {
-      return true;
-    }
-
-    return (
-      roleCtx.role === "player" && !!roleCtx.playerID && reveal.visibleTo.includes(roleCtx.playerID)
-    );
-  });
-}
-
-function isPublicProjectionZone(zoneKey: string | undefined): boolean {
-  return (
-    zoneKey === "play" ||
-    zoneKey?.startsWith("play:") === true ||
-    zoneKey === "discard" ||
-    zoneKey?.startsWith("discard:") === true ||
-    isCoconutZoneKey(zoneKey) ||
-    isCollectionZoneKey(zoneKey)
-  );
-}
-
-function isCardVisibleToRole(
-  state: LorcanaMatchState,
-  cardId: string,
-  roleCtx: ViewRoleContext,
-): boolean {
-  if (roleCtx.role === "judge") {
-    return true;
-  }
-
-  const indexEntry = state.ctx.zones.private.cardIndex[cardId];
-  if (!indexEntry) {
-    return false;
-  }
-
-  if (state.ctx.zones.private.cardMeta[cardId]?.publicFaceState === "faceUp") {
-    return true;
-  }
-
-  if (isPublicProjectionZone(indexEntry.zoneKey)) {
-    return true;
-  }
-
-  if (roleCtx.role === "player" && roleCtx.playerID === indexEntry.ownerID) {
-    return true;
-  }
-
-  return isCardVisibleViaReveal(state, cardId, roleCtx);
 }
 
 function sanitizeProjectedBagPayload(

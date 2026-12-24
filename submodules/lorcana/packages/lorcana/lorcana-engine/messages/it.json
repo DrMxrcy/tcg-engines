@@ -86,6 +86,9 @@
   "lorcana.outcome.cardsPutOnBottom": "Ha messo {cardIds} in fondo al mazzo.",
   "lorcana.move.playCard.shift": "Ha giocato {cardId} trasformando su {shiftTargetId}.",
   "lorcana.move.playCard.sing": "Ha giocato {cardId} cantando con {singerIds}.",
+  "lorcana.outcome.privateCardsPutOnBottom": "Ha messo {amount} carta/e in fondo al mazzo.",
+  "lorcana.outcome.privateCardReturnedToHand": "Una carta e tornata in mano.",
+  "lorcana.effect.resolve.privateCardsChosen": "Ha scelto {amount} carta/e per {sourceCardId}.",
   "lorcana.outcome.privateCardInked": "Una carta coperta e stata messa nel calamaio di {playerId}.",
   "lorcana.outcome.privateCardInkedExerted": "Una carta coperta e stata messa girata nel calamaio di {playerId}.",
   "lorcana.outcome.cardInked": "{cardId} e stato messo nel calamaio.",
@@ -94,6 +97,7 @@
   "lorcana.private.setup.mulligan.detail": "Mulliganed {mulliganed}. Ha pescato {drawn}.",
   "lorcana.private.effect.lookAtInkwell.detail": "Ha visto {cardIds}.",
   "lorcana.private.effect.resolve.scrySelection.detail": "Ha finito di ordinare le carte per {sourceCardId}: {selection}.",
+  "lorcana.private.effect.resolve.cardsChosen.detail": "Ha scelto {cardIds} per {sourceCardId}.",
   "lorcana.outcome.revealedCardToHand": "{revealedCardId} rivelato e messo nella mano di {targetPlayerId}.",
   "lorcana.effect.resolve.optionalSelection.freePlay.named": "Ha risolto {abilityName} di {sourceCardId}, giocando {targets} gratuitamente."
 }
