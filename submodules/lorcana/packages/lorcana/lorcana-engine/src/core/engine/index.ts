@@ -30,6 +30,6 @@ export {
 // New Engine Architecture (Engine Simplification Plan)
 // =============================================================================
 
-export { ServerEngine, type ServerEngineConfig, type StateSnapshot } from "./server-engine";
+export { ServerEngine, type ServerEngineConfig } from "./server-engine";
 
 export { ClientEngine, type ClientEngineConfig } from "./client-engine";

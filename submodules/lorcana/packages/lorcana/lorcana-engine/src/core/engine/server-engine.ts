@@ -100,16 +100,6 @@ export interface ServerEngineConfig {
   reuseStaticResources?: boolean;
 }
 
-export interface StateSnapshot {
-  stateID: number;
-  state: MatchState;
-  timestamp: number;
-  transitionType?: "move" | "undo";
-  undoneStateID?: number;
-  restoredCheckpointStateID?: number;
-  undoneMoveId?: string;
-}
-
 export interface UndoStackEntry {
   stateID: number;
   playerId: string;
@@ -122,7 +112,6 @@ export interface UndoStackEntry {
 export class ServerEngine implements GameEngine {
   private runtime: MatchRuntime;
   private transports: Map<string, InMemoryTransport> = new Map();
-  private stateHistory: StateSnapshot[] = [];
   private moveHistory: EngineMoveHistoryEntry[] = [];
   private stateUpdateHandlers: Array<(stateID: number) => void> = [];
   private debug: boolean = false;
@@ -158,7 +147,6 @@ export class ServerEngine implements GameEngine {
         _skipInitialization: true,
         _prebuiltStaticResources: config.staticResources,
       });
-      // stateHistory will be populated by restoreAuthoritativeSnapshot()
       return;
     }
 
@@ -177,11 +165,6 @@ export class ServerEngine implements GameEngine {
       ...(config.reuseStaticResources ? { _prebuiltStaticResources: config.staticResources } : {}),
     });
 
-    this.stateHistory.push({
-      stateID: 0,
-      state: this.runtime.getState(),
-      timestamp: Date.now(),
-    });
     this.turnStartStateID = this.runtime.getCurrentStateID();
   }
 
@@ -461,15 +444,6 @@ export class ServerEngine implements GameEngine {
       this.turnStartCheckpoint = null;
       this.turnStartStateID = nextStateID;
     }
-    this.stateHistory.push({
-      stateID: nextStateID,
-      state: restoredState,
-      timestamp,
-      transitionType: "undo",
-      undoneStateID: checkpoint.undoneStateID,
-      restoredCheckpointStateID: checkpoint.stateID,
-      undoneMoveId: checkpoint.undoneMoveId,
-    });
     this.moveHistory.push({
       moveId: move,
       playerId,
@@ -754,13 +728,6 @@ export class ServerEngine implements GameEngine {
     turnStartStateID?: number | null;
   }): void {
     this.runtime.loadState(snapshot.state);
-    this.stateHistory = [
-      {
-        stateID: snapshot.state.ctx._stateID,
-        state: this.runtime.getState(),
-        timestamp: Date.now(),
-      },
-    ];
     this.moveHistory = [];
     this.undoStack = snapshot.undoStack ? [...snapshot.undoStack] : [];
     this.turnStartCheckpoint = snapshot.turnStartCheckpoint ?? null;
@@ -847,13 +814,6 @@ export class ServerEngine implements GameEngine {
       transitionType,
       undoable,
     } = args;
-
-    this.stateHistory.push({
-      stateID: newStateID,
-      state: newState,
-      timestamp,
-      transitionType,
-    });
 
     // Player commands and judge/server commands (forfeitGame) must both
     // appear in move history so adapters can persist an accepted-move record.
