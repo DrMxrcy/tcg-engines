@@ -445,6 +445,17 @@ describe("gateway-client manager", () => {
     expect(mgr.getState("lorcana").status).toBe("idle");
   });
 
+  it("a handle released twice does not close the socket another handle uses", () => {
+    const mgr = createGatewayConnectionManager({ gatewayOrigin: "wss://gateway.tcg.online" });
+    const h1 = mgr.acquire("lorcana");
+    const h2 = mgr.acquire("lorcana");
+    h1.release();
+    h1.release();
+    expect(fakes[0].disconnect).not.toHaveBeenCalled();
+    h2.release();
+    expect(fakes[0].disconnect).toHaveBeenCalledTimes(1);
+  });
+
   it("fires onConnected immediately when the socket is already connected", () => {
     const mgr = createGatewayConnectionManager({
       gatewayOrigin: "wss://gateway.tcg.online",
@@ -725,6 +736,34 @@ describe("gateway-client manager", () => {
         expect(socket.emit).toHaveBeenCalledWith("ping", { t: Date.now() });
         expect(handle.getState().authenticated).toBe(true);
         expect(ioMock).toHaveBeenCalledTimes(1);
+      } finally {
+        mgr.destroy();
+        vi.useRealTimers();
+      }
+    });
+
+    it("a device clock 50 minutes fast renews once a minute, not in a tight loop", async () => {
+      vi.useFakeTimers();
+      const mgr = createGatewayConnectionManager({ gatewayOrigin: "http://localhost:3003" });
+      try {
+        const scope = () => ({
+          token: "scope",
+          expiresAt: Date.now() + VIEWER_SCOPE_TTL_MS - 50 * 60_000,
+        });
+        const refresh = vi.fn(async () => {
+          // The renewed socket is accepted straight away.
+          setTimeout(() => {
+            fakes[0].__emit("connect");
+            fakes[0].__emit("welcome", { authenticated: true });
+          }, 0);
+          return scope();
+        });
+        mgr.acquire("gundam", { credentials: { get: scope, refresh } });
+        authOpts().auth(() => {});
+        fakes[0].__emit("connect");
+        fakes[0].__emit("welcome", { authenticated: true });
+        await vi.advanceTimersByTimeAsync(5 * 60_000 - 1_000);
+        expect(refresh).toHaveBeenCalledTimes(5);
       } finally {
         mgr.destroy();
         vi.useRealTimers();

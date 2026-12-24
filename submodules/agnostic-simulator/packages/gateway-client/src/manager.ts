@@ -151,6 +151,8 @@ interface SocketEntry {
   destroyed: boolean;
   credentialTimer?: ReturnType<typeof setTimeout>;
   refreshFailures?: number;
+  /** When fresh credentials last arrived from `refresh()`. */
+  refreshedAt?: number;
   /**
    * Application emits held while the viewer scope is expired or a credential
    * refresh is disconnecting the socket. Flushed after the next authenticated
@@ -160,6 +162,11 @@ interface SocketEntry {
 }
 
 const MAX_QUEUED_EMITS = 32;
+/**
+ * Least time between two proactive renewals. On a device whose clock runs fast every fresh
+ * scope looks close to expiry; without this it would renew and reconnect in a tight loop.
+ */
+const MIN_SCOPE_RENEWAL_INTERVAL_MS = 60_000;
 const NON_QUEUED_EMIT_EVENTS = new Set<string>(["ping", "heartbeat", "activity_update"]);
 
 export interface GatewayConnectionManager {
@@ -190,9 +197,16 @@ export function createGatewayConnectionManager(
     clearTimeout(entry.credentialTimer);
     const expiry = entry.snapshot.expiresAt;
     if (entry.destroyed || !entry.credentials || !expiry || !Number.isFinite(expiry)) return;
-    entry.credentialTimer = setTimeout(() => {
-      void attemptCredentialRefresh(entry, "scope_renewal");
-    }, viewerScopeRefreshDelayMs(expiry));
+    const untilNextRenewal =
+      entry.refreshedAt === undefined
+        ? 0
+        : entry.refreshedAt + MIN_SCOPE_RENEWAL_INTERVAL_MS - Date.now();
+    entry.credentialTimer = setTimeout(
+      () => {
+        void attemptCredentialRefresh(entry, "scope_renewal");
+      },
+      Math.max(viewerScopeRefreshDelayMs(expiry), untilNextRenewal),
+    );
   }
 
   function isScopeExpired(entry: SocketEntry): boolean {
@@ -414,6 +428,7 @@ export function createGatewayConnectionManager(
           throw new Error("Refreshed realtime credentials have already expired.");
         }
         mergeRefreshedCredentials(entry, refreshed);
+        entry.refreshedAt = Date.now();
         const nextCredentials = peekCredentials(entry);
         onAnalytics?.("ws_credentials_refreshed", {
           namespace: `/${entry.slug}`,
@@ -707,6 +722,8 @@ export function createGatewayConnectionManager(
   function createHandle(entry: SocketEntry): GatewayHandle {
     /** Per-handle unsubscribe callbacks. `release()` runs only these. */
     const handleCleanups = new Set<() => void>();
+    /** A handle gives up its share of the socket once, however often it is released. */
+    let released = false;
 
     function addTypedListener<K extends keyof ServerToClientEvents>(
       event: K,
@@ -946,6 +963,8 @@ export function createGatewayConnectionManager(
       getState: () => entry.state.get(),
       subscribeState: (cb) => entry.state.subscribe(cb),
       release: () => {
+        if (released) return;
+        released = true;
         for (const cleanup of handleCleanups) cleanup();
         handleCleanups.clear();
         entry.refCount -= 1;
