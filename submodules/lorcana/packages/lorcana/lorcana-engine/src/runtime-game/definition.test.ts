@@ -71,19 +71,26 @@ describe("lorcanaRuntimeConfig.boardSetup", () => {
   });
 });
 
-it("normal match admission rejects additional seats while fixture setup stays separate", () => {
-  expect(() =>
+it("a match starts with 2 to 4 seats in the given order and refuses a single seat", () => {
+  const seats = ["player_one", "player_two", "player_three", "player_four"].map(createPlayerId);
+  const initialize = (seatIds: typeof seats) =>
     initializeMatchState({
       config: lorcanaRuntimeConfig,
-      players: [{ id: PLAYER_ONE }, { id: PLAYER_TWO }, { id: createPlayerId("player_three") }],
-      seed: "reject-live-three",
+      players: seatIds.map((id) => ({ id })),
+      seed: "seat-count",
       staticResources: {
         cards: createRecordCardCatalog("empty", {}),
         instances: createRecordCardInstanceRegistry("empty", {}),
         zoneDefinitions: {},
       },
-    }),
-  ).toThrow("exactly 2 players");
+    }).state;
+
+  for (const count of [2, 3, 4]) {
+    const state = initialize(seats.slice(0, count));
+    expect(state.ctx.playerIds).toEqual(seats.slice(0, count));
+    expect(Object.keys((state.G as { lore: object }).lore)).toEqual(seats.slice(0, count));
+  }
+  expect(() => initialize(seats.slice(0, 1))).toThrow("at least 2 players");
 });
 
 describe("lorcanaRuntimeConfig.playerView", () => {
