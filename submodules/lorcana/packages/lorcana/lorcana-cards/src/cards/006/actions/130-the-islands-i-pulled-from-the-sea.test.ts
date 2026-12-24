@@ -31,16 +31,17 @@ const nonLocationCard = createMockCharacter({
 });
 
 describe("The Islands I Pulled from the Sea", () => {
-  it("auto-selects when only one location exists in deck", () => {
+  it("offers the only location in the deck", () => {
     const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
       hand: [theIslandsIPulledFromTheSea],
       inkwell: theIslandsIPulledFromTheSea.cost,
       deck: [nonLocationCard, locationA, nonLocationCard],
     });
 
-    // With only one matching candidate, search-deck auto-resolves
     expect(testEngine.asPlayerOne().playCard(theIslandsIPulledFromTheSea)).toBeSuccessfulCommand();
 
+    // A single match is still offered: the player may fail to find it (CR 7.1.4).
+    expect(testEngine.asPlayerOne().respondWith(locationA)).toBeSuccessfulCommand();
     expect(testEngine.asPlayerOne().getCardZone(locationA)).toBe("hand");
   });
 

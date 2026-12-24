@@ -102,6 +102,7 @@ describe("Alma Madrigal - Family Matriarch", () => {
       const testEngine = playAlmaAndAccept([otherCharacterA, madrigalCharacter, otherCharacterB]);
       const madrigalId = testEngine.findCardInstanceId(madrigalCharacter, "deck", "player_one");
 
+      expect(testEngine.asPlayerOne().respondWith(madrigalCharacter)).toBeSuccessfulCommand();
       expect(testEngine.getCardInstanceIdsInZone("deck", "player_one").at(-1)).toBe(madrigalId);
       expect(testEngine.asPlayerOne().getZonesCardCount().hand).toBe(0);
     });

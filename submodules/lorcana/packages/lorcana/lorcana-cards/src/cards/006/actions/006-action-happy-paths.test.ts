@@ -248,6 +248,8 @@ describe("set 006 action happy paths", () => {
     const locationId = testEngine.findCardInstanceId(owlIslandSecludedEntrance, "deck", PLAYER_ONE);
 
     expect(testEngine.asPlayerOne().playCard(theIslandsIPulledFromTheSea)).toBeSuccessfulCommand();
+    // A single match is still offered: the player may fail to find it (CR 7.1.4).
+    expect(testEngine.asPlayerOne().respondWith(owlIslandSecludedEntrance)).toBeSuccessfulCommand();
 
     expect(testEngine.asPlayerOne().getCardZone(owlIslandSecludedEntrance)).toBe("hand");
     const cardMeta = testEngine.getAuthoritativeState().ctx.zones.private.cardMeta;

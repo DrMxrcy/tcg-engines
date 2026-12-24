@@ -25,6 +25,8 @@ describe("Yzma - On Edge", () => {
       testEngine.asPlayerOne().resolvePendingByCard(yzmaOnEdge, { resolveOptional: true }),
     ).toBeSuccessfulCommand();
 
+    // A single match is still offered: the player may fail to find it (CR 7.1.4).
+    expect(testEngine.asPlayerOne().respondWith(wrongLever)).toBeSuccessfulCommand();
     expect(testEngine.asPlayerOne().getCardZone(wrongLever)).toBe("hand");
   });
 });

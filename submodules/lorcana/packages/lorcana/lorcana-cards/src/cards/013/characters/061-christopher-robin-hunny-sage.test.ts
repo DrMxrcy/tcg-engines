@@ -106,6 +106,8 @@ describe("Christopher Robin - Hunny Sage", () => {
       }),
     ).toBeSuccessfulCommand();
 
+    // A single match is still offered: the player may fail to find it (CR 7.1.4).
+    expect(testEngine.asPlayerOne().respondWith(hunnyCharacter)).toBeSuccessfulCommand();
     expect(testEngine.asPlayerOne().getCardZone(hunnyCharacter)).toBe("hand");
     expect(testEngine.asPlayerOne().getCardZone(nonHunnyCharacter)).toBe("deck");
   });
@@ -124,6 +126,8 @@ describe("Christopher Robin - Hunny Sage", () => {
       }),
     ).toBeSuccessfulCommand();
 
+    // A single match is still offered: the player may fail to find it (CR 7.1.4).
+    expect(testEngine.asPlayerOne().respondWith(bigBookOfHunny)).toBeSuccessfulCommand();
     expect(testEngine.asPlayerOne().getCardZone(bigBookOfHunny)).toBe("hand");
     expect(testEngine.asPlayerOne().getCardZone(nonHunnyCharacter)).toBe("deck");
   });

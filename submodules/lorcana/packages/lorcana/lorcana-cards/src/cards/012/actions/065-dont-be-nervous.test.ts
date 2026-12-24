@@ -79,6 +79,8 @@ describe("Don't Be Nervous", () => {
     expect(playerOne.playCard(dontBeNervous)).toBeSuccessfulCommand();
 
     // Princess fetched into hand
+    // A single match is still offered: the player may fail to find it (CR 7.1.4).
+    expect(playerOne.respondWith(princessInDeck)).toBeSuccessfulCommand();
     expect(playerOne.getCardZone(princessInDeck)).toBe("hand");
 
     // Before: hand had [dontBeNervous]. After: dontBeNervous in discard,
@@ -104,6 +106,8 @@ describe("Don't Be Nervous", () => {
     expect(playerOne.playCard(dontBeNervous)).toBeSuccessfulCommand();
 
     // Princess fetched into hand
+    // A single match is still offered: the player may fail to find it (CR 7.1.4).
+    expect(playerOne.respondWith(princessInDeck)).toBeSuccessfulCommand();
     expect(playerOne.getCardZone(princessInDeck)).toBe("hand");
 
     // No extra draws: hand size = handBefore - 1 (played) + 1 (princess) = handBefore
@@ -132,6 +136,8 @@ describe("Don't Be Nervous - reveal to all players (CR 6.1.14.1)", () => {
 
     expect(testEngine.asPlayerOne().playCard(dontBeNervous)).toBeSuccessfulCommand();
 
+    // A single match is still offered: the player may fail to find it (CR 7.1.4).
+    expect(testEngine.asPlayerOne().respondWith(princess)).toBeSuccessfulCommand();
     expect(testEngine.asPlayerOne().getCardZone(princess)).toBe("hand");
     expect(testEngine.getBoard("playerTwo").cards[princessId]?.definitionId).toBe(princess.id);
   });

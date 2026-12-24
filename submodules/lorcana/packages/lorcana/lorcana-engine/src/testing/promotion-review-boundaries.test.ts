@@ -129,6 +129,9 @@ describe("promotion review: full-resolution boundaries", () => {
       expect(g.asPlayerOne().playCard(restoreDeck, { targets: [guest] })).toBeSuccessfulCommand();
       expect(g.asPlayerOne().playCard(songs[1]!)).toBeSuccessfulCommand();
       drain(g);
+      if (name === "empty search") {
+        expect(g.asPlayerOne().respondWith(guest)).toBeSuccessfulCommand();
+      }
       expect(g.asPlayerOne().playCard(songs[2]!)).toBeSuccessfulCommand();
       expect(g.asPlayerOne().getBagCount()).toBe(0);
     });

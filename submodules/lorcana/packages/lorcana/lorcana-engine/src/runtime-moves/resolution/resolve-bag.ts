@@ -27,6 +27,7 @@ import {
 } from "./action-effects/pending-action-effects";
 import {
   buildResolutionSelectionContext,
+  startsWithDeckSearch,
   isSelectableChoice,
 } from "./action-effects/selection-context";
 import { unwrapTwoSeatChosenOpponent } from "./action-effects/chosen-opponent";
@@ -821,9 +822,8 @@ export const resolveBag: LorcanaMoveDefinition<"resolveBag"> = {
     }
     const isAcceptingOptionalDeckSearch =
       params?.resolveOptional === true &&
-      (bagEffect.effect as { type?: unknown; effect?: { type?: unknown } } | null)?.type ===
-        "optional" &&
-      (bagEffect.effect as { effect?: { type?: unknown } } | null)?.effect?.type === "search-deck";
+      (bagEffect.effect as { type?: unknown } | null)?.type === "optional" &&
+      startsWithDeckSearch((bagEffect.effect as { effect?: unknown }).effect);
     const selectionResolutionInput: PendingActionResolutionInput = {
       // An accepted optional deck search must build its inner hidden-zone
       // selection context before interpreting the submitted deck card as a

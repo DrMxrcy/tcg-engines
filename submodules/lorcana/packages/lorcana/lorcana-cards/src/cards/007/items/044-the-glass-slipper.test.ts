@@ -52,6 +52,8 @@ describe("The Glass Slipper", () => {
 
     expect(testEngine.asPlayerOne().getCardZone(theGlassSlipper)).toBe("discard");
     expect(testEngine.asPlayerOne().isExerted(princeCharacter)).toBe(true);
+    // A single match is still offered: the player may fail to find it (CR 7.1.4).
+    expect(testEngine.asPlayerOne().respondWith(princessCard)).toBeSuccessfulCommand();
     expect(testEngine.asPlayerOne().getCardZone(princessCard)).toBe("hand");
   });
 
@@ -126,6 +128,8 @@ describe("The Glass Slipper - reveal to all players (CR 6.1.14.1)", () => {
       }),
     ).toBeSuccessfulCommand();
 
+    // A single match is still offered: the player may fail to find it (CR 7.1.4).
+    expect(testEngine.asPlayerOne().respondWith(princess)).toBeSuccessfulCommand();
     expect(testEngine.asPlayerOne().getCardZone(princess)).toBe("hand");
     expect(testEngine.getBoard("playerTwo").cards[princessId]?.definitionId).toBe(princess.id);
   });

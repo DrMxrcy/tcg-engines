@@ -62,10 +62,11 @@ describe("Antonio Madrigal - Friend to All", () => {
     expect(
       testEngine.asPlayerOne().resolvePendingByCard(antonioMadrigalFriendToAll, {
         resolveOptional: true,
-        // search-deck auto-selects a matching card from the deck
       }),
     ).toBeSuccessfulCommand();
 
+    // A single match is still offered: the player may fail to find it (CR 7.1.4).
+    expect(testEngine.asPlayerOne().respondWith(searchableCharacter)).toBeSuccessfulCommand();
     // Searchable character (cost 3) should be in hand
     expect(testEngine.asPlayerOne().getCardZone(searchableCharacter)).toBe("hand");
     // Too expensive character (cost 4) should still be in deck
@@ -103,9 +104,10 @@ describe("Antonio Madrigal - Friend to All", () => {
     expect(
       testEngine.asPlayerOne().resolvePendingByCard(antonioMadrigalFriendToAll, {
         resolveOptional: true,
-        // search-deck auto-selects a matching card from the deck
       }),
     ).toBeSuccessfulCommand();
+
+    expect(testEngine.asPlayerOne().respondWith(searchableCharacter)).toBeSuccessfulCommand();
 
     // Second song should NOT trigger the ability (once per turn)
     expect(testEngine.asPlayerOne().singSong(secondSong, secondSinger)).toBeSuccessfulCommand();
@@ -146,6 +148,58 @@ describe("Antonio Madrigal - Friend to All", () => {
     ).toBeSuccessfulCommand();
     expect(testEngine.asPlayerOne().getCardZone(alternateSearchableCharacter)).toBe("hand");
     expect(testEngine.asPlayerOne().getCardZone(searchableCharacter)).toBe("deck");
+  });
+
+  describe("with a single match in the deck", () => {
+    const singAndTrigger = () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+        play: [
+          { card: antonioMadrigalFriendToAll, isDrying: false },
+          { card: singer, isDrying: false },
+        ],
+        hand: [songToSing],
+        deck: [tooExpensiveCharacter, searchableCharacter, fillerCard],
+      });
+      expect(testEngine.asPlayerOne().singSong(songToSing, singer)).toBeSuccessfulCommand();
+      return testEngine;
+    };
+
+    it("lets the player find nothing (CR 7.1.4)", () => {
+      const testEngine = singAndTrigger();
+      expect(
+        testEngine
+          .asPlayerOne()
+          .resolvePendingByCard(antonioMadrigalFriendToAll, { resolveOptional: true }),
+      ).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerOne().resolveNextPending({ targets: [] })).toBeSuccessfulCommand();
+
+      expect(testEngine.asPlayerOne().getCardZone(searchableCharacter)).toBe("deck");
+      expect(testEngine.asPlayerOne().getPendingEffects()).toHaveLength(0);
+    });
+
+    it("can be accepted and answered in one move", () => {
+      const testEngine = singAndTrigger();
+      const [bag] = testEngine.asPlayerOne().getBagEffects();
+      expect(
+        testEngine.asPlayerOne().resolveBag(bag!.id, {
+          resolveOptional: true,
+          targets: [testEngine.findCardInstanceId(searchableCharacter, "deck")],
+        }),
+      ).toBeSuccessfulCommand();
+
+      expect(testEngine.asPlayerOne().getCardZone(searchableCharacter)).toBe("hand");
+    });
+
+    it("offers a bot both the search and declining it", () => {
+      const testEngine = singAndTrigger();
+      const { candidates } = testEngine.asServer().enumerateAutomatedActionsForCurrentActor();
+
+      expect(
+        candidates.map((candidate) =>
+          "resolveOptional" in candidate ? candidate.resolveOptional : undefined,
+        ),
+      ).toEqual([true, false]);
+    });
   });
 
   it("OF COURSE THEY CAN COME - can decline the optional search", () => {
@@ -209,6 +263,7 @@ describe("Antonio Madrigal - Friend to All - reveal to all players (CR 6.1.14.1)
       }),
     ).toBeSuccessfulCommand();
 
+    expect(testEngine.asPlayerOne().respondWith(searchableCharacter)).toBeSuccessfulCommand();
     expect(testEngine.asPlayerOne().getCardZone(searchableCharacter)).toBe("hand");
     expect(testEngine.getBoard("playerTwo").cards[searchableId]?.definitionId).toBe(
       searchableCharacter.id,
