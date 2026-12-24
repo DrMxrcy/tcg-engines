@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "1.0.0",
-  "nextId": 326,
+  "nextId": 329,
   "items": [
     {
       "id": 1,
@@ -2853,6 +2853,31 @@
       "type": "chore",
       "version": "0.8.6",
       "file": "plans/325-lorcana-measure-the-speed-and-small-gap-findings-of-the-review-and-file-only-the-proven-ones.md"
+    },
+    {
+      "id": 326,
+      "slug": "lorcana-an-activated-choose-one-ability-accepts-a-mode-with-no-legal-card-while-another-mode-has-one",
+      "title": "Lorcana: an activated \"choose one\" ability accepts a mode with no legal card while another mode has one",
+      "type": "bug",
+      "version": "0.8.4",
+      "file": "plans/326-lorcana-an-activated-choose-one-ability-accepts-a-mode-with-no-legal-card-while-another-mode-has-one.md"
+    },
+    {
+      "id": 327,
+      "slug": "lorcana-a-cost-you-can-no-longer-pay-still-pays-out-and-damage-an-opponent-removes-counts-as-yours-finish-line-syndrome",
+      "title": "Lorcana: a cost you can no longer pay still pays out, and damage an opponent removes counts as yours (Finish Line, Syndrome's Remote, Bruno, Aurora)",
+      "type": "bug",
+      "version": "0.8.4",
+      "file": "plans/327-lorcana-a-cost-you-can-no-longer-pay-still-pays-out-and-damage-an-opponent-removes-counts-as-yours-finish-line-syndrome.md"
+    },
+    {
+      "id": 328,
+      "slug": "lorcana-11-simulator-tests-fail-and-nobody-runs-the-simulator-suite-animation-packets-lady-mulan-the-mob-song",
+      "title": "Lorcana: 11 simulator tests fail and nobody runs the simulator suite (animation packets, Lady, Mulan, The Mob Song)",
+      "type": "bug",
+      "version": "0.8.5",
+      "file": "plans/328-lorcana-11-simulator-tests-fail-and-nobody-runs-the-simulator-suite-animation-packets-lady-mulan-the-mob-song.md",
+      "audience": "internal"
     }
   ],
   "settings": {
@@ -2860,7 +2885,7 @@
     "gitTagOnRelease": false,
     "requireAcceptance": true
   },
-  "last_seen_sha": "74a729795e32f07aee1f96fcbb0415b0e96e4df5",
+  "last_seen_sha": "990a8aaa7e3c61c5b32383dd97eae5f04272ada4",
   "versionDates": {
     "0.1.1": "2026-12-12",
     "0.1.0": "2026-12-12",
@@ -2875,7 +2900,8 @@
     "0.8.0": "2026-12-22",
     "0.8.1": "2026-12-22",
     "0.8.2": "2026-12-23",
-    "0.8.3": "2026-12-24"
+    "0.8.3": "2026-12-24",
+    "0.8.4": "2026-12-24"
   },
   "releaseNotes": {
     "0.3.0": "A big round of rules accuracy for Lorcana games. Several cards now match their printed text exactly, multi-player effects resolve in the right order, revealed cards stay hidden once they move, and the computer opponent no longer gets stuck shuffling characters between locations. Saved games now reload exactly as they were, the Hyperia City ban list and set rules are in place, and two new promo cards are playable. Thanks for playing!",

@@ -5,6 +5,7 @@ type: bug
 version: 0.8.4
 status: done
 created: 2026-12-24
+bugsFound: 327
 ---
 
 # 🐛 Plan 271: Lorcana: the second half of "do A to do B" happens when A cannot be done (Hades - Ruthless Tyrant and three more)

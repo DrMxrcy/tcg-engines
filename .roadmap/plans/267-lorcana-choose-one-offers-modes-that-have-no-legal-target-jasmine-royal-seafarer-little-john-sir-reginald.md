@@ -5,6 +5,7 @@ type: bug
 version: 0.8.4
 status: done
 created: 2026-12-24
+bugsFound: 326
 ---
 
 # 🐛 Plan 267: Lorcana: "choose one" offers modes that have no legal target (Jasmine - Royal Seafarer, Little John - Sir Reginald)
