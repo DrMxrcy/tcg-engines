@@ -11,6 +11,8 @@ import {
 } from "@tcg/lorcana-engine/testing";
 import { shift } from "../helpers/abilities/shift";
 import { dragonFire } from "./001/actions/130-dragon-fire";
+import { visitingChristmasPast } from "./011/actions/162-visiting-christmas-past";
+import { willieTheGiantGhostOfChristmasPresent } from "./011/characters/126-willie-the-giant-ghost-of-christmas-present";
 import { jiminyCricketGhostOfChristmasPast } from "./011/characters/146-jiminy-cricket-ghost-of-christmas-past";
 
 const P3 = "player_three";
@@ -106,3 +108,47 @@ for (const seats of [2, 3]) {
     });
   });
 }
+
+// A client may hold only its own filtered view, and must be able to act from it.
+describe("playing from a player's own filtered view", () => {
+  const loadOwnView = (g: LorcanaMultiplayerTestEngine) => {
+    const view = g
+      .getServerEngine()
+      .getRuntime()
+      .getFilteredView({ role: "player", playerID: PLAYER_ONE });
+    g.asPlayerOne().loadState(view as Parameters<ReturnType<typeof g.asPlayerOne>["loadState"]>[0]);
+  };
+
+  it("a facedown card under a card can be chosen for Visiting Christmas Past", () => {
+    const g = LorcanaMultiplayerTestEngine.createWithFixture({
+      play: [{ card: jiminyCricketGhostOfChristmasPast, isDrying: false }],
+      hand: [visitingChristmasPast],
+      inkwell: 10,
+      deck: [filler, secret],
+    });
+    expect(
+      g.asPlayerOne().activateAbility(jiminyCricketGhostOfChristmasPast, { ability: "Boost" }),
+    ).toBeSuccessfulCommand();
+    const underId = g.getCardInstanceIdsInZone("limbo", PLAYER_ONE)[0]!;
+    expect(g.asPlayerOne().playCard(visitingChristmasPast)).toBeSuccessfulCommand();
+
+    loadOwnView(g);
+    expect(g.asPlayerOne().resolveNextPending({ targets: [underId] })).toBeSuccessfulCommand();
+    expect(g.getCardInstanceIdsInZone("inkwell", PLAYER_ONE)).toContain(underId);
+  });
+
+  it("Willie the Giant can quest after a card was put under him", () => {
+    const g = LorcanaMultiplayerTestEngine.createWithFixture({
+      play: [{ card: willieTheGiantGhostOfChristmasPresent, isDrying: false }],
+      inkwell: 10,
+      deck: [filler, secret],
+    });
+    expect(
+      g.asPlayerOne().activateAbility(willieTheGiantGhostOfChristmasPresent, { ability: "Boost" }),
+    ).toBeSuccessfulCommand();
+
+    loadOwnView(g);
+    expect(g.asPlayerOne().quest(willieTheGiantGhostOfChristmasPresent)).toBeSuccessfulCommand();
+    expect(g.getLore(PLAYER_ONE)).toBe(willieTheGiantGhostOfChristmasPresent.lore);
+  });
+});

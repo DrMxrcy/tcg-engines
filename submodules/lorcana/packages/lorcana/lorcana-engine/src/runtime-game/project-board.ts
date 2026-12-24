@@ -453,6 +453,25 @@ function collectChoiceCardIds(selectionContext: unknown, ids = new Set<string>()
   return ids;
 }
 
+/** The cards this viewer is choosing among in an open prompt. */
+export function getOfferedCardIds(
+  state: LorcanaMatchState,
+  roleCtx: ViewRoleContext,
+): ReadonlySet<string> {
+  const offered = new Set<string>();
+  const { pendingEffects, triggeredAbilities } = state.G;
+  for (const entry of [...pendingEffects, ...triggeredAbilities.bag.items] as readonly {
+    chooserId?: unknown;
+    controllerId?: unknown;
+    selectionContext?: unknown;
+  }[]) {
+    if (isViewerTheChooser(roleCtx, entry.chooserId ?? entry.controllerId)) {
+      collectChoiceCardIds(entry.selectionContext, offered);
+    }
+  }
+  return offered;
+}
+
 /**
  * The game state G as a viewer may see it (`playerView` / `getFilteredView`). Bag items
  * and pending effects drop engine-internal trigger bookkeeping; every hidden card id is
@@ -464,22 +483,18 @@ function collectChoiceCardIds(selectionContext: unknown, ids = new Set<string>()
 export function filterLorcanaGForViewer(
   state: LorcanaMatchState,
   roleCtx: ViewRoleContext,
+  offeredCardIds: ReadonlySet<string> = getOfferedCardIds(state, roleCtx),
 ): LorcanaG {
   if (roleCtx.role === "judge") {
     return state.G;
   }
 
-  const isHidden = (id: string) => isHiddenCardReference(id, state, roleCtx);
+  const isHidden = (id: string) =>
+    !offeredCardIds.has(id) && isHiddenCardReference(id, state, roleCtx);
   const redact = <T>(value: T): T => redactHiddenIdsInG(value, isHidden) as T;
 
-  const filterChoice = <T extends { chooserId?: unknown; controllerId?: unknown }>(entry: T): T => {
-    const sanitized = sanitizeProjectedBagPayload(entry, state, roleCtx);
-    if (!isViewerTheChooser(roleCtx, entry.chooserId ?? entry.controllerId)) {
-      return redact(sanitized) as T;
-    }
-    const shown = collectChoiceCardIds((entry as { selectionContext?: unknown }).selectionContext);
-    return redactHiddenIdsInG(sanitized, (id) => !shown.has(id) && isHidden(id)) as T;
-  };
+  const filterChoice = <T>(entry: T): T =>
+    redact(sanitizeProjectedBagPayload(entry, state, roleCtx)) as T;
 
   // Conditions count these cards ("if you've put a card under her this turn"), so a hidden one
   // stays under the id of its slot in the filtered zones, which has an owner but no name. In a

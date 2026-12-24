@@ -30,18 +30,22 @@ import { revealWindowCoversCard } from "./reveal-window-coverage";
  *
  * This is the core filtering function that ensures hidden information
  * is never leaked to unauthorized clients.
+ *
+ * `offeredCardIds` are cards this viewer is choosing among right now. A facedown one keeps
+ * its id, so that the viewer can answer with the id their prompt shows.
  */
 export function filterMatchView(
   state: MatchState,
   roleCtx: ViewRoleContext,
   zoneRegistry: ZoneRegistry,
+  offeredCardIds: ReadonlySet<string> = new Set(),
 ): FilteredMatchView {
   const { role, playerID } = roleCtx;
 
   // Filter ctx based on role
   const filteredCtx: FilteredTCGCtx = {
     ...state.ctx,
-    zones: filterZones(state.ctx.zones, zoneRegistry, role, playerID),
+    zones: filterZones(state.ctx.zones, zoneRegistry, role, offeredCardIds, playerID),
     random: filterRandom(state.ctx.random),
     // Server-only fields are removed or sanitized
   };
@@ -63,6 +67,7 @@ function filterZones(
   zones: ZoneRuntimeState,
   zoneRegistry: ZoneRegistry,
   role: Role,
+  offeredCardIds: ReadonlySet<string>,
   playerID?: string,
 ): FilteredTCGCtx["zones"] {
   const filteredReveals = filterReveals(zones.reveals.active, role, playerID);
@@ -71,7 +76,9 @@ function filterZones(
   // cards use opaque projection ids so the immutable public card map cannot
   // turn board position into hidden identity.
   let filteredPrivate: ZoneRuntimeState["private"] =
-    role === "judge" ? zones.private : filterPublicZoneCards(zones, zoneRegistry, filteredReveals);
+    role === "judge"
+      ? zones.private
+      : filterPublicZoneCards(zones, zoneRegistry, filteredReveals, offeredCardIds);
 
   if (role === "judge") {
     // Judge sees all (subject to match policy)
@@ -142,6 +149,7 @@ function filterPublicZoneCards(
   zones: ZoneRuntimeState,
   zoneRegistry: ZoneRegistry,
   reveals: ZoneRevealWindow[],
+  offeredCardIds: ReadonlySet<string>,
 ): ZoneRuntimeState["private"] {
   const filteredZoneCards: Record<string, string[]> = {};
   const filteredCardIndex: ZoneRuntimeState["private"]["cardIndex"] = {};
@@ -158,6 +166,7 @@ function filterPublicZoneCards(
       const meta = zones.private.cardMeta[cardId];
       const identityVisible =
         (zoneDef.faceDown !== true && !isFacedownUnderCardMeta(meta)) ||
+        offeredCardIds.has(cardId) ||
         isRevealedToViewer(cardId, reveals, zones.private.cardIndex);
       const projectedCardId = identityVisible ? cardId : hiddenProjectionCardId(zoneId, index);
       if (!identityVisible) {
