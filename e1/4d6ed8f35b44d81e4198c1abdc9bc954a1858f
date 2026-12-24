@@ -1,0 +1,23 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/reveal-until-match-effect.ts
+  s_e4c6f0cd410830::t_52dbf1b5730fdd 4
+  s_e4c6f0cd410830::t_dc84cccba3dc4c 90-98
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/008/characters/098-fred-giant-sized.test.ts
+  s_e4c6f0cd410830::t_66674fae871c3a 61,74,76-79,81-82
+  s_e4c6f0cd410830::t_36b5c9ed28ecb8 75
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e14d6ed8f35b44d81e4198c1abdc9bc954a1858f",
+  "prompts": {},
+  "sessions": {
+    "s_e4c6f0cd410830": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "38c89785-ec19-4d28-bb06-241dd59a7b1c",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
