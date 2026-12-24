@@ -1,4 +1,4 @@
-import type { MatchState } from "./types";
+import type { FilteredMatchView, MatchState, ViewRoleContext } from "./types";
 import type { StaticResourceRefs } from "./static-resources";
 
 // =============================================================================
@@ -49,11 +49,12 @@ export interface MatchReplayData {
   finalState?: MatchState;
 }
 
-export interface ReplayExportOptions {
-  role: "player" | "judge";
-  playerID?: string;
-  includePrivateData?: boolean;
-}
+/** How a player sees a match state, for example `lorcanaRuntimeConfig.playerView`. */
+export type ReplayPlayerView = (state: MatchState, roleCtx: ViewRoleContext) => FilteredMatchView;
+
+export type ReplayExportOptions =
+  | { role: "judge" }
+  | { role: "player"; playerID: string; playerView: ReplayPlayerView };
 
 export interface AuditLogEntry {
   timestamp: number;
@@ -61,6 +62,61 @@ export interface AuditLogEntry {
   eventType: string;
   playerID?: string;
   details: Record<string, unknown>;
+}
+
+function isLogVisibleToPlayer(log: unknown, playerID: string): boolean {
+  const visibility = (log as { visibility?: { mode?: unknown; visibleTo?: unknown } } | null)
+    ?.visibility;
+  return (
+    visibility?.mode === "PUBLIC" ||
+    (visibility?.mode === "PRIVATE" &&
+      Array.isArray(visibility.visibleTo) &&
+      visibility.visibleTo.includes(playerID))
+  );
+}
+
+/** An entry with one message per player keeps only the message this player was shown. */
+function pickLogMessageForPlayer(log: unknown, playerID: string): unknown[] {
+  const entry = log as {
+    visibility?: { mode?: unknown; overrides?: Record<string, unknown> };
+    defaultMessage?: unknown;
+  } | null;
+  if (entry?.visibility?.mode !== "PUBLIC_WITH_OVERRIDES") {
+    return isLogVisibleToPlayer(log, playerID) ? [log] : [];
+  }
+  const { typedEntry: _typedEntry, ...rest } = entry as Record<string, unknown>;
+  return [
+    {
+      ...rest,
+      visibility: { mode: "PUBLIC" },
+      defaultMessage: entry.visibility.overrides?.[playerID] ?? entry.defaultMessage,
+    },
+  ];
+}
+
+/**
+ * A replay as one player may see it: the first state through their own eyes and the logs
+ * they were shown. Patches change the full state, so they name the cards in every hand and
+ * deck. They are left out, like the final state.
+ */
+export function filterReplayForPlayer(
+  data: MatchReplayData,
+  playerID: string,
+  playerView: ReplayPlayerView,
+): MatchReplayData {
+  return {
+    matchID: data.matchID,
+    metadata: data.metadata,
+    initialState: playerView(data.initialState, {
+      role: "player",
+      playerID,
+    }) as unknown as MatchState,
+    steps: data.steps.map((step) => ({
+      ...step,
+      patches: [],
+      logs: step.logs.flatMap((log) => pickLogMessageForPlayer(log, playerID)),
+    })),
+  };
 }
 
 // =============================================================================
@@ -313,32 +369,10 @@ export class PersistenceManager {
 
     // Filter based on role
     if (options.role === "player") {
-      return this.filterReplayForPlayer(data, options.playerID, options);
+      return filterReplayForPlayer(data, options.playerID, options.playerView);
     }
 
     return data;
-  }
-
-  /**
-   * Filter replay data for a specific player's perspective.
-   */
-  private filterReplayForPlayer(
-    data: MatchReplayData,
-    _playerID: string | undefined,
-    _options: ReplayExportOptions,
-  ): MatchReplayData {
-    const filtered: MatchReplayData = {
-      matchID: data.matchID,
-      metadata: data.metadata,
-      initialState: data.initialState,
-      steps: data.steps,
-    };
-
-    if (!_options.includePrivateData) {
-      delete filtered.finalState;
-    }
-
-    return filtered;
   }
 
   /**
