@@ -171,6 +171,19 @@ describe("Firefly Swarm", () => {
     expect(testEngine.asPlayerOne().getCardZone(fireflySwarm)).toBe("hand");
   });
 
+  it("option 2: can be chosen without a target when its condition is false, and does nothing", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      { hand: [fireflySwarm], inkwell: fireflySwarm.cost },
+      { play: [weakTarget] },
+    );
+
+    expect(
+      testEngine.asPlayerOne().playCardWithChoice(fireflySwarm, 1, {}),
+    ).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerTwo().getCardZone(weakTarget)).toBe("play");
+    expect(testEngine.asPlayerOne().getCardZone(fireflySwarm)).toBe("discard");
+  });
+
   it("regression: advances to target selection when played for free by Robin Hood - Sharpshooter", () => {
     const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
       {
