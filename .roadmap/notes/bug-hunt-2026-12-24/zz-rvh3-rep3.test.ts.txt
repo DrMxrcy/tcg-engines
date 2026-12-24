@@ -1,0 +1,48 @@
+
+import { it } from "bun:test";
+import { LorcanaMultiplayerTestEngine } from "@tcg/lorcana-engine/testing";
+import { all001Cards } from "../cards/001";
+import { all002Cards } from "../cards/002";
+import { all003Cards } from "../cards/003";
+import { all004Cards } from "../cards/004";
+import { all005Cards } from "../cards/005";
+import { all006Cards } from "../cards/006";
+import { all007Cards } from "../cards/007";
+import { all008Cards } from "../cards/008";
+import { all009Cards } from "../cards/009";
+import { all010Cards } from "../cards/010";
+import { all011Cards } from "../cards/011";
+import { all012Cards } from "../cards/012";
+import { all013Cards } from "../cards/013";
+import { all014Cards } from "../cards/014";
+const POOL: any[] = [...all001Cards, ...all002Cards, ...all003Cards, ...all004Cards, ...all005Cards, ...all006Cards, ...all007Cards, ...all008Cards, ...all009Cards, ...all010Cards, ...all011Cards, ...all012Cards, ...all013Cards, ...all014Cards].filter((c: any) => c?.name);
+const card = (n: string, v?: string) => { const c = POOL.find((c) => c.name === n && (v === undefined || c.version === v)); if (!c) throw new Error("no " + n + " " + v); return c; };
+const vanillaW = (w: number) => POOL.find((c) => c.cardType === "character" && c.willpower === w && !c.abilities?.length && c.inkable && !(c.classifications ?? []).includes("Toy"));
+const P1 = "player_one", P2 = "player_two";
+function mk(me: any, opp: any) {
+  const e: any = LorcanaMultiplayerTestEngine.createWithFixture({ deck: 10, ...me }, { deck: 10, ...opp });
+  const s = e.asServer();
+  const id = (c: any, p: string, z = "play", n = 0) => e.getCardInstanceIdsInZone(z, p).filter((i: string) => e.getCardDefinitionId(i) === c.id)[n];
+  const nm = (i: string) => { const d: any = e.getCardDefinition(i); return d.name + (d.version ? " - " + d.version : ""); };
+  const st = () => s.getState() as any;
+  const meta = (i: string) => { const x = st().ctx.zones.private.cardMeta[i] ?? {}; return { zone: st().ctx.zones.private.cardIndex[i].zoneKey, damage: x.damage ?? 0, state: x.state }; };
+  const bag = () => (st().G.triggeredAbilities.bag.items ?? []).map((b: any) => ({ id: b.id, src: nm(b.sourceId), ch: b.chooserId, ab: b.abilityName }));
+  const drain = (label: string) => { for (let i = 0; i < 10 && bag().length; i++) { const actor = s.getCurrentActorId(); const b = bag().find((x: any) => x.ch === actor) ?? bag()[0]; const r = s.dispatch("resolveBag", b.ch, { bagId: b.id, resolveOptional: true }); console.log(label, "resolve", b.src, b.ab, r.success, r.error ?? "", "lore", JSON.stringify(st().G.lore)); } };
+  return { e, s, id, nm, st, meta, bag, drain };
+}
+const fire = card("Fire the Cannons!");
+const lyle = card("Lyle Tiberius Rourke", "Cunning Mercenary");
+const v2 = vanillaW(2), v1 = vanillaW(1);
+
+it("R11 damage put on a card already back in hand stays when replayed", () => {
+  const q = card("Queen of Hearts", "Unpredictable Bully"), basil = card("Basil", "Undercover Detective");
+  console.log("R11 basil willpower", basil.willpower, "cost", basil.cost); const t = mk({ hand: [basil], inkwell: 20 }, { play: Array(Math.min(4, basil.willpower)).fill(q) });
+  const b = t.id(basil, P1, "hand");
+  t.s.dispatch("playCard", P1, { cardId: b, cost: "standard" });
+  console.log("R11 bag", JSON.stringify(t.bag().map((x: any) => x.src + "/" + x.ab + "/" + x.ch)), "pend", (t.st().G.pendingEffects ?? []).length);
+  const mine = t.bag().find((x: any) => x.ch === P1);
+  if (mine) { const r = t.s.dispatch("resolveBag", P1, { bagId: mine.id, resolveOptional: true, targets: [b] }); console.log("R11 bounce self", r.success, r.error ?? "", JSON.stringify(t.meta(b)), "pend", JSON.stringify((t.st().G.pendingEffects ?? []).map((p: any) => ({ id: p.id, ch: p.chooserId, t: p.type })))); for (const p of t.st().G.pendingEffects ?? []) { const r2 = t.s.dispatch("resolveEffect", p.chooserId, { effectId: p.id, params: { targets: [b] } }); console.log("R11 resolveEffect", r2.success, r2.error ?? "", JSON.stringify(t.meta(b))); } }
+  for (let i = 0; i < 4 && t.bag().length; i++) { const x = t.bag()[0]; const r = t.s.dispatch("resolveBag", x.ch, { bagId: x.id, resolveOptional: true }); console.log("R11 resolve", x.src, r.success, r.error ?? ""); }
+  for (let i = 0; i < 6 && t.bag().length; i++) { const x = t.bag()[0]; t.s.dispatch("resolveBag", x.ch, { bagId: x.id, resolveOptional: true }); } console.log("R11 queens", basil.willpower, "basil now", JSON.stringify(t.meta(b)), "history", JSON.stringify(t.s.getMoveHistory().map((m: any) => m.moveId)));
+  if (t.meta(b).zone.startsWith("hand")) { const r3 = t.s.dispatch("playCard", P1, { cardId: b, cost: "standard" }); console.log("R11 replayed", r3.success, r3.error ?? "", JSON.stringify(t.meta(b))); }
+});

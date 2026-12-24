@@ -1,0 +1,617 @@
+import { it, expect } from "bun:test";
+import { LorcanaMultiplayerTestEngine as E, PLAYER_ONE as P1, PLAYER_TWO as P2, createMockCharacter as mc, createMockLocation as ml, createMockItem as mi } from "@tcg/lorcana-engine/testing";
+import { allCards } from "./catalog-data";
+const C=(s:string,n:number)=>{const c=allCards.find((c:any)=>c.set===s&&c.cardNumber===n&&!c.specialRarity) as any; if(!c) throw new Error("no card "+s+" "+n); return c;};
+const name=(c:any)=>c.set+"-"+c.cardNumber+" "+c.name+(c.version?" - "+c.version:"");
+const bag=(g:any)=>g.asPlayerOne().getBagEffects().length;
+
+const loc1=ml({id:"rv-loc1",name:"Weak Place",cost:2,willpower:1,moveCost:1,lore:0});
+for (const [s,n] of [["001",104],["001",118],["001",190],["001",192],["001",193],["002",183],["002",185],["002",122],["002",125],["003",105],["003",173],["003",187],["003",190],["003",154],["003",192],["003",193],["003",199],["004",193],["004",204],["005",185],["005",173],["006",191],["007",200],["007",137],["007",83],["008",200],["009",127],["010",187],["010",191],["010",200],["012",204],["013",165],["013",194],["014",193],["014",195],["014",190],["014",184]] as [string,number][]) {
+  it("banish-loc "+s+" "+n, () => {
+    const c=C(s,n);
+    const buddy=mc({id:"rv-buddy",name:"Mickey Mouse",version:"Rv",cost:2,strength:3,willpower:5,classifications:["Hero","Detective","Floodborn"]});
+    const isChar=c.cardType==="character";
+    const g=E.createWithFixture({play: c.cardType==="action"?[buddy]:[c,buddy], hand:c.cardType==="action"?[c]:[], inkwell:12, deck:10},{play:[loc1], deck:10, lore:5});
+    if (c.cardType==="action") g.asPlayerOne().playCard(c);
+    const attacker= isChar ? c : buddy;
+    const l1=g.getLore(P1), l2=g.getLore(P2), h=g.getCardInstanceIdsInZone("hand",P1).length;
+    const r=g.asPlayerOne().challenge(attacker, loc1);
+    const b=g.asPlayerOne().getBagEffects();
+    console.log("R", name(c), "|ok", r.success, (r as any).error??"", "|bag", b.length, "|lore", g.getLore(P1)-l1, g.getLore(P2)-l2, "|hand", g.getCardInstanceIdsInZone("hand",P1).length-h, "|drops", g.getInkDrops(P1), "|zone", g.asPlayerOne().getCard(loc1)?.zone);
+  });
+}
+it("ming/donald/mulan lore", () => {
+  for (const [s,n] of [["013",129],["005",122],["007",123]] as [string,number][]) {
+    const c=C(s,n);
+    const loc=ml({id:"rv-loc",name:"Far Place",cost:2,willpower:20,moveCost:1,lore:0});
+    const g=E.createWithFixture({play:[c], inkwell:12, deck:10},{play:[loc], deck:10, lore:5});
+    const r=g.asPlayerOne().challenge(c, loc);
+    console.log("R2", name(c), r.success, "bag", bag(g), "p2lore", g.getLore(P2), "exerted", g.asPlayerOne().isExerted(c));
+  }
+});
+import { it, expect } from "bun:test";
+import { LorcanaMultiplayerTestEngine as E, PLAYER_ONE as P1, PLAYER_TWO as P2, createMockCharacter as mc, createMockLocation as ml, createMockItem as mi } from "@tcg/lorcana-engine/testing";
+import { allCards } from "./catalog-data";
+const C=(s:string,n:number)=>{const c=allCards.find((c:any)=>c.set===s&&c.cardNumber===n&&!c.specialRarity) as any; if(!c) throw new Error("no card "+s+" "+n); return c;};
+const name=(c:any)=>c.set+"-"+c.cardNumber+" "+c.name+(c.version?" - "+c.version:"");
+const bag=(g:any)=>g.asPlayerOne().getBagEffects().length;
+
+const loc=ml({id:"rv-loc",name:"Far Place",cost:2,willpower:20,moveCost:1,lore:0});
+const loc1=ml({id:"rv-loc1",name:"Weak Place",cost:2,willpower:1,moveCost:1,lore:0});
+for (const [s,n] of [["004",121],["004",92],["004",131],["004",135],["005",122],["005",126],["007",26],["007",139],["007",94],["007",134],["007",141],["007",123],["010",119],["012",132],["013",130],["013",120],["013",129]] as [string,number][]) {
+  it("loc-challenge "+s+" "+n, () => {
+    const c=C(s,n);
+    const buddy=mc({id:"rv-buddy",name:"Mickey Mouse",version:"Rv",cost:2,strength:3,willpower:5,classifications:["Hero","Gargoyle","Storyborn"]});
+    const isChar=c.cardType==="character";
+    const play:any[]= c.cardType==="action"? [buddy] : [c, buddy];
+    if (name(c).includes("Mad Hatter")) play[1]={card:buddy,damage:1};
+    const g=E.createWithFixture({play, hand:c.cardType==="action"?[c]:[], inkwell:12, deck:10, discard:[C(s,n)]},{play:[loc], deck:10});
+    if (c.cardType==="action") g.asPlayerOne().playCard(c);
+    const attacker= isChar && !name(c).includes("Mad Hatter") ? c : buddy;
+    const l1=g.getLore(P1), l2=g.getLore(P2);
+    const r=g.asPlayerOne().challenge(attacker, loc);
+    const b=g.asPlayerOne().getBagEffects();
+    console.log("R", name(c), "|ok", r.success, (r as any).error??"", "|bag", b.length, "|pending", g.asPlayerOne().getPendingEffects().length, "|lore", g.getLore(P1)-l1, g.getLore(P2)-l2, "|loc dmg", g.asPlayerOne().getCard(loc)?.damage);
+  });
+}
+import { it, expect } from "bun:test";
+import { LorcanaMultiplayerTestEngine as E, PLAYER_ONE as P1, PLAYER_TWO as P2, createMockCharacter as mc, createMockLocation as ml, createMockItem as mi } from "@tcg/lorcana-engine/testing";
+import { allCards } from "./catalog-data";
+const C=(s:string,n:number)=>{const c=allCards.find((c:any)=>c.set===s&&c.cardNumber===n&&!c.specialRarity) as any; if(!c) throw new Error("no card "+s+" "+n); return c;};
+const name=(c:any)=>c.set+"-"+c.cardNumber+" "+c.name+(c.version?" - "+c.version:"");
+const bag=(g:any)=>g.asPlayerOne().getBagEffects().length;
+
+const b=(id:string,o:any={})=>mc({id:"rv-"+id,name:"N"+id,cost:2,strength:2,willpower:6,lore:1,...o});
+const by=(s:string,n:number)=>C(s,n);
+function drive(p:any, targets:any[]){ const log:string[]=[]; 
+  for(let i=0;i<4;i++){ const e=p.getBagEffects()[0]; const pe=p.getPendingEffects()[0]; if(!e&&!pe) break;
+    let r:any = pe ? p.resolveNextPending({resolveOptional:true,targets}) : p.resolveBag(e.id,{resolveOptional:true,targets});
+    if(!r.success){ log.push("ERR "+(r.error??r.errorCode)); r = pe ? p.resolveNextPending({resolveOptional:true}) : p.resolveBag(e.id,{resolveOptional:true}); if(!r.success){log.push("ERR2 "+(r.error??r.errorCode)); break;} }
+  }
+  return log.join(";")+" left="+(p.getBagEffects().length+p.getPendingEffects().length);
+}
+const play=(s:string,n:number,opts:any={})=>{ const c=by(s,n); const opp=b("opp"), opp2=b("opp2");
+  const g=E.createWithFixture({hand:[c,...(opts.hand??[])],play:opts.play??[],discard:opts.discard??[],inkwell:12,deck:10},{play:[opp,opp2],deck:10});
+  return {c,g,opp,opp2}; };
+it("discard cost with empty hand", () => {
+  for (const [s,n] of [["010",184],["012",82],["013",80],["007",36]] as [string,number][]) {
+    const {c,g,opp}=play(s,n); const r=g.asPlayerOne().playCard(c); const d=drive(g.asPlayerOne(),[opp]);
+    console.log("R",name(c),"play",r.success,"hand",g.getCardInstanceIdsInZone("hand",P1).length,d,"| opp zone",g.asPlayerTwo().getCardZone(opp),"dmg",g.asPlayerOne().getCard(opp)?.damage,"str",g.asPlayerOne().getCard(opp)?.strength);
+  }
+});
+it("Twin Fire / Lose the Way empty hand", () => {
+  { const {c,g,opp,opp2}=play("006",197); const r=g.asPlayerOne().playCard(c,{targets:[opp]}); const d=drive(g.asPlayerOne(),[opp2]);
+    console.log("R",name(c),r.success,d,"opp dmg",g.asPlayerOne().getCard(opp).damage,"opp2 dmg",g.asPlayerOne().getCard(opp2).damage); }
+  { const {c,g,opp}=play("006",63); const r=g.asPlayerOne().playCard(c,{targets:[opp]}); const d=drive(g.asPlayerOne(),[opp]);
+    g.asPlayerOne().passTurn(); console.log("R",name(c),r.success,d,"opp exerted after their ready step",g.asPlayerOne().isExerted(opp)); }
+});
+it("other-character damage cost with none", () => {
+  for (const [s,n] of [["008",47],["008",48]] as [string,number][]) {
+    const {c,g,opp}=play(s,n); const h=g.getCardInstanceIdsInZone("hand",P1).length; const r=g.asPlayerOne().playCard(c); const d=drive(g.asPlayerOne(),[opp]);
+    console.log("R",name(c),r.success,d,"| opp zone",g.asPlayerTwo().getCardZone(opp),"cards drawn",g.getCardInstanceIdsInZone("hand",P1).length-h+1);
+  }
+  { const c=by("007",53); const g=E.createWithFixture({play:[c],deck:10},{deck:10}); const r=g.asPlayerOne().quest(c); const d=drive(g.asPlayerOne(),[P2]);
+    console.log("R",name(c),r.success,d,"p2 discard",g.getCardInstanceIdsInZone("discard",P2).length); }
+});
+it("Ralph no item", () => {
+  const c=by("006",190); const g=E.createWithFixture({play:[c],deck:10},{deck:10}); const r=g.asPlayerOne().quest(c); const l=g.getLore(P1); const d=drive(g.asPlayerOne(),[]);
+  console.log("R",name(c),r.success,d,"bonus lore",g.getLore(P1)-l);
+});
+it("Goofy set for adventure no other", () => {
+  const c=by("009",74); const l1=ml({id:"rv-l1",name:"L1",cost:1,willpower:5,moveCost:1,lore:0});
+  const g=E.createWithFixture({play:[c,l1],inkwell:5,deck:10},{deck:10}); g.asPlayerOne().moveCharacterToLocation(c,l1); const h=g.getCardInstanceIdsInZone("hand",P1).length; const d=drive(g.asPlayerOne(),[]);
+  console.log("R",name(c),d,"drawn",g.getCardInstanceIdsInZone("hand",P1).length-h);
+});
+it("Roller Bob with 1 card / 0", () => {
+  for (const k of [0,1]) { const d1=b("d1"); const {c,g}=play("012",113,{discard:k?[d1]:[]}); const r=g.asPlayerOne().playCard(c); const d=drive(g.asPlayerOne(),k?[d1]:[]);
+    console.log("R",name(c),"discard cards",k,r.success,d,"rush",g.asPlayerOne().hasKeyword(c,"Rush")); }
+});
+it("Hades looking for a deal no opp", () => {
+  const c=by("010",56); const g=E.createWithFixture({hand:[c],inkwell:12,deck:10},{deck:10}); g.asPlayerOne().playCard(c); const d=drive(g.asPlayerOne(),[]);
+  console.log("R",name(c),d,"hand",g.getCardInstanceIdsInZone("hand",P1).length);
+});
+it("Queen / Stitch start of turn", () => {
+  { const c=by("009",1); const ch=b("dc"), filler=b("filler");
+    const g=E.createWithFixture({play:[c],hand:[filler],discard:[ch],deck:10},{deck:10}); g.asPlayerOne().passTurn(); g.asPlayerTwo().passTurn(); const d=drive(g.asPlayerOne(),[ch]);
+    console.log("R",name(c),d,"discard-card zone",g.asPlayerOne().getCardZone(ch),"filler",g.asPlayerOne().getCardZone(filler)); }
+  { const c=by("008",166); 
+    const g=E.createWithFixture({discard:[c],deck:10},{deck:10}); g.asPlayerOne().passTurn(); g.asPlayerTwo().passTurn(); const hand=g.getCardInstanceIdsInZone("hand",P1).length; const bagN=bag(g);
+    console.log("R",name(c),"hand",hand,"bag",bagN); 
+    const g2=E.createWithFixture({discard:[c],hand:[],deck:0},{deck:10}); }
+});
+import { it, expect } from "bun:test";
+import { LorcanaMultiplayerTestEngine as E, PLAYER_ONE as P1, PLAYER_TWO as P2, createMockCharacter as mc, createMockLocation as ml, createMockItem as mi } from "@tcg/lorcana-engine/testing";
+import { allCards } from "./catalog-data";
+const C=(s:string,n:number)=>{const c=allCards.find((c:any)=>c.set===s&&c.cardNumber===n&&!c.specialRarity) as any; if(!c) throw new Error("no card "+s+" "+n); return c;};
+const name=(c:any)=>c.set+"-"+c.cardNumber+" "+c.name+(c.version?" - "+c.version:"");
+const bag=(g:any)=>g.asPlayerOne().getBagEffects().length;
+
+it("loc extra", () => {
+  const loc=ml({id:"rv-loc",name:"Far Place",cost:2,willpower:20,moveCost:1,lore:0});
+  const b=mc({id:"rv-b",name:"Buddy",cost:2,strength:3,willpower:5,lore:1});
+  let c=C("007",139); let g=E.createWithFixture({play:[c,b],deck:10},{play:[loc],deck:10});
+  g.asPlayerOne().challenge(c,loc); console.log("R Goofy buddy lore", g.asPlayerOne().getCard(b).lore);
+  c=C("007",141); g=E.createWithFixture({play:[c,b],deck:10},{play:[loc],deck:10});
+  g.asPlayerOne().challenge(c,loc); console.log("R Mulan buddy can challenge ready", g.asPlayerOne().hasGrantedAbility(b,"can-challenge-ready"));
+  c=C("004",121); g=E.createWithFixture({play:[c,{card:b,damage:1}],deck:10},{play:[loc],deck:10});
+  g.asPlayerOne().challenge(c,loc); console.log("R Raya lore", g.getLore(P1));
+  c=C("004",131); const h=mc({id:"rv-h",name:"Handguy",cost:3});
+  g=E.createWithFixture({play:[c,b],hand:[h],inkwell:2,deck:10},{play:[loc],deck:10});
+  g.asPlayerOne().challenge(b,loc); console.log("R Proclamation play cost3 with 2 ink", g.asPlayerOne().playCard(h).success);
+  c=C("004",135); g=E.createWithFixture({play:[c,{card:b,atLocation:c}],deck:10},{play:[loc],deck:10});
+  g.asPlayerOne().challenge(b,loc); console.log("R Snuggly lore", g.getLore(P1));
+});
+it("double triggers", () => {
+  for (const [s,n] of [["013",55],["013",192],["013",176],["014",86],["014",168]] as [string,number][]) {
+    const c=C(s,n);
+    const item=mi({id:"rv-item",name:"Other Trinket",cost:1});
+    const f=mc({id:"rv-f",name:"Filler",cost:1});
+    const g=E.createWithFixture({hand:[c,f],inkwell:12,deck:10},{play:[item],deck:10});
+    const r=g.asPlayerOne().playCard(c);
+    console.log("R", name(c), JSON.stringify(c.classifications), r.success, "lore", g.getLore(P1), "drops", g.getInkDrops(P1), "bag", bag(g));
+  }
+});
+it("Iago ready with one exerted ally", () => {
+  const c=C("008",195); const b=mc({id:"rv-b",name:"Buddy",cost:2});
+  const att=mc({id:"rv-a",name:"Attacker",cost:2,strength:1,willpower:9});
+  for (const exerted of [true,false]) {
+    const g=E.createWithFixture({play:[att],deck:10},{play:[{card:c,exerted},{card:b,exerted:true}],deck:10});
+    console.log("R Iago exerted="+exerted, "restriction", g.asPlayerOne().hasRestriction(c,"cant-be-challenged"), "challenge", g.asPlayerOne().challenge(att,c).success);
+  }
+});
+it("Nick Wilde alone with Support from Ranger Plane", () => {
+  const c=C("006",148); const plane=C("012",167);
+  const g=E.createWithFixture({play:[c,plane],deck:10},{deck:10});
+  console.log("R Nick printed", c.strength, "now", g.asPlayerOne().getCard(c).strength, "support", g.asPlayerOne().hasKeyword(c,"Support"));
+});
+import { it, expect } from "bun:test";
+import { LorcanaMultiplayerTestEngine as E, PLAYER_ONE as P1, PLAYER_TWO as P2, createMockCharacter as mc, createMockLocation as ml, createMockItem as mi } from "@tcg/lorcana-engine/testing";
+import { allCards } from "./catalog-data";
+const C=(s:string,n:number)=>{const c=allCards.find((c:any)=>c.set===s&&c.cardNumber===n&&!c.specialRarity) as any; if(!c) throw new Error("no card "+s+" "+n); return c;};
+const name=(c:any)=>c.set+"-"+c.cardNumber+" "+c.name+(c.version?" - "+c.version:"");
+const bag=(g:any)=>g.asPlayerOne().getBagEffects().length;
+
+const b=(id:string,o:any={})=>mc({id:"rv-"+id,name:"N"+id,cost:2,strength:2,willpower:6,lore:1,...o});
+it("direct", () => {
+  for (const [s,n] of [["008",47],["008",48],["008",70]] as [string,number][]) {
+    const c=C(s,n); const opp=b("opp");
+    const g=E.createWithFixture({hand:[c],inkwell:12,deck:10},{play:[opp],deck:10});
+    g.asPlayerOne().playCard(c); const e=g.asPlayerOne().getBagEffects()[0];
+    const r=e? g.asPlayerOne().resolveBag(e.id,{resolveOptional:true}) : null;
+    const p=g.asPlayerOne().getPendingEffects();
+    console.log("R",name(c),"bag",!!e,"resolve",r?.success,(r as any)?.error??"","pending",p.length,"hand",g.getCardInstanceIdsInZone("hand",P1).length,"opp",g.asPlayerTwo().getCardZone(opp), "self dmg", g.asPlayerOne().getCard(c).damage, "kw", g.asPlayerOne().hasKeyword(c,"Challenger"));
+  }
+});
+it("Medusa diamond direct", () => {
+  const c=C("007",53); const g=E.createWithFixture({play:[c],deck:10},{deck:10}); g.asPlayerOne().quest(c);
+  const e=g.asPlayerOne().getBagEffects()[0];
+  const r=g.asPlayerOne().resolveBag(e.id,{resolveOptional:true});
+  console.log("R",name(c),"resolve",r.success,(r as any).error??"","pending",g.asPlayerOne().getPendingEffects().length,"p2 discard",g.getCardInstanceIdsInZone("discard",P2).length);
+  if (g.asPlayerOne().getPendingEffects().length) { const r2=g.asPlayerOne().resolveNextPending({targets:[P2]}); console.log("R after", r2.success,(r2 as any).error??"", g.getCardInstanceIdsInZone("discard",P2).length); }
+});
+it("Goofy adventure direct", () => {
+  const c=C("009",74); const l1=ml({id:"rv-l1",name:"L1",cost:1,willpower:5,moveCost:1,lore:0});
+  const g=E.createWithFixture({play:[c,l1],inkwell:5,deck:10},{deck:10}); g.asPlayerOne().moveCharacterToLocation(c,l1); const h=g.getCardInstanceIdsInZone("hand",P1).length;
+  const e=g.asPlayerOne().getBagEffects()[0]; const r=e?g.asPlayerOne().resolveBag(e.id,{resolveOptional:true}):null;
+  console.log("R",name(c),"bag",!!e,"resolve",r?.success,"pending",g.asPlayerOne().getPendingEffects().length,"drawn with no other character",g.getCardInstanceIdsInZone("hand",P1).length-h);
+});
+import { it, expect } from "bun:test";
+import { LorcanaMultiplayerTestEngine as E, PLAYER_ONE as P1, PLAYER_TWO as P2, createMockCharacter as mc, createMockLocation as ml, createMockItem as mi } from "@tcg/lorcana-engine/testing";
+import { allCards } from "./catalog-data";
+const C=(s:string,n:number)=>{const c=allCards.find((c:any)=>c.set===s&&c.cardNumber===n&&!c.specialRarity) as any; if(!c) throw new Error("no card "+s+" "+n); return c;};
+const name=(c:any)=>c.set+"-"+c.cardNumber+" "+c.name+(c.version?" - "+c.version:"");
+const bag=(g:any)=>g.asPlayerOne().getBagEffects().length;
+
+const b=(id:string,o:any={})=>mc({id:"rv-"+id,name:"N"+id,cost:2,strength:2,willpower:9,lore:1,...o});
+const by=(nm:string)=>allCards.find((x:any)=>x.name+" - "+x.version===nm) as any;
+it("opponent removes damage from my character", () => {
+  const glow=allCards.find((x:any)=>x.name==="Healing Glow") as any;
+  for (const nm of ["Isabela Madrigal - Caring Cultivator","Aurora - Waking Beauty"]) {
+    const c=by(nm); const v=b("v");
+    const g=E.createWithFixture({play:[{card:c,exerted:false},{card:v,damage:2}],deck:10},{hand:[glow],inkwell:5,deck:10});
+    g.asPlayerOne().passTurn(); const l=g.getLore(P1); const r=g.asPlayerTwo().playCard(glow,{targets:[v]});
+    console.log("R",name(c),"opp Healing Glow",r.success,"my dmg",g.asPlayerOne().getCard(v).damage,"p1 bag",bag(g),"p1 lore+",g.getLore(P1)-l);
+  }
+});
+import { it, expect } from "bun:test";
+import { LorcanaMultiplayerTestEngine as E, PLAYER_ONE as P1, PLAYER_TWO as P2, createMockCharacter as mc, createMockLocation as ml, createMockItem as mi } from "@tcg/lorcana-engine/testing";
+import { allCards } from "./catalog-data";
+const C=(s:string,n:number)=>{const c=allCards.find((c:any)=>c.set===s&&c.cardNumber===n&&!c.specialRarity) as any; if(!c) throw new Error("no card "+s+" "+n); return c;};
+const name=(c:any)=>c.set+"-"+c.cardNumber+" "+c.name+(c.version?" - "+c.version:"");
+const bag=(g:any)=>g.asPlayerOne().getBagEffects().length;
+
+const b=(id:string,o:any={})=>mc({id:"rv-"+id,name:"N"+id,cost:2,strength:2,willpower:9,lore:1,...o});
+const by=(nm:string)=>allCards.find((x:any)=>x.name+" - "+x.version===nm) as any;
+it("opponent removes damage from my character", () => {
+  const glow=allCards.find((x:any)=>x.name==="Healing Glow") as any;
+  for (const nm of ["Isabela Madrigal - Caring Cultivator","Aurora - Waking Beauty"]) {
+    const c=by(nm); const v=b("v");
+    const g=E.createWithFixture({play:[{card:c,exerted:false},{card:v,damage:2}],deck:10},{hand:[glow],inkwell:5,deck:10});
+    g.asPlayerOne().passTurn(); const l=g.getLore(P1); const r=g.asPlayerTwo().playCard(glow,{targets:[v]});
+    const e=g.asPlayerOne().getBagEffects()[0]; if(e){const rr=g.asPlayerOne().resolveBag(e.id); console.log("R resolved",rr.success,"lore+ now",g.getLore(P1)-l);} console.log("R",name(c),"opp Healing Glow",r.success,"my dmg",g.asPlayerOne().getCard(v).damage,"p1 bag",bag(g),"p1 lore+",g.getLore(P1)-l);
+  }
+});
+import { it, expect } from "bun:test";
+import { LorcanaMultiplayerTestEngine as E, PLAYER_ONE as P1, PLAYER_TWO as P2, createMockCharacter as mc, createMockLocation as ml, createMockItem as mi } from "@tcg/lorcana-engine/testing";
+import { allCards } from "./catalog-data";
+const C=(s:string,n:number)=>{const c=allCards.find((c:any)=>c.set===s&&c.cardNumber===n&&!c.specialRarity) as any; if(!c) throw new Error("no card "+s+" "+n); return c;};
+const name=(c:any)=>c.set+"-"+c.cardNumber+" "+c.name+(c.version?" - "+c.version:"");
+const bag=(g:any)=>g.asPlayerOne().getBagEffects().length;
+
+const b=(id:string,o:any={})=>mc({id:"rv-"+id,name:"N"+id,cost:2,strength:2,willpower:6,lore:1,...o});
+const by=(nm:string)=>allCards.find((x:any)=>x.name+" - "+x.version===nm) as any;
+it("Pabbie / Rapunzel with King Louie on opponent turn", () => {
+  for (const nm of ["Grand Pabbie - Oldest and Wisest","Rapunzel - Gifted Artist"]) {
+    for (const turn of ["own","opp"]) {
+      const c=by(nm), louie=C("002",12);
+      const weak=b("weak",{willpower:1}), att=b("att",{strength:2, willpower:9});
+      const g=E.createWithFixture({play:[c,{card:louie,damage:2},{card:weak,exerted:true}],deck:10},{play:[{card:att,exerted:turn==="own"}],deck:10});
+      let r:any;
+      if (turn==="opp") { g.asPlayerOne().passTurn(); r=g.asPlayerTwo().challenge(att,weak); }
+      else r=g.asPlayerOne().challenge(c.name==="Rapunzel"?louie:louie,att);
+      if (turn==="own") { /* banish a character with an action instead */ }
+      const l=g.getLore(P1);
+      const e=g.asPlayerOne().getBagEffects()[0];
+      if (e) g.asPlayerOne().resolveBag(e.id,{resolveOptional:true});
+      console.log("R",nm,turn,"ok",r.success,"louie damage",g.asPlayerOne().getCard(louie)?.damage,"follow-up bag",bag(g),"lore+",g.getLore(P1)-l);
+    }
+  }
+});
+it("Madrigal shift negative", () => {
+  const c=C("013",30); const shiftTarget=b("t",{name:"Somebody",classifications:["Storyborn","Puppy"]});
+  const g=E.createWithFixture({play:[shiftTarget],hand:[c],inkwell:3,deck:10},{deck:10});
+  console.log("R madrigal onto puppy", g.asPlayerOne().playCard(c,{cost:{cost:"shift",shiftTarget}} as any).success);
+});
+import { it, expect } from "bun:test";
+import { LorcanaMultiplayerTestEngine as E, PLAYER_ONE as P1, PLAYER_TWO as P2, createMockCharacter as mc, createMockLocation as ml, createMockItem as mi } from "@tcg/lorcana-engine/testing";
+import { allCards } from "./catalog-data";
+const C=(s:string,n:number)=>{const c=allCards.find((c:any)=>c.set===s&&c.cardNumber===n&&!c.specialRarity) as any; if(!c) throw new Error("no card "+s+" "+n); return c;};
+const name=(c:any)=>c.set+"-"+c.cardNumber+" "+c.name+(c.version?" - "+c.version:"");
+const bag=(g:any)=>g.asPlayerOne().getBagEffects().length;
+
+const b=(id:string,o:any={})=>mc({id:"rv-"+id,name:"N"+id,cost:2,strength:2,willpower:6,lore:1,...o});
+const by=(nm:string)=>allCards.find((x:any)=>x.name+" - "+x.version===nm) as any;
+it("control own turn", () => {
+  for (const nm of ["Grand Pabbie - Oldest and Wisest","Rapunzel - Gifted Artist"]) {
+    const c=by(nm), louie=C("002",12); const weak=b("weak",{willpower:1}), att=b("att");
+    const g=E.createWithFixture({play:[c,{card:louie,damage:2},att],deck:10},{play:[{card:weak,exerted:true}],deck:10});
+    const r=g.asPlayerOne().challenge(att,weak); const l=g.getLore(P1);
+    const e=g.asPlayerOne().getBagEffects()[0]; if (e) g.asPlayerOne().resolveBag(e.id,{resolveOptional:true});
+    console.log("R control",nm,r.success,"louie dmg",g.asPlayerOne().getCard(louie).damage,"follow-up bag",bag(g),"lore+",g.getLore(P1)-l);
+  }
+});
+import { it, expect } from "bun:test";
+import { LorcanaMultiplayerTestEngine as E, PLAYER_ONE as P1, PLAYER_TWO as P2, createMockCharacter as mc, createMockLocation as ml, createMockItem as mi } from "@tcg/lorcana-engine/testing";
+import { allCards } from "./catalog-data";
+const C=(s:string,n:number)=>{const c=allCards.find((c:any)=>c.set===s&&c.cardNumber===n&&!c.specialRarity) as any; if(!c) throw new Error("no card "+s+" "+n); return c;};
+const name=(c:any)=>c.set+"-"+c.cardNumber+" "+c.name+(c.version?" - "+c.version:"");
+const bag=(g:any)=>g.asPlayerOne().getBagEffects().length;
+
+const b=(id:string,o:any={})=>mc({id:"rv-"+id,name:"N"+id,cost:2,strength:1,willpower:9,lore:1,...o});
+it("Iago ready with one other exerted character", () => {
+  const c=C("008",195), ally=b("ally");
+  const att=b("att",{abilities:[{type:"static",effect:{type:"grant-ability",ability:"can-challenge-ready",target:"SELF"}}]});
+  for (const n of [1]) {
+    const g=E.createWithFixture({play:[att],deck:10},{play:[c,{card:ally,exerted:true}],deck:10});
+    console.log("R iago ready + 1 exerted ally: challenge allowed", g.asPlayerOne().challenge(att,c).success);
+  }
+});
+it("Beast two copies etc: Hades fast-talk style control", () => {
+  const c=C("008",47); const opp=b("opp"), mine=b("mine");
+  const g=E.createWithFixture({hand:[c],play:[mine],inkwell:12,deck:10},{play:[opp],deck:10});
+  g.asPlayerOne().playCard(c); g.asPlayerOne().resolveBag(g.asPlayerOne().getBagEffects()[0].id,{resolveOptional:true});
+  const r=g.asPlayerOne().resolveNextPending({targets:[opp]});
+  console.log("R medusa47 with own char present, only return target given", r.success, "opp", g.asPlayerTwo().getCardZone(opp), "mine dmg", g.asPlayerOne().getCard(mine).damage, "pending", g.asPlayerOne().getPendingEffects().length);
+});
+import { it, expect } from "bun:test";
+import { LorcanaMultiplayerTestEngine as E, PLAYER_ONE as P1, PLAYER_TWO as P2, createMockCharacter as mc, createMockLocation as ml, createMockItem as mi } from "@tcg/lorcana-engine/testing";
+import { allCards } from "./catalog-data";
+const C=(s:string,n:number)=>{const c=allCards.find((c:any)=>c.set===s&&c.cardNumber===n&&!c.specialRarity) as any; if(!c) throw new Error("no card "+s+" "+n); return c;};
+const name=(c:any)=>c.set+"-"+c.cardNumber+" "+c.name+(c.version?" - "+c.version:"");
+const bag=(g:any)=>g.asPlayerOne().getBagEffects().length;
+
+it("loc extra", () => {
+  const loc=ml({id:"rv-loc",name:"Far Place",cost:2,willpower:20,moveCost:1,lore:0});
+  const b=mc({id:"rv-b",name:"Buddy",cost:2,strength:3,willpower:5,lore:1});
+  let c=C("007",141); let g=E.createWithFixture({play:[c,b],deck:10},{play:[loc],deck:10});
+  g.asPlayerOne().challenge(c,loc); console.log("R Mulan buddy can challenge ready", g.hasGrantedAbility(b,"can-challenge-ready"));
+  c=C("004",121); g=E.createWithFixture({play:[c,{card:b,damage:1}],deck:10},{play:[loc],deck:10});
+  g.asPlayerOne().challenge(c,loc); console.log("R Raya lore", g.getLore(P1));
+  c=C("004",131); const h=mc({id:"rv-h",name:"Handguy",cost:3});
+  g=E.createWithFixture({play:[c,b],hand:[h],inkwell:2,deck:10},{play:[loc],deck:10});
+  g.asPlayerOne().challenge(b,loc); console.log("R Proclamation play cost3 with 2 ink", g.asPlayerOne().playCard(h).success);
+  c=C("004",135); g=E.createWithFixture({play:[c,{card:b,atLocation:c}],deck:10},{play:[loc],deck:10});
+  g.asPlayerOne().challenge(b,loc); console.log("R Snuggly lore", g.getLore(P1));
+});
+it("Iago", () => {
+  const c=C("008",195); const b=mc({id:"rv-b",name:"Buddy",cost:2});
+  const att=mc({id:"rv-a",name:"Attacker",cost:2,strength:1,willpower:9});
+  for (const exerted of [true,false]) {
+    const g=E.createWithFixture({play:[att],deck:10},{play:[{card:c,exerted},{card:b,exerted:true}],deck:10});
+    console.log("R Iago exerted="+exerted, "restriction", g.hasRestriction(c,"cant-be-challenged"), "challenge", g.asPlayerOne().challenge(att,c).success);
+  }
+});
+it("Minnie no mickey / with mickey", () => {
+  const c=C("005",126); const def=mc({id:"rv-d",name:"Def",cost:2,strength:0,willpower:20});
+  const other=mc({id:"rv-o",name:"Goofy",cost:2,strength:1,willpower:5});
+  const g=E.createWithFixture({play:[c,other],deck:10},{play:[{card:def,exerted:true}],deck:10});
+  g.asPlayerOne().challenge(other,def); console.log("R minnie other-name lore", g.getLore(P1));
+});
+import { it, expect } from "bun:test";
+import { LorcanaMultiplayerTestEngine as E, PLAYER_ONE as P1, PLAYER_TWO as P2, createMockCharacter as mc, createMockLocation as ml, createMockItem as mi } from "@tcg/lorcana-engine/testing";
+import { allCards } from "./catalog-data";
+const C=(s:string,n:number)=>{const c=allCards.find((c:any)=>c.set===s&&c.cardNumber===n&&!c.specialRarity) as any; if(!c) throw new Error("no card "+s+" "+n); return c;};
+const name=(c:any)=>c.set+"-"+c.cardNumber+" "+c.name+(c.version?" - "+c.version:"");
+const bag=(g:any)=>g.asPlayerOne().getBagEffects().length;
+
+const b=(id:string,o:any={})=>mc({id:"rv-"+id,name:"N"+id,cost:2,strength:2,willpower:6,lore:1,...o});
+it("medusa 47 with no other char", () => {
+  const c=C("008",47); const opp=b("opp");
+  const g=E.createWithFixture({hand:[c],inkwell:12,deck:10},{play:[opp],deck:10});
+  g.asPlayerOne().playCard(c); g.asPlayerOne().resolveBag(g.asPlayerOne().getBagEffects()[0].id,{resolveOptional:true});
+  const r=g.asPlayerOne().resolveNextPending({targets:[opp]});
+  console.log("R",name(c),"choose opp to return", r.success,(r as any).error??"","opp zone",g.asPlayerTwo().getCardZone(opp),"own dmg",g.asPlayerOne().getCard(c).damage);
+});
+it("Hades 48 on quest, no other char", () => {
+  const c=C("008",48); const g=E.createWithFixture({play:[c],deck:10},{deck:10});
+  g.asPlayerOne().quest(c); const h=g.getCardInstanceIdsInZone("hand",P1).length; const e=g.asPlayerOne().getBagEffects()[0];
+  const r=g.asPlayerOne().resolveBag(e.id,{resolveOptional:true});
+  console.log("R",name(c),"quest",r.success,"drawn",g.getCardInstanceIdsInZone("hand",P1).length-h,"own dmg",g.asPlayerOne().getCard(c).damage);
+});
+import { it, expect } from "bun:test";
+import { LorcanaMultiplayerTestEngine as E, PLAYER_ONE as P1, PLAYER_TWO as P2, createMockCharacter as mc, createMockLocation as ml, createMockItem as mi } from "@tcg/lorcana-engine/testing";
+import { allCards } from "./catalog-data";
+const C=(s:string,n:number)=>{const c=allCards.find((c:any)=>c.set===s&&c.cardNumber===n&&!c.specialRarity) as any; if(!c) throw new Error("no card "+s+" "+n); return c;};
+const name=(c:any)=>c.set+"-"+c.cardNumber+" "+c.name+(c.version?" - "+c.version:"");
+const bag=(g:any)=>g.asPlayerOne().getBagEffects().length;
+
+const b=(id:string,o:any={})=>mc({id:"rv-"+id,name:"N"+id,cost:2,strength:2,willpower:6,lore:1,...o});
+const act=(id:string,effect:any)=>({id:"rv-"+id,canonicalId:"rv-"+id,name:id,cardType:"action",cost:0,inkable:true,inkType:["amber"],set:"001",cardNumber:900,rarity:"common",abilities:[{type:"action",effect}],text:"x"} as any);
+it("Belle Mechanic normal play discount", () => {
+  const c=C("007",126); const item=mi({id:"rv-i1",name:"I1",cost:1}), item2=mi({id:"rv-i2",name:"I2",cost:1});
+  const g=E.createWithFixture({hand:[c],discard:[item,item2],inkwell:c.cost-2,deck:10},{deck:10});
+  console.log("R belle cost",c.cost,"ink",c.cost-2,"normal play ok",g.asPlayerOne().playCard(c).success);
+});
+it("Rapunzel / Pabbie heal on opponent turn", () => {
+  for (const [s,n] of [["002",19],["002",148]] as [string,number][]) {
+    const c=C(s,n);
+    const healer=b("healer",{abilities:[{type:"triggered",name:"H",trigger:{event:"challenged",on:"SELF",timing:"whenever"},effect:{type:"remove-damage",amount:1,target:{selector:"self",count:1,owner:"you",zones:["play"],cardTypes:["character"]}}}]});
+    const att=b("att",{strength:1});
+    const g=E.createWithFixture({play:[c,{card:healer,exerted:true,damage:2}],deck:10},{play:[att],deck:10});
+    g.asPlayerOne().passTurn();
+    const l=g.getLore(P1); const r=g.asPlayerTwo().challenge(att,healer);
+    console.log("R",name(c),"opp turn challenge",r.success,"damage",g.asPlayerOne().getCard(healer).damage,"p1 bag",bag(g),"lore+",g.getLore(P1)-l);
+  }
+});
+it("Headless Horseman non-challenge banish", () => {
+  const c=C("010",125); const zap=act("zap",{type:"banish",target:{selector:"chosen",count:1,owner:"any",zones:["play"],cardTypes:["character"]}});
+  const v=b("v"), ally=b("ally");
+  const g=E.createWithFixture({play:[c,ally],hand:[zap],deck:10},{play:[v],deck:10});
+  g.asPlayerOne().playCard(zap,{targets:[v]});
+  console.log("R headless victim",g.asPlayerTwo().getCardZone(v),"ally str",g.asPlayerOne().getCard(ally).strength,"bag",bag(g));
+});
+it("Sudden Scare own character", () => {
+  const c=C("010",164); const own=b("own"), opp=b("opp");
+  const g=E.createWithFixture({play:[own],hand:[c],inkwell:c.cost,deck:10},{play:[opp],deck:10});
+  const before=g.getCardInstanceIdsInZone("inkwell",P1).length;
+  const r=g.asPlayerOne().playCard(c,{targets:[own]});
+  console.log("R scare own target",r.success,(r as any).error??"","own zone",g.asPlayerOne().getCardZone(own),"p1 ink +",g.getCardInstanceIdsInZone("inkwell",P1).length-before);
+});
+it("Promising Lead / Daisy / Ursula opposing", () => {
+  const c=C("010",162); const own=b("own"), opp=b("opp");
+  const g=E.createWithFixture({play:[own],hand:[c],inkwell:c.cost,deck:10},{play:[opp],deck:10});
+  const r=g.asPlayerOne().playCard(c,{targets:[opp]});
+  console.log("R lead on opposing",r.success,(r as any).error??"");
+});
+it("Tanana location", () => {
+  const c=C("005",156); const loc=ml({id:"rv-loc",name:"Loc",cost:1,willpower:9,moveCost:1,lore:0});
+  const g=E.createWithFixture({play:[{card:loc,damage:3}],hand:[c],inkwell:c.cost,deck:10},{deck:10});
+  g.asPlayerOne().playCard(c);
+  const e=g.asPlayerOne().getBagEffects()[0];
+  const r=e?g.asPlayerOne().resolveBag(e.id,{resolveOptional:true,targets:[loc]}):null;
+  console.log("R tanana heal location", r?.success, (r as any)?.error??"", "loc damage", g.asPlayerOne().getCard(loc).damage, "bag", bag(g), "pend", g.asPlayerOne().getPendingEffects().length);
+});
+it("Banish-item costs: self and duplicate", () => {
+  const beast=C("007",136); const it1=mi({id:"rv-it",name:"Trinket",cost:1}); const v=b("v");
+  const g=E.createWithFixture({play:[beast,it1],inkwell:4,deck:10},{play:[v],deck:10});
+  const r=(g.asPlayerOne() as any).activateAbility(beast,{costs:{banishItems:[it1,it1]},targets:[v]});
+  console.log("R beast same item twice", r.success, r.error??"", "v", g.asPlayerTwo().getCardZone(v), "item", g.asPlayerOne().getCardZone(it1));
+});
+it("Shift onto classification", () => {
+  for (const [s,n,cls] of [["007",23,"Puppy"],["013",30,"Madrigal"]] as [string,number,string][]) {
+    const c=C(s,n); const tgt=b("t",{classifications:["Storyborn",cls]});
+    const g=E.createWithFixture({play:[tgt],hand:[c],inkwell:3,deck:10},{deck:10});
+    const r=g.asPlayerOne().playCard(c,{cost:"shift",shiftTarget:tgt} as any);
+    console.log("R",name(c),"shift onto",cls,r.success,(r as any).error??"",g.asPlayerOne().getCardZone(c));
+  }
+});
+import { it, expect } from "bun:test";
+import { LorcanaMultiplayerTestEngine as E, PLAYER_ONE as P1, PLAYER_TWO as P2, createMockCharacter as mc, createMockLocation as ml, createMockItem as mi } from "@tcg/lorcana-engine/testing";
+import { allCards } from "./catalog-data";
+const C=(s:string,n:number)=>{const c=allCards.find((c:any)=>c.set===s&&c.cardNumber===n&&!c.specialRarity) as any; if(!c) throw new Error("no card "+s+" "+n); return c;};
+const name=(c:any)=>c.set+"-"+c.cardNumber+" "+c.name+(c.version?" - "+c.version:"");
+const bag=(g:any)=>g.asPlayerOne().getBagEffects().length;
+
+const b=(id:string,o:any={})=>mc({id:"rv-"+id,name:"N"+id,cost:2,strength:2,willpower:6,lore:1,...o});
+it("Rapunzel / Pabbie heal on opponent turn", () => {
+  for (const nm of ["Rapunzel - Gifted Artist","Grand Pabbie - Oldest and Wisest"]) {
+    const c=allCards.find((x:any)=>x.name+" - "+x.version===nm) as any;
+    const healer=b("healer",{abilities:[{type:"triggered",name:"H",trigger:{event:"challenged",on:"SELF",timing:"whenever"},effect:{type:"remove-damage",amount:1,target:{selector:"self",count:1,owner:"you",zones:["play"],cardTypes:["character"]}}}]});
+    const att=b("att",{strength:1});
+    for (const turn of ["opp"]) {
+    const g=E.createWithFixture({play:[c,{card:healer,exerted:true,damage:2}],deck:10},{play:[att],deck:10});
+    g.asPlayerOne().passTurn();
+    const l=g.getLore(P1); const r=g.asPlayerTwo().challenge(att,healer);
+    const first=g.asPlayerOne().getBagEffects();
+    for (const e of first) g.asPlayerOne().resolveBag(e.id);
+    console.log("R",name(c),turn,"challenge",r.success,"damage now",g.asPlayerOne().getCard(healer).damage,"follow-up bag",bag(g),"lore+",g.getLore(P1)-l);
+    }
+  }
+});
+it("Headless Horseman challenge control", () => {
+  const c=C("010",125); const v=b("v",{willpower:1}), ally=b("ally");
+  const g=E.createWithFixture({play:[c,ally],deck:10},{play:[{card:v,exerted:true}],deck:10});
+  g.asPlayerOne().challenge(ally,v);
+  console.log("R headless control: victim",g.asPlayerTwo().getCardZone(v),"ally str",g.asPlayerOne().getCard(ally).strength);
+});
+it("Beast duplicate item", () => {
+  const beast=C("007",136); const it1=mi({id:"rv-it",name:"Trinket",cost:1}), it2=mi({id:"rv-it2",name:"Trinket2",cost:1}); const v=b("v");
+  const g=E.createWithFixture({play:[beast,it1,it2],inkwell:4,deck:10},{play:[v],deck:10});
+  const r=(g.asPlayerOne() as any).activateAbility(beast,{costs:{banishItems:[it1,it1]},targets:[v]});
+  console.log("R beast same item twice", r.success, r.error??"", "v", g.asPlayerTwo().getCardZone(v), "item1", g.asPlayerOne().getCardZone(it1), "item2", g.asPlayerOne().getCardZone(it2));
+});
+it("Shift onto classification", () => {
+  for (const [s,n,cls] of [["007",23,"Puppy"],["013",30,"Madrigal"]] as [string,number,string][]) {
+    const c=C(s,n); const shiftTarget=b("t",{name:"Somebody",classifications:["Storyborn",cls]});
+    const g=E.createWithFixture({play:[shiftTarget],hand:[c],inkwell:3,deck:10},{deck:10});
+    const r=g.asPlayerOne().playCard(c,{cost:{cost:"shift",shiftTarget}} as any);
+    console.log("R",name(c),"shift onto",cls,"3 ink ->",r.success,(r as any).error??"",g.asPlayerOne().getCardZone(c), JSON.stringify(c.abilities.find((a:any)=>a.keyword==="Shift")));
+  }
+});
+import { it, expect } from "bun:test";
+import { LorcanaMultiplayerTestEngine as E, PLAYER_ONE as P1, PLAYER_TWO as P2, createMockCharacter as mc, createMockLocation as ml, createMockItem as mi } from "@tcg/lorcana-engine/testing";
+import { allCards } from "./catalog-data";
+const C=(s:string,n:number)=>{const c=allCards.find((c:any)=>c.set===s&&c.cardNumber===n&&!c.specialRarity) as any; if(!c) throw new Error("no card "+s+" "+n); return c;};
+const name=(c:any)=>c.set+"-"+c.cardNumber+" "+c.name+(c.version?" - "+c.version:"");
+const bag=(g:any)=>g.asPlayerOne().getBagEffects().length;
+
+const b=(id:string,o:any={})=>mc({id:"rv-"+id,name:"N"+id,cost:2,strength:2,willpower:6,lore:1,...o});
+const by=(nm:string)=>allCards.find((x:any)=>x.name+" - "+x.version===nm) as any;
+it("Winter Camp Hero with Grand Pabbie", () => {
+  const camp=C("004",170), pab=by("Grand Pabbie - Oldest and Wisest"); const hero=b("hero",{classifications:["Hero"],willpower:9});
+  const g=E.createWithFixture({play:[camp,pab,{card:hero,damage:6,atLocation:camp}],deck:10},{deck:10});
+  g.asPlayerOne().quest(hero); const l=g.getLore(P1);
+  for(let i=0;i<6;i++){ const pe=g.asPlayerOne().getPendingEffects()[0], e=g.asPlayerOne().getBagEffects()[0]; if(!pe&&!e)break; const r=pe?g.asPlayerOne().resolveNextPending({amount:2} as any):g.asPlayerOne().resolveBag(e.id); if(!r.success){console.log("R err",(r as any).error);break;} }
+  console.log("R wintercamp: hero damage",g.asPlayerOne().getCard(hero).damage,"lore from Pabbie (one heal of up to 4 should give 2)",g.getLore(P1)-l);
+});
+it("two Tinker Bells", () => {
+  const t=C("008",136); const big=b("big",{strength:6});
+  const g=E.createWithFixture({play:[t,t],hand:[big],inkwell:5,deck:10},{deck:10});
+  g.asPlayerOne().playCard(big);
+  let n=0; while(g.asPlayerOne().getBagEffects().length && n<4){ const r=g.asPlayerOne().resolveBag(g.asPlayerOne().getBagEffects()[0].id,{resolveOptional:true}); n++; console.log("R tink",n,r.success,"exerted",g.asPlayerOne().isExerted(big),"lore",g.getLore(P1)); if(!r.success)break; }
+});
+it("Daisy / Ursula another chosen", () => {
+  for (const [s,n] of [["012",115],["012",161]] as [string,number][]) {
+    const c=C(s,n); const opp=b("opp"); const h=b("h",{cost:1});
+    const g=E.createWithFixture({play:[c],hand:[h],inkwell:5,deck:10},{play:[{card:opp,exerted:true}],deck:10});
+    g.asPlayerOne().playCard(h); g.asPlayerOne().quest(c);
+    const e=g.asPlayerOne().getBagEffects()[0];
+    const r=e?g.asPlayerOne().resolveBag(e.id,{resolveOptional:true,targets:[opp]}):null;
+    console.log("R",name(c),"target opposing", r?.success, (r as any)?.error??"no bag");
+  }
+});
+it("Pluto rescue dog opposing target", () => {
+  const c=C("009",16); const opp=b("opp");
+  const g=E.createWithFixture({hand:[c],inkwell:12,deck:10},{play:[{card:opp,damage:3}],deck:10});
+  g.asPlayerOne().playCard(c); const e=g.asPlayerOne().getBagEffects()[0];
+  const r=e?g.asPlayerOne().resolveBag(e.id,{resolveOptional:true,targets:[opp]}):null;
+  console.log("R pluto heals opposing (text: character of yours)", r?.success, "opp damage", g.asPlayerOne().getCard(opp).damage);
+});
+import { it, expect } from "bun:test";
+import { LorcanaMultiplayerTestEngine as E, PLAYER_ONE as P1, PLAYER_TWO as P2, createMockCharacter as mc, createMockLocation as ml, createMockItem as mi } from "@tcg/lorcana-engine/testing";
+import { allCards } from "./catalog-data";
+const C=(s:string,n:number)=>{const c=allCards.find((c:any)=>c.set===s&&c.cardNumber===n&&!c.specialRarity) as any; if(!c) throw new Error("no card "+s+" "+n); return c;};
+const name=(c:any)=>c.set+"-"+c.cardNumber+" "+c.name+(c.version?" - "+c.version:"");
+const bag=(g:any)=>g.asPlayerOne().getBagEffects().length;
+
+const b=(id:string,o:any={})=>mc({id:"rv-"+id,name:"N"+id,cost:2,strength:2,willpower:6,lore:1,...o});
+it("Ed / King of Hearts", () => {
+  for (const [s,n] of [["005",81],["007",111]] as [string,number][]) {
+    const c=C(s,n); const att=b("att"); const other=b("other");
+    for (const dmg of [0,1]) {
+      const g=E.createWithFixture({play:[{card:att,damage:dmg}],deck:10},{play:[{card:c,exerted:true},{card:other,exerted:true}],deck:10});
+      console.log("R",name(c),"attacker damage",dmg,"challenge self ok",g.asPlayerOne().challenge(att,c).success);
+    }
+  }
+});
+const move=(g:any,x:any,l:any)=>g.asPlayerOne().moveCharacterToLocation(x,l).success;
+it("Zootopia decline then second", () => {
+  const l=C("010",203); const a=b("a"), d=b("d");
+  const g=E.createWithFixture({play:[l,a,d],inkwell:10,deck:10},{deck:10});
+  console.log("R zoo move1",move(g,a,l),"bag",bag(g)); const r=g.asPlayerOne().resolveBag(g.asPlayerOne().getBagEffects()[0].id,{resolveOptional:false});
+  console.log("R zoo declined",r.success,"move2",move(g,d,l),"bag",bag(g));
+});
+it("Bitterwood decline then second", () => {
+  const l=C("010",135); const a=b("a",{strength:6}), d=b("d",{strength:6});
+  const g=E.createWithFixture({play:[l,a,d],inkwell:10,deck:10},{deck:10});
+  console.log("R bitter move1",move(g,a,l),"bag",bag(g)); const r=g.asPlayerOne().resolveBag(g.asPlayerOne().getBagEffects()[0].id,{resolveOptional:false});
+  console.log("R bitter declined",r.success,"move2",move(g,d,l),"bag",bag(g));
+});
+it("Goofy Set for Adventure decline then second", () => {
+  const c=C("009",74); const l1=ml({id:"rv-l1",name:"L1",cost:1,willpower:5,moveCost:1,lore:0}); const l2=ml({id:"rv-l2",name:"L2",cost:1,willpower:5,moveCost:1,lore:0}); const a=b("a");
+  const g=E.createWithFixture({play:[c,a,l1,l2],inkwell:10,deck:10},{deck:10});
+  console.log("R goofy move1",move(g,c,l1),"bag",bag(g)); const r=g.asPlayerOne().resolveBag(g.asPlayerOne().getBagEffects()[0].id,{resolveOptional:false});
+  console.log("R goofy declined",r.success,"move2",move(g,c,l2),"bag",bag(g));
+});
+it("Lenny decline then second action", () => {
+  const c=C("012",79); const act=(i:number)=>({id:"rv-act"+i,canonicalId:"rv-act"+i,name:"Act"+i,cardType:"action",cost:0,inkable:true,inkType:["amber"],set:"001",cardNumber:900+i,rarity:"common",abilities:[{type:"action",effect:{type:"gain-lore",amount:1}}],text:"gain"} as any);
+  const a1=act(1),a2=act(2);
+  const g=E.createWithFixture({play:[{card:c,exerted:true}],hand:[a1,a2],deck:10},{deck:10});
+  console.log("R lenny play1",g.asPlayerOne().playCard(a1).success,"bag",bag(g)); const r=g.asPlayerOne().resolveBag(g.asPlayerOne().getBagEffects()[0].id,{resolveOptional:false});
+  console.log("R lenny declined",r.success,"play2",g.asPlayerOne().playCard(a2).success,"bag",bag(g));
+});
+it("Judy Hopps item inkwell owner", () => {
+  const c=C("010",137); const det=b("det",{classifications:["Detective"]}); const item=mi({id:"rv-oi",name:"Opp Item",cost:2});
+  const g=E.createWithFixture({hand:[c],play:[det],inkwell:12,deck:10},{play:[item],deck:10});
+  g.asPlayerOne().playCard(c);
+  const e=g.asPlayerOne().getBagEffects()[0];
+  const r=e? g.asPlayerOne().resolveBag(e.id,{resolveOptional:true,targets:[item]}):null;
+  console.log("R judy", r?.success, "p1 ink", g.getCardInstanceIdsInZone("inkwell",P1).length-12, "p2 ink", g.getCardInstanceIdsInZone("inkwell",P2).length, g.asPlayerTwo().getCardZone(item));
+});
+it("Belle's Favorite Book banishing itself", () => {
+  const c=C("008",179);
+  const g=E.createWithFixture({play:[c],deck:10},{deck:10});
+  const r=(g.asPlayerOne() as any).activateAbility(c,{costs:{banishItems:[c]}});
+  console.log("R book self-pay", r.success, r.error, g.asPlayerOne().getCardZone(c), g.getCardInstanceIdsInZone("inkwell",P1).length);
+});
+import { it, expect } from "bun:test";
+import { LorcanaMultiplayerTestEngine as E, PLAYER_ONE as P1, PLAYER_TWO as P2, createMockCharacter as mc, createMockLocation as ml, createMockItem as mi } from "@tcg/lorcana-engine/testing";
+import { allCards } from "./catalog-data";
+const C=(s:string,n:number)=>{const c=allCards.find((c:any)=>c.set===s&&c.cardNumber===n&&!c.specialRarity) as any; if(!c) throw new Error("no card "+s+" "+n); return c;};
+const name=(c:any)=>c.set+"-"+c.cardNumber+" "+c.name+(c.version?" - "+c.version:"");
+const bag=(g:any)=>g.asPlayerOne().getBagEffects().length;
+
+const b=(id:string,o:any={})=>mc({id:"rv-"+id,name:"N"+id,cost:2,strength:2,willpower:6,lore:1,...o});
+it("Tinker Bell insistent with an entrant already exerted", () => {
+  const c=C("008",136); const big=b("big",{strength:6,abilities:[{type:"keyword",keyword:"Bodyguard"}]});
+  const g=E.createWithFixture({play:[c],hand:[big],inkwell:5,deck:10},{deck:10});
+  g.asPlayerOne().playCard(big,{entersExerted:true} as any); 
+  let e=g.asPlayerOne().getBagEffects();
+  console.log("R entered exerted", g.asPlayerOne().isExerted(big), "bag", e.map((x:any)=>x.kind+":"+x.type).join(","), e.length);
+  const tink=e[e.length-1]; const r=tink?g.asPlayerOne().resolveBag(tink.id,{resolveOptional:true}):null;
+  console.log("R tink resolve", r?.success, "lore", g.getLore(P1));
+});
+import { it, expect } from "bun:test";
+import { LorcanaMultiplayerTestEngine as E, PLAYER_ONE as P1, PLAYER_TWO as P2, createMockCharacter as mc, createMockLocation as ml, createMockItem as mi } from "@tcg/lorcana-engine/testing";
+import { allCards } from "./catalog-data";
+const C=(s:string,n:number)=>{const c=allCards.find((c:any)=>c.set===s&&c.cardNumber===n&&!c.specialRarity) as any; if(!c) throw new Error("no card "+s+" "+n); return c;};
+const name=(c:any)=>c.set+"-"+c.cardNumber+" "+c.name+(c.version?" - "+c.version:"");
+const bag=(g:any)=>g.asPlayerOne().getBagEffects().length;
+
+const b=(id:string,o:any={})=>mc({id:"rv-"+id,name:"N"+id,cost:2,strength:2,willpower:6,lore:1,...o});
+it("Tinker Bell: played character already exerted when the trigger resolves", () => {
+  const c=C("008",136); const big=b("big",{strength:6});
+  const g=E.createWithFixture({play:[c],hand:[big],inkwell:5,deck:10},{deck:10});
+  g.asPlayerOne().playCard(big); g.manualExertCard(big);
+  const e=g.asPlayerOne().getBagEffects()[0]; const l=g.getLore(P1);
+  const r=g.asPlayerOne().resolveBag(e.id,{resolveOptional:true});
+  console.log("R tink: already exerted", r.success, "lore+", g.getLore(P1)-l);
+});
+import { it, expect } from "bun:test";
+import { LorcanaMultiplayerTestEngine as E, PLAYER_ONE as P1, PLAYER_TWO as P2, createMockCharacter as mc, createMockLocation as ml, createMockItem as mi } from "@tcg/lorcana-engine/testing";
+import { allCards } from "./catalog-data";
+const C=(s:string,n:number)=>{const c=allCards.find((c:any)=>c.set===s&&c.cardNumber===n&&!c.specialRarity) as any; if(!c) throw new Error("no card "+s+" "+n); return c;};
+const name=(c:any)=>c.set+"-"+c.cardNumber+" "+c.name+(c.version?" - "+c.version:"");
+const bag=(g:any)=>g.asPlayerOne().getBagEffects().length;
+
+const b=(id:string,o:any={})=>mc({id:"rv-"+id,name:"N"+id,cost:2,strength:2,willpower:9,lore:1,...o});
+const by=(nm:string)=>allCards.find((x:any)=>x.name+" - "+x.version===nm) as any;
+it("Winter Camp Hero with Grand Pabbie", () => {
+  for (const cls of [["Ally"],["Hero"]]) {
+  const camp=C("004",170), pab=by("Grand Pabbie - Oldest and Wisest"); const hero=b("hero",{classifications:cls});
+  const g=E.createWithFixture({play:[camp,pab,{card:hero,damage:6,atLocation:camp}],deck:10},{deck:10});
+  const l=g.getLore(P1); g.asPlayerOne().quest(hero);
+  for(let i=0;i<6;i++){ const pe=g.asPlayerOne().getPendingEffects()[0], e=g.asPlayerOne().getBagEffects()[0]; if(!pe&&!e)break; const r=pe?g.asPlayerOne().resolveNextPending({amount:2} as any):g.asPlayerOne().resolveBag(e.id); if(!r.success){console.log("R err",(r as any).error);break;} }
+  console.log("R wintercamp", cls[0], "hero damage",g.asPlayerOne().getCard(hero).damage,"total lore gained",g.getLore(P1)-l, "(quest 1 + Pabbie 2 per heal event)");
+  }
+});

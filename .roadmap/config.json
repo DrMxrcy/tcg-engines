@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "1.0.0",
-  "nextId": 279,
+  "nextId": 283,
   "items": [
     {
       "id": 1,
@@ -2471,6 +2471,38 @@
       "type": "bug",
       "version": "0.8.4",
       "file": "plans/278-lorcana-three-smaller-card-text-mismatches-zipper-louis-sugar-rush-speedway-starting-line.md"
+    },
+    {
+      "id": 279,
+      "slug": "lorcana-that-character-effects-still-banish-or-damage-a-card-that-already-left-play-kuzco-temperamental-emperor-merida",
+      "title": "Lorcana: \"that character\" effects still banish or damage a card that already left play (Kuzco - Temperamental Emperor, Merida, Queen of Hearts)",
+      "type": "bug",
+      "version": "0.8.4",
+      "file": "plans/279-lorcana-that-character-effects-still-banish-or-damage-a-card-that-already-left-play-kuzco-temperamental-emperor-merida.md"
+    },
+    {
+      "id": 280,
+      "slug": "lorcana-abilities-with-a-chosen-cost-are-offered-while-their-card-is-exerted-or-drying-or-the-ink-is-missing-hades",
+      "title": "Lorcana: abilities with a chosen cost are offered while their card is exerted or drying, or the ink is missing (Hades - Double Dealer, The Queen - Disguised Peddler)",
+      "type": "bug",
+      "version": "0.8.4",
+      "file": "plans/280-lorcana-abilities-with-a-chosen-cost-are-offered-while-their-card-is-exerted-or-drying-or-the-ink-is-missing-hades.md"
+    },
+    {
+      "id": 281,
+      "slug": "lorcana-undo-on-the-server-path-reverts-only-the-automatic-trigger-not-the-move",
+      "title": "Lorcana: undo on the server path reverts only the automatic trigger, not the move",
+      "type": "bug",
+      "version": "0.8.4",
+      "file": "plans/281-lorcana-undo-on-the-server-path-reverts-only-the-automatic-trigger-not-the-move.md"
+    },
+    {
+      "id": 282,
+      "slug": "lorcana-megabot-can-be-chosen-as-its-own-target",
+      "title": "Lorcana: MegaBot can be chosen as its own target",
+      "type": "bug",
+      "version": "0.8.4",
+      "file": "plans/282-lorcana-megabot-can-be-chosen-as-its-own-target.md"
     }
   ],
   "settings": {

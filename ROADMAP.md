@@ -62,6 +62,10 @@
 - [ ] **#276 Lorcana: five cards offer the wrong side or type of target (Promising Lead, Daisy Duck - Trendy Traveler, Ursula - Deal Maker, Tanana, Pluto - Rescue Dog)** `bug` — 0% ([plan](.roadmap/plans/276-lorcana-five-cards-offer-the-wrong-side-or-type-of-target-promising-lead-daisy-duck-trendy-traveler-ursula-deal-maker.md))
 - [ ] **#277 Lorcana: "another" counts the card itself (Nick Wilde - Soggy Fox, Iago - Out of Reach)** `bug` — 0% ([plan](.roadmap/plans/277-lorcana-another-counts-the-card-itself-nick-wilde-soggy-fox-iago-out-of-reach.md))
 - [ ] **#278 Lorcana: three smaller card-text mismatches (Zipper, Louis, Sugar Rush Speedway - Starting Line)** `bug` — 0% ([plan](.roadmap/plans/278-lorcana-three-smaller-card-text-mismatches-zipper-louis-sugar-rush-speedway-starting-line.md))
+- [ ] **#279 Lorcana: "that character" effects still banish or damage a card that already left play (Kuzco - Temperamental Emperor, Merida, Queen of Hearts)** `bug` — 0% ([plan](.roadmap/plans/279-lorcana-that-character-effects-still-banish-or-damage-a-card-that-already-left-play-kuzco-temperamental-emperor-merida.md))
+- [ ] **#280 Lorcana: abilities with a chosen cost are offered while their card is exerted or drying, or the ink is missing (Hades - Double Dealer, The Queen - Disguised Peddler)** `bug` — 0% ([plan](.roadmap/plans/280-lorcana-abilities-with-a-chosen-cost-are-offered-while-their-card-is-exerted-or-drying-or-the-ink-is-missing-hades.md))
+- [ ] **#281 Lorcana: undo on the server path reverts only the automatic trigger, not the move** `bug` — 0% ([plan](.roadmap/plans/281-lorcana-undo-on-the-server-path-reverts-only-the-automatic-trigger-not-the-move.md))
+- [ ] **#282 Lorcana: MegaBot can be chosen as its own target** `bug` — 0% ([plan](.roadmap/plans/282-lorcana-megabot-can-be-chosen-as-its-own-target.md))
 
 ### [ ] v0.9.0 — 0%
 - [ ] **#251 Bot: quest with Support first when it makes a strength-based removal lethal** `feature` — 0% ([plan](.roadmap/plans/251-bot-quest-with-support-first-when-it-makes-a-strength-based-removal-lethal.md))
