@@ -21,6 +21,7 @@ import {
 import { createInitialLorcanaG } from "../types";
 import { lorcanaRuntimeZones } from "../zones";
 import { lorcanaRuntimeMoves } from "../runtime-moves";
+import { withIdFieldChecks } from "../runtime-moves/move-input-ids";
 import { createLorcanaRuntimeCardDeriver } from "../runtime-moves/state/runtime-card-derived";
 import { lorcanaRuntimeFlow } from "../flow/runtime-flow-config";
 import { filterLorcanaGForViewer, projectLorcanaBoardView } from "./project-board";
@@ -127,7 +128,7 @@ export const lorcanaRuntimeConfig: MatchRuntimeConfig = {
     }
   },
 
-  moves: withAfterMoveRules(lorcanaRuntimeMoves),
+  moves: withAfterMoveRules(withIdFieldChecks(lorcanaRuntimeMoves)),
   flow: lorcanaRuntimeFlow,
   zones: lorcanaRuntimeZones,
 

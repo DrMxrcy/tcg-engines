@@ -12,12 +12,15 @@ import type {
   RuntimeActorRole,
   RuntimeFlowDefinition,
 } from "./match-runtime.types";
+import { getLogger } from "@logtape/logtape";
 import { isMoveAllowedByFlow, getFlowDisallowReason } from "./match-runtime.flow";
 import { canPlayerTakeActions } from "./match-runtime.apis";
 import { buildValidationContext as buildValidationContextFromUtils } from "./match-runtime.utils";
 import type { MatchStaticResources } from "./static-resources";
 import type { BaseCardDefinition } from "./card-contracts";
 import type { LorcanaG } from "../../types/runtime-state";
+
+const logger = getLogger(["core-engine", "match-runtime"]);
 
 export interface ValidationContext {
   state: MatchState;
@@ -28,18 +31,46 @@ export interface ValidationContext {
   currentStateID: number;
 }
 
-export function validateCommand(
-  command: { move: string; input?: MoveInput },
-  playerId: string,
-  prevStateID: number,
-  ctx: ValidationContext,
-): {
+export interface CommandValidation {
   valid: boolean;
   reason?: string;
   code?: string;
   moveDef?: MoveDefinition;
   actingPlayerId?: string;
-} {
+}
+
+/**
+ * Check a command. A move's validator that throws (for example on input of the
+ * wrong shape) refuses the command: the input comes from a client, so it must
+ * never take down the caller. The error is logged, as it can also be a bug.
+ */
+export function validateCommand(
+  command: { move: string; input?: MoveInput },
+  playerId: string,
+  prevStateID: number,
+  ctx: ValidationContext,
+): CommandValidation {
+  try {
+    return checkCommand(command, playerId, prevStateID, ctx);
+  } catch (error) {
+    logger.error("validating move {move} threw: {error}", {
+      move: command.move,
+      error: error instanceof Error ? (error.stack ?? error.message) : String(error),
+    });
+    return {
+      valid: false,
+      reason: `Move '${command.move}' could not be validated`,
+      code: "VALIDATION_ERROR",
+    };
+  }
+}
+
+function checkCommand(
+  command: { move: string; input?: MoveInput },
+  playerId: string,
+  prevStateID: number,
+  ctx: ValidationContext,
+): CommandValidation {
   const commandInput = command.input;
   if (!commandInput) {
     return {
