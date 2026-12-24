@@ -1,0 +1,100 @@
+.roadmap/plans/252-coconut-add-the-missing-cases-to-six-thin-card-tests.md
+  s_4f5aa90852799f::t_0bcadd2209feb3 25
+  s_4f5aa90852799f::t_c370ff43653b2b 33-34
+  s_4f5aa90852799f::t_035a26d0e5b3ea 35-38
+  s_4f5aa90852799f::t_77cea70ef505ee 6,39-40
+  s_4f5aa90852799f::t_412349f54a557b 27,31-32
+.roadmap/config.json
+  s_4f5aa90852799f::t_539299f3506b00 2332-2339
+  s_4f5aa90852799f::t_fc19882921c5d4 2276-2283
+  s_4f5aa90852799f::t_696f0e8f63a147 4,2340-2347
+  s_4f5aa90852799f::t_dc8614641b13e5 2292-2307
+  s_4f5aa90852799f::t_04acb683a43c3c 2308-2315
+  s_4f5aa90852799f::t_651e0d3194c44d 2316-2331
+  s_4f5aa90852799f::t_63a7c09d381b8f 2284-2291
+  s_4f5aa90852799f::t_640b89971c5a4d 2355,2369-2370
+.roadmap/plans/266-lorcana-declining-a-chosen-player-s-you-may-drops-the-later-steps-of-the-ability.md
+  s_4f5aa90852799f::t_539299f3506b00 1-30
+CHANGELOG.md
+  s_4f5aa90852799f::t_640b89971c5a4d 15
+  s_4f5aa90852799f::t_fc19882921c5d4 11-14
+.roadmap/notes/review-2026-12-22/v0.8.3-uncovered-parts.md
+  s_4f5aa90852799f::t_646d30198558b2 1-54
+.roadmap/plans/232-lorcana-malformed-move-input-makes-a-validator-throw-instead-of-refusing-the-move.md
+  s_4f5aa90852799f::t_cbb39c24f5dd72 41
+.roadmap/plans/267-lorcana-choose-one-offers-modes-that-have-no-legal-target-jasmine-royal-seafarer-little-john-sir-reginald.md
+  s_4f5aa90852799f::t_696f0e8f63a147 1-30
+.roadmap/plans/258-shared-code-review-the-packages-lorcana-depends-on-and-fix-the-proven-bugs.md
+  s_4f5aa90852799f::t_62ff00585f9bad 25,27
+  s_4f5aa90852799f::t_640b89971c5a4d 6,33-36
+  s_4f5aa90852799f::t_3800f27479db98 31-32
+  s_4f5aa90852799f::t_ec0434b84fc809 41
+  s_4f5aa90852799f::t_b8d5f461c41e5c 14-15,18-21,24,26,28
+.roadmap/plans/261-lorcana-water-has-memory-shows-the-deck-s-owner-the-names-of-their-own-top-four-cards.md
+  s_4f5aa90852799f::t_ccfacf34f73343 1-30
+.roadmap/plans/262-lorcana-charles-muntz-obsessive-explorer-shows-the-looked-at-card-to-every-player.md
+  s_4f5aa90852799f::t_dc8614641b13e5 1-30
+.roadmap/plans/249-lorcana-review-the-engine-parts-the-2026-12-22-adversarial-review-did-not-cover.md
+  s_4f5aa90852799f::t_88741fa982cbd5 27
+  s_4f5aa90852799f::t_464be19dc6ad47 43-46
+  s_4f5aa90852799f::t_8733eb067d5839 47-48
+  s_4f5aa90852799f::t_ad0b68ffd4b44e 6,49-52
+  s_4f5aa90852799f::t_3340c59611b552 31-34
+  s_4f5aa90852799f::t_c80e7e29984aa8 25
+  s_4f5aa90852799f::t_b5ec515264365d 65
+  s_4f5aa90852799f::t_05803b32fa26df 41-42
+  s_4f5aa90852799f::t_9ae332f8695150 61-64
+  s_4f5aa90852799f::t_8cb84a41f25a2e 37-40
+  s_4f5aa90852799f::t_0c33f7a8c51656 35-36
+.roadmap/plans/260-lorcana-facedown-cards-under-a-character-can-be-identified-by-every-viewer-boost.md
+  s_4f5aa90852799f::t_63a7c09d381b8f 1-30
+.roadmap/plans/245-lorcana-the-printings-of-winnie-the-pooh-hunny-wizard-have-different-traits.md
+  s_4f5aa90852799f::t_d6e2d3250eb01c 41
+.roadmap/plans/259-lorcana-public-logs-name-cards-chosen-from-a-hidden-hand-or-facedown-inkwell.md
+  s_4f5aa90852799f::t_fc19882921c5d4 1-30
+CHANGELOG.internal.md
+  s_4f5aa90852799f::t_ad0b68ffd4b44e 58
+  s_4f5aa90852799f::t_77cea70ef505ee 59
+  s_4f5aa90852799f::t_696f0e8f63a147 26
+  s_4f5aa90852799f::t_539299f3506b00 25
+  s_4f5aa90852799f::t_fc19882921c5d4 15-18,27
+  s_4f5aa90852799f::t_63a7c09d381b8f 19
+  s_4f5aa90852799f::t_dc8614641b13e5 20-21
+  s_4f5aa90852799f::t_651e0d3194c44d 23-24
+  s_4f5aa90852799f::t_04acb683a43c3c 22
+  s_4f5aa90852799f::t_640b89971c5a4d 28,60
+ROADMAP.md
+  s_4f5aa90852799f::t_dc8614641b13e5 47-48
+  s_4f5aa90852799f::t_696f0e8f63a147 53
+  s_4f5aa90852799f::t_640b89971c5a4d 42
+  s_4f5aa90852799f::t_fc19882921c5d4 44-45
+  s_4f5aa90852799f::t_63a7c09d381b8f 46
+  s_4f5aa90852799f::t_651e0d3194c44d 50-51
+  s_4f5aa90852799f::t_539299f3506b00 52
+  s_4f5aa90852799f::t_04acb683a43c3c 49
+  s_4f5aa90852799f::t_2b5977611f5180 43
+.roadmap/plans/263-lorcana-the-player-filters-for-saves-and-replays-keep-every-hand-and-deck.md
+  s_4f5aa90852799f::t_04acb683a43c3c 1-30
+.roadmap/plans/265-lorcana-checks-that-cannot-fail-or-never-run-i18n-custom-events-frozen-lockfile.md
+  s_4f5aa90852799f::t_651e0d3194c44d 1-30
+.roadmap/plans/264-lorcana-28-skipped-card-and-engine-tests-and-123-assertions-that-never-run.md
+  s_4f5aa90852799f::t_ccfacf34f73343 1-30
+.roadmap/plans/244-lorcana-can-t-ready-at-the-start-of-their-next-turn-ends-too-early-on-your-own-character-king-of-hearts-and-three-more.md
+  s_4f5aa90852799f::t_224ae540209d81 41
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "da6c1b8bfb5c3e01519c795be3fe5edefd7f2177",
+  "prompts": {},
+  "sessions": {
+    "s_4f5aa90852799f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "24834716-0d0c-400a-b31d-08311792286f",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
