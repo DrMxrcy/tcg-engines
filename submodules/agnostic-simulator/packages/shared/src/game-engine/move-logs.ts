@@ -149,8 +149,7 @@ export function composePlayerNarrativeForViewer(
     turnPlayerId: log.turnPlayerId,
     phase: log.phase,
     entries: log.entries.flatMap((entry) => {
-      const message =
-        (viewerId ? entry.privateMessageByPlayerId?.[viewerId] : undefined) ?? entry.publicMessage;
+      const message = getForViewer(entry.privateMessageByPlayerId, viewerId) ?? entry.publicMessage;
       return message ? [{ entryId: entry.entryId, message }] : [];
     }),
   };
@@ -160,13 +159,28 @@ export function composeCanonicalMoveLogForViewer(
   log: CanonicalEngineMoveLog,
   viewerId: string | null,
 ): CanonicalEngineMoveLog {
-  const privateMessages = viewerId ? (log.privateByPlayerId?.[viewerId] ?? []) : [];
+  const privateMessages = getForViewer(log.privateByPlayerId, viewerId) ?? [];
   const { privateByPlayerId: _privateByPlayerId, ...publicLog } = log;
 
   return {
     ...publicLog,
     public: [...log.public, ...privateMessages],
   };
+}
+
+/** What a record kept per player holds for this viewer; a name objects inherit holds nothing. */
+function getForViewer<T>(
+  byPlayerId: Readonly<Partial<Record<string, T>>> | undefined,
+  viewerId: string | null,
+): T | undefined {
+  return byPlayerId && viewerId && Object.hasOwn(byPlayerId, viewerId)
+    ? byPlayerId[viewerId]
+    : undefined;
+}
+
+/** A record kept per player: any player id is a plain key of it. */
+function createPlayerRecord<T>(): Record<string, T> {
+  return Object.create(null) as Record<string, T>;
 }
 
 export function selectVisibleEngineLogForViewer(log: unknown, viewerId: string | null): unknown {
@@ -199,7 +213,7 @@ export function createCanonicalEngineMoveLog(args: {
   messages: readonly EngineLogMessage[];
 }): CanonicalEngineMoveLog {
   const publicMessages: EngineLogMessage[] = [];
-  const privateByPlayerId: Record<string, EngineLogMessage[]> = {};
+  const privateByPlayerId = createPlayerRecord<EngineLogMessage[]>();
 
   for (const message of args.messages) {
     const split = splitPrivateMessageValues(message);
@@ -250,7 +264,7 @@ function splitPrivateMessageValues(message: EngineLogMessage): {
     split.publicValue && typeof split.publicValue === "object" && !Array.isArray(split.publicValue)
       ? (split.publicValue as Record<string, EngineLogMessageValue>)
       : {};
-  const privateMessagesByPlayerId: Record<string, EngineLogMessage> = {};
+  const privateMessagesByPlayerId = createPlayerRecord<EngineLogMessage>();
 
   for (const [playerId, value] of Object.entries(split.privateValueByPlayerId)) {
     if (!value || typeof value !== "object" || Array.isArray(value)) continue;
@@ -276,10 +290,12 @@ function splitPrivateValue(value: unknown): {
   privateValueByPlayerId: Record<string, EngineLogMessageValue>;
 } {
   if (isPrivateFieldLike(value)) {
-    const privateValue = toMessageValue(value.value);
-    const privateValueByPlayerId: Record<string, EngineLogMessageValue> = {};
+    // The value can hold private values of its own: a viewer needs every layer to allow them.
+    const inner = splitPrivateValue(value.value);
+    const privateValueByPlayerId = createPlayerRecord<EngineLogMessageValue>();
     for (const playerId of getAllowedViewers(value)) {
-      privateValueByPlayerId[playerId] = privateValue;
+      const visible = mergeForViewer(inner.publicValue, inner.privateValueByPlayerId[playerId]);
+      if (visible !== undefined) privateValueByPlayerId[playerId] = visible;
     }
     return { publicValue: undefined, privateValueByPlayerId };
   }
@@ -287,16 +303,13 @@ function splitPrivateValue(value: unknown): {
   if (Array.isArray(value)) {
     const items = value.map((item) => splitPrivateValue(item));
     const playerIds = new Set(items.flatMap((item) => Object.keys(item.privateValueByPlayerId)));
-    const privateValueByPlayerId: Record<string, EngineLogMessageValue> = {};
+    const privateValueByPlayerId = createPlayerRecord<EngineLogMessageValue>();
     for (const playerId of playerIds) {
       // The whole list as this player sees it, in its own order: it replaces the public one.
       privateValueByPlayerId[playerId] = items.flatMap(
         ({ publicValue, privateValueByPlayerId }) => {
-          const privateItem = privateValueByPlayerId[playerId];
-          if (privateItem === undefined) return publicValue === undefined ? [] : [publicValue];
-          return [
-            publicValue === undefined ? privateItem : mergeMessageValue(publicValue, privateItem),
-          ];
+          const visible = mergeForViewer(publicValue, privateValueByPlayerId[playerId]);
+          return visible === undefined ? [] : [visible];
         },
       );
     }
@@ -311,7 +324,7 @@ function splitPrivateValue(value: unknown): {
 
   if (value && typeof value === "object") {
     const publicObject: Record<string, EngineLogMessageValue> = {};
-    const privateObjectsByPlayerId: Record<string, Record<string, EngineLogMessageValue>> = {};
+    const privateObjectsByPlayerId = createPlayerRecord<Record<string, EngineLogMessageValue>>();
 
     for (const [key, nestedValue] of Object.entries(value)) {
       const split = splitPrivateValue(nestedValue);
@@ -330,7 +343,7 @@ function splitPrivateValue(value: unknown): {
     };
   }
 
-  return { publicValue: toMessageValue(value), privateValueByPlayerId: {} };
+  return { publicValue: toMessageValue(value), privateValueByPlayerId: createPlayerRecord() };
 }
 
 function stripPrivateFieldsForViewer(value: unknown, viewerId: string | null): unknown {
@@ -340,7 +353,7 @@ function stripPrivateFieldsForViewer(value: unknown, viewerId: string | null): u
 
   if (isPrivateFieldLike(value)) {
     return viewerId !== null && getAllowedViewers(value).includes(viewerId)
-      ? value.value
+      ? stripPrivateFieldsForViewer(value.value, viewerId)
       : undefined;
   }
 
@@ -418,6 +431,16 @@ function mergeMessageValues(
     merged[key] = publicValue === undefined ? value : mergeMessageValue(publicValue, value);
   }
   return merged;
+}
+
+/** A value as one player sees it: the public part with their private part in it. */
+function mergeForViewer(
+  publicValue: EngineLogMessageValue | undefined,
+  privateValue: EngineLogMessageValue | undefined,
+): EngineLogMessageValue | undefined {
+  if (privateValue === undefined) return publicValue;
+  if (publicValue === undefined) return privateValue;
+  return mergeMessageValue(publicValue, privateValue);
 }
 
 function mergeMessageValue(
