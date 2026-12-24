@@ -1,0 +1,33 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/core/runtime/priority-clock-double-charge.test.ts
+  s_4f5aa90852799f::t_321ee3bf1d9eb2 1,7-10,22-56,81-82
+  s_4f5aa90852799f::t_c3a6e119bff6b6 2-6,11,19-21,57-80
+  s_4f5aa90852799f::t_b8d09962804927 12-18
+submodules/lorcana/packages/lorcana/lorcana-engine/src/core/runtime/match-runtime.commands.ts
+  s_4f5aa90852799f::t_5f424fa546777f 27
+  s_4f5aa90852799f::t_2f19450c6e0767 192-195
+  s_4f5aa90852799f::t_7e289deec259c5 196-197
+submodules/lorcana/packages/lorcana/lorcana-engine/src/core/runtime/time-control.test.ts
+  s_4f5aa90852799f::t_3d7de94740d135 480,483-488
+submodules/lorcana/packages/lorcana/lorcana-engine/src/core/runtime/time-control.ts
+  s_4f5aa90852799f::t_7a91dbef99da51 139,142-146,208-223,247,455-456
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/moves/turn/forfeit-game.ts
+  s_4f5aa90852799f::t_d0113c15ebb0ab 24-27,34
+submodules/lorcana/packages/lorcana/lorcana-engine/src/testing/player-removal.test.ts
+  s_4f5aa90852799f::t_4972631c3fcae1 246-248
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "677bb71354bc8d838466a74023e65cc255afa508",
+  "prompts": {},
+  "sessions": {
+    "s_4f5aa90852799f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "24834716-0d0c-400a-b31d-08311792286f",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
