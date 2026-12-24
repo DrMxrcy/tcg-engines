@@ -1,0 +1,50 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/state/facedown-under-meta.ts
+  s_4f5aa90852799f::t_6bb409c290bede 1-20
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/facedown-under-visibility.test.ts
+  s_4f5aa90852799f::t_23c2b1789581a7 27-31,39,61,90
+  s_4f5aa90852799f::t_9ff89b7bb30f3f 13
+  s_4f5aa90852799f::t_c7101508f9dc5e 1-12,14-26,32-38,40-44,47-60,62-89,91-103,107-108
+  s_4f5aa90852799f::t_ffdced7a37573f 45-46
+  s_4f5aa90852799f::t_c60a32268d3738 104-106
+submodules/lorcana/packages/lorcana/lorcana-engine/src/core/runtime/view-filter.ts
+  s_4f5aa90852799f::t_2052d3f7a5a980 101-116
+  s_4f5aa90852799f::t_60cd08943698d4 158,160-161,163-165
+  s_4f5aa90852799f::t_e475e027494de5 21
+  s_4f5aa90852799f::t_e29c67c1945a44 93
+  s_4f5aa90852799f::t_46d3ca4f2e3b98 124-130
+  s_4f5aa90852799f::t_95c47b0a70916a 149
+  s_4f5aa90852799f::t_01008df0077381 184-194
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/state/facedown-under-cards.ts
+  s_4f5aa90852799f::t_bb1b804b424056 96-98
+  s_4f5aa90852799f::t_1b525f9b3e7989 37
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-game/card-visibility.ts
+  s_4f5aa90852799f::t_7e90c84a0fad1f 9
+  s_4f5aa90852799f::t_00c7e34647d118 52-56
+  s_4f5aa90852799f::t_b915615a774dd7 72-73,77-79
+  s_4f5aa90852799f::t_37a96d4ab1140f 80-81
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-game/public-log-privacy.ts
+  s_4f5aa90852799f::t_33ad7937551ab1 58
+  s_4f5aa90852799f::t_e5bcd3246cd89b 24
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/ismcts-policy.test.ts
+  s_4f5aa90852799f::t_a8bf158bb7bf43 329-333,337-358
+  s_4f5aa90852799f::t_3ae3d1b8560cd7 6
+  s_4f5aa90852799f::t_e636ecf72be3b9 334-336
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/ismcts-policy.ts
+  s_4f5aa90852799f::t_00d04b40672ddb 284-289
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "eb6684e6ad030e9ce3c30bbb5251170ba8b13ff0",
+  "prompts": {},
+  "sessions": {
+    "s_4f5aa90852799f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "24834716-0d0c-400a-b31d-08311792286f",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}

@@ -1,0 +1,72 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/hidden-choice-logs.test.ts
+  s_4f5aa90852799f::t_157c429f4b8125 167,169-174
+  s_4f5aa90852799f::t_71f7d1861bf902 33
+  s_4f5aa90852799f::t_67609ad1164ed5 1-12,14-27,29,34-134,159-166,168,175-180
+  s_4f5aa90852799f::t_22636e9499b6bb 13
+  s_4f5aa90852799f::t_aca70800d8e881 28
+  s_4f5aa90852799f::t_43cc89cf161c12 30-32
+  s_4f5aa90852799f::t_1e5c45beb5f547 135-157
+  s_4f5aa90852799f::t_d975bf0d98aace 158
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-game/card-visibility.ts
+  s_4f5aa90852799f::t_1c61ce58e6ace4 1-79
+submodules/lorcana/packages/lorcana/lorcana-engine/messages/de.json
+  s_4f5aa90852799f::t_f74d9eaa05ee0a 89-91,100
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-game/public-log-privacy.ts
+  s_4f5aa90852799f::t_70387b3e06c51e 64
+  s_4f5aa90852799f::t_eb93c4a399510a 72-74,76,80
+  s_4f5aa90852799f::t_ade688c163a537 1-9,17-63,65-71,75,77-79,81-107,109-297
+  s_4f5aa90852799f::t_48676158243a74 108
+  s_4f5aa90852799f::t_517a421da95f4d 10-16
+submodules/lorcana/packages/lorcana/lorcana-engine/messages/fr.json
+  s_4f5aa90852799f::t_31e11f8b3901d8 89-91,100
+submodules/lorcana/packages/lorcana/lorcana-engine/messages/en.json
+  s_4f5aa90852799f::t_7cf08a89649980 89-91,100
+submodules/lorcana/packages/lorcana/lorcana-engine/src/core/runtime/match-runtime.logs.ts
+  s_4f5aa90852799f::t_30695d59c2b854 21-22
+  s_4f5aa90852799f::t_efbe522c699c3f 40
+  s_4f5aa90852799f::t_ee95c551508031 16
+  s_4f5aa90852799f::t_4c7357d3b62921 186-187,189
+submodules/lorcana/packages/lorcana/lorcana-engine/src/types/log-messages.ts
+  s_4f5aa90852799f::t_b470f8d016cc8f 425-443
+  s_4f5aa90852799f::t_b36edd6545cf4a 574-576
+  s_4f5aa90852799f::t_0b179b5ec854a5 585
+  s_4f5aa90852799f::t_3eb5e34f7fa06b 778-779
+  s_4f5aa90852799f::t_ae4bd4d3bf001b 894
+  s_4f5aa90852799f::t_650de00af0c39d 766-768
+  s_4f5aa90852799f::t_7f1788065e7f79 883-885
+submodules/lorcana/packages/lorcana/lorcana-engine/messages/it.json
+  s_4f5aa90852799f::t_5285658e949d84 89-91,100
+submodules/lorcana/packages/lorcana/lorcana-engine/src/core/runtime/match-runtime.ts
+  s_4f5aa90852799f::t_624ecb04a6fe18 244
+  s_4f5aa90852799f::t_b9567da41f780d 274
+submodules/lorcana/packages/lorcana/lorcana-engine/src/core/runtime/match-runtime.logs.test.ts
+  s_4f5aa90852799f::t_9f0bb4dab2e382 8-10
+submodules/lorcana/packages/lorcana/lorcana-engine/messages/pt-br.json
+  s_4f5aa90852799f::t_ffd2a751a97f16 89-91,100
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/ready-effect.ts
+  s_4f5aa90852799f::t_0bd1e5c737545a 71-75
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-game/project-board.ts
+  s_4f5aa90852799f::t_d6480ab7704546 42,47
+submodules/lorcana/packages/lorcana/lorcana-engine/messages/es.json
+  s_4f5aa90852799f::t_99b657b18dcad3 89-91,100
+submodules/lorcana/packages/lorcana/lorcana-simulator/src/lib/features/simulator/model/private-choice-log.test.ts
+  s_4f5aa90852799f::t_0203a23241d5ca 1-69
+submodules/lorcana/packages/lorcana/lorcana-simulator/src/lib/features/simulator/model/event-log-formatting.ts
+  s_4f5aa90852799f::t_eaa824e695a335 253-256
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "31825f4f5ca482ff91e23c38f2181392ddfbf6ec",
+  "prompts": {},
+  "sessions": {
+    "s_4f5aa90852799f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "24834716-0d0c-400a-b31d-08311792286f",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}

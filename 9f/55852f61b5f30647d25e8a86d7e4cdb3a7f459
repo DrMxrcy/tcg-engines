@@ -1,0 +1,30 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/013/characters/162-charles-muntz-obsessive-explorer.test.ts
+  s_4f5aa90852799f::t_b300115707a61d 87,133
+  s_4f5aa90852799f::t_83ad6bf67a1c71 112,114,248-300
+  s_4f5aa90852799f::t_91c6b3fe0e5478 70,113,134-135,162-164,197-199,301,305-307
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/composed-effect-resolver.ts
+  s_4f5aa90852799f::t_88820a205dfce8 2960-2968
+submodules/lorcana/packages/lorcana/lorcana-types/src/abilities/effect-types/scry-effects.ts
+  s_4f5aa90852799f::t_4128b0fc363c13 52-57
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/013/characters/162-charles-muntz-obsessive-explorer.ts
+  s_4f5aa90852799f::t_2c7138cfb84b08 89-90,92-93,95-114,116-117,121-124
+  s_4f5aa90852799f::t_ad88d18b5fa24f 125
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/reveal-and-route-effect.ts
+  s_4f5aa90852799f::t_47997c47995929 89,108,131-144,179,181,192,201-205
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9f55852f61b5f30647d25e8a86d7e4cdb3a7f459",
+  "prompts": {},
+  "sessions": {
+    "s_4f5aa90852799f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "24834716-0d0c-400a-b31d-08311792286f",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
