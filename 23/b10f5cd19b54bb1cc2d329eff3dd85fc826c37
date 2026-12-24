@@ -1,0 +1,42 @@
+.roadmap/plans/286-lorcana-a-player-who-leaves-a-3-or-4-player-game-shows-their-hand-deck-and-inkwell.md
+  s_4f5aa90852799f::t_d821f76d5fbbbb 1-30
+ROADMAP.md
+  s_4f5aa90852799f::t_af373369123c29 69
+  s_4f5aa90852799f::t_11b0d9f730fbdb 73
+  s_4f5aa90852799f::t_d821f76d5fbbbb 71-72
+  s_4f5aa90852799f::t_f2c618f5a7cb69 70
+.roadmap/config.json
+  s_4f5aa90852799f::t_f2c618f5a7cb69 2514-2521
+  s_4f5aa90852799f::t_11b0d9f730fbdb 4,2538-2545
+  s_4f5aa90852799f::t_af373369123c29 2506-2513
+  s_4f5aa90852799f::t_d821f76d5fbbbb 2522-2537
+CHANGELOG.internal.md
+  s_4f5aa90852799f::t_d821f76d5fbbbb 44-45
+  s_4f5aa90852799f::t_f2c618f5a7cb69 43
+  s_4f5aa90852799f::t_af373369123c29 42
+  s_4f5aa90852799f::t_11b0d9f730fbdb 46
+.roadmap/plans/284-lorcana-a-player-is-sent-their-own-hidden-cards-through-g-and-prompts-the-fates-only-one-eye-one-jump-ahead-boost.md
+  s_4f5aa90852799f::t_f2c618f5a7cb69 1-30
+.roadmap/plans/283-lorcana-undo-after-merlin-s-cottage-or-roz-always-watching-has-shown-a-top-card.md
+  s_4f5aa90852799f::t_af373369123c29 1-30
+.roadmap/plans/287-lorcana-some-viewers-miss-a-public-reveal-and-a-private-look-at-the-inkwell-lasts-too-long.md
+  s_4f5aa90852799f::t_11b0d9f730fbdb 1-30
+.roadmap/plans/285-lorcana-the-projected-board-gives-every-viewer-the-real-ids-of-facedown-ink.md
+  s_4f5aa90852799f::t_d038c9fb5d2c08 1-30
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "23b10f5cd19b54bb1cc2d329eff3dd85fc826c37",
+  "prompts": {},
+  "sessions": {
+    "s_4f5aa90852799f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "24834716-0d0c-400a-b31d-08311792286f",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
