@@ -163,6 +163,8 @@ export interface PendingCostReduction {
     | readonly ("character" | "item" | "location" | "action" | "song")[];
   classification?: Classification | Classification[] | readonly Classification[];
   cardName?: string;
+  /** Set when the card may have any one of several names (a revealed two-name card). */
+  cardNames?: string[];
   playMethod?: "shift" | "standard" | "either";
   expiresAtTurn: number;
   consumeOnUse: boolean;
