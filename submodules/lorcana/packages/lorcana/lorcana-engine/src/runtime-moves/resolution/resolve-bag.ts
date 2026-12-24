@@ -21,7 +21,10 @@ import {
   cloneActionResolutionInput,
   clearPendingActionChoice,
 } from "./action-effects/pending-action-effects";
-import { buildResolutionSelectionContext } from "./action-effects/selection-context";
+import {
+  buildResolutionSelectionContext,
+  isSelectableChoice,
+} from "./action-effects/selection-context";
 import { unwrapTwoSeatChosenOpponent } from "./action-effects/chosen-opponent";
 import {
   getCurrentSelectionInput,
@@ -135,6 +138,15 @@ function getBagTargetSelectionValidationInput(
   return explicitTargets;
 }
 
+function movesItsSource(effect: unknown): boolean {
+  if (typeof effect !== "object" || effect === null) return false;
+  const { type, includeSelf } = effect as { type?: unknown; includeSelf?: unknown };
+  return (
+    (type === "move-to-location" && includeSelf === true) ||
+    Object.values(effect).some(movesItsSource)
+  );
+}
+
 /**
  * A trigger that moves a character fixes one end of the move. A client may name that end
  * too, but nothing else outside the candidates: execution moves every card it is given.
@@ -168,6 +180,8 @@ function namesOnlyFixedMoveTargets(
     subjectCardId,
     bagEffect.sourceId,
   ].filter((cardId) => cardId !== undefined && isLocation(cardId) !== choosesLocation);
+  // "Move this character and up to 1 of your other characters": the source moves too.
+  if (movesItsSource(bagEffect.effect)) fixed.push(bagEffect.sourceId);
   const submitted = isSlottedTargetInput(explicitTargets)
     ? flattenSlottedTargets(explicitTargets)
     : [explicitTargets].flat();
@@ -832,9 +846,7 @@ export const resolveBag: LorcanaMoveDefinition<"resolveBag"> = {
     if (
       params?.choiceIndex !== undefined &&
       choiceValidationContext?.kind === "choice-selection" &&
-      // A mode that can't be done is not refused here: the resolver takes the one that can
-      // ("[A] or [B]", CR 6.1.5.2).
-      !choiceValidationContext.options.some((option) => option.index === params.choiceIndex)
+      !isSelectableChoice(choiceValidationContext.options, params.choiceIndex, validationEffect)
     ) {
       return {
         valid: false,
@@ -1052,13 +1064,15 @@ export const resolveBag: LorcanaMoveDefinition<"resolveBag"> = {
     // still resolves with these targets, so they are checked, however few they are.
     const isDecliningWholeEffect = isDecliningOptional && effectRecord?.type === "optional";
     if (hasExplicitTargets && explicitTargets !== undefined && !isDecliningWholeEffect) {
+      const promptCandidateIds =
+        targetSelectionContext?.cardCandidateIds ?? currentSelectionAnalysis.cardCandidates;
       if (
         !namesOnlyFixedMoveTargets(
           ctx,
           explicitTargets,
           targetSelectionContext,
           bagEffect,
-          currentSelectionAnalysis.cardCandidates,
+          promptCandidateIds,
         )
       ) {
         return {
@@ -1071,8 +1085,21 @@ export const resolveBag: LorcanaMoveDefinition<"resolveBag"> = {
         explicitTargets,
         targetSelectionContext,
         bagEffect.effect,
-        currentSelectionAnalysis.cardCandidates,
+        promptCandidateIds,
       );
+      if (
+        validationTargets !== explicitTargets &&
+        !isDecliningOptional &&
+        currentSelectionAnalysis.minSelections > 0 &&
+        promptCandidateIds.length > 0 &&
+        countExplicitTargetSelections(validationTargets) === 0
+      ) {
+        return {
+          valid: false,
+          error: "Choose what to move, not only the end the trigger fixes",
+          errorCode: "TOO_FEW_TARGETS",
+        };
+      }
       const targetSelectionAnalysisForValidation =
         validationTargets !== explicitTargets || isDecliningOptional
           ? {

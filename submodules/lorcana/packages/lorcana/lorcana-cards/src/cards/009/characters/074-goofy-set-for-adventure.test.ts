@@ -144,6 +144,10 @@ describe("Goofy - Set for Adventure", () => {
 
     expect(move([buddyId, theirsId], [spotId])).not.toBeSuccessfulCommand();
     expect(move([buddyId], [elsewhereId])).not.toBeSuccessfulCommand();
+    expect(move([], [spotId])).not.toBeSuccessfulCommand();
+    expect(
+      player.resolveBag(bagId, { resolveOptional: true, targets: [spotId] } as never),
+    ).not.toBeSuccessfulCommand();
     expect(move([buddyId], [spotId])).toBeSuccessfulCommand();
     expect(player).toBeAtLocation({ card: vacationBuddy, location: vacationSpot });
   });

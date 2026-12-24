@@ -460,18 +460,39 @@ function buildChosenPlayerTargetSelectionContext(
 }
 
 /**
- * Whether a player may pick this mode: it exists and is legal (CR 1.7.7). When no mode is
- * legal any of them may be named, as the effect then does nothing.
+ * Whether a player may pick this mode: it exists and can be done (CR 1.7.7). Also allowed:
+ * - any mode when none can be done, as the effect then does nothing;
+ * - the other half of an "[A] or [B]", which the resolver turns into the half that can be
+ *   done (CR 6.1.5.2);
+ * - a mode that only asks something of the opponents, who then do as much as they can.
  */
 export function isSelectableChoice(
   options: readonly ResolutionSelectionOption[],
   choiceIndex: number | undefined,
+  effect: unknown,
 ): boolean {
   const choice = options.find((option) => option.index === choiceIndex);
-  return (
-    choice !== undefined &&
-    (choice.legal !== false || options.every((option) => option.legal === false))
-  );
+  if (!choice) return false;
+  const legalCount = options.filter((option) => option.legal !== false).length;
+  if (choice.legal !== false || legalCount === 0) return true;
+
+  const modal = findModalEffect(effect);
+  if (modal?.type === "or" && legalCount === 1) return true;
+  const modes = modal?.options ?? modal?.choices;
+  const mode = Array.isArray(modes) ? modes[choice.index] : undefined;
+  return (mode as { target?: unknown } | undefined)?.target === "EACH_OPPONENT";
+}
+
+/** The first "choose one" in the effect, itself included. */
+function findModalEffect(effect: unknown): Record<string, unknown> | undefined {
+  if (typeof effect !== "object" || effect === null) return undefined;
+  const record = effect as Record<string, unknown>;
+  if (record.type === "or" || record.type === "choice") return record;
+  for (const child of Object.values(record)) {
+    const found = findModalEffect(child);
+    if (found) return found;
+  }
+  return undefined;
 }
 
 function buildChoiceOptions(
