@@ -170,3 +170,37 @@ no number here
     expect(invalid).toEqual([]);
   });
 });
+
+describe("oversized input", () => {
+  it("refuses a quantity no deck needs", () => {
+    expect(parseDeckListTextWithErrors("999999999 Elsa\n99 Dalmatian Puppy")).toEqual({
+      entries: [{ quantity: 99, cardName: "Dalmatian Puppy" }],
+      invalid: [{ kind: "malformed", text: "999999999 Elsa", lineNumber: 1 }],
+    });
+    expect(parseDeckListText("999999999 Elsa")).toEqual([]);
+  });
+
+  it("refuses an endless line quickly", () => {
+    const started = performance.now();
+    const { entries, invalid } = parseDeckListTextWithErrors(`1 ${"(".repeat(200_000)}`);
+    expect(performance.now() - started).toBeLessThan(500);
+    expect(entries).toEqual([]);
+    expect(invalid).toHaveLength(1);
+    expect(invalid[0]!.text.length).toBeLessThanOrEqual(300);
+  });
+
+  it("stops after 1,000 lines and reports where", () => {
+    const { entries, invalid } = parseDeckListTextWithErrors("1 Elsa\n".repeat(5_000));
+    expect(entries).toHaveLength(1_000);
+    expect(invalid).toEqual([{ kind: "malformed", text: "1 Elsa", lineNumber: 1_001 }]);
+  });
+
+  it("strips only the last parenthetical", () => {
+    const name = (line: string) => parseDeckListText(line)[0]?.cardName;
+    expect(name("1 Elsa (A) (Set)")).toBe("Elsa (A)");
+    expect(name("1 Elsa(Set)")).toBe("Elsa");
+    expect(name("1 Elsa ((Set)")).toBe("Elsa");
+    expect(name("1 Elsa ()")).toBe("Elsa ()");
+    expect(name("1 (Set)")).toBe("(Set)");
+  });
+});

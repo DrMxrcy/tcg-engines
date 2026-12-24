@@ -17,69 +17,35 @@ const LINE_REGEX = /^\s*(\d+)\s+(.+)$/;
 const SIDEBOARD_MARKER = /^---\s*SIDEBOARD\s*$/i;
 const MAYBEBOARD_MARKER = /^---\s*MAYBEBOARD\s*$/i;
 
+/** Longest line, most lines and most copies of one card that a real deck list needs. */
+const MAX_LINE_LENGTH = 300;
+const MAX_LINES = 1_000;
+const MAX_QUANTITY = 999;
+
 /** Strip trailing parenthetical like (Set), (PROMO), (ENCHANTED), (EPIC) for canonical lookup. */
 function stripTrailingParenthetical(name: string): string {
   const trimmed = name.trim();
-  const match = trimmed.match(/^(.+?)\s*\([^)]+\)\s*$/);
-  if (match) {
-    const cap = match[1];
-    if (cap !== undefined) {
-      const inner = cap.trim();
-      if (inner.length > 0) return inner;
-    }
-  }
-  return trimmed;
+  if (!trimmed.endsWith(")")) return trimmed;
+  const previousClose = trimmed.lastIndexOf(")", trimmed.length - 2);
+  const open = trimmed.indexOf("(", Math.max(previousClose + 1, 1));
+  const isEmpty = open === trimmed.length - 2;
+  return open === -1 || isEmpty ? trimmed : trimmed.slice(0, open).trim();
 }
 
 /**
  * Parse community-format deck list text into playable entries (main + side, no maybeboard).
- * Blank lines and section headers are skipped. Card names are trimmed and trailing
- * parentheticals (e.g. set code or variant) are stripped for lookup.
+ * Blank lines, section headers and malformed lines are skipped. Card names are trimmed and
+ * trailing parentheticals (e.g. set code or variant) are stripped for lookup.
  */
 export function parseDeckListText(text: string): ParsedDeckListEntry[] {
-  const result: ParsedDeckListEntry[] = [];
-  type Section = "main" | "side" | "maybe";
-  let section: Section = "main";
-
-  const lines = text.split(/\r?\n/);
-  for (const line of lines) {
-    const trimmed = line.trim();
-    if (trimmed === "") continue;
-
-    if (SIDEBOARD_MARKER.test(trimmed)) {
-      section = "side";
-      continue;
-    }
-    if (MAYBEBOARD_MARKER.test(trimmed)) {
-      section = "maybe";
-      continue;
-    }
-
-    if (section === "maybe") continue;
-
-    const match = trimmed.match(LINE_REGEX);
-    if (!match) continue;
-
-    const qStr = match[1];
-    const rawNamePart = match[2];
-    if (qStr === undefined || rawNamePart === undefined) continue;
-
-    const quantity = parseInt(qStr, 10);
-    if (isNaN(quantity) || quantity <= 0) continue;
-
-    const rawName = rawNamePart.trim();
-    if (rawName === "") continue;
-
-    const cardName = stripTrailingParenthetical(rawName);
-    result.push({ quantity, cardName });
-  }
-
-  return result;
+  return parseDeckListTextWithErrors(text).entries;
 }
 
 /**
  * Like parseDeckListText but also returns invalid lines as malformed entries.
  * Section headers and blank lines are skipped and do not appear in invalid.
+ * A line that is too long or asks for more than 999 copies is malformed, and reading
+ * stops at the first line past the limit, which is reported.
  */
 export function parseDeckListTextWithErrors(text: string): {
   entries: ParsedDeckListEntry[];
@@ -98,6 +64,11 @@ export function parseDeckListTextWithErrors(text: string): {
     const lineNumber = i + 1;
 
     if (trimmed === "") continue;
+    if (i >= MAX_LINES || trimmed.length > MAX_LINE_LENGTH) {
+      invalid.push({ kind: "malformed", text: trimmed.slice(0, MAX_LINE_LENGTH), lineNumber });
+      if (i >= MAX_LINES) break;
+      continue;
+    }
 
     if (SIDEBOARD_MARKER.test(trimmed)) {
       section = "side";
@@ -124,7 +95,7 @@ export function parseDeckListTextWithErrors(text: string): {
     }
 
     const quantity = parseInt(qStr, 10);
-    if (isNaN(quantity) || quantity <= 0) {
+    if (isNaN(quantity) || quantity <= 0 || quantity > MAX_QUANTITY) {
       invalid.push({ kind: "malformed", text: trimmed, lineNumber });
       continue;
     }
