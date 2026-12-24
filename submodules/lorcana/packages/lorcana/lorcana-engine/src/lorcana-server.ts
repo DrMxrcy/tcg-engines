@@ -324,6 +324,7 @@ export class LorcanaServer extends LorcanaEngineBase {
         currentStateID: this.getStateID(),
       };
     }
+    this.#automatedActionBlockedStateTracker.clear();
 
     return {
       success: true,
@@ -422,6 +423,7 @@ export class LorcanaServer extends LorcanaEngineBase {
         currentStateID: this.getStateID(),
       };
     }
+    this.#automatedActionBlockedStateTracker.clear();
     const commandEnvelope: CommandEnvelope = {
       commandID: "commandID",
       move: "move",

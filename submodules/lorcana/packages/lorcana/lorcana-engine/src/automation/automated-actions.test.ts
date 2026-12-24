@@ -5255,7 +5255,7 @@ describe("automated actions", () => {
     expect(engine.asServer().getState().G.pendingEffects).toHaveLength(0);
   });
 
-  it("concedes only after the same blocked prompt repeats three times", () => {
+  function createStuckChoiceEngine(): LorcanaMultiplayerTestEngine {
     const source = createMockCharacter({
       id: "stuck-choice-source",
       name: "Stuck Choice Source",
@@ -5300,6 +5300,11 @@ describe("automated actions", () => {
       ];
       setPendingActionChoice(state, "pending:stuck-choice:1", PLAYER_TWO);
     });
+    return engine;
+  }
+
+  it("concedes only after the same blocked prompt repeats three times", () => {
+    const engine = createStuckChoiceEngine();
 
     const first = engine.asServer().takeAutomatedActionForCurrentActor();
     const second = engine.asServer().takeAutomatedActionForCurrentActor();
@@ -5317,6 +5322,25 @@ describe("automated actions", () => {
     expect(third.finalResult.success).toBe(true);
     expect(engine.asServer().isGameOver()).toBe(true);
     expect(engine.asServer().getWinner()).toBe(PLAYER_ONE);
+  });
+
+  it("starts counting a blocked prompt again after a successful move", () => {
+    const engine = createStuckChoiceEngine();
+    const server = engine.asServer();
+    const block = () => server.takeAutomatedActionForCurrentActor();
+    const stateIDBefore = server.getStateID();
+
+    expect(block().blocked).toBeDefined();
+    expect(block().blocked).toBeDefined();
+    expect(server.manualSetLore(PLAYER_ONE, 3)).toBeSuccessfulCommand();
+    expect(server.manualSetLore(PLAYER_ONE, 0)).toBeSuccessfulCommand();
+    expect(server.getStateID()).toBeGreaterThan(stateIDBefore);
+
+    expect(block().fallbackTaken).toBeUndefined();
+    expect(block().fallbackTaken).toBeUndefined();
+    expect(server.isGameOver()).toBe(false);
+    // Still a dead end: the third time in a row it gives up.
+    expect(block().fallbackTaken).toBe("concede");
   });
 
   it("enumerates and resolves nested optional bag effects via the immediate decision surface", () => {
