@@ -51,12 +51,13 @@ describe("#### 4. TURN ACTIONS", () => {
       );
     });
 
-    it("4.3.2. The process for playing a card listed in sections 4.3.2.1 through 4.3.2.4 applies to all cards that can be played. Cards can normally be played only from a player’s hand. Only the active player can play a card during their turn.", () => {
-      // 4.3.2.1. First, the active player announces the card they intend to play and reveals it from their hand.
-      // 4.3.2.2. Second, the player announces how they intend to play the card, whether for its ink cost or an alternate cost. If multiple alternate costs could apply, the player chooses one and ignores the others. If the card is played for the alternate cost of “for free,” that alternate cost is immediately chosen, and the player ignores all costs to play the card and skips directly to 4.3.3 (see 1.5.5).
-      // 4.3.2.3. Third, the player determines the total cost needed to play the card. The total cost is the ink cost or alternate cost plus any payment modifiers. The resulting cost is the total cost.
-      // 4.3.2.4. Fourth, the player pays the total cost. If the total cost includes any ink, the player must exert a number of ready ink cards equal to the ink cost. If any other costs are included, the player pays those costs as instructed by the card text. Costs can be paid in any order but must be paid in full.
-    });
+    // 4.3.2.1. First, the active player announces the card they intend to play and reveals it from their hand.
+    // 4.3.2.2. Second, the player announces how they intend to play the card, whether for its ink cost or an alternate cost. If multiple alternate costs could apply, the player chooses one and ignores the others. If the card is played for the alternate cost of “for free,” that alternate cost is immediately chosen, and the player ignores all costs to play the card and skips directly to 4.3.3 (see 1.5.5).
+    // 4.3.2.3. Third, the player determines the total cost needed to play the card. The total cost is the ink cost or alternate cost plus any payment modifiers. The resulting cost is the total cost.
+    // 4.3.2.4. Fourth, the player pays the total cost. If the total cost includes any ink, the player must exert a number of ready ink cards equal to the ink cost. If any other costs are included, the player pays those costs as instructed by the card text. Costs can be paid in any order but must be paid in full.
+    it.todo(
+      "4.3.2. The process for playing a card listed in sections 4.3.2.1 through 4.3.2.4 applies to all cards that can be played. Cards can normally be played only from a player’s hand. Only the active player can play a card during their turn. (covered by the 4.3.1, 4.3.3.1 and 4.3.6 tests here)",
+    );
 
     it("4.3.3.1. If the card is a character, item, or location, the card enters the Play zone. If it’s a character card being played using its Shift ability, it must be put on top of the card referenced in the alternate cost to play it. This marks the end of the process.", () => {
       const initialInkwell =

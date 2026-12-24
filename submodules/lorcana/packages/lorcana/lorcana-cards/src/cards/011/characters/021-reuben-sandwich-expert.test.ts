@@ -1,5 +1,9 @@
 import { describe, expect, it } from "bun:test";
-import { LorcanaMultiplayerTestEngine, createMockCharacter } from "@tcg/lorcana-engine/testing";
+import {
+  LorcanaMultiplayerTestEngine,
+  createMockAction,
+  createMockCharacter,
+} from "@tcg/lorcana-engine/testing";
 import { reubenSandwichExpert } from "./021-reuben-sandwich-expert";
 
 const targetCharacter = createMockCharacter({
@@ -150,8 +154,22 @@ describe("Reuben - Sandwich Expert", () => {
     });
 
     it("does not reduce cost of non-character cards", () => {
-      // The card specifies "next character you play", so actions/items/songs should not be reduced
-      // This is implicitly tested by the card definition having cardType: "character" on the cost-reduction
+      const action = createMockAction({ id: "reuben-action", name: "Action", cost: 2 });
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+        play: [reubenSandwichExpert, targetCharacter],
+        hand: [action],
+        inkwell: action.cost - 1,
+        deck: 5,
+      });
+
+      expect(testEngine.asServer().manualSetDamage(targetCharacter, 2)).toBeSuccessfulCommand();
+      expect(
+        testEngine.asPlayerOne().activateAbility(reubenSandwichExpert, {
+          targets: [targetCharacter],
+        }),
+      ).toBeSuccessfulCommand();
+
+      expect(testEngine.asPlayerOne().canPlayCard(action)).toBe(false);
     });
   });
 });

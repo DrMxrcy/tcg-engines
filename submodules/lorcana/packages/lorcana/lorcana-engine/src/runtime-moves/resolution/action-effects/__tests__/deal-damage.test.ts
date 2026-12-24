@@ -33,7 +33,11 @@ describe("deal-damage", () => {
   });
 
   it("is a no-op when no targets are provided", () => {
-    const ctx = createTestContext();
+    const ctx = createTestContext({
+      zoneCards: { "play:player-two": [TGT] },
+      definitions: { tgt: { id: "tgt", cardType: "character", willpower: 4 } },
+      cardMeta: { tgt: { damage: 0, state: "ready" } },
+    });
     const effect: DealDamageEffect = { type: "deal-damage", amount: 3 };
 
     resolveDealDamageEffect(
@@ -43,6 +47,6 @@ describe("deal-damage", () => {
       { targets: [] },
     );
 
-    expect(true).toBe(true);
+    expect(readDamage(ctx, TGT)).toBe(0);
   });
 });

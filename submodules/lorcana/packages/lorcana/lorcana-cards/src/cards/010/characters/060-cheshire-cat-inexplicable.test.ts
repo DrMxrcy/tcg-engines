@@ -382,30 +382,33 @@ describe("Cheshire Cat - Inexplicable - IT'S LOADS OF FUN limits", () => {
   it.each([
     { amount: undefined, moved: 2 },
     { amount: 1, moved: 1 },
-  ])("moves up to 2 of 3 counters from your own character: %p", ({ amount, moved }) => {
-    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
-      {
-        play: [cheshireCatInexplicable, { card: woundedAlly, damage: 3 }],
-        inkwell: 2,
-        deck: [deckFiller],
-      },
-      { play: [opposingTarget] },
-    );
+  ])(
+    "moves up to 2 of 3 counters from your own character: %p",
+    ({ amount, moved }: { amount: number | undefined; moved: number }) => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          play: [cheshireCatInexplicable, { card: woundedAlly, damage: 3 }],
+          inkwell: 2,
+          deck: [deckFiller],
+        },
+        { play: [opposingTarget] },
+      );
 
-    expect(
-      testEngine.asPlayerOne().activateAbility(cheshireCatInexplicable),
-    ).toBeSuccessfulCommand();
-    expect(
-      testEngine.asPlayerOne().resolvePendingByCard(cheshireCatInexplicable, {
-        resolveOptional: true,
-        targets: [woundedAlly, opposingTarget],
-        ...(amount === undefined ? {} : { amount }),
-      }),
-    ).toBeSuccessfulCommand();
+      expect(
+        testEngine.asPlayerOne().activateAbility(cheshireCatInexplicable),
+      ).toBeSuccessfulCommand();
+      expect(
+        testEngine.asPlayerOne().resolvePendingByCard(cheshireCatInexplicable, {
+          resolveOptional: true,
+          targets: [woundedAlly, opposingTarget],
+          ...(amount === undefined ? {} : { amount }),
+        }),
+      ).toBeSuccessfulCommand();
 
-    expect(testEngine.asPlayerOne().getDamage(woundedAlly)).toBe(3 - moved);
-    expect(testEngine.asPlayerTwo().getDamage(opposingTarget)).toBe(moved);
-  });
+      expect(testEngine.asPlayerOne().getDamage(woundedAlly)).toBe(3 - moved);
+      expect(testEngine.asPlayerTwo().getDamage(opposingTarget)).toBe(moved);
+    },
+  );
 
   it("does not move damage onto one of your own characters", () => {
     const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(

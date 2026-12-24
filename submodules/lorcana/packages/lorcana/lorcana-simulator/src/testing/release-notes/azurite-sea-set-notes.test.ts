@@ -170,9 +170,9 @@ describe("Azurite Sea Set Notes (Unofficial - LorcanaJudges.com)", () => {
     });
 
     describe("Putting damage counters vs dealing damage", () => {
-      it("should not trigger Resist when putting damage counters on a character", () => {
-        // Already tested in section-08-resist.test.ts (8.8.3)
-      });
+      it.todo(
+        "should not trigger Resist when putting damage counters on a character (covered by section-08-resist.test.ts, 8.8.3)",
+      );
 
       it("should not trigger Beast - Relentless when putting damage counters via Mosquito Bite", () => {
         const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
@@ -539,9 +539,9 @@ describe("Azurite Sea Set Notes (Unofficial - LorcanaJudges.com)", () => {
 
   describe("Specific Actions/Songs", () => {
     describe("Sail the Azurite Sea", () => {
-      it("should require inkable cards for the additional ink action", () => {
-        // Already covered in section-04-02.test.ts (4.2.3.1)
-      });
+      it.todo(
+        "should require inkable cards for the additional ink action (covered by section-04-02.test.ts, 4.2.3.1)",
+      );
 
       it("should draw a card before allowing the additional ink action (resolve fully first)", () => {
         const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
