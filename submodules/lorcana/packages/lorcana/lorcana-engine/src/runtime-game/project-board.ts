@@ -34,19 +34,13 @@ import type { ActionResolutionInput } from "../runtime-moves/resolution/action-e
 import { getActivePlayFromUnderPermissions } from "../runtime-moves/effects/play-from-under-permissions";
 import type { ResolutionSelectionRuntimeContext } from "../runtime-moves/resolution/action-effects/selection-context";
 import {
-  projectLorcanaCardDerived,
-  createDefaultProjectedLorcanaCardDerived,
-} from "../projection/card-derived";
-import {
   canInkThisTurn,
   createLorcanaRuntimeCardDeriver,
 } from "../runtime-moves/state/runtime-card-derived";
-import { getOrBuildDerivedLorcanaCardProjection } from "../runtime-moves/state/derived-card-cache";
 import { DEFAULT_LORE_TO_WIN } from "../runtime-moves/state/game-state-check";
 import { getBaseLoreToWin } from "../runtime-moves/state/match-rules";
 import { isCoconutZoneKey, isCollectionZoneKey } from "../runtime-moves/state/coconut-source";
 import type { StateScopedValueCache } from "../core/runtime/state-scoped-value-cache";
-import type { buildStaticEffectRegistry } from "../rules/static-effect-registry";
 import { getOrBuildCommittedStateRegistry } from "../rules/static-effect-registry-cache";
 import { buildZoneRegistry } from "../core/runtime/zone-registry";
 import { revealWindowCoversCard } from "../core/runtime/reveal-window-coverage";
@@ -62,20 +56,6 @@ const EMPTY_QUERY_API = {
 
 function resolveTurnPlayer(state: LorcanaMatchState): PlayerId | null {
   return resolveTurnOwnerId(state.ctx, state.G) ?? null;
-}
-
-function getDefinitionForInstance(
-  staticResources: MatchStaticResources,
-  instanceId: string,
-): { definitionId?: string; definition?: LorcanaCardDefinition } {
-  const record = staticResources.instances.get(instanceId);
-  const definitionId = record?.definitionId;
-  return {
-    definitionId,
-    definition: definitionId
-      ? (staticResources.cards.get(definitionId) as LorcanaCardDefinition | undefined)
-      : undefined,
-  };
 }
 
 function createSelectionRuntimeContext(
@@ -248,55 +228,25 @@ function buildVisibleCard(args: {
   };
 }
 
+/**
+ * A card this viewer may not identify. It carries only its position and, when it
+ * has a stable id, whether it is exerted; never a value derived from its definition.
+ */
 function buildHiddenCard(args: {
-  state: LorcanaMatchState;
   zone: LorcanaProjectedCard["zone"];
   ownerId: PlayerId;
   slotIndex: number;
   rawCardId?: string;
   rawBoard: LorcanaBoardProjection;
-  staticResources: MatchStaticResources;
-  runtimeCardCache?: StateScopedValueCache<ProjectedLorcanaCardDerived>;
-  registry: ReturnType<typeof buildStaticEffectRegistry>;
 }): LorcanaProjectedCard {
-  const {
-    state,
-    zone,
-    ownerId,
-    slotIndex,
-    rawCardId,
-    rawBoard,
-    staticResources,
-    runtimeCardCache,
-    registry,
-  } = args;
-  const meta = rawCardId
-    ? (rawBoard.cards[rawCardId]?.meta as LorcanaCardMeta | undefined)
-    : undefined;
-  const derived = rawCardId
-    ? getOrBuildDerivedLorcanaCardProjection({
-        runtimeCardCache,
-        stateID: state.ctx._stateID,
-        state,
-        meta,
-        cardInstanceId: rawCardId as CardInstanceId,
-        ownerID: ownerId,
-        controllerID: ownerId,
-        zoneID: rawBoard.cards[rawCardId]?.zoneId,
-        getDefinitionByInstanceId: (instanceId) =>
-          getDefinitionForInstance(staticResources, instanceId).definition,
-        registry,
-      })
-    : createDefaultProjectedLorcanaCardDerived();
+  const { zone, ownerId, slotIndex, rawCardId, rawBoard } = args;
+  const position = { ownerId, zone, zoneIndex: slotIndex, hidden: true };
+  if (!rawCardId) {
+    return { id: `hidden:${zone}:${ownerId}:${slotIndex}`, ...position };
+  }
 
-  return {
-    id: rawCardId ? (rawCardId as CardInstanceId) : `hidden:${zone}:${ownerId}:${slotIndex}`,
-    ownerId,
-    zone,
-    zoneIndex: slotIndex,
-    hidden: true,
-    ...derived,
-  };
+  const meta = rawBoard.cards[rawCardId]?.meta as LorcanaCardMeta | undefined;
+  return { id: rawCardId as CardInstanceId, ...position, exerted: meta?.state === "exerted" };
 }
 
 function projectTimerView(
@@ -684,20 +634,8 @@ function projectPlayerBoard(args: {
   playerId: PlayerId;
   cards: Record<string, LorcanaProjectedCard>;
   rawCards: ReturnType<typeof createCardQueryAPIForState>;
-  runtimeCardCache?: StateScopedValueCache<ProjectedLorcanaCardDerived>;
-  registry: ReturnType<typeof buildStaticEffectRegistry>;
 }): LorcanaProjectedPlayerBoard {
-  const {
-    state,
-    rawBoard,
-    staticResources,
-    roleCtx,
-    playerId,
-    cards,
-    rawCards,
-    runtimeCardCache,
-    registry,
-  } = args;
+  const { state, rawBoard, staticResources, roleCtx, playerId, cards, rawCards } = args;
   const actorPlayerId =
     roleCtx.role === "player" ? (roleCtx.playerID as PlayerId | undefined) : undefined;
   const registerCard = (projectedCard: LorcanaProjectedCard): LorcanaProjectedCardId => {
@@ -759,14 +697,10 @@ function projectPlayerBoard(args: {
 
     return registerCard(
       buildHiddenCard({
-        state,
         zone: "hand",
         ownerId: playerId,
         slotIndex: index,
         rawBoard,
-        staticResources,
-        runtimeCardCache,
-        registry,
       }),
     );
   });
@@ -797,15 +731,11 @@ function projectPlayerBoard(args: {
 
     return registerCard(
       buildHiddenCard({
-        state,
         zone: "inkwell",
         ownerId: playerId,
         slotIndex: index,
         rawCardId: cardId,
         rawBoard,
-        staticResources,
-        runtimeCardCache,
-        registry,
       }),
     );
   });
@@ -863,15 +793,11 @@ function projectPlayerBoard(args: {
     } else {
       registerCard(
         buildHiddenCard({
-          state,
           zone: "limbo",
           ownerId: playerId,
           slotIndex: 0,
           rawCardId: cardId,
           rawBoard,
-          staticResources,
-          runtimeCardCache,
-          registry,
         }),
       );
     }
@@ -1100,8 +1026,6 @@ export function projectLorcanaBoardView(
         playerId: playerId as PlayerId,
         cards,
         rawCards,
-        runtimeCardCache,
-        registry,
       }),
     ]),
   );
