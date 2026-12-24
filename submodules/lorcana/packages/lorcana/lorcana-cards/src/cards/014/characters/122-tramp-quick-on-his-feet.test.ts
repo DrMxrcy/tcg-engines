@@ -147,7 +147,7 @@ describe("Tramp - Quick on His Feet", () => {
     expect(game.asPlayerOne().challenge(tramp, one)).not.toBeSuccessfulCommand();
     expect(game.asPlayerOne().quest(tramp)).not.toBeSuccessfulCommand();
   });
-  it("can choose exert with no eligible target and resolve without granting Rush", () => {
+  it("must gain Rush when no character can be exerted (CR 6.1.5.2)", () => {
     const game = LorcanaMultiplayerTestEngine.createWithFixture(
       { hand: [tramp], inkwell: 2 },
       { play: [strong] },
@@ -156,7 +156,7 @@ describe("Tramp - Quick on His Feet", () => {
     expect(
       game.asPlayerOne().resolvePendingByCard(tramp, { choiceIndex: 0 }),
     ).toBeSuccessfulCommand();
-    expect(game.asPlayerOne().hasKeyword(tramp, "Rush")).toBe(false);
+    expect(game.asPlayerOne().hasKeyword(tramp, "Rush")).toBe(true);
     expect(game.asPlayerOne().getPendingEffects()).toHaveLength(0);
   });
   it("Rush challenges immediately for two damage but does not allow questing", () => {

@@ -139,6 +139,7 @@ import {
   getActivePlayFromDiscardPermissions,
 } from "../../effects/play-from-discard-permissions";
 import { banishAsAbilityCost } from "../../../operations";
+import { countExplicitTargetSelections } from "../../../targeting/runtime/resolution-requirements";
 import { getLegalChoiceOptionIndices } from "../../resolution/action-effects/composed-effect-resolver";
 
 function validateInitialActionTargetSelection(
@@ -2107,7 +2108,12 @@ export const playCard: LorcanaMoveDefinition<"playCard"> = {
               effectRecord as never,
               actionResolutionInput,
             );
-            if (!legalChoiceIndices.includes(params.choiceIndex)) {
+            // With no legal mode the action still can be played; it resolves with no effect
+            // (CR 1.7.7). Naming a target for such a mode stays an illegal answer.
+            const canResolveWithNoEffect =
+              legalChoiceIndices.length === 0 &&
+              countExplicitTargetSelections(params.targets) === 0;
+            if (!canResolveWithNoEffect && !legalChoiceIndices.includes(params.choiceIndex)) {
               return fail(
                 "Selected choice option is not currently legal",
                 "ILLEGAL_CHOICE_OPTION",

@@ -99,6 +99,20 @@ describe("declining a target prompt", () => {
     expect(player.passTurn()).toBeSuccessfulCommand();
   });
 
+  it('the steps after a declined "chosen player may" still happen', () => {
+    const item = itemWith("chosen-player-may-then-lore", {
+      type: "sequence",
+      steps: [{ type: "optional", chooser: "CHOSEN_PLAYER", effect: damageTheirs }, gainLore],
+    });
+    const { player } = start(item);
+    expect(player.resolvePendingByCard(item)).toBeSuccessfulCommand();
+    expect(player.resolveNextPending({ resolveOptional: false })).toBeSuccessfulCommand();
+
+    expect(player.getDamage(theirs)).toBe(0);
+    expect(player.getLore(PLAYER_ONE)).toBe(1);
+    expect(player.passTurn()).toBeSuccessfulCommand();
+  });
+
   it("the steps inside a declined 'you may' don't happen, only those after it", () => {
     const item = itemWith("optional-sequence-then-lore", {
       type: "sequence",

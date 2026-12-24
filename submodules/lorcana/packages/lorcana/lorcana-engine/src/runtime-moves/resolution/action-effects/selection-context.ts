@@ -643,6 +643,41 @@ function buildChoiceSelectionContext(
   };
 }
 
+/**
+ * True when an effect starts with a card its controller must choose and there is none, so the
+ * mode or option it belongs to can't be picked (CR 1.7.7, 6.1.5.2).
+ */
+export function lacksRequiredChosenCard(
+  ctx: ResolutionSelectionRuntimeContext,
+  cardPlayed: CardPlayedPayload,
+  effect: unknown,
+  resolutionInput: Pick<ActionResolutionInput, "eventSnapshot">,
+): boolean {
+  let first = asRecord(effect);
+  while (first?.type === "sequence") {
+    const steps = first.steps ?? first.effects;
+    first = asRecord(Array.isArray(steps) ? steps[0] : undefined);
+  }
+  if (!first || first.target === undefined || isChosenPlayerTarget(first.target)) {
+    return false;
+  }
+  const descriptor = normalizeTargetDescriptor(first.target);
+  if (
+    descriptor?.selector !== "chosen" ||
+    typeof descriptor.reference === "string" ||
+    getRequiredSelectionCount(descriptor) === 0
+  ) {
+    return false;
+  }
+  return (
+    resolveCandidateTargets(ctx, cardPlayed, descriptor, {
+      controllerId: cardPlayed.playerId,
+      sourceCardId: cardPlayed.cardId,
+      eventSnapshot: resolutionInput.eventSnapshot,
+    }).length === 0
+  );
+}
+
 function deriveLegalChoiceIndices(
   args: ResolutionSelectionBuildBase,
   options: readonly unknown[],
@@ -685,6 +720,17 @@ function deriveLegalChoiceIndices(
         { allowPartialDiscard: allowNoEffectModes },
       );
       return canDiscard ? [index] : [];
+    }
+
+    if (
+      lacksRequiredChosenCard(
+        { ...args.ctx, playerId: args.chooserId },
+        args.cardPlayed,
+        effectiveOption,
+        args.resolutionInput,
+      )
+    ) {
+      return [];
     }
 
     const optionContext = buildImmediateSelectionContext({
