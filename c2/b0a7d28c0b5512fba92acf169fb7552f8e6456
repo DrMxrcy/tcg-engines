@@ -1,0 +1,348 @@
+CHANGELOG.md
+  s_e4c6f0cd410830::t_1da42ebed884c3 15
+.roadmap/plans/318-lorcana-the-state-prepared-for-logging-still-holds-every-hand-and-deck.md
+  s_e4c6f0cd410830::t_109f30b0c1c307 26
+  s_e4c6f0cd410830::t_f855076626fab7 30-33
+  s_e4c6f0cd410830::t_d6333820c0e0b9 34-35
+  s_e4c6f0cd410830::t_529aba9a19a116 24
+  s_e4c6f0cd410830::t_d041d8f64e3365 20
+  s_e4c6f0cd410830::t_50a52f7ba5e95c 6,36-37
+.roadmap/plans/293-lorcana-keeping-the-whole-hand-as-the-last-mulligan-can-be-undone-after-turn-1-has-started.md
+  s_e4c6f0cd410830::t_ef18b291bbae6c 20
+  s_e4c6f0cd410830::t_a8438c938229a3 30-31
+  s_e4c6f0cd410830::t_78c9df0de2eb9a 6,32-35
+  s_e4c6f0cd410830::t_5fb6e9ef83c1b2 24,26
+.roadmap/plans/315-lorcana-a-clock-that-runs-backwards-gives-a-player-extra-time.md
+  s_e4c6f0cd410830::t_37987803e8811c 24
+  s_e4c6f0cd410830::t_374aad097cc4fc 26
+  s_e4c6f0cd410830::t_72f4c4efaf211f 6,34-35
+  s_e4c6f0cd410830::t_66d2890f61cc4b 20
+  s_e4c6f0cd410830::t_40c503ea0ef772 30-33
+.roadmap/plans/299-lorcana-a-next-turn-effect-ends-the-same-effect-that-is-active-this-turn.md
+  s_e4c6f0cd410830::t_2458e7b9f00a3a 25,27
+  s_e4c6f0cd410830::t_3d3901563f7fb9 21
+  s_e4c6f0cd410830::t_7994656610c1d0 29
+  s_e4c6f0cd410830::t_11676550fb8242 39-42
+  s_e4c6f0cd410830::t_37b015eba39964 33-36
+  s_e4c6f0cd410830::t_08c44f5138d111 6,37-38
+  s_e4c6f0cd410830::t_11e3ad88eafba8 8
+.roadmap/plans/303-lorcana-a-bodyguard-this-attacker-cannot-challenge-still-protects-the-others.md
+  s_e4c6f0cd410830::t_5928b83996cfad 6,34-35
+  s_e4c6f0cd410830::t_dc6b11ffbd0a4a 30-33
+  s_e4c6f0cd410830::t_120fc8f884cf64 26
+  s_e4c6f0cd410830::t_18c018bb33f6cb 20
+  s_e4c6f0cd410830::t_6e236ae728d431 24
+ROADMAP.md
+  s_e4c6f0cd410830::t_1da42ebed884c3 46
+  s_e4c6f0cd410830::t_59598e6fbdec57 57-58
+  s_e4c6f0cd410830::t_3e28603571bbdf 59
+  s_e4c6f0cd410830::t_11e3ad88eafba8 55
+  s_e4c6f0cd410830::t_3a368545bbdcb8 56
+  s_e4c6f0cd410830::t_60eabcb32bbdd4 60
+.roadmap/plans/319-lorcana-replay-the-review-cases-on-the-v0-8-4-fixes-and-replace-the-tests-that-check-nothing.md
+  s_e4c6f0cd410830::t_5560cae1f7df94 18,20
+  s_e4c6f0cd410830::t_9f266742282f30 30-31
+  s_e4c6f0cd410830::t_5d24936d32a7e5 36-39
+  s_e4c6f0cd410830::t_03ec6c9bf2bee7 6,32-35
+  s_e4c6f0cd410830::t_1adaa1939956f1 24,28-29
+  s_e4c6f0cd410830::t_128a83968f865f 22
+.roadmap/plans/294-lorcana-a-required-target-can-be-left-out-when-another-part-of-the-effect-is-filled.md
+  s_e4c6f0cd410830::t_2e7dc7c4068c08 6,32-35
+  s_e4c6f0cd410830::t_bd304d828262d9 24,26
+  s_e4c6f0cd410830::t_c81f398189482e 30-31
+  s_e4c6f0cd410830::t_6ad21aa5153db4 20
+.roadmap/plans/340-lorcana-the-test-client-reports-success-when-a-move-fails-while-it-executes.md
+  s_e4c6f0cd410830::t_1da42ebed884c3 6,35-36
+  s_e4c6f0cd410830::t_50640fe4237b96 33-34
+  s_e4c6f0cd410830::t_b499d4436a5383 25,27
+  s_e4c6f0cd410830::t_34793a9f0e8947 31-32
+  s_e4c6f0cd410830::t_b8ce4d5af6a812 16-17,20-21,28
+.roadmap/plans/291-lorcana-a-finished-game-can-be-undone-after-a-concede-or-a-winning-quest.md
+  s_e4c6f0cd410830::t_31aa5263a91bda 24,26
+  s_e4c6f0cd410830::t_fc7196341ca8da 30-31
+  s_e4c6f0cd410830::t_06721cf6a53526 6,32-35
+  s_e4c6f0cd410830::t_104c34b4360454 20
+.roadmap/plans/306-lorcana-maleficent-diablo-evil-incarnate-is-not-offered-her-ink-shift-with-fewer-than-five-characters-in-the-discard.md
+  s_e4c6f0cd410830::t_bb29f65afdefac 24
+  s_e4c6f0cd410830::t_e94749da839da7 6,34-35
+  s_e4c6f0cd410830::t_df37c73adaeb6c 20
+  s_e4c6f0cd410830::t_79a40296de6254 26
+  s_e4c6f0cd410830::t_63e93b197c3f8c 30-33
+.roadmap/plans/313-lorcana-the-deck-aware-bot-can-play-a-card-before-a-quest-that-wins-the-game.md
+  s_e4c6f0cd410830::t_ec8a063159598b 6,34-35
+  s_e4c6f0cd410830::t_c4ffb0004cbf05 20
+  s_e4c6f0cd410830::t_aa0d1d01731350 30-33
+  s_e4c6f0cd410830::t_adfce8499fb965 24
+  s_e4c6f0cd410830::t_d18df090e126da 26
+.roadmap/plans/311-lorcana-the-bot-reads-its-real-deck-before-a-look-at-the-top-cards.md
+  s_e4c6f0cd410830::t_6164155e70a3a6 6,36-37
+  s_e4c6f0cd410830::t_62c148d72cb591 28,32-33
+  s_e4c6f0cd410830::t_df69adfc1547c9 26
+  s_e4c6f0cd410830::t_ab1b0977244bca 34-35
+  s_e4c6f0cd410830::t_f85d8148e218bb 24
+  s_e4c6f0cd410830::t_0e41ea488d9fa9 20
+.roadmap/plans/301-lorcana-sisu-uniting-dragon-finishes-before-her-repeat-is-answered.md
+  s_e4c6f0cd410830::t_3a368545bbdcb8 8
+  s_e4c6f0cd410830::t_1696db40842d5c 27
+  s_e4c6f0cd410830::t_f81be3976aceee 29,33-34
+  s_e4c6f0cd410830::t_fb4197ccd44eed 35-36
+  s_e4c6f0cd410830::t_f5404bb499c823 25
+  s_e4c6f0cd410830::t_827c42fa71c14e 6,37-38
+  s_e4c6f0cd410830::t_c83e9512f0912b 21
+.roadmap/plans/310-lorcana-one-card-may-pay-two-exert-costs-of-the-same-ability.md
+  s_e4c6f0cd410830::t_3e24dfcb590b56 26
+  s_e4c6f0cd410830::t_ea8b379465173c 20
+  s_e4c6f0cd410830::t_9620e3be7912d8 24
+  s_e4c6f0cd410830::t_fcd4642b41cc60 6,34-35
+  s_e4c6f0cd410830::t_ce614726f58f99 30-33
+.roadmap/plans/302-lorcana-a-strength-bonus-stays-after-its-while-this-has-n-strength-condition-stops-being-true.md
+  s_e4c6f0cd410830::t_9d8579d2b753f7 27
+  s_e4c6f0cd410830::t_d715e782e82ac3 21
+  s_e4c6f0cd410830::t_59598e6fbdec57 8
+  s_e4c6f0cd410830::t_489b477d957946 31-34
+  s_e4c6f0cd410830::t_57f02345aaadf1 6,35-36
+  s_e4c6f0cd410830::t_ce89ddd8907f4b 25
+.roadmap/plans/328-lorcana-11-simulator-tests-fail-and-nobody-runs-the-simulator-suite-animation-packets-lady-mulan-the-mob-song.md
+  s_e4c6f0cd410830::t_48f6dd55f8adb8 24,26
+  s_e4c6f0cd410830::t_c8542ee2049f77 6,32-35
+  s_e4c6f0cd410830::t_799fa3c91ac0ae 16,19-20,27
+  s_e4c6f0cd410830::t_7dd7dfc3619f6a 30-31
+.roadmap/plans/317-lorcana-a-private-value-inside-another-private-value-reaches-a-player-who-may-not-see-it.md
+  s_e4c6f0cd410830::t_e54b549a34966b 6,36-37
+  s_e4c6f0cd410830::t_07ad8367790af0 20
+  s_e4c6f0cd410830::t_40224e46232a83 34-35
+  s_e4c6f0cd410830::t_f5df0d988c5a01 28,32-33
+  s_e4c6f0cd410830::t_2741d0387189eb 26
+  s_e4c6f0cd410830::t_2718d7a9fe36c5 24
+.roadmap/plans/337-lorcana-a-player-replay-that-starts-mid-game-may-leave-out-the-top-card-shown-by-merlin-s-cottage.md
+  s_e4c6f0cd410830::t_371685ae82725a 31-34
+  s_e4c6f0cd410830::t_4f9c9a6e4d3aa8 6,35-36
+  s_e4c6f0cd410830::t_c0359de95ce1f2 16-17,20-21,28
+  s_e4c6f0cd410830::t_5a09bb315ecadc 25
+  s_e4c6f0cd410830::t_6c00c1112421c5 27
+.roadmap/plans/345-lorcana-the-simulator-marks-an-opponent-as-able-to-act-before-the-controller-picks-the-trigger-order.md
+  s_e4c6f0cd410830::t_3e28603571bbdf 1-31
+.roadmap/plans/304-lorcana-john-smith-undaunted-protector-blocks-choosing-him-together-with-another-character.md
+  s_e4c6f0cd410830::t_cc0fdd26342fb3 36-39
+  s_e4c6f0cd410830::t_5000e52aa0c785 26
+  s_e4c6f0cd410830::t_3dc09e94578ab3 24
+  s_e4c6f0cd410830::t_ef1906b2d98fb5 6,34-35
+  s_e4c6f0cd410830::t_a9e8df09c44475 20
+  s_e4c6f0cd410830::t_7210816f2eee7f 30-33
+.roadmap/plans/292-lorcana-a-shuffle-can-be-undone.md
+  s_e4c6f0cd410830::t_513e60c3931a29 20
+  s_e4c6f0cd410830::t_895f53ce84ce17 24,26
+  s_e4c6f0cd410830::t_effa8dbdec6206 30-31
+  s_e4c6f0cd410830::t_8d88f8cba33c89 6,32-35
+CHANGELOG.internal.md
+  s_e4c6f0cd410830::t_5928b83996cfad 51
+  s_e4c6f0cd410830::t_06721cf6a53526 39
+  s_e4c6f0cd410830::t_827c42fa71c14e 49
+  s_e4c6f0cd410830::t_fcd4642b41cc60 58
+  s_e4c6f0cd410830::t_1da42ebed884c3 33,73
+  s_e4c6f0cd410830::t_2ebc489a52e7a8 69
+  s_e4c6f0cd410830::t_78c9df0de2eb9a 41
+  s_e4c6f0cd410830::t_11e3ad88eafba8 23
+  s_e4c6f0cd410830::t_e54b549a34966b 65
+  s_e4c6f0cd410830::t_c8542ee2049f77 67
+  s_e4c6f0cd410830::t_c4b6e9c998136e 37
+  s_e4c6f0cd410830::t_0a1c9fdd8ba61a 71
+  s_e4c6f0cd410830::t_57f02345aaadf1 50
+  s_e4c6f0cd410830::t_9ae6d38d92f6b4 72
+  s_e4c6f0cd410830::t_08c44f5138d111 47
+  s_e4c6f0cd410830::t_6164155e70a3a6 59
+  s_e4c6f0cd410830::t_6f5366df78a490 46
+  s_e4c6f0cd410830::t_4e49a84ed72dc7 60
+  s_e4c6f0cd410830::t_8eb8e65d638d23 62
+  s_e4c6f0cd410830::t_2e7dc7c4068c08 42
+  s_e4c6f0cd410830::t_15e76b15c38cbe 55
+  s_e4c6f0cd410830::t_e737a12a3fa93b 43
+  s_e4c6f0cd410830::t_1ea8046dfbfea1 68
+  s_e4c6f0cd410830::t_9f2280ef234551 36
+  s_e4c6f0cd410830::t_93464a064a11fd 48
+  s_e4c6f0cd410830::t_b6f63d2fc31818 56
+  s_e4c6f0cd410830::t_517be949bb3375 38
+  s_e4c6f0cd410830::t_8d88f8cba33c89 40
+  s_e4c6f0cd410830::t_50adc3d1d6a626 53
+  s_e4c6f0cd410830::t_3a368545bbdcb8 24
+  s_e4c6f0cd410830::t_1de11de17bb3c2 44
+  s_e4c6f0cd410830::t_72d0a7b051105c 64
+  s_e4c6f0cd410830::t_3e28603571bbdf 27
+  s_e4c6f0cd410830::t_4f9c9a6e4d3aa8 70
+  s_e4c6f0cd410830::t_0af18403aece5c 57
+  s_e4c6f0cd410830::t_03ec6c9bf2bee7 76
+  s_e4c6f0cd410830::t_59598e6fbdec57 25-26
+  s_e4c6f0cd410830::t_ef1906b2d98fb5 52
+  s_e4c6f0cd410830::t_e94749da839da7 54
+  s_e4c6f0cd410830::t_72f4c4efaf211f 63
+  s_e4c6f0cd410830::t_ec8a063159598b 61
+  s_e4c6f0cd410830::t_5f437ce99ae974 45
+  s_e4c6f0cd410830::t_50a52f7ba5e95c 66
+  s_e4c6f0cd410830::t_4ee9dc6812cf87 28
+.roadmap/plans/298-lorcana-a-looked-at-or-revealed-card-can-still-be-located-after-it-moves-or-the-deck-is-shuffled.md
+  s_e4c6f0cd410830::t_e5d1b08efac0ef 20
+  s_e4c6f0cd410830::t_e4f0340755a196 28,32-33
+  s_e4c6f0cd410830::t_a8d9cdc5bc8185 34-35
+  s_e4c6f0cd410830::t_3e35326781fb0d 26
+  s_e4c6f0cd410830::t_c2dc3978581877 24
+  s_e4c6f0cd410830::t_6f5366df78a490 6,36-37
+.roadmap/plans/342-lorcana-sisu-uniting-dragon-can-keep-a-dragon-out-of-hand-and-does-not-reveal-the-card-to-everyone.md
+  s_e4c6f0cd410830::t_3a368545bbdcb8 1-31
+.roadmap/plans/297-lorcana-targets-are-accepted-unchecked-when-a-prompt-has-no-legal-card.md
+  s_e4c6f0cd410830::t_e637c03544b82a 30-33
+  s_e4c6f0cd410830::t_fd780cf5dd3b5b 26
+  s_e4c6f0cd410830::t_5f437ce99ae974 6,34-35
+  s_e4c6f0cd410830::t_d9dc98aa24956d 20
+  s_e4c6f0cd410830::t_8f7eca1e124671 24
+.roadmap/plans/288-lorcana-a-you-may-look-at-the-deck-accepts-an-answer-sent-before-the-cards-are-shown-priscilla-efficient-clerk.md
+  s_e4c6f0cd410830::t_fe26aad7754285 21
+  s_e4c6f0cd410830::t_2077e94782d97d 27
+  s_e4c6f0cd410830::t_501a6e7c20b0d8 25
+  s_e4c6f0cd410830::t_9f2280ef234551 6,35-36
+  s_e4c6f0cd410830::t_dcc96737322244 31-34
+  s_e4c6f0cd410830::t_5202014f2ae3c1 8
+.roadmap/plans/307-lorcana-for-each-repeats-keep-the-first-target-when-the-target-is-written-another-way.md
+  s_e4c6f0cd410830::t_3bd5062cbcdb6f 24
+  s_e4c6f0cd410830::t_b22404ce0b7ce1 30-33
+  s_e4c6f0cd410830::t_bb264bf07ed5a7 26
+  s_e4c6f0cd410830::t_15e76b15c38cbe 6,36-37
+  s_e4c6f0cd410830::t_dd5fa7697b29ba 34-35
+  s_e4c6f0cd410830::t_8fd805a4e9883f 20
+.roadmap/plans/314-lorcana-skipping-a-stalling-player-clears-the-game-log-and-restarts-event-numbers.md
+  s_e4c6f0cd410830::t_0b67e24f0ee4b5 26
+  s_e4c6f0cd410830::t_8eb8e65d638d23 6,34-35
+  s_e4c6f0cd410830::t_8c9dab8460a7f3 30-33
+  s_e4c6f0cd410830::t_2df87630477db2 24
+  s_e4c6f0cd410830::t_c9deddea7032f5 20
+.roadmap/plans/344-lorcana-a-static-strength-bonus-that-is-dropped-once-is-not-given-back-in-the-same-calculation.md
+  s_e4c6f0cd410830::t_59598e6fbdec57 1-31
+.roadmap/notes/2026-12-24-app-pin-handoff-e78bcd69e.md
+  s_e4c6f0cd410830::t_8be0709be0899c 1-50
+.roadmap/plans/305-lorcana-merlin-s-wand-discounts-every-card-when-no-name-was-chosen.md
+  s_e4c6f0cd410830::t_50adc3d1d6a626 6,34-35
+  s_e4c6f0cd410830::t_4d1f3facf1e770 24
+  s_e4c6f0cd410830::t_cde83830b923cf 20
+  s_e4c6f0cd410830::t_cdf91867aa29aa 30-33
+  s_e4c6f0cd410830::t_bcb8823b95bbf3 26
+.roadmap/plans/330-lorcana-the-owner-s-board-keeps-the-id-of-ink-they-never-saw-and-lasting-effects-keep-the-id-of-a-card-that-went-back.md
+  s_e4c6f0cd410830::t_afe7383896defe 37-40
+  s_e4c6f0cd410830::t_1ea8046dfbfea1 6,35-36
+  s_e4c6f0cd410830::t_052043c4fe4964 31-34
+  s_e4c6f0cd410830::t_11e4488f11e77e 27
+  s_e4c6f0cd410830::t_4e2a2b4c1c9e1f 16-17,20-21,28
+  s_e4c6f0cd410830::t_caa647df5417f5 25
+.roadmap/plans/289-lorcana-quest-with-all-lets-a-second-character-quest-without-paying-its-ink-rc-remote-controlled-car.md
+  s_e4c6f0cd410830::t_c4b6e9c998136e 6,36-39
+  s_e4c6f0cd410830::t_260042c5c9b51e 24
+  s_e4c6f0cd410830::t_6d3ed0aa32e96e 28,32-33
+  s_e4c6f0cd410830::t_9e676e44186a4d 34-35
+  s_e4c6f0cd410830::t_fce5a8bc8469a0 26
+  s_e4c6f0cd410830::t_67e2de245b16bf 20
+  s_e4c6f0cd410830::t_64314d551f175c 40-43
+.roadmap/plans/295-lorcana-the-check-on-which-card-an-effect-may-play-can-be-skipped.md
+  s_e4c6f0cd410830::t_05e4fed86673c1 20
+  s_e4c6f0cd410830::t_e737a12a3fa93b 6,36-37
+  s_e4c6f0cd410830::t_0365efd6841bdd 28
+  s_e4c6f0cd410830::t_a55341bccf6700 32-35
+  s_e4c6f0cd410830::t_89eca18899e41e 24,26
+.roadmap/plans/316-lorcana-a-deck-entry-or-player-named-like-a-built-in-tostring-is-read-as-a-card-or-crashes.md
+  s_e4c6f0cd410830::t_72d0a7b051105c 6,34-35
+  s_e4c6f0cd410830::t_0c2a984be71fec 26
+  s_e4c6f0cd410830::t_e41e3e15ebdff9 24
+  s_e4c6f0cd410830::t_54e1da3ad38428 30-33
+  s_e4c6f0cd410830::t_e0d6728687ad07 20
+.roadmap/plans/308-lorcana-a-discard-mode-is-offered-when-no-card-fits-its-filter.md
+  s_e4c6f0cd410830::t_97fa4e12435e25 34-35
+  s_e4c6f0cd410830::t_25e5255786e84c 30-33
+  s_e4c6f0cd410830::t_f8934913a76994 20
+  s_e4c6f0cd410830::t_948cdc8f57a61f 26
+  s_e4c6f0cd410830::t_b6f63d2fc31818 6,36-37
+  s_e4c6f0cd410830::t_5c332d69b9f49a 24
+.roadmap/plans/290-lorcana-an-opponent-who-has-to-choose-can-resolve-a-trigger-before-its-controller-picks-the-order.md
+  s_e4c6f0cd410830::t_517be949bb3375 6,37-40
+  s_e4c6f0cd410830::t_0905122decd8df 41-44
+  s_e4c6f0cd410830::t_cc2114bde7a2f1 27
+  s_e4c6f0cd410830::t_c43aeea6fcf0a8 29,33-34
+  s_e4c6f0cd410830::t_3e28603571bbdf 8
+  s_e4c6f0cd410830::t_426c486ff20a6d 21
+  s_e4c6f0cd410830::t_fc5efe6ec395d4 35-36
+  s_e4c6f0cd410830::t_76aa31055bae6f 25
+.roadmap/plans/296-lorcana-an-activated-ability-accepts-a-choose-one-mode-that-does-not-exist.md
+  s_e4c6f0cd410830::t_7b5c5a8a64ff0a 26
+  s_e4c6f0cd410830::t_7a757743d16220 20
+  s_e4c6f0cd410830::t_7452f50e465fef 30-33
+  s_e4c6f0cd410830::t_1de11de17bb3c2 6,34-35
+  s_e4c6f0cd410830::t_78b0b479dc0eb0 24
+.roadmap/plans/339-lorcana-the-bot-never-accepts-antonio-madrigal-s-deck-search-and-the-one-step-answer-fails-when-only-one-card-matches.md
+  s_e4c6f0cd410830::t_9ae6d38d92f6b4 6,35-36
+  s_e4c6f0cd410830::t_42473a7d4b4f7e 31-34
+  s_e4c6f0cd410830::t_53fa98fbfb3b91 25
+  s_e4c6f0cd410830::t_b816c7b5ba2bf2 16-17,20-21,28
+  s_e4c6f0cd410830::t_9f9f15173dcd04 27
+  s_e4c6f0cd410830::t_b59693604c1864 37-40
+.roadmap/config.json
+  s_e4c6f0cd410830::t_59598e6fbdec57 3005-3020
+  s_e4c6f0cd410830::t_64314d551f175c 3036
+  s_e4c6f0cd410830::t_3a368545bbdcb8 2997-3004
+  s_e4c6f0cd410830::t_3e28603571bbdf 4,3021-3028
+  s_e4c6f0cd410830::t_11e3ad88eafba8 2989-2996
+  s_e4c6f0cd410830::t_15ab6e3bb3e43e 3029-3035,3044,3060-3061
+.roadmap/plans/300-lorcana-in-a-3-or-4-player-game-the-supercharge-choice-goes-to-the-wrong-opponent.md
+  s_e4c6f0cd410830::t_d83bb379e624e0 20
+  s_e4c6f0cd410830::t_93464a064a11fd 6,34-35
+  s_e4c6f0cd410830::t_2da9b1961b8d02 30-33
+  s_e4c6f0cd410830::t_f409a3c99c6d72 26
+  s_e4c6f0cd410830::t_a7a549c6fce2b8 24
+.roadmap/plans/309-lorcana-cards-put-under-mickey-mouse-bob-cratchit-from-the-discard-may-not-count-as-leaving-it-kristoff-icy-explorer.md
+  s_e4c6f0cd410830::t_0af18403aece5c 6,34-35
+  s_e4c6f0cd410830::t_ecfd8f32866a19 26
+  s_e4c6f0cd410830::t_d0f384589ae194 30-33
+  s_e4c6f0cd410830::t_81dd3b4c687999 24
+  s_e4c6f0cd410830::t_81ffbaebf392d6 20
+.roadmap/plans/312-lorcana-the-bot-never-shifts-onto-an-exerted-or-drying-character-or-onto-an-item.md
+  s_e4c6f0cd410830::t_4e49a84ed72dc7 6,37-38
+  s_e4c6f0cd410830::t_6bad0da1ae9a9b 21
+  s_e4c6f0cd410830::t_b17b2c4bab4460 27
+  s_e4c6f0cd410830::t_8dd22c46021ab0 29,33-34
+  s_e4c6f0cd410830::t_ff256b3d31438b 35-36
+  s_e4c6f0cd410830::t_6648e6ec249b8b 25
+  s_e4c6f0cd410830::t_007f161cd673a7 8
+.roadmap/plans/341-lorcana-shift-does-not-carry-over-keywords-lost-and-classifications-gained-for-the-turn.md
+  s_e4c6f0cd410830::t_11e3ad88eafba8 1-31
+.roadmap/plans/336-lorcana-hades-ruthless-tyrant-and-scar-heartless-hunter-draw-when-the-damage-they-deal-is-prevented-needs-a-ruling.md
+  s_e4c6f0cd410830::t_896252709aa633 37-40
+  s_e4c6f0cd410830::t_bec619e7b2cabb 31-34
+  s_e4c6f0cd410830::t_e08e5d0156825b 16,21
+  s_e4c6f0cd410830::t_2ebc489a52e7a8 6,35-36
+  s_e4c6f0cd410830::t_fc45fab4ded48f 17,20,28
+  s_e4c6f0cd410830::t_5d68e1a277a222 25
+  s_e4c6f0cd410830::t_5b921da225c24a 27
+.roadmap/plans/338-lorcana-graveyard-of-christmas-future-banishes-itself-with-no-card-under-it-needs-a-ruling.md
+  s_e4c6f0cd410830::t_fc8c0add9e90ba 20
+  s_e4c6f0cd410830::t_7f2caf31a3c650 16-17,21,28
+  s_e4c6f0cd410830::t_de1996a4bfef29 27
+  s_e4c6f0cd410830::t_0a1c9fdd8ba61a 6,35-36
+  s_e4c6f0cd410830::t_42ef415781b8b1 31-34
+  s_e4c6f0cd410830::t_8d925265bf1333 37-40
+  s_e4c6f0cd410830::t_71df29c510f512 25
+.roadmap/plans/343-lorcana-ursula-deceiver-of-all-can-replay-any-song-in-the-discard-not-only-the-one-she-sang.md
+  s_e4c6f0cd410830::t_489ea386ba387b 1-31
+.roadmap/plans/346-lorcana-the-bot-may-not-plan-a-chosen-exert-cost-when-there-are-more-cards-than-needed-or-a-shift-with-several-targets.md
+  s_e4c6f0cd410830::t_ae6af3c5b588b2 1-31
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c2b0a7d28c0b5512fba92acf169fb7552f8e6456",
+  "prompts": {},
+  "sessions": {
+    "s_e4c6f0cd410830": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "38c89785-ec19-4d28-bb06-241dd59a7b1c",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
