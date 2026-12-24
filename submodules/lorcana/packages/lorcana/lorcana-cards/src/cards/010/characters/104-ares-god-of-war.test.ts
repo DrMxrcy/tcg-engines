@@ -111,6 +111,40 @@ describe("Ares - God of War", () => {
       // No restriction applied
       expect(testEngine.hasRestriction(anotherCharacter, "cant-quest")).toBe(false);
     });
+
+    // CR 6.1.13.2: a "once" ability is used up only when it has fully resolved.
+    it.each(["in the bag", "at the target prompt"])(
+      "can trigger again after a decline %s",
+      (where) => {
+        const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+          play: [aresGodOfWar, megaraSecretKeeper, anotherCharacter],
+          hand: [blessedBagpipes, blessedBagpipes],
+          inkwell: blessedBagpipes.cost * 2,
+          deck: [topDeckCard, topDeckCard, topDeckCard],
+        });
+        const me = testEngine.asPlayerOne();
+        const [first, second] = testEngine.getCardInstanceIdsInZone("hand", "player_one");
+        const putCardUnderMegara = (bagpipes: string) => {
+          expect(me.playCard(bagpipes)).toBeSuccessfulCommand();
+          expect(
+            me.resolveOnlyBag({ resolveOptional: true, targets: [megaraSecretKeeper] }),
+          ).toBeSuccessfulCommand();
+        };
+
+        putCardUnderMegara(first!);
+        expect(me.getBagCount()).toBe(1);
+        if (where === "at the target prompt") {
+          expect(me.resolveOnlyBag({ resolveOptional: true })).toBeSuccessfulCommand();
+          expect(me.resolveNextPending({ resolveOptional: false })).toBeSuccessfulCommand();
+        } else {
+          expect(me.resolveOnlyBag({ resolveOptional: false })).toBeSuccessfulCommand();
+        }
+        expect(me.getBagCount()).toBe(0);
+
+        putCardUnderMegara(second!);
+        expect(me.getBagCount()).toBe(1);
+      },
+    );
   });
 });
 
