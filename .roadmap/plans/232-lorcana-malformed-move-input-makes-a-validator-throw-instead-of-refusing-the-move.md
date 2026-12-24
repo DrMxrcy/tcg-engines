@@ -3,7 +3,7 @@ id: 232
 title: Lorcana: malformed move input makes a validator throw instead of refusing the move
 type: bug
 version: 0.8.3
-status: planned
+status: done
 created: 2026-12-23
 ---
 
@@ -22,13 +22,18 @@ created: 2026-12-23
 
 ## ✅ Acceptance
 - **Passes when:** the repro steps above no longer reproduce the symptom
+  > accepted: 2026-12-24 c25335595: alterHand with 5 returns MALFORMED_MOVE_INPUT; a validator that throws returns VALIDATION_ERROR
 - **Passes when:** the regression test fails on the old code and passes on the fix
+  > accepted: 2026-12-24 malformed-move-input.test.ts: 3 fail on the old code, 3 pass on c25335595
 - **Fails if:** a real programming error is hidden without a log.
 
 ## 🛠️ Checklist
-- [ ] Step 1: Write a reproduction test and see it fail; close the item if it cannot fail
-- [ ] Step 2: Catch validator errors and return VALIDATION_ERROR; check for an array in alterHand.
-- [ ] Step 3: Run the engine, card and adapter suites, types and lint on fivem; no new failures
+- [x] Step 1: Write a reproduction test and see it fail; close the item if it cannot fail
+  > evidence: Reproduced: the mulligan with cardsToMulligan 5 threw out of processCommand, and quest accepted a nested id as far as the zone check (2026-12-24)
+- [x] Step 2: Catch validator errors and return VALIDATION_ERROR; check for an array in alterHand.
+  > evidence: c25335595: validateCommand catches and logs; every Lorcana move first checks that its id fields are ids or flat lists of ids, which covers the nested-id ruling. Self-review: spec and quality pass (2026-12-24)
+- [x] Step 3: Run the engine, card and adapter suites, types and lint on fivem; no new failures
+  > evidence: fivem on ink/app c25335595: engine 1891 pass 0 fail, cards 12050 pass 0 fail, adapter 52 pass 0 fail, types 0 errors, format and lint clean (2026-12-24)
 
 ## ⚖️ Rulings
 

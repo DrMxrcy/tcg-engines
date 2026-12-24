@@ -39,11 +39,11 @@
 
 ### [x] v0.8.2 — 100% · 8 items · shipped 2026-12-23 ([history](CHANGELOG.internal.md))
 
-### [ ] v0.8.3 — 10%
+### [ ] v0.8.3 — 17%
 - [x] **#229 Lorcana: a hidden inkwell card carries its name and stats after a judge projection** `bug` — 100% ([plan](.roadmap/plans/229-lorcana-a-hidden-inkwell-card-carries-its-name-and-stats-after-a-judge-projection.md))
 - [x] **#230 Lorcana: a move stays undoable after its automatic trigger draws a card (client connection path)** `bug` — 100% ([plan](.roadmap/plans/230-lorcana-a-move-stays-undoable-after-its-automatic-trigger-draws-a-card-client-connection-path.md))
-- [ ] **#231 Lorcana: declining a later target prompt cancels a mandatory effect or drops the steps after it** `bug` — 0% ([plan](.roadmap/plans/231-lorcana-declining-a-later-target-prompt-cancels-a-mandatory-effect-or-drops-the-steps-after-it.md))
-- [ ] **#232 Lorcana: malformed move input makes a validator throw instead of refusing the move** `bug` — 0% ([plan](.roadmap/plans/232-lorcana-malformed-move-input-makes-a-validator-throw-instead-of-refusing-the-move.md))
+- [x] **#231 Lorcana: declining a later target prompt cancels a mandatory effect or drops the steps after it** `bug` — 100% ([plan](.roadmap/plans/231-lorcana-declining-a-later-target-prompt-cancels-a-mandatory-effect-or-drops-the-steps-after-it.md))
+- [x] **#232 Lorcana: malformed move input makes a validator throw instead of refusing the move** `bug` — 100% ([plan](.roadmap/plans/232-lorcana-malformed-move-input-makes-a-validator-throw-instead-of-refusing-the-move.md))
 - [ ] **#233 Lorcana: "remove up to N damage" accepts a fractional amount** `bug` — 0% ([plan](.roadmap/plans/233-lorcana-remove-up-to-n-damage-accepts-a-fractional-amount.md))
 - [ ] **#235 Lorcana: cards discarded to pay for Shift fire no discard triggers** `bug` — 0% ([plan](.roadmap/plans/235-lorcana-cards-discarded-to-pay-for-shift-fire-no-discard-triggers.md))
 - [ ] **#236 Lorcana: the priority clock charges the same overtime again on every command** `bug` — 0% ([plan](.roadmap/plans/236-lorcana-the-priority-clock-charges-the-same-overtime-again-on-every-command.md))

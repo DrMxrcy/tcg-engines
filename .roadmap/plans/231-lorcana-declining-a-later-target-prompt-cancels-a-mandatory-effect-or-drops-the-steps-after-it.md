@@ -3,7 +3,7 @@ id: 231
 title: Lorcana: declining a later target prompt cancels a mandatory effect or drops the steps after it
 type: bug
 version: 0.8.3
-status: planned
+status: done
 created: 2026-12-23
 ---
 
@@ -22,10 +22,15 @@ created: 2026-12-23
 
 ## ✅ Acceptance
 - **Passes when:** the repro steps above no longer reproduce the symptom
+  > accepted: 2026-12-24 41852c6d8: declining the second target of a mandatory effect is refused, and the steps after a declined "you may" still happen
 - **Passes when:** the regression test fails on the old code and passes on the fix
+  > accepted: 2026-12-24 decline-staged-target-prompt.test.ts: 3 of 4 fail on the old code, 4 pass on 41852c6d8. The fourth proves a real "you may" can still be declined at its second target
 - **Fails if:** a real "you may" can no longer be declined.
 
 ## 🛠️ Checklist
-- [ ] Step 1: Write a reproduction test and see it fail; close the item if it cannot fail
-- [ ] Step 2: Carry the pending effect's own flag forward and run the continuation after a decline.
-- [ ] Step 3: Run the engine, card and adapter suites, types and lint on fivem; no new failures
+- [x] Step 1: Write a reproduction test and see it fail; close the item if it cannot fail
+  > evidence: Reproduced both parts with mock cards on the old code (2026-12-24)
+- [x] Step 2: Carry the pending effect's own flag forward and run the continuation after a decline.
+  > evidence: 41852c6d8: the prompt inherits whether it can be declined, and each prompt of a "you may" stores the steps after it (continuation.afterDecline), without the ones inside it. Self-review: spec and quality pass; the independent review of the shared resolver is done with the version review (2026-12-24)
+- [x] Step 3: Run the engine, card and adapter suites, types and lint on fivem; no new failures
+  > evidence: fivem on ink/app c25335595: engine 1891 pass 0 fail, cards 12050 pass 0 fail, adapter 52 pass 0 fail, types 0 errors, format and lint clean (2026-12-24)
