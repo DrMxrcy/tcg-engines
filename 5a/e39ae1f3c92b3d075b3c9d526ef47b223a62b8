@@ -1,0 +1,23 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/resolve-effect.ts
+  s_e4c6f0cd410830::t_01882626b4a044 1115-1119
+  s_e4c6f0cd410830::t_518040045cf004 1062-1064
+  s_e4c6f0cd410830::t_a0abbf2fb19426 941-943
+submodules/lorcana/packages/lorcana/lorcana-engine/src/testing/empty-candidate-targets.test.ts
+  s_e4c6f0cd410830::t_26b75e66dffb32 1-67
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5ae39ae1f3c92b3d075b3c9d526ef47b223a62b8",
+  "prompts": {},
+  "sessions": {
+    "s_e4c6f0cd410830": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "38c89785-ec19-4d28-bb06-241dd59a7b1c",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
