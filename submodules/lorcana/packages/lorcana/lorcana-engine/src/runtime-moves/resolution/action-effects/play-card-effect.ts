@@ -138,7 +138,7 @@ function isPlayerTargetLike(target: unknown): target is PlayerTargetLike {
  * auto-selection.  A filter with a static `name` field, by contrast, can
  * unambiguously identify the card to play and does not need explicit selection.
  */
-function isContextDependentPlayCardFilter(effect: PlayCardEffect): boolean {
+export function isContextDependentPlayCardFilter(effect: PlayCardEffect): boolean {
   const filter =
     effect.filter &&
     !Array.isArray(effect.filter) &&
@@ -650,6 +650,29 @@ export function getTargetedPlayCardEffect(
   }
 }
 
+/** Who plays the card, as the resolver decides it; undefined when that is several players. */
+function getPlayingPlayerId(
+  ctx: PlayCardExecutionContext,
+  cardPlayed: CardPlayedPayload,
+  effect: PlayCardEffect,
+  resolutionInput: ActionResolutionInput,
+): PlayerId | undefined {
+  const chooserId = resolutionInput.chooserPlayerId as PlayerId | undefined;
+  if (!isPlayerTargetLike(effect.target)) {
+    return chooserId ?? (cardPlayed.playerId as PlayerId);
+  }
+  const playerIds = resolveTargetPlayerIds(
+    ctx,
+    cardPlayed,
+    effect.target,
+    getEffectTargetSelectionInput(effect.target, resolutionInput),
+  );
+  if (playerIds.length > 1) {
+    return chooserId && playerIds.includes(chooserId) ? chooserId : undefined;
+  }
+  return playerIds[0] ?? (cardPlayed.playerId as PlayerId);
+}
+
 /**
  * Checks an explicit choice for a play-card effect before it resolves. A chosen
  * card from the source zone that the effect cannot play (Vine Pod - "a character
@@ -669,13 +692,15 @@ export function validatePlayCardEffectSelection(
   const sourceZones = [effect.from ?? "hand"].flat();
   if (
     selectedTargets.length === 0 ||
-    isPlayerTargetLike(effect.target) ||
     !sourceZones.every((zone) => zone === "hand" || zone === "discard" || zone === "inkwell")
   ) {
     return { valid: true };
   }
 
-  const playerId = (resolutionInput.chooserPlayerId ?? cardPlayed.playerId) as PlayerId;
+  const playerId = getPlayingPlayerId(ctx, cardPlayed, effect, resolutionInput);
+  if (playerId === undefined) {
+    return { valid: true };
+  }
   const chosenSourceCards = resolveSourceCards(
     ctx,
     cardPlayed,

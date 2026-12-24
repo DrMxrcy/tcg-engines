@@ -33,6 +33,7 @@ import {
 } from "../../resolution/action-effects/composed-effect-resolver";
 import {
   getTargetedPlayCardEffect,
+  isContextDependentPlayCardFilter,
   validatePlayCardEffectSelection,
 } from "../../resolution/action-effects/play-card-effect";
 import type { ActionResolutionInput } from "../../resolution/action-effects/types";
@@ -205,6 +206,36 @@ function createFailure(
     error,
     errorCode,
   };
+}
+
+const COST_KEYS: ReadonlySet<string> = new Set<
+  keyof NonNullable<ActivatedAbilityReadableContext["args"]["costs"]>
+>([
+  "banishCharacters",
+  "banishItems",
+  "exertCharacters",
+  "exertItems",
+  "discardCards",
+  "revealCards",
+]);
+
+/** A cost the engine doesn't know is refused, not ignored. */
+function validateCostKeys(costs: unknown): RuntimeValidationResult {
+  if (costs === undefined) {
+    return { valid: true };
+  }
+  const isValid =
+    typeof costs === "object" &&
+    costs !== null &&
+    Object.entries(costs).every(
+      ([key, cards]) =>
+        COST_KEYS.has(key) &&
+        (cards === undefined ||
+          (Array.isArray(cards) && cards.every((cardId) => typeof cardId === "string"))),
+    );
+  return isValid
+    ? { valid: true }
+    : createFailure("Unknown or malformed ability cost selection", "ABILITY_COSTS_INVALID");
 }
 
 function getRequestedExertCharacterCosts(ctx: ActivatedAbilityReadableContext): CardInstanceId[] {
@@ -1136,6 +1167,11 @@ export const activateAbility: LorcanaMoveDefinition<"activateAbility"> = {
       return ownCostValidation;
     }
 
+    const costKeyValidation = validateCostKeys(ctx.args.costs);
+    if (!costKeyValidation.valid) {
+      return costKeyValidation;
+    }
+
     const exertCharacterCostValidation = validateExertCharacterCostSelections(
       ctx,
       currentPlayer,
@@ -1243,12 +1279,7 @@ export const activateAbility: LorcanaMoveDefinition<"activateAbility"> = {
       effectiveTargets,
     );
     const playCardEffect = getTargetedPlayCardEffect(ability.effect, ctx.args.choiceIndex);
-    // "The same name as that character" is known only once the cost is paid, so
-    // an ability with a chosen cost is checked by its resolution.
-    const hasChosenCost =
-      getRequiredBanishCharacterCostCount(ability) > 0 ||
-      Object.values(ctx.args.costs ?? {}).some((chosen) => (chosen?.length ?? 0) > 0);
-    if (!targetingValidation.valid || hasChosenCost) {
+    if (!targetingValidation.valid) {
       return targetingValidation;
     }
     const choiceValidation = validateChosenMode(ctx, ability.effect, {
@@ -1257,7 +1288,13 @@ export const activateAbility: LorcanaMoveDefinition<"activateAbility"> = {
       cardType: cardDef.cardType,
       costType: "free",
     });
-    if (!choiceValidation.valid || !playCardEffect) {
+    // "The same name as that character" is known only once the cost is paid, so
+    // such an effect is checked by its resolution.
+    if (
+      !choiceValidation.valid ||
+      !playCardEffect ||
+      isContextDependentPlayCardFilter(playCardEffect)
+    ) {
       return choiceValidation;
     }
     // Read-only use: the validator only inspects zones and card definitions.
