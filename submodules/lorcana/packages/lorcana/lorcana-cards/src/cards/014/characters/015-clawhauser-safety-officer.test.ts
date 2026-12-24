@@ -296,7 +296,9 @@ describe("Clawhauser - Safety Officer - Everyone's Buddy against free plays", ()
       });
       expect(
         engine.asPlayerOne().playCard(freePlay, { targets: [clawhauserSafetyOfficer] }),
-      ).toBeSuccessfulCommand();
+      ).not.toBeSuccessfulCommand();
+      expect(engine.asPlayerOne().getCardZone(freePlay)).toBe("hand");
+      expect(engine.asPlayerOne().playCard(freePlay)).toBeSuccessfulCommand();
       // The action resolved (it is in the discard, nothing pending) and played nothing.
       expect(engine.asPlayerOne().getCardZone(freePlay)).toBe("discard");
       expect(engine.asPlayerOne().getBagCount()).toBe(0);

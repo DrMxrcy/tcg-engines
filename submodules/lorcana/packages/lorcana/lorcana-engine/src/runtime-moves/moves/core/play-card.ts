@@ -93,6 +93,9 @@ import {
 import {
   getEntersWithDamageAmount,
   getObservingEntersWithDamage,
+  getTargetedPlayCardEffect,
+  isContextDependentPlayCardFilter,
+  validatePlayCardEffectSelection,
 } from "../../resolution/action-effects/play-card-effect";
 import {
   hasTemporaryPlayerRestriction,
@@ -2311,6 +2314,36 @@ export const playCard: LorcanaMoveDefinition<"playCard"> = {
             selectionValidation.errorCode ?? "INVALID_ACTION_TARGETS",
             cardDef,
           );
+        }
+
+        // With one effect the targets can only be its own.
+        const playCardEffect =
+          actionEffects.length === 1 && params.resolveOptional !== false
+            ? getTargetedPlayCardEffect(actionEffects[0]!.effect, params.choiceIndex)
+            : undefined;
+        if (playCardEffect && !isContextDependentPlayCardFilter(playCardEffect)) {
+          // Read-only use: the validator only inspects zones and card definitions.
+          const playCardValidation = validatePlayCardEffectSelection(
+            ctx as unknown as Parameters<typeof validatePlayCardEffectSelection>[0],
+            {
+              playerId: currentPlayer as PlayerId,
+              cardId: cardId as CardInstanceId,
+              cardType: cardDef.cardType,
+              costType: cost,
+            },
+            playCardEffect,
+            {},
+            (Array.isArray(flatTargetsForValidation)
+              ? flatTargetsForValidation
+              : [flatTargetsForValidation]) as CardInstanceId[],
+          );
+          if (!playCardValidation.valid) {
+            return fail(
+              playCardValidation.error ?? "Chosen card cannot be played by this effect",
+              playCardValidation.errorCode ?? "INVALID_ACTION_TARGET",
+              cardDef,
+            );
+          }
         }
       }
     } else if (params.preventAutoResolveTriggeredEffects !== undefined) {
