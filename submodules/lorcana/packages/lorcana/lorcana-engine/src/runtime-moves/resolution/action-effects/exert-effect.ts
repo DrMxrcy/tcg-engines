@@ -9,6 +9,7 @@ import {
   selectTargets,
 } from "../../../targeting/runtime";
 import { emitTriggeredLorcanaEvent } from "../../effects/triggered-abilities";
+import { isCardInPlayZone } from "../../../operations/zones";
 import { markLastEffectPerformed } from "./event-snapshot-utils";
 
 export function isExertEffect(effect: unknown): effect is ExertEffect {
@@ -38,6 +39,12 @@ export function resolveExertEffect(
   let exertedAny = false;
 
   for (const targetId of targets) {
+    const targetZone = ctx.framework.zones.getCardZone(targetId);
+    // Only cards in play or in an inkwell are ready or exerted. One that left play since
+    // is a new card (CR 7.1.6), so "exert them to ..." is not paid.
+    if (!isCardInPlayZone(ctx, targetId) && !targetZone?.startsWith("inkwell")) {
+      continue;
+    }
     if (ctx.cards.require(targetId).meta?.state === "exerted") {
       continue;
     }
@@ -50,7 +57,7 @@ export function resolveExertEffect(
       {
         cardId: targetId,
         source: "effect",
-        zone: ctx.framework.zones.getCardZone(targetId)?.split(":")[0],
+        zone: targetZone?.split(":")[0],
       },
       {
         event: "exert",
