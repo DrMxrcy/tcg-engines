@@ -514,6 +514,8 @@ export interface PendingActionResolutionInput {
   currentTargets?: CardInstanceId | PlayerId | readonly (CardInstanceId | PlayerId)[];
   contextTargets?: CardInstanceId | PlayerId | readonly (CardInstanceId | PlayerId)[];
   targetSelectionResolved?: boolean;
+  /** The answer to a deck search prompt was no card (CR 7.1.4). */
+  searchFoundNothing?: boolean;
   amount?: Amount;
   namedCard?: string;
   resolveOptional?: boolean;

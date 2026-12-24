@@ -1234,7 +1234,12 @@ function maybeSuspendForChosenTargets(
     // (e.g. step 0 of a staged "up to N" sequence). Without this short-circuit,
     // later steps — or the sequence replay itself — re-suspend into an identical
     // empty picker, producing an infinite chain of pending-actions.
-    if (resolutionInput.targetSelectionResolved === true && selectionContext.minSelections === 0) {
+    // A deck search shows its cards first, so only the answer to its own prompt counts.
+    const choseNothing =
+      effectRecord.type === "search-deck"
+        ? resolutionInput.searchFoundNothing
+        : resolutionInput.targetSelectionResolved;
+    if (choseNothing === true && selectionContext.minSelections === 0) {
       return undefined;
     }
   }

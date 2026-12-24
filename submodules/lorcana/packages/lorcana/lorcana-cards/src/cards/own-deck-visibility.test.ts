@@ -5,6 +5,7 @@ import {
   LorcanaMultiplayerTestEngine,
   PLAYER_ONE,
   PLAYER_TWO,
+  createMockAction,
   createMockCharacter,
   createMockLocation,
 } from "@tcg/lorcana-engine/testing";
@@ -123,6 +124,55 @@ describe("a deck search (plan 334)", () => {
       expect([...after].sort()).toEqual([...before].sort());
       expect(after).not.toEqual(before);
     }
+  });
+
+  it("asks for the card in a later step too, whatever was named when the action was played", () => {
+    const search = {
+      type: "search-deck",
+      classification: "Madrigal",
+      putInto: "hand",
+      shuffle: true,
+    } as const;
+    const lateSearch = createMockAction({
+      id: "own-deck-late-search",
+      name: "Late Search",
+      cost: 1,
+      text: "Gain 1 lore. Search your deck for a Madrigal card.",
+      abilities: [
+        {
+          type: "action",
+          effect: {
+            type: "sequence",
+            steps: [{ type: "gain-lore", amount: 1, target: "CONTROLLER" }, search],
+          },
+        },
+      ],
+    });
+    const g = LorcanaMultiplayerTestEngine.createWithFixture({
+      hand: [lateSearch],
+      inkwell: 1,
+      deck: [madrigal, deck[0]!, madrigal],
+    });
+    const player = g.asPlayerOne();
+    expect(player.playCard(lateSearch, { targets: [] })).toBeSuccessfulCommand();
+    expect(player.getPendingEffects()).toHaveLength(1);
+  });
+
+  it("the bot takes a card", () => {
+    const g = LorcanaMultiplayerTestEngine.createWithFixture({
+      hand: [theIslandsIPulledFromTheSea],
+      inkwell: theIslandsIPulledFromTheSea.cost,
+      deck: [
+        createMockLocation({ id: "own-deck-bot-place", name: "Bot Place", cost: 1 }),
+        deck[0]!,
+        createMockLocation({ id: "own-deck-bot-spot", name: "Bot Spot", cost: 1 }),
+      ],
+    });
+    const player = g.asPlayerOne();
+    expect(player.playCard(theIslandsIPulledFromTheSea)).toBeSuccessfulCommand();
+    g.asServer().takeAutomatedActionForCurrentActor();
+    expect(player.getPendingEffects()).toHaveLength(0);
+    expect(player.getZonesCardCount().hand).toBe(1);
   });
 
   it("of an action can't be undone once its finds are shown", () => {
