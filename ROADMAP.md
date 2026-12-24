@@ -41,12 +41,12 @@
 
 ### [x] v0.8.3 — 100% · 28 items · shipped 2026-12-24 ([history](CHANGELOG.internal.md))
 
-### [ ] v0.8.4 — 10%
-- [ ] **#259 Lorcana: public logs name cards chosen from a hidden hand or facedown inkwell** `bug` — 0% ([plan](.roadmap/plans/259-lorcana-public-logs-name-cards-chosen-from-a-hidden-hand-or-facedown-inkwell.md))
-- [ ] **#260 Lorcana: facedown cards under a character can be identified by every viewer (Boost)** `bug` — 0% ([plan](.roadmap/plans/260-lorcana-facedown-cards-under-a-character-can-be-identified-by-every-viewer-boost.md))
-- [ ] **#261 Lorcana: Water Has Memory shows the deck's owner the names of their own top four cards** `bug` — 0% ([plan](.roadmap/plans/261-lorcana-water-has-memory-shows-the-deck-s-owner-the-names-of-their-own-top-four-cards.md))
-- [ ] **#262 Lorcana: Charles Muntz - Obsessive Explorer shows the looked-at card to every player** `bug` — 0% ([plan](.roadmap/plans/262-lorcana-charles-muntz-obsessive-explorer-shows-the-looked-at-card-to-every-player.md))
-- [ ] **#263 Lorcana: the player filters for saves and replays keep every hand and deck** `bug` — 0% ([plan](.roadmap/plans/263-lorcana-the-player-filters-for-saves-and-replays-keep-every-hand-and-deck.md))
+### [ ] v0.8.4 — 45%
+- [x] **#259 Lorcana: public logs name cards chosen from a hidden hand or facedown inkwell** `bug` — 100% ([plan](.roadmap/plans/259-lorcana-public-logs-name-cards-chosen-from-a-hidden-hand-or-facedown-inkwell.md))
+- [x] **#260 Lorcana: facedown cards under a character can be identified by every viewer (Boost)** `bug` — 100% ([plan](.roadmap/plans/260-lorcana-facedown-cards-under-a-character-can-be-identified-by-every-viewer-boost.md))
+- [x] **#261 Lorcana: Water Has Memory shows the deck's owner the names of their own top four cards** `bug` — 100% ([plan](.roadmap/plans/261-lorcana-water-has-memory-shows-the-deck-s-owner-the-names-of-their-own-top-four-cards.md))
+- [x] **#262 Lorcana: Charles Muntz - Obsessive Explorer shows the looked-at card to every player** `bug` — 100% ([plan](.roadmap/plans/262-lorcana-charles-muntz-obsessive-explorer-shows-the-looked-at-card-to-every-player.md))
+- [x] **#263 Lorcana: the player filters for saves and replays keep every hand and deck** `bug` — 100% ([plan](.roadmap/plans/263-lorcana-the-player-filters-for-saves-and-replays-keep-every-hand-and-deck.md))
 - [ ] **#264 Lorcana: 28 skipped card and engine tests and 123 assertions that never run** `bug` — 0% ([plan](.roadmap/plans/264-lorcana-28-skipped-card-and-engine-tests-and-123-assertions-that-never-run.md))
 - [ ] **#265 Lorcana: checks that cannot fail or never run (i18n, custom events, frozen lockfile)** `bug` — 0% ([plan](.roadmap/plans/265-lorcana-checks-that-cannot-fail-or-never-run-i18n-custom-events-frozen-lockfile.md))
 - [ ] **#266 Lorcana: declining a chosen player's "you may" drops the later steps of the ability** `bug` — 0% ([plan](.roadmap/plans/266-lorcana-declining-a-chosen-player-s-you-may-drops-the-later-steps-of-the-ability.md))
@@ -66,11 +66,11 @@
 - [x] **#280 Lorcana: abilities with a chosen cost are offered while their card is exerted or drying, or the ink is missing (Hades - Double Dealer, The Queen - Disguised Peddler)** `bug` — 100% ([plan](.roadmap/plans/280-lorcana-abilities-with-a-chosen-cost-are-offered-while-their-card-is-exerted-or-drying-or-the-ink-is-missing-hades.md))
 - [ ] **#281 Lorcana: undo on the server path reverts only the automatic trigger, not the move** `bug` — 0% ([plan](.roadmap/plans/281-lorcana-undo-on-the-server-path-reverts-only-the-automatic-trigger-not-the-move.md))
 - [x] **#282 Lorcana: MegaBot can be chosen as its own target** `bug` — 100% ([plan](.roadmap/plans/282-lorcana-megabot-can-be-chosen-as-its-own-target.md))
-- [ ] **#283 Lorcana: undo after Merlin's Cottage or Roz - Always Watching has shown a top card** `bug` — 0% ([plan](.roadmap/plans/283-lorcana-undo-after-merlin-s-cottage-or-roz-always-watching-has-shown-a-top-card.md))
-- [ ] **#284 Lorcana: a player is sent their own hidden cards through G and prompts (The Fates - Only One Eye, One Jump Ahead, Boost)** `bug` — 0% ([plan](.roadmap/plans/284-lorcana-a-player-is-sent-their-own-hidden-cards-through-g-and-prompts-the-fates-only-one-eye-one-jump-ahead-boost.md))
-- [ ] **#285 Lorcana: the projected board gives every viewer the real ids of facedown ink** `bug` — 0% ([plan](.roadmap/plans/285-lorcana-the-projected-board-gives-every-viewer-the-real-ids-of-facedown-ink.md))
-- [ ] **#286 Lorcana: a player who leaves a 3 or 4 player game shows their hand, deck and inkwell** `bug` — 0% ([plan](.roadmap/plans/286-lorcana-a-player-who-leaves-a-3-or-4-player-game-shows-their-hand-deck-and-inkwell.md))
-- [ ] **#287 Lorcana: some viewers miss a public reveal, and a private look at the inkwell lasts too long** `bug` — 0% ([plan](.roadmap/plans/287-lorcana-some-viewers-miss-a-public-reveal-and-a-private-look-at-the-inkwell-lasts-too-long.md))
+- [x] **#283 Lorcana: undo after Merlin's Cottage or Roz - Always Watching has shown a top card** `bug` — 100% ([plan](.roadmap/plans/283-lorcana-undo-after-merlin-s-cottage-or-roz-always-watching-has-shown-a-top-card.md))
+- [x] **#284 Lorcana: a player is sent their own hidden cards through G and prompts (The Fates - Only One Eye, One Jump Ahead, Boost)** `bug` — 100% ([plan](.roadmap/plans/284-lorcana-a-player-is-sent-their-own-hidden-cards-through-g-and-prompts-the-fates-only-one-eye-one-jump-ahead-boost.md))
+- [x] **#285 Lorcana: the projected board gives every viewer the real ids of facedown ink** `bug` — 100% ([plan](.roadmap/plans/285-lorcana-the-projected-board-gives-every-viewer-the-real-ids-of-facedown-ink.md))
+- [x] **#286 Lorcana: a player who leaves a 3 or 4 player game shows their hand, deck and inkwell** `bug` — 100% ([plan](.roadmap/plans/286-lorcana-a-player-who-leaves-a-3-or-4-player-game-shows-their-hand-deck-and-inkwell.md))
+- [x] **#287 Lorcana: some viewers miss a public reveal, and a private look at the inkwell lasts too long** `bug` — 100% ([plan](.roadmap/plans/287-lorcana-some-viewers-miss-a-public-reveal-and-a-private-look-at-the-inkwell-lasts-too-long.md))
 
 ### [ ] v0.9.0 — 0%
 - [ ] **#251 Bot: quest with Support first when it makes a strength-based removal lethal** `feature` — 0% ([plan](.roadmap/plans/251-bot-quest-with-support-first-when-it-makes-a-strength-based-removal-lethal.md))
