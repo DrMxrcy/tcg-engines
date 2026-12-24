@@ -841,6 +841,41 @@ describe("LorcanaEngineBase.getAvailableMoves", () => {
     expect(passTurnMove!.selectableCardIds).toEqual([]);
   });
 
+  it("doesn't offer Sing Together while its player can't play actions", () => {
+    const referee = createMockCharacter({
+      id: "am-referee",
+      name: "Referee",
+      cost: 1,
+      abilities: [
+        {
+          type: "triggered",
+          trigger: { event: "play", on: "SELF", timing: "when" },
+          effect: {
+            type: "restriction",
+            restriction: "cant-play-actions",
+            target: "OPPONENT",
+            duration: "until-start-of-next-turn",
+          },
+        },
+      ],
+    });
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      { hand: [referee], inkwell: 1, deck: 2 },
+      { hand: [singTogetherSong], play: [singerFive, helperSinger], deck: 2 },
+    );
+    expect(testEngine.asPlayerOne().playCard(referee)).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+
+    const p2 = testEngine.asPlayerTwo();
+    const song = testEngine.findCardInstanceId(singTogetherSong, "hand", "player_two");
+    expect(p2.getAvailableMoves().find((move) => move.moveId === "singCard")).toBeUndefined();
+    expect(p2.getMoveOptions("singCard", song)).toEqual([]);
+    expect(p2.canPlayCard(singTogetherSong)).toBe(false);
+    expect(p2.getSingPlayDisabledReason(singTogetherSong)).toEqual({
+      code: "PLAYER_PLAY_RESTRICTED",
+    });
+  });
+
   it("returns singCard when a song is only playable via Sing Together", () => {
     const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
       {
