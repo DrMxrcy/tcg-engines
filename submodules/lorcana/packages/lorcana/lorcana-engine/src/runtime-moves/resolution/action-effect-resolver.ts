@@ -5,6 +5,7 @@ import {
   type PlayCardExecutionContext,
 } from "./action-effects/types";
 import { resolveActionEffect } from "./action-effects/composed-effect-resolver";
+import { startsWithDeckSearch } from "./action-effects/selection-context";
 import { evaluateActionCondition } from "./action-effects/action-condition-evaluator";
 import { resolveRecordedVanishTargets } from "./action-effects/vanish";
 import { emitBeChosenEvents } from "../effects/be-chosen";
@@ -37,7 +38,11 @@ export function resolveActionCardEffects(
     ) {
       continue;
     }
-    const result = resolveActionEffect(ctx, cardPlayed, ability.effect, effectiveResolutionInput, {
+    // A deck search shows its cards only now: naming no target up front is not "found nothing".
+    const effectInput = startsWithDeckSearch(ability.effect)
+      ? { ...effectiveResolutionInput, targetSelectionResolved: undefined }
+      : effectiveResolutionInput;
+    const result = resolveActionEffect(ctx, cardPlayed, ability.effect, effectInput, {
       allowPromptForExistingChosenTargets: true,
     });
     if (result.status === "suspended") {

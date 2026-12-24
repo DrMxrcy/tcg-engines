@@ -129,13 +129,21 @@ export function resolveSearchDeckEffect(
     playerId: cardPlayed.playerId,
   }) as CardInstanceId[];
   const candidates = deckCards.filter((cardId) => matchesSearchFilter(ctx, cardId, effect));
-  if (candidates.length === 0) {
+  const candidateSet = new Set(candidates);
+  const selectedCard = selectedTargets.find((cardId) => candidateSet.has(cardId));
+  const foundNothing =
+    candidates.length === 0 ||
+    // A single find is taken without a prompt, so there was no choice to take nothing.
+    (candidates.length > 1 && resolutionInput.targetSelectionResolved === true && !selectedCard);
+  if (foundNothing) {
+    // The deck was looked through, so it is shuffled even when no card is taken.
+    if (effect.shuffle) {
+      ctx.framework.zones.shuffle({ zone: "deck", playerId: cardPlayed.playerId });
+    }
     markLastEffectPerformed(resolutionInput.eventSnapshot, false);
     return;
   }
 
-  const candidateSet = new Set(candidates);
-  const selectedCard = selectedTargets.find((cardId) => candidateSet.has(cardId));
   const chosenCardId = selectedCard ?? candidates[candidates.length - 1]!;
 
   if (effect.reveal) {

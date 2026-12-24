@@ -136,7 +136,8 @@ describe("Antonio Madrigal - Friend to All", () => {
     expect(prompt?.selectionContext).toMatchObject({
       cardCandidateIds: expect.arrayContaining([searchableId, alternateId]),
       allowedZones: ["deck"],
-      minSelections: 1,
+      // CR 7.1.4: a player may fail to find a card.
+      minSelections: 0,
       maxSelections: 1,
     });
 
