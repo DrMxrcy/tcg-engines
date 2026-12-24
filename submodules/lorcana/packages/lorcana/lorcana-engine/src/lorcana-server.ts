@@ -401,6 +401,15 @@ export class LorcanaServer extends LorcanaEngineBase {
     input: LorcanaRuntimeMoveInputs[K],
     ctx: { playerId: string; prevStateID?: number },
   ): CommandResult {
+    const currentStateID = this.getStateID();
+    if (ctx.prevStateID !== undefined && ctx.prevStateID !== currentStateID) {
+      return {
+        success: false,
+        error: `Expected state ${currentStateID}`,
+        errorCode: "STALE_STATE",
+        currentStateID,
+      };
+    }
     const runtime = this.engine.getRuntime();
     const { gameEvents: previousGameEventCount, moveLogs: previousLogCount } =
       this.#publishedCounts(runtime);
