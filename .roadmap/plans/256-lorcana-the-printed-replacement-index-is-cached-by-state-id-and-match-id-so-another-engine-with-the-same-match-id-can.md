@@ -3,7 +3,7 @@ id: 256
 title: Lorcana: the printed replacement index is cached by state ID and match ID, so another engine with the same match ID can serve a stale one
 type: bug
 version: 0.8.3
-status: active
+status: done
 created: 2026-12-24
 foundIn: 221
 ---
@@ -22,7 +22,9 @@ foundIn: 221
 
 ## ✅ Acceptance
 - **Passes when:** the repro steps above no longer reproduce the symptom
+  > accepted: 2026-12-24 195-lilo-bundled-up.test.ts "prevents the damage even after another engine read the same state": Lilo is banished on the old engine, undamaged on the new one
 - **Passes when:** the regression test fails on the old code and passes on the fix
+  > accepted: 2026-12-24 195-lilo-bundled-up.test.ts "prevents the damage even after another engine read the same state": Lilo is banished on the old engine, undamaged on the new one
 - **Fails if:** the simulation or a normal game becomes measurably slower.
 
 ## 🛠️ Checklist
@@ -30,4 +32,5 @@ foundIn: 221
   > evidence: 195-lilo-bundled-up.test.ts "prevents the damage even after another engine read the same state": Lilo is banished on the old engine, undamaged on the new one (2026-12-24)
 - [x] Step 2: Apply the fix
   > evidence: ink/app f6fe46f17 (2026-12-24)
-- [ ] Step 3: Verify suite is green
+- [x] Step 3: Verify suite is green
+  > evidence: full suites on fivem at 059163204: engine 1907 pass / 0 fail, cards 12069 / 0, adapter 53 / 0; types 0 errors; format and lint clean (2026-12-24)

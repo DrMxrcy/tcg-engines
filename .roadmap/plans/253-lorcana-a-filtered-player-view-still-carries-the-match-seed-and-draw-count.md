@@ -3,7 +3,7 @@ id: 253
 title: Lorcana: a filtered player view still carries the match seed and draw count
 type: bug
 version: 0.8.3
-status: active
+status: done
 created: 2026-12-23
 ---
 
@@ -21,7 +21,9 @@ created: 2026-12-23
 
 ## ✅ Acceptance
 - **Passes when:** the repro steps above no longer reproduce the symptom
+  > accepted: 2026-12-24 view-filter.test.ts "gives no viewer the seed or the draw count": fails on the old engine, passes on the new one
 - **Passes when:** the regression test fails on the old code and passes on the fix
+  > accepted: 2026-12-24 view-filter.test.ts "gives no viewer the seed or the draw count": fails on the old engine, passes on the new one
 - **Fails if:** a client, replay or test needs the seed from a filtered view.
 
 ## 🛠️ Checklist
@@ -29,4 +31,5 @@ created: 2026-12-23
   > evidence: view-filter.test.ts "gives no viewer the seed or the draw count": fails on the old engine, passes on the new one (2026-12-24)
 - [x] Step 2: Apply the fix
   > evidence: ink/app e2b6174a2 (2026-12-24)
-- [ ] Step 3: Verify suite is green
+- [x] Step 3: Verify suite is green
+  > evidence: full suites on fivem at 059163204: engine 1907 pass / 0 fail, cards 12069 / 0, adapter 53 / 0; types 0 errors; format and lint clean (2026-12-24)
