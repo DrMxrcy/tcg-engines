@@ -54,6 +54,8 @@ export function settleClocks(state: MatchState, now: number): MatchState {
   if (!time.startedAtMs) return state;
 
   const elapsedMs = now - time.startedAtMs;
+  // A host clock that went back must not give time: there is nothing to charge yet.
+  if (elapsedMs < 0) return state;
 
   return createRuntimeState(state, (draft) => {
     if (time.mode === "chess") {
@@ -205,6 +207,14 @@ function settleDynamicClockDraft(
 // Priority Management
 // =============================================================================
 
+/**
+ * When a clock that starts now counts from: never before the last settlement, which has
+ * charged the time up to it (a host clock can go back).
+ */
+export function getClockStart(time: { startedAtMs?: number }, now: number): number {
+  return Math.max(now, time.startedAtMs ?? now);
+}
+
 /** Give a player a new priority window (mutates the draft clock). */
 export function openPriorityWindow(
   time: PriorityClockContext,
@@ -217,18 +227,20 @@ export function openPriorityWindow(
     playerID,
     prioritySeq: time.prioritySeq,
     windowMs,
-    deadlineMs: now + windowMs,
+    // The window runs from the moment the clock starts, also when the host clock went back.
+    deadlineMs: getClockStart(time, now) + windowMs,
   };
 }
 
 /**
  * Grant priority to a player
  *
- * Opens a new priority window for the player.
+ * Charges the player who was on the clock, then starts the clock of the player who must
+ * act and, in priority mode, opens their window.
  * Uses Mutative's create() for immutability - safe to call from anywhere.
  */
 export function grantPriority(state: MatchState, playerId: string, now: number): MatchState {
-  return createRuntimeState(state, (draft) => {
+  return createRuntimeState(settleClocks(state, now), (draft) => {
     draft.ctx.priority.holder = playerId;
     draft.ctx.priority.windowOpen = true;
     draft.ctx.priority.passSequence = [];
@@ -238,13 +250,16 @@ export function grantPriority(state: MatchState, playerId: string, now: number):
       // If a pending choice is active (e.g. opponent resolving a triggered ability),
       // charge the clock to that player instead of the priority holder.
       const clockTarget = resolvePriorityPlayer(draft.ctx.priority) ?? playerId;
+      if (draft.ctx.time.mode !== "priority" && draft.ctx.time.activePlayerID !== clockTarget) {
+        draft.ctx.time.activePlayerAccumulatedMs = 0;
+      }
       draft.ctx.time.activePlayerID = clockTarget;
-      draft.ctx.time.startedAtMs = now;
+      draft.ctx.time.startedAtMs = getClockStart(draft.ctx.time, now);
       draft.ctx.time.running = true;
       draft.ctx.time.pausedReason = undefined;
 
       if (draft.ctx.time.mode === "priority") {
-        openPriorityWindow(draft.ctx.time, playerId, now);
+        openPriorityWindow(draft.ctx.time, clockTarget, now);
       }
       // Dynamic mode: clock starts for the priority holder, no window concept
     }
@@ -587,9 +602,9 @@ export function resetPlayerTimeAfterSkip(
   state: MatchState,
   playerId: string,
   overrideResetMs?: number,
-  options: { incrementTimeoutCount?: boolean } = {},
+  options: { incrementTimeoutCount?: boolean; now?: number } = {},
 ): MatchState {
-  const { incrementTimeoutCount = true } = options;
+  const { incrementTimeoutCount = true, now = Date.now() } = options;
   const time = state.ctx.time;
   if (time.mode !== "chess" && time.mode !== "dynamic") return state;
 
@@ -612,8 +627,13 @@ export function resetPlayerTimeAfterSkip(
     // the per-decision accumulator so a stale value doesn't immediately re-fire
     // the cap. (The match-runtime command path would normally zero this when
     // priority changes hands, but skip-handlers operate outside that loop.)
+    // Their running clock starts over as well: the time before the reset is settled by it.
     if (draftTime.activePlayerID === playerId) {
       draftTime.activePlayerAccumulatedMs = 0;
+      if (draftTime.running) {
+        draftTime.startedAtMs = now;
+        playerState.lastUpdatedAtMs = now;
+      }
     }
   });
 }

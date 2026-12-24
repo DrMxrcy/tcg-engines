@@ -24,7 +24,7 @@ import {
 } from "./match-runtime.utils";
 import type { MatchStaticResources } from "./static-resources";
 import { createRuntimeState, createRuntimeStateWithPatches } from "./mutative";
-import { openPriorityWindow } from "./time-control";
+import { getClockStart, openPriorityWindow } from "./time-control";
 import { expireReveals } from "./zone-operations";
 
 interface InternalCommandSuccess {
@@ -186,7 +186,7 @@ export function executeCommand(
         const clockTarget = resolvePriorityPlayer(draft.ctx.priority);
         if (clockTarget) {
           draft.ctx.time.activePlayerID = clockTarget;
-          draft.ctx.time.startedAtMs = timestamp;
+          draft.ctx.time.startedAtMs = getClockStart(draft.ctx.time, timestamp);
           draft.ctx.time.running = true;
           draft.ctx.time.pausedReason = undefined;
           if (
@@ -198,7 +198,7 @@ export function executeCommand(
         } else {
           // No decision-maker identified — still update startedAtMs
           // so client interpolation stays consistent with settled reserve.
-          draft.ctx.time.startedAtMs = timestamp;
+          draft.ctx.time.startedAtMs = getClockStart(draft.ctx.time, timestamp);
         }
 
         // Per-decision cap: reset the accumulator whenever the priority holder

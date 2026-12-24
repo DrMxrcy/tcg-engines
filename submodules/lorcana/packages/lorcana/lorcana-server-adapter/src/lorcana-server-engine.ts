@@ -5,7 +5,6 @@ import {
   DEFAULT_AUTOMATED_ACTION_STRATEGY_ID,
   getSafeAutomatedActionStrategyOption,
   LorcanaServer,
-  resetPlayerTimeAfterSkip,
   settleClocks,
   type ChessClockContext,
   type CommandEnvelope,
@@ -210,10 +209,9 @@ export class LorcanaServerEngine implements ServerGameEngine {
       time.mode === "chess" || time.mode === "dynamic"
         ? (time.players[playerId]?.timeoutCount ?? 0)
         : 0;
-    const reset = resetPlayerTimeAfterSkip(state, playerId, options.resetMs, {
+    this.engine.resetPlayerTimeAfterSkip(playerId, options.resetMs, {
       incrementTimeoutCount: currentTimeoutCount <= options.previousTimeoutCount,
     });
-    this.engine.loadState(reset);
   }
 
   createTurnSkippedLog(input: TurnSkippedLogInput): EngineLogRecord {
@@ -247,7 +245,11 @@ export class LorcanaServerEngine implements ServerGameEngine {
     return this.engine.canUndoToTurnStart(playerId);
   }
 
-  undoToTurnStart(playerId: string, context: DispatchContext, prevStateID?: number): DispatchResult {
+  undoToTurnStart(
+    playerId: string,
+    context: DispatchContext,
+    prevStateID?: number,
+  ): DispatchResult {
     const moveHistoryStartIndex = this.engine.getMoveHistory().length;
     const moveLogStartIndex = this.engine.getMoveLogHistory().length;
     const result = this.engine.undoToTurnStart(playerId, prevStateID);

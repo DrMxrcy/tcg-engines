@@ -333,6 +333,15 @@ export class MatchRuntime {
     };
   }
 
+  /** Changes the clocks only: logs, events and their numbers go on. */
+  updateClocks(update: (state: MatchState) => MatchState): void {
+    this.commitState({
+      ...this.state,
+      ctx: { ...this.state.ctx, time: update(this.state).ctx.time },
+    });
+    this.clearEnumeratedMovesCache();
+  }
+
   grantPriority(playerId: string, timestamp: number): void {
     this.commitState(grantPriority(this.state, playerId, timestamp));
     this.clearEnumeratedMovesCache();

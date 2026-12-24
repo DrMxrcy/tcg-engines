@@ -1,5 +1,16 @@
 import { describe, expect, it } from "bun:test";
-import type { LorcanaServer } from "@tcg/lorcana-engine";
+import {
+  settleClocks,
+  type ChessClockContext,
+  type LorcanaServer,
+  type MatchState,
+} from "@tcg/lorcana-engine";
+import type { DispatchContext } from "@tcg/shared/game-engine";
+import { lorcanaServerAdapter } from "./adapter";
+import {
+  lorcanaCreateServerEngine,
+  type LorcanaServerEngineCreateInput,
+} from "./lorcana-engine-lifecycle";
 import { LorcanaServerEngine } from "./lorcana-server-engine";
 
 function timedState(activePlayerID = "p2", timeoutCount = 0) {
@@ -68,27 +79,59 @@ describe("LorcanaServerEngine timeout recovery", () => {
     });
   });
 
-  it("resets the clock and increments timeout count only when the engine has not", () => {
-    const state = timedState("p1");
-    let loaded: ReturnType<typeof timedState> | undefined;
-    const engine = new LorcanaServerEngine({
-      getState: () => state,
-      loadState: (next: ReturnType<typeof timedState>) => {
-        loaded = next;
-      },
-    } as unknown as LorcanaServer);
+  // Plan 314: the reset changes the clock and nothing else.
+  for (const [previousTimeoutCount, timeoutCount] of [
+    [0, 1],
+    [-1, 0],
+  ] as const) {
+    it(`resets a stalling player's clock and keeps the game's logs (count ${timeoutCount})`, async () => {
+      const engine = (await lorcanaCreateServerEngine({
+        gameSlug: "lorcana",
+        seed: "skip-reset",
+        player1Id: "p1",
+        player2Id: "p2",
+        cardsMaps: lorcanaServerAdapter.buildCardInstances(
+          ["p1", "p2"].map((owner) => ({ owner, deck: [{ cardId: "0Tb", qty: 60 }] })),
+        ),
+        timeControl: { mode: "chess", initialReserveMs: 600_000 },
+      } as LorcanaServerEngineCreateInput)) as LorcanaServerEngine;
+      const server = engine.engine;
+      const context = { gameId: "skip-reset", sourceAuthority: "server" } as DispatchContext;
+      for (let i = 0; i < 12 && !["p1", "p2"].some((id) => server.canUndo(id)); i += 1) {
+        expect(engine.takeAutomatedAction({}, context).finalResult.success).toBe(true);
+      }
+      const clock = () => (server.getState() as MatchState).ctx.time as ChessClockContext;
+      const staller = clock().activePlayerID!;
+      expect(server.canUndo(staller)).toBe(true);
+      const eventSeq = () => server.getRuntime().createRuntimeSnapshot().nextGameEventSeq;
+      const [logs, moves, seq] = [
+        server.getMoveLogHistory().length,
+        server.getMoveHistory().length,
+        eventSeq(),
+      ];
+      expect(logs).toBeGreaterThan(0);
 
-    engine.resetPlayerTimeAfterSkip("p2", {
-      resetMs: 30_000,
-      previousTimeoutCount: 0,
-    });
+      // The staller's decision takes 40 seconds before the reset.
+      const start = clock().startedAtMs!;
+      const realNow = Date.now;
+      Date.now = () => start + 40_000;
+      try {
+        engine.resetPlayerTimeAfterSkip(staller, { resetMs: 30_000, previousTimeoutCount });
+      } finally {
+        Date.now = realNow;
+      }
 
-    expect(loaded?.ctx.time.players.p2).toMatchObject({
-      reserveMsRemaining: 30_000,
-      timeoutCount: 1,
-      isInNegativeTime: false,
+      expect(server.getMoveLogHistory()).toHaveLength(logs);
+      expect(server.getMoveHistory()).toHaveLength(moves);
+      expect(eventSeq()).toBe(seq);
+      expect(server.canUndo(staller)).toBe(false);
+      expect(server.canUndoToTurnStart(staller)).toBe(false);
+      expect(clock().players[staller]).toMatchObject({ reserveMsRemaining: 30_000, timeoutCount });
+      const settled = settleClocks(server.getState() as MatchState, start + 41_000).ctx
+        .time as ChessClockContext;
+      expect(settled.players[staller]?.reserveMsRemaining).toBe(29_000);
     });
-  });
+  }
 
   it("waits for negative-time grace before a reserve drop", () => {
     const now = 1_700_000_000_000;
