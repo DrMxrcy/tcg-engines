@@ -354,6 +354,20 @@ describe("ISMCTS policy", () => {
       return cards[0]!;
     });
     expect(dealt.some((id) => id !== underId)).toBe(true);
+
+    // Once the actor must choose among such cards, the candidate moves name this one.
+    const choosing = structuredClone(state);
+    choosing.G.pendingEffects.push({
+      controllerId: actorId,
+      chooserId: actorId,
+      selectionContext: { kind: "target-selection", cardCandidateIds: [underId] },
+    } as never);
+    const chooser = serverWithState(choosing, "ismcts-under-c");
+    for (const seed of ["under-1", "under-2", "under-3"]) {
+      const { zoneCards } = determinizeLorcanaStateForActor(chooser, actorId, seed).ctx.zones
+        .private;
+      expect(zoneCards[`limbo:${actorId}`]).toEqual([underId]);
+    }
   });
 
   it("makes determinized copies untimed, so a timed match searches alike twice", () => {
