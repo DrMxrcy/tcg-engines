@@ -15,6 +15,7 @@ import {
   PLAYER_TWO,
   createMockAction,
   createMockCharacter,
+  createMockLocation,
 } from "@tcg/lorcana-engine/testing";
 import type { ActionCard, CharacterCard, ItemCard } from "@tcg/lorcana-types";
 
@@ -189,7 +190,7 @@ describe("Archazia's Island (Set 007) Release Notes", () => {
       );
 
       it.todo(
-        "1.1.b. If the first effect was replaced by something else, 'if you do' check fails (covered by section-06-01.test.ts, 6.1.5.1)",
+        "1.1.b. If the first effect was replaced by something else, 'if you do' check fails (not covered yet: section-06-01.test.ts, 6.1.5.1 only covers a first part that is declined or impossible)",
       );
     });
 
@@ -559,9 +560,28 @@ describe("Archazia's Island (Set 007) Release Notes", () => {
         expect(testEngine.getLore(PLAYER_ONE)).toBe(0);
       });
 
-      it.todo(
-        "4.6.c. The two challenges don't need to involve the same character or location (covered by 188-fa-zhou-war-hero.test.ts, triggers when Fa Zhou himself is the challenger)",
-      );
+      it("4.6.c. The two challenges don't need to involve the same character or location", () => {
+        const [challenger, other, defender] = [
+          mock("challenger", { willpower: 9 }),
+          mock("other", { willpower: 9 }),
+          mock("defender", { willpower: 9 }),
+        ];
+        const location = createMockLocation({
+          id: "fa-zhou-location",
+          name: "Fa Zhou Location",
+          cost: 1,
+          willpower: 9,
+        });
+        const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+          { play: [faZhouWarHero, challenger, other], deck: 3 },
+          { play: [{ card: defender, exerted: true }, location], deck: 3 },
+        );
+        const player = testEngine.asPlayerOne();
+        expect(player.challenge(challenger, location)).toBeSuccessfulCommand();
+        expect(testEngine.getLore(PLAYER_ONE)).toBe(0);
+        expect(player.challenge(other, defender)).toBeSuccessfulCommand();
+        expect(testEngine.getLore(PLAYER_ONE)).toBe(3);
+      });
     });
 
     describe("### Ref 4.7: Gantu - Experienced Enforcer", () => {
@@ -579,12 +599,10 @@ describe("Archazia's Island (Set 007) Release Notes", () => {
         expect(testEngine.asPlayerOne().canPlayCard(plainAction)).toBe(false);
         expect(testEngine.asPlayerOne().quest(geniePowersUnleashed)).toBeSuccessfulCommand();
         expect(
-          testEngine
-            .asPlayerOne()
-            .resolvePendingByCard(geniePowersUnleashed, {
-              resolveOptional: true,
-              targets: [plainAction],
-            }),
+          testEngine.asPlayerOne().resolvePendingByCard(geniePowersUnleashed, {
+            resolveOptional: true,
+            targets: [plainAction],
+          }),
         ).toBeSuccessfulCommand();
         expect(testEngine.asPlayerOne().getCardZone(plainAction)).toBe("discard");
       });
@@ -599,12 +617,10 @@ describe("Archazia's Island (Set 007) Release Notes", () => {
           { play: [mock("target", { willpower: 5 })], deck: 3 },
         );
         expect(
-          testEngine
-            .asPlayerOne()
-            .activateAbility(rlsLegacysCannon, {
-              targets: [mock("target")],
-              costs: { discardCards: [fillerCharacter] },
-            }),
+          testEngine.asPlayerOne().activateAbility(rlsLegacysCannon, {
+            targets: [mock("target")],
+            costs: { discardCards: [fillerCharacter] },
+          }),
         ).toBeSuccessfulCommand();
         expect(testEngine.asPlayerOne().getCardZone(fillerCharacter)).toBe("discard");
         expect(testEngine.asPlayerTwo().getDamage(mock("target"))).toBe(2);
@@ -721,12 +737,10 @@ describe("Archazia's Island (Set 007) Release Notes", () => {
         );
         expect(testEngine.asPlayerOne().challenge(attacker, defender)).toBeSuccessfulCommand();
         expect(
-          testEngine
-            .asPlayerOne()
-            .resolvePendingByCard(motherGothelVainSorceress, {
-              resolveOptional: true,
-              targets: [motherGothelVainSorceress, defender],
-            }),
+          testEngine.asPlayerOne().resolvePendingByCard(motherGothelVainSorceress, {
+            resolveOptional: true,
+            targets: [motherGothelVainSorceress, defender],
+          }),
         ).toBeSuccessfulCommand();
         expect(testEngine.asPlayerTwo().getCardZone(defender)).toBe("discard");
         // The challenge ends without damage: the attacker would not have survived it.
