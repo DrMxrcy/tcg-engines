@@ -80,10 +80,11 @@ export function removePlayerFromGame(ctx: PlayerRemovalContext, playerId: Player
   for (const zone of REMOVED_PLAYER_ZONES) {
     const cards = [...ctx.framework.zones.getCards({ zone, playerId })];
     if (cards.length > 0) {
-      ctx.framework.zones.moveCards(cards, { zone: "limbo", playerId });
       // Limbo is public: leaving the game must not show cards nobody had seen.
-      if (HIDDEN_ZONES.includes(zone)) {
-        for (const cardId of cards) {
+      const faceDown = HIDDEN_ZONES.includes(zone);
+      for (const cardId of cards) {
+        ctx.framework.zones.moveCard(cardId, { zone: "limbo", playerId }, { faceDown });
+        if (faceDown) {
           ctx.cards.patchMeta(cardId, { publicFaceState: "faceDown" });
         }
       }
