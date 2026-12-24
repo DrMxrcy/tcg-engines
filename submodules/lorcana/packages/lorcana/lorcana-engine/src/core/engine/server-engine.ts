@@ -371,6 +371,10 @@ export class ServerEngine implements GameEngine {
     if (this.headless) {
       return false;
     }
+    // A game that is over stays over.
+    if (this.runtime.getState().ctx.status.gameEnded) {
+      return false;
+    }
     const topEntry = this.undoStack.at(-1);
     return topEntry !== undefined && topEntry.playerId === playerId;
   }
@@ -382,6 +386,7 @@ export class ServerEngine implements GameEngine {
     const checkpoint = this.turnStartCheckpoint;
     const state = this.runtime.getState();
     return (
+      !state.ctx.status.gameEnded &&
       checkpoint !== null &&
       checkpoint.playerId === playerId &&
       resolveTurnOwnerId(state.ctx, state.G) === playerId &&

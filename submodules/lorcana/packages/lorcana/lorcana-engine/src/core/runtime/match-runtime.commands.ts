@@ -316,7 +316,7 @@ export function executeCommand(
         inversePatches,
         pendingGameEvents,
         moveLogEntries,
-        undoable: !undo.hasBarrier(),
+        undoable: !undo.hasBarrier() && !newState.ctx.status.gameEnded,
       },
       newState,
       gameEnded: endGameTracker.ended,
