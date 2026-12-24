@@ -97,3 +97,71 @@ describe("private fields in lists and malformed private fields", () => {
     }
   });
 });
+
+// Plan 317
+describe("who may see a private value", () => {
+  const secret = (value: unknown, ...visibleTo: string[]) => ({
+    __private: true,
+    value,
+    visibleTo,
+  });
+  const see = (field: unknown, viewer: string | null) => {
+    const log = createCanonicalEngineMoveLog({
+      moveType: "test",
+      playerId: "p1",
+      timestamp: 1,
+      messages: [{ key: "test", values: { field } as never }],
+    });
+    return [
+      composeCanonicalMoveLogForViewer(log, viewer).public.at(-1)?.values?.field,
+      (selectVisibleEngineLogForViewer({ field }, viewer) as { field?: unknown }).field,
+    ];
+  };
+
+  it("needs every layer to allow the viewer", () => {
+    const nested = secret({ open: "both", hidden: secret("one", "p1", "p3") }, "p1", "p2");
+    for (const seen of see(nested, "p1")) expect(seen).toEqual({ open: "both", hidden: "one" });
+    for (const seen of see(nested, "p2")) expect(seen).toEqual({ open: "both" });
+    for (const viewer of ["p3", "p4", null]) {
+      for (const seen of see(nested, viewer)) expect(seen).toBeUndefined();
+    }
+    const direct = secret(secret("one", "p1"), "p1", "p2");
+    for (const seen of see(direct, "p1")) expect(seen).toBe("one");
+    for (const seen of see(direct, "p2")) expect(seen).toBeUndefined();
+    for (const seen of see(secret(null, "p1"), "p1")) expect(seen).toBeNull();
+  });
+
+  it("a player or viewer can have a name every object inherits", () => {
+    for (const name of ["toString", "constructor", "__proto__"]) {
+      for (const seen of see(secret("mine", name), name)) expect(seen).toBe("mine");
+      for (const seen of see(secret("mine", "p1"), name)) expect(seen).toBeUndefined();
+    }
+  });
+
+  it("a message for one player is not shown to a spectator", () => {
+    const log = {
+      kind: "player-narrative",
+      schemaVersion: 1,
+      commandId: "c1",
+      moveType: "draw",
+      actorId: "p1",
+      timestamp: 1,
+      turnNumber: 1,
+      turnPlayerId: "p1",
+      phase: "main",
+      entries: [
+        {
+          entryId: "c1:0",
+          publicMessage: { key: "drew" },
+          privateMessageByPlayerId: { p1: { key: "secret-card" } },
+        },
+      ],
+    };
+    expect(JSON.stringify(selectVisibleEngineLogForViewer(log, "p1"))).toContain("secret-card");
+    for (const viewer of ["p2", "toString", null]) {
+      const seen = JSON.stringify(selectVisibleEngineLogForViewer(log, viewer));
+      expect(seen).toContain("drew");
+      expect(seen).not.toContain("secret-card");
+    }
+  });
+});
