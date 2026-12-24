@@ -42,6 +42,23 @@ describe("Hades - Strong Arm", () => {
     expect(testEngine.asPlayerTwo().getCardZone(opposingTarget)).toBe("discard");
   });
 
+  it("cannot choose the character banished as its cost (CR 4.4.3)", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      { inkwell: hadesStrongArm.cost, play: [hadesStrongArm, sacrificialAlly] },
+      { play: [opposingTarget] },
+    );
+    const allyId = testEngine.findCardInstanceId(sacrificialAlly, "play", "player_one");
+
+    expect(
+      testEngine.asPlayerOne().activateAbility(hadesStrongArm, {
+        ability: "WHAT ARE YOU GONNA DO?",
+        costs: { banishCharacters: [allyId] },
+        targets: [sacrificialAlly],
+      }),
+    ).toMatchObject({ success: false, errorCode: "INVALID_ACTION_TARGET" });
+    expect(testEngine.asPlayerOne().getCardZone(sacrificialAlly)).toBe("play");
+  });
+
   it("regression: activated ability should be usable when all costs can be paid", () => {
     // Bug: Hades' activated ability was not usable despite having all costs available.
     const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(

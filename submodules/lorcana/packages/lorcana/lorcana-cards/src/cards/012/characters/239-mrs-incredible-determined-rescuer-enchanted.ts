@@ -92,7 +92,7 @@ export const mrsIncredibleDeterminedRescuerEnchanted: CharacterCard = {
               target: {
                 selector: "chosen",
                 count: 1,
-                owner: "you",
+                owner: "any",
                 zones: ["play"],
                 cardTypes: ["character"],
                 filter: [

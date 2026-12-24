@@ -50,7 +50,7 @@ export const auntCassBiggestFan: CharacterCard = {
         target: {
           selector: "chosen",
           cardTypes: ["character"],
-          owner: "you",
+          owner: "any",
           zones: ["play"],
           count: 1,
           filter: [

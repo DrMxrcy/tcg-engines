@@ -86,6 +86,27 @@ export function recordDamagedCharacterThisTurn(
   incrementRecord(record, ownerId);
 }
 
+/** "If you removed damage from one of your characters this turn". */
+export function recordDamageRemovedFromOwnCharacterThisTurn(
+  ctx: TurnMetricContext,
+  playerId: PlayerId,
+  cardId: CardInstanceId,
+  amount: number,
+): void {
+  if (
+    amount <= 0 ||
+    ctx.framework.zones.getCardOwner(cardId) !== playerId ||
+    !isCharacterCard(ctx.cards.getDefinition(cardId))
+  ) {
+    return;
+  }
+  const turnMetadata = ensureTurnMetadata(ctx);
+  const record =
+    turnMetadata.damageRemovedFromOwnCharactersThisTurn ??
+    (turnMetadata.damageRemovedFromOwnCharactersThisTurn = {} as Record<PlayerId, number>);
+  incrementRecord(record, playerId, amount);
+}
+
 export function recordDamageRemovedThisTurn(
   ctx: Pick<TurnMetricContext, "G">,
   playerId: PlayerId,

@@ -20,6 +20,7 @@ import { minnieMouseDazzlingDancer } from "./005/characters/126-minnie-mouse-daz
 import { tananaWiseWoman } from "./005/characters/156-tanana-wise-woman";
 import { sugarRushSpeedwayStartingLine } from "./005/locations/135-sugar-rush-speedway-starting-line";
 import { zipperAstuteDecoy } from "./006/characters/141-zipper-astute-decoy";
+import { auntCassBiggestFan } from "./006/characters/138-aunt-cass-biggest-fan";
 import { nickWildeSoggyFox } from "./006/characters/148-nick-wilde-soggy-fox";
 import { wreckitRalphHamHands } from "./006/characters/190-wreck-it-ralph-ham-hands";
 import { belleMechanicExtraordinaire } from "./007/characters/126-belle-mechanic-extraordinaire";
@@ -36,10 +37,13 @@ import { suddenScare } from "./010/actions/164-sudden-scare";
 import { zootopiaPoliceHeadquarters } from "./010/locations/203-zootopia-police-headquarters";
 import { sleepyHollowTheBridge } from "./010/locations/136-sleepy-hollow-the-bridge";
 import { heroWork } from "./012/actions/132-hero-work";
+import { isabelaMadrigalSuchALovelyVoice } from "./012/characters/016-isabela-madrigal-such-a-lovely-voice";
 import { isabelaMadrigalCaringCultivator } from "./012/characters/019-isabela-madrigal-caring-cultivator";
 import { lennyToyBinoculars } from "./012/characters/079-lenny-toy-binoculars";
 import { daisyDuckTrendyTraveler } from "./012/characters/115-daisy-duck-trendy-traveler";
 import { ursulaDealMaker } from "./012/characters/161-ursula-deal-maker";
+import { tiggerHunnyBarbarian } from "./013/characters/126-tigger-hunny-barbarian";
+import { merlinsShopAndSmithyMagicalMarket } from "./014/locations/068-merlins-shop-and-smithy-magical-market";
 import { allCards } from "./catalog-data";
 
 const ally = createMockCharacter({
@@ -651,4 +655,134 @@ describe('effects without "may" cannot be declined (plan 278)', () => {
     expect(g.asPlayerOne().ink(enemy)).toBeSuccessfulCommand();
     expect(tryToDecline(g)).toBe(1);
   });
+});
+
+/** Every ability of the catalog with its text: its own, or the card's when it has none. */
+const catalogAbilities = () =>
+  allCards.flatMap((card) =>
+    ("abilities" in card ? (card.abilities ?? []) : []).map((ability) => ({
+      name: `${card.name} (${card.id})`,
+      effect: "effect" in ability ? ability.effect : undefined,
+      text: (("text" in ability && ability.text) || JSON.stringify(card.text ?? "")).replace(
+        /\([^)]*\)/g,
+        "",
+      ),
+    })),
+  );
+const effectNodes = (value: unknown): Record<string, unknown>[] => {
+  if (!value || typeof value !== "object") return [];
+  const nested = Object.values(value).flatMap(effectNodes);
+  return Array.isArray(value) ? nested : [value as Record<string, unknown>, ...nested];
+};
+
+describe("the whole catalog (plan 333)", () => {
+  it('no effect without "may" can be declined', () => {
+    // "Up to" lets a player choose 0, which is the same as declining.
+    const wrong = catalogAbilities().filter(
+      ({ text, effect }) =>
+        !/\b(may|can|choose|up to)\b/i.test(text) &&
+        effectNodes(effect).some((node) => node.type === "optional"),
+    );
+    expect(wrong.map(({ name }) => name)).toEqual([]);
+  });
+
+  it('"chosen Inventor character" is not limited to your own characters', () => {
+    const wrong = catalogAbilities().filter(
+      ({ text, effect }) =>
+        /chosen [A-Z]\w+ character/.test(text) &&
+        !/\byours?\b/i.test(text.replace(/during your turn|your (next turn|discard|hand)/gi, "")) &&
+        effectNodes(effect).some(
+          (node) => node.selector === "chosen" && node.owner === "you" && node.filter !== undefined,
+        ),
+    );
+    expect(wrong.map(({ name }) => name)).toEqual([]);
+  });
+});
+
+describe("chosen characters on either side (plan 333)", () => {
+  const typed = (classification: "Inventor" | "Hunny") =>
+    createMockCharacter({
+      id: `text-${classification}`,
+      name: classification,
+      cost: 2,
+      willpower: 8,
+      classifications: ["Storyborn", classification],
+    });
+
+  it("Aunt Cass - Biggest Fan can choose an opposing Inventor", () => {
+    const inventor = typed("Inventor");
+    const g = game({ play: [dry(auntCassBiggestFan)] }, { play: [inventor] });
+    expect(g.asPlayerOne().quest(auntCassBiggestFan)).toBeSuccessfulCommand();
+    acceptAll(g, [inventor]);
+    expect(g.asPlayerTwo().getCard(inventor).lore).toBe(inventor.lore + 1);
+  });
+
+  it("Tigger - Hunny Barbarian can ready an opposing Hunny", () => {
+    const hunny = typed("Hunny");
+    const g = game(
+      { play: [dry(tiggerHunnyBarbarian)] },
+      {
+        play: [
+          { card: enemy, exerted: true },
+          { card: hunny, exerted: true },
+        ],
+      },
+    );
+    expect(g.asPlayerOne().challenge(tiggerHunnyBarbarian, enemy)).toBeSuccessfulCommand();
+    acceptAll(g, [hunny]);
+    expect(g.asPlayerTwo().isExerted(hunny)).toBe(false);
+  });
+});
+
+describe("Isabela Madrigal - Such a Lovely Voice (plan 333)", () => {
+  const loreAfterHealing = (mine: boolean) => {
+    const hurt = { card: ally, damage: 3 };
+    const g = game(
+      {
+        hand: [healAny, isabelaMadrigalSuchALovelyVoice],
+        inkwell: 9,
+        play: mine ? [hurt] : [],
+      },
+      { play: mine ? [] : [hurt] },
+    );
+    expect(g.asPlayerOne().playCard(healAny, { targets: [ally] })).toBeSuccessfulCommand();
+    expect(g.asPlayerOne().playCard(isabelaMadrigalSuchALovelyVoice)).toBeSuccessfulCommand();
+    acceptAll(g);
+    return g.getLore(PLAYER_ONE);
+  };
+
+  it("counts only damage removed from one of your characters", () => {
+    expect(loreAfterHealing(true)).toBe(1);
+    expect(loreAfterHealing(false)).toBe(0);
+  });
+});
+
+it("Starting Line does not move a character its damage banished (plan 331, CR 7.1.6)", () => {
+  const frail = createMockCharacter({ id: "text-frail", name: "Frail", cost: 1, willpower: 1 });
+  const g = game({
+    play: [
+      sugarRushSpeedwayStartingLine,
+      merlinsShopAndSmithyMagicalMarket,
+      { card: frail, isDrying: false, atLocation: sugarRushSpeedwayStartingLine },
+    ],
+  });
+  const player = g.asPlayerOne();
+  const frailId = g.findCardInstanceId(frail, "play", PLAYER_ONE);
+  const shopId = g.findCardInstanceId(merlinsShopAndSmithyMagicalMarket, "play", PLAYER_ONE);
+  const handBefore = player.getZonesCardCount().hand;
+  expect(player.activateAbility(sugarRushSpeedwayStartingLine)).toBeSuccessfulCommand();
+  expect(
+    player.resolveNextPending({ resolveOptional: true, targets: [frail] }),
+  ).toBeSuccessfulCommand();
+  expect(player.getCardZone(frailId)).toBe("discard");
+  if (player.getPendingEffects().length > 0) {
+    player.resolveNextPending({
+      resolveOptional: true,
+      targets: { kind: "move-to-location", subject: [frailId], location: [shopId] },
+    });
+  }
+  acceptAll(g);
+  expect(g.getLore(PLAYER_ONE)).toBe(0);
+  expect(player.getZonesCardCount().hand).toBe(handBefore);
+  expect(player.getPendingEffects()).toHaveLength(0);
 });

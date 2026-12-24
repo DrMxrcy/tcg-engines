@@ -49,12 +49,8 @@ export const littleJohnImpermanentOutlaw: CharacterCard = {
     boost(3),
     {
       effect: {
-        chooser: "CONTROLLER",
-        effect: {
-          target: "SELF",
-          type: "ready",
-        },
-        type: "optional",
+        target: "SELF",
+        type: "ready",
       },
       id: "196-2",
       name: "READY TO RASSLE",

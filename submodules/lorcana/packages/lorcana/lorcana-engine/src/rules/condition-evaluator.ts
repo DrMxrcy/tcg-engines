@@ -738,7 +738,9 @@ function evaluateTurnMetricCondition(
 
     case "damage-removed-by-player":
       value = resolveScopedPlayerCount(
-        ctx.G.turnMetadata?.damageRemovedByPlayerThisTurn,
+        condition.ownerScope === "you"
+          ? ctx.G.turnMetadata?.damageRemovedFromOwnCharactersThisTurn
+          : ctx.G.turnMetadata?.damageRemovedByPlayerThisTurn,
         condition.playerScope,
         controllerId,
         ctx.framework.state.playerIds,

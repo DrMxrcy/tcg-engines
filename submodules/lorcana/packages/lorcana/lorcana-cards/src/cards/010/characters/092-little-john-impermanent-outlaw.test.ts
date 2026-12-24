@@ -157,7 +157,7 @@ describe("Little John - Impermanent Outlaw", () => {
       expect(testEngine.asPlayerOne().getCard(littleJohnImpermanentOutlaw).exerted).toBe(false);
     });
 
-    it("can decline the optional ready trigger", () => {
+    it('readies him even if the player tries to decline: the text has no "may"', () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
         inkwell: 3,
         deck: 3,
@@ -182,7 +182,7 @@ describe("Little John - Impermanent Outlaw", () => {
           .resolvePendingByCard(littleJohnImpermanentOutlaw, { resolveOptional: false }),
       ).toBeSuccessfulCommand();
 
-      expect(testEngine.asPlayerOne().getCard(littleJohnImpermanentOutlaw).exerted).toBe(true);
+      expect(testEngine.asPlayerOne().getCard(littleJohnImpermanentOutlaw).exerted).toBe(false);
     });
   });
 });

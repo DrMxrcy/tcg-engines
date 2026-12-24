@@ -51,6 +51,40 @@ describe("The Plank", () => {
     expect(testEngine.asPlayerOne().getCardZone(thePlank)).toBe("play");
   });
 
+  it("takes only a target of the chosen mode", () => {
+    const board = () =>
+      LorcanaMultiplayerTestEngine.createWithFixture({
+        inkwell: 2,
+        play: [thePlank, doomedHero, { card: schemingVillain, exerted: true }],
+      });
+    for (const [choiceIndex, targets] of [
+      [0, [schemingVillain]],
+      [1, [doomedHero]],
+      [0, [schemingVillain, doomedHero]],
+    ] as const) {
+      const testEngine = board();
+      expect(
+        testEngine.asPlayerOne().activateAbility(thePlank, { choiceIndex, targets: [...targets] })
+          .success,
+      ).toBe(false);
+      expect(testEngine.asPlayerOne().getCardZone(thePlank)).toBe("play");
+    }
+
+    const testEngine = board();
+    const heroId = testEngine.findCardInstanceId(doomedHero, "play", "player_one");
+    const villainId = testEngine.findCardInstanceId(schemingVillain, "play", "player_one");
+    const planned = testEngine
+      .asPlayerOne()
+      .enumerateAutomatedActions()
+      .candidates.flatMap((candidate) =>
+        candidate.family === "activateAbility" ? [[candidate.choiceIndex, candidate.targets]] : [],
+      );
+    expect(planned).toEqual([
+      [0, [heroId]],
+      [1, [villainId]],
+    ]);
+  });
+
   it("can be used with no legal mode and does nothing", () => {
     const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
       inkwell: 2,

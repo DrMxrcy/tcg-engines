@@ -52,7 +52,7 @@ export const fixitFelixJrPintsizedHero: CharacterCard = {
               target: {
                 selector: "chosen",
                 count: 1,
-                owner: "you",
+                owner: "any",
                 cardTypes: ["character"],
                 zones: ["play"],
                 filter: [

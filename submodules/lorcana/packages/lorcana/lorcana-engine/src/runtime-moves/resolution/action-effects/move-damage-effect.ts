@@ -21,6 +21,7 @@ import {
 } from "../../effects/triggered-abilities";
 import {
   recordBanishedCharacterThisTurn,
+  recordDamageRemovedFromOwnCharacterThisTurn,
   recordDamageRemovedThisTurn,
 } from "../../state/turn-metrics";
 import { queueTriggeredEvent } from "../../../triggered-abilities";
@@ -229,6 +230,7 @@ function applyMoveDamage(
       if (moved > 0) {
         setCardDamage(ctx, sourceId, sourceDamage - moved);
         movedTotal += moved;
+        recordDamageRemovedFromOwnCharacterThisTurn(ctx, cardPlayed.playerId, sourceId, moved);
         remaining -= moved;
         queueTriggeredEvent(ctx, {
           event: "remove-damage",
@@ -272,6 +274,7 @@ function applyMoveDamage(
       if (moved > 0) {
         setCardDamage(ctx, sourceId, sourceDamage - moved);
         movedTotal += moved;
+        recordDamageRemovedFromOwnCharacterThisTurn(ctx, cardPlayed.playerId, sourceId, moved);
         queueTriggeredEvent(ctx, {
           event: "remove-damage",
           playerId: ctx.framework.state.currentPlayer,
