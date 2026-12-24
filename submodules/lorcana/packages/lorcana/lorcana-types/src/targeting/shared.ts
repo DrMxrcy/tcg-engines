@@ -36,6 +36,8 @@ export function isLorcanaPlayerFilterRecord(value: unknown): value is LorcanaPla
       );
     case "current-turn-player":
       return typeof value.value === "boolean";
+    case "seat":
+      return typeof value.playerId === "string";
     case "zone-count-rank":
       return (
         (value.zone === "deck" ||

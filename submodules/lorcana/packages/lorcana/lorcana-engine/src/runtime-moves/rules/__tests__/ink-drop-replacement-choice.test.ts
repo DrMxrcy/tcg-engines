@@ -67,3 +67,74 @@ describe("optional ink-drop replacement choices", () => {
     game.dispose();
   });
 });
+
+// Plan 300: with several opponents, the one who would get the drop decides.
+describe("ink-drop replacement with three players", () => {
+  const PLAYER_THREE = "player_three";
+  const drops = (id: string, target: unknown) =>
+    createMockAction({
+      id,
+      name: id,
+      cost: 0,
+      abilities: [
+        { type: "action", effect: { type: "gain-ink-drop", amount: 1, target } },
+      ] as never,
+    });
+  const deckOf = (game: LorcanaMultiplayerTestEngine, player: string) =>
+    game.getCardInstanceIdsInZone("deck", player).length;
+  const create = (action: ReturnType<typeof drops>, twoReplaces: boolean) =>
+    LorcanaMultiplayerTestEngine.createWithFixture(
+      { hand: [action], deck: 4 },
+      { play: twoReplaces ? [replacementSource] : [], deck: 4 },
+      { additionalPlayers: { [PLAYER_THREE]: { play: [replacementSource], deck: 4 } } },
+    );
+
+  for (const twoReplaces of [false, true]) {
+    for (const choiceIndex of [0, 1]) {
+      it(`the chosen third player gets the prompt and the result (choice ${choiceIndex}, second player ${twoReplaces ? "also" : "doesn't"} replace)`, () => {
+        const gift = drops("gift", { selector: "chosen", count: 1, excludeSelf: true });
+        const game = create(gift, twoReplaces);
+        expect(
+          game.asPlayerOne().playCard(gift, { targets: [PLAYER_THREE] }),
+        ).toBeSuccessfulCommand();
+        expect(game.asPlayerTwo().resolveNextPending({ choiceIndex })).not.toBeSuccessfulCommand();
+        expect(
+          game.asLorcanaPlayer(PLAYER_THREE).resolveNextPending({ choiceIndex }),
+        ).toBeSuccessfulCommand();
+        expect([deckOf(game, PLAYER_TWO), deckOf(game, PLAYER_THREE)]).toEqual([
+          4,
+          choiceIndex === 0 ? 3 : 4,
+        ]);
+        expect([game.getInkDrops(PLAYER_TWO), game.getInkDrops(PLAYER_THREE)]).toEqual([
+          0,
+          choiceIndex,
+        ]);
+        game.dispose();
+      });
+    }
+  }
+
+  it("each opponent chooses for their own drop", () => {
+    const rain = drops("rain", "EACH_OPPONENT");
+    const game = create(rain, true);
+    expect(game.asPlayerOne().playCard(rain)).toBeSuccessfulCommand();
+    expect(game.asPlayerTwo().resolveNextPending({ choiceIndex: 1 })).toBeSuccessfulCommand();
+    expect(
+      game.asLorcanaPlayer(PLAYER_THREE).resolveNextPending({ choiceIndex: 0 }),
+    ).toBeSuccessfulCommand();
+    expect([deckOf(game, PLAYER_TWO), deckOf(game, PLAYER_THREE)]).toEqual([4, 3]);
+    expect([game.getInkDrops(PLAYER_TWO), game.getInkDrops(PLAYER_THREE)]).toEqual([1, 0]);
+    game.dispose();
+  });
+
+  it("a player who can't replace still gets the drop", () => {
+    const rain = drops("rain", "EACH_OPPONENT");
+    const game = create(rain, false);
+    expect(game.asPlayerOne().playCard(rain)).toBeSuccessfulCommand();
+    expect(
+      game.asLorcanaPlayer(PLAYER_THREE).resolveNextPending({ choiceIndex: 1 }),
+    ).toBeSuccessfulCommand();
+    expect([game.getInkDrops(PLAYER_TWO), game.getInkDrops(PLAYER_THREE)]).toEqual([1, 1]);
+    game.dispose();
+  });
+});

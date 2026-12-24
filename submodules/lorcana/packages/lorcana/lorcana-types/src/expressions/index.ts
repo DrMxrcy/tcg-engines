@@ -249,6 +249,12 @@ export interface CurrentTurnPlayerFilterExpr {
   value: boolean;
 }
 
+/** One exact player, for effects the engine builds for a known seat. */
+export interface SeatPlayerFilterExpr {
+  type: "seat";
+  playerId: string;
+}
+
 export interface ZoneCountRankPlayerFilterExpr {
   type: "zone-count-rank";
   zone: TargetZone;
@@ -302,6 +308,7 @@ type CardOnlyFilterExpr =
 type PlayerOnlyFilterExpr =
   | PlayerLoreFilterExpr
   | CurrentTurnPlayerFilterExpr
+  | SeatPlayerFilterExpr
   | ZoneCountRankPlayerFilterExpr;
 
 export interface AndFilterExpr<Subject extends FilterSubject> {

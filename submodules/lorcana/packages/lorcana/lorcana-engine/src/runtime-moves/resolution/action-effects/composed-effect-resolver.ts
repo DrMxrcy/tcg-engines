@@ -5,7 +5,8 @@ import type {
   PlayCardExecutionContext,
 } from "./types";
 import type { CardInstanceId, PlayerId, RuntimeValidationResult } from "#core";
-import type { Effect, LorcanaCardDefinition } from "@tcg/lorcana-types";
+import type { Effect, LorcanaCardDefinition, PlayerTarget } from "@tcg/lorcana-types";
+import type { LorcanaPlayerTarget } from "@tcg/lorcana-types/targeting";
 import { createLorcanaLogProjection } from "../../../types";
 import type { CardRuntimeReadAPI, DeepReadonly, FrameworkReadAPI } from "../../../core/runtime";
 import type {
@@ -2775,8 +2776,18 @@ const actionEffectResolvers: Record<SupportedActionEffectType, ActionEffectResol
       redirectGainToInkwellReplacement(ctx, playerId) &&
       ctx.framework.zones.getCards({ zone: "deck", playerId }).length > 0;
     if (gainAmount > 0 && targetPlayerIds.some(canReplace)) {
-      const targetFor = (playerId: PlayerId): "CONTROLLER" | "OPPONENT" =>
-        playerId === cardPlayed.playerId ? "CONTROLLER" : "OPPONENT";
+      const targetFor = (playerId: PlayerId): PlayerTarget => {
+        if (playerId === cardPlayed.playerId) {
+          return "CONTROLLER";
+        }
+        // With several opponents "OPPONENT" means the first one, so name the seat.
+        return ctx.framework.state.playerIds.length === 2
+          ? "OPPONENT"
+          : ({
+              selector: "each-player",
+              filters: [{ type: "seat", playerId }],
+            } satisfies LorcanaPlayerTarget as unknown as PlayerTarget);
+      };
       // Each incoming drop can be replaced once. Re-evaluate the board and
       // deck for each drop so an exhausted deck leaves the remaining gains intact.
       if (gainAmount > 1 || targetPlayerIds.length > 1) {

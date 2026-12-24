@@ -1254,6 +1254,9 @@ function passesPlayerFilter(
       return expected ? currentTurnPlayerId === playerId : currentTurnPlayerId !== playerId;
     }
 
+    case "seat":
+      return playerId === filter.playerId;
+
     case "zone-count-rank": {
       const zone = String(filter.zone ?? "");
       if (zone.length === 0) {
