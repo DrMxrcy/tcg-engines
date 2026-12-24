@@ -37,9 +37,9 @@ import {
   emitTriggeredLorcanaEvent,
   flushTriggeredEventsToBag,
   queueTriggeredEvent,
-  snapshotTriggeredCandidatesForCard,
 } from "../../effects/triggered-abilities";
 import { emitBeChosenEvents } from "../../effects/be-chosen";
+import { discardCardsAsCost } from "../../effects/discard-cost";
 import { recordBanishedCharacterThisTurn } from "../../state/turn-metrics";
 import { getPlayerCoconutIds } from "../../state/coconut-source";
 import { getGrantedActivatedAbilities } from "../../rules/static-ability-utils";
@@ -1317,30 +1317,7 @@ export const activateAbility: LorcanaMoveDefinition<"activateAbility"> = {
       );
     }
 
-    if (discardCostCards.length > 0) {
-      const triggerBatchKey = discardCostCards.join("|");
-      for (const discardCardId of discardCostCards) {
-        const triggerCandidates = snapshotTriggeredCandidatesForCard(
-          ctx,
-          discardCardId as CardInstanceId,
-        );
-        ctx.framework.zones.moveCard(discardCardId, {
-          zone: "discard",
-          playerId: currentPlayer,
-        });
-        queueTriggeredEvent(ctx, {
-          event: "discard",
-          playerId: currentPlayer,
-          subjectCardId: discardCardId,
-          triggerSourceCardId: discardCardId,
-          eventSnapshot: {
-            triggerAmount: discardCostCards.length,
-            triggerBatchKey,
-          },
-          triggerCandidates,
-        });
-      }
-    }
+    discardCardsAsCost(ctx, currentPlayer, discardCostCards as CardInstanceId[]);
 
     for (const banishItemCardId of banishItemCostCards) {
       banishAsAbilityCost(ctx, {
