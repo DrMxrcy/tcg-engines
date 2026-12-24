@@ -1,0 +1,23 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/011/characters/193-john-smith-undaunted-protector.test.ts
+  s_e4c6f0cd410830::t_6b4cdbeba02f0d 8,322-371,373-378,380-389
+  s_e4c6f0cd410830::t_41b031077061b7 372,379
+  s_e4c6f0cd410830::t_964ca1b1d8992d 390
+submodules/lorcana/packages/lorcana/lorcana-engine/src/targeting/runtime/target-analysis.ts
+  s_e4c6f0cd410830::t_527356f2937ccf 237-242,244,248-258,260,263-266,277-295
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "416ea76a2eb407f86c10a7d1c27057b45296e7ca",
+  "prompts": {},
+  "sessions": {
+    "s_e4c6f0cd410830": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "38c89785-ec19-4d28-bb06-241dd59a7b1c",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
