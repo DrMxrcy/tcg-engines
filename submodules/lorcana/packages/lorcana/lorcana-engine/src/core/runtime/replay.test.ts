@@ -26,11 +26,7 @@ function createReplay(): { data: MatchReplayData; own: string[]; hidden: string[
     ...ids("inkwell", "player_two"),
   ];
   const state = engine.asServer().getState();
-  const log = (visibility: object, key: string) => ({
-    category: "action",
-    visibility,
-    defaultMessage: { key, values: {} },
-  });
+  const message = (type: string) => ({ type, values: {}, category: "action" });
   const data = new ReplayBuilder({
     matchID: "replay-test",
     rulesetHash: "test",
@@ -45,17 +41,16 @@ function createReplay(): { data: MatchReplayData; own: string[]; hidden: string[
       timestamp: 0,
       patches: [{ op: "add", path: ["ctx", "zones"], value: hidden }],
       logs: [
-        log({ mode: "PUBLIC" }, "public"),
-        log({ mode: "PRIVATE", visibleTo: ["player_one"] }, "mine"),
-        log({ mode: "PRIVATE", visibleTo: ["player_two"] }, "theirs"),
-        log(
-          {
-            mode: "PUBLIC_WITH_OVERRIDES",
-            overrides: { player_two: { key: "their-version", values: {} } },
-          },
-          "everyone",
-        ),
-      ],
+        {
+          moveType: "playCard",
+          playerId: "player_two",
+          timestamp: 0,
+          public: [message("public")],
+          privateByPlayerId: { player_one: [message("mine")], player_two: [message("theirs")] },
+        },
+        // A raw engine entry is not finished: "public" ones can still name a hidden card.
+        { visibility: { mode: "PUBLIC" }, defaultMessage: { key: "raw", values: { hidden } } },
+      ] as never,
     })
     .setFinalState(state as never)
     .build();
@@ -85,11 +80,12 @@ describe("replays for one player", () => {
       expect(own.filter((id) => text.includes(`"${id}"`))).toEqual(own);
       expect(text).not.toContain("their");
       expect(replay?.initialState.ctx.random).toMatchObject({ seed: "", draws: 0, state: null });
-      expect(
-        replay?.steps[0]?.logs.map(
-          (entry) => (entry as { defaultMessage: { key: string } }).defaultMessage.key,
-        ),
-      ).toEqual(["public", "mine", "everyone"]);
+      expect(replay?.steps[0]?.logs).toEqual([
+        expect.objectContaining({
+          public: [expect.objectContaining({ type: "public" })],
+          privateByPlayerId: { player_one: [expect.objectContaining({ type: "mine" })] },
+        }),
+      ]);
     }
   });
 
