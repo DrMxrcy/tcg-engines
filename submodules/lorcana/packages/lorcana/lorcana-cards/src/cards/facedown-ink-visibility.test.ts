@@ -25,6 +25,20 @@ type Viewer = Parameters<
   ReturnType<ReturnType<TestEngine["getServerEngine"]>["getRuntime"]>["getFilteredView"]
 >[0];
 
+const idle = createMockAction({
+  id: "facedown-ink-idle",
+  name: "Idle",
+  cost: 0,
+  abilities: [
+    { type: "action", text: "Gain 1 lore.", effect: { type: "gain-lore", amount: 1 } },
+  ] as never,
+});
+const IDLES = [idle, idle, idle, idle, idle];
+/** A revealed card stays visible for four more moves. */
+const closeReveals = (g: TestEngine) => {
+  for (const action of IDLES) expect(g.asPlayerOne().playCard(action)).toBeSuccessfulCommand();
+};
+
 const VIEWERS: Viewer[] = [
   { role: "player", playerID: PLAYER_ONE },
   { role: "player", playerID: PLAYER_TWO },
@@ -123,7 +137,11 @@ describe("cards nobody can look at", () => {
       }),
     );
     const g = LorcanaMultiplayerTestEngine.createWithFixture(
-      { hand: [oneJumpAhead, back!, top!, route!], inkwell: oneJumpAhead.cost, deck: [secret] },
+      {
+        hand: [oneJumpAhead, back!, top!, route!, ...IDLES],
+        inkwell: oneJumpAhead.cost,
+        deck: [secret],
+      },
       { deck: 1 },
     );
     const [secretId] = g.getCardInstanceIdsInZone("deck", PLAYER_ONE);
@@ -137,7 +155,46 @@ describe("cards nobody can look at", () => {
     expect(g.asPlayerOne().playCard(route!)).toBeSuccessfulCommand();
     expect(g.getCardInstanceIdsInZone("inkwell", PLAYER_ONE)).toEqual([secretId!]);
     expect(ownInk()).toContain(secretId!);
+    // Also once the reveal is over (plan 349).
+    closeReveals(g);
+    expect(ownInk()).toContain(secretId!);
   });
+
+  // Plan 349
+  for (const visibility of ["owner", "all"]) {
+    it(`ink shown by a card stays known to its owner only (shown to ${visibility})`, () => {
+      const look = createMockAction({
+        id: "facedown-ink-look",
+        name: "Look",
+        cost: 0,
+        abilities: [
+          {
+            type: "action",
+            text: "Look at the cards in your inkwell.",
+            effect: {
+              type: "reveal-inkwell",
+              target: "CONTROLLER",
+              ...(visibility === "all" ? { visibility } : {}),
+            },
+          },
+        ] as never,
+      });
+      const g = LorcanaMultiplayerTestEngine.createWithFixture(
+        { hand: [oneJumpAhead, look, ...IDLES], inkwell: oneJumpAhead.cost, deck: [secret] },
+        { deck: 1 },
+      );
+      const [secretId] = g.getCardInstanceIdsInZone("deck", PLAYER_ONE);
+      const seenBy = () =>
+        VIEWERS.map((viewer) =>
+          boardFor(g, viewer).players[PLAYER_ONE]!.inkwell.includes(secretId!),
+        );
+      expect(g.asPlayerOne().playCard(oneJumpAhead)).toBeSuccessfulCommand();
+      expect(seenBy()).toEqual([false, false, false]);
+      expect(g.asPlayerOne().playCard(look)).toBeSuccessfulCommand();
+      closeReveals(g);
+      expect(seenBy()).toEqual([true, false, false]);
+    });
+  }
 
   it("a lasting effect does not name its source once that is back in a hidden zone", () => {
     const shuffleItem = createMockAction({

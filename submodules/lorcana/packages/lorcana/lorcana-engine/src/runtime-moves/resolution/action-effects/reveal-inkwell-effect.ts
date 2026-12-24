@@ -55,6 +55,10 @@ export function resolveRevealInkwellEffect(
       isPublicReveal ? "all" : [playerId],
       revealWindowExpiry(ctx),
     );
+    // Its owner has seen this ink now.
+    for (const cardId of inkwellCards) {
+      ctx.cards.patchMeta(cardId, { unseenInk: undefined });
+    }
     markLastEffectPerformed(resolutionInput.eventSnapshot, true);
 
     // Expose the revealed inkwell cards to downstream steps (e.g. a follow-up
