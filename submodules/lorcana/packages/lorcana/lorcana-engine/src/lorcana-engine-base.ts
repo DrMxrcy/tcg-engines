@@ -1239,6 +1239,11 @@ export abstract class LorcanaEngineBase {
     return undefined;
   }
 
+  /** Automatic triggers belong to the move before them: one undo takes back both. */
+  protected extendUndoStep<T>(run: () => T): T {
+    return run();
+  }
+
   private autoResolveDeterministicBagEffects(
     playerId: string,
     initialResult: CommandResult,
@@ -1402,9 +1407,11 @@ export abstract class LorcanaEngineBase {
     const maybeAutoDrain = (result: CommandResult): CommandResult =>
       !result.success || skipAutoBagDrain
         ? result
-        : this.autoResolveDeterministicBagEffects(playerId, result, {
-            autoBagDrainResolverScope: options.autoBagDrainResolverScope,
-          });
+        : this.extendUndoStep(() =>
+            this.autoResolveDeterministicBagEffects(playerId, result, {
+              autoBagDrainResolverScope: options.autoBagDrainResolverScope,
+            }),
+          );
 
     const summarizePostMoveState = (): {
       bag: Array<{ id: string; type: string; chooserId: string; sourceId?: string }>;
