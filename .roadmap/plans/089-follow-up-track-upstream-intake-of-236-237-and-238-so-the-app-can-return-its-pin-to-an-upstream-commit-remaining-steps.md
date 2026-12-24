@@ -20,10 +20,11 @@ follow_up_of: 15
 - **Fails if:** a step is ticked before its verification actually ran.
 
 ## 🚶 Step-by-Step Checklist
-- [~] Step 1: After each new upstream public sync, re-check the fixes in its files -> target: ruling on this item (waiting until 2026-12-10: next upstream public sync (W44 or a merge of #233/#234): re-check its submodules/lorcana files for the #235-#238 fixes)
+- [~] Step 1: After each new upstream public sync, re-check the fixes in its files -> target: ruling on this item (waiting until 2027-01-07: next upstream public sync (W44 or later, or a merge of #233/#234): re-check its submodules/lorcana files for the #235-#238 fixes)
 - [ ] Step 2: When every fix is upstream, hand the app owner the pin-back recommendation -> target: ruling on this item
 
 ## ⚖️ Rulings
 
 - **Ruling (2026-12-12, claude):** 2026-12-12 recheck (gh api, read-only): upstream main still 6de59de1c (W41 #232); W42 #233 and W43 #234 still open; #235, #238, #240, #241 open; PRs #236, #237 open and unmerged; no upstream activity since 2026-12-04. No new public sync, nothing to rebase. Split from CHORE-15 so v0.1.0 and v0.1.1 could be released.
 - **Ruling (2026-12-20, engine):** 2026-12-20: checked upstream main via ls-remote: still 6de59de1 (Public sync 2026-W41). No new public sync, so nothing to re-check; step 1 stays waiting.
+- **Ruling (2026-12-24, agent):** 2026-12-24 recheck (ls-remote and gh, read-only): upstream main is still 6de59de1 (Public sync 2026-W41). #236 and #237 are open and unmerged; #235, #238, #240 and #241 are open. The open sync PRs carry none of our fixes: W42 (#233) changes no file under submodules/lorcana, W43 (#234) changes one line there (the bun version in ci.yml). Nothing to re-check, so step 1 stays waiting. New check date in two weeks.
