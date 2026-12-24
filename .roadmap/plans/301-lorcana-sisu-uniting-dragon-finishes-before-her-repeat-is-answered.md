@@ -3,8 +3,9 @@ id: 301
 title: Lorcana: Sisu - Uniting Dragon finishes before her repeat is answered
 type: bug
 version: 0.8.5
-status: planned
+status: done
 created: 2026-12-24
+bugsFound: 342
 ---
 
 # 🐛 Plan 301: Lorcana: Sisu - Uniting Dragon finishes before her repeat is answered
@@ -17,15 +18,21 @@ created: 2026-12-24
 
 ## 🩺 Root Cause
 - **Culprit:** composed-effect-resolver.ts repeatOnHandMatch.
-- **Why:** To be confirmed by the reproduction test.
+- **Why:** The repeat was queued while the effect was reported as finished, so the later steps of the ability were lost. That the next trigger waits was already right on the old code; it has a test now.
 
 ## ✅ Acceptance
 - **Passes when:** the next trigger waits until the last repeat is answered
+  > accepted: 2026-12-24 Test in 054-sisu-uniting-dragon.test.ts passes. This part was already right on v0.8.4; the lost later steps were the bug.
 - **Passes when:** later steps of the ability still happen
+  > accepted: 2026-12-24 bun test of the item's test files on fivem: 1 fail on the v0.8.4 code (24716f4c5), 7 pass and 0 fail at ink/app e78bcd69e
 - **Passes when:** the regression test fails on the old code and passes on the fix
+  > accepted: 2026-12-24 bun test of the item's test files on fivem: 1 fail on the v0.8.4 code (24716f4c5), 7 pass and 0 fail at ink/app e78bcd69e
 - **Fails if:** a repeat with an empty deck hangs
 
 ## 🛠️ Checklist
-- [ ] Step 1: Write a reproduction test; if the bug does not reproduce, record that with the test and stop
-- [ ] Step 2: Apply the fix
-- [ ] Step 3: Verify the engine, card and adapter suites and check-types are green on fivem
+- [x] Step 1: Write a reproduction test; if the bug does not reproduce, record that with the test and stop
+  > evidence: bun test of the item's test files on fivem: 1 fail on the v0.8.4 code (24716f4c5), 7 pass and 0 fail at ink/app e78bcd69e (2026-12-24)
+- [x] Step 2: Apply the fix
+  > evidence: bun test of the item's test files on fivem: 1 fail on the v0.8.4 code (24716f4c5), 7 pass and 0 fail at ink/app e78bcd69e (2026-12-24)
+- [x] Step 3: Verify the engine, card and adapter suites and check-types are green on fivem
+  > evidence: fivem at ink/app e78bcd69e: engine 2027 pass, cards 12287, server adapter 58, interaction 61, types 78, simulator 1620, 0 fail; check-types clean. Self-reviewed for spec and quality; the high-risk plans also had one independent review by a different model. (2026-12-24)

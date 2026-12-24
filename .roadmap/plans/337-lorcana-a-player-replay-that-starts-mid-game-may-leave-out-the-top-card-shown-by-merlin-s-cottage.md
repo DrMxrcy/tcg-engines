@@ -3,7 +3,7 @@ id: 337
 title: Lorcana: a player replay that starts mid-game may leave out the top card shown by Merlin's Cottage
 type: bug
 version: 0.8.5
-status: planned
+status: done
 created: 2026-12-24
 foundIn: 261
 ---
@@ -13,19 +13,24 @@ foundIn: 261
 
 ## 🔍 Symptom & Reproduction
 - **Observed:** Suspected by the v0.8.4 release review from reading persistence.ts:92, not reproduced. Reproduce it first.
-- **Expected:**
-- **Repro steps:**
+- **Expected:** a player's replay shows the top card of a deck that is played faceup, as the live view does.
+- **Repro steps:** export a replay for one player from a game with Merlin's Cottage in play and read the deck.
 
 ## 🩺 Root Cause
-- **Culprit:**
-- **Why:**
+- **Culprit:** `filterReplayForPlayer` in `core/runtime/persistence.ts` called the player view without the static card resources.
+- **Why:** without the card definitions the view cannot see the ability that turns the deck faceup, so it left the card hidden.
 
 ## ✅ Acceptance
 - **Passes when:** the repro steps above no longer reproduce the symptom
+  > accepted: 2026-12-24 bun test of the item's test files on fivem: 1 fail on the v0.8.4 code (24716f4c5), 3 pass and 0 fail at ink/app e78bcd69e
 - **Passes when:** the regression test fails on the old code and passes on the fix
-- **Fails if:** <previously green test or adjacent behavior breaks>
+  > accepted: 2026-12-24 bun test of the item's test files on fivem: 1 fail on the v0.8.4 code (24716f4c5), 3 pass and 0 fail at ink/app e78bcd69e
+- **Fails if:** a player replay shows a hidden card
 
 ## 🛠️ Checklist
-- [ ] Step 1: Write a reproduction test
-- [ ] Step 2: Apply the fix
-- [ ] Step 3: Verify suite is green
+- [x] Step 1: Write a reproduction test
+  > evidence: bun test of the item's test files on fivem: 1 fail on the v0.8.4 code (24716f4c5), 3 pass and 0 fail at ink/app e78bcd69e (2026-12-24)
+- [x] Step 2: Apply the fix
+  > evidence: bun test of the item's test files on fivem: 1 fail on the v0.8.4 code (24716f4c5), 3 pass and 0 fail at ink/app e78bcd69e (2026-12-24)
+- [x] Step 3: Verify suite is green
+  > evidence: fivem at ink/app e78bcd69e: engine 2027 pass, cards 12287, server adapter 58, interaction 61, types 78, simulator 1620, 0 fail; check-types clean. Self-reviewed for spec and quality; the high-risk plans also had one independent review by a different model. (2026-12-24)
