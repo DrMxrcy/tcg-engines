@@ -51,6 +51,24 @@ describe("RC - Remote-Controlled Car", () => {
       expect(testEngine.asPlayerOne().isExerted(rcRemotecontrolledCar)).toBe(true);
     });
 
+    it("quest with all: one ready ink pays for one RC only", () => {
+      const secondRc = { ...rcRemotecontrolledCar, id: "rc-second-copy" };
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+        inkwell: 1,
+        play: [
+          { card: rcRemotecontrolledCar, isDrying: false },
+          { card: secondRc, isDrying: false },
+        ],
+      });
+      const player = testEngine.asPlayerOne();
+
+      expect(player.questWithAll()).toBeSuccessfulCommand();
+      expect(testEngine.getLore("player_one")).toBe(rcRemotecontrolledCar.lore);
+      expect(player.isExerted(rcRemotecontrolledCar)).toBe(true);
+      expect(player.isExerted(secondRc)).toBe(false);
+      expect(player.questWithAll().success).toBe(false);
+    });
+
     it("can challenge when the controller has 1 ready ink", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
         {
