@@ -76,6 +76,7 @@ export function getPlayersRemainingAfter(G: PlayersInGameState, playerId: Player
 export function removePlayerFromGame(ctx: PlayerRemovalContext, playerId: PlayerId): void {
   const G = ctx.G;
   G.removedPlayers = [...(G.removedPlayers ?? []), playerId];
+  ctx.framework.undo.markBarrier("player-left");
 
   for (const zone of REMOVED_PLAYER_ZONES) {
     const cards = [...ctx.framework.zones.getCards({ zone, playerId })];

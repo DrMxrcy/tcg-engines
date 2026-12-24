@@ -222,6 +222,7 @@ describe("CR 9.2.3: a player who leaves a multiplayer game", () => {
     expect(g.asPlayerTwo().concede(PLAYER_TWO)).toBeSuccessfulCommand();
     expect(removedPlayers(g)).toEqual([PLAYER_TWO]);
     expect([...shown].sort()).toEqual([...known].sort());
+    expect(g.asServer().canUndo(PLAYER_TWO)).toBe(false);
 
     for (const viewer of [
       { role: "player", playerID: PLAYER_ONE },

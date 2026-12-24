@@ -207,7 +207,8 @@ export type UndoBarrierReason =
   | "look-hidden-zone"
   | "search-hidden-zone"
   | "random"
-  | "leave-hidden-zone";
+  | "leave-hidden-zone"
+  | "player-left";
 
 export interface UndoAPI {
   markBarrier: (reason: UndoBarrierReason) => void;
