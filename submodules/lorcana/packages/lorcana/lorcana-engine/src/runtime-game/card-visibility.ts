@@ -53,6 +53,10 @@ function isDeckZoneKey(zoneKey: string | undefined): boolean {
   return zoneKey === "deck" || zoneKey?.startsWith("deck:") === true;
 }
 
+function isInkwellZoneKey(zoneKey: string | undefined): boolean {
+  return zoneKey === "inkwell" || zoneKey?.startsWith("inkwell:") === true;
+}
+
 /** Where action cards being played, and cards under another card, are kept. */
 export function isLimboZoneKey(zoneKey: string | undefined): boolean {
   return zoneKey === "limbo" || zoneKey?.startsWith("limbo:") === true;
@@ -85,6 +89,10 @@ export function isCardVisibleToRole(
 
   if (isPublicProjectionZone(indexEntry.zoneKey)) {
     return true;
+  }
+
+  if (isInkwellZoneKey(indexEntry.zoneKey)) {
+    return isCardVisibleViaReveal(state, cardId, roleCtx);
   }
 
   // Nobody can look at a deck, not even its owner (CR 7.2.2): only a reveal shows its cards.
