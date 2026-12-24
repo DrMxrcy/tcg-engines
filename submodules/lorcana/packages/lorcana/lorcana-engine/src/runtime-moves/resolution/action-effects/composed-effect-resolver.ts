@@ -2529,6 +2529,13 @@ const actionEffectResolvers: Record<SupportedActionEffectType, ActionEffectResol
       // (e.g. Queen's Castle — one optional draw per character here).
       nestedResolutionInput.resolveOptional = undefined;
       nestedResolutionInput.choiceIndex = undefined;
+      // "For each of your Maleficents, return a chosen card": every repeat chooses its own.
+      if (hasChosenTarget(effect.effect)) {
+        nestedResolutionInput.targets = undefined;
+        nestedResolutionInput.currentTargets = undefined;
+        nestedResolutionInput.slottedTargets = undefined;
+        nestedResolutionInput.targetSelectionResolved = undefined;
+      }
       resolutionInput.resolveOptional = undefined;
       resolutionInput.choiceIndex = undefined;
     }
@@ -3960,6 +3967,11 @@ function isChoiceLikeEffect(effect: unknown): effect is ChoiceLikeEffect {
 
 function isOrLikeEffect(effect: unknown): effect is OrLikeEffect {
   return isTypedEffect(effect, "or");
+}
+
+function hasChosenTarget(effect: unknown): boolean {
+  const target = (effect as { target?: unknown } | undefined)?.target;
+  return (target as { selector?: unknown } | undefined)?.selector === "chosen";
 }
 
 function isForEachLikeEffect(effect: unknown): effect is ForEachLikeEffect {

@@ -92,15 +92,7 @@ describe("Maleficent - Formidable Queen", () => {
       expect(testEngine.asPlayerTwo().getCardZone(simbaProtectiveCub)).toBe("hand");
     });
 
-    // TODO: Engine gap - for-each with sequential target selections
-    // The engine currently doesn't support batching multiple targets for for-each effects
-    // that require user input per iteration. The inner effect has count: 1, and the
-    // engine returns "Too many targets selected" when passing 3 targets at once.
-    // Resolution options:
-    // 1. Engine could support batching all targets for for-each effects
-    // 2. Engine could create multiple bag items (one per iteration)
-    // 3. Engine could track iteration state when effect suspends
-    it.skip("returns up to 3 cards when 3 Maleficents are in play (this one + 2 others)", () => {
+    it("asks once per Maleficent: three of them return three cards", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
         {
           hand: [maleficentFormidableQueen],
@@ -108,23 +100,50 @@ describe("Maleficent - Formidable Queen", () => {
           inkwell: maleficentFormidableQueen.cost,
         },
         {
-          play: [simbaProtectiveCub, dinglehopper, rapunzelsTowerSecludedPrison], // 3 valid targets
+          play: [
+            simbaProtectiveCub,
+            dinglehopper,
+            rapunzelsTowerSecludedPrison,
+            nonMaleficentCharacter,
+          ],
         },
       );
 
       expect(testEngine.asPlayerOne().playCard(maleficentFormidableQueen)).toBeSuccessfulCommand();
+      for (const card of [simbaProtectiveCub, dinglehopper, rapunzelsTowerSecludedPrison]) {
+        expect(testEngine.asPlayerTwo().getCardZone(card)).toBe("play");
+        expect(
+          testEngine
+            .asPlayerOne()
+            .resolvePendingByCard(maleficentFormidableQueen, { targets: [card] }),
+        ).toBeSuccessfulCommand();
+        expect(testEngine.asPlayerTwo().getCardZone(card)).toBe("hand");
+      }
 
-      // The for-each effect requires choosing one target per Maleficent in play (3 total)
-      // All targets should be provided in a single bag resolution
+      expect(testEngine.asPlayerTwo().getCardZone(nonMaleficentCharacter)).toBe("play");
+      expect(testEngine.asPlayerOne().getBagCount()).toBe(0);
+      expect(testEngine.asPlayerOne().getPendingEffects()).toHaveLength(0);
+    });
+
+    it("stops when no card is left to return", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          hand: [maleficentFormidableQueen],
+          play: [maleficentVexedPartygoer, maleficentVengefulSorceress],
+          inkwell: maleficentFormidableQueen.cost,
+        },
+        { play: [simbaProtectiveCub] },
+      );
+
+      expect(testEngine.asPlayerOne().playCard(maleficentFormidableQueen)).toBeSuccessfulCommand();
       expect(
-        testEngine.asPlayerOne().resolvePendingByCard(maleficentFormidableQueen, {
-          targets: [simbaProtectiveCub, dinglehopper, rapunzelsTowerSecludedPrison],
-        }),
+        testEngine
+          .asPlayerOne()
+          .resolvePendingByCard(maleficentFormidableQueen, { targets: [simbaProtectiveCub] }),
       ).toBeSuccessfulCommand();
-
       expect(testEngine.asPlayerTwo().getCardZone(simbaProtectiveCub)).toBe("hand");
-      expect(testEngine.asPlayerTwo().getCardZone(dinglehopper)).toBe("hand");
-      expect(testEngine.asPlayerTwo().getCardZone(rapunzelsTowerSecludedPrison)).toBe("hand");
+      expect(testEngine.asPlayerOne().getBagCount()).toBe(0);
+      expect(testEngine.asPlayerOne().getPendingEffects()).toHaveLength(0);
     });
 
     it("can target character, item, or location with cost 3 or less", () => {
