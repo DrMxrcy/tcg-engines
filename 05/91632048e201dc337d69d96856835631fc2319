@@ -1,0 +1,32 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/rules/derived-state.ts
+  s_4f5aa90852799f::t_042354f3244d2c 916,918-920
+  s_4f5aa90852799f::t_618b2a87d59d09 852
+  s_4f5aa90852799f::t_ce97353082187f 1117
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/014/items/066-merlins-wand.test.ts
+  s_4f5aa90852799f::t_0f3440a7535a97 55-91
+  s_4f5aa90852799f::t_5ca13059785188 6
+submodules/lorcana/packages/lorcana/lorcana-engine/src/types/runtime-state.ts
+  s_4f5aa90852799f::t_e145ec9f675808 166-167
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/cost-reduction-effect.ts
+  s_4f5aa90852799f::t_0b941d941ce5c3 1-3
+  s_4f5aa90852799f::t_5c7f96c3dc1121 124-127
+  s_4f5aa90852799f::t_335dba5f145dfd 77-82,85-100
+  s_4f5aa90852799f::t_61216217faf7c9 155-156
+  s_4f5aa90852799f::t_82cd51b092169f 128
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0591632048e201dc337d69d96856835631fc2319",
+  "prompts": {},
+  "sessions": {
+    "s_4f5aa90852799f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "24834716-0d0c-400a-b31d-08311792286f",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
