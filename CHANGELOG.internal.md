@@ -29,30 +29,30 @@ _Full work log — every item, including internal/dev work. The curated public c
 
 ### 🐛 Fixed
 - Lorcana: a hidden inkwell card carries its name and stats after a judge projection
-- Lorcana: a move stays undoable after its automatic trigger draws a card (client connection path)
-- Lorcana: declining a later target prompt cancels a mandatory effect or drops the steps after it
+- A move can no longer be undone after it has drawn you a card.
+- Saying no to a later part of an ability no longer cancels the parts that must happen.
 - Lorcana: malformed move input makes a validator throw instead of refusing the move
 - Lorcana: "remove up to N damage" accepts a fractional amount
 - Lorcana: the server move path accepts prevStateID and ignores it
-- Lorcana: cards discarded to pay for Shift fire no discard triggers
-- Lorcana: the priority clock charges the same overtime again on every command
-- Lorcana: an expired window or a forfeit can end a game with no winner or with a player who already left
+- Cards you discard to pay for Shift now count as discarded for other abilities.
+- Overtime on the clock is counted once.
+- A game that ends on time always names a winner who is still playing.
 - Lorcana multiplayer: number-like player IDs change the turn order
 - Lorcana: the bot's repeated-state counter survives undo and could make it concede
 - Lorcana: the deck validator accepts unknown cards and negative quantities
 - Lorcana: deck-list text parsing has no quantity limit and a slow pattern
 - Lorcana server adapter: restoring a snapshot without cardsMaps creates new random card IDs
-- Lorcana: Sir Pellinore gives Support to himself and Elisa Maza may count herself
-- Lorcana: "can't ready at the start of their next turn" ends too early on your own character (King of Hearts and three more)
-- Lorcana: the printings of Winnie the Pooh - Hunny Wizard have different traits
+- Sir Pellinore no longer gives Support to himself.
+- "Can't ready at the start of their next turn" now lasts through that turn on your own characters too.
+- Every printing of Winnie the Pooh - Hunny Wizard now counts as a Hunny character.
 - Lorcana: the live server keeps every past state in stateHistory, which nothing reads
 - Lorcana: bot planning rebuilds deck profiles on the fast path and lists every combination before cutting
-- Lorcana: Sing Together is offered while its player can't play actions
+- Sing Together is no longer offered when you can't play actions.
 - Lorcana: a filtered player view still carries the match seed and draw count
 - Lorcana: 8 tests that have failed since the upstream baseline: a stale 2-seat check and 7 legacy-card-map tests that need a repo we do not have
-- Lorcana: cards leaving the discard by other effects do not trigger "a card leaves your discard" (Magic Broom, The Black Cauldron with Kristoff - Icy Explorer)
+- More ways of taking a card out of your discard now trigger the abilities that watch for it.
 - Lorcana: the printed replacement index is cached by state ID and match ID, so another engine with the same match ID can serve a stale one
-- Lorcana: Merlin's Wand gives no discount to one name of a revealed two-name card
+- Merlin's Wand now gives its discount for either name of a character with two names.
 
 ### ⚡ Improved
 - Lorcana: review the engine parts the 2026-12-22 adversarial review did not cover

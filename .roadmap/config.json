@@ -2027,7 +2027,8 @@
       "type": "bug",
       "version": "0.8.3",
       "file": "plans/229-lorcana-a-hidden-inkwell-card-carries-its-name-and-stats-after-a-judge-projection.md",
-      "order": 0
+      "order": 0,
+      "audience": "internal"
     },
     {
       "id": 230,
@@ -2036,7 +2037,9 @@
       "type": "bug",
       "version": "0.8.3",
       "file": "plans/230-lorcana-a-move-stays-undoable-after-its-automatic-trigger-draws-a-card-client-connection-path.md",
-      "order": 1
+      "order": 1,
+      "audience": "public",
+      "note": "A move can no longer be undone after it has drawn you a card."
     },
     {
       "id": 231,
@@ -2045,7 +2048,9 @@
       "type": "bug",
       "version": "0.8.3",
       "file": "plans/231-lorcana-declining-a-later-target-prompt-cancels-a-mandatory-effect-or-drops-the-steps-after-it.md",
-      "order": 2
+      "order": 2,
+      "audience": "public",
+      "note": "Saying no to a later part of an ability no longer cancels the parts that must happen."
     },
     {
       "id": 232,
@@ -2054,7 +2059,8 @@
       "type": "bug",
       "version": "0.8.3",
       "file": "plans/232-lorcana-malformed-move-input-makes-a-validator-throw-instead-of-refusing-the-move.md",
-      "order": 3
+      "order": 3,
+      "audience": "internal"
     },
     {
       "id": 233,
@@ -2063,7 +2069,8 @@
       "type": "bug",
       "version": "0.8.3",
       "file": "plans/233-lorcana-remove-up-to-n-damage-accepts-a-fractional-amount.md",
-      "order": 4
+      "order": 4,
+      "audience": "internal"
     },
     {
       "id": 234,
@@ -2072,7 +2079,8 @@
       "type": "bug",
       "version": "0.8.3",
       "file": "plans/234-lorcana-the-server-move-path-accepts-prevstateid-and-ignores-it.md",
-      "order": 12
+      "order": 12,
+      "audience": "internal"
     },
     {
       "id": 235,
@@ -2081,7 +2089,9 @@
       "type": "bug",
       "version": "0.8.3",
       "file": "plans/235-lorcana-cards-discarded-to-pay-for-shift-fire-no-discard-triggers.md",
-      "order": 5
+      "order": 5,
+      "audience": "public",
+      "note": "Cards you discard to pay for Shift now count as discarded for other abilities."
     },
     {
       "id": 236,
@@ -2090,7 +2100,9 @@
       "type": "bug",
       "version": "0.8.3",
       "file": "plans/236-lorcana-the-priority-clock-charges-the-same-overtime-again-on-every-command.md",
-      "order": 6
+      "order": 6,
+      "audience": "public",
+      "note": "Overtime on the clock is counted once."
     },
     {
       "id": 237,
@@ -2099,7 +2111,9 @@
       "type": "bug",
       "version": "0.8.3",
       "file": "plans/237-lorcana-an-expired-window-or-a-forfeit-can-end-a-game-with-no-winner-or-with-a-player-who-already-left.md",
-      "order": 13
+      "order": 13,
+      "audience": "public",
+      "note": "A game that ends on time always names a winner who is still playing."
     },
     {
       "id": 238,
@@ -2108,7 +2122,8 @@
       "type": "bug",
       "version": "0.8.3",
       "file": "plans/238-lorcana-multiplayer-number-like-player-ids-change-the-turn-order.md",
-      "order": 7
+      "order": 7,
+      "audience": "internal"
     },
     {
       "id": 239,
@@ -2117,7 +2132,8 @@
       "type": "bug",
       "version": "0.8.3",
       "file": "plans/239-lorcana-the-bot-s-repeated-state-counter-survives-undo-and-could-make-it-concede.md",
-      "order": 8
+      "order": 8,
+      "audience": "internal"
     },
     {
       "id": 240,
@@ -2126,7 +2142,8 @@
       "type": "bug",
       "version": "0.8.3",
       "file": "plans/240-lorcana-the-deck-validator-accepts-unknown-cards-and-negative-quantities.md",
-      "order": 9
+      "order": 9,
+      "audience": "internal"
     },
     {
       "id": 241,
@@ -2135,7 +2152,8 @@
       "type": "bug",
       "version": "0.8.3",
       "file": "plans/241-lorcana-deck-list-text-parsing-has-no-quantity-limit-and-a-slow-pattern.md",
-      "order": 10
+      "order": 10,
+      "audience": "internal"
     },
     {
       "id": 242,
@@ -2144,7 +2162,8 @@
       "type": "bug",
       "version": "0.8.3",
       "file": "plans/242-lorcana-server-adapter-restoring-a-snapshot-without-cardsmaps-creates-new-random-card-ids.md",
-      "order": 11
+      "order": 11,
+      "audience": "internal"
     },
     {
       "id": 243,
@@ -2153,7 +2172,9 @@
       "type": "bug",
       "version": "0.8.3",
       "file": "plans/243-lorcana-sir-pellinore-gives-support-to-himself-and-elisa-maza-may-count-herself.md",
-      "order": 14
+      "order": 14,
+      "audience": "public",
+      "note": "Sir Pellinore no longer gives Support to himself."
     },
     {
       "id": 244,
@@ -2162,7 +2183,9 @@
       "type": "bug",
       "version": "0.8.3",
       "file": "plans/244-lorcana-can-t-ready-at-the-start-of-their-next-turn-ends-too-early-on-your-own-character-king-of-hearts-and-three-more.md",
-      "order": 15
+      "order": 15,
+      "audience": "public",
+      "note": "\"Can't ready at the start of their next turn\" now lasts through that turn on your own characters too."
     },
     {
       "id": 245,
@@ -2171,7 +2194,9 @@
       "type": "bug",
       "version": "0.8.3",
       "file": "plans/245-lorcana-the-printings-of-winnie-the-pooh-hunny-wizard-have-different-traits.md",
-      "order": 16
+      "order": 16,
+      "audience": "public",
+      "note": "Every printing of Winnie the Pooh - Hunny Wizard now counts as a Hunny character."
     },
     {
       "id": 246,
@@ -2180,7 +2205,8 @@
       "type": "bug",
       "version": "0.8.3",
       "file": "plans/246-lorcana-the-live-server-keeps-every-past-state-in-statehistory-which-nothing-reads.md",
-      "order": 17
+      "order": 17,
+      "audience": "internal"
     },
     {
       "id": 247,
@@ -2189,7 +2215,8 @@
       "type": "bug",
       "version": "0.8.3",
       "file": "plans/247-lorcana-bot-planning-rebuilds-deck-profiles-on-the-fast-path-and-lists-every-combination-before-cutting.md",
-      "order": 18
+      "order": 18,
+      "audience": "internal"
     },
     {
       "id": 248,
@@ -2198,7 +2225,9 @@
       "type": "bug",
       "version": "0.8.3",
       "file": "plans/248-lorcana-sing-together-is-offered-while-its-player-can-t-play-actions.md",
-      "order": 19
+      "order": 19,
+      "audience": "public",
+      "note": "Sing Together is no longer offered when you can't play actions."
     },
     {
       "id": 249,
@@ -2207,7 +2236,8 @@
       "type": "chore",
       "version": "0.8.3",
       "file": "plans/249-lorcana-review-the-engine-parts-the-2026-12-22-adversarial-review-did-not-cover.md",
-      "order": 20
+      "order": 20,
+      "audience": "internal"
     },
     {
       "id": 251,
@@ -2223,7 +2253,8 @@
       "title": "Coconut: add the missing cases to six thin card tests",
       "type": "chore",
       "version": "0.8.3",
-      "file": "plans/252-coconut-add-the-missing-cases-to-six-thin-card-tests.md"
+      "file": "plans/252-coconut-add-the-missing-cases-to-six-thin-card-tests.md",
+      "audience": "internal"
     },
     {
       "id": 253,
@@ -2231,7 +2262,8 @@
       "title": "Lorcana: a filtered player view still carries the match seed and draw count",
       "type": "bug",
       "version": "0.8.3",
-      "file": "plans/253-lorcana-a-filtered-player-view-still-carries-the-match-seed-and-draw-count.md"
+      "file": "plans/253-lorcana-a-filtered-player-view-still-carries-the-match-seed-and-draw-count.md",
+      "audience": "internal"
     },
     {
       "id": 254,
@@ -2239,7 +2271,8 @@
       "title": "Lorcana: 8 tests that have failed since the upstream baseline: a stale 2-seat check and 7 legacy-card-map tests that need a repo we do not have",
       "type": "bug",
       "version": "0.8.3",
-      "file": "plans/254-lorcana-8-tests-that-have-failed-since-the-upstream-baseline-a-stale-2-seat-check-and-7-legacy-card-map-tests-that-need.md"
+      "file": "plans/254-lorcana-8-tests-that-have-failed-since-the-upstream-baseline-a-stale-2-seat-check-and-7-legacy-card-map-tests-that-need.md",
+      "audience": "internal"
     },
     {
       "id": 255,
@@ -2247,7 +2280,9 @@
       "title": "Lorcana: cards leaving the discard by other effects do not trigger \"a card leaves your discard\" (Magic Broom, The Black Cauldron with Kristoff - Icy Explorer)",
       "type": "bug",
       "version": "0.8.3",
-      "file": "plans/255-lorcana-cards-leaving-the-discard-by-other-effects-do-not-trigger-a-card-leaves-your-discard-magic-broom-the-black.md"
+      "file": "plans/255-lorcana-cards-leaving-the-discard-by-other-effects-do-not-trigger-a-card-leaves-your-discard-magic-broom-the-black.md",
+      "audience": "public",
+      "note": "More ways of taking a card out of your discard now trigger the abilities that watch for it."
     },
     {
       "id": 256,
@@ -2255,7 +2290,8 @@
       "title": "Lorcana: the printed replacement index is cached by state ID and match ID, so another engine with the same match ID can serve a stale one",
       "type": "bug",
       "version": "0.8.3",
-      "file": "plans/256-lorcana-the-printed-replacement-index-is-cached-by-state-id-and-match-id-so-another-engine-with-the-same-match-id-can.md"
+      "file": "plans/256-lorcana-the-printed-replacement-index-is-cached-by-state-id-and-match-id-so-another-engine-with-the-same-match-id-can.md",
+      "audience": "internal"
     },
     {
       "id": 257,
@@ -2263,7 +2299,9 @@
       "title": "Lorcana: Merlin's Wand gives no discount to one name of a revealed two-name card",
       "type": "bug",
       "version": "0.8.3",
-      "file": "plans/257-lorcana-merlin-s-wand-gives-no-discount-to-one-name-of-a-revealed-two-name-card.md"
+      "file": "plans/257-lorcana-merlin-s-wand-gives-no-discount-to-one-name-of-a-revealed-two-name-card.md",
+      "audience": "public",
+      "note": "Merlin's Wand now gives its discount for either name of a character with two names."
     },
     {
       "id": 258,
@@ -2377,6 +2415,7 @@
     "0.7.0": "Smoother turns and a smarter computer opponent.\n\n- Cards that let you play another card for free now only accept cards you can really play, so an ability is never wasted on the wrong pick.\n- Flynn Rider, Tiana and Source of the Vine ask the right player straight away, without an extra click.\n- The computer opponent holds on to its Shift cards when it is ready to use them.\n\nThanks for playing!",
     "0.8.0": "Fairer card plays and steadier games for three and four players.\n\n- When a player leaves a three or four player game, cards that were waiting for their answer no longer hold up everyone else.\n- Prince John, Lady Tremaine, Woody and Buzz only accept cards they can really play, so you never lose an ability to the wrong pick.\n- \"Takes no damage from the challenge\" now lasts for that one challenge only.\n- Retro Evolution Device needs a character to banish before you can use it.\n- The computer opponent saves its free-play cards until it has something to play with them.\n\nThanks for playing!",
     "0.8.1": "A small fix for three and four player games: if a player agrees to discard a card for Flynn Rider and leaves before doing it, Flynn's player now gains the 2 lore.\n\nThanks for playing!",
-    "0.8.2": "A fairness and accuracy update for Lorcana games:\n\n- Once a hidden card has been shown, that move can't be undone.\n- Cards that care about names now recognize characters with two names, such as Woody & Buzz Lightyear.\n- When an opponent stops you from playing a type of card, \"play for free\" abilities respect that and only offer cards you can play.\n- Costs that ask for several cards now need different cards, and a card can't pay for itself.\n- Isabela Madrigal - Golden Child gives the right amount of lore, and putting a card from your discard into your inkwell now counts as it leaving your discard.\n\nThanks for playing!"
+    "0.8.2": "A fairness and accuracy update for Lorcana games:\n\n- Once a hidden card has been shown, that move can't be undone.\n- Cards that care about names now recognize characters with two names, such as Woody & Buzz Lightyear.\n- When an opponent stops you from playing a type of card, \"play for free\" abilities respect that and only offer cards you can play.\n- Costs that ask for several cards now need different cards, and a card can't pay for itself.\n- Isabela Madrigal - Golden Child gives the right amount of lore, and putting a card from your discard into your inkwell now counts as it leaving your discard.\n\nThanks for playing!",
+    "0.8.3": "A rules and fairness update for Lorcana games:\n\n- Maleficent - Formidable Queen now returns one card for each of your Maleficents.\n- \"Can't ready at the start of their next turn\" works on your own characters too, and Sir Pellinore no longer supports himself.\n- Cards that watch your discard notice more: cards discarded to pay for Shift, and cards taken out in other ways.\n- Merlin's Wand and Winnie the Pooh - Hunny Wizard now do what the card says in every case.\n- A move can't be undone once it has drawn you a card, and the game clock counts overtime only once.\n\nThanks for playing!"
   }
 }
