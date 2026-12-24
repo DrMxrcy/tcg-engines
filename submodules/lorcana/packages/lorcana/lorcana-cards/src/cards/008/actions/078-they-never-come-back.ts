@@ -35,7 +35,7 @@ export const theyNeverComeBack: ActionCard = {
       effect: {
         steps: [
           {
-            duration: "until-start-of-next-turn",
+            duration: "their-next-turn",
             restriction: "cant-ready",
             target: {
               selector: "chosen",

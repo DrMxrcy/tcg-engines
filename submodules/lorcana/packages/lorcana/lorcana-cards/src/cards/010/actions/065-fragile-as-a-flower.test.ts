@@ -9,7 +9,7 @@ describe("Fragile as a Flower", () => {
       {
         hand: [fragileAsAFlower],
         inkwell: fragileAsAFlower.cost,
-        deck: 1,
+        deck: 3,
       },
       {
         play: [simbaProtectiveCub],
@@ -21,12 +21,13 @@ describe("Fragile as a Flower", () => {
     });
 
     expect(playResult).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerTwo().isExerted(simbaProtectiveCub)).toBe(true);
+
+    expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
     expect(testEngine.asPlayerTwo()).toHaveRestriction({
       card: simbaProtectiveCub,
       restriction: "cant-ready",
     });
-
-    testEngine.asServer().passTurn();
     expect(testEngine.asPlayerTwo().isExerted(simbaProtectiveCub)).toBe(true);
   });
 });
