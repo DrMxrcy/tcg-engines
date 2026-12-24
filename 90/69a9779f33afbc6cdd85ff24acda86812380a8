@@ -1,0 +1,21 @@
+CLAUDE.md
+  s_4f5aa90852799f::t_3beb594a0357bd 15-16
+  s_4f5aa90852799f::t_5eefe1d3737d5c 24
+  s_4f5aa90852799f::t_6a75e481c4e2e8 71
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9069a9779f33afbc6cdd85ff24acda86812380a8",
+  "prompts": {},
+  "sessions": {
+    "s_4f5aa90852799f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "24834716-0d0c-400a-b31d-08311792286f",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
