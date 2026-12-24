@@ -8,7 +8,7 @@ const drawnCard = createMockCharacter({
   cost: 1,
 });
 
-describe.skip("The Queen - Wicked and Vain", () => {
+describe("The Queen - Wicked and Vain", () => {
   describe("I SUMMON THEE — {E} — Draw a card.", () => {
     it("draws a card when the ability is activated", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
@@ -58,7 +58,7 @@ describe.skip("The Queen - Wicked and Vain", () => {
 
     it("cannot activate while still drying (just played)", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
-        play: [theQueenWickedAndVain],
+        play: [{ card: theQueenWickedAndVain, isDrying: true }],
         deck: [drawnCard],
       });
 

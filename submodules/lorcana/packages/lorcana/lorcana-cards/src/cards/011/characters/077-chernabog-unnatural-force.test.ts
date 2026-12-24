@@ -255,9 +255,7 @@ describe("Chernabog - Unnatural Force", () => {
     });
   });
 
-  it.todo("regression: should respect Bodyguard when choosing opposing character to shuffle", () => {
-    // Bug: Chernabog's DARK DANCE was bypassing Bodyguard on Chief Powhatan
-    // Bodyguard should force targeting the bodyguard character when it's exerted
+  it("may choose another character while an exerted Bodyguard is in play (CR 8.3.3 is about challenges only)", () => {
     const bodyguardCharacter = createMockCharacter({
       id: "chernabog-test-bodyguard",
       name: "Bodyguard Character",
@@ -296,25 +294,13 @@ describe("Chernabog - Unnatural Force", () => {
 
     expect(testEngine.asPlayerOne().playCard(chernabogUnnaturalForce)).toBeSuccessfulCommand();
 
-    const bagEffects = testEngine.asPlayerOne().getBagEffects();
-    expect(bagEffects.length).toBeGreaterThan(0);
-
-    const bagId = bagEffects[0]!.id;
-    // Trying to target the protected character when bodyguard is exerted should fail
-    // because Bodyguard forces targeting the bodyguard character
-    const result = testEngine.asPlayerOne().resolvePendingByCard(chernabogUnnaturalForce, {
-      resolveOptional: true,
-      targets: [protectedCharacter],
-    });
-
-    // Either the targeting should be forced to bodyguard, or selecting the protected character should fail
-    // The protected character should still be in play (bodyguard should have intercepted)
-    if (result.success) {
-      // If the engine auto-redirects, the bodyguard should have been shuffled instead
-      expect(testEngine.asPlayerTwo().getCardZone(protectedCharacter)).toBe("play");
-    } else {
-      // If the engine rejects the target, bodyguard is being respected
-      expect(result.success).toBe(false);
-    }
+    expect(
+      testEngine.asPlayerOne().resolvePendingByCard(chernabogUnnaturalForce, {
+        resolveOptional: true,
+        targets: [protectedCharacter],
+      }),
+    ).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerTwo().getCardZone(protectedCharacter)).toBe("deck");
+    expect(testEngine.asPlayerTwo().getCardZone(bodyguardCharacter)).toBe("play");
   });
 });

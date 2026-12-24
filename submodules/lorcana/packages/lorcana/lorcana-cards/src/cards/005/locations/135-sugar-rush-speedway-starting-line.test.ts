@@ -185,7 +185,7 @@ describe("Sugar Rush Speedway - Starting Line", () => {
     expect(resultWithElsewhere.success).toBe(false);
   });
 
-  it.todo("regression: should not allow exerted characters to be chosen since exerting is part of cost", () => {
+  it("regression: should not allow exerted characters to be chosen since exerting is part of cost", () => {
     // Bug: Sugar Rush Speedway was allowing exerted characters to be chosen.
     // Since exerting is part of the cost, the character must be ready to be chosen.
     const exertedRacer = createMockCharacter({

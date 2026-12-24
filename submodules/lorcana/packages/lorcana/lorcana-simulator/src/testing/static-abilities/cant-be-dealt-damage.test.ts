@@ -116,7 +116,7 @@ describe("FIGHT LIKE A BEAR - Baloo, Ol' Iron Paws - Your characters with 7 {S} 
   // defending immune character still deal damage to the attacker? Currently the engine
   // seems to zero out both sides of the challenge damage when one side has the restriction.
   // Per rules, only the immune character should be protected; the attacker should still take damage.
-  it.skip("should prevent challenge damage for qualifying characters", () => {
+  it("should prevent challenge damage for qualifying characters", () => {
     const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
       {
         play: [balooOlIronPaws, { card: strongCharacter, exerted: true }],
@@ -138,9 +138,7 @@ describe("FIGHT LIKE A BEAR - Baloo, Ol' Iron Paws - Your characters with 7 {S} 
 
     // Strong character should take 0 damage (immune)
     expect(testEngine.asPlayerOne().getDamage(strongCharacter)).toBe(0);
-    // Stitch should take damage from the strong character's strength
-    // Note: if damage immunity is mutual in challenge context, stitch might take 0 too
-    // But per rules, only the immune character doesn't take damage; the attacker still does
-    expect(testEngine.asPlayerTwo().getDamage(stitchNewDog)).toBe(strongCharacter.strength);
+    // Only the immune character is protected: Stitch takes 7 damage and is banished.
+    expect(testEngine.asPlayerTwo().getCardZone(stitchNewDog)).toBe("discard");
   });
 });

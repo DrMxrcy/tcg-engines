@@ -96,9 +96,21 @@ describe("Boomer - Has the Beak", () => {
       expect(testEngine.isExerted(damagedCharacter)).toBe(true);
     });
 
-    // Target filter enforcement (damaged-only) is handled at the UI/client level.
-    // The engine accepts the command but the filter guides valid target selection.
-    it.todo("cannot target undamaged characters - requires engine-level filter enforcement in bag resolver", () => {});
+    it("cannot target undamaged characters", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        { hand: [boomerHasTheBeak], inkwell: boomerHasTheBeak.cost, deck: 5 },
+        { play: [{ card: damagedCharacter, damage: 1 }, undamagedCharacter] },
+      );
+
+      expect(testEngine.asPlayerOne().playCard(boomerHasTheBeak)).toBeSuccessfulCommand();
+      expect(
+        testEngine.asPlayerOne().resolvePendingByCard(boomerHasTheBeak, {
+          resolveOptional: true,
+          targets: [undamagedCharacter],
+        }).success,
+      ).toBe(false);
+      expect(testEngine.isExerted(undamagedCharacter)).toBe(false);
+    });
 
     it("plays successfully even with no damaged characters to target", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(

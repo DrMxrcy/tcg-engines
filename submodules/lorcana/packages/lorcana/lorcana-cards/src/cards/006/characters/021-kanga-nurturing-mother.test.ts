@@ -173,14 +173,7 @@ describe("Kanga - Nurturing Mother", () => {
       const result = testEngine
         .asPlayerOne()
         .resolvePendingByCard(kangaNurturingMother, { targets: [opponent] });
-      // Either fails or the opponent is not protected
-      if (result.success) {
-        // If somehow allowed, the opponent's character should still be challengeable
-        expect(testEngine.asPlayerTwo().canChallenge(opponent, kangaNurturingMother)).toBe(true);
-      } else {
-        // More likely: targeting fails
-        expect(result.success).toBe(false);
-      }
+      expect(result.success).toBe(false);
     });
   });
 });

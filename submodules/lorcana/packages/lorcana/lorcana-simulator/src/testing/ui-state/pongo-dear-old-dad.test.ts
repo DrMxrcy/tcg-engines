@@ -64,9 +64,11 @@ describe("Pongo - Dear Old Dad | inkwell play UI", () => {
     ).toBe(true);
 
     const opponentBoard = testEngine.asPlayerTwo().getBoard();
-    expect(
-      inkwellCards.every((cardId) => opponentBoard.cards[String(cardId)]?.hidden === true),
-    ).toBe(true);
+    // The opponent sees five facedown slots, not the cards behind them.
+    const opponentSlots = opponentBoard.players[PLAYER_ONE]?.inkwell ?? [];
+    expect(opponentSlots).toHaveLength(5);
+    expect(opponentSlots.every((slotId) => opponentBoard.cards[String(slotId)]?.hidden)).toBe(true);
+    expect(opponentSlots.some((slotId) => inkwellCards.includes(slotId))).toBe(false);
 
     expect(
       testEngine.asPlayerOne().resolveNextPending({
@@ -115,7 +117,7 @@ describe("Pongo - Dear Old Dad | inkwell play UI", () => {
     const titles = adapter.getMoveLog(20, "playerOne").map((entry) => entry.title);
     expect(titles.slice(-3)).toEqual([
       "Started resolving FOUND YOU, YOU LITTLE RASCAL from Pongo - Dear Old Dad. More input is required. Looked at their inkwell (5 cards). Saw Freckles - Good Boy, Lucky - Runt of the Litter, Perdita - Playful Mother, Reflection, Dragon Fire.",
-      "Resolved FOUND YOU, YOU LITTLE RASCAL from Pongo - Dear Old Dad by choosing yes, targeting Freckles - Good Boy.",
+      "Resolved FOUND YOU, YOU LITTLE RASCAL from Pongo - Dear Old Dad, playing Freckles - Good Boy for free.",
       "JUST SO CUTE! from Freckles - Good Boy was not resolved because there were no valid targets.",
     ]);
   });

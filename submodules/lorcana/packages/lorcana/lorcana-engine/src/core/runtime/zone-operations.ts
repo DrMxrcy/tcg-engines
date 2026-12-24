@@ -652,10 +652,12 @@ export function createZoneOperations(
       const toRemove = zones.reveals.active
         .filter((r) => {
           if (!r.cardIDs.some((id) => zoneCardSet.has(id))) return false;
-          // When respectExpiry is set, skip reveals that have a valid stateID-based
-          // expiry that hasn't been reached yet — let expireReveals() handle those.
+          // When respectExpiry is set, skip public reveals that have a valid stateID-based
+          // expiry that hasn't been reached yet — let expireReveals() handle those. A
+          // private look needs no extra time: its viewer had it until they answered.
           if (
             clearOptions?.respectExpiry &&
+            r.visibleTo === "all" &&
             r.expiresAtStateID !== undefined &&
             r.expiresAtStateID > currentStateID
           ) {

@@ -74,7 +74,7 @@ describe("Akood et Emuti", () => {
     expect(testEngine.asPlayerOne().getCardZone(akoodEtEmuti)).toBe("discard");
   });
 
-  it("regression: goes to discard after being sung together by multiple characters", () => {
+  it("cannot be sung by several characters together: it has no Sing Together (CR 8.12)", () => {
     const singerA = createMockCharacter({
       id: "akood-singer-a",
       name: "Singer A",
@@ -97,12 +97,10 @@ describe("Akood et Emuti", () => {
       deck: [simbaProtectiveCub],
     });
 
-    // Sing together with cost 2 + 2 = 4 >= 3
-    const result = testEngine.asPlayerOne().playSongTogether(akoodEtEmuti, [singerA, singerB]);
-    if (result.success) {
-      // After being sung together, the action card should be in the discard pile
-      expect(testEngine.asPlayerOne().getCardZone(akoodEtEmuti)).toBe("discard");
-    }
+    expect(
+      testEngine.asPlayerOne().playSongTogether(akoodEtEmuti, [singerA, singerB]).success,
+    ).toBe(false);
+    expect(testEngine.asPlayerOne().getCardZone(akoodEtEmuti)).toBe("hand");
   });
 });
 

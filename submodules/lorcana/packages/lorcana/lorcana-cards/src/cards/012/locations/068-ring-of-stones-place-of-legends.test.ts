@@ -68,12 +68,6 @@ describe("Ring of Stones - Place of Legends", () => {
       testEngine.asPlayerOne().moveCharacterToLocation(pilgrim, ringOfStonesPlaceOfLegends).success,
     ).toBe(true);
 
-    if (testEngine.asPlayerOne().getBagCount() > 0) {
-      expect(
-        testEngine.asPlayerOne().resolvePendingByCard(ringOfStonesPlaceOfLegends).success,
-      ).toBe(true);
-    }
-
     expect(testEngine.asPlayerOne().getLore(PLAYER_ONE)).toBe(1);
   });
 
@@ -89,11 +83,6 @@ describe("Ring of Stones - Place of Legends", () => {
     expect(
       testEngine.asPlayerOne().moveCharacterToLocation(pilgrim, ringOfStonesPlaceOfLegends).success,
     ).toBe(true);
-    if (testEngine.asPlayerOne().getBagCount() > 0) {
-      expect(
-        testEngine.asPlayerOne().resolvePendingByCard(ringOfStonesPlaceOfLegends).success,
-      ).toBe(true);
-    }
     expect(testEngine.asPlayerOne().getLore(PLAYER_ONE)).toBe(1);
 
     expect(

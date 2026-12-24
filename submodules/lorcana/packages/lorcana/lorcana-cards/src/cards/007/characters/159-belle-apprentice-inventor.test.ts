@@ -144,10 +144,8 @@ describe("Belle - Apprentice Inventor", () => {
 
       const availableMoves = testEngine.asPlayerOne().getAvailableMoves();
       const playCardMove = availableMoves.find((m) => m.moveId === "playCard");
-      if (playCardMove) {
-        const belleId = testEngine.findCardInstanceId(belleApprenticeInventor, "hand");
-        expect(playCardMove.selectableCardIds).not.toContain(belleId);
-      }
+      const belleId = testEngine.findCardInstanceId(belleApprenticeInventor, "hand");
+      expect(playCardMove?.selectableCardIds ?? []).not.toContain(belleId);
     });
   });
 });

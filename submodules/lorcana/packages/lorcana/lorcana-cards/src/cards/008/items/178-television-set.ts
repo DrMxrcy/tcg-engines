@@ -46,12 +46,12 @@ export const televisionSet: ItemCard = {
         type: "scry",
         amount: 1,
         target: "CONTROLLER",
-        revealAll: true,
         destinations: [
           {
             zone: "hand",
             min: 0,
             max: 1,
+            reveal: true,
             filters: [
               {
                 type: "card-type",

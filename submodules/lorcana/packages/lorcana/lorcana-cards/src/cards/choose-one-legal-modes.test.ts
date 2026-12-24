@@ -89,11 +89,7 @@ describe("choose one", () => {
     const player = g.asPlayerOne();
     expect(player.playCard(annaDiplomaticQueen)).toBeSuccessfulCommand();
     const upFront = choose(g, 2, { resolveOptional: true });
-    if (upFront.success) {
-      expect(player.getPendingEffects().length + player.getBagCount()).toBe(1);
-      expect(legalModes(g)).toEqual([false, true, false]);
-      expect(choose(g, 2).success).toBe(false);
-    }
+    expect(upFront.success).toBe(false);
     expect(player.getCardZone(plain)).toBe("play");
   });
 

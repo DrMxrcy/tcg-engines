@@ -46,6 +46,6 @@ describe("#### 7. ZONES", () => {
       expect(testEngine.asPlayerOne().getCardZone(sleepyHollowTheBridge)).toBe("play");
     });
 
-    it.skip("7.6.3. Simultaneous discard ordering is rule-relevant, but it needs a dedicated choice surface instead of assuming target order.", () => {});
+    it.todo("7.6.3. Simultaneous discard ordering is rule-relevant, but it needs a dedicated choice surface instead of assuming target order.", () => {});
   });
 });

@@ -187,13 +187,14 @@ describe("#### 4. TURN ACTIONS", () => {
         });
         expect(testEngine.asPlayerOne().getCard(theQueenWickedAndVain).zone).toBe("play");
 
+        // The Queen was the next character, so the reduction applied to her and is used up.
         expect(testEngine.asPlayerOne().getCard(mickeyMouseTrueFriend).playCost).toBe(
-          mickeyMouseTrueFriend.cost - 1,
+          mickeyMouseTrueFriend.cost,
         );
 
         testEngine.asPlayerOne().playCard(mickeyMouseTrueFriend);
         expect(testEngine.asPlayerOne().getCard(mickeyMouseTrueFriend).zone).toBe("play");
-        expect(testEngine.asPlayerOne().getAvailableInk(PLAYER_ONE)).toBe(1);
+        expect(testEngine.asPlayerOne().getAvailableInk(PLAYER_ONE)).toBe(0);
       });
 
       it("4.3.6. Example B.", () => {

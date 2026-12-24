@@ -119,11 +119,7 @@ describe("Edge case 2 | non-optional choice where every branch is unfillable", (
     expect(engine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
   });
 
-  it("She's Your Person played with empty boards: branch 0 (chosen character) — observed behavior", () => {
-    // Branch 0 needs a `chosen character`. With nothing in play on either side
-    // the candidate pool is empty. This is the case I flagged as potentially
-    // exposing the same bug pattern as Scar — the `choice` is non-optional, so
-    // there's no implicit decline available.
+  it("She's Your Person played with empty boards: branch 0 (chosen character) can't be picked while branch 1 can (CR 1.7.7)", () => {
     const engine = LorcanaMultiplayerTestEngine.createWithFixture(
       {
         hand: [shesYourPerson],
@@ -137,10 +133,11 @@ describe("Edge case 2 | non-optional choice where every branch is unfillable", (
     expect(snapshotPendingPrompt(engine)?.kind).toBe("choice-selection");
 
     expect(
-      engine.asPlayerOne().resolvePendingByCard(shesYourPerson, { choiceIndex: 0 }),
+      engine.asPlayerOne().resolvePendingByCard(shesYourPerson, { choiceIndex: 0 }).success,
+    ).toBe(false);
+    expect(
+      engine.asPlayerOne().resolvePendingByCard(shesYourPerson, { choiceIndex: 1 }),
     ).toBeSuccessfulCommand();
-    // Behavior pin: branch 0 with no chosen-character candidates still
-    // resolves to a no-op rather than getting stuck on an empty target picker.
     expect(snapshotPendingPrompt(engine)).toBeNull();
     expect(engine.asPlayerOne().getCardZone(shesYourPerson)).toBe("discard");
 

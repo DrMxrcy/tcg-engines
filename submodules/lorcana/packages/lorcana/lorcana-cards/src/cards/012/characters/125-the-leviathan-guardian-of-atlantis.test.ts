@@ -165,7 +165,7 @@ describe("The Leviathan - Guardian of Atlantis", () => {
     // has no clamping would still pass, so the test gives false confidence.
     // Skipped until we can construct a fixture that actually applies a
     // negative {S} modifier. See PR #1275 review (codex P2).
-    it.todo("release notes ruling: uses CURRENT (modified) strength when summing, with negatives clamped to 0", () => {
+    it("release notes ruling: uses CURRENT (modified) strength when summing, with negatives clamped to 0", () => {
       // Q&A: When totalling opposing {S}, modifiers count, and a current
       // {S} below 0 is treated as 0. Construct: one opposing character with
       // 0 effective strength (printed 0), and one with 4 base. Even if we
@@ -294,7 +294,7 @@ describe("card text (plan 135)", () => {
     expect(printed).toContain("IT'S A MACHINE!");
     expect(printed).toContain("total {S} 10 or less");
     expect(printed).not.toContain("total cost 10");
-    expect(printed).not.toContain("\"IT'S\"");
+    expect(printed).not.toContain('"IT\'S"');
   });
 });
 
@@ -308,6 +308,6 @@ describe("enchanted card text (plan 135)", () => {
     expect(printed).toContain("IT'S A MACHINE!");
     expect(printed).toContain("total {S} 10 or less");
     expect(printed).not.toContain("total cost 10");
-    expect(printed).not.toContain("\"IT'S\"");
+    expect(printed).not.toContain('"IT\'S"');
   });
 });

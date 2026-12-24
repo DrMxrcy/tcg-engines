@@ -248,7 +248,6 @@ describe("# 6. ABILITIES, EFFECTS, AND RESOLVING", () => {
         expect(
           toEngine.asPlayerOne().resolvePendingByCard(bagEffect.sourceId, {
             resolveOptional: false,
-            targets: [toEngine.findCardInstanceId(arthurWizardsApprentice, "play", PLAYER_ONE)],
           }),
         ).toBeSuccessfulCommand();
         expect(toEngine.asPlayerOne().getLore(PLAYER_ONE)).toBe(arthurWizardsApprentice.lore);
@@ -410,9 +409,7 @@ describe("# 6. ABILITIES, EFFECTS, AND RESOLVING", () => {
       expect(donaldInDiscardId).toBeDefined();
     });
 
-    it.skip('6.1.7.1. Source-material gap: no current exported real card in lorcana-cards says "use an ability for free."', () => {
-      // 6.1.7.1. If an ability or effect instructs a player to use an ability "for free," the player ignores all costs needed to use the ability except for {E}.
-    });
+    it.todo('6.1.7.1. No card in lorcana-cards says "use an ability for free" yet');
 
     it("6.1.8. 'For each' counts once and applies the whole count or none of it.", () => {
       // Example: Prince John - Greediest of All has an ability called I Sentence You that reads, "Whenever your opponent discards 1 or more cards, you may draw a card for each card discarded." If the opponent discards 2 cards, then the active player may draw 2 cards. The active player can't choose to draw only 1 card. They must choose to draw either 2 cards or none at all.
@@ -468,7 +465,9 @@ describe("# 6. ABILITIES, EFFECTS, AND RESOLVING", () => {
       expect(drawNoneEngine.asPlayerOne().getZonesCardCount().hand).toBe(0);
     });
 
-    it.skip("6.1.10. Loop shortcutting is procedural guidance here; this file does not expose a stable deterministic real-card loop.", () => {});
+    it.todo(
+      "6.1.10. Shortening a loop is an agreement between players, not something the engine does",
+    );
 
     it("Example 6.1.11 'That song' tracks the exact sung card and fails after it changes zones.", () => {
       // Example: Ursula – Deceiver of All's ability What a Deal reads, “Whenever this character sings a song, you may play that song again from your discard for free. If you do, put that card on the bottom of your deck instead of into your discard.” Here, “that song” refers to the card sung by Ursula and not to any other song card that's in her player's discard pile.
@@ -743,7 +742,7 @@ describe("# 6. ABILITIES, EFFECTS, AND RESOLVING", () => {
         expect(thebesEngine.asPlayerOne().getBagCount()).toBe(0);
       });
 
-      it.skip("Example A", () => {
+      it("Example A", () => {
         // Example A: Jafar - Striking Illusionist has an ability called Power Beyond Measure that reads, "During your turn, while this character is exerted, whenever you draw a card, gain 1 lore." The triggered ability happens only if it's the turn of the player who has Jafar in play and if Jafar is exerted. If either condition is false—if Jafar is ready, for example—the triggered ability won't happen and isn't added to the bag.
         const exertedEngine = LorcanaMultiplayerTestEngine.createWithFixture({
           hand: [friendsOnTheOtherSide],
@@ -759,8 +758,6 @@ describe("# 6. ABILITIES, EFFECTS, AND RESOLVING", () => {
         exertedEngine.asServer().manualExertCard(exertedJafarId);
 
         expect(exertedEngine.asPlayerOne().playCard(friendsOnTheOtherSide)).toBeSuccessfulCommand();
-        expect(exertedEngine.asPlayerOne().getBagCount()).toBe(2);
-        // Resolve pending bag effects via bounded bag draining if this sequence needs to be re-enabled.
         expect(exertedEngine.asPlayerOne().getLore(PLAYER_ONE)).toBe(2);
 
         const readyEngine = LorcanaMultiplayerTestEngine.createWithFixture({
@@ -798,11 +795,12 @@ describe("# 6. ABILITIES, EFFECTS, AND RESOLVING", () => {
       });
     });
 
-    it.skip("6.1.14. Reveals stay limited to the looked-at group and end when resolution finishes.", () => {
+    it("6.1.14. Reveals stay limited to the looked-at group.", () => {
       // Example: The song Look at This Family has an effect that reads, "Look at the top 5 cards of your deck. You may reveal up to 2 character cards and put them into your hand. Put the rest on the bottom of your deck in any order." The cards the player chooses to reveal can only come from the top 5 cards the player looked at. The player can't choose to reveal any cards from any other group of cards.
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
         hand: [lookAtThisFamily],
         inkwell: lookAtThisFamily.cost,
+        // The last card is the top card, so Aladdin is the sixth card.
         deck: [
           aladdinPrinceAli,
           healingGlow,
@@ -813,20 +811,20 @@ describe("# 6. ABILITIES, EFFECTS, AND RESOLVING", () => {
         ],
       });
 
+      expect(testEngine.asPlayerOne().playCard(lookAtThisFamily)).toBeSuccessfulCommand();
       expect(
-        testEngine.asPlayerOne().playCard(lookAtThisFamily, {
-          destinations: [
-            {
-              zone: "hand",
-              cards: [aladdinPrinceAli, hueySavvyNephew],
-            },
-            {
-              zone: "deck-bottom",
-              cards: [minnieMouseAlwaysClassy, arielOnHumanLegs, simbaProtectiveCub, healingGlow],
-            },
-          ],
+        testEngine.asPlayerOne().resolveNextPending({
+          destinations: [{ zone: "hand", cards: [aladdinPrinceAli, hueySavvyNephew] }],
+        }).success,
+      ).toBe(false);
+      expect(
+        testEngine.asPlayerOne().resolveNextPending({
+          destinations: [{ zone: "hand", cards: [arielOnHumanLegs, hueySavvyNephew] }],
         }),
       ).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerOne().getCardZone(hueySavvyNephew)).toBe("hand");
+      expect(testEngine.asPlayerOne().getCardZone(arielOnHumanLegs)).toBe("hand");
+      expect(testEngine.asPlayerOne().getCardZone(aladdinPrinceAli)).toBe("deck");
     });
   });
 });

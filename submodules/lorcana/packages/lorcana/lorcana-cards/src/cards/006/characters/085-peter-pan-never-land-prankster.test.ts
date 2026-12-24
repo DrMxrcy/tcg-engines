@@ -13,7 +13,7 @@ import { thievery } from "../actions/128-thievery";
 import { nextStopOlympus } from "../../010/actions/129-next-stop-olympus";
 import { scarFieryUsurper, simbaProtectiveCub } from "../../001/characters";
 
-describe.skip("Peter Pan - Never Land Prankster", () => {
+describe("Peter Pan - Never Land Prankster", () => {
   it("LOOK INNOCENT - This character enters play exerted.", () => {
     const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
       inkwell: peterPanNeverLandPrankster.cost,

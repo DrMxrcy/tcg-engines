@@ -193,10 +193,8 @@ describe("Scrooge McDuck - Resourceful Miser", () => {
 
       const availableMoves = testEngine.asPlayerOne().getAvailableMoves();
       const playCardMove = availableMoves.find((m) => m.moveId === "playCard");
-      if (playCardMove) {
-        const scroogeId = testEngine.findCardInstanceId(scroogeMcduckResourcefulMiser, "hand");
-        expect(playCardMove.selectableCardIds).not.toContain(scroogeId);
-      }
+      const scroogeId = testEngine.findCardInstanceId(scroogeMcduckResourcefulMiser, "hand");
+      expect(playCardMove?.selectableCardIds ?? []).not.toContain(scroogeId);
     });
 
     it("does not appear in available moves when items are exerted", () => {
@@ -210,10 +208,8 @@ describe("Scrooge McDuck - Resourceful Miser", () => {
 
       const availableMoves = testEngine.asPlayerOne().getAvailableMoves();
       const playCardMove = availableMoves.find((m) => m.moveId === "playCard");
-      if (playCardMove) {
-        const scroogeId = testEngine.findCardInstanceId(scroogeMcduckResourcefulMiser, "hand");
-        expect(playCardMove.selectableCardIds).not.toContain(scroogeId);
-      }
+      const scroogeId = testEngine.findCardInstanceId(scroogeMcduckResourcefulMiser, "hand");
+      expect(playCardMove?.selectableCardIds ?? []).not.toContain(scroogeId);
     });
   });
 });

@@ -26,7 +26,13 @@ describe("A Dark Age No More blind ink privacy", () => {
       expect(g.getInkDrops(owner)).toBe(1);
       for (const view of ["playerOne", "playerTwo", "spectator"] as const) {
         const snapshots = buildCardSnapshotMap(g.getBoard(view), actor.staticResources);
-        expect(snapshots[inkId]?.isMasked).toBe(true);
+        // Only the owner's board keeps the id of their own facedown ink.
+        if (view === (owner === PLAYER_ONE ? "playerOne" : "playerTwo")) {
+          expect(snapshots[inkId]?.isMasked).toBe(true);
+        } else {
+          expect(snapshots[inkId]).toBeUndefined();
+        }
+        expect(JSON.stringify(g.getBoard(view))).not.toContain(riveraFamilyPhoto.id);
       }
       const log = g
         .getServerEngine()
