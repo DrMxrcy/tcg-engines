@@ -44,11 +44,16 @@ export const iagoOutOfReachD23: CharacterCard = {
   abilities: [
     {
       condition: {
-        type: "resource-count",
-        what: "exerted-characters",
-        controller: "you",
-        comparison: "greater-or-equal",
-        value: 2,
+        type: "target-query",
+        query: {
+          selector: "all",
+          owner: "you",
+          zones: ["play"],
+          cardType: "character",
+          excludeSelf: true,
+          filters: [{ type: "exerted" }],
+        },
+        comparison: { operator: "gte", value: 1 },
       },
       effect: {
         restriction: "cant-be-challenged",

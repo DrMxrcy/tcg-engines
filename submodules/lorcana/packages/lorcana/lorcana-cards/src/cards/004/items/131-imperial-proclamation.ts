@@ -44,6 +44,7 @@ export const imperialProclamation: ItemCard = {
       type: "triggered",
       trigger: {
         event: "challenge",
+        defender: {},
         on: "YOUR_CHARACTERS",
         timing: "whenever",
       },

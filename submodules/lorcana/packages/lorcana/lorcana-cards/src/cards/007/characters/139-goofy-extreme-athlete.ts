@@ -60,6 +60,7 @@ export const goofyExtremeAthlete: CharacterCard = {
       text: "STAR POWER Whenever this character challenges another character, your other characters get +1 {L} this turn.",
       trigger: {
         event: "challenge",
+        defender: {},
         on: "SELF",
         timing: "whenever",
       },

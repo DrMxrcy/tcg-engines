@@ -45,39 +45,51 @@ export const madameMedusaDeceivingPartner: CharacterCard = {
     {
       effect: {
         chooser: "CONTROLLER",
+        // "[A] to [B]" (CR 6.1.5.1): the damage is a cost. It can't be paid without another
+        // character of yours, but Resist reducing it to 0 still pays it (Teeth and Ambitions FAQ 2).
         effect: {
-          steps: [
-            {
-              amount: 2,
-              target: {
-                selector: "chosen",
-                count: 1,
-                owner: "you",
-                zones: ["play"],
-                cardTypes: ["character"],
-                excludeSelf: true,
+          type: "conditional",
+          condition: {
+            type: "has-character-count",
+            controller: "you",
+            comparison: "greater-or-equal",
+            count: 1,
+            excludeSelf: true,
+          },
+          then: {
+            steps: [
+              {
+                amount: 2,
+                target: {
+                  selector: "chosen",
+                  count: 1,
+                  owner: "you",
+                  zones: ["play"],
+                  cardTypes: ["character"],
+                  excludeSelf: true,
+                },
+                type: "deal-damage",
               },
-              type: "deal-damage",
-            },
-            {
-              target: {
-                selector: "chosen",
-                count: 1,
-                owner: "any",
-                zones: ["play"],
-                cardTypes: ["character"],
-                filter: [
-                  {
-                    type: "cost-comparison",
-                    comparison: "less-or-equal",
-                    value: 2,
-                  },
-                ],
+              {
+                target: {
+                  selector: "chosen",
+                  count: 1,
+                  owner: "any",
+                  zones: ["play"],
+                  cardTypes: ["character"],
+                  filter: [
+                    {
+                      type: "cost-comparison",
+                      comparison: "less-or-equal",
+                      value: 2,
+                    },
+                  ],
+                },
+                type: "return-to-hand",
               },
-              type: "return-to-hand",
-            },
-          ],
-          type: "sequence",
+            ],
+            type: "sequence",
+          },
         },
         type: "optional",
       },

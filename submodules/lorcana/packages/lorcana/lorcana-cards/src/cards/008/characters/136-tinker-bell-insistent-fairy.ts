@@ -60,8 +60,12 @@ export const tinkerBellInsistentFairy: CharacterCard = {
               type: "exert",
             },
             {
-              amount: 2,
-              type: "gain-lore",
+              type: "conditional",
+              condition: { type: "if-you-do" },
+              then: {
+                amount: 2,
+                type: "gain-lore",
+              },
             },
           ],
           type: "sequence",

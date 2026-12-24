@@ -56,6 +56,7 @@ export const mingLeeGiantRedPanda: CharacterCard = {
       text: "Whenever this character challenges another character, ready her. She can't quest for the rest of this turn.",
       trigger: {
         event: "challenge",
+        defender: {},
         on: "SELF",
         timing: "whenever",
       },

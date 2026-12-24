@@ -69,26 +69,35 @@ export const sugarRushSpeedwayStartingLine: LocationCard = {
               },
             },
             {
-              type: "deal-damage",
-              amount: 1,
-              target: {
-                ref: "previous-target",
+              type: "conditional",
+              condition: { type: "if-you-do" },
+              then: {
+                type: "sequence",
+                steps: [
+                  {
+                    type: "deal-damage",
+                    amount: 1,
+                    target: {
+                      ref: "previous-target",
+                    },
+                  },
+                  {
+                    type: "move-to-location",
+                    character: {
+                      ref: "previous-target",
+                    },
+                    location: {
+                      selector: "chosen",
+                      count: 1,
+                      owner: "you",
+                      zones: ["play"],
+                      cardTypes: ["location"],
+                      excludeSelf: true,
+                    },
+                    cost: "free",
+                  },
+                ],
               },
-            },
-            {
-              type: "move-to-location",
-              character: {
-                ref: "previous-target",
-              },
-              location: {
-                selector: "chosen",
-                count: 1,
-                owner: "you",
-                zones: ["play"],
-                cardTypes: ["location"],
-                excludeSelf: true,
-              },
-              cost: "free",
             },
           ],
         },

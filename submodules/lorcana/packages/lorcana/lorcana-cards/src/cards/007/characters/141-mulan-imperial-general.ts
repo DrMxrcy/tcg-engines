@@ -65,6 +65,7 @@ export const mulanImperialGeneral: CharacterCard = {
       text: "EXCEPTIONAL LEADER Whenever this character challenges another character, your other characters gain “This character can challenge ready characters” this turn.",
       trigger: {
         event: "challenge",
+        defender: {},
         on: "SELF",
         timing: "whenever",
       },

@@ -45,27 +45,39 @@ export const hadesRuthlessTyrant: CharacterCard = {
     {
       effect: {
         chooser: "CONTROLLER",
+        // "[A] to [B]" (CR 6.1.5.1): the damage is a cost. It can't be paid without another
+        // character of yours, but Resist reducing it to 0 still pays it (Teeth and Ambitions FAQ 2).
         effect: {
-          steps: [
-            {
-              amount: 2,
-              target: {
-                selector: "chosen",
-                count: 1,
-                owner: "you",
-                zones: ["play"],
-                cardTypes: ["character"],
-                excludeSelf: true,
+          type: "conditional",
+          condition: {
+            type: "has-character-count",
+            controller: "you",
+            comparison: "greater-or-equal",
+            count: 1,
+            excludeSelf: true,
+          },
+          then: {
+            steps: [
+              {
+                amount: 2,
+                target: {
+                  selector: "chosen",
+                  count: 1,
+                  owner: "you",
+                  zones: ["play"],
+                  cardTypes: ["character"],
+                  excludeSelf: true,
+                },
+                type: "deal-damage",
               },
-              type: "deal-damage",
-            },
-            {
-              amount: 2,
-              target: "CONTROLLER",
-              type: "draw",
-            },
-          ],
-          type: "sequence",
+              {
+                amount: 2,
+                target: "CONTROLLER",
+                type: "draw",
+              },
+            ],
+            type: "sequence",
+          },
         },
         type: "optional",
       },
@@ -82,27 +94,39 @@ export const hadesRuthlessTyrant: CharacterCard = {
     {
       effect: {
         chooser: "CONTROLLER",
+        // "[A] to [B]" (CR 6.1.5.1): the damage is a cost. It can't be paid without another
+        // character of yours, but Resist reducing it to 0 still pays it (Teeth and Ambitions FAQ 2).
         effect: {
-          steps: [
-            {
-              amount: 2,
-              target: {
-                selector: "chosen",
-                count: 1,
-                owner: "you",
-                zones: ["play"],
-                cardTypes: ["character"],
-                excludeSelf: true,
+          type: "conditional",
+          condition: {
+            type: "has-character-count",
+            controller: "you",
+            comparison: "greater-or-equal",
+            count: 1,
+            excludeSelf: true,
+          },
+          then: {
+            steps: [
+              {
+                amount: 2,
+                target: {
+                  selector: "chosen",
+                  count: 1,
+                  owner: "you",
+                  zones: ["play"],
+                  cardTypes: ["character"],
+                  excludeSelf: true,
+                },
+                type: "deal-damage",
               },
-              type: "deal-damage",
-            },
-            {
-              amount: 2,
-              target: "CONTROLLER",
-              type: "draw",
-            },
-          ],
-          type: "sequence",
+              {
+                amount: 2,
+                target: "CONTROLLER",
+                type: "draw",
+              },
+            ],
+            type: "sequence",
+          },
         },
         type: "optional",
       },

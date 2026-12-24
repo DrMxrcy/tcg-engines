@@ -58,9 +58,13 @@ export const goofySetForAdventureEpic: CharacterCard = {
               type: "move-to-location",
             },
             {
-              amount: 1,
-              target: "CONTROLLER",
-              type: "draw",
+              type: "conditional",
+              condition: { type: "if-you-do" },
+              then: {
+                amount: 1,
+                target: "CONTROLLER",
+                type: "draw",
+              },
             },
           ],
           type: "sequence",
@@ -77,7 +81,7 @@ export const goofySetForAdventureEpic: CharacterCard = {
             whose: "your",
           },
           {
-            type: "first-time-each-turn",
+            type: "once-per-turn",
           },
         ],
         timing: "whenever",

@@ -66,6 +66,7 @@ export const heroWork: ActionCard = {
               text: "Whenever this character challenges another character, each opponent loses 1 lore and you gain 1 lore.",
               trigger: {
                 event: "challenge",
+                defender: {},
                 timing: "whenever",
                 on: "SELF",
               },

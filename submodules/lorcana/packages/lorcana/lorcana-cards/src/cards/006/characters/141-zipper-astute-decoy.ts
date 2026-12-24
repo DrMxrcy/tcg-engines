@@ -50,22 +50,18 @@ export const zipperAstuteDecoy: CharacterCard = {
     ward,
     {
       effect: {
-        chooser: "CONTROLLER",
-        effect: {
-          keyword: "Resist",
-          target: {
-            cardTypes: ["character"],
-            count: 1,
-            owner: "any",
-            selector: "chosen",
-            zones: ["play"],
-            excludeSelf: true,
-          },
-          type: "gain-keyword",
-          value: 1,
-          duration: "until-start-of-next-turn",
+        keyword: "Resist",
+        target: {
+          cardTypes: ["character"],
+          count: 1,
+          owner: "any",
+          selector: "chosen",
+          zones: ["play"],
+          excludeSelf: true,
         },
-        type: "optional",
+        type: "gain-keyword",
+        value: 1,
+        duration: "until-start-of-next-turn",
       },
       id: "n08-2",
       name: "RUN INTERFERENCE",

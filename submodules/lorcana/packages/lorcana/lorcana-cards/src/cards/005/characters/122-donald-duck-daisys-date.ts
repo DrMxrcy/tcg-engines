@@ -52,6 +52,7 @@ export const donaldDuckDaisysDate: CharacterCard = {
       text: "PLUCKY PLAY Whenever this character challenges another character, each opponent loses 1 lore.",
       trigger: {
         event: "challenge",
+        defender: {},
         on: "SELF",
         timing: "whenever",
       },

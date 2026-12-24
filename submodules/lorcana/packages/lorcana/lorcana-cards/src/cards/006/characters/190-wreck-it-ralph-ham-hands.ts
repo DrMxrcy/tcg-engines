@@ -47,14 +47,18 @@ export const wreckitRalphHamHands: CharacterCard = {
         chooser: "CONTROLLER",
         effect: {
           type: "sequence",
-          effects: [
+          steps: [
             {
               type: "banish",
               target: "CHOSEN_ITEM_OR_LOCATION",
             },
             {
-              amount: 2,
-              type: "gain-lore",
+              type: "conditional",
+              condition: { type: "if-you-do" },
+              then: {
+                amount: 2,
+                type: "gain-lore",
+              },
             },
           ],
         },

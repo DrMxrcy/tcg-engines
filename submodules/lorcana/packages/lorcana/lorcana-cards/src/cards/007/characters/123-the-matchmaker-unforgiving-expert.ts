@@ -53,6 +53,7 @@ export const theMatchmakerUnforgivingExpert: CharacterCard = {
       text: "YOU ARE A DISGRACE! Whenever this character challenges another character, each opponent loses 1 lore.",
       trigger: {
         event: "challenge",
+        defender: {},
         on: "SELF",
         timing: "whenever",
       },

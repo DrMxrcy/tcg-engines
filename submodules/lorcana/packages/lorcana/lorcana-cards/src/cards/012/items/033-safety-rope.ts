@@ -84,9 +84,13 @@ export const safetyRope: ItemCard = {
               target: "THIS_ITEM",
             },
             {
-              type: "draw",
-              amount: 1,
-              target: "CONTROLLER",
+              type: "conditional",
+              condition: { type: "if-you-do" },
+              then: {
+                type: "draw",
+                amount: 1,
+                target: "CONTROLLER",
+              },
             },
           ],
         },

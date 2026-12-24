@@ -47,16 +47,6 @@ export const sleepyHollowTheBridge: LocationCard = {
         effect: {
           steps: [
             {
-              duration: "until-start-of-next-turn",
-              keyword: "Evasive",
-              target: {
-                selector: "all",
-                count: 1,
-                reference: "trigger-subject",
-              },
-              type: "gain-keyword",
-            },
-            {
               target: {
                 selector: "self",
                 count: 1,
@@ -67,8 +57,27 @@ export const sleepyHollowTheBridge: LocationCard = {
               type: "banish",
             },
             {
-              amount: 2,
-              type: "gain-lore",
+              type: "conditional",
+              condition: { type: "if-you-do" },
+              then: {
+                type: "sequence",
+                steps: [
+                  {
+                    amount: 2,
+                    type: "gain-lore",
+                  },
+                  {
+                    duration: "until-start-of-next-turn",
+                    keyword: "Evasive",
+                    target: {
+                      selector: "all",
+                      count: 1,
+                      reference: "trigger-subject",
+                    },
+                    type: "gain-keyword",
+                  },
+                ],
+              },
             },
           ],
           type: "sequence",

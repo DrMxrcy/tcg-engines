@@ -58,6 +58,7 @@ export const goliathGuardianOfCastleWyvern: CharacterCard = {
       },
       trigger: {
         event: "challenge",
+        defender: {},
         on: {
           classification: "Gargoyle",
           controller: "you",

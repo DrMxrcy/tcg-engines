@@ -55,7 +55,7 @@ export const tananaWiseWoman: CharacterCard = {
             count: 1,
             owner: "any",
             zones: ["play"],
-            cardTypes: ["character"],
+            cardTypes: ["character", "location"],
           },
           type: "remove-damage",
         },
