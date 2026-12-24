@@ -12,7 +12,7 @@ foundIn: 285
 > Type: bug · Target: v1.0.0
 
 ## 🔍 Symptom & Reproduction
-- **Observed:** Found by the v0.8.4 release review. A card put facedown from the deck into the inkwell keeps its id for its owner (project-board.ts inkwell keepsId; plan 285 ruled that the owner keeps their own ink ids, blind ink was not considered). board.activeEffects is redacted for nobody; the second case is not traced to a card yet.
+- **Observed:** Found by the v0.8.4 release review. A card put facedown from the deck into the inkwell keeps its id for its owner (project-board.ts inkwell keepsId; plan 285 ruled that the owner keeps their own ink ids, blind ink was not considered). board.activeEffects is redacted for nobody; the second case is not traced to a card yet. The second release review traced it: Kuzco - Temporary Whale with Training Staff (hand) and Chernabog - Unnatural Force (deck). The same source id also shows in the filtered view, at `cardMeta.*.temporaryRestrictionPayloads.*.sourceId`, `cardMeta.*.temporaryKeywordPayloads.*.sourceId` and `bagEffects[].sourceId`.
 - **Expected:**
 - **Repro steps:**
 

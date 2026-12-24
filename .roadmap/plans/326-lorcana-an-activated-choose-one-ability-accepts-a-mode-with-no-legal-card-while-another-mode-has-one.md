@@ -6,6 +6,7 @@ version: 0.8.4
 status: done
 created: 2026-12-24
 foundIn: 267
+bugsFound: 332
 ---
 
 # 🐛 Plan 326: Lorcana: an activated "choose one" ability accepts a mode with no legal card while another mode has one

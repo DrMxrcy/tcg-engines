@@ -5,6 +5,7 @@ type: bug
 version: 0.8.4
 status: done
 created: 2026-12-24
+bugsFound: 334, 337
 ---
 
 # 🐛 Plan 261: Lorcana: Water Has Memory shows the deck's owner the names of their own top four cards

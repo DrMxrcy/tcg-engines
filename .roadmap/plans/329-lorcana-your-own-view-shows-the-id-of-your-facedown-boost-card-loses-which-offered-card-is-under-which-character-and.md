@@ -6,6 +6,7 @@ version: 0.8.4
 status: done
 created: 2026-12-24
 foundIn: 260
+bugsFound: 335
 ---
 
 # 🐛 Plan 329: Lorcana: your own view shows the id of your facedown Boost card, loses which offered card is under which character, and forgets that you already inked

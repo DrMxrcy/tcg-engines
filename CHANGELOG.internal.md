@@ -60,6 +60,11 @@ _Full work log — every item, including internal/dev work. The curated public c
 - (pending) Lorcana: the state prepared for logging still holds every hand and deck
 - (pending) Lorcana: 11 simulator tests fail and nobody runs the simulator suite (animation packets, Lady, Mulan, The Mob Song)
 - (pending) Lorcana: the owner's board keeps the id of ink they never saw, and lasting effects keep the id of a card that went back to a hidden hand
+- (pending) Lorcana: Hades - Ruthless Tyrant and Scar - Heartless Hunter draw when the damage they deal is prevented (needs a ruling)
+- (pending) Lorcana: a player replay that starts mid-game may leave out the top card shown by Merlin's Cottage
+- (pending) Lorcana: Graveyard of Christmas Future banishes itself with no card under it (needs a ruling)
+- (pending) Lorcana: the bot never accepts Antonio Madrigal's deck search, and the one-step answer fails when only one card matches
+- (pending) Lorcana: the test client reports success when a move fails while it executes
 
 ### ⚡ Improved
 - (pending) Lorcana: replay the review cases on the v0.8.4 fixes and replace the tests that check nothing
@@ -99,6 +104,11 @@ _Full work log — every item, including internal/dev work. The curated public c
 - Lorcana: an activated "choose one" ability accepts a mode with no legal card while another mode has one
 - Lorcana: a cost you can no longer pay still pays out, and damage an opponent removes counts as yours (Finish Line, Syndrome's Remote, Bruno, Aurora)
 - Lorcana: your own view shows the id of your facedown Boost card, loses which offered card is under which character, and forgets that you already inked
+- A banished character is no longer moved to a location, and you can no longer pick the character you banished as the cost.
+- The Plank only accepts a target that fits the option you chose.
+- Ten more cards follow their printed text, including Aunt Cass - Biggest Fan, Tigger - Hunny Barbarian and Scrooge McDuck - On the Right Track.
+- "You may search your deck" asks yes or no first and shows the cards only after you say yes. You may also take nothing, and your deck is shuffled either way.
+- Cards you played this turn still count after you put them facedown into your inkwell.
 
 ## v0.8.3 — 2026-12-24
 
