@@ -38,3 +38,4 @@ created: 2026-12-23
 ## ⚖️ Rulings
 
 - **Ruling (2026-12-24, agent):** Source for the trait: Disney's Fabled release notes say printings with the same full name are copies of the same card, and CR 1.1.5 makes the most current card text the official one. The current printing (set 9) has Hunny.
+- **Ruling (2026-12-24, agent):** Evidence check on 2026-12-24: printings-share-classifications.test.ts fails on the old card file (one Winnie the Pooh - Hunny Wizard printing without Hunny) and passes on the new one. The source is an inference from CR 1.1.5 (same full name, same card); no erratum was found.

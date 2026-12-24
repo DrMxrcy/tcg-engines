@@ -38,3 +38,4 @@ created: 2026-12-23
 ## ⚖️ Rulings
 
 - **Ruling (2026-12-24, agent):** Three more cards had the same mistake and were fixed too: both I'm Stuck! printings and Fragile as a Flower. Cards that can only choose opposing characters keep their duration.
+- **Ruling (2026-12-24, agent):** With "during their next turn", opposing characters no longer show the restriction on the turn the card is played. The window starts on their next turn, as on every other card with this wording; which characters stay exerted is unchanged.

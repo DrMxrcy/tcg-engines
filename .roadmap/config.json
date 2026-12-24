@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "1.0.0",
-  "nextId": 259,
+  "nextId": 268,
   "items": [
     {
       "id": 1,
@@ -2273,6 +2273,78 @@
       "version": "0.8.3",
       "file": "plans/258-shared-code-review-the-packages-lorcana-depends-on-and-fix-the-proven-bugs.md",
       "audience": "internal"
+    },
+    {
+      "id": 259,
+      "slug": "lorcana-public-logs-name-cards-chosen-from-a-hidden-hand-or-facedown-inkwell",
+      "title": "Lorcana: public logs name cards chosen from a hidden hand or facedown inkwell",
+      "type": "bug",
+      "version": "0.8.4",
+      "file": "plans/259-lorcana-public-logs-name-cards-chosen-from-a-hidden-hand-or-facedown-inkwell.md"
+    },
+    {
+      "id": 260,
+      "slug": "lorcana-facedown-cards-under-a-character-can-be-identified-by-every-viewer-boost",
+      "title": "Lorcana: facedown cards under a character can be identified by every viewer (Boost)",
+      "type": "bug",
+      "version": "0.8.4",
+      "file": "plans/260-lorcana-facedown-cards-under-a-character-can-be-identified-by-every-viewer-boost.md"
+    },
+    {
+      "id": 261,
+      "slug": "lorcana-water-has-memory-shows-the-deck-s-owner-the-names-of-their-own-top-four-cards",
+      "title": "Lorcana: Water Has Memory shows the deck's owner the names of their own top four cards",
+      "type": "bug",
+      "version": "0.8.4",
+      "file": "plans/261-lorcana-water-has-memory-shows-the-deck-s-owner-the-names-of-their-own-top-four-cards.md"
+    },
+    {
+      "id": 262,
+      "slug": "lorcana-charles-muntz-obsessive-explorer-shows-the-looked-at-card-to-every-player",
+      "title": "Lorcana: Charles Muntz - Obsessive Explorer shows the looked-at card to every player",
+      "type": "bug",
+      "version": "0.8.4",
+      "file": "plans/262-lorcana-charles-muntz-obsessive-explorer-shows-the-looked-at-card-to-every-player.md"
+    },
+    {
+      "id": 263,
+      "slug": "lorcana-the-player-filters-for-saves-and-replays-keep-every-hand-and-deck",
+      "title": "Lorcana: the player filters for saves and replays keep every hand and deck",
+      "type": "bug",
+      "version": "0.8.4",
+      "file": "plans/263-lorcana-the-player-filters-for-saves-and-replays-keep-every-hand-and-deck.md"
+    },
+    {
+      "id": 264,
+      "slug": "lorcana-28-skipped-card-and-engine-tests-and-123-assertions-that-never-run",
+      "title": "Lorcana: 28 skipped card and engine tests and 123 assertions that never run",
+      "type": "bug",
+      "version": "0.8.4",
+      "file": "plans/264-lorcana-28-skipped-card-and-engine-tests-and-123-assertions-that-never-run.md"
+    },
+    {
+      "id": 265,
+      "slug": "lorcana-checks-that-cannot-fail-or-never-run-i18n-custom-events-frozen-lockfile",
+      "title": "Lorcana: checks that cannot fail or never run (i18n, custom events, frozen lockfile)",
+      "type": "bug",
+      "version": "0.8.4",
+      "file": "plans/265-lorcana-checks-that-cannot-fail-or-never-run-i18n-custom-events-frozen-lockfile.md"
+    },
+    {
+      "id": 266,
+      "slug": "lorcana-declining-a-chosen-player-s-you-may-drops-the-later-steps-of-the-ability",
+      "title": "Lorcana: declining a chosen player's \"you may\" drops the later steps of the ability",
+      "type": "bug",
+      "version": "0.8.4",
+      "file": "plans/266-lorcana-declining-a-chosen-player-s-you-may-drops-the-later-steps-of-the-ability.md"
+    },
+    {
+      "id": 267,
+      "slug": "lorcana-choose-one-offers-modes-that-have-no-legal-target-jasmine-royal-seafarer-little-john-sir-reginald",
+      "title": "Lorcana: \"choose one\" offers modes that have no legal target (Jasmine - Royal Seafarer, Little John - Sir Reginald)",
+      "type": "bug",
+      "version": "0.8.4",
+      "file": "plans/267-lorcana-choose-one-offers-modes-that-have-no-legal-target-jasmine-royal-seafarer-little-john-sir-reginald.md"
     }
   ],
   "settings": {
@@ -2280,7 +2352,7 @@
     "gitTagOnRelease": false,
     "requireAcceptance": true
   },
-  "last_seen_sha": "f7821cac5acf09ca2c733adb5ce1b635a2f26be0",
+  "last_seen_sha": "2e4de97706ddb4bcfcc0c1bde952df000a9d0a2c",
   "versionDates": {
     "0.1.1": "2026-12-12",
     "0.1.0": "2026-12-12",
@@ -2294,7 +2366,8 @@
     "0.7.0": "2026-12-22",
     "0.8.0": "2026-12-22",
     "0.8.1": "2026-12-22",
-    "0.8.2": "2026-12-23"
+    "0.8.2": "2026-12-23",
+    "0.8.3": "2026-12-24"
   },
   "releaseNotes": {
     "0.3.0": "A big round of rules accuracy for Lorcana games. Several cards now match their printed text exactly, multi-player effects resolve in the right order, revealed cards stay hidden once they move, and the computer opponent no longer gets stuck shuffling characters between locations. Saved games now reload exactly as they were, the Hyperia City ban list and set rules are in place, and two new promo cards are playable. Thanks for playing!",
