@@ -53,6 +53,19 @@ function timedState(activePlayerID = "p2", timeoutCount = 0) {
   };
 }
 
+async function createTimedGame(): Promise<LorcanaServerEngine> {
+  return (await lorcanaCreateServerEngine({
+    gameSlug: "lorcana",
+    seed: "skip-reset",
+    player1Id: "p1",
+    player2Id: "p2",
+    cardsMaps: lorcanaServerAdapter.buildCardInstances(
+      ["p1", "p2"].map((owner) => ({ owner, deck: [{ cardId: "0Tb", qty: 60 }] })),
+    ),
+    timeControl: { mode: "chess", initialReserveMs: 600_000 },
+  } as LorcanaServerEngineCreateInput)) as LorcanaServerEngine;
+}
+
 describe("LorcanaServerEngine timeout recovery", () => {
   it("owns timeout evaluation instead of leaking Lorcana state into platform", () => {
     const state = timedState();
@@ -85,16 +98,7 @@ describe("LorcanaServerEngine timeout recovery", () => {
     [-1, 0],
   ] as const) {
     it(`resets a stalling player's clock and keeps the game's logs (count ${timeoutCount})`, async () => {
-      const engine = (await lorcanaCreateServerEngine({
-        gameSlug: "lorcana",
-        seed: "skip-reset",
-        player1Id: "p1",
-        player2Id: "p2",
-        cardsMaps: lorcanaServerAdapter.buildCardInstances(
-          ["p1", "p2"].map((owner) => ({ owner, deck: [{ cardId: "0Tb", qty: 60 }] })),
-        ),
-        timeControl: { mode: "chess", initialReserveMs: 600_000 },
-      } as LorcanaServerEngineCreateInput)) as LorcanaServerEngine;
+      const engine = await createTimedGame();
       const server = engine.engine;
       const context = { gameId: "skip-reset", sourceAuthority: "server" } as DispatchContext;
       for (let i = 0; i < 12 && !["p1", "p2"].some((id) => server.canUndo(id)); i += 1) {
@@ -132,6 +136,31 @@ describe("LorcanaServerEngine timeout recovery", () => {
       expect(settled.players[staller]?.reserveMsRemaining).toBe(29_000);
     });
   }
+
+  // Plan 350
+  it("lets the next player go back to the start of their turn after a skip", async () => {
+    const engine = await createTimedGame();
+    const server = engine.engine;
+    const context = { gameId: "skip-reset", sourceAuthority: "server" } as DispatchContext;
+    const turn = () => (server.getState() as MatchState).ctx.status.turn ?? 0;
+    const botMove = () =>
+      expect(engine.takeAutomatedAction({}, context).finalResult.success).toBe(true);
+    for (let i = 0; i < 30 && turn() < 2; i += 1) botMove();
+    expect(turn()).toBe(2);
+    const next = ((server.getState() as MatchState).ctx.time as ChessClockContext).activePlayerID!;
+    const staller = next === "p1" ? "p2" : "p1";
+
+    engine.resetPlayerTimeAfterSkip(staller, { resetMs: 30_000, previousTimeoutCount: 0 });
+    expect(server.canUndoToTurnStart(next)).toBe(false);
+    botMove();
+    expect(server.canUndo(next)).toBe(true);
+    expect(server.canUndoToTurnStart(next)).toBe(true);
+
+    // A reset after that move leaves nothing to go back to.
+    engine.resetPlayerTimeAfterSkip(staller, { resetMs: 30_000, previousTimeoutCount: 1 });
+    botMove();
+    expect(server.canUndoToTurnStart(next)).toBe(false);
+  });
 
   it("waits for negative-time grace before a reserve drop", () => {
     const now = 1_700_000_000_000;

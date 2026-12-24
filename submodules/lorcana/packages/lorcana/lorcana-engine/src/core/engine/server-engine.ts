@@ -377,12 +377,14 @@ export class ServerEngine implements GameEngine {
     resetMs?: number,
     options?: Parameters<typeof resetPlayerTimeAfterSkip>[3],
   ): void {
+    const isTurnStart = this.turnStartStateID === this.runtime.getCurrentStateID();
     this.runtime.updateClocks((state) =>
       resetPlayerTimeAfterSkip(state, playerId, resetMs, options),
     );
     this.undoStack = [];
     this.turnStartCheckpoint = null;
-    this.turnStartStateID = null;
+    // The next player's turn may already have started: they can still go back to here.
+    this.turnStartStateID = isTurnStart ? this.runtime.getCurrentStateID() : null;
   }
 
   canUndo(playerId: string): boolean {
