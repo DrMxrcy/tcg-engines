@@ -127,7 +127,10 @@ export type CardReferenceResolver = (
 ) => { label?: string; inkable?: boolean; inkType?: string[] } | null;
 
 export function composeMoveLogForViewer(log: MoveLog, viewerId?: string | null): MoveLog {
-  const privateMessages = viewerId ? (log.privateByPlayerId?.[viewerId as PlayerId] ?? []) : [];
+  const privateMessages =
+    viewerId && log.privateByPlayerId && Object.hasOwn(log.privateByPlayerId, viewerId)
+      ? (log.privateByPlayerId[viewerId as PlayerId] ?? [])
+      : [];
   const privateScrySources = new Set(
     privateMessages.flatMap((message) =>
       message.key === "lorcana.private.effect.resolve.scrySelection.detail"
