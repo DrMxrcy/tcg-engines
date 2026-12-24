@@ -21,6 +21,7 @@ import {
   validatePlayCardEffectSelection,
 } from "./action-effects/play-card-effect";
 import { markLastEffectPerformed } from "./action-effects/event-snapshot-utils";
+import { isValidActionResolutionAmount } from "./action-effects/resolution-amount";
 import { scopeResolutionToOpponent } from "./action-effects/for-each-opponent-effect";
 import { buildResolutionSelectionContext } from "./action-effects/selection-context";
 import { resolveRecordedVanishTargets } from "./action-effects/vanish";
@@ -669,18 +670,6 @@ function logMergedOptionalTargetDecline(
       "action",
     ),
   );
-}
-
-function isValidActionResolutionAmount(value: unknown): boolean {
-  if (typeof value === "number") {
-    return Number.isFinite(value) && value >= 0;
-  }
-
-  if (typeof value === "string") {
-    return value.length > 0;
-  }
-
-  return typeof value === "object" && value !== null;
 }
 
 function isValidTargetInput(value: unknown): boolean {

@@ -72,6 +72,7 @@ import { resolveActionCardEffects } from "../../resolution/action-effect-resolve
 import { isScryEffect, validateScrySelection } from "../../resolution/action-effects/scry-effect";
 import { isConditionalEffect } from "../../resolution/action-effects/conditional-effect";
 import { evaluateActionCondition } from "../../resolution/action-effects/action-condition-evaluator";
+import { isValidActionResolutionAmount } from "../../resolution/action-effects/resolution-amount";
 import type { ActionResolutionInput } from "../../resolution/action-effects/types";
 import {
   flattenSlottedTargets,
@@ -964,18 +965,6 @@ function tracePlayCardCostSelection(
       cost,
     },
   });
-}
-
-function isValidActionResolutionAmount(value: unknown): boolean {
-  if (typeof value === "number") {
-    return Number.isFinite(value) && value >= 0;
-  }
-
-  if (typeof value === "string") {
-    return value.length > 0;
-  }
-
-  return typeof value === "object" && value !== null;
 }
 
 type BasicPlayCostPayment = Parameters<typeof validateBasicCost>[1];

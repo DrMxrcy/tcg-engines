@@ -11,6 +11,7 @@ import { continuePendingChallengeResolution } from "../moves/core/challenge";
 import { continuePendingTurnTransition } from "../moves/turn/pass-turn";
 import { isScryEffect, validateScrySelection } from "./action-effects/scry-effect";
 import { resolveActionEffect } from "./action-effects/composed-effect-resolver";
+import { isValidActionResolutionAmount } from "./action-effects/resolution-amount";
 import {
   getTargetedPlayCardEffect,
   validatePlayCardEffectSelection,
@@ -669,6 +670,13 @@ export const resolveBag: LorcanaMoveDefinition<"resolveBag"> = {
         valid: false,
         error: "resolveBag choiceIndex must be a non-negative integer",
         errorCode: "INVALID_RESOLVE_BAG_CHOICE_INDEX",
+      };
+    }
+    if (params?.amount !== undefined && !isValidActionResolutionAmount(params.amount)) {
+      return {
+        valid: false,
+        error: "resolveBag amount must be a valid Amount value",
+        errorCode: "INVALID_RESOLVE_BAG_AMOUNT",
       };
     }
     // For conditional effects, we must evaluate the condition before determining
