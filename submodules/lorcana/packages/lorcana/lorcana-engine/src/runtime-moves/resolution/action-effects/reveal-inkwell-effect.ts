@@ -46,15 +46,15 @@ export function resolveRevealInkwellEffect(
     }
 
     // A look is private to the owner; a printed "reveal" shows every player.
-    // The public reveal lasts while the effect resolves and in the state right
-    // after it (stateID-scoped, like the deck and hand reveals); without an
-    // expiry the face-down ink cards would stay visible to everyone.
+    // Both last while the effect resolves and in the state right after it
+    // (stateID-scoped, like the deck and hand reveals); without an expiry the
+    // facedown ink cards would stay visible until the end of the turn.
     const isPublicReveal = effect.visibility === "all";
-    if (isPublicReveal) {
-      ctx.framework.zones.reveal(inkwellCards, "all", revealWindowExpiry(ctx));
-    } else {
-      ctx.framework.zones.reveal(inkwellCards, [playerId]);
-    }
+    ctx.framework.zones.reveal(
+      inkwellCards,
+      isPublicReveal ? "all" : [playerId],
+      revealWindowExpiry(ctx),
+    );
     markLastEffectPerformed(resolutionInput.eventSnapshot, true);
 
     // Expose the revealed inkwell cards to downstream steps (e.g. a follow-up

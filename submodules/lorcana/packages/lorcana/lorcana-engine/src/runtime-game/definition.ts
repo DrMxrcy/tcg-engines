@@ -18,7 +18,9 @@ import {
   type FilteredMatchView,
   type MatchRuntimeConfig,
   type MatchState,
+  type MatchStaticResources,
 } from "#core";
+import type { LorcanaCardDefinition } from "@tcg/lorcana-types";
 import { createInitialLorcanaG } from "../types";
 import { lorcanaRuntimeZones } from "../zones";
 import { lorcanaRuntimeMoves } from "../runtime-moves";
@@ -50,6 +52,31 @@ function isMoveToLocationBoardMoveAnimationPayload(
     typeof payload === "object" &&
     (payload as { variant?: unknown }).variant === "move-to-location"
   );
+}
+
+/** Every viewer sees the top card of a deck that is played with its top card faceup. */
+function addFaceupDeckTops(
+  view: FilteredMatchView,
+  state: MatchState,
+  staticResources: MatchStaticResources,
+): void {
+  const source = state.ctx.zones.private;
+  const target = view.ctx.zones.private;
+  if (!target) {
+    return;
+  }
+  const tops = getFaceupDeckTops(source, state.ctx.playerIds, (cardId) => {
+    const definitionId = staticResources.instances.get(cardId)?.definitionId;
+    return definitionId
+      ? (staticResources.cards.get(definitionId) as LorcanaCardDefinition | undefined)
+      : undefined;
+  });
+  for (const cardId of tops) {
+    const indexEntry = source.cardIndex[cardId];
+    if (indexEntry) {
+      target.cardIndex[cardId] ??= indexEntry;
+    }
+  }
 }
 
 function readFaceupDeckTops(context: MoveExecutionContext): string[] {
@@ -148,17 +175,18 @@ export const lorcanaRuntimeConfig: MatchRuntimeConfig = {
   zones: lorcanaRuntimeZones,
 
   // This filters MatchState removing private information from it
-  playerView: (state, roleCtx) => {
+  playerView: (state, roleCtx, staticResources) => {
     // playerView only affects filtered/client-facing state snapshots.
     // Authoritative server projections are built from full state directly.
-    return {
-      ...filterMatchView(
-        state,
-        roleCtx,
-        buildZoneRegistry(lorcanaRuntimeZones, state.ctx.playerIds),
-      ),
-      G: filterLorcanaGForViewer(state, roleCtx),
-    };
+    const view = filterMatchView(
+      state,
+      roleCtx,
+      buildZoneRegistry(lorcanaRuntimeZones, state.ctx.playerIds),
+    );
+    if (staticResources && roleCtx.role !== "judge") {
+      addFaceupDeckTops(view, state, staticResources);
+    }
+    return { ...view, G: filterLorcanaGForViewer(state, roleCtx) };
   },
 
   // This return ALL the data the UI needs to render the board.

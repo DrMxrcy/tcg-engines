@@ -83,6 +83,27 @@ describe("Thomas O'Malley - Savvy Vagabond", () => {
     expect(g.getLore(PLAYER_TWO)).toBe(4);
   });
 
+  it("reveals the top cards to spectators too", () => {
+    const g = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        deck: [cheapTop, cheapTop],
+        play: [{ card: thomasOmalleySavvyVagabond, isDrying: false }],
+      },
+      { deck: [priceyTop] },
+    );
+    const [untouchedId, losingId] = g.getCardInstanceIdsInZone("deck", PLAYER_ONE);
+    expect(g.asPlayerOne().quest(thomasOmalleySavvyVagabond)).toBeSuccessfulCommand();
+    const runtime = g.getServerEngine().getRuntime();
+    for (const viewer of [
+      { role: "player", playerID: PLAYER_TWO },
+      { role: "spectator" },
+    ] as const) {
+      const { cardIndex } = runtime.getFilteredView(viewer).ctx.zones.private!;
+      expect(cardIndex[losingId!]).toBeDefined();
+      expect(cardIndex[untouchedId!]).toBeUndefined();
+    }
+  });
+
   it("another character's quest does not reveal or move either deck's cards", () => {
     const g = LorcanaMultiplayerTestEngine.createWithFixture(
       {
