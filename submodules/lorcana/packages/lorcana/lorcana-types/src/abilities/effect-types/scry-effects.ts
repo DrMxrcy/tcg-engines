@@ -49,6 +49,12 @@ export interface ScryEffect {
    * like Sisu - Uniting Dragon.
    */
   repeatOnHandMatch?: boolean;
+  /**
+   * If true, an "if you do" after this effect asks whether a card was put into hand,
+   * not whether cards were looked at ("you may reveal it and put it into your hand to
+   * gain 3 lore").
+   */
+  performedIfPutInHand?: boolean;
 }
 
 /**

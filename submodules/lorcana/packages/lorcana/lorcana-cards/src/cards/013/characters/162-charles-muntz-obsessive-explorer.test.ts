@@ -67,7 +67,7 @@ describe("Charles Muntz - Obsessive Explorer", () => {
     expect(testEngine.asPlayerOne().quest(charlesMuntzObsessiveExplorer)).toBeSuccessfulCommand();
     expect(
       testEngine.asPlayerOne().resolvePendingByCard(charlesMuntzObsessiveExplorer, {
-        resolveOptional: true,
+        destinations: [{ zone: "hand", cards: [kevin] }],
       }),
     ).toBeSuccessfulCommand();
 
@@ -84,9 +84,7 @@ describe("Charles Muntz - Obsessive Explorer", () => {
     });
     const me = testEngine.asPlayerOne();
     expect(me.quest(charlesMuntzObsessiveExplorer)).toBeSuccessfulCommand();
-    expect(
-      me.resolvePendingByCard(charlesMuntzObsessiveExplorer, { resolveOptional: false }),
-    ).toBeSuccessfulCommand();
+    expect(me.resolvePendingByCard(charlesMuntzObsessiveExplorer)).toBeSuccessfulCommand();
     expect(me.getPendingEffects()).toHaveLength(1);
     expect(
       me.resolveNextPending({
@@ -111,7 +109,9 @@ describe("Charles Muntz - Obsessive Explorer", () => {
     const me = testEngine.asPlayerOne();
     expect(me.quest(charlesMuntzObsessiveExplorer)).toBeSuccessfulCommand();
     expect(
-      me.resolvePendingByCard(charlesMuntzObsessiveExplorer, { resolveOptional: true }),
+      me.resolvePendingByCard(charlesMuntzObsessiveExplorer, {
+        destinations: [{ zone: "hand", cards: [kevin] }],
+      }),
     ).toBeSuccessfulCommand();
     expect(me.getCardZone(kevin)).toBe("hand");
     expect(me.getLore(PLAYER_ONE)).toBe(0);
@@ -130,6 +130,9 @@ describe("Charles Muntz - Obsessive Explorer", () => {
 
     expect(testEngine.asPlayerOne().quest(charlesMuntzObsessiveExplorer)).toBeSuccessfulCommand();
     // Non-Kevin must prompt top-or-bottom (not auto-bottom).
+    expect(
+      testEngine.asPlayerOne().resolvePendingByCard(charlesMuntzObsessiveExplorer),
+    ).toBeSuccessfulCommand();
     expect(testEngine.asPlayerOne().getPendingEffects()).toHaveLength(1);
     expect(
       testEngine.asPlayerOne().resolvePendingByCard(charlesMuntzObsessiveExplorer, {
@@ -156,6 +159,9 @@ describe("Charles Muntz - Obsessive Explorer", () => {
     });
 
     expect(testEngine.asPlayerOne().quest(charlesMuntzObsessiveExplorer)).toBeSuccessfulCommand();
+    expect(
+      testEngine.asPlayerOne().resolvePendingByCard(charlesMuntzObsessiveExplorer),
+    ).toBeSuccessfulCommand();
     expect(testEngine.asPlayerOne().getPendingEffects()).toHaveLength(1);
     expect(
       testEngine.asPlayerOne().resolvePendingByCard(charlesMuntzObsessiveExplorer, {
@@ -187,6 +193,9 @@ describe("Charles Muntz - Obsessive Explorer", () => {
         const topId = testEngine.findCardInstanceId(top, "deck", PLAYER_ONE);
         expect(
           testEngine.asPlayerOne().quest(charlesMuntzObsessiveExplorer),
+        ).toBeSuccessfulCommand();
+        expect(
+          testEngine.asPlayerOne().resolvePendingByCard(charlesMuntzObsessiveExplorer),
         ).toBeSuccessfulCommand();
         // Everything a viewer gets: the game state and the log, public and their own.
         const seenBy = (playerID: string | undefined) =>
@@ -226,9 +235,6 @@ describe("Charles Muntz - Obsessive Explorer", () => {
         for (const viewer of viewers) expect(seenBy(viewer)).not.toContain(id);
 
         expect(
-          me.resolvePendingByCard(charlesMuntzObsessiveExplorer, { resolveOptional: false }),
-        ).toBeSuccessfulCommand();
-        expect(
           me.resolveNextPending({
             destinations: [
               { zone: "deck-top", cards: [kevin] },
@@ -239,10 +245,66 @@ describe("Charles Muntz - Obsessive Explorer", () => {
         for (const viewer of viewers) expect(seenBy(viewer)).not.toContain(id);
       });
 
+      it("does not tell other viewers whether the card is Kevin until he is taken", () => {
+        const play = (top: typeof kevin) => {
+          const { testEngine, me } = questWithTop(top);
+          const seen = () => {
+            const runtime = testEngine.getServerEngine().getRuntime();
+            const history = testEngine.asServer().getMoveLogHistory();
+            const shown = {
+              views: viewers.map((playerID) =>
+                runtime.getFilteredView(
+                  playerID ? { role: "player", playerID } : { role: "spectator" },
+                ),
+              ),
+              boards: others.map((playerId) => testEngine.asLorcanaPlayer(playerId).getBoard()),
+              logs: viewers.map((playerID) =>
+                history.map((log) => [
+                  log.moveType,
+                  log.public,
+                  log.privateByPlayerId?.[playerID as never],
+                ]),
+              ),
+            };
+            // Match ids and clocks differ between any two matches.
+            return JSON.parse(
+              JSON.stringify(shown, (key, value) =>
+                ["matchID", "gameID", "rulesetHash", "timestamp", "timerView", "time"].includes(key)
+                  ? undefined
+                  : value,
+              ),
+            );
+          };
+          const asked = seen();
+          expect(asked.boards[0].pendingEffects).toHaveLength(1);
+          expect(
+            me.resolveNextPending({
+              destinations: [
+                { zone: "deck-top", cards: [] },
+                { zone: "deck-bottom", cards: [top] },
+              ],
+            }),
+          ).toBeSuccessfulCommand();
+          return { asked, answered: seen() };
+        };
+        expect(play(kevin)).toEqual(play(topCard));
+      });
+
+      it("does not let a card that is not Kevin be taken", () => {
+        const { me } = questWithTop(topCard);
+        expect(
+          me.resolveNextPending({ destinations: [{ zone: "hand", cards: [topCard] }] }),
+        ).not.toBeSuccessfulCommand();
+        expect(me.getCardZone(topCard)).toBe("deck");
+        expect(me.getLore(PLAYER_ONE)).toBe(charlesMuntzObsessiveExplorer.lore);
+      });
+
       it("reveals Kevin to everyone when he is taken", () => {
         const { testEngine, me, id, seenBy } = questWithTop(kevin);
         expect(
-          me.resolvePendingByCard(charlesMuntzObsessiveExplorer, { resolveOptional: true }),
+          me.resolvePendingByCard(charlesMuntzObsessiveExplorer, {
+            destinations: [{ zone: "hand", cards: [kevin] }],
+          }),
         ).toBeSuccessfulCommand();
         expect(me.getCardZone(kevin)).toBe("hand");
         expect(me.getLore(PLAYER_ONE)).toBe(charlesMuntzObsessiveExplorer.lore + 3);

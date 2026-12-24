@@ -86,41 +86,44 @@ export const charlesMuntzObsessiveExplorer: CharacterCard = {
         on: "SELF",
         timing: "whenever",
       },
+      // One question whatever the card is: a question asked only for Kevin would tell the
+      // other players that he is on top.
       effect: {
-        type: "reveal-and-route",
-        target: "CONTROLLER",
-        visibility: "controller",
-        routes: [
+        type: "sequence",
+        steps: [
           {
-            condition: {
-              type: "revealed-is-character-named",
-              name: "Kevin",
-            },
-            destination: {
-              zone: "hand",
-            },
-            optional: true,
-            sideEffects: [
+            type: "scry",
+            amount: 1,
+            target: "CONTROLLER",
+            performedIfPutInHand: true,
+            destinations: [
               {
-                type: "gain-lore",
-                amount: 3,
-                target: "CONTROLLER",
+                zone: "hand",
+                min: 0,
+                max: 1,
+                reveal: true,
+                filters: [
+                  { type: "card-type", cardType: "character" },
+                  { type: "has-name", name: "Kevin" },
+                ],
+              },
+              {
+                zone: "deck-top",
+                min: 0,
+                max: 1,
+              },
+              {
+                zone: "deck-bottom",
+                remainder: true,
               },
             ],
           },
+          {
+            type: "conditional",
+            condition: { type: "if-you-do" },
+            then: { type: "gain-lore", amount: 3, target: "CONTROLLER" },
+          },
         ],
-        fallback: {
-          destinations: [
-            {
-              zone: "deck-top",
-              max: 1,
-            },
-            {
-              zone: "deck-bottom",
-              remainder: true,
-            },
-          ],
-        },
       },
       text: "FIND THAT BIRD! Whenever this character quests, look at the top card of your deck. If it's a character card named Kevin, you may reveal it and put it into your hand to gain 3 lore. Otherwise, put it on either the top or the bottom of your deck.",
     },
