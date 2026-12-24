@@ -21,6 +21,7 @@ import type { MoveLog } from "../types/move-log";
 import {
   isCardVisibleToRole,
   isCardVisibleViaReveal,
+  isLimboZoneKey,
   isPublicProjectionZone,
 } from "./card-visibility";
 
@@ -54,7 +55,7 @@ const PUBLIC_VIEWER: ViewRoleContext = { role: "spectator" };
 
 /** Whether a card moved here faceup is shown to every player on the way. */
 function isFaceupZone(zoneKey: string): boolean {
-  return isPublicProjectionZone(zoneKey) || zoneKey === "limbo" || zoneKey.startsWith("limbo:");
+  return isPublicProjectionZone(zoneKey) || isLimboZoneKey(zoneKey);
 }
 
 export function createMoveVisibility(input: MoveVisibilityInput): MoveVisibility {

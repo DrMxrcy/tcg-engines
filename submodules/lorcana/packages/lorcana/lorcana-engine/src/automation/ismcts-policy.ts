@@ -281,6 +281,12 @@ function sampleDeterminization(
   sampled.ctx.zones.reveals.active = structuredClone(hidden.reveals);
   if (relabel.size > 0) {
     sampled.G = relabelIds(sampled.G, relabel) as LorcanaMatchState["G"];
+    // A card in play names the cards under it, which may be facedown slots.
+    for (const meta of Object.values(zones.cardMeta)) {
+      if (meta?.cardsUnder) {
+        meta.cardsUnder = relabelIds(meta.cardsUnder, relabel) as typeof meta.cardsUnder;
+      }
+    }
   }
   sampled.ctx.matchID = matchID;
   sampled.ctx.random.seed = seed;

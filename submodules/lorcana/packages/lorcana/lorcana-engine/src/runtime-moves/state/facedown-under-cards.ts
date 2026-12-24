@@ -34,6 +34,7 @@ import type {
   PlayCardExecutionContext,
 } from "../resolution/action-effects/types";
 import { getCoconutSourceIds } from "./coconut-source";
+import { isFacedownUnderCardMeta } from "./facedown-under-meta";
 import { isPlayerRemovedFromGame } from "./player-removal";
 import { unrecordCardPutIntoDiscardThisTurn } from "./turn-metrics";
 
@@ -92,10 +93,9 @@ export function getFacedownCardsUnder(
   if (cardType !== "character" && cardType !== "location") {
     return [];
   }
-  return topMeta.cardsUnder.filter((cardId) => {
-    const meta = ctx.cards.getMeta(String(cardId)) as LorcanaCardMeta | undefined;
-    return meta?.underFacedown === true || meta?.publicFaceState === "faceDown";
-  });
+  return topMeta.cardsUnder.filter((cardId) =>
+    isFacedownUnderCardMeta(ctx.cards.getMeta(String(cardId))),
+  );
 }
 
 /** Note cards that just went to their owners' discards, if a Coconut lets the owners keep them. */

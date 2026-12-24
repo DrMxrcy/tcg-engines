@@ -18,6 +18,7 @@ import type {
   ZoneRevealWindow,
 } from "./types";
 import type { ZoneRegistry } from "./zone-registry";
+import { isFacedownUnderCardMeta } from "../../runtime-moves/state/facedown-under-meta";
 import { revealWindowCoversCard } from "./reveal-window-coverage";
 
 // =============================================================================
@@ -64,7 +65,6 @@ function filterZones(
   role: Role,
   playerID?: string,
 ): FilteredTCGCtx["zones"] {
-  const filteredPublic = { ...zones.public };
   const filteredReveals = filterReveals(zones.reveals.active, role, playerID);
 
   // Every non-judge viewer starts with the public board. Face-down public
@@ -90,12 +90,28 @@ function filterZones(
   }
 
   return {
-    public: filteredPublic,
+    public: role === "judge" ? zones.public : filterZoneSummaries(zones, filteredPrivate),
     private: filteredPrivate,
     reveals: {
       active: filteredReveals,
     },
   };
+}
+
+/** A summary's top card is named only when the viewer can identify it. */
+function filterZoneSummaries(
+  zones: ZoneRuntimeState,
+  filteredPrivate: ZoneRuntimeState["private"],
+): ZoneRuntimeState["public"] {
+  const zoneSummaries = Object.fromEntries(
+    Object.entries(zones.public.zoneSummaries).map(([zoneId, summary]) => {
+      const topCardId = summary.topPublicCardID;
+      return topCardId === undefined || topCardId in filteredPrivate.cardIndex
+        ? [zoneId, summary]
+        : [zoneId, { ...summary, topPublicCardID: filteredPrivate.zoneCards[zoneId]?.at(-1) }];
+    }),
+  );
+  return { ...zones.public, zoneSummaries };
 }
 
 function hiddenProjectionCardId(zoneId: string, index: number): string {
@@ -105,7 +121,13 @@ function hiddenProjectionCardId(zoneId: string, index: number): string {
 
 function projectFaceDownMeta(meta: Record<string, unknown> | undefined): Record<string, unknown> {
   const state = meta?.state;
-  return state === "ready" || state === "exerted" ? { state } : {};
+  return {
+    ...(state === "ready" || state === "exerted" ? { state } : {}),
+    // Everyone sees which card a facedown card is under.
+    ...(meta?.stackParentId !== undefined
+      ? { stackParentId: meta.stackParentId, underFacedown: true }
+      : {}),
+  };
 }
 
 function isRevealedToViewer(
@@ -124,6 +146,7 @@ function filterPublicZoneCards(
   const filteredZoneCards: Record<string, string[]> = {};
   const filteredCardIndex: ZoneRuntimeState["private"]["cardIndex"] = {};
   const filteredCardMeta: ZoneRuntimeState["private"]["cardMeta"] = {};
+  const projectedIds = new Map<string, string>();
 
   for (const [zoneId, cardIds] of Object.entries(zones.private.zoneCards)) {
     const zoneDef = zoneRegistry[zoneId];
@@ -132,9 +155,14 @@ function filterPublicZoneCards(
     }
 
     filteredZoneCards[zoneId] = cardIds.map((cardId, index) => {
+      const meta = zones.private.cardMeta[cardId];
       const identityVisible =
-        zoneDef.faceDown !== true || isRevealedToViewer(cardId, reveals, zones.private.cardIndex);
+        (zoneDef.faceDown !== true && !isFacedownUnderCardMeta(meta)) ||
+        isRevealedToViewer(cardId, reveals, zones.private.cardIndex);
       const projectedCardId = identityVisible ? cardId : hiddenProjectionCardId(zoneId, index);
+      if (!identityVisible) {
+        projectedIds.set(cardId, projectedCardId);
+      }
       const indexEntry = zones.private.cardIndex[cardId];
 
       if (indexEntry) {
@@ -144,7 +172,6 @@ function filterPublicZoneCards(
         };
       }
 
-      const meta = zones.private.cardMeta[cardId];
       const projectedMeta = identityVisible ? meta : projectFaceDownMeta(meta);
       if (projectedMeta && Object.keys(projectedMeta).length > 0) {
         filteredCardMeta[projectedCardId] = projectedMeta;
@@ -152,6 +179,17 @@ function filterPublicZoneCards(
 
       return projectedCardId;
     });
+  }
+
+  // A card names the cards under it: name its facedown ones by their projection id.
+  for (const [cardId, meta] of Object.entries(filteredCardMeta)) {
+    const cardsUnder: unknown = meta.cardsUnder;
+    if (Array.isArray(cardsUnder) && cardsUnder.some((id) => projectedIds.has(id))) {
+      filteredCardMeta[cardId] = {
+        ...meta,
+        cardsUnder: cardsUnder.map((id) => projectedIds.get(id) ?? id),
+      };
+    }
   }
 
   return {

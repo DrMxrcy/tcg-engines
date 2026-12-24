@@ -3,7 +3,7 @@
 // cards the acting seat cannot see, and it never mutates the real server.
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "bun:test";
-import { createRecordCardCatalog, type PlayerId } from "#core";
+import { createRecordCardCatalog, type CardInstanceId, type PlayerId } from "#core";
 import { chooseIsmctsMove as chooseFromPackageRoot } from "../index";
 import { LorcanaServer } from "../lorcana-server";
 import { PLAYER_ONE, PLAYER_TWO, createMockCharacter } from "../testing";
@@ -324,6 +324,36 @@ describe("ISMCTS policy", () => {
       const dealtInk = sampled.ctx.zones.private.zoneCards[`inkwell:${opponentId}`]![0]!;
       expect(sampled.ctx.zones.private.cardMeta[dealtInk]).toEqual({ state: "exerted" } as never);
     }
+  });
+
+  it("re-deals a card facedown under another card and keeps its place", () => {
+    const base = midGame("ismcts-under", "ismcts-under-a");
+    const actorId = base.getCurrentActorId()!;
+    const state = structuredClone(base.getState()) as LorcanaMatchState;
+    const zones = state.ctx.zones.private;
+    const [parentId] = [PLAYER_ONE, PLAYER_TWO].flatMap(
+      (playerId) => zones.zoneCards[`play:${playerId}`] ?? [],
+    ) as [CardInstanceId];
+    const underId = zones.zoneCards[`deck:${actorId}`]!.pop() as CardInstanceId;
+    zones.zoneCards[`limbo:${actorId}`] = [underId];
+    zones.cardIndex[underId] = {
+      ...zones.cardIndex[underId]!,
+      zoneKey: `limbo:${actorId}`,
+      index: 0,
+    };
+    zones.cardMeta[underId] = { stackParentId: parentId, underFacedown: true };
+    zones.cardMeta[parentId] = { ...zones.cardMeta[parentId], cardsUnder: [underId] };
+    const server = serverWithState(state, "ismcts-under-b");
+
+    const dealt = ["under-1", "under-2", "under-3"].map((seed) => {
+      const { cardMeta, zoneCards } = determinizeLorcanaStateForActor(server, actorId, seed).ctx
+        .zones.private;
+      const cards = zoneCards[`limbo:${actorId}`]!;
+      expect(cardMeta[parentId]?.cardsUnder).toEqual(cards as CardInstanceId[]);
+      expect(cardMeta[cards[0]!]).toEqual({ stackParentId: parentId, underFacedown: true });
+      return cards[0]!;
+    });
+    expect(dealt.some((id) => id !== underId)).toBe(true);
   });
 
   it("makes determinized copies untimed, so a timed match searches alike twice", () => {
