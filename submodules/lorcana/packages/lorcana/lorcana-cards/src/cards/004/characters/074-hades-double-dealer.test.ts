@@ -142,6 +142,27 @@ describe("Hades - Double Dealer", () => {
       expect(testEngine.asPlayerOne().getCardZone(madamMimFox)).toBe("hand");
     });
 
+    // CR 4.4.2, 1.5.3: an ability whose cost can't be paid can't be used, so it isn't offered.
+    it("is offered only while Hades is ready and dry", () => {
+      const offered = (hades: { exerted?: boolean; isDrying?: boolean }) => {
+        const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+          play: [{ card: hadesDoubleDealer, ...hades }, mickeyBraveLittleTailor, madamMimFox],
+          hand: [mickeyMouseTrueFriend],
+        });
+        const player = testEngine.asPlayerOne();
+        const hadesId = testEngine.findCardInstanceId(hadesDoubleDealer, "play", "player_one");
+        const move = player.getAvailableMoves().find((m) => m.moveId === "activateAbility");
+        return (
+          (move?.selectableCardIds?.includes(hadesId) ?? false) &&
+          player.getMoveOptions("activateAbility", hadesId).length > 0
+        );
+      };
+
+      expect(offered({})).toBe(true);
+      expect(offered({ exerted: true })).toBe(false);
+      expect(offered({ isDrying: true })).toBe(false);
+    });
+
     it("does not let you banish Hades himself as the character cost", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
         play: [hadesDoubleDealer],

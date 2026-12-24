@@ -1074,6 +1074,24 @@ export const activateAbility: LorcanaMoveDefinition<"activateAbility"> = {
       }
     }
 
+    // CR 4.4.2: without the ink, or with the card exerted or drying, the ability can't be used,
+    // so say that before asking which cards pay the rest of the cost.
+    const costPayer = {
+      framework: ctx.framework,
+      cards: ctx.cards,
+      playerId: currentPlayer,
+      G: ctx.G as { inkDrops?: Record<string, number> },
+    };
+    const exertCostCards = buildExertCostCards(ctx, cardId as CardInstanceId, cardDef, ability);
+    const ownCostValidation = validateBasicCost(
+      costPayer,
+      { ink: cost.ink, exertCards: exertCostCards.filter((card) => card.cardId === cardId) },
+      { inkDrops: ctx.args.inkDrops },
+    );
+    if (!ownCostValidation.valid) {
+      return ownCostValidation;
+    }
+
     const exertCharacterCostValidation = validateExertCharacterCostSelections(
       ctx,
       currentPlayer,
@@ -1121,16 +1139,8 @@ export const activateAbility: LorcanaMoveDefinition<"activateAbility"> = {
     if (!revealCostValidation.valid) return revealCostValidation;
 
     const costValidation = validateBasicCost(
-      {
-        framework: ctx.framework,
-        cards: ctx.cards,
-        playerId: currentPlayer,
-        G: ctx.G as { inkDrops?: Record<string, number> },
-      },
-      {
-        ink: cost.ink,
-        exertCards: buildExertCostCards(ctx, cardId as CardInstanceId, cardDef, ability),
-      },
+      costPayer,
+      { ink: cost.ink, exertCards: exertCostCards },
       { inkDrops: ctx.args.inkDrops },
     );
     if (!costValidation.valid) {
