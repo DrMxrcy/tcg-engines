@@ -1,0 +1,58 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/resolve-effect.ts
+  s_4f5aa90852799f::t_4bcd2b5b080be9 989,993
+  s_4f5aa90852799f::t_ec569f5d99845e 26-29
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/selection-context.ts
+  s_4f5aa90852799f::t_92c2c232924a5e 462-476
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/resolve-bag.ts
+  s_4f5aa90852799f::t_c26f2e53387570 1350
+  s_4f5aa90852799f::t_d5a2771468d668 1354
+  s_4f5aa90852799f::t_2e706c511d4276 1366-1367
+  s_4f5aa90852799f::t_a48d33735ff880 50
+  s_4f5aa90852799f::t_fcbf75ecadeffb 1006,1008-1009
+  s_4f5aa90852799f::t_09dc42228c4cd3 464-467,471,474-481
+  s_4f5aa90852799f::t_213febc3d4320e 470
+  s_4f5aa90852799f::t_89d19d675ab027 468-469,473,1519
+  s_4f5aa90852799f::t_2fed00bc754b15 101,105
+  s_4f5aa90852799f::t_f2cf913682382f 1007
+  s_4f5aa90852799f::t_7d0e064a1ea712 24-27
+  s_4f5aa90852799f::t_3f8da5b88a3e8b 797,801
+  s_4f5aa90852799f::t_75aaf675083266 61-65
+  s_4f5aa90852799f::t_c8c820f8ba8a63 472
+  s_4f5aa90852799f::t_ceea9aaf85aca0 714
+submodules/lorcana/packages/lorcana/lorcana-engine/src/targeting/runtime/target-analysis.ts
+  s_4f5aa90852799f::t_449f924771fb02 2165-2167,2169-2174,2176,2181
+  s_4f5aa90852799f::t_fdccc40f3bb0c8 140-144
+  s_4f5aa90852799f::t_056ec8a892016b 2095,2162-2164,2168,2175,2177-2180
+  s_4f5aa90852799f::t_0526f55b02c365 136-139
+  s_4f5aa90852799f::t_40bda37a9d763d 2130-2161,2182-2183
+  s_4f5aa90852799f::t_424c6c588a6d8f 2084-2094,2096-2099
+  s_4f5aa90852799f::t_dd28e8e65acc78 2278-2285
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/illegal-answers.test.ts
+  s_4f5aa90852799f::t_84134d9e80663d 73
+  s_4f5aa90852799f::t_297772f9476eeb 1-40,42-72,74-103,105-144
+  s_4f5aa90852799f::t_b82f9f952d633f 41
+  s_4f5aa90852799f::t_d7d65251f8d5e5 104
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/moves/abilities/activate-ability.ts
+  s_4f5aa90852799f::t_b4763c93e9d722 17
+  s_4f5aa90852799f::t_18b9fa232b1d33 953,1478
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/moves/core/play-card.ts
+  s_4f5aa90852799f::t_8f74ec4b7d716f 2238-2240
+  s_4f5aa90852799f::t_72ad0b08177399 36
+  s_4f5aa90852799f::t_9ace6985c81c36 164
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6fed6d27259b0f03b3b020541bbf34b6b3a36c6a",
+  "prompts": {},
+  "sessions": {
+    "s_4f5aa90852799f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "24834716-0d0c-400a-b31d-08311792286f",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
