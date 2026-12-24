@@ -350,28 +350,32 @@ function isHiddenCardReference(
  * Removes every reference to a card the viewer cannot see: card-id strings,
  * card-id keys, and array entries describing such a card (`{ cardId, label, cost, ... }`).
  * Used on pending choices the viewer is not making, so another player's private
- * look (scry, deck search, look at a hand) does not reach their board.
+ * look (scry, deck search, look at a hand) does not reach their board, and on the
+ * viewer's own choices for everything but the cards the choice offers them.
  */
 function redactHiddenCardReferences(
   value: unknown,
   state: LorcanaMatchState,
   roleCtx: ViewRoleContext,
+  offeredCardIds: ReadonlySet<string> = new Set(),
 ): unknown {
+  const isHidden = (candidate: unknown): boolean =>
+    isHiddenCardReference(candidate, state, roleCtx) && !offeredCardIds.has(candidate as string);
   if (Array.isArray(value)) {
     const redacted: unknown[] = [];
     for (const entry of value) {
-      if (isHiddenCardReference(entry, state, roleCtx)) {
+      if (isHidden(entry)) {
         continue;
       }
       if (
         entry &&
         typeof entry === "object" &&
         !Array.isArray(entry) &&
-        isHiddenCardReference((entry as Record<string, unknown>).cardId, state, roleCtx)
+        isHidden((entry as Record<string, unknown>).cardId)
       ) {
         continue;
       }
-      redacted.push(redactHiddenCardReferences(entry, state, roleCtx));
+      redacted.push(redactHiddenCardReferences(entry, state, roleCtx, offeredCardIds));
     }
     return redacted;
   }
@@ -382,13 +386,10 @@ function redactHiddenCardReferences(
 
   const redacted: Record<string, unknown> = {};
   for (const [key, child] of Object.entries(value)) {
-    if (
-      isHiddenCardReference(key, state, roleCtx) ||
-      isHiddenCardReference(child, state, roleCtx)
-    ) {
+    if (isHidden(key) || isHidden(child)) {
       continue;
     }
-    redacted[key] = redactHiddenCardReferences(child, state, roleCtx);
+    redacted[key] = redactHiddenCardReferences(child, state, roleCtx, offeredCardIds);
   }
   return redacted;
 }
@@ -516,6 +517,9 @@ export function filterLorcanaGForViewer(
     ...redact(rest),
     turnMetadata: {
       ...redact(turnMetadata),
+      ...(turnMetadata?.inkedThisTurn
+        ? { inkedThisTurn: nameless(turnMetadata.inkedThisTurn) }
+        : {}),
       ...(turnMetadata?.cardsPutIntoInkwellThisTurn
         ? { cardsPutIntoInkwellThisTurn: nameless(turnMetadata.cardsPutIntoInkwellThisTurn) }
         : {}),
@@ -584,8 +588,10 @@ function projectPlayerBoard(args: {
   playerId: PlayerId;
   cards: Record<string, LorcanaProjectedCard>;
   rawCards: ReturnType<typeof createCardQueryAPIForState>;
+  offeredCardIds: ReadonlySet<string>;
 }): LorcanaProjectedPlayerBoard {
-  const { state, rawBoard, staticResources, roleCtx, playerId, cards, rawCards } = args;
+  const { state, rawBoard, staticResources, roleCtx, playerId, cards, rawCards, offeredCardIds } =
+    args;
   const actorPlayerId =
     roleCtx.role === "player" ? (roleCtx.playerID as PlayerId | undefined) : undefined;
   const registerCard = (projectedCard: LorcanaProjectedCard): LorcanaProjectedCardId => {
@@ -687,7 +693,11 @@ function projectPlayerBoard(args: {
         rawCardId: cardId,
         // No name for anyone (CR 7.5.4). The owner keeps the id: the bot remembers what it
         // inked, and a client can show the owner their inkwell once the game is over.
-        keepsId: roleCtx.role === "judge" || actorPlayerId === playerId,
+        // The chooser of a prompt keeps the ids it offers, to match them to these slots.
+        keepsId:
+          roleCtx.role === "judge" ||
+          actorPlayerId === playerId ||
+          (cardId !== undefined && offeredCardIds.has(cardId)),
         rawBoard,
       }),
     );
@@ -750,7 +760,7 @@ function projectPlayerBoard(args: {
           ownerId: playerId,
           slotIndex: index,
           rawCardId: cardId,
-          keepsId: isCardVisibleToRole(state, cardId, roleCtx),
+          keepsId: isCardVisibleToRole(state, cardId, roleCtx) || offeredCardIds.has(cardId),
           rawBoard,
         }),
       );
@@ -968,6 +978,7 @@ export function projectLorcanaBoardView(
   // This projects the entire board, with no hidden information
   const rawBoard: LorcanaBoardProjection = projection.board;
   const cards: Record<string, LorcanaProjectedCard> = {};
+  const offeredCardIds = getOfferedCardIds(state, roleCtx);
 
   const players = Object.fromEntries(
     state.ctx.playerIds.map((playerId) => [
@@ -980,6 +991,7 @@ export function projectLorcanaBoardView(
         playerId: playerId as PlayerId,
         cards,
         rawCards,
+        offeredCardIds,
       }),
     ]),
   );
@@ -1031,9 +1043,13 @@ export function projectLorcanaBoardView(
           !isViewerTheChooser(roleCtx, payloadRecord?.chooserId ?? payloadRecord?.controllerId);
         const redact = <T>(value: T): T =>
           redactForViewer ? (redactHiddenCardReferences(value, state, roleCtx) as T) : value;
+        const visiblePayload =
+          roleCtx.role === "judge" || redactForViewer
+            ? redact(payload)
+            : redactHiddenCardReferences(payload, state, roleCtx, offeredCardIds);
         return {
           ...pendingEffect,
-          payload: redact(payload),
+          payload: visiblePayload,
           abilityIndex:
             pendingEffect.source === "game" &&
             pendingEffect.payload &&
@@ -1114,7 +1130,15 @@ export function projectLorcanaBoardView(
         chooserId,
         sourceId: entry.sourceId,
         abilityIndex: entry.abilityIndex,
-        payload: redactForViewer ? redactHiddenCardReferences(payload, state, roleCtx) : payload,
+        payload:
+          roleCtx.role === "judge"
+            ? payload
+            : redactHiddenCardReferences(
+                payload,
+                state,
+                roleCtx,
+                redactForViewer ? undefined : collectChoiceCardIds(selectionContext),
+              ),
         selectionContext: redactForViewer
           ? (redactHiddenCardReferences(
               selectionContext,

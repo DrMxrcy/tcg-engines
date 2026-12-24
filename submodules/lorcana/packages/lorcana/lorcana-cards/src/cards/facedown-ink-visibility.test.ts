@@ -9,6 +9,8 @@ import {
 } from "@tcg/lorcana-engine/testing";
 import { oneJumpAhead } from "./001/actions/164-one-jump-ahead";
 import { theFatesOnlyOneEye } from "./004/characters/089-the-fates-only-one-eye";
+import { cheshireCatInexplicable } from "./010/characters/060-cheshire-cat-inexplicable";
+import { visitingChristmasPast } from "./011/actions/162-visiting-christmas-past";
 import { jiminyCricketGhostOfChristmasPast } from "./011/characters/146-jiminy-cricket-ghost-of-christmas-past";
 
 const secret = createMockCharacter({ id: "facedown-ink-secret", name: "Secret", cost: 1 });
@@ -88,6 +90,69 @@ describe("cards nobody can look at", () => {
       const [slot, ...others] = board.cards[parentId]!.cardsUnder!;
       expect(others).toEqual([]);
       expect(board.cards[slot!]).toMatchObject({ zone: "limbo", hidden: true });
+    }
+  });
+
+  it("a waiting Boost trigger does not name the card to its owner", () => {
+    const g = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        play: [{ card: cheshireCatInexplicable, isDrying: false, damage: 1 }],
+        inkwell: 10,
+        deck: [secret],
+      },
+      { play: [secret], deck: 1 },
+    );
+    expect(
+      g.asPlayerOne().activateAbility(cheshireCatInexplicable, { ability: "Boost" }),
+    ).toBeSuccessfulCommand();
+    const [underId] = g.getCardInstanceIdsInZone("limbo", PLAYER_ONE);
+    expect(g.asPlayerOne().getBagCount()).toBe(1);
+
+    for (const viewer of VIEWERS) {
+      expect(JSON.stringify(boardFor(g, viewer))).not.toContain(`"${underId}"`);
+    }
+  });
+
+  it("the chooser can tell which offered facedown card is under which character", () => {
+    const g = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        play: [{ card: jiminyCricketGhostOfChristmasPast, isDrying: false }],
+        hand: [visitingChristmasPast],
+        inkwell: 10,
+        deck: [secret],
+      },
+      { deck: 1 },
+    );
+    const parentId = g.findCardInstanceId(jiminyCricketGhostOfChristmasPast, "play", PLAYER_ONE);
+    expect(
+      g.asPlayerOne().activateAbility(jiminyCricketGhostOfChristmasPast, { ability: "Boost" }),
+    ).toBeSuccessfulCommand();
+    const [underId] = g.getCardInstanceIdsInZone("limbo", PLAYER_ONE);
+    expect(g.asPlayerOne().playCard(visitingChristmasPast)).toBeSuccessfulCommand();
+
+    const [chooser, ...others] = VIEWERS;
+    const board = boardFor(g, chooser!);
+    expect(board.cards[parentId]!.cardsUnder).toEqual([underId!]);
+    expect(board.cards[underId!]).toMatchObject({ zone: "limbo", hidden: true });
+    expect(JSON.stringify(board)).not.toContain(secret.id);
+    for (const viewer of others) {
+      expect(JSON.stringify(boardFor(g, viewer))).not.toContain(`"${underId}"`);
+    }
+  });
+
+  it("a player's own view still counts the card they inked after its reveal has ended", () => {
+    const free = createMockCharacter({ id: "facedown-ink-free", name: "Free", cost: 0 });
+    const g = LorcanaMultiplayerTestEngine.createWithFixture(
+      { hand: [secret, free, free, free, free, free], deck: 1 },
+      { deck: 1 },
+    );
+    expect(g.asPlayerOne().ink(secret)).toBeSuccessfulCommand();
+    for (const cardId of g.getCardInstanceIdsInZone("hand", PLAYER_ONE)) {
+      expect(g.asPlayerOne().playCard(cardId)).toBeSuccessfulCommand();
+    }
+
+    for (const viewer of VIEWERS) {
+      expect(viewFor(g, viewer).G.turnMetadata.inkedThisTurn).toHaveLength(1);
     }
   });
 
