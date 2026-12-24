@@ -120,4 +120,34 @@ describe("MegaBot", () => {
 
     expect(testEngine.asPlayerTwo().getCardZone(damagedCharacter)).toBe("discard");
   });
+
+  // CR 4.4.3: the cost is paid first, so MegaBot has left play when the item is chosen.
+  it("can't be chosen as its own target", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+      { deck: 2, play: [megabot] },
+      { deck: 2, play: [pawpsicle, { card: damagedCharacter, damage: 1 }] },
+    );
+    const player = testEngine.asPlayerOne();
+    const megabotId = testEngine.findCardInstanceId(megabot, "play", "player_one");
+    const pawpsicleId = testEngine.findCardInstanceId(pawpsicle, "play", "player_two");
+
+    const damagedId = testEngine.findCardInstanceId(damagedCharacter, "play", "player_two");
+
+    // One proposal for each mode, each with that mode's target only.
+    expect(player.enumerateAutomatedActions().candidates).toEqual([
+      expect.objectContaining({ cardId: megabotId, choiceIndex: 0, targets: [pawpsicleId] }),
+      expect.objectContaining({ cardId: megabotId, choiceIndex: 1, targets: [damagedId] }),
+    ]);
+
+    const slots = player.getActivateAbilityEffectTargetLayout(megabotId, 0)?.slots ?? [];
+    expect(slots.flatMap((slot) => slot.cardCandidates)).not.toContain(megabotId);
+
+    expect(player.activateAbility(megabot, { choiceIndex: 0, targets: [megabotId] })).toMatchObject(
+      { success: false, errorCode: "INVALID_ACTION_TARGET" },
+    );
+    // "Banish chosen item" can't take the damaged character of the other mode.
+    expect(
+      player.activateAbility(megabot, { choiceIndex: 0, targets: [damagedCharacter] }).success,
+    ).toBe(false);
+  });
 });

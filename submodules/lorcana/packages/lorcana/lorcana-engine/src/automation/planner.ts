@@ -1252,6 +1252,7 @@ function buildTargetVariants(args: {
   selectionContext?: DeepReadonly<ResolutionSelectionContext>;
   diagnostics: AutomatedActionDiagnostic[];
   effect: Effect | undefined;
+  excludedTargetId?: CardInstanceId;
   family: AutomatedActionCandidate["family"];
   sourceCardId: CardInstanceId;
   searchCaps: AutomatedActionSearchCaps;
@@ -1263,6 +1264,7 @@ function buildTargetVariants(args: {
     selectionContext,
     diagnostics,
     effect,
+    excludedTargetId,
     family,
     sourceCardId,
     searchCaps,
@@ -1371,7 +1373,9 @@ function buildTargetVariants(args: {
   }
 
   const rawPool = [
-    ...analysis.cardCandidates.map((cardId) => String(cardId) as AutomatedActionTargetId),
+    ...analysis.cardCandidates
+      .filter((cardId) => cardId !== excludedTargetId)
+      .map((cardId) => String(cardId) as AutomatedActionTargetId),
     ...analysis.playerCandidates.map((playerId) => String(playerId) as AutomatedActionTargetId),
   ];
   if (analysis.requiresExplicitSelection && rawPool.length === 0) {
@@ -1657,6 +1661,31 @@ function expandOrderedTargetVariants(args: {
   return { count: orderingCount, variants: orderedVariants };
 }
 
+/**
+ * "Choose one" picks a mode first, and only that mode's targets matter. Planning the whole
+ * effect would add up the targets of every mode.
+ */
+function buildActivationVariants(
+  args: Parameters<typeof buildResolutionVariants>[0],
+): AutomatedActionResolutionVariant[] | null {
+  const modes = (args.effect as { type?: string; options?: Effect[] } | undefined)?.options;
+  if (
+    args.effect?.type !== "or" ||
+    !modes ||
+    modes.length > args.searchCaps.choiceIndices ||
+    modes.some((mode) => inspectImmediateResolutionShape(mode).choiceCount > 0)
+  ) {
+    return buildResolutionVariants(args);
+  }
+  const variants = modes.flatMap((effect, choiceIndex) =>
+    (buildResolutionVariants({ ...args, effect }) ?? []).map((variant) => ({
+      ...variant,
+      choiceIndex,
+    })),
+  );
+  return variants.length > 0 ? variants : null;
+}
+
 function buildResolutionVariants(args: {
   adapter: AutomatedActionPlannerAdapter;
   analysisPlayerId: PlayerId;
@@ -1665,6 +1694,8 @@ function buildResolutionVariants(args: {
   diagnostics: AutomatedActionDiagnostic[];
   effect: Effect | undefined;
   effectId?: string;
+  /** A card that can't be chosen, such as one banished to pay for the ability. */
+  excludedTargetId?: CardInstanceId;
   family: AutomatedActionCandidate["family"];
   pendingKind?: PendingActionEffect["kind"];
   searchCaps: AutomatedActionSearchCaps;
@@ -1678,6 +1709,7 @@ function buildResolutionVariants(args: {
     diagnostics,
     effect,
     effectId,
+    excludedTargetId,
     family,
     pendingKind,
     searchCaps,
@@ -1776,6 +1808,7 @@ function buildResolutionVariants(args: {
     selectionContext: baseResolutionInput?.selectionContext,
     diagnostics,
     effect: planningEffect,
+    excludedTargetId,
     family,
     sourceCardId,
     searchCaps,
@@ -2857,11 +2890,13 @@ function enumerateActivateAbilityCandidates(args: {
         continue;
       }
 
-      const resolutionVariants = buildResolutionVariants({
+      const resolutionVariants = buildActivationVariants({
         adapter,
         analysisPlayerId: actorId,
         diagnostics,
         effect: ability.effect as Effect | undefined,
+        // CR 4.4.3: the cost is paid before targets are chosen.
+        excludedTargetId: ability.cost?.banishSelf ? cardId : undefined,
         family: "activateAbility",
         searchCaps,
         sourceCardId: cardId,
