@@ -1,0 +1,32 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/composed-effect-resolver.ts
+  s_e4c6f0cd410830::t_33fa34e682a797 2772-2783
+  s_e4c6f0cd410830::t_feac9b9ffe1c7f 8-9
+submodules/lorcana/packages/lorcana/lorcana-engine/src/targeting/runtime/target-resolver.ts
+  s_e4c6f0cd410830::t_96eaf0f1f42443 1257-1259
+submodules/lorcana/packages/lorcana/lorcana-types/src/targeting/shared.ts
+  s_e4c6f0cd410830::t_ac532cc7248202 39-40
+submodules/lorcana/packages/lorcana/lorcana-types/src/expressions/index.ts
+  s_e4c6f0cd410830::t_37baae7acf70f6 311
+  s_e4c6f0cd410830::t_93444684bf70f9 252-257
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/rules/__tests__/ink-drop-replacement-choice.test.ts
+  s_e4c6f0cd410830::t_6e7e8130d3fe76 70-140
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/put-into-inkwell-effect.ts
+  s_e4c6f0cd410830::t_4cda7cd4cbce08 57
+  s_e4c6f0cd410830::t_a668a40bada2c2 58-59
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ce75418db205a81ec0f89126ae010a97ee696aa9",
+  "prompts": {},
+  "sessions": {
+    "s_e4c6f0cd410830": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "38c89785-ec19-4d28-bb06-241dd59a7b1c",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}

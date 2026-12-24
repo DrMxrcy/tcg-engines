@@ -1,0 +1,54 @@
+submodules/lorcana/packages/lorcana/lorcana-simulator/src/testing/animation-packets/derived-animations.ts
+  s_e4c6f0cd410830::t_a1cb494cc5bb1b 1-38
+submodules/lorcana/packages/lorcana/lorcana-simulator/src/testing/animation-packets/play-shift-card.test.ts
+  s_e4c6f0cd410830::t_8810ec831e34f4 7,10,20-26,42,49-51
+submodules/lorcana/packages/lorcana/lorcana-simulator/src/testing/ui-state/the-mob-song.test.ts
+  s_e4c6f0cd410830::t_e4f304c03e7ca5 136
+  s_e4c6f0cd410830::t_4da2949f63468c 156
+  s_e4c6f0cd410830::t_0e5562ad9aa5d7 162-163,165-168
+submodules/lorcana/packages/lorcana/lorcana-simulator/package.json
+  s_e4c6f0cd410830::t_cffe59b2b3ca94 62-63
+submodules/lorcana/packages/lorcana/lorcana-simulator/src/testing/animation-packets/play-board-wipe-action-card.test.ts
+  s_e4c6f0cd410830::t_54b09fc3cb8799 9,12,25-27
+submodules/lorcana/packages/lorcana/lorcana-simulator/src/testing/ui-state/mulan-elite-archer-triple-shot.test.ts
+  s_e4c6f0cd410830::t_4c8d0c2411a902 75-77
+submodules/lorcana/packages/lorcana/lorcana-simulator/src/testing/triggered-abilities/multiple-triggers.test.ts
+  s_e4c6f0cd410830::t_78dea48b216291 310
+  s_e4c6f0cd410830::t_b49f9cfb684541 331-336
+  s_e4c6f0cd410830::t_8e8af419d1b863 348
+submodules/lorcana/packages/lorcana/lorcana-simulator/src/testing/animation-packets/play-action-card.test.ts
+  s_e4c6f0cd410830::t_75bd7298c6aa4f 8,11,19-21
+submodules/lorcana/packages/lorcana/lorcana-simulator/src/testing/animation-packets/draw-effect.test.ts
+  s_e4c6f0cd410830::t_b30f8d0fea14c3 5,8,19-24
+submodules/lorcana/packages/lorcana/lorcana-simulator/src/testing/animation-packets/play-song-action-card.test.ts
+  s_e4c6f0cd410830::t_f53f2a4065cefa 8,11,19-21,46,53-57
+submodules/lorcana/packages/lorcana/lorcana-simulator/src/testing/ui-state/lady-miss-park-avenue.test.ts
+  s_e4c6f0cd410830::t_d369a30c9085e5 54-56
+submodules/lorcana/packages/lorcana/lorcana-simulator/src/testing/mock-third-party.ts
+  s_e4c6f0cd410830::t_734533b77cb14c 10-14
+submodules/lorcana/packages/lorcana/lorcana-simulator/src/testing/animation-packets/pass-turn-draw.test.ts
+  s_e4c6f0cd410830::t_d96f0b672dcabb 4,7,17-18,20,22
+submodules/lorcana/packages/lorcana/lorcana-engine/src/i18n/check-custom-event-usage.test.ts
+  s_e4c6f0cd410830::t_88319d3e6fc706 7-8
+  s_e4c6f0cd410830::t_ec91b5e4e79f32 11
+submodules/lorcana/packages/lorcana/lorcana-engine/src/testing/index.ts
+  s_e4c6f0cd410830::t_af4af1557dab5c 598-600
+submodules/lorcana/packages/lorcana/lorcana-simulator/src/testing/resolution/triggers-and-effects-together.test.ts
+  s_e4c6f0cd410830::t_accc413c9d52f5 99,101-104
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b617f8d189c3a52288accac9bfcff2ee6ec664df",
+  "prompts": {},
+  "sessions": {
+    "s_e4c6f0cd410830": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "38c89785-ec19-4d28-bb06-241dd59a7b1c",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}

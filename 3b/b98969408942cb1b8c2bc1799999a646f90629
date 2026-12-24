@@ -1,0 +1,32 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/011/characters/159-mickey-mouse-bob-cratchit.test.ts
+  s_e4c6f0cd410830::t_374939aa684ea7 2-7,10,117-158
+  s_4f156490baa8a5::t_69812ecabb5237 159
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/move-cards-from-under-effect.ts
+  s_e4c6f0cd410830::t_d3c8147c33145d 7,9
+  s_e4c6f0cd410830::t_f4e2ce8ca5c647 144-146
+  s_e4c6f0cd410830::t_7b39138df0e933 124-125
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3bb98969408942cb1b8c2bc1799999a646f90629",
+  "prompts": {},
+  "sessions": {
+    "s_4f156490baa8a5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "44fe45b2-2bd4-413b-a1c3-89dc90befe94",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    },
+    "s_e4c6f0cd410830": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "38c89785-ec19-4d28-bb06-241dd59a7b1c",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}

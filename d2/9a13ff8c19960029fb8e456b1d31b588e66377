@@ -1,0 +1,19 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/core/runtime/README.md
+  s_e4c6f0cd410830::t_49ae2fb96619be 193
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d29a13ff8c19960029fb8e456b1d31b588e66377",
+  "prompts": {},
+  "sessions": {
+    "s_e4c6f0cd410830": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "38c89785-ec19-4d28-bb06-241dd59a7b1c",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}

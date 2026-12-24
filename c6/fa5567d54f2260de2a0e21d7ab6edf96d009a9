@@ -1,0 +1,25 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/discard-option-legality.ts
+  s_e4c6f0cd410830::t_51e1b336e201bb 1,10,24-104,150-153
+submodules/lorcana/packages/lorcana/lorcana-engine/src/testing/discard-mode-legality.test.ts
+  s_e4c6f0cd410830::t_0dddc901e08985 1-28,30-64,70-81
+  s_e4c6f0cd410830::t_88f185d0a8fb06 65-69
+  s_e4c6f0cd410830::t_07d1902489de31 29
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/discard-effect.ts
+  s_e4c6f0cd410830::t_a4434b88ce542a 2,14-15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c6fa5567d54f2260de2a0e21d7ab6edf96d009a9",
+  "prompts": {},
+  "sessions": {
+    "s_e4c6f0cd410830": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "38c89785-ec19-4d28-bb06-241dd59a7b1c",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
