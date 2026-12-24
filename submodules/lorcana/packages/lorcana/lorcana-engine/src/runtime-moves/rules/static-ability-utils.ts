@@ -1781,6 +1781,7 @@ export function getSelfStaticCostReductionAmount(args: {
   sourceZone?: "play" | "hand" | "discard" | "inkwell";
   getDefinitionByInstanceId: (cardId: CardInstanceId) => LorcanaCardDefinition | undefined;
   getCardStrengthByInstanceId?: (cardId: CardInstanceId) => number;
+  playMethod?: "shift" | "standard";
 }): number {
   const {
     state,
@@ -1790,11 +1791,17 @@ export function getSelfStaticCostReductionAmount(args: {
     sourceZone,
     getDefinitionByInstanceId,
     getCardStrengthByInstanceId,
+    playMethod = "standard",
   } = args;
   const baseCost = Number(definition.cost ?? 0);
 
   return (definition.abilities ?? []).reduce((total, ability) => {
     if (ability.type !== "static" || ability.effect.type !== "cost-reduction") {
+      return total;
+    }
+
+    const reducedMethod = ability.effect.playMethod ?? "either";
+    if (reducedMethod !== "either" && reducedMethod !== playMethod) {
       return total;
     }
 

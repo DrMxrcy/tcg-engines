@@ -11,6 +11,7 @@ import {
 import { isGainLoreEffect, resolveGainLoreEffect } from "./gain-lore-effect";
 import { isSlotted } from "../../../targeting/slotted-targets";
 import { runGameStateCheck } from "../../state/game-state-check";
+import { markLastEffectPerformed } from "./event-snapshot-utils";
 
 export function isMoveToLocationEffect(effect: unknown): effect is MoveToLocationEffect {
   return (
@@ -159,6 +160,8 @@ export function resolveMoveToLocationEffect(
     );
     movedCount++;
   }
+
+  markLastEffectPerformed(resolutionInput.eventSnapshot, movedCount > 0);
 
   if (movedCount > 0) {
     runGameStateCheck(ctx, { reasonCardId: cardPlayed.cardId });

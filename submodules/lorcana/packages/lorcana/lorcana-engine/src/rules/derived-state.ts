@@ -1200,6 +1200,7 @@ export function getAppliedCostReductions(args: {
     sourceZone: normalizedZone as "play" | "hand" | "discard" | "inkwell" | undefined,
     getDefinitionByInstanceId,
     getCardStrengthByInstanceId,
+    playMethod,
   });
 
   return {

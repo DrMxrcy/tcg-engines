@@ -8,7 +8,7 @@ import { resolveEffectTargets } from "../../../targeting/runtime";
 import { isDiscardZoneKey } from "../../state/turn-metrics";
 import { recordCardLeftDiscard } from "../../state/discard-exit";
 import { isCardInPlayZone } from "../../../operations/zones";
-import { markLastEffectPerformed } from "./event-snapshot-utils";
+import { isStillTriggerCard, markLastEffectPerformed } from "./event-snapshot-utils";
 
 export function isShuffleIntoDeckEffect(effect: unknown): effect is ShuffleIntoDeckEffect {
   return (
@@ -57,8 +57,15 @@ export function resolveShuffleIntoDeckEffect(
     }
   }
 
-  const targets =
+  const resolvedTargets =
     resolveEffectTargets(ctx, cardPlayed, effect.target, resolutionInput.targets) ?? [];
+  // CR 7.1.6: "shuffle this card into your deck" no longer finds a card that left its zone.
+  const targets =
+    effect.target === "SELF"
+      ? resolvedTargets.filter((targetId) =>
+          isStillTriggerCard(ctx, resolutionInput.eventSnapshot, targetId, cardPlayed.cardId),
+        )
+      : resolvedTargets;
 
   const shuffledPlayerIds = new Set<PlayerId>();
 
