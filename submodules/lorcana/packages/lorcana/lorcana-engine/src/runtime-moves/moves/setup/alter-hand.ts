@@ -82,6 +82,9 @@ export const alterHand: LorcanaMoveDefinition<"alterHand"> = {
     const cardsToMulligan = ctx.args.cardsToMulligan ?? [];
     const deckZone = { zone: "deck", playerId };
 
+    // The decision is final, also when the whole hand is kept and nothing is drawn.
+    framework.undo.markBarrier("mulligan");
+
     for (const cardId of cardsToMulligan) {
       ctx.framework.zones.moveCard(cardId, deckZone, { index: 0 });
     }
