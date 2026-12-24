@@ -5,11 +5,13 @@ import {
   PLAYER_ONE,
   PLAYER_TWO,
   createMockCharacter,
+  createMockItem,
 } from "@tcg/lorcana-engine/testing";
 import { kristoffIcyExplorer } from "./051-kristoff-icy-explorer";
 import { magicBroomBucketBrigade } from "../../001/characters/047-magic-broom-bucket-brigade";
 import { revive } from "../../005/actions/027-revive";
 import { theBlackCauldron } from "../../010/items/032-the-black-cauldron";
+import { gyroGearlooseGadgetWhiz } from "../../003/characters/144-gyro-gearloose-gadget-whiz";
 import { annaSoothingSister } from "./050-anna-soothing-sister";
 import { jiminyCricketGhostOfChristmasPast } from "./146-jiminy-cricket-ghost-of-christmas-past";
 
@@ -384,6 +386,20 @@ describe("Kristoff - Icy Explorer", () => {
         }),
       ).toBeSuccessfulCommand();
       expect(me).toHaveZoneCounts({ hand: 1, discard: 0, deck: 4 });
+    });
+
+    it("put on top of your deck by Gyro Gearloose - Gadget Whiz", () => {
+      const item = createMockItem({ id: "kristoff-gyro-item", name: "Gyro Item", cost: 1 });
+      const { me } = setup({
+        play: [kristoffIcyExplorer, gyroGearlooseGadgetWhiz],
+        discard: [item],
+      });
+      expect(
+        me.activateAbility(gyroGearlooseGadgetWhiz, { targets: [item] }),
+      ).toBeSuccessfulCommand();
+      // The item is on top of the deck, so it is the card Kristoff draws.
+      expect(me.getCardZone(item)).toBe("hand");
+      expect(me).toHaveZoneCounts({ hand: 1, discard: 0, deck: 5 });
     });
 
     it("played for free by Revive", () => {

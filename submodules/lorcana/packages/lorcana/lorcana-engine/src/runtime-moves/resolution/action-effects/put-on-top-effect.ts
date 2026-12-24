@@ -2,6 +2,8 @@ import type { CardInstanceId, PlayerId } from "#core";
 import type { PutOnTopEffect } from "@tcg/lorcana-types";
 import type { CardPlayedPayload } from "../../../types";
 import { moveCardOutOfPlayWithStack } from "../../state/shift-stack";
+import { recordCardLeftDiscard } from "../../state/discard-exit";
+import { isDiscardZoneKey } from "../../state/turn-metrics";
 import { isCardInPlayZone } from "../../../operations/zones";
 import type { ActionResolutionInput, PlayCardExecutionContext } from "./types";
 import { markLastEffectPerformed } from "./event-snapshot-utils";
@@ -32,10 +34,14 @@ function moveCardToTopOfOwnerDeck(
     return;
   }
 
+  const sourceZoneKey = ctx.framework.zones.getCardZone(cardId);
   ctx.framework.zones.moveCard(cardId, {
     zone: "deck",
     playerId: ownerId,
   });
+  if (isDiscardZoneKey(sourceZoneKey)) {
+    recordCardLeftDiscard(ctx, { cardId, ownerId, toZone: "deck" });
+  }
 }
 
 function resolveSourceCards(
