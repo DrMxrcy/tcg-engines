@@ -66,6 +66,11 @@
 - [ ] **#280 Lorcana: abilities with a chosen cost are offered while their card is exerted or drying, or the ink is missing (Hades - Double Dealer, The Queen - Disguised Peddler)** `bug` — 0% ([plan](.roadmap/plans/280-lorcana-abilities-with-a-chosen-cost-are-offered-while-their-card-is-exerted-or-drying-or-the-ink-is-missing-hades.md))
 - [ ] **#281 Lorcana: undo on the server path reverts only the automatic trigger, not the move** `bug` — 0% ([plan](.roadmap/plans/281-lorcana-undo-on-the-server-path-reverts-only-the-automatic-trigger-not-the-move.md))
 - [ ] **#282 Lorcana: MegaBot can be chosen as its own target** `bug` — 0% ([plan](.roadmap/plans/282-lorcana-megabot-can-be-chosen-as-its-own-target.md))
+- [ ] **#283 Lorcana: undo after Merlin's Cottage or Roz - Always Watching has shown a top card** `bug` — 0% ([plan](.roadmap/plans/283-lorcana-undo-after-merlin-s-cottage-or-roz-always-watching-has-shown-a-top-card.md))
+- [ ] **#284 Lorcana: a player is sent their own hidden cards through G and prompts (The Fates - Only One Eye, One Jump Ahead, Boost)** `bug` — 0% ([plan](.roadmap/plans/284-lorcana-a-player-is-sent-their-own-hidden-cards-through-g-and-prompts-the-fates-only-one-eye-one-jump-ahead-boost.md))
+- [ ] **#285 Lorcana: the projected board gives every viewer the real ids of facedown ink** `bug` — 0% ([plan](.roadmap/plans/285-lorcana-the-projected-board-gives-every-viewer-the-real-ids-of-facedown-ink.md))
+- [ ] **#286 Lorcana: a player who leaves a 3 or 4 player game shows their hand, deck and inkwell** `bug` — 0% ([plan](.roadmap/plans/286-lorcana-a-player-who-leaves-a-3-or-4-player-game-shows-their-hand-deck-and-inkwell.md))
+- [ ] **#287 Lorcana: some viewers miss a public reveal, and a private look at the inkwell lasts too long** `bug` — 0% ([plan](.roadmap/plans/287-lorcana-some-viewers-miss-a-public-reveal-and-a-private-look-at-the-inkwell-lasts-too-long.md))
 
 ### [ ] v0.9.0 — 0%
 - [ ] **#251 Bot: quest with Support first when it makes a strength-based removal lethal** `feature` — 0% ([plan](.roadmap/plans/251-bot-quest-with-support-first-when-it-makes-a-strength-based-removal-lethal.md))
