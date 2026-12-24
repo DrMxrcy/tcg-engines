@@ -162,6 +162,7 @@ export function buildAutomatedActionMoveRequest(
         ...(typeof candidate.resolveOptional === "boolean"
           ? { resolveOptional: candidate.resolveOptional }
           : {}),
+        ...(candidate.inkDrops ? { inkDrops: candidate.inkDrops } : {}),
       };
       const args: LorcanaRuntimeMoveInputs["playCard"]["args"] =
         typeof candidate.cost === "string"
@@ -221,6 +222,7 @@ export function buildAutomatedActionMoveRequest(
               ? { choiceIndex: candidate.choiceIndex }
               : {}),
             ...(candidate.costs ? { costs: { ...candidate.costs } } : {}),
+            ...(candidate.inkDrops ? { inkDrops: candidate.inkDrops } : {}),
           },
         },
       };
@@ -250,6 +252,7 @@ export function buildAutomatedActionMoveRequest(
           args: {
             characterId: candidate.characterId,
             locationId: candidate.locationId,
+            ...(candidate.inkDrops ? { inkDrops: candidate.inkDrops } : {}),
           },
         },
       };

@@ -734,6 +734,10 @@ describe("Set 13 static and triggered happy paths", () => {
     });
 
     const shiftTarget = testEngine.findCardInstanceId(potato, "play", PLAYER_ONE);
+    // Plan 312: the bot sees this Shift too.
+    expect(testEngine.asPlayerOne().enumerateAutomatedActions().candidates).toContainEqual(
+      expect.objectContaining({ family: "playCard", cost: { cost: "shift", shiftTarget } }),
+    );
     expect(
       testEngine.asPlayerOne().playCard(poseyVampirePotato, {
         cost: { cost: "shift", shiftTarget },
