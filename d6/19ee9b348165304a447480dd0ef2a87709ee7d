@@ -1,0 +1,42 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/002/actions/063-im-stuck.ts
+  s_4f5aa90852799f::t_0f320a7b586244 38
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/010/actions/065-fragile-as-a-flower.test.ts
+  s_4f5aa90852799f::t_8851b2079a37b1 26
+  s_4f5aa90852799f::t_b8c494e91bbd4f 12
+  s_4f5aa90852799f::t_9a0626b51792fd 24-25
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/009/actions/063-im-stuck.ts
+  s_4f5aa90852799f::t_dfc7eafdb6c145 38
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/005/characters/cant-ready-own-character.test.ts
+  s_4f5aa90852799f::t_d6f77a2481511c 1-20,25-81
+  s_4f5aa90852799f::t_8b413ab7356880 21-24
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/005/characters/057-king-of-hearts-monarch-of-wonderland.test.ts
+  s_4f5aa90852799f::t_c327f44f89994c 38
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/008/actions/078-they-never-come-back.ts
+  s_4f5aa90852799f::t_3b31a5101d322d 38
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/005/characters/057-king-of-hearts-monarch-of-wonderland.ts
+  s_4f5aa90852799f::t_5b78436c5334f9 49
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/011/items/067-pot-of-honey.test.ts
+  s_4f5aa90852799f::t_af917642f62d7d 34
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/010/actions/065-fragile-as-a-flower.ts
+  s_4f5aa90852799f::t_55f98ac8445245 61
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/006/actions/063-lose-the-way.ts
+  s_4f5aa90852799f::t_72260bf47cc2d7 60
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/011/items/067-pot-of-honey.ts
+  s_4f5aa90852799f::t_f9790e83c60c29 50
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d619ee9b348165304a447480dd0ef2a87709ee7d",
+  "prompts": {},
+  "sessions": {
+    "s_4f5aa90852799f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "24834716-0d0c-400a-b31d-08311792286f",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
