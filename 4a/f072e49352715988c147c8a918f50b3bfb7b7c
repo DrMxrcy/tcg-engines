@@ -1,0 +1,22 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-game/project-board.ts
+  s_4f5aa90852799f::t_aa8b1a40490c3b 353-354,360,362-363,367,374,378,389,392,520-522,591,593-594,696-700,763,981,994,1046-1049,1052,1133-1141
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/facedown-ink-visibility.test.ts
+  s_4f5aa90852799f::t_5cb3828590e84b 12-13
+  s_4f5aa90852799f::t_6f4049362d235b 96-158
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4af072e49352715988c147c8a918f50b3bfb7b7c",
+  "prompts": {},
+  "sessions": {
+    "s_4f5aa90852799f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "24834716-0d0c-400a-b31d-08311792286f",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
