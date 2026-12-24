@@ -163,6 +163,20 @@ describe("Kakamora - Pirate Chief", () => {
       expect(testEngine.asPlayerTwo().getDamage(damageTarget)).toBe(3);
     });
 
+    it("deals no damage with nothing to discard: the discard pays for it (CR 6.1.5.1)", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        { play: [{ card: kakamoraPirateChief, isDrying: false }], hand: [], deck: 0 },
+        { play: [damageTarget], deck: 2 },
+      );
+      const me = testEngine.asPlayerOne();
+      expect(me.quest(kakamoraPirateChief)).toBeSuccessfulCommand();
+      expect(
+        me.resolvePendingByCard(kakamoraPirateChief, { resolveOptional: true }),
+      ).toBeSuccessfulCommand();
+      expect(me.getPendingEffects()).toHaveLength(0);
+      expect(testEngine.asPlayerTwo().getDamage(damageTarget)).toBe(0);
+    });
+
     it("deals 1 damage to chosen location when a non-pirate card is discarded", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
         {
