@@ -1,0 +1,30 @@
+---
+id: 297
+title: Lorcana: targets are accepted unchecked when a prompt has no legal card
+type: bug
+version: 0.8.5
+status: planned
+created: 2026-12-24
+---
+
+# 🐛 Plan 297: Lorcana: targets are accepted unchecked when a prompt has no legal card
+> Type: bug · Target: v0.8.5
+
+## 🔍 Symptom & Reproduction
+- **Observed:** Adversarial review of 2026-12-24, finding 17 ([triage](../notes/2026-12-24-adversarial-review-890e74980-triage.md)). Read in the code at ink/app 35bdfceb1, not reproduced yet; paths under lorcana-engine/src unless noted. resolve-effect.ts:931 treats an empty candidate list as "not given" and uses the wider list. :1116 skips the check of an accepted "you may" when there is no card candidate, player targets included.
+- **Expected:** An empty list means no card is legal; chosen players are always checked.
+- **Repro steps:** Answer a prompt with zero candidates with a card id, and a "you may" on a player with an illegal player id.
+
+## 🩺 Root Cause
+- **Culprit:** resolution/resolve-effect.ts:931-947 and :1116.
+- **Why:** To be confirmed by the reproduction test.
+
+## ✅ Acceptance
+- **Passes when:** both answers are refused and declining still works
+- **Passes when:** the regression test fails on the old code and passes on the fix
+- **Fails if:** a prompt with no legal target blocks the game
+
+## 🛠️ Checklist
+- [ ] Step 1: Write a reproduction test; if the bug does not reproduce, record that with the test and stop
+- [ ] Step 2: Apply the fix
+- [ ] Step 3: Verify the engine, card and adapter suites and check-types are green on fivem

@@ -37,3 +37,4 @@ created: 2026-12-20
 ## ⚖️ Rulings
 
 - **Ruling (2026-12-20, engine):** 2026-12-20: trust boundary. The engine refuses manual* moves on its own network transports (ServerEngine client messages: FORBIDDEN; ClientEngine/LorcanaClient: SERVER_ONLY). In-process server APIs (engine.dispatch, executeMoveForPlayer, MultiplayerEngine.executeMove, the server adapter dispatch) stay trusted: the app calls engine.dispatch for scenarios and forced boards, and upstream Manual Mode uses the adapter path; a host that forwards raw client move ids into them must allow-list moves (illumineer.ink does: ACTION_TO_MOVE + move-gate). Player move enumeration still lists manual* (the app reads it via enumerateMovesForPlayer); left unchanged.
+- **Ruling (2026-12-24, agent):** 2026-12-24 adversarial review, finding 1, asked for serverOnly again. Not changed: serverOnly was tried here and broke the app, in-process dispatch stays trusted, and the app allow-lists client moves.

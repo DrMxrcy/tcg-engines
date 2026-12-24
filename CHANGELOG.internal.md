@@ -12,6 +12,56 @@ _Full work log — every item, including internal/dev work. The curated public c
 ### ✨ New
 - (pending) Bot: quest with Support first when it makes a strength-based removal lethal
 
+## v0.8.6 — (in progress)
+
+### 🐛 Fixed
+- (pending) Shared: a crafted replay file can use up all memory on import
+- (pending) Shared: deck text with a very long line or millions of blank lines is slow to read
+- (pending) Shared: a replay step with a bad list position breaks playback
+- (pending) Shared: after one failed refresh the game connection can drop for good
+- (pending) Shared: one storage error hides the saved replays until the page is reloaded
+
+### ⚡ Improved
+- (pending) Lorcana: measure the speed and small-gap findings of the review and file only the proven ones
+
+## v0.8.5 — (in progress)
+
+### 🐛 Fixed
+- (pending) Lorcana: a "you may" look at the deck accepts an answer sent before the cards are shown (Priscilla - Efficient Clerk, Cinderella - Unintentional Icon)
+- (pending) Lorcana: "quest with all" lets a second character quest without paying its ink (RC - Remote-Controlled Car)
+- (pending) Lorcana: an opponent who has to choose can resolve a trigger before its controller picks the order
+- (pending) Lorcana: a finished game can be undone after a concede or a winning quest
+- (pending) Lorcana: a shuffle can be undone
+- (pending) Lorcana: keeping the whole hand as the last mulligan can be undone after turn 1 has started
+- (pending) Lorcana: a required target can be left out when another part of the effect is filled
+- (pending) Lorcana: the check on which card an effect may play can be skipped
+- (pending) Lorcana: an activated ability accepts a choose-one mode that does not exist
+- (pending) Lorcana: targets are accepted unchecked when a prompt has no legal card
+- (pending) Lorcana: a looked-at or revealed card can still be located after it moves or the deck is shuffled
+- (pending) Lorcana: a "next turn" effect ends the same effect that is active this turn
+- (pending) Lorcana: in a 3 or 4 player game the Supercharge choice goes to the wrong opponent
+- (pending) Lorcana: Sisu - Uniting Dragon finishes before her repeat is answered
+- (pending) Lorcana: a strength bonus stays after its "while this has N strength" condition stops being true
+- (pending) Lorcana: a Bodyguard this attacker cannot challenge still protects the others
+- (pending) Lorcana: John Smith - Undaunted Protector blocks choosing him together with another character
+- (pending) Lorcana: Merlin's Wand discounts every card when no name was chosen
+- (pending) Lorcana: Maleficent & Diablo - Evil Incarnate is not offered her ink Shift with fewer than five characters in the discard
+- (pending) Lorcana: "for each" repeats keep the first target when the target is written another way
+- (pending) Lorcana: a discard mode is offered when no card fits its filter
+- (pending) Lorcana: cards put under Mickey Mouse - Bob Cratchit from the discard may not count as leaving it (Kristoff - Icy Explorer)
+- (pending) Lorcana: one card may pay two exert costs of the same ability
+- (pending) Lorcana: the bot reads its real deck before a look at the top cards
+- (pending) Lorcana: the bot never shifts onto an exerted or drying character, or onto an item
+- (pending) Lorcana: the deck-aware bot can play a card before a quest that wins the game
+- (pending) Lorcana: skipping a stalling player clears the game log and restarts event numbers
+- (pending) Lorcana: a clock that runs backwards gives a player extra time
+- (pending) Lorcana: a deck entry or player named like a built-in ("toString") is read as a card or crashes
+- (pending) Lorcana: a private value inside another private value reaches a player who may not see it
+- (pending) Lorcana: the state prepared for logging still holds every hand and deck
+
+### ⚡ Improved
+- (pending) Lorcana: replay the review cases on the v0.8.4 fixes and replace the tests that check nothing
+
 ## v0.8.4 — (in progress)
 
 ### 🐛 Fixed
