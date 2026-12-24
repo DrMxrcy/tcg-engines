@@ -86,6 +86,25 @@ describe("lorcanaCreateServerEngine pod preset", () => {
     ).rejects.toThrow("omit firstPlayerChooserId");
   });
 
+  it("refuses a snapshot without its card ids, even with the decks at hand", async () => {
+    const input = podInput(SEATS);
+    const { cardsMaps: _dropped, ...snapshot } = lorcanaSerializeEngine(
+      await lorcanaCreateServerEngine(input),
+      input.cardsMaps,
+    );
+    const deck = [{ cardPublicId: "0Tb", quantity: 60 }];
+    await expect(
+      lorcanaRestoreEngine(snapshot, {
+        gameSlug: "lorcana",
+        seed: "pod-seed",
+        player1Id: "p1",
+        player2Id: "p2",
+        playerIds: SEATS,
+        historicDecks: { player1Deck: deck, player2Deck: deck },
+      }),
+    ).rejects.toThrow("no cardsMaps");
+  });
+
   it("restores a pod with its starting player", async () => {
     const created = await lorcanaCreateServerEngine(podInput(SEATS));
     const snapshot = lorcanaSerializeEngine(created, cardsMapsFor(SEATS));

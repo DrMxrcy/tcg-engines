@@ -13,7 +13,6 @@ import {
   type LorcanaServerAuthoritativeSnapshot,
   type Player,
 } from "@tcg/lorcana-engine";
-import { fromDeckToCardInstances } from "@tcg/lorcana-cards";
 import { allCoconutsById } from "@tcg/lorcana-cards/cards/coconut";
 import { getLorcanaCoconutCardCatalogSync } from "@tcg/lorcana-cards/cards/coconut/catalog";
 import { getLorcanaCardCatalogSync } from "@tcg/lorcana-cards/cards/sync";
@@ -249,10 +248,10 @@ export async function lorcanaRestoreEngine(
   snapshot: EngineSnapshot,
   context: LorcanaServerEngineRestoreContext,
 ): Promise<ServerGameEngine> {
-  const cardsMaps =
-    normalizeOptionalCardsMaps(snapshot.cardsMaps) ?? buildCardsMapsFromHistoricDecks(context);
+  // Card instance ids are random, so a map rebuilt from the decks can never match the saved state.
+  const cardsMaps = normalizeOptionalCardsMaps(snapshot.cardsMaps);
   if (!cardsMaps) {
-    throw new Error("Cannot restore Lorcana engine: missing cardsMaps and historic decks");
+    throw new Error("Cannot restore Lorcana engine: the snapshot has no cardsMaps");
   }
 
   const undoStack = extractUndoStack(snapshot.metadata);
@@ -440,26 +439,4 @@ function extractUndoStack(
   });
 
   return entries.length === candidate.length ? entries : undefined;
-}
-
-function buildCardsMapsFromHistoricDecks(
-  context: ServerEngineRestoreContext,
-): CardsMaps | undefined {
-  if (!context.historicDecks) return undefined;
-  return fromDeckToCardInstances([
-    {
-      owner: context.player1Id,
-      deck: context.historicDecks.player1Deck.map((entry) => ({
-        cardId: entry.cardPublicId,
-        qty: entry.quantity,
-      })),
-    },
-    {
-      owner: context.player2Id,
-      deck: context.historicDecks.player2Deck.map((entry) => ({
-        cardId: entry.cardPublicId,
-        qty: entry.quantity,
-      })),
-    },
-  ]);
 }
