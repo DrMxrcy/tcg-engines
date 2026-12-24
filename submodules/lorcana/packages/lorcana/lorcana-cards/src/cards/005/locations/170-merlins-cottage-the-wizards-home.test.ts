@@ -3,6 +3,7 @@ import {
   LorcanaMultiplayerTestEngine,
   PLAYER_ONE,
   PLAYER_TWO,
+  createMockAction,
   createMockCharacter,
 } from "@tcg/lorcana-engine/testing";
 import { merlinsCottageTheWizardsHome } from "./170-merlins-cottage-the-wizards-home";
@@ -42,5 +43,69 @@ describe("Merlin's Cottage - The Wizard's Home", () => {
     });
 
     expect(testEngine.getBoard("playerOne").players[PLAYER_ONE].deckTop).toBeUndefined();
+  });
+
+  // CR 1.7.6.2: a move that showed a card can't be taken back.
+  describe("undo", () => {
+    const quester = createMockCharacter({
+      id: "merlin-quester",
+      name: "Quester",
+      cost: 1,
+      lore: 1,
+    });
+
+    it("is refused once playing the location has shown the top cards", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          hand: [merlinsCottageTheWizardsHome],
+          inkwell: merlinsCottageTheWizardsHome.cost,
+          deck: [bottomCard, topCard],
+        },
+        { deck: [opponentTop] },
+      );
+      const player = testEngine.asPlayerOne();
+
+      expect(player.playCard(merlinsCottageTheWizardsHome)).toBeSuccessfulCommand();
+      expect(player.canUndo()).toBe(false);
+    });
+
+    it("is refused for a later move that uncovers the next card", () => {
+      const inkFromDeck = createMockAction({
+        id: "merlin-ink-from-deck",
+        name: "Ink From Deck",
+        cost: 1,
+        text: "Put the top card of your deck into your inkwell facedown and exerted.",
+        abilities: [
+          {
+            id: "merlin-ink-from-deck-1",
+            type: "action",
+            effect: { type: "put-into-inkwell", source: "top-of-deck", target: "CONTROLLER" },
+          },
+        ],
+      });
+      const setUp = (withCottage: boolean) => {
+        const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+          play: withCottage ? [merlinsCottageTheWizardsHome] : [],
+          hand: [inkFromDeck],
+          inkwell: 1,
+          deck: [bottomCard, topCard],
+        });
+        expect(testEngine.asPlayerOne().playCard(inkFromDeck)).toBeSuccessfulCommand();
+        return testEngine.asPlayerOne().canUndo();
+      };
+
+      expect(setUp(false)).toBe(true);
+      expect(setUp(true)).toBe(false);
+    });
+
+    it("still works for a move that shows nothing new", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        { play: [merlinsCottageTheWizardsHome, quester], deck: [bottomCard, topCard] },
+        { deck: [opponentTop] },
+      );
+
+      expect(testEngine.asPlayerOne().quest(quester)).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerOne().canUndo()).toBe(true);
+    });
   });
 });

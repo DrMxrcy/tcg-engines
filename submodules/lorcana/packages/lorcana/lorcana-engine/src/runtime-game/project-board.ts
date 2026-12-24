@@ -40,6 +40,7 @@ import {
 import { DEFAULT_LORE_TO_WIN } from "../runtime-moves/state/game-state-check";
 import { getBaseLoreToWin } from "../runtime-moves/state/match-rules";
 import { isCoconutZoneKey } from "../runtime-moves/state/coconut-source";
+import { keepsDeckTopFaceup } from "../runtime-moves/state/faceup-deck-tops";
 import type { StateScopedValueCache } from "../core/runtime/state-scoped-value-cache";
 import { getOrBuildCommittedStateRegistry } from "../rules/static-effect-registry-cache";
 import { buildZoneRegistry } from "../core/runtime/zone-registry";
@@ -489,22 +490,6 @@ export function filterLorcanaGForViewer(
   };
 }
 
-function staticRevealAffectsPlayer(args: {
-  sourceControllerId?: PlayerId;
-  targetPlayerId: PlayerId;
-  target: unknown;
-}): boolean {
-  const { sourceControllerId, targetPlayerId, target } = args;
-  return (
-    target === "EACH_PLAYER" ||
-    target === "ALL_PLAYERS" ||
-    (target === "CONTROLLER" && sourceControllerId === targetPlayerId) ||
-    ((target === "OPPONENT" || target === "OPPONENTS") &&
-      sourceControllerId !== undefined &&
-      sourceControllerId !== targetPlayerId)
-  );
-}
-
 function isTopDeckCardVisibleViaStaticEffect(args: {
   state: LorcanaMatchState;
   staticResources: MatchStaticResources;
@@ -533,26 +518,8 @@ function isTopDeckCardVisibleViaStaticEffect(args: {
       continue;
     }
 
-    for (const ability of definition.abilities ?? []) {
-      if (
-        ability.type !== "static" ||
-        !ability.effect ||
-        (ability.effect as { type?: unknown }).type !== "reveal-top-card"
-      ) {
-        continue;
-      }
-
-      const revealTopEffect = ability.effect as { target?: unknown };
-
-      if (
-        staticRevealAffectsPlayer({
-          sourceControllerId: entry.controllerID as PlayerId | undefined,
-          targetPlayerId,
-          target: revealTopEffect.target,
-        })
-      ) {
-        return true;
-      }
+    if (keepsDeckTopFaceup(definition, entry.controllerID, targetPlayerId)) {
+      return true;
     }
   }
 
