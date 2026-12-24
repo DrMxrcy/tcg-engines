@@ -658,6 +658,23 @@ function getDirectBagChooserId(
   return targetedPlayerIds.length === 1 ? targetedPlayerIds[0] : undefined;
 }
 
+/**
+ * The resolving player picks which of their triggers comes next (CR 7.7.4.2 and
+ * 7.7.4.3). A player who has to choose for one of them may answer it directly
+ * only when nothing is left to pick: it is the last one of the player whose turn
+ * it is to resolve. Otherwise that player selects it first, which hands the
+ * choice over as a pending effect.
+ */
+function isOnlyItemOfResolver(
+  ctx: Parameters<typeof getNextBagResolver>[0],
+  bagEffect: NonNullable<ReturnType<typeof getBagEffect>>,
+): boolean {
+  return (
+    getNextBagResolver(ctx) === bagEffect.controllerId &&
+    getBagItemsForCurrentResolver(ctx).length === 1
+  );
+}
+
 export const resolveBag: LorcanaMoveDefinition<"resolveBag"> = {
   ignorePriority: true,
 
@@ -720,7 +737,8 @@ export const resolveBag: LorcanaMoveDefinition<"resolveBag"> = {
     const resolver = getNextBagResolver(ctx);
     const isDirectBagChooser =
       directBagChooserId === ctx.playerId &&
-      bagEffect.controllerId !== directBagChooserId;
+      bagEffect.controllerId !== directBagChooserId &&
+      isOnlyItemOfResolver(ctx, bagEffect);
     if (
       !isDirectBagChooser &&
       (!resolver || resolver !== ctx.playerId || bagEffect.controllerId !== resolver)
@@ -1718,7 +1736,10 @@ export const resolveBag: LorcanaMoveDefinition<"resolveBag"> = {
           cloneActionResolutionInput(bagEffect.resolutionInput as ActionResolutionInput),
         );
 
-        return getDirectBagChooserId(ctx, bagEffect, effectForAvailability) === ctx.playerId;
+        return (
+          getDirectBagChooserId(ctx, bagEffect, effectForAvailability) === ctx.playerId &&
+          isOnlyItemOfResolver(ctx, bagEffect)
+        );
       });
     }
 
