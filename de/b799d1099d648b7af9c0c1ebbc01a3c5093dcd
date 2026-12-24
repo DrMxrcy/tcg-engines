@@ -1,0 +1,24 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/automated-actions.test.ts
+  s_4f5aa90852799f::t_b648f6dcccbe15 5327
+  s_4f5aa90852799f::t_e6fd10f6ceb448 5258,5303-5307,5328-5343
+  s_4f5aa90852799f::t_68515648ca7e5f 5344-5345
+submodules/lorcana/packages/lorcana/lorcana-engine/src/lorcana-server.ts
+  s_4f5aa90852799f::t_7a4014affa0717 327
+  s_4f5aa90852799f::t_6cfc3fb5e88f2f 426
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "deb799d1099d648b7af9c0c1ebbc01a3c5093dcd",
+  "prompts": {},
+  "sessions": {
+    "s_4f5aa90852799f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "24834716-0d0c-400a-b31d-08311792286f",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
