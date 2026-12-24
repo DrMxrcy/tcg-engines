@@ -1,0 +1,21 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/deck-aware-strategy.ts
+  s_e4c6f0cd410830::t_995c03ed466494 1449-1450
+  s_e4c6f0cd410830::t_a2cd63410fb94a 36
+  s_e4c6f0cd410830::t_49770471da34d6 1463-1469
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f2d0c6bcf91237be055714172ce8d1d7edd6d340",
+  "prompts": {},
+  "sessions": {
+    "s_e4c6f0cd410830": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "38c89785-ec19-4d28-bb06-241dd59a7b1c",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
