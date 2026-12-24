@@ -125,6 +125,10 @@ export function resolveCostReductionEffect(
     effect.cardName === undefined && effect.cardNameFrom === "chosen-card"
       ? getChosenCardNames(ctx, resolutionInput)
       : [];
+  // "That name" of no card: a discount without a name would fit every card.
+  if (effect.cardNameFrom === "chosen-card" && !effect.cardName && chosenCardNames.length === 0) {
+    return;
+  }
 
   const targetPlayerIds = resolveTargetPlayerIds(
     ctx,
