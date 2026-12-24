@@ -14,7 +14,15 @@ _Plus behind-the-scenes performance and reliability work._
 
 ## v0.8.2 — 2026-12-23
 
-_Plus behind-the-scenes performance and reliability work._
+A fairness and accuracy update for Lorcana games:
+
+- Once a hidden card has been shown, that move can't be undone.
+- Cards that care about names now recognize characters with two names, such as Woody & Buzz Lightyear.
+- When an opponent stops you from playing a type of card, "play for free" abilities respect that and only offer cards you can play.
+- Costs that ask for several cards now need different cards, and a card can't pay for itself.
+- Isabela Madrigal - Golden Child gives the right amount of lore, and putting a card from your discard into your inkwell now counts as it leaving your discard.
+
+Thanks for playing!
 
 ## v0.8.1 — 2026-12-22
 

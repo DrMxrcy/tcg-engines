@@ -63,6 +63,11 @@
 - [ ] **#249 Lorcana: review the engine parts the 2026-12-22 adversarial review did not cover** `chore` — 0% ([plan](.roadmap/plans/249-lorcana-review-the-engine-parts-the-2026-12-22-adversarial-review-did-not-cover.md))
 - [ ] **#252 Coconut: add the missing cases to six thin card tests** `chore` — 0% ([plan](.roadmap/plans/252-coconut-add-the-missing-cases-to-six-thin-card-tests.md))
 - [ ] **#253 Lorcana: a filtered player view still carries the match seed and draw count** `bug` — 0% ([plan](.roadmap/plans/253-lorcana-a-filtered-player-view-still-carries-the-match-seed-and-draw-count.md))
+- [ ] **#254 Lorcana: 8 tests that have failed since the upstream baseline: a stale 2-seat check and 7 legacy-card-map tests that need a repo we do not have** `bug` — 0% ([plan](.roadmap/plans/254-lorcana-8-tests-that-have-failed-since-the-upstream-baseline-a-stale-2-seat-check-and-7-legacy-card-map-tests-that-need.md))
+- [ ] **#255 Lorcana: cards leaving the discard by other effects do not trigger "a card leaves your discard" (Magic Broom, The Black Cauldron with Kristoff - Icy Explorer)** `bug` — 0% ([plan](.roadmap/plans/255-lorcana-cards-leaving-the-discard-by-other-effects-do-not-trigger-a-card-leaves-your-discard-magic-broom-the-black.md))
+- [ ] **#256 Lorcana: the printed replacement index is cached by state ID and match ID, so another engine with the same match ID can serve a stale one** `bug` — 0% ([plan](.roadmap/plans/256-lorcana-the-printed-replacement-index-is-cached-by-state-id-and-match-id-so-another-engine-with-the-same-match-id-can.md))
+- [ ] **#257 Lorcana: Merlin's Wand gives no discount to one name of a revealed two-name card** `bug` — 0% ([plan](.roadmap/plans/257-lorcana-merlin-s-wand-gives-no-discount-to-one-name-of-a-revealed-two-name-card.md))
+- [ ] **#258 Shared code: review the packages Lorcana depends on and fix the proven bugs** `chore` — 0% ([plan](.roadmap/plans/258-shared-code-review-the-packages-lorcana-depends-on-and-fix-the-proven-bugs.md))
 
 ### [ ] v0.9.0 — 0%
 - [ ] **#251 Bot: quest with Support first when it makes a strength-based removal lethal** `feature` — 0% ([plan](.roadmap/plans/251-bot-quest-with-support-first-when-it-makes-a-strength-based-removal-lethal.md))

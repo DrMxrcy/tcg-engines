@@ -5,6 +5,7 @@ type: bug
 version: 0.8.2
 status: done
 created: 2026-12-23
+bugsFound: 256
 ---
 
 # 🐛 Plan 221: Lorcana: moves use stale static bonuses after a lore or this-turn change (Isabela Madrigal - Golden Child quests for 4 instead of 1)
