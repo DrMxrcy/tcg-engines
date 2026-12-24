@@ -159,7 +159,7 @@ describe("Baymax - Amped Up (Supercharge)", () => {
       expect(g.asPlayerTwo().getCardZone(exactTop)).toBe(choiceIndex === 0 ? "inkwell" : "deck");
       if (choiceIndex === 0) {
         expect(g.isCardFaceDown(exactTop, "inkwell", PLAYER_TWO)).toBe(true);
-        expect(g.asPlayerTwo().isExerted(exactTop)).toBe(true);
+        expect(g.isExerted(exactTop)).toBe(true);
       }
       expect(g.getCardInstanceIdsInZone("deck", PLAYER_ONE)).toEqual(before);
       expect(g.getCardInstanceIdsInZone("inkwell", PLAYER_ONE)).toHaveLength(1);
@@ -203,7 +203,7 @@ describe("Baymax - Amped Up (Supercharge)", () => {
       expect(game.getInkDrops(PLAYER_ONE)).toBe(choiceIndex === 0 ? 0 : 1);
       expect(game.asPlayerOne().getCardZone(top)).toBe(choiceIndex === 0 ? "inkwell" : "deck");
       if (choiceIndex === 0) {
-        expect(game.asPlayerOne().isExerted(top)).toBe(true);
+        expect(game.isExerted(top)).toBe(true);
         expect(game.asServer().getCard(top).publicFaceState).toBe("faceDown");
         expect(game.asPlayerOne().getAvailableInk(PLAYER_ONE)).toBe(0);
       }

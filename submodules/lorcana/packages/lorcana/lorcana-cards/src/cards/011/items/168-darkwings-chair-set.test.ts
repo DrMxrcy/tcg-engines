@@ -44,7 +44,7 @@ describe("Darkwing's Chair Set", () => {
     ).toBeSuccessfulCommand();
 
     expect(testEngine.asPlayerOne().getCardZone(secretInk)).toBe("inkwell");
-    expect(testEngine.asPlayerOne().isExerted(secretInk)).toBe(true);
+    expect(testEngine.isExerted(secretInk)).toBe(true);
   });
 
   it("can decline Secret Entrance and leave the top card in the deck", () => {

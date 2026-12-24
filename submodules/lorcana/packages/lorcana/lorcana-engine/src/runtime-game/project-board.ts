@@ -442,6 +442,43 @@ function redactHiddenIdsInG(value: unknown, isHidden: (id: string) => boolean): 
   return redacted;
 }
 
+/**
+ * Names every hidden card in the value `hidden:card`, also inside composite strings and keys.
+ * For lasting effects, whose source may have gone back to a hidden zone: the effect stays
+ * public, and a missing source would read as "no source" to code that checks it.
+ */
+export function maskHiddenIds<T>(value: T, isHidden: (id: string) => boolean): T {
+  if (typeof value === "string") {
+    const segments = value.split(":");
+    return (
+      segments.some(isHidden)
+        ? segments.map((segment) => (isHidden(segment) ? "hidden:card" : segment)).join(":")
+        : value
+    ) as T;
+  }
+  if (Array.isArray(value)) {
+    return value.map((entry) => maskHiddenIds(entry, isHidden)) as T;
+  }
+  if (!value || typeof value !== "object") {
+    return value;
+  }
+  return Object.fromEntries(
+    Object.entries(value).map(([key, child]) => [
+      maskHiddenIds(key, isHidden),
+      maskHiddenIds(child, isHidden),
+    ]),
+  ) as T;
+}
+
+/** Whether this viewer may not learn the id: not visible to them, and not in their prompt. */
+export function createHiddenIdCheck(
+  state: LorcanaMatchState,
+  roleCtx: ViewRoleContext,
+  offeredCardIds: ReadonlySet<string>,
+): (id: string) => boolean {
+  return (id) => !offeredCardIds.has(id) && isHiddenCardReference(id, state, roleCtx);
+}
+
 /** Card ids a pending choice shows its chooser (the looked-at or candidate cards). */
 export function collectChoiceCardIds(
   selectionContext: unknown,
@@ -493,8 +530,7 @@ export function filterLorcanaGForViewer(
     return state.G;
   }
 
-  const isHidden = (id: string) =>
-    !offeredCardIds.has(id) && isHiddenCardReference(id, state, roleCtx);
+  const isHidden = createHiddenIdCheck(state, roleCtx, offeredCardIds);
   const redact = <T>(value: T): T => redactHiddenIdsInG(value, isHidden) as T;
 
   const filterChoice = <T>(entry: T): T =>
@@ -697,9 +733,13 @@ function projectPlayerBoard(args: {
         // No name for anyone (CR 7.5.4). The owner keeps the id: the bot remembers what it
         // inked, and a client can show the owner their inkwell once the game is over.
         // The chooser of a prompt keeps the ids it offers, to match them to these slots.
+        // Ink they never saw is a slot to them as well, until the game is over.
         keepsId:
           roleCtx.role === "judge" ||
-          actorPlayerId === playerId ||
+          (actorPlayerId === playerId &&
+            (state.ctx.status.gameEnded === true ||
+              (state.ctx.zones.private.cardMeta[cardId ?? ""] as LorcanaCardMeta | undefined)
+                ?.unseenInk !== true)) ||
           (cardId !== undefined && offeredCardIds.has(cardId)),
         rawBoard,
       }),
@@ -1012,6 +1052,17 @@ export function projectLorcanaBoardView(
     }
   }
   const pendingChoice = state.ctx.priority.pendingChoice;
+  // The source of an effect may be back in a hidden hand or deck.
+  const isHidden = createHiddenIdCheck(state, roleCtx, offeredCardIds);
+  const mask = <T>(value: T): T =>
+    roleCtx.role === "judge" ? value : maskHiddenIds(value, isHidden);
+  for (const card of Object.values(cards)) {
+    if (card.grantedAbilityTextEntries) {
+      card.grantedAbilityTextEntries = mask(card.grantedAbilityTextEntries);
+    }
+    if (card.keywordGrantSources) card.keywordGrantSources = mask(card.keywordGrantSources);
+    if (card.statModifierSources) card.statModifierSources = mask(card.statModifierSources);
+  }
 
   return {
     gameID: state.ctx.gameID,
@@ -1032,7 +1083,7 @@ export function projectLorcanaBoardView(
     winner: state.ctx.status.winner ?? null,
     reason: state.ctx.status.reason ?? null,
     timerView: projectTimerView(state, projectionCtx?.serverTimestamp ?? Date.now()),
-    activeEffects: projection.activeEffects,
+    activeEffects: mask(projection.activeEffects),
     pendingEffects: projection.pendingEffects
       .filter((pendingEffect) => pendingEffect.source !== "priority")
       .map((pendingEffect) => {
@@ -1052,6 +1103,8 @@ export function projectLorcanaBoardView(
             : redactHiddenCardReferences(payload, state, roleCtx, offeredCardIds);
         return {
           ...pendingEffect,
+          // The player who answers needs to know which ability they are answering.
+          sourceId: redactForViewer ? mask(pendingEffect.sourceId) : pendingEffect.sourceId,
           payload: visiblePayload,
           abilityIndex:
             pendingEffect.source === "game" &&
@@ -1140,7 +1193,7 @@ export function projectLorcanaBoardView(
         type: entry.kind,
         controllerId: entry.controllerId,
         chooserId,
-        sourceId: entry.sourceId,
+        sourceId: redactForViewer ? mask(entry.sourceId) : entry.sourceId,
         abilityIndex: entry.abilityIndex,
         payload:
           roleCtx.role === "judge"
@@ -1157,7 +1210,7 @@ export function projectLorcanaBoardView(
               ) as typeof selectionContext),
       };
     }),
-    playerEffectSourceIds: projectPlayerEffectSourceIds(state),
+    playerEffectSourceIds: mask(projectPlayerEffectSourceIds(state)),
     temporaryPlayerRestrictions:
       state.G.temporaryPlayerRestrictions?.restrictionsByPlayer ?? undefined,
     cards,

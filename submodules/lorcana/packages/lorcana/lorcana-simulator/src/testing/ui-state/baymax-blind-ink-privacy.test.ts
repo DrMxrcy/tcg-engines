@@ -37,7 +37,9 @@ describe("Baymax blind deck-to-ink privacy", () => {
         actual.getBoard(owner === PLAYER_ONE ? "playerOne" : "playerTwo"),
         chooser.staticResources,
       );
-      expect(snapshots[inkId]?.isMasked).toBe(true);
+      // The owner never saw this card either, so their board does not carry its id.
+      expect(snapshots[inkId]).toBeUndefined();
+      expect(Object.values(snapshots).filter((card) => card?.zoneId === "inkwell")).toHaveLength(3);
       const log = actual
         .getServerEngine()
         .getRuntime()

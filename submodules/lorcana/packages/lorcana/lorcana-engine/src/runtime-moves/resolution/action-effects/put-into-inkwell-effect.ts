@@ -16,6 +16,7 @@ import {
   recordDiscardExitThisTurn,
 } from "../../state/turn-metrics";
 import { resolveEffectTargets } from "../../../targeting/runtime";
+import { isFacedownUnderCardMeta } from "../../state/facedown-under-meta";
 import { runGameStateCheck } from "../../state/game-state-check";
 
 export function isPutIntoInkwellEffect(effect: unknown): effect is PutIntoInkwellEffect {
@@ -79,6 +80,16 @@ function isPrivateSourceZone(sourceZoneKey: string | undefined): boolean {
   );
 }
 
+/** Nobody can look at a deck (CR 7.2.2) or a card facedown under another (CR 8.4.2). */
+function isUnseenByOwner(ctx: PlayCardExecutionContext, cardId: CardInstanceId): boolean {
+  const zoneKey = ctx.framework.zones.getCardZone(cardId);
+  return (
+    zoneKey === "deck" ||
+    zoneKey?.startsWith("deck:") === true ||
+    isFacedownUnderCardMeta(ctx.cards.getMeta(cardId))
+  );
+}
+
 function moveCardIntoInkwell(
   ctx: PlayCardExecutionContext,
   cardId: CardInstanceId,
@@ -92,6 +103,14 @@ function moveCardIntoInkwell(
     typeof sourceZoneKey === "string" &&
     (sourceZoneKey === "play" || sourceZoneKey.startsWith("play:"));
   const isPrivateSource = isPrivateSourceZone(sourceZoneKey);
+  // Cards under the moved one go along, and nobody may look at the facedown ones.
+  const unseenIds = new Set(
+    [
+      cardId,
+      ...((ctx.cards.getMeta(cardId)?.cardsUnder as CardInstanceId[] | undefined) ?? []),
+    ].filter((id) => publicFaceState === "faceDown" && isUnseenByOwner(ctx, id)),
+  );
+  const unseenInk = (id: CardInstanceId) => (unseenIds.has(id) ? true : undefined);
 
   if (isFromPlay) {
     const triggerCandidates = snapshotTriggeredCandidatesForCard(ctx, cardId);
@@ -104,7 +123,11 @@ function moveCardIntoInkwell(
     });
 
     for (const movedCardId of movedCardIds) {
-      ctx.cards.patchMeta(movedCardId, { state, publicFaceState });
+      ctx.cards.patchMeta(movedCardId, {
+        state,
+        publicFaceState,
+        unseenInk: unseenInk(movedCardId),
+      });
     }
     if (movedCardIds.includes(cardId)) {
       recordCardPutIntoInkwellThisTurn(ctx, cardId);
@@ -149,7 +172,7 @@ function moveCardIntoInkwell(
     playerId: destinationPlayerId,
   });
   recordCardPutIntoInkwellThisTurn(ctx, cardId);
-  ctx.cards.patchMeta(cardId, { state, publicFaceState });
+  ctx.cards.patchMeta(cardId, { state, publicFaceState, unseenInk: unseenInk(cardId) });
 
   if (isDiscardZoneKey(sourceZoneKey)) {
     recordDiscardExitThisTurn(ctx);

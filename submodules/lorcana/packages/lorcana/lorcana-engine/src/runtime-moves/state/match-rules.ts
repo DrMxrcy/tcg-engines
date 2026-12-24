@@ -240,6 +240,7 @@ export function placeStartingInkwell(
         ...cardMeta[cardId],
         state: "ready",
         publicFaceState: "faceDown",
+        ...(rule.source === "deck-top" ? { unseenInk: true } : {}),
         ...(locked ? { lockedInInkwell: true } : {}),
       };
     }

@@ -263,7 +263,7 @@ describe("Clarabelle - Out for a Stroll", () => {
     expect(testEngine.getCardDefinitionIdsInZone("inkwell", PLAYER_TWO)).toEqual([topCard.id]);
     expect(testEngine.getCardDefinitionIdsInZone("deck", PLAYER_TWO)).toEqual([bottomCard.id]);
     expect(testEngine.isCardFaceDown(topCard, "inkwell", PLAYER_TWO)).toBe(true);
-    expect(testEngine.asPlayerTwo().getCard(topCard).exerted).toBe(true);
+    expect(testEngine.isExerted(topCard)).toBe(true);
     expect(testEngine.asServer().getAvailableInk(PLAYER_TWO)).toBe(0);
     expect(testEngine.asServer().getAvailableInk(PLAYER_ONE)).toBe(0);
   });

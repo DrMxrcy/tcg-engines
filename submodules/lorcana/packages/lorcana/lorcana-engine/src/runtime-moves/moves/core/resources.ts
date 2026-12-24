@@ -107,7 +107,11 @@ export const putCardIntoInkwell: LorcanaMoveDefinition<"putCardIntoInkwell"> = {
 
     const inkwellZoneRef = { zone: "inkwell", playerId: ownerId };
     ctx.framework.zones.moveCard(cardId, inkwellZoneRef);
-    ctx.cards.patchMeta(cardId, { state: "ready", publicFaceState: "faceDown" });
+    ctx.cards.patchMeta(cardId, {
+      state: "ready",
+      publicFaceState: "faceDown",
+      unseenInk: undefined,
+    });
     ctx.framework.zones.reveal([cardId], "all", {
       stateID: revealUntilStateID,
       affectsUndo: false,
