@@ -334,6 +334,7 @@ function moveCardToDestination(
       ctx.cards.patchMeta(cardId, {
         state,
         publicFaceState: "faceDown",
+        unseenInk: undefined,
       });
       emitTriggeredLorcanaEvent(
         ctx,
