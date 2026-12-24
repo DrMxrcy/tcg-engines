@@ -1347,6 +1347,8 @@ export const resolveEffect: LorcanaMoveDefinition<"resolveEffect"> = {
       if (afterDecline.length > 0) {
         const eventSnapshot = { ...pendingEffect.resolutionInput.eventSnapshot };
         markLastEffectPerformed(eventSnapshot, false);
+        // A declined "may" did not fully resolve, so a "once" ability stays unused (CR 6.1.13.2).
+        eventSnapshot.abilityFullyResolved = false;
         resolveRemainingEffects(ctx, pendingEffect, sourceCardName, afterDecline, {
           ...pendingEffect.resolutionInput,
           eventSnapshot,
