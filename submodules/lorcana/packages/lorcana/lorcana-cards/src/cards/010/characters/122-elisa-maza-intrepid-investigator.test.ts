@@ -33,6 +33,25 @@ const weakCharacter = createMockCharacter({
   lore: 1,
 });
 
+const strengthAura = createMockCharacter({
+  id: "strength-aura",
+  name: "Strength Aura",
+  cost: 2,
+  strength: 1,
+  willpower: 2,
+  abilities: [
+    {
+      type: "static",
+      effect: {
+        type: "modify-stat",
+        stat: "strength",
+        modifier: 1,
+        target: "YOUR_OTHER_CHARACTERS",
+      },
+    },
+  ],
+});
+
 describe("Elisa Maza - Intrepid Investigator", () => {
   it("should have correct base stats", () => {
     expect(elisaMazaIntrepidInvestigator.cost).toBe(3);
@@ -87,6 +106,16 @@ describe("Elisa Maza - Intrepid Investigator", () => {
     const elisaInPlay = testEngine.asPlayerOne().getCard(elisaMazaIntrepidInvestigator);
     // Should have base lore when fewer than 2 characters with strength 5+
     expect(elisaInPlay?.lore).toBe(elisaMazaIntrepidInvestigator.lore);
+  });
+
+  it("SPECIAL DETAIL - Doesn't count Elisa herself when her strength is 5 or more", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      play: [elisaMazaIntrepidInvestigator, strongCharacter1, strengthAura],
+    });
+
+    const elisa = testEngine.asPlayerOne().getCard(elisaMazaIntrepidInvestigator);
+    expect(elisa?.strength).toBe(elisaMazaIntrepidInvestigator.strength + 1);
+    expect(elisa?.lore).toBe(elisaMazaIntrepidInvestigator.lore);
   });
 
   it("SPECIAL DETAIL - Gets no bonus when there are no other characters with strength 5+", () => {

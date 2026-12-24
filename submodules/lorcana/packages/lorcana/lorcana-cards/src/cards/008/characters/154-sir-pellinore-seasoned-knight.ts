@@ -46,7 +46,7 @@ export const sirPellinoreSeasonedKnight: CharacterCard = {
       effect: {
         duration: "this-turn",
         keyword: "Support",
-        target: "YOUR_CHARACTERS",
+        target: "YOUR_OTHER_CHARACTERS",
         type: "gain-keyword",
       },
       id: "6h9-1",
