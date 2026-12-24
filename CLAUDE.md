@@ -12,7 +12,8 @@ A standalone roadmap home for **Lorcana engine work** on the fork `DrMxrcy/tcg-e
 - Upstream Lorcana issues and PRs (read-only tracking; posting needs the owner).
 - Promo and special-set card support (priority; see the roadmap order).
 - Pin moves for the app: preparing the SHA and the evidence only. The app moves its own pin.
-- Out of scope: other games in `submodules/` (One Piece, Gundam, ...), the app, production.
+- **Shared code that Lorcana depends on is in scope** (owner, 2026-12-24): Lorcana is the priority, and shared code is fair game because it is core to the Lorcana part of the app. That means `submodules/lorcana/packages/shared`, `packages/tools`, `packages/typescript-config`, `patches/`, and the `submodules/agnostic-simulator/packages/*` that Lorcana links: `card-model`, `bot-core`, `protocol`, `shared`, `game-page-contract`, `gateway-client`, `simulator-runtime`, `simulator-testing`, plus what those import. Conditions: the change serves Lorcana, it does not change behaviour for the other games that use the same package (check its other importers, run the package's own tests), and it gets its own commit.
+- Out of scope: the other games' own code in `submodules/` (One Piece, Gundam, ...), the app, production.
 
 ## Rules
 
@@ -20,7 +21,7 @@ A standalone roadmap home for **Lorcana engine work** on the fork `DrMxrcy/tcg-e
 2. **Only `ink/roadmap` carries roadmap files, `.claude/` and this file.** Never merge it into a fix branch or `main`. Never push `main`.
 3. **Never post upstream** (issue, PR, comment, review) **without the owner's explicit OK**, recorded as `roadmap.py ruling <id> --by owner --approval`. Drafts live in `.roadmap/notes/`. The only automatic upstream trace allowed is a commit subject that names an issue (`#235`).
 4. **No production.** No deploys, no app database writes. The app's local dev database may be read (read-only transaction) for evidence; never print credentials.
-5. **Tests:** every fix adds a test that fails before and passes after. Run focused `bun test --cwd packages/lorcana/lorcana-cards <file>` and `bun run --cwd packages/lorcana/<pkg> check-types` (from `submodules/lorcana`); then the **card suite and the engine suite** and compare with the baseline: **29 card + 2 engine failures**, named in the app's RULES.md "Moving the pin" (#750 exception). A 30th card failure or a 3rd engine failure blocks the fix. Suites, installs and typecheck run on the remote test box (hp or fivem, never nj). Never run `pnpm install` in the app's `tcg-engines/` checkout; `bun install` never works in this monorepo (pnpm `catalog:` protocol).
+5. **Tests:** every fix adds a test that fails before and passes after. Run focused `bun test --cwd packages/lorcana/lorcana-cards <file>` and `bun run --cwd packages/lorcana/<pkg> check-types` (from `submodules/lorcana`); then the **card suite and the engine suite** and compare with the baseline. Any failure not in the baseline blocks the fix. **A known failure is a bug to fix, not a permanent exception** (owner, 2026-12-24): file it, find the cause, and fix it, in shared code if that is where it is. Baseline on `ink/app` `96f4c1640`: 1 engine failure (`normal match admission`, `definition.test.ts`) and 7 card failures (`generate-legacy-card-map.test.ts`). The old 29 + 2 list in the app's RULES.md (#750 exception) is for the pin of that time. Suites, installs and typecheck run on the remote test box (hp or fivem, never nj). Never run `pnpm install` in the app's `tcg-engines/` checkout; `bun install` never works in this monorepo (pnpm `catalog:` protocol).
 6. **The app moves its pin only through its own RULES.md "Moving the pin"** and its merge queue (`--trunk roadmap/v0.28.0`). You hand over: the SHA, the fork PR or branch, the suite counts before and after, the card and engine failure lists. **Never edit the app's `tcg-engines/` checkout** (gitignored, at `.tcg-engines-pin`) and never touch the app repo or its worktrees (`/Users/jp/Desktop/Dev/project-ink-L960pin` holds a pin move in progress).
 7. Follow upstream's per-card file style, `submodules/AGENTS.md`, `submodules/lorcana/AGENTS.md` and its skills (`lorcana-rules`, `lorcana-cards`, `lorcana-find-card`, `lorcana-test-generation`). Settle rules questions from the Comprehensive Rules and rulings first; do not decide rules "by intuition".
 8. Keep Mac work light: no installs, suites or builds locally.
@@ -67,7 +68,7 @@ Installed from the local skills repo `/Users/jp/Desktop/Dev/claude-skills` (`ski
 
 - "Tests" here means the Lorcana card suite and engine suite under bun plus `check-types`, on the remote box; the app's gate, merge queue and `*:remote` scripts do not exist in this clone.
 - **High-risk areas** in this repo: the shared resolver and planner (`composed-effect-resolver.ts`, `automation/planner.ts`, `scry-effect.ts`, `play-card.ts`), rules interpretation, the public exports the app imports, and anything sent upstream. You decide those; `executor` implements; `verifier` confirms.
-- A fix is "done" only with before/after suite counts against the 29 + 2 baseline, not with a green single file.
+- A fix is "done" only with before/after suite counts against the current baseline (rule 5), not with a green single file.
 - The `codegraph` accelerator applies only if `.codegraph/` exists here (it does not today).
 
 <!-- roadmap:rules:start -->
