@@ -190,6 +190,21 @@ describe("Anna - Diplomatic Queen: ROYAL RESOLUTION pays before the choice", () 
     expect(game.asPlayerOne().getBagCount()).toBe(0);
   });
 
+  it("the discard mode can be chosen in a second step, even against an empty hand", () => {
+    const game = LorcanaMultiplayerTestEngine.createWithFixture(
+      { inkwell: annaDiplomaticQueen.cost + 2, hand: [annaDiplomaticQueen], deck: 2 },
+      { deck: 2 },
+    );
+    const player = game.asPlayerOne();
+    expect(player.playCard(annaDiplomaticQueen)).toBeSuccessfulCommand();
+    expect(
+      player.resolvePendingByCard(annaDiplomaticQueen, { resolveOptional: true }),
+    ).toBeSuccessfulCommand();
+    expect(player.resolveNextPending({ choiceIndex: 0 })).toBeSuccessfulCommand();
+    expect(game.asServer().getAvailableInk("player_one")).toBe(0);
+    expect(player.getPendingEffects()).toHaveLength(0);
+  });
+
   it("accepting first, then choosing the mode, pays once", () => {
     const game = LorcanaMultiplayerTestEngine.createWithFixture(
       {

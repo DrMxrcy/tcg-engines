@@ -986,7 +986,11 @@ function validatePendingEffectParams(
   if (
     pendingEffect.kind === "choice-selection" &&
     pendingEffect.selectionContext?.kind === "choice-selection" &&
-    !isSelectableChoice(pendingEffect.selectionContext.options, normalizedParams.choiceIndex)
+    !isSelectableChoice(
+      pendingEffect.selectionContext.options,
+      normalizedParams.choiceIndex,
+      pendingEffect.effect,
+    )
   ) {
     return {
       valid: false,
