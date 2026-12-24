@@ -1,0 +1,46 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/moves/abilities/activate-ability.ts
+  s_e4c6f0cd410830::t_91235053f8b05e 1276-1277
+  s_e4c6f0cd410830::t_b0ed619a8ee416 1146-1150
+  s_e4c6f0cd410830::t_a89763bf3276bf 36
+  s_e4c6f0cd410830::t_f4cbd58939e3d4 1273
+  s_e4c6f0cd410830::t_d198c9da8c8d39 211-240
+  s_e4c6f0cd410830::t_469cd4c36b23b8 31,1251-1265,1278-1279
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/play-card-effect.ts
+  s_e4c6f0cd410830::t_94e3cd50a3ae7c 653-675
+  s_e4c6f0cd410830::t_86751ebac35069 700-703
+  s_e4c6f0cd410830::t_e9e111407c49b0 141
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/moves/core/play-card.ts
+  s_e4c6f0cd410830::t_57e4a842b293b4 96-98
+  s_e4c6f0cd410830::t_c6f587506a926f 2306-2335
+  s_e4c6f0cd410830::t_ddbcbcf2772d40 150
+  s_e4c6f0cd410830::t_fb3205295856d0 2099-2100,2103,2105,2107-2116
+  s_e4c6f0cd410830::t_e7b242461a41ff 2106
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/illegal-free-play-choice.test.ts
+  s_e4c6f0cd410830::t_4455731d921d3f 30-32
+  s_e4c6f0cd410830::t_3fb9f8433f0048 1-29,33-58,82-90,96-111
+  s_e4c6f0cd410830::t_3ece5c8d1b26ec 91-95
+  s_e4c6f0cd410830::t_197d1c02e61394 59-81
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/composed-effect-resolver.ts
+  s_e4c6f0cd410830::t_e0391b418ed3ca 7
+  s_e4c6f0cd410830::t_ad4f1350b9fe65 4278-4341
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/initial-choice-index.test.ts
+  s_e4c6f0cd410830::t_4dc2ae41e49e79 1-122
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/014/characters/015-clawhauser-safety-officer.test.ts
+  s_e4c6f0cd410830::t_8f1e3556e02059 299-301
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "76bea7d598a9cf712df366328002080807113c32",
+  "prompts": {},
+  "sessions": {
+    "s_e4c6f0cd410830": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "38c89785-ec19-4d28-bb06-241dd59a7b1c",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
