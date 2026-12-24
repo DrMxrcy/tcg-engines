@@ -33,6 +33,7 @@ import {
 import { summarizeLoreRaceCandidates } from "./strategy";
 import type { LoreRaceHeuristicPreferences } from "./strategy/internal-types";
 import {
+  canActorReachLoreGoalByQuesting,
   countCopiesInHand,
   createHeuristic,
   getAvailableInkForPlayer,
@@ -1445,6 +1446,8 @@ function summarizeDeckAwareLoreRaceCandidatesWithConfig(
     }
   }
 
+  const questsWin = canActorReachLoreGoalByQuesting(context);
+
   return records
     .map((record) => {
       const answer = readOptionalAnswer(record.summary.candidate);
@@ -1457,7 +1460,13 @@ function summarizeDeckAwareLoreRaceCandidatesWithConfig(
         rankingScore: acceptedScore ?? record.breakdown.totalScore,
       };
     })
-    .sort(compareDeckAwareCandidateRecords)
+    .sort((left, right) => {
+      const questFirst =
+        Number(right.summary.family === "quest") - Number(left.summary.family === "quest");
+      return questsWin && questFirst !== 0
+        ? questFirst
+        : compareDeckAwareCandidateRecords(left, right);
+    })
     .map((record) => record.summary);
 }
 
