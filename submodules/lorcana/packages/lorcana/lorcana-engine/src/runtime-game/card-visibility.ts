@@ -6,6 +6,7 @@
 import type { ViewRoleContext } from "#core";
 import { revealWindowCoversCard } from "../core/runtime/reveal-window-coverage";
 import { isCoconutZoneKey, isCollectionZoneKey } from "../runtime-moves/state/coconut-source";
+import { isFacedownUnderCardMeta } from "../runtime-moves/state/facedown-under-meta";
 import type { LorcanaMatchState } from "../types";
 
 /** Whether an open reveal window shows this viewer the card. */
@@ -48,6 +49,11 @@ export function isPublicProjectionZone(zoneKey: string | undefined): boolean {
   );
 }
 
+/** Where action cards being played, and cards under another card, are kept. */
+export function isLimboZoneKey(zoneKey: string | undefined): boolean {
+  return zoneKey === "limbo" || zoneKey?.startsWith("limbo:") === true;
+}
+
 /** Whether this viewer can identify the card in this state. */
 export function isCardVisibleToRole(
   state: LorcanaMatchState,
@@ -63,8 +69,14 @@ export function isCardVisibleToRole(
     return false;
   }
 
-  if (state.ctx.zones.private.cardMeta[cardId]?.publicFaceState === "faceUp") {
+  const meta = state.ctx.zones.private.cardMeta[cardId];
+  if (meta?.publicFaceState === "faceUp") {
     return true;
+  }
+
+  // Not even its owner can look at a card facedown under another card (CR 8.4.2).
+  if (isLimboZoneKey(indexEntry.zoneKey)) {
+    return !isFacedownUnderCardMeta(meta) || isCardVisibleViaReveal(state, cardId, roleCtx);
   }
 
   if (isPublicProjectionZone(indexEntry.zoneKey)) {
