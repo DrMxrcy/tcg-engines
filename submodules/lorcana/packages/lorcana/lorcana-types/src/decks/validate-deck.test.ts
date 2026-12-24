@@ -482,6 +482,45 @@ describe("validateDeckForFormat", () => {
     });
   });
 
+  describe("cards and quantities that cannot be right", () => {
+    const lookup = buildLookup({ a: card("a"), b: card("b") });
+    const validate = (entries: Array<{ id: string; qty?: number }>) =>
+      validateDeckForFormat(deck(entries), lookup, coreFormat({ minDeckSize: 1 }));
+    const rule = (result: ReturnType<typeof validate>, kind: string) =>
+      result.rules.find((candidate) => candidate.kind === kind);
+
+    it("a card the lookup does not know is not legal", () => {
+      const result = validate([
+        { id: "a", qty: 4 },
+        { id: "nope", qty: 60 },
+      ]);
+      expect(result.valid).toBe(false);
+      expect(rule(result, "CARD_SET")).toMatchObject({
+        passed: false,
+        message: "Unknown cards: nope.",
+        details: { cards: [{ publicId: "nope" }] },
+      });
+    });
+
+    it("a negative line can't hide copies over the limit", () => {
+      const result = validate([
+        { id: "a", qty: 8 },
+        { id: "a", qty: -4 },
+      ]);
+      expect(rule(result, "CARD_QUANTITY")?.passed).toBe(false);
+    });
+
+    for (const qty of [0, 1.5, Number.NaN, Number.POSITIVE_INFINITY]) {
+      it(`${qty} copies is not a quantity`, () => {
+        const result = validate([
+          { id: "a", qty: 4 },
+          { id: "b", qty },
+        ]);
+        expect(rule(result, "CARD_QUANTITY")?.passed).toBe(false);
+      });
+    }
+  });
+
   describe("CARD_QUANTITY rule (copy limits across reprints)", () => {
     it("enforces copy limit across different shortIds sharing same canonicalId", () => {
       // Two different shortIds, same canonical card

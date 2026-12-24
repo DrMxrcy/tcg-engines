@@ -399,6 +399,74 @@ function groupByCanonical(
   return groups;
 }
 
+/** A deck line needs a positive whole number of copies. */
+function hasValidQuantity(card: DeckCard): boolean {
+  return Number.isSafeInteger(card.quantity) && card.quantity > 0;
+}
+
+/** Full names are compared without case, accents, apostrophe style or outer spaces. */
+function normalizeFullName(fullName: string): string {
+  return fullName
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .replace(/[\u2018\u2019]/g, "'")
+    .trim()
+    .toLowerCase();
+}
+
+/** The CARD_QUANTITY result: lines with an invalid quantity, then cards over their copy limit. */
+function buildQuantityRule(
+  cards: DeckCard[],
+  lookup: (id: string) => CardFormatData | undefined,
+  groups: Iterable<{ data: CardFormatData; totalQty: number; publicIds: string[] }>,
+  maxCopies: (data: CardFormatData) => number,
+): FormatRuleResult {
+  const invalidQuantities: string[] = [];
+  const tooManyCopies: string[] = [];
+  const details: FormatValidationCardDetail[] = [];
+  for (const card of cards) {
+    if (hasValidQuantity(card)) continue;
+    const data = lookup(card.cardId);
+    const fullName = data?.fullName ?? card.cardId;
+    invalidQuantities.push(`${fullName}: ${card.quantity}`);
+    details.push({
+      publicId: card.cardId,
+      fullName,
+      sets: data?.sets ?? [],
+      quantity: card.quantity,
+    });
+  }
+  for (const { data, totalQty, publicIds } of groups) {
+    const max = maxCopies(data);
+    if (totalQty > max) {
+      const renderedMax = max === Infinity ? "unlimited" : max;
+      tooManyCopies.push(`${data.fullName}: ${totalQty} copies (maximum ${renderedMax})`);
+      details.push({
+        publicId: publicIds[0] ?? data.canonicalId,
+        fullName: data.fullName,
+        sets: data.sets,
+        quantity: totalQty,
+        maximum: renderedMax,
+      });
+    }
+  }
+  const problems = [
+    ...(invalidQuantities.length > 0
+      ? [`Quantities must be positive whole numbers: ${invalidQuantities.join("; ")}.`]
+      : []),
+    ...(tooManyCopies.length > 0 ? [`Too many copies: ${tooManyCopies.join("; ")}.`] : []),
+  ];
+  return {
+    kind: "CARD_QUANTITY",
+    passed: problems.length === 0,
+    message:
+      problems.length === 0
+        ? "All card quantities are within the allowed limits."
+        : problems.join(" "),
+    details: { type: "CARD_QUANTITY", cards: details },
+  };
+}
+
 function resolveMaxCopies(limit: number | "no-limit" | undefined): number {
   if (limit === "no-limit") return Infinity;
   return typeof limit === "number" ? limit : 4;
@@ -525,46 +593,33 @@ function buildFormatRules(
   });
 
   // CARD_QUANTITY — enforced per canonical card across all printings
-  const groups = groupByCanonical(cards, lookup);
-  const quantityFailures: string[] = [];
-  const quantityFailureDetails: FormatValidationCardDetail[] = [];
-  for (const { data, totalQty, publicIds } of groups.values()) {
-    const max = resolveMaxCopies(data.cardCopyLimit);
-    if (totalQty > max) {
-      const renderedMax = max === Infinity ? "unlimited" : max;
-      quantityFailures.push(`${data.fullName}: ${totalQty} copies (maximum ${renderedMax})`);
-      quantityFailureDetails.push({
-        publicId: publicIds[0] ?? data.canonicalId,
-        fullName: data.fullName,
-        sets: data.sets,
-        quantity: totalQty,
-        maximum: renderedMax,
-      });
-    }
-  }
-  rules.push({
-    kind: "CARD_QUANTITY",
-    passed: quantityFailures.length === 0,
-    message:
-      quantityFailures.length === 0
-        ? "All card quantities are within the allowed limits."
-        : `Too many copies: ${quantityFailures.join("; ")}.`,
-    details: {
-      type: "CARD_QUANTITY",
-      cards: quantityFailureDetails,
-    },
-  });
+  rules.push(
+    buildQuantityRule(cards, lookup, groupByCanonical(cards, lookup).values(), (data) =>
+      resolveMaxCopies(data.cardCopyLimit),
+    ),
+  );
 
   // CARD_SET — a card passes if any printing is in an allowed set,
   // OR if any printing's rotation state matches the format's required state.
+  // A card the lookup does not know is never legal.
   // Cards whose printings live entirely in `excludedSets` are rejected even
   // when rotation state would otherwise admit them.
+  const unknownCards: string[] = [];
   const setFailures: string[] = [];
   const setFailureDetails: FormatValidationCardDetail[] = [];
   for (const card of cards) {
     if (format.specialAllowedCardIds?.includes(card.cardId)) continue;
     const data = lookup(card.cardId);
-    if (!data) continue;
+    if (!data) {
+      unknownCards.push(card.cardId);
+      setFailureDetails.push({
+        publicId: card.cardId,
+        fullName: card.cardId,
+        sets: [],
+        quantity: card.quantity,
+      });
+      continue;
+    }
     const inAllowedSet = data.sets.some((s) => format.allowedSets.includes(s));
     const matchesRotation =
       format.requiredRotationState != null &&
@@ -584,13 +639,17 @@ function buildFormatRules(
       });
     }
   }
+  const setProblems = [
+    ...(unknownCards.length > 0 ? [`Unknown cards: ${unknownCards.join(", ")}.`] : []),
+    ...(setFailures.length > 0
+      ? [`Cards not legal in ${format.label}: ${setFailures.join("; ")}.`]
+      : []),
+  ];
   rules.push({
     kind: "CARD_SET",
-    passed: setFailures.length === 0,
+    passed: setProblems.length === 0,
     message:
-      setFailures.length === 0
-        ? "All cards are legal for this format."
-        : `Cards not legal in ${format.label}: ${setFailures.join("; ")}.`,
+      setProblems.length === 0 ? "All cards are legal for this format." : setProblems.join(" "),
     details: {
       type: "CARD_SET",
       formatLabel: format.label,
@@ -789,44 +848,23 @@ export function validateCoconutDeck(
   };
 
   // CARD_QUANTITY — singleton by full name, 4 of each card the Coconut names.
-  const named = new Set(coconut.fourCopyCardNames);
+  const named = new Set(coconut.fourCopyCardNames.map(normalizeFullName));
   const byName = new Map<string, { data: CardFormatData; totalQty: number; publicIds: string[] }>();
   for (const card of cards) {
     const data = lookup(card.cardId);
     if (!data) continue;
-    const existing = byName.get(data.fullName);
+    const name = normalizeFullName(data.fullName);
+    const existing = byName.get(name);
     if (existing) {
       existing.totalQty += card.quantity;
       existing.publicIds.push(card.cardId);
     } else {
-      byName.set(data.fullName, { data, totalQty: card.quantity, publicIds: [card.cardId] });
+      byName.set(name, { data, totalQty: card.quantity, publicIds: [card.cardId] });
     }
   }
-  const quantityFailures: string[] = [];
-  const quantityFailureDetails: FormatValidationCardDetail[] = [];
-  for (const { data, totalQty, publicIds } of byName.values()) {
-    const max = resolveCoconutMaxCopies(data, named.has(data.fullName));
-    if (totalQty > max) {
-      const renderedMax = max === Infinity ? "unlimited" : max;
-      quantityFailures.push(`${data.fullName}: ${totalQty} copies (maximum ${renderedMax})`);
-      quantityFailureDetails.push({
-        publicId: publicIds[0] ?? data.canonicalId,
-        fullName: data.fullName,
-        sets: data.sets,
-        quantity: totalQty,
-        maximum: renderedMax,
-      });
-    }
-  }
-  const quantityRule: FormatRuleResult = {
-    kind: "CARD_QUANTITY",
-    passed: quantityFailures.length === 0,
-    message:
-      quantityFailures.length === 0
-        ? "All card quantities are within the allowed limits."
-        : `Too many copies: ${quantityFailures.join("; ")}.`,
-    details: { type: "CARD_QUANTITY", cards: quantityFailureDetails },
-  };
+  const quantityRule = buildQuantityRule(cards, lookup, byName.values(), (data) =>
+    resolveCoconutMaxCopies(data, named.has(normalizeFullName(data.fullName))),
+  );
 
   const coconutRules = rules.map((rule) =>
     rule.kind === "INK_TYPES" ? inkRule : rule.kind === "CARD_QUANTITY" ? quantityRule : rule,

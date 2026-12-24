@@ -85,9 +85,17 @@ describe("validateCoconutDeck", () => {
 
   describe("deck size", () => {
     it("rejects 59 cards", () => {
-      const result = validateCoconutDeck(baseDeck().slice(0, -1), lookupOf(baseCards()), stitchCoconut);
+      const result = validateCoconutDeck(
+        baseDeck().slice(0, -1),
+        lookupOf(baseCards()),
+        stitchCoconut,
+      );
       expect(result.valid).toBe(false);
-      expect(rule(result, "DECK_SIZE")?.details).toEqual({ type: "DECK_SIZE", count: 59, minimum: 60 });
+      expect(rule(result, "DECK_SIZE")?.details).toEqual({
+        type: "DECK_SIZE",
+        count: 59,
+        minimum: 60,
+      });
     });
 
     it("accepts more than 60 cards", () => {
@@ -112,20 +120,23 @@ describe("validateCoconutDeck", () => {
       const deck = swapIn(baseDeck(), [{ cardId: "s0", quantity: 1 }]);
       const result = validateCoconutDeck(deck, lookupOf(baseCards()), stitchCoconut);
       expect(rule(result, "CARD_QUANTITY")?.passed).toBe(false);
-      expect(rule(result, "CARD_QUANTITY")?.message).toContain("Test Card s0: 2 copies (maximum 1)");
+      expect(rule(result, "CARD_QUANTITY")?.message).toContain(
+        "Test Card s0: 2 copies (maximum 1)",
+      );
     });
 
     it("rejects 4 copies of a card the Coconut does not name", () => {
-      const coconut: CoconutDeckInput = { inkTypes: ["amber"], fourCopyCardNames: ["Other - Card"] };
+      const coconut: CoconutDeckInput = {
+        inkTypes: ["amber"],
+        fourCopyCardNames: ["Other - Card"],
+      };
       const result = validateCoconutDeck(baseDeck(), lookupOf(baseCards()), coconut);
       expect(rule(result, "CARD_QUANTITY")?.passed).toBe(false);
     });
 
     it("counts printings with the same full name together", () => {
       const cards = { ...baseCards(), stitchPromo: card("stitchPromo", { fullName: STITCH }) };
-      const fourSplit = baseDeck().map((c) =>
-        c.cardId === "stitch" ? { ...c, quantity: 3 } : c,
-      );
+      const fourSplit = baseDeck().map((c) => (c.cardId === "stitch" ? { ...c, quantity: 3 } : c));
       fourSplit.push({ cardId: "stitchPromo", quantity: 1 });
       expect(validateCoconutDeck(fourSplit, lookupOf(cards), stitchCoconut).valid).toBe(true);
 
@@ -133,28 +144,64 @@ describe("validateCoconutDeck", () => {
         ...fourSplit.filter((c) => c.cardId !== "s55"),
         { cardId: "stitchPromo", quantity: 1 },
       ];
-      expect(rule(validateCoconutDeck(fiveSplit, lookupOf(cards), stitchCoconut), "CARD_QUANTITY")?.passed).toBe(
-        false,
-      );
+      expect(
+        rule(validateCoconutDeck(fiveSplit, lookupOf(cards), stitchCoconut), "CARD_QUANTITY")
+          ?.passed,
+      ).toBe(false);
+    });
+
+    it("compares names without case, accents or apostrophe style", () => {
+      const cards = {
+        ...baseCards(),
+        stitch: card("stitch", { fullName: "Té Kā - The King's Own" }),
+        other: card("other", { fullName: "te ka - the king’s own" }),
+      };
+      const coconut: CoconutDeckInput = {
+        inkTypes: ["amber"],
+        fourCopyCardNames: ["Te Ka - The King’s Own"],
+      };
+      expect(validateCoconutDeck(baseDeck(), lookupOf(cards), coconut).valid).toBe(true);
+
+      const five = swapIn(baseDeck(), [{ cardId: "other", quantity: 1 }]);
+      expect(
+        rule(validateCoconutDeck(five, lookupOf(cards), coconut), "CARD_QUANTITY")?.passed,
+      ).toBe(false);
     });
 
     it("accepts an item as the linked card (The Black Cauldron)", () => {
-      const cards = { ...baseCards(), stitch: card("stitch", { fullName: "The Black Cauldron", cardType: "item" }) };
-      const coconut: CoconutDeckInput = { inkTypes: ["amber"], fourCopyCardNames: ["The Black Cauldron"] };
+      const cards = {
+        ...baseCards(),
+        stitch: card("stitch", { fullName: "The Black Cauldron", cardType: "item" }),
+      };
+      const coconut: CoconutDeckInput = {
+        inkTypes: ["amber"],
+        fourCopyCardNames: ["The Black Cauldron"],
+      };
       expect(validateCoconutDeck(baseDeck(), lookupOf(cards), coconut).valid).toBe(true);
     });
 
     it("allows 4 of an extra card the Coconut names (Nick Wilde: Pawpsicle)", () => {
-      const cards = { ...baseCards(), paw: card("paw", { fullName: "Pawpsicle", cardType: "item" }) };
+      const cards = {
+        ...baseCards(),
+        paw: card("paw", { fullName: "Pawpsicle", cardType: "item" }),
+      };
       const deck = swapIn(baseDeck(), [{ cardId: "paw", quantity: 4 }]);
-      const nick: CoconutDeckInput = { inkTypes: ["amber"], fourCopyCardNames: [STITCH, "Pawpsicle"] };
+      const nick: CoconutDeckInput = {
+        inkTypes: ["amber"],
+        fourCopyCardNames: [STITCH, "Pawpsicle"],
+      };
       expect(validateCoconutDeck(deck, lookupOf(cards), nick).valid).toBe(true);
       // Without the grant, Pawpsicle is singleton.
-      expect(rule(validateCoconutDeck(deck, lookupOf(cards), stitchCoconut), "CARD_QUANTITY")?.passed).toBe(false);
+      expect(
+        rule(validateCoconutDeck(deck, lookupOf(cards), stitchCoconut), "CARD_QUANTITY")?.passed,
+      ).toBe(false);
     });
 
     it("keeps a card's own copy permission above the singleton rule (Microbots)", () => {
-      const cards = { ...baseCards(), micro: card("micro", { fullName: "Microbots", cardCopyLimit: "no-limit" }) };
+      const cards = {
+        ...baseCards(),
+        micro: card("micro", { fullName: "Microbots", cardCopyLimit: "no-limit" }),
+      };
       const deck = swapIn(baseDeck(), [{ cardId: "micro", quantity: 5 }]);
       expect(validateCoconutDeck(deck, lookupOf(cards), stitchCoconut).valid).toBe(true);
     });
@@ -165,7 +212,9 @@ describe("validateCoconutDeck", () => {
         slipper: card("slipper", { fullName: "The Glass Slipper", cardCopyLimit: 2 }),
       };
       const deck = swapIn(baseDeck(), [{ cardId: "slipper", quantity: 2 }]);
-      expect(rule(validateCoconutDeck(deck, lookupOf(cards), stitchCoconut), "CARD_QUANTITY")?.passed).toBe(false);
+      expect(
+        rule(validateCoconutDeck(deck, lookupOf(cards), stitchCoconut), "CARD_QUANTITY")?.passed,
+      ).toBe(false);
     });
   });
 
@@ -179,7 +228,11 @@ describe("validateCoconutDeck", () => {
     }
 
     it("accepts 3 inks including the Coconut's", () => {
-      const result = validateCoconutDeck(baseDeck(), lookupOf(withInks(["ruby", "steel"])), stitchCoconut);
+      const result = validateCoconutDeck(
+        baseDeck(),
+        lookupOf(withInks(["ruby", "steel"])),
+        stitchCoconut,
+      );
       expect(rule(result, "INK_TYPES")?.passed).toBe(true);
     });
 
@@ -187,8 +240,15 @@ describe("validateCoconutDeck", () => {
       const cards = withInks(["ruby", "steel", ...Array.from({ length: 54 }, () => "ruby")]);
       cards.stitch = card("stitch", { fullName: STITCH, inkTypes: ["steel"] });
       const coconut: CoconutDeckInput = { inkTypes: ["sapphire"], fourCopyCardNames: [STITCH] };
-      expect(rule(validateCoconutDeck(baseDeck(), lookupOf(cards), coconut), "INK_TYPES")?.passed).toBe(true);
-      const fourth = withInks(["ruby", "steel", "emerald", ...Array.from({ length: 53 }, () => "ruby")]);
+      expect(
+        rule(validateCoconutDeck(baseDeck(), lookupOf(cards), coconut), "INK_TYPES")?.passed,
+      ).toBe(true);
+      const fourth = withInks([
+        "ruby",
+        "steel",
+        "emerald",
+        ...Array.from({ length: 53 }, () => "ruby"),
+      ]);
       fourth.stitch = card("stitch", { fullName: STITCH, inkTypes: ["steel"] });
       const result = validateCoconutDeck(baseDeck(), lookupOf(fourth), coconut);
       expect(rule(result, "INK_TYPES")?.passed).toBe(false);
@@ -211,19 +271,26 @@ describe("validateCoconutDeck", () => {
     it("counts both inks of a dual-ink Coconut", () => {
       const dual: CoconutDeckInput = { inkTypes: ["amber", "steel"], fourCopyCardNames: [STITCH] };
       // Deck amber + ruby, Coconut amber/steel: 3 inks.
-      expect(rule(validateCoconutDeck(baseDeck(), lookupOf(withInks(["ruby"])), dual), "INK_TYPES")?.passed).toBe(
-        true,
-      );
+      expect(
+        rule(validateCoconutDeck(baseDeck(), lookupOf(withInks(["ruby"])), dual), "INK_TYPES")
+          ?.passed,
+      ).toBe(true);
       // Deck amber + ruby + sapphire, Coconut amber/steel: 4 inks.
       expect(
-        rule(validateCoconutDeck(baseDeck(), lookupOf(withInks(["ruby", "sapphire"])), dual), "INK_TYPES")?.passed,
+        rule(
+          validateCoconutDeck(baseDeck(), lookupOf(withInks(["ruby", "sapphire"])), dual),
+          "INK_TYPES",
+        )?.passed,
       ).toBe(false);
     });
   });
 
   describe("legality", () => {
     it("bans Bend to My Will (7l9)", () => {
-      const cards = { ...baseCards(), "7l9": card("7l9", { fullName: "Bend to My Will", sets: ["AZS"] }) };
+      const cards = {
+        ...baseCards(),
+        "7l9": card("7l9", { fullName: "Bend to My Will", sets: ["AZS"] }),
+      };
       const deck = swapIn(baseDeck(), [{ cardId: "7l9", quantity: 1 }]);
       const result = validateCoconutDeck(deck, lookupOf(cards), stitchCoconut);
       expect(result.valid).toBe(false);
