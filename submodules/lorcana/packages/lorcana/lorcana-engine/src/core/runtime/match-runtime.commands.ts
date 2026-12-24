@@ -24,6 +24,7 @@ import {
 } from "./match-runtime.utils";
 import type { MatchStaticResources } from "./static-resources";
 import { createRuntimeState, createRuntimeStateWithPatches } from "./mutative";
+import { openPriorityWindow } from "./time-control";
 import { expireReveals } from "./zone-operations";
 
 interface InternalCommandSuccess {
@@ -188,6 +189,12 @@ export function executeCommand(
           draft.ctx.time.startedAtMs = timestamp;
           draft.ctx.time.running = true;
           draft.ctx.time.pausedReason = undefined;
+          if (
+            draft.ctx.time.mode === "priority" &&
+            (clockTarget !== prevActivePlayerID || !draft.ctx.time.activeWindow)
+          ) {
+            openPriorityWindow(draft.ctx.time, clockTarget, timestamp);
+          }
         } else {
           // No decision-maker identified — still update startedAtMs
           // so client interpolation stays consistent with settled reserve.

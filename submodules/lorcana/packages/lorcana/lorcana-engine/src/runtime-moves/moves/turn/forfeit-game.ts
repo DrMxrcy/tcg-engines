@@ -21,15 +21,17 @@ export const forfeitGame: LorcanaMoveDefinition<"forfeitGame"> = {
   validate: (ctx): RuntimeValidationResult => {
     const { winnerId, loserId } = ctx.args;
     const players = Object.keys(ctx.G.lore) as PlayerId[];
-    if (!players.includes(winnerId as PlayerId)) {
+    if (
+      !players.includes(winnerId as PlayerId) ||
+      isPlayerRemovedFromGame(ctx.G, winnerId as PlayerId)
+    ) {
       return { valid: false, error: "Invalid winner", errorCode: "INVALID_PLAYER" };
     }
     if (
       loserId !== undefined &&
       (loserId === winnerId ||
         !players.includes(loserId) ||
-        isPlayerRemovedFromGame(ctx.G, loserId) ||
-        isPlayerRemovedFromGame(ctx.G, winnerId as PlayerId))
+        isPlayerRemovedFromGame(ctx.G, loserId))
     ) {
       return { valid: false, error: "Invalid loser", errorCode: "INVALID_PLAYER" };
     }

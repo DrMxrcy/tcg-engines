@@ -136,11 +136,14 @@ function settlePriorityClockDraft(
   const playerState = draft.ctx.time.players[activePlayerID] as PriorityClockPlayerState;
   if (!playerState) return;
 
-  // Calculate window overage if we're past the deadline
+  // Overage since the last settlement, which already charged the time before it.
   let windowOverageMs = 0;
   if (activeWindow && now > activeWindow.deadlineMs) {
-    windowOverageMs = now - activeWindow.deadlineMs;
-    playerState.windowTimeouts++;
+    const settledUntilMs = draft.ctx.time.startedAtMs ?? now - elapsedMs;
+    windowOverageMs = now - Math.max(activeWindow.deadlineMs, settledUntilMs);
+    if (settledUntilMs <= activeWindow.deadlineMs) {
+      playerState.windowTimeouts++;
+    }
   }
 
   // Only overage burns reserve in priority mode
@@ -202,6 +205,22 @@ function settleDynamicClockDraft(
 // Priority Management
 // =============================================================================
 
+/** Give a player a new priority window (mutates the draft clock). */
+export function openPriorityWindow(
+  time: PriorityClockContext,
+  playerID: string,
+  now: number,
+): void {
+  const windowMs = time.config.perPriorityWindowMs;
+  time.prioritySeq++;
+  time.activeWindow = {
+    playerID,
+    prioritySeq: time.prioritySeq,
+    windowMs,
+    deadlineMs: now + windowMs,
+  };
+}
+
 /**
  * Grant priority to a player
  *
@@ -225,14 +244,7 @@ export function grantPriority(state: MatchState, playerId: string, now: number):
       draft.ctx.time.pausedReason = undefined;
 
       if (draft.ctx.time.mode === "priority") {
-        draft.ctx.time.prioritySeq++;
-        const windowMs = draft.ctx.time.config.perPriorityWindowMs;
-        draft.ctx.time.activeWindow = {
-          playerID: playerId,
-          prioritySeq: draft.ctx.time.prioritySeq,
-          windowMs,
-          deadlineMs: now + windowMs,
-        };
+        openPriorityWindow(draft.ctx.time, playerId, now);
       }
       // Dynamic mode: clock starts for the priority holder, no window concept
     }
@@ -440,6 +452,8 @@ export function handleWindowExpiry(
     // Forfeit the game
     const newState = createRuntimeState(state, (draft) => {
       draft.ctx.status.gameEnded = true;
+      draft.ctx.status.winner =
+        getPlayersRemainingAfterTimeout(state, playerId)[0] ?? getOpponentId(state, playerId);
       draft.ctx.status.reason = "forfeit-window-expired";
       if (draft.ctx.time.mode !== "none") {
         draft.ctx.time.running = false;

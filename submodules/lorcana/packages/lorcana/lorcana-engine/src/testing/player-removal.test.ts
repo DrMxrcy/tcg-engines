@@ -243,6 +243,9 @@ describe("CR 9.2.3: a player who leaves a multiplayer game", () => {
     expect(g.asServer().forfeitGame(third, "loss-on-time", { loserId: PLAYER_ONE }).success).toBe(
       false,
     );
+    // Nor can the player who left be named the winner without a loser.
+    expect(g.asServer().forfeitGame(PLAYER_ONE, "loss-on-time").success).toBe(false);
+    expect(g.asServer().hasGameEnded()).toBe(false);
 
     expect(
       g.asServer().forfeitGame(PLAYER_TWO, "loss-on-time", { loserId: third }),
