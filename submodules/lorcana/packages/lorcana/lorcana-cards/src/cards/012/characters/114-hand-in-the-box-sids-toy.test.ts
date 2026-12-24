@@ -4,6 +4,7 @@ import {
   createMockAction,
   createMockCharacter,
 } from "@tcg/lorcana-engine/testing";
+import { rememberMe } from "../../014/actions/029-remember-me";
 import { handintheboxSidsToy } from "./114-hand-in-the-box-sids-toy";
 
 const toyInDiscard = createMockCharacter({
@@ -81,6 +82,24 @@ describe("Hand-in-the-Box - Sid's Toy", () => {
           cost: { cost: "put-on-deck-bottom", deckBottomTarget: invalidTarget },
         }),
       ).not.toBeSuccessfulCommand();
+    });
+
+    it("cannot pay for itself when it is played from the discard", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+        hand: [rememberMe],
+        inkwell: rememberMe.cost,
+        discard: [handintheboxSidsToy],
+        deck: 2,
+      });
+      expect(testEngine.asPlayerOne().playCard(rememberMe)).toBeSuccessfulCommand();
+      const self = testEngine.findCardInstanceId(handintheboxSidsToy, "discard");
+
+      expect(
+        testEngine.asPlayerOne().playCard(self, {
+          cost: { cost: "put-on-deck-bottom", deckBottomTarget: self },
+        }),
+      ).not.toBeSuccessfulCommand();
+      expect(testEngine.asPlayerOne().getCardZone(handintheboxSidsToy)).toBe("discard");
     });
 
     it("appears in available moves when a Toy character is in discard and ink is 0", () => {
