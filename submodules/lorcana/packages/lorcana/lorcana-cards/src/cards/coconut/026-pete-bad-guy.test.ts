@@ -10,6 +10,7 @@ import {
   PLAYER_ONE,
   createMockAction,
   createMockCharacter,
+  createMockLocation,
 } from "@tcg/lorcana-engine/testing";
 import { coconutEngineCard } from "./coconut-card";
 import { peteBadGuyCoconut } from "./026-pete-bad-guy";
@@ -72,6 +73,14 @@ const target = createMockCharacter({
   strength: 2,
 });
 
+const spot = createMockLocation({
+  id: "coco-pete-spot",
+  name: "Spot",
+  cost: 1,
+  willpower: 6,
+  moveCost: 1,
+});
+
 describe("Coconut: Pete - Bad Guy", () => {
   it("your second action: the chosen opposing character gains Reckless and can't challenge your characters", () => {
     const game = threePlayers(
@@ -111,5 +120,25 @@ describe("Coconut: Pete - Bad Guy", () => {
     expect(game.asPlayerOne().playCard(first)).toBeSuccessfulCommand();
     nothingWaiting(game);
     expect(game.hasKeyword(targetId!, "Reckless")).toBe(false);
+  });
+
+  it("the chosen character can't challenge your locations, but can challenge another player's", () => {
+    const game = threePlayers(
+      { coconut: pete, hand: [first, second], inkwell: 2, play: [spot] },
+      { deck: 10, play: [spot] },
+      { play: [{ card: target, isDrying: false }] },
+    );
+    const [targetId] = game.getCardInstanceIdsInZone("play", P3);
+    const [yourSpot] = game.getCardInstanceIdsInZone("play", PLAYER_ONE);
+    const [theirSpot] = game.getCardInstanceIdsInZone("play", "player_two");
+    expect(game.asPlayerOne().playCard(first)).toBeSuccessfulCommand();
+    expect(game.asPlayerOne().playCard(second)).toBeSuccessfulCommand();
+    answer(game, { targets: [targetId!] });
+    expect(game.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+    expect(game.asPlayerTwo().passTurn()).toBeSuccessfulCommand();
+
+    const p3 = game.asLorcanaPlayer(P3);
+    expect(p3.challenge(targetId!, yourSpot!)).not.toBeSuccessfulCommand();
+    expect(p3.challenge(targetId!, theirSpot!)).toBeSuccessfulCommand();
   });
 });

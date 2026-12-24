@@ -62,6 +62,28 @@ const heal = createMockAction({
   ],
 });
 
+const attacker = createMockCharacter({
+  id: "coco-madrigal-attacker",
+  name: "Attacker",
+  cost: 2,
+  willpower: 5,
+});
+const healsWhenChallenged = createMockCharacter({
+  id: "coco-madrigal-challenged",
+  name: "Challenged",
+  cost: 2,
+  strength: 1,
+  willpower: 9,
+  abilities: [
+    {
+      id: "coco-madrigal-challenged-1",
+      type: "triggered",
+      trigger: { event: "challenged", on: "SELF", timing: "whenever" },
+      effect: { type: "remove-damage", amount: 2, target: "CHOSEN_CHARACTER" },
+    },
+  ],
+});
+
 describe("Coconut: The Madrigal Family - Every Generation", () => {
   it("you remove damage from your character and ready them; they can't quest this turn", () => {
     const game = threePlayers({
@@ -97,5 +119,28 @@ describe("Coconut: The Madrigal Family - Every Generation", () => {
     expect(game.asPlayerOne().playCard(heal, { targets: [opposingId!] })).toBeSuccessfulCommand();
     nothingWaiting(game);
     expect(game.isExertedByInstance(opposingId!)).toBe(true);
+  });
+
+  it("you remove damage from your character on an opponent's turn: they stay exerted", () => {
+    const game = threePlayers(
+      {
+        coconut: madrigals,
+        play: [
+          { card: hurt, isDrying: false, exerted: true, damage: 2 },
+          { card: healsWhenChallenged, isDrying: false, exerted: true },
+        ],
+      },
+      undefined,
+      { play: [{ card: attacker, isDrying: false }] },
+    );
+    const [attackerId] = game.getCardInstanceIdsInZone("play", P3);
+    const [hurtId, challengedId] = game.getCardInstanceIdsInZone("play", PLAYER_ONE);
+    expect(game.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+    expect(game.asPlayerTwo().passTurn()).toBeSuccessfulCommand();
+    expect(game.asLorcanaPlayer(P3).challenge(attackerId!, challengedId!)).toBeSuccessfulCommand();
+    expect(game.asPlayerOne().resolveNextBag({ targets: [hurtId!] })).toBeSuccessfulCommand();
+    expect(game.asPlayerOne().getDamage(hurt)).toBe(0);
+    nothingWaiting(game);
+    expect(game.isExerted(hurt)).toBe(true);
   });
 });

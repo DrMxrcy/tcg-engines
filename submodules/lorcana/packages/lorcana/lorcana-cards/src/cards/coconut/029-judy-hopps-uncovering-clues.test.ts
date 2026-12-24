@@ -94,4 +94,44 @@ describe("Coconut: Judy Hopps - Uncovering Clues", () => {
       topCard.id,
     ]);
   });
+
+  it("you may put the card back on top", () => {
+    const game = threePlayers({
+      coconut: judy,
+      hand: [detective],
+      inkwell: 2,
+      deck: [bottomCard, topCard],
+    });
+    expect(game.asPlayerOne().playCard(detective)).toBeSuccessfulCommand();
+    expect(game.asPlayerOne().getBagEffects()).toHaveLength(1);
+    answer(game, {
+      resolveOptional: true,
+      destinations: [
+        { zone: "deck-top", cards: [topCard] },
+        { zone: "deck-bottom", cards: [] },
+      ],
+    });
+    nothingWaiting(game);
+    expect(game.getCardDefinitionIdsInZone("deck", PLAYER_ONE)).toEqual([
+      bottomCard.id,
+      topCard.id,
+    ]);
+  });
+
+  it("you may decline to look: the deck stays as it is", () => {
+    const game = threePlayers({
+      coconut: judy,
+      hand: [detective],
+      inkwell: 2,
+      deck: [bottomCard, topCard],
+    });
+    expect(game.asPlayerOne().playCard(detective)).toBeSuccessfulCommand();
+    expect(game.asPlayerOne().getBagEffects()).toHaveLength(1);
+    answer(game, { resolveOptional: false });
+    nothingWaiting(game);
+    expect(game.getCardDefinitionIdsInZone("deck", PLAYER_ONE)).toEqual([
+      bottomCard.id,
+      topCard.id,
+    ]);
+  });
 });

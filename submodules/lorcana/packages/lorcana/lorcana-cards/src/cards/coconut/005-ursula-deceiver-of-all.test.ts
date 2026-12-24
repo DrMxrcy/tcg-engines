@@ -34,6 +34,13 @@ const songFour = createMockSong({
   text: "Test song.",
 });
 
+const songFive = createMockSong({
+  id: "coco-ursula-song5",
+  name: "Song Five",
+  cost: 5,
+  text: "Test song.",
+});
+
 type Seat = Parameters<typeof LorcanaMultiplayerTestEngine.createWithFixture>[0];
 
 function threePlayers(p1: Seat, p2: Seat = { deck: 10 }, p3: Seat = { deck: 10 }) {
@@ -76,5 +83,14 @@ describe("Coconut: Ursula - Deceiver of All", () => {
       { coconut: ursula },
     );
     expect(game.asPlayerOne().singSong(songThree, singer)).not.toBeSuccessfulCommand();
+  });
+
+  it("the +2 is the limit: your Ursula of cost 2 can't sing a cost 5 song", () => {
+    const game = threePlayers({
+      coconut: ursula,
+      hand: [songFive],
+      play: [{ card: namedUrsula, isDrying: false }],
+    });
+    expect(game.asPlayerOne().singSong(songFive, namedUrsula)).not.toBeSuccessfulCommand();
   });
 });

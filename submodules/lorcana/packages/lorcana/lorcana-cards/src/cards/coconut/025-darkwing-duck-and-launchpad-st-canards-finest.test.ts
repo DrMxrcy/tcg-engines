@@ -138,4 +138,20 @@ describe("Coconut: Darkwing Duck & Launchpad - St. Canard's Finest", () => {
     expect(game.getCardInstanceIdsInZone("discard", P3)).toContain(villainId!);
     expect(game.getLore(PLAYER_ONE)).toBe(0);
   });
+
+  it("an opposing character banished in a challenge on an opponent's turn: no lore", () => {
+    const game = threePlayers(
+      { coconut: darkwing, play: [{ card: brawler, isDrying: false, exerted: true }] },
+      undefined,
+      { play: [{ card: villain, isDrying: false }] },
+    );
+    const [brawlerId] = game.getCardInstanceIdsInZone("play", PLAYER_ONE);
+    const [villainId] = game.getCardInstanceIdsInZone("play", P3);
+    expect(game.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+    expect(game.asPlayerTwo().passTurn()).toBeSuccessfulCommand();
+    expect(game.asLorcanaPlayer(P3).challenge(villainId!, brawlerId!)).toBeSuccessfulCommand();
+    answer(game);
+    expect(game.getCardInstanceIdsInZone("discard", P3)).toContain(villainId!);
+    expect(game.getLore(PLAYER_ONE)).toBe(0);
+  });
 });

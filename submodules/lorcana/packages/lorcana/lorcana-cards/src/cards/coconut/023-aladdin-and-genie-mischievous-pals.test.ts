@@ -61,6 +61,22 @@ const drawTwo = drawAction(2);
 const aladdin = createMockCharacter({ id: "coco-pals-aladdin", name: "Aladdin", cost: 2 });
 const genie = createMockCharacter({ id: "coco-pals-genie", name: "Genie", cost: 2 });
 
+const drawsWhenChallenged = createMockCharacter({
+  id: "coco-pals-challenged",
+  name: "Challenged",
+  cost: 2,
+  strength: 1,
+  willpower: 9,
+  abilities: [
+    {
+      id: "coco-pals-challenged-1",
+      type: "triggered",
+      trigger: { event: "challenged", on: "SELF", timing: "whenever" },
+      effect: { type: "draw", amount: 3, target: "CONTROLLER" },
+    },
+  ],
+});
+
 describe("Coconut: Aladdin & Genie - Mischievous Pals", () => {
   it("the third card you draw this turn: gain 1 lore", () => {
     const game = threePlayers({ coconut: pals, hand: [drawThree], inkwell: 1 });
@@ -88,6 +104,22 @@ describe("Coconut: Aladdin & Genie - Mischievous Pals", () => {
     const game = threePlayers({ coconut: pals, hand: [drawTwo], inkwell: 1 });
     expect(game.asPlayerOne().playCard(drawTwo)).toBeSuccessfulCommand();
     nothingWaiting(game);
+    expect(game.getLore(PLAYER_ONE)).toBe(0);
+  });
+
+  it("the third card you draw on an opponent's turn: no lore", () => {
+    const game = threePlayers(
+      { coconut: pals, play: [{ card: drawsWhenChallenged, isDrying: false, exerted: true }] },
+      undefined,
+      { play: [{ card: genie, isDrying: false }] },
+    );
+    const [challengedId] = game.getCardInstanceIdsInZone("play", PLAYER_ONE);
+    const [attackerId] = game.getCardInstanceIdsInZone("play", P3);
+    expect(game.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+    expect(game.asPlayerTwo().passTurn()).toBeSuccessfulCommand();
+    expect(game.asLorcanaPlayer(P3).challenge(attackerId!, challengedId!)).toBeSuccessfulCommand();
+    answer(game);
+    expect(game.getCardInstanceIdsInZone("hand", PLAYER_ONE)).toHaveLength(3);
     expect(game.getLore(PLAYER_ONE)).toBe(0);
   });
 });
