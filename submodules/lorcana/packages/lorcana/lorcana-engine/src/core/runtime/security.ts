@@ -338,21 +338,6 @@ export class RateLimiter {
 
 export class StateSanitizer {
   /**
-   * Sanitize match state for logging (remove sensitive data).
-   */
-  static forLogging(state: MatchState): Partial<MatchState> {
-    return {
-      G: state.G,
-      ctx: {
-        ...state.ctx,
-        // Remove sensitive fields
-        // The seed and draw count predict every later shuffle and random pick.
-        random: { seed: "", draws: 0, state: undefined },
-      } as MatchState["ctx"],
-    };
-  }
-
-  /**
    * Sanitize command for logging.
    */
   static sanitizeCommand<TInput extends MoveInput>(
