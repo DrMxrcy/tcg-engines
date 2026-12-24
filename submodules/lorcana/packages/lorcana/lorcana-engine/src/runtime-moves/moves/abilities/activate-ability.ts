@@ -14,6 +14,7 @@ import type {
 import { createLorcanaLogProjection } from "../../../types";
 import {
   analyzeActivateAbilityEffectResolutionSlots,
+  allowPartialSelection,
   analyzeEffectTargets,
   flattenNormalizedTargetSelection,
   mergeActivateAbilityEffectSelectionsToTargets,
@@ -949,10 +950,7 @@ function validateAbilityTargeting(
     ) {
       return validateAndNormalizeTargetSelection(
         targets,
-        {
-          ...analysis,
-          minSelections: 0,
-        },
+        allowPartialSelection(analysis, targets),
         {
           currentPlayer,
           ctx,
@@ -1477,10 +1475,7 @@ export const activateAbility: LorcanaMoveDefinition<"activateAbility"> = {
             }
             return validateAndNormalizeTargetSelection(
               targets,
-              {
-                ...analysis,
-                minSelections: 0,
-              },
+              allowPartialSelection(analysis, targets),
               {
                 currentPlayer,
                 ctx,

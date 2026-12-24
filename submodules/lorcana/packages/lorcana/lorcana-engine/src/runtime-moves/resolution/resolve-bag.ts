@@ -21,7 +21,10 @@ import {
   cloneActionResolutionInput,
   clearPendingActionChoice,
 } from "./action-effects/pending-action-effects";
-import { buildResolutionSelectionContext } from "./action-effects/selection-context";
+import {
+  buildResolutionSelectionContext,
+  isSelectableChoice,
+} from "./action-effects/selection-context";
 import { unwrapTwoSeatChosenOpponent } from "./action-effects/chosen-opponent";
 import {
   getCurrentSelectionInput,
@@ -44,6 +47,7 @@ import {
   traceLorcanaRuntimeStep,
 } from "../../runtime-trace";
 import {
+  allowPartialSelection,
   analyzeEffectTargets,
   analyzeTargetSelectionAvailabilityFromAnalysis,
   analyzeResolutionRequirements,
@@ -54,7 +58,11 @@ import {
   validateAndNormalizeTargetSelection,
 } from "../../targeting/runtime";
 import { resolveTurnOwnerId } from "../../core/runtime/turn-owner";
-import { flattenSlottedTargets, isSlottedTargetInput } from "../../targeting/slotted-targets";
+import {
+  flattenSlottedTargets,
+  isSlottedTargetInput,
+  type SlottedTargetInput,
+} from "../../targeting/slotted-targets";
 import { shouldSkipEffectWithNoValidTargets } from "../../targeting/runtime/optional-skip-analysis";
 
 type ResolveBagValidationContext = Parameters<
@@ -90,11 +98,11 @@ function normalizeResolveBagTargets(
 }
 
 function getBagTargetSelectionValidationInput(
-  explicitTargets: ActionResolutionInput["targets"] | undefined,
+  explicitTargets: ActionResolutionInput["targets"] | SlottedTargetInput,
   bagSelectionContext: TargetResolutionSelectionContext | undefined,
   effect: unknown,
   cardCandidateIds: readonly string[],
-): ActionResolutionInput["targets"] | undefined {
+): ActionResolutionInput["targets"] | SlottedTargetInput {
   const hasFixedMoveDestination =
     bagSelectionContext?.kind === "target-selection" &&
     bagSelectionContext.expectedSlottedKind === "move-to-location" &&
@@ -453,6 +461,24 @@ function logResolveBagOptionalDecline(
   );
 }
 
+/**
+ * The targets a player sent: `targets` plus any player named only in `playerTargets`.
+ * Validation and execution read the same list, so nothing resolves without being checked.
+ */
+function getSubmittedTargets(
+  params: unknown,
+): ActionResolutionInput["targets"] | SlottedTargetInput {
+  const { targets, playerTargets } = (params ?? {}) as {
+    targets?: ActionResolutionInput["targets"] | SlottedTargetInput;
+    playerTargets?: SelectionTarget | SelectionTarget[];
+  };
+  if (playerTargets === undefined || isSlottedTargetInput(targets)) {
+    return targets;
+  }
+  const flat = targets === undefined ? [] : [targets].flat();
+  return [...flat, ...[playerTargets].flat().filter((id) => !flat.includes(id))];
+}
+
 /** What a player may answer with. Everything else belongs to the stored trigger. */
 const PLAYER_RESOLUTION_PARAMS = [
   "targets",
@@ -685,7 +711,7 @@ export const resolveBag: LorcanaMoveDefinition<"resolveBag"> = {
     // condition will fail is incorrect and blocks auto-resolution.
     const effectForRequirements = validationEffect;
     const requirements = analyzeResolutionRequirements(effectForRequirements);
-    const explicitTargets = params?.targets;
+    const explicitTargets = getSubmittedTargets(params);
     const hasExplicitTargets = hasExplicitTargetSelectionInput(explicitTargets);
     const explicitTargetCount = countExplicitTargetSelections(explicitTargets);
     const sourceCardDefinition = ctx.cards.getDefinition(bagEffect.sourceId as CardInstanceId);
@@ -768,11 +794,11 @@ export const resolveBag: LorcanaMoveDefinition<"resolveBag"> = {
     if (
       params?.choiceIndex !== undefined &&
       choiceValidationContext?.kind === "choice-selection" &&
-      !choiceValidationContext.options.some((option) => option.index === params.choiceIndex)
+      !isSelectableChoice(choiceValidationContext.options, params.choiceIndex)
     ) {
       return {
         valid: false,
-        error: "resolveBag choiceIndex must identify an existing choice",
+        error: "resolveBag choiceIndex must identify an available choice",
         errorCode: "INVALID_RESOLVE_BAG_CHOICE_INDEX",
       };
     }
@@ -977,7 +1003,10 @@ export const resolveBag: LorcanaMoveDefinition<"resolveBag"> = {
     const selectionAnalysisForValidation =
       selectionContextAnalysis ??
       (relaxTargetCount
-        ? { ...currentSelectionAnalysis, minSelections: explicitTargetCount }
+        ? {
+            ...allowPartialSelection(currentSelectionAnalysis, explicitTargets),
+            minSelections: explicitTargetCount,
+          }
         : currentSelectionAnalysis);
     if (hasExplicitTargets && explicitTargets !== undefined && !isDecliningOptional) {
       const validationTargets = getBagTargetSelectionValidationInput(
@@ -1318,14 +1347,11 @@ export const resolveBag: LorcanaMoveDefinition<"resolveBag"> = {
       (resolutionInput as Record<string, unknown>).resolveOptional = true;
     }
 
-    const paramsWithPlayerTargets = ctx.args.params as typeof ctx.args.params & {
-      playerTargets?: SelectionTarget | SelectionTarget[];
-    };
-    const rawTargets = ctx.args.params?.targets;
+    const rawTargets = getSubmittedTargets(ctx.args.params);
     if (isSlottedTargetInput(rawTargets)) {
       resolutionInput.slottedTargets = rawTargets;
     }
-    const cardTargets: SelectionTarget[] =
+    const submittedTargets: SelectionTarget[] =
       rawTargets !== undefined
         ? isSlottedTargetInput(rawTargets)
           ? flattenSlottedTargets(rawTargets).filter(
@@ -1337,16 +1363,8 @@ export const resolveBag: LorcanaMoveDefinition<"resolveBag"> = {
               ? [rawTargets]
               : []
         : [];
-    const playerTargets: SelectionTarget[] = Array.isArray(paramsWithPlayerTargets?.playerTargets)
-      ? paramsWithPlayerTargets.playerTargets.filter(
-          (target): target is SelectionTarget => typeof target === "string",
-        )
-      : typeof paramsWithPlayerTargets?.playerTargets === "string"
-        ? [paramsWithPlayerTargets.playerTargets]
-        : [];
-    const allTargets = [...cardTargets, ...playerTargets];
-    if (allTargets.length > 0) {
-      const nextResolutionInput = withCurrentSelectionTargets(resolutionInput, allTargets);
+    if (submittedTargets.length > 0) {
+      const nextResolutionInput = withCurrentSelectionTargets(resolutionInput, submittedTargets);
       Object.assign(resolutionInput, nextResolutionInput);
     } else if (rawTargets !== undefined && effectRequirements.allowsExplicitEmptyTargetSelection) {
       // The player explicitly submitted `targets: []` for an "up to N" effect.
@@ -1498,7 +1516,7 @@ export const resolveBag: LorcanaMoveDefinition<"resolveBag"> = {
           message: "Effect resolution completes",
         });
         const wasAutoRejectedForNoTargets = (() => {
-          if (allTargets.length > 0 || resolutionInput.eventSnapshot?.anyEffectPerformed)
+          if (submittedTargets.length > 0 || resolutionInput.eventSnapshot?.anyEffectPerformed)
             return false;
           // For control-flow effects like "or" and "choice", skip the post-resolution auto-rejection check.
           // These effects have already validated their branches/options during resolution and should not be

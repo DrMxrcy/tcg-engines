@@ -33,6 +33,7 @@ import type {
 } from "../../../types";
 import type { PlayFromDiscardPermission } from "../../../types/runtime-state";
 import {
+  allowPartialSelection,
   analyzeEffectTargets,
   analyzeTargetSelectionAvailabilityFromAnalysis,
   flattenNormalizedTargetSelection,
@@ -160,10 +161,7 @@ function validateInitialActionTargetSelection(
 
   return validateAndNormalizeTargetSelection(
     targets,
-    {
-      ...analysis,
-      minSelections: 0,
-    },
+    allowPartialSelection(analysis, targets),
     context,
   );
 }
@@ -2237,6 +2235,9 @@ export const playCard: LorcanaMoveDefinition<"playCard"> = {
                 analysis.allowsDeferredResolutionWithoutInitialSelection,
               allowDuplicateTargets:
                 currentAnalysis.allowDuplicateTargets || analysis.allowDuplicateTargets,
+              ...(actionEffects.length === 1 && analysis.cardSlots
+                ? { cardSlots: analysis.cardSlots }
+                : {}),
             };
           },
           {
