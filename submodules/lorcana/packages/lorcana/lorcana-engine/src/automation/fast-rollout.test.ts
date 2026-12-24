@@ -1,7 +1,8 @@
 import { describe, expect, it } from "bun:test";
 import { LorcanaMultiplayerTestEngine, createMockCharacter } from "../testing";
 import { computeAutomatedActionStateFingerprint } from "./decision-trace";
-import { createFastRolloutRandom } from "./fast-rollout";
+import type { PlayerId } from "#core";
+import { createFastRolloutRandom, runFastRollout, type FastRolloutHost } from "./fast-rollout";
 
 const CARD_ID_PREFIX = "fast-rollout-card";
 
@@ -146,6 +147,34 @@ describe("fastRollout", () => {
       });
     // Questing only, never inking or playing: nothing reaches play, so every turn passes.
     expect(custom.steps).toBe(custom.passes);
+  });
+
+  it("counts a player's actions per turn even when the other player acts in between", () => {
+    const actors = ["one", "two"] as unknown as PlayerId[];
+    let executed = 0;
+    let passed = 0;
+    const host: FastRolloutHost = {
+      enumerate: () =>
+        ({ candidates: [{ family: "quest" }] }) as unknown as ReturnType<
+          FastRolloutHost["enumerate"]
+        >,
+      execute: () => {
+        executed += 1;
+        return { success: true } as ReturnType<FastRolloutHost["execute"]>;
+      },
+      getCurrentActorId: () => actors[executed % 2],
+      getLore: () => ({}),
+      getTurnNumber: () => 1,
+      getWinner: () => undefined,
+      hasGameEnded: () => passed > 0,
+      passTurn: () => {
+        passed += 1;
+        return { success: true } as ReturnType<FastRolloutHost["passTurn"]>;
+      },
+    };
+    runFastRollout(host, { seed: 1, maxActionsPerTurn: 3, maxSteps: 50 });
+    expect(executed).toBe(6);
+    expect(passed).toBe(1);
   });
 
   it("returns a summary with no card identities", () => {

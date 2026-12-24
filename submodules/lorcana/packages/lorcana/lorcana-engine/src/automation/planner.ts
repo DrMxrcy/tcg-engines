@@ -52,7 +52,10 @@ import type {
 } from "../types";
 
 import { createAutomatedActionBoardSnapshot } from "./decision-trace";
-import { buildAutomatedActionDeckPlanningMetadata } from "./deck-profile";
+import {
+  buildAutomatedActionDeckPlanningMetadata,
+  buildAutomatedActionTargetLookups,
+} from "./deck-profile";
 import { deckAwareLoreRaceAutomatedActionStrategy } from "./deck-aware-strategy";
 import { getImmediatePlanningEffect, inspectImmediateResolutionShape } from "./resolution-shape";
 import {
@@ -324,19 +327,14 @@ function buildTargetPriorityContext(args: {
   adapter: AutomatedActionPlannerAdapter;
   analysisPlayerId: PlayerId;
 }): AutomatedActionTargetPriorityContext {
-  const deckMetadata = buildAutomatedActionDeckPlanningMetadata({
-    actorId: args.analysisPlayerId,
-    authoritativeHints: args.adapter.authoritativeHints,
-    board: args.adapter.board,
-    staticResources: args.adapter.staticResources,
-  });
-
   return {
     actorId: args.analysisPlayerId,
     board: args.adapter.board,
-    getCardDefinition: deckMetadata.getCardDefinition,
-    getCardRoles: deckMetadata.getCardRoles,
-    opponentId: deckMetadata.opponentId,
+    ...buildAutomatedActionTargetLookups({
+      actorId: args.analysisPlayerId,
+      board: args.adapter.board,
+      staticResources: args.adapter.staticResources,
+    }),
   };
 }
 
