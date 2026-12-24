@@ -253,6 +253,12 @@ export interface RevealAndRouteEffect {
   type: "reveal-and-route";
   /** Whose deck to reveal from (default: CONTROLLER) */
   target?: PlayerTarget;
+  /**
+   * Who sees the card. "all" (default) is a card that says "reveal". "controller" is one
+   * that says "look at": only its controller sees the card, and everyone sees it when a
+   * route takes it ("you may reveal it and put it into your hand").
+   */
+  visibility?: "controller" | "all";
   /** Routes checked in order. First matching route wins. */
   routes: RevealRoute[];
   /**
