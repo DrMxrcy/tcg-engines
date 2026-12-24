@@ -39,6 +39,11 @@ _Full work log — every item, including internal/dev work. The curated public c
 - (pending) Lorcana: abilities with a chosen cost are offered while their card is exerted or drying, or the ink is missing (Hades - Double Dealer, The Queen - Disguised Peddler)
 - (pending) Lorcana: undo on the server path reverts only the automatic trigger, not the move
 - (pending) Lorcana: MegaBot can be chosen as its own target
+- (pending) Lorcana: undo after Merlin's Cottage or Roz - Always Watching has shown a top card
+- (pending) Lorcana: a player is sent their own hidden cards through G and prompts (The Fates - Only One Eye, One Jump Ahead, Boost)
+- (pending) Lorcana: the projected board gives every viewer the real ids of facedown ink
+- (pending) Lorcana: a player who leaves a 3 or 4 player game shows their hand, deck and inkwell
+- (pending) Lorcana: some viewers miss a public reveal, and a private look at the inkwell lasts too long
 
 ## v0.8.3 — 2026-12-24
 
