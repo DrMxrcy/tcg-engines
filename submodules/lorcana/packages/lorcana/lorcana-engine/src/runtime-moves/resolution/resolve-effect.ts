@@ -1162,11 +1162,7 @@ function validatePendingEffectParams(
     }
   }
 
-  if (
-    pendingEffect.kind !== "scry-selection" &&
-    normalizedParams.destinations !== undefined &&
-    normalizedParams.resolveOptional !== false
-  ) {
+  if (pendingEffect.kind !== "scry-selection" && normalizedParams.destinations !== undefined) {
     return EARLY_SCRY_DESTINATIONS;
   }
 

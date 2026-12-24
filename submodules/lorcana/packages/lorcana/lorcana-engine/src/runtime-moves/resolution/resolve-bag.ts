@@ -719,7 +719,8 @@ export const resolveBag: LorcanaMoveDefinition<"resolveBag"> = {
 
     const resolver = getNextBagResolver(ctx);
     const isDirectBagChooser =
-      directBagChooserId === ctx.playerId && bagEffect.controllerId !== directBagChooserId;
+      directBagChooserId === ctx.playerId &&
+      bagEffect.controllerId !== directBagChooserId;
     if (
       !isDirectBagChooser &&
       (!resolver || resolver !== ctx.playerId || bagEffect.controllerId !== resolver)
@@ -771,11 +772,7 @@ export const resolveBag: LorcanaMoveDefinition<"resolveBag"> = {
     const hasExplicitTargets = hasExplicitTargetSelectionInput(explicitTargets);
     const explicitTargetCount = countExplicitTargetSelections(explicitTargets);
     const sourceCardDefinition = ctx.cards.getDefinition(bagEffect.sourceId as CardInstanceId);
-    if (
-      params?.destinations !== undefined &&
-      params.resolveOptional !== false &&
-      !isScryEffect(effectForRequirements)
-    ) {
+    if (params?.destinations !== undefined && !isScryEffect(effectForRequirements)) {
       return EARLY_SCRY_DESTINATIONS;
     }
     if (params?.destinations && isScryEffect(effectForRequirements)) {
