@@ -1,0 +1,138 @@
+submodules/lorcana/packages/lorcana/lorcana-simulator/src/testing/ui-state/basil-disguised-detective.test.ts
+  s_4f5aa90852799f::t_79d1326ec227e4 121,147-150
+submodules/lorcana/packages/lorcana/lorcana-engine/src/core/runtime/zone-operations.test.ts
+  s_4f5aa90852799f::t_080ee65d69fe1c 809-823
+submodules/lorcana/packages/lorcana/lorcana-simulator/src/testing/rules/section-06-01.test.ts
+  s_4f5aa90852799f::t_04ce52d3eb1397 412,468-470
+  s_4f5aa90852799f::t_b08e977e4168a3 798
+  s_4f5aa90852799f::t_ccbbabe7a1175b 803,814,816-822,825-827
+  s_4f5aa90852799f::t_7e3551f1bdab43 745
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/002/characters/110-lady-tremaine-imperious-queen.test.ts
+  s_4f5aa90852799f::t_e60106cb89b4b7 55
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/006/characters/002-lilo-escape-artist.test.ts
+  s_4f5aa90852799f::t_4626a5454f1521 136,153
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/007/characters/161-dawson-puzzling-sleuth.test.ts
+  s_4f5aa90852799f::t_04ce52d3eb1397 64-66
+  s_4f5aa90852799f::t_9f2964eef15c5c 12-13
+  s_4f5aa90852799f::t_b4d48ff31a58e7 57-61,67-72,74-77
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/011/characters/077-chernabog-unnatural-force.test.ts
+  s_4f5aa90852799f::t_46202e43f5e403 258,297-304
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/011/characters/012-sarabi-protecting-the-pride.test.ts
+  s_4f5aa90852799f::t_ab7fc2f2651f13 80-95
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/011/actions/029-akood-et-emuti.test.ts
+  s_4f5aa90852799f::t_86c9416d88fd87 77,100-103
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/choose-one-legal-modes.test.ts
+  s_4f5aa90852799f::t_4ee09652b1766b 92
+submodules/lorcana/packages/lorcana/lorcana-engine/src/core/runtime/zone-operations.ts
+  s_4f5aa90852799f::t_9a0ca7eaa21591 655-657,660
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/010/characters/154-daisy-duck-paranormal-investigator.test.ts
+  s_4f5aa90852799f::t_ababe4aee50d6b 65-66
+  s_4f5aa90852799f::t_0066f8910a2354 44
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/moves/core/quest.test.ts
+  s_4f5aa90852799f::t_04ce52d3eb1397 3
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/009/characters/035-the-queen-wicked-and-vain.test.ts
+  s_4f5aa90852799f::t_4cf6f89127616b 11
+  s_4f5aa90852799f::t_5cd33dd154bcf5 61
+submodules/lorcana/packages/lorcana/lorcana-simulator/src/testing/rules/section-06-04.test.ts
+  s_4f5aa90852799f::t_d8d64c1ecd428d 185
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/005/locations/135-sugar-rush-speedway-starting-line.test.ts
+  s_4f5aa90852799f::t_91d11728e91679 188
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/moves/core/play-card.test.ts
+  s_4f5aa90852799f::t_b2faa7c837a245 286
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/002/items/033-dragon-gem.test.ts
+  s_4f5aa90852799f::t_b4443a645bed3a 40-55
+  s_4f5aa90852799f::t_30fc37bff3e5ea 2,5
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/012/characters/125-the-leviathan-guardian-of-atlantis.test.ts
+  s_4f5aa90852799f::t_793375a5ca9033 168
+  s_4f5aa90852799f::t_04ce52d3eb1397 297,311
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/006/characters/085-peter-pan-never-land-prankster.test.ts
+  s_4f5aa90852799f::t_d9b69cb56d5e73 16
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/008/items/178-television-set.ts
+  s_4f5aa90852799f::t_abe9def0c227d8 54
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/011/items/132-lonely-grave.test.ts
+  s_4f5aa90852799f::t_2bcdcaa7134e7b 40,52,59-61
+submodules/lorcana/packages/lorcana/lorcana-simulator/src/testing/release-notes/fabled-set-release-notes.test.ts
+  s_4f5aa90852799f::t_a26128df1e0df9 682
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/006/actions/196-im-still-here.test.ts
+  s_4f5aa90852799f::t_f6f6767d300f39 78,81
+  s_4f5aa90852799f::t_a49218f124a18a 27
+submodules/lorcana/packages/lorcana/lorcana-simulator/src/testing/rules/section-07-02.test.ts
+  s_4f5aa90852799f::t_fcaefd794eca6d 30
+submodules/lorcana/packages/lorcana/lorcana-simulator/src/testing/rules/section-07-04.test.ts
+  s_4f5aa90852799f::t_4d2d55e7c2ddc1 57
+submodules/lorcana/packages/lorcana/lorcana-simulator/src/testing/resolution/triggers-and-effects-together.test.ts
+  s_4f5aa90852799f::t_d5d56733f0b876 19,22-26
+submodules/lorcana/packages/lorcana/lorcana-simulator/src/testing/timing/during-a-challenge.test.ts
+  s_4f5aa90852799f::t_baec5d4582c051 43,63
+submodules/lorcana/packages/lorcana/lorcana-simulator/src/testing/ui-state/pongo-dear-old-dad.test.ts
+  s_4f5aa90852799f::t_21bec774129f0d 67-71
+  s_4f5aa90852799f::t_55a5bcb7d11fb4 120
+submodules/lorcana/packages/lorcana/lorcana-simulator/src/testing/rules/section-01.test.ts
+  s_4f5aa90852799f::t_9f44f46cd7a1f0 5,105-109,111,114-116,118,121-122,149
+  s_4f5aa90852799f::t_665c1695f3e724 110,112-113,117,119-120
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/011/actions/198-lets-get-dangerous.test.ts
+  s_4f5aa90852799f::t_366d90616ac7e7 164-186
+submodules/lorcana/packages/lorcana/lorcana-simulator/src/testing/ui-state/dark-age-blind-ink-privacy.test.ts
+  s_4f5aa90852799f::t_f90322ab95f8bb 29-35
+submodules/lorcana/packages/lorcana/lorcana-simulator/src/testing/triggered-abilities/play.test.ts
+  s_4f5aa90852799f::t_6f9244ad7859f5 104
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/009/characters/042-peter-pans-shadow-not-sewn-on.test.ts
+  s_4f5aa90852799f::t_c6efe1053b155e 57
+  s_4f5aa90852799f::t_bca24825d704e5 83,92,126,132
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/012/characters/114-hand-in-the-box-sids-toy.test.ts
+  s_4f5aa90852799f::t_d544123cec0d2b 128-129
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/007/characters/154-scrooge-mcduck-resourceful-miser.test.ts
+  s_4f5aa90852799f::t_52dc5da8826540 196-197,211-212
+submodules/lorcana/packages/lorcana/lorcana-simulator/src/testing/release-notes/azurite-sea-set-notes.test.ts
+  s_4f5aa90852799f::t_6937f0eb491278 161
+  s_4f5aa90852799f::t_c9dab176fc1dd1 163-165
+  s_4f5aa90852799f::t_8090f8dabb6447 337-338,341-342
+  s_4f5aa90852799f::t_13266da0a39ffd 140,316
+  s_4f5aa90852799f::t_0ee804cbc31abb 162
+submodules/lorcana/packages/lorcana/lorcana-simulator/src/testing/static-abilities/cant-be-dealt-damage.test.ts
+  s_4f5aa90852799f::t_b1bdb98f20d2a6 119
+  s_4f5aa90852799f::t_edff66ea00b2c8 141-142
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/011/characters/045-eeyore-in-the-way.test.ts
+  s_4f5aa90852799f::t_e89c479e653865 14-19
+  s_4f5aa90852799f::t_090178b5b8d527 51-69
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/007/characters/138-maurice-unconventional-inventor.test.ts
+  s_4f5aa90852799f::t_0f5415505559a1 5
+  s_4f5aa90852799f::t_ea8982de5fabe2 123-124,131-166
+  s_4f5aa90852799f::t_04ce52d3eb1397 125-130
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/006/characters/021-kanga-nurturing-mother.test.ts
+  s_4f5aa90852799f::t_8fa2bbfc491ee8 176
+submodules/lorcana/packages/lorcana/lorcana-simulator/src/testing/rules/section-07-06.test.ts
+  s_4f5aa90852799f::t_1f3913650abd6e 49
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/011/characters/076-boomer-has-the-beak.test.ts
+  s_4f5aa90852799f::t_0607feffdbea52 99-113
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/007/characters/159-belle-apprentice-inventor.test.ts
+  s_4f5aa90852799f::t_82cf6dd9dbb03f 147-148
+submodules/lorcana/packages/lorcana/lorcana-simulator/src/testing/rules/section-04-03.test.ts
+  s_4f5aa90852799f::t_943ef3f042e7e6 197
+  s_4f5aa90852799f::t_cd2b96c4e0519d 190,192
+submodules/lorcana/packages/lorcana/lorcana-simulator/src/testing/ui-state/no-target-fallback-edge-cases.test.ts
+  s_4f5aa90852799f::t_f2b34e7d2b2a52 122,136-139
+submodules/lorcana/packages/lorcana/lorcana-simulator/src/testing/rules/section-08-boost.test.ts
+  s_4f5aa90852799f::t_8cd0d510e5d1f2 77-92
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/008/items/178-television-set.test.ts
+  s_4f5aa90852799f::t_d4a790903a58bb 29
+  s_4f5aa90852799f::t_4f76842b6bff48 30,32,36,39,41-43,45-51
+  s_4f5aa90852799f::t_57ca4f450a22bc 16,18
+  s_4f5aa90852799f::t_37bbb1c2506bb2 54,56,60-61,65-76,82,84-89
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e8abd8edc8ea8d7785dbb454995964f394d7c5da",
+  "prompts": {},
+  "sessions": {
+    "s_4f5aa90852799f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "24834716-0d0c-400a-b31d-08311792286f",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
