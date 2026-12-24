@@ -34,6 +34,6 @@ export const winnieThePoohHunnyWizard: CharacterCard = {
     lorcast: "crd_69d9b22e10244e2fb65ffbdb5f99da83",
     tcgPlayer: "651107",
   },
-  classifications: ["Dreamborn", "Hero", "Sorcerer"],
+  classifications: ["Dreamborn", "Hero", "Sorcerer", "Hunny"],
   i18n: winnieThePoohHunnyWizardI18n,
 };
