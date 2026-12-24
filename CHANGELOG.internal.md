@@ -15,11 +15,11 @@ _Full work log — every item, including internal/dev work. The curated public c
 ## v0.8.4 — (in progress)
 
 ### 🐛 Fixed
-- (pending) Lorcana: public logs name cards chosen from a hidden hand or facedown inkwell
-- (pending) Lorcana: facedown cards under a character can be identified by every viewer (Boost)
-- (pending) Lorcana: Water Has Memory shows the deck's owner the names of their own top four cards
-- (pending) Lorcana: Charles Muntz - Obsessive Explorer shows the looked-at card to every player
-- (pending) Lorcana: the player filters for saves and replays keep every hand and deck
+- Lorcana: public logs name cards chosen from a hidden hand or facedown inkwell
+- Lorcana: facedown cards under a character can be identified by every viewer (Boost)
+- Lorcana: Water Has Memory shows the deck's owner the names of their own top four cards
+- Lorcana: Charles Muntz - Obsessive Explorer shows the looked-at card to every player
+- Lorcana: the player filters for saves and replays keep every hand and deck
 - (pending) Lorcana: 28 skipped card and engine tests and 123 assertions that never run
 - (pending) Lorcana: checks that cannot fail or never run (i18n, custom events, frozen lockfile)
 - (pending) Lorcana: declining a chosen player's "you may" drops the later steps of the ability
@@ -39,11 +39,11 @@ _Full work log — every item, including internal/dev work. The curated public c
 - Lorcana: abilities with a chosen cost are offered while their card is exerted or drying, or the ink is missing (Hades - Double Dealer, The Queen - Disguised Peddler)
 - (pending) Lorcana: undo on the server path reverts only the automatic trigger, not the move
 - Lorcana: MegaBot can be chosen as its own target
-- (pending) Lorcana: undo after Merlin's Cottage or Roz - Always Watching has shown a top card
-- (pending) Lorcana: a player is sent their own hidden cards through G and prompts (The Fates - Only One Eye, One Jump Ahead, Boost)
-- (pending) Lorcana: the projected board gives every viewer the real ids of facedown ink
-- (pending) Lorcana: a player who leaves a 3 or 4 player game shows their hand, deck and inkwell
-- (pending) Lorcana: some viewers miss a public reveal, and a private look at the inkwell lasts too long
+- Lorcana: undo after Merlin's Cottage or Roz - Always Watching has shown a top card
+- Lorcana: a player is sent their own hidden cards through G and prompts (The Fates - Only One Eye, One Jump Ahead, Boost)
+- Lorcana: the projected board gives every viewer the real ids of facedown ink
+- Lorcana: a player who leaves a 3 or 4 player game shows their hand, deck and inkwell
+- Lorcana: some viewers miss a public reveal, and a private look at the inkwell lasts too long
 
 ## v0.8.3 — 2026-12-24
 
