@@ -1,0 +1,21 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/core/runtime/match-runtime.validation.ts
+  s_4f5aa90852799f::t_1341400dcf010f 60,63-64
+submodules/lorcana/packages/lorcana/lorcana-engine/src/testing/malformed-move-input.test.ts
+  s_4f5aa90852799f::t_ddfcde95e286ab 86
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "cf67e2114936277d6c32f60676d64fa1a201566e",
+  "prompts": {},
+  "sessions": {
+    "s_4f5aa90852799f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "24834716-0d0c-400a-b31d-08311792286f",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
