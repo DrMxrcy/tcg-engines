@@ -101,7 +101,7 @@ export const lennyToyBinocularsP3Challenge: CharacterCard = {
             whose: "your",
           },
           {
-            type: "first-time-each-turn",
+            type: "once-per-turn",
           },
         ],
       },

@@ -64,6 +64,7 @@ export const rayaFierceProtector: CharacterCard = {
       text: "DON'T CROSS ME Whenever this character challenges another character, gain 1 lore for each other damaged character you have in play.",
       trigger: {
         event: "challenge",
+        defender: {},
         on: "SELF",
         timing: "whenever",
       },

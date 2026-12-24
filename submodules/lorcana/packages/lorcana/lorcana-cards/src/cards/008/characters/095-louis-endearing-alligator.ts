@@ -59,19 +59,16 @@ export const louisEndearingAlligator: CharacterCard = {
     },
     {
       effect: {
-        type: "optional",
-        effect: {
-          keyword: "Reckless",
-          duration: "their-next-turn",
-          target: {
-            selector: "chosen",
-            count: 1,
-            owner: "opponent",
-            zones: ["play"],
-            cardTypes: ["character"],
-          },
-          type: "gain-keyword",
+        keyword: "Reckless",
+        duration: "their-next-turn",
+        target: {
+          selector: "chosen",
+          count: 1,
+          owner: "opponent",
+          zones: ["play"],
+          cardTypes: ["character"],
         },
+        type: "gain-keyword",
       },
       id: "h6i-2",
       name: "FRIENDLIER THAN HE LOOKS",

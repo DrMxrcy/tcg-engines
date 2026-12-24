@@ -56,6 +56,7 @@ export const grandmaWuFierceRedPanda: CharacterCard = {
       text: "INTIMIDATING CHARGE Whenever this character challenges another character, you gain 2 lore and each opponent loses 2 lore.",
       trigger: {
         event: "challenge",
+        defender: {},
         on: "SELF",
         timing: "whenever",
       },

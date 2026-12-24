@@ -55,15 +55,19 @@ export const theRobotQueen: ItemCard = {
                 },
               },
               {
-                amount: 2,
-                target: {
-                  selector: "chosen",
-                  count: 1,
-                  owner: "any",
-                  zones: ["play"],
-                  cardTypes: ["character"],
+                type: "conditional",
+                condition: { type: "if-you-do" },
+                then: {
+                  amount: 2,
+                  target: {
+                    selector: "chosen",
+                    count: 1,
+                    owner: "any",
+                    zones: ["play"],
+                    cardTypes: ["character"],
+                  },
+                  type: "deal-damage",
                 },
-                type: "deal-damage",
               },
             ],
           },

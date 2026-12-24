@@ -100,7 +100,7 @@ export const lennyToyBinoculars: CharacterCard = {
             whose: "your",
           },
           {
-            type: "first-time-each-turn",
+            type: "once-per-turn",
           },
         ],
       },

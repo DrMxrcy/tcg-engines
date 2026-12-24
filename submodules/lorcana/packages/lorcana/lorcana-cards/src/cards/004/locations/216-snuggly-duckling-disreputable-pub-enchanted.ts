@@ -59,6 +59,7 @@ export const snugglyDucklingDisreputablePubEnchanted: LocationCard = {
       text: "ROUTINE RUCKUS Whenever a character with 3 {S} or more challenges another character while here, gain 1 lore. If the challenging character has 6 {S} or more, gain 3 lore instead.",
       trigger: {
         event: "challenge",
+        defender: {},
         on: {
           cardType: "character",
           controller: "any",

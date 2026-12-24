@@ -63,8 +63,8 @@ export const rapunzelGiftedArtist: CharacterCard = {
       text: "LET YOUR POWER SHINE Whenever you remove 1 or more damage from one of your characters, you may draw a card.",
       trigger: {
         event: "remove-damage",
+        sourceFilter: { sourceController: "you" },
         on: "YOUR_CHARACTERS",
-        restrictions: [{ type: "during-turn", whose: "your" }],
         timing: "whenever",
       },
       type: "triggered",

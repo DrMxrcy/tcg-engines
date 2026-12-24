@@ -43,56 +43,28 @@ export const winterCampMedicalTent: LocationCard = {
   abilities: [
     {
       effect: {
-        type: "sequence",
-        steps: [
-          {
-            amount: {
-              type: "up-to",
-              value: 2,
-            },
-            target: {
-              selector: "all",
-              count: 1,
-              reference: "trigger-subject",
-            },
-            type: "remove-damage",
+        type: "conditional",
+        condition: {
+          type: "target-query",
+          query: {
+            selector: "all",
+            reference: "trigger-subject",
+            cardType: "character",
+            filters: [{ type: "has-classification", classification: "Hero" }],
           },
-          {
-            type: "conditional",
-            condition: {
-              type: "target-query",
-              query: {
-                selector: "all",
-                reference: "trigger-subject",
-                cardType: "character",
-                filters: [
-                  {
-                    type: "has-classification",
-                    classification: "Hero",
-                  },
-                ],
-              },
-              comparison: {
-                operator: "gte",
-                value: 1,
-              },
-            },
-            then: {
-              amount: {
-                type: "up-to",
-                value: 2,
-              },
-              target: {
-                selector: "all",
-                count: 1,
-                reference: "trigger-subject",
-              },
-              type: "remove-damage",
-            },
-          },
-        ],
+          comparison: { operator: "gte", value: 1 },
+        },
+        then: {
+          amount: { type: "up-to", value: 4 },
+          target: { selector: "all", count: 1, reference: "trigger-subject" },
+          type: "remove-damage",
+        },
+        else: {
+          amount: { type: "up-to", value: 2 },
+          target: { selector: "all", count: 1, reference: "trigger-subject" },
+          type: "remove-damage",
+        },
       },
-      id: "129-1",
       name: "HELP THE WOUNDED",
       text: "HELP THE WOUNDED Whenever a character quests while here, remove up to 2 damage from them. If they're a Hero character, remove up to 4 damage instead.",
       trigger: {

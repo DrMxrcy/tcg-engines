@@ -47,9 +47,16 @@ export const nickWildeSoggyFox: CharacterCard = {
       name: "NICE TO HAVE A PARTNER",
       type: "static",
       condition: {
-        type: "has-character-with-keyword",
-        keyword: "Support",
-        controller: "you",
+        type: "target-query",
+        query: {
+          selector: "all",
+          owner: "you",
+          zones: ["play"],
+          cardType: "character",
+          excludeSelf: true,
+          filters: [{ type: "has-keyword", keyword: "Support" }],
+        },
+        comparison: { operator: "gte", value: 1 },
       },
       effect: {
         modifier: 2,

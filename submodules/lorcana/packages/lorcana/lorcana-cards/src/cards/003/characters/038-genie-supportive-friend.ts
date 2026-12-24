@@ -54,9 +54,13 @@ export const genieSupportiveFriend: CharacterCard = {
               type: "shuffle-into-deck",
             },
             {
-              type: "draw",
-              amount: 3,
-              target: "CONTROLLER",
+              type: "conditional",
+              condition: { type: "if-you-do" },
+              then: {
+                type: "draw",
+                amount: 3,
+                target: "CONTROLLER",
+              },
             },
           ],
         },

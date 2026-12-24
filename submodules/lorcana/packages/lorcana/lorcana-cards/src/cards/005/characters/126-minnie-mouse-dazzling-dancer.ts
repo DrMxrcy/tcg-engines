@@ -51,6 +51,7 @@ export const minnieMouseDazzlingDancer: CharacterCard = {
       text: "DANCE-OFF Whenever this character or one of your characters named Mickey Mouse challenges another character, gain 1 lore.",
       trigger: {
         event: "challenge",
+        defender: {},
         on: "SELF",
         timing: "whenever",
       },
@@ -66,6 +67,7 @@ export const minnieMouseDazzlingDancer: CharacterCard = {
       text: "DANCE-OFF Whenever this character or one of your characters named Mickey Mouse challenges another character, gain 1 lore.",
       trigger: {
         event: "challenge",
+        defender: {},
         on: {
           controller: "you",
           cardType: "character",

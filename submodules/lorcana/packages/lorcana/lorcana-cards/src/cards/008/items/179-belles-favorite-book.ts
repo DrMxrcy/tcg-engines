@@ -41,6 +41,7 @@ export const bellesFavoriteBook: ItemCard = {
       cost: {
         exert: true,
         banishItem: true,
+        banishItemTarget: "another",
       },
       effect: {
         exerted: true,

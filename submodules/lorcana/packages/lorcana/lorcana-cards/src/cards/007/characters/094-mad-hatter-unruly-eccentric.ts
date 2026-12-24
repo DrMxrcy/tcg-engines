@@ -56,6 +56,7 @@ export const madHatterUnrulyEccentric: CharacterCard = {
       name: "UNBIRTHDAY PRESENT",
       trigger: {
         event: "challenge",
+        defender: {},
         timing: "whenever",
         on: "ANY_CHARACTER",
         attacker: {

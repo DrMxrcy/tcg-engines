@@ -66,6 +66,7 @@ export const calhounCourageousRescuer: CharacterCard = {
       text: "BACK TO START POSITIONS! Whenever this character challenges another character, you may return a Racer character card from your discard to your hand.",
       trigger: {
         event: "challenge",
+        defender: {},
         on: "SELF",
         timing: "whenever",
       },

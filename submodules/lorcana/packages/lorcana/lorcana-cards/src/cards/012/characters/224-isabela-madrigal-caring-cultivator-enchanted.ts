@@ -56,6 +56,7 @@ export const isabelaMadrigalCaringCultivatorEnchanted: CharacterCard = {
       text: "DO NO WRONG Whenever you remove damage from one of your characters, gain 1 lore for each 1 damage removed.",
       trigger: {
         event: "remove-damage",
+        sourceFilter: { sourceController: "you" },
         on: "YOUR_CHARACTERS",
         timing: "whenever",
       },

@@ -49,6 +49,7 @@ export const zeusMrLightningBolts: CharacterCard = {
       type: "triggered",
       trigger: {
         event: "challenge",
+        defender: {},
         on: "SELF",
         timing: "whenever",
       },

@@ -75,7 +75,7 @@ export const zootopiaPoliceHeadquarters: LocationCard = {
             whose: "your",
           },
           {
-            type: "first-time-each-turn",
+            type: "once-per-turn",
           },
         ],
         timing: "whenever",

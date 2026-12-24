@@ -47,6 +47,7 @@ export const captainHookConnivingPirate: CharacterCard = {
       text: "Whenever this character challenges another character, gain 1 lore.",
       trigger: {
         event: "challenge",
+        defender: {},
         on: "SELF",
         timing: "whenever",
       },

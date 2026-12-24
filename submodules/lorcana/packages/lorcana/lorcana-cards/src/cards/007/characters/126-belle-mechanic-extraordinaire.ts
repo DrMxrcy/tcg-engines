@@ -60,6 +60,7 @@ export const belleMechanicExtraordinaire: CharacterCard = {
       sourceZones: ["hand"],
       effect: {
         type: "cost-reduction",
+        playMethod: "shift",
         amount: {
           type: "filtered-count",
           cardType: "item",

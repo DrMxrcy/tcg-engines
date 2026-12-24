@@ -36,7 +36,7 @@ export const suddenScare: ActionCard = {
           {
             facedown: true,
             source: "chosen-character",
-            target: "CHOSEN_CHARACTER",
+            target: "CHOSEN_OPPOSING_CHARACTER",
             type: "put-into-inkwell",
           },
           {
