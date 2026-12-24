@@ -273,9 +273,12 @@ export function runFastRollout(
   let passes = 0;
   let failedExecutions = 0;
   let stopReason: FastRolloutStopReason = "max-steps";
-  let actionsThisTurn = 0;
+  // Counted per player: another player's decision in between doesn't restart the count.
+  const actionsThisTurn = new Map<PlayerId, number>();
+  const countAction = (actorId: PlayerId): void => {
+    actionsThisTurn.set(actorId, (actionsThisTurn.get(actorId) ?? 0) + 1);
+  };
   let actionTurn = startTurn;
-  let actionActor: PlayerId | undefined;
 
   while (steps < maxSteps) {
     if (host.hasGameEnded()) {
@@ -292,10 +295,9 @@ export function runFastRollout(
       stopReason = "no-actor";
       break;
     }
-    if (turnNumber !== actionTurn || actorId !== actionActor) {
+    if (turnNumber !== actionTurn) {
       actionTurn = turnNumber;
-      actionActor = actorId;
-      actionsThisTurn = 0;
+      actionsThisTurn.clear();
     }
 
     const remaining = [...host.enumerate(enumerationOptions).candidates];
@@ -307,13 +309,13 @@ export function runFastRollout(
         );
       }
       steps += 1;
-      actionsThisTurn += 1;
+      countAction(actorId);
       continue;
     }
     let applied = false;
     let attempts = 0;
     while (!applied && remaining.length > 0 && attempts < MAX_EXECUTION_RETRIES) {
-      if (actionsThisTurn >= maxActionsPerTurn) {
+      if ((actionsThisTurn.get(actorId) ?? 0) >= maxActionsPerTurn) {
         break;
       }
       const choice = pickCandidate(policy, {
@@ -343,7 +345,7 @@ export function runFastRollout(
 
     if (applied) {
       steps += 1;
-      actionsThisTurn += 1;
+      countAction(actorId);
       continue;
     }
 
@@ -369,7 +371,7 @@ export function runFastRollout(
       break;
     }
     steps += 1;
-    actionsThisTurn += 1;
+    countAction(actorId);
   }
 
   const winner = host.getWinner();

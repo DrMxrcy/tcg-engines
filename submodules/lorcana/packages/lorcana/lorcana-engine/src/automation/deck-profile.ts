@@ -1620,6 +1620,26 @@ export function getAutomatedActionInkWeights(
   return mergeRoleWeights(profile.inkRoleWeights, modifier?.inkRoleWeights);
 }
 
+/**
+ * The card lookups target scoring needs. Unlike the full planning metadata it builds no
+ * deck profile, so it is cheap enough to call for every target choice.
+ */
+export function buildAutomatedActionTargetLookups(args: {
+  actorId: PlayerId;
+  board: LorcanaProjectedBoardView;
+  staticResources: MatchStaticResources;
+}): Pick<AutomatedActionDeckPlanningMetadata, "getCardDefinition" | "getCardRoles" | "opponentId"> {
+  const { getCardDefinition, getCardRoles } = buildDefinitionLookups(
+    args.staticResources,
+    args.board,
+  );
+  return {
+    getCardDefinition,
+    getCardRoles,
+    opponentId: resolveProjectedPlayerIds(args.board).find((playerId) => playerId !== args.actorId),
+  };
+}
+
 export function buildAutomatedActionDeckPlanningMetadata(args: {
   actorId: PlayerId;
   authoritativeHints?: AutomatedActionAuthoritativeHints;
