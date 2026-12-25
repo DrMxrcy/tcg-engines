@@ -1,5 +1,6 @@
 import type { MoveRecord, RuntimeValidationResult } from "#core";
-import type { LorcanaG } from "../types";
+import type { BagEffectEntry, LorcanaG, PendingActionResolutionInput } from "../types";
+import { buildResolutionSelectionContext } from "./resolution/action-effects/selection-context";
 import { SLOTTED_TARGET_SLOT_KEYS, isSlottedTargetInput } from "../targeting/slotted-targets";
 
 const ID_KEYS = new Set([
@@ -88,34 +89,49 @@ function collectIds(value: unknown, ids: Set<string>): Set<string> {
   return ids;
 }
 
+/** The prompt a trigger in the bag gives, with the "yes" and the mode of this answer. */
+function getBagPrompt(ctx: MoveContext, entry: BagEffectEntry, params: unknown): unknown {
+  const { resolveOptional, choiceIndex } = (params ?? {}) as PendingActionResolutionInput;
+  return buildResolutionSelectionContext({
+    origin: "bag",
+    requestId: entry.id,
+    sourceCardId: entry.sourceId,
+    chooserId: entry.chooserId,
+    cardPlayed: entry.cardPlayed,
+    effect: entry.effect,
+    condition: entry.condition,
+    resolutionInput: {
+      ...entry.resolutionInput,
+      ...(resolveOptional === undefined ? {} : { resolveOptional }),
+      ...(choiceIndex === undefined ? {} : { choiceIndex }),
+    },
+    ctx,
+  });
+}
+
 /**
  * A prompt names the facedown ink its chooser never saw by its slot (`hidden:inkwell:<player>:<n>`,
- * CR 7.5.4). Gives the arguments of the answer the ids of those cards; only for cards the open
- * prompt offers this player, so a slot can't be used to test other cards.
+ * CR 7.5.4). Gives the arguments of the answer the ids of those cards; only for cards the
+ * prompt they answer offers this player, so a slot can't be used to test other cards.
  */
 function withOfferedInkIds<
   T extends { args?: unknown; G: unknown; playerId?: unknown; framework: { state: unknown } },
->(ctx: T): T {
+>(ctx: T, slotsById = new Map<string, string>()): T {
   if (!JSON.stringify(ctx.args ?? null).includes('"hidden:inkwell:')) return ctx;
   const { cardIndex, zoneCards } = (ctx.framework.state as MoveContext["framework"]["state"])
     ._zonesPrivate;
   const { pendingEffects, triggeredAbilities } = ctx.G as LorcanaG;
   const offered = new Set<string>();
-  for (const entry of [...(pendingEffects ?? []), ...(triggeredAbilities?.bag.items ?? [])] as {
-    chooserId?: unknown;
-    controllerId?: unknown;
-    effect?: unknown;
-    selectionContext?: unknown;
-  }[]) {
-    if ((entry.chooserId ?? entry.controllerId) !== ctx.playerId) continue;
-    if (entry.selectionContext) {
-      collectIds(entry.selectionContext, offered);
-    } else if (JSON.stringify(entry.effect ?? null).includes("inkwell")) {
-      // A trigger in the bag has no stored prompt; its own target check decides.
-      for (const [zoneKey, cardIds] of Object.entries(zoneCards)) {
-        if (zoneKey.startsWith("inkwell:")) collectIds(cardIds, offered);
-      }
-    }
+  const answer = (ctx.args ?? {}) as { bagId?: unknown; effectId?: unknown; params?: unknown };
+  const pending = pendingEffects?.find(({ id }) => id === answer.effectId) as
+    | { chooserId?: unknown; controllerId?: unknown; selectionContext?: unknown }
+    | undefined;
+  if (pending && (pending.chooserId ?? pending.controllerId) === ctx.playerId) {
+    collectIds(pending.selectionContext, offered);
+  }
+  const waiting = triggeredAbilities?.bag.items.find(({ id }) => id === answer.bagId);
+  if (waiting && (waiting.chooserId ?? waiting.controllerId) === ctx.playerId) {
+    collectIds(getBagPrompt(ctx as unknown as MoveContext, waiting, answer.params), offered);
   }
   const translate = (value: unknown): unknown => {
     if (typeof value === "string") {
@@ -124,7 +140,9 @@ function withOfferedInkIds<
       const separator = value.lastIndexOf(":");
       const cardId =
         zoneCards[value.slice("hidden:".length, separator)]?.[Number(value.slice(separator + 1))];
-      return cardId !== undefined && offered.has(cardId) ? cardId : value;
+      if (cardId === undefined || !offered.has(cardId)) return value;
+      slotsById.set(cardId, value);
+      return cardId;
     }
     if (Array.isArray(value)) return value.map(translate);
     if (!value || typeof value !== "object") return value;
@@ -157,7 +175,15 @@ export function withIdFieldChecks(moves: MoveRecord): MoveRecord {
               errorCode: "MALFORMED_MOVE_INPUT",
             };
           }
-          return move.validate?.(withOfferedInkIds(ctx)) ?? { valid: true };
+          const slotsById = new Map<string, string>();
+          const result = move.validate?.(withOfferedInkIds(ctx, slotsById)) ?? { valid: true };
+          if (result.valid) return result;
+          // The refusal goes to the player, who may not learn which card the slot holds.
+          const error = [...slotsById].reduce(
+            (text, [cardId, slot]) => text.replaceAll(cardId, slot),
+            result.error,
+          );
+          return { ...result, error };
         },
         execute: (ctx: MoveContext) => move.execute(withOfferedInkIds(ctx)),
       },
