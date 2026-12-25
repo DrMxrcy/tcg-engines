@@ -260,7 +260,7 @@ describe("cards sent along with an answer that asks for none", () => {
       expect(one.playCard(entering)).toBeSuccessfulCommand();
       const [bag] = one.getBagEffects();
       // A choice of the opponent is put to them without an answer of the controller.
-      const asked = game.asPlayerTwo().getPendingEffects()[0]?.chooserId;
+      const asked = game.asServer().getState().G.pendingEffects[0]?.chooserId;
       expect(asked).toBe(bag ? undefined : (PLAYER_TWO as never));
       for (const targets of bag ? cards : []) {
         expect(one.resolveBag(bag!.id, { ...answer, targets })).toMatchObject(refusal);
