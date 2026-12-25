@@ -1,0 +1,106 @@
+// Plan 373: the engine side of a client that gets only what its player may see.
+import { describe, expect, it } from "bun:test";
+import type { ServerMessage, Transport } from "#core";
+import { lorcanaRuntimeConfig } from "../runtime-game";
+import { LorcanaClient, LorcanaMultiplayerTestEngine, PLAYER_ONE, PLAYER_TWO } from "./index";
+import { createMockCharacter } from "./index";
+
+const card = createMockCharacter({ id: "own-client-card", name: "Card", cost: 1, lore: 2 });
+const one = { role: "player", playerID: PLAYER_ONE } as const;
+
+/** Player one's client on its own view, with a server that never answers a move. */
+const setup = () => {
+  const engine = LorcanaMultiplayerTestEngine.createWithFixture(
+    { play: [card], hand: [card], inkwell: [card], deck: 4 },
+    { hand: [card], deck: 4 },
+  );
+  const server = engine.asServer();
+  const full = server.getState();
+  const state = lorcanaRuntimeConfig.connectionState!(full as never, one, server.staticResources);
+  let onMessage: (message: ServerMessage) => void = () => {};
+  const transport = {
+    connect: () => {},
+    disconnect: () => {},
+    send: ({ type }: { type: string }) => {
+      if (type === "SYNC_REQUEST") {
+        onMessage({
+          type: "SYNC_FULL",
+          stateID: full.ctx._stateID,
+          canUndo: false,
+          state,
+        } as never);
+      }
+    },
+    onMessage: (handler: typeof onMessage) => {
+      onMessage = handler;
+    },
+    onDisconnect: () => {},
+    onError: () => {},
+    getState: () => "CONNECTED",
+    getAuthoritativeCommandStatus: () => ({ phase: "idle" }),
+    onAuthoritativeCommandStatusChange: () => () => {},
+    requestStateSync: () => {},
+  } as unknown as Transport;
+  const client = new LorcanaClient({
+    seed: "own-client",
+    cardsMaps: engine.getCardsMaps(),
+    cardCatalog: server.staticResources.cards,
+    players: full.ctx.playerIds.map((id) => ({ id })),
+    playerId: PLAYER_ONE,
+    role: "player",
+    transport,
+    goingFirst: PLAYER_ONE as never,
+  });
+  client.connectSync();
+  return { client, engine, full, state };
+};
+
+describe("a client on its own view", () => {
+  it("gets every card, the hidden ones as slots in no telling order", () => {
+    const { engine, full, state } = setup();
+    const { zoneCards, cardIndex } = state.ctx.zones.private;
+    for (const [zone, cards] of Object.entries(full.ctx.zones.private.zoneCards)) {
+      expect(zoneCards[zone]).toHaveLength(cards.length);
+      for (const [index, id] of zoneCards[zone]!.entries()) {
+        expect(cardIndex[id]).toMatchObject({ zoneKey: zone, index });
+      }
+    }
+    const text = JSON.stringify(state);
+    const hidden = [
+      ...engine.getCardInstanceIdsInZone("hand", PLAYER_TWO),
+      ...engine.getCardInstanceIdsInZone("deck", PLAYER_ONE),
+      ...engine.getCardInstanceIdsInZone("deck", PLAYER_TWO),
+    ];
+    expect(hidden.filter((id) => text.includes(`"${id}"`))).toEqual([]);
+    expect(state.ctx.random).toMatchObject({ seed: "", draws: 0 });
+  });
+
+  it("shows a move at once only when it can name every card that moves", () => {
+    const quest = setup().client;
+    expect(quest.quest(card)).toBeSuccessfulCommand();
+    expect(quest.getBoard().players[PLAYER_ONE]!.lore).toBe(2);
+
+    // The opponent draws a card: the client waits for the server.
+    const pass = setup().client;
+    expect(pass.passTurn()).toBeSuccessfulCommand();
+    expect(pass.getBoard().turnPlayer).toBe(PLAYER_ONE as never);
+  });
+
+  it("does not keep a move from the others when it fails on it", () => {
+    const engine = LorcanaMultiplayerTestEngine.createWithFixture(
+      { play: [card], deck: 4 },
+      { deck: 4 },
+      { filterConnections: true },
+    );
+    engine.asPlayerOne().engine.onStateUpdate(() => {
+      throw new Error("client one failed");
+    });
+    const seen: number[] = [];
+    engine.asServer().onStateUpdate((stateID) => seen.push(stateID));
+    expect(() => engine.asServer().engine.executeMove("passTurn", { args: {} })).toThrow(
+      "client one failed",
+    );
+    expect(engine.asPlayerTwo().getBoard().turnPlayer).toBe(PLAYER_TWO as never);
+    expect(seen).toHaveLength(1);
+  });
+});

@@ -37,6 +37,7 @@ import {
   projectLorcanaBoardView,
 } from "./project-board";
 import { isDeckZoneKey } from "./card-visibility";
+import { buildConnectionState } from "./connection-state";
 import { deriveLorcanaPacketAnimations } from "./lorcanaPacketAnimations";
 import { buildZoneRegistry } from "../core/runtime/zone-registry";
 import {
@@ -49,7 +50,7 @@ import {
 import { placeCoconuts, validateCoconutRule } from "../runtime-moves/state/coconut-source";
 import { getFaceupDeckTops } from "../runtime-moves/state/faceup-deck-tops";
 import { offerFacedownUnderCards } from "../runtime-moves/state/facedown-under-cards";
-import type { LorcanaG, LorcanaMatchRulesInput } from "../types";
+import type { LorcanaG, LorcanaMatchRulesInput, LorcanaMatchState } from "../types";
 
 const DECK_ZONE_ID = "deck" as const;
 
@@ -241,6 +242,13 @@ export const lorcanaRuntimeConfig: MatchRuntimeConfig = {
     };
     return { input: hideInk(input) as typeof input, namesHiddenCard: true };
   },
+
+  connectionState: (state, roleCtx, staticResources) =>
+    buildConnectionState(
+      state as LorcanaMatchState,
+      lorcanaRuntimeConfig.playerView(state, roleCtx, staticResources),
+      roleCtx,
+    ),
 
   maskForViewer: (states, roleCtx, value) => {
     const checks = states.map((state) =>

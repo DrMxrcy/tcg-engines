@@ -18,7 +18,6 @@ import {
   type Player,
   type MatchState,
   MatchRuntime,
-  createCardsMapsFromStaticResources,
 } from "../runtime";
 import type {
   Transport,
@@ -151,8 +150,9 @@ export class ClientEngine implements GameEngine {
       players: config.players,
       seed: config.seed,
       capturePatches: false,
-      cardsMaps: createCardsMapsFromStaticResources(config.staticResources),
+      cardsMaps: { cardInstances: {}, owners: {} },
       cardCatalog: config.staticResources.cards,
+      _prebuiltStaticResources: config.staticResources,
     });
 
     if (config.transport) {
@@ -558,20 +558,22 @@ export class ClientEngine implements GameEngine {
         return optimisticResult.result;
       }
 
-      this.optimisticState = {
-        command,
-        state: optimisticResult.state,
-        view: optimisticResult.view,
-      };
-      // Load optimistic state into the main runtime so that enumerateMoves()
-      // and getAvailableMoves() return post-move legal moves during the
-      // optimistic phase, keeping them consistent with the optimistic board view.
-      this.runtime.loadState(optimisticResult.state);
-      this.emitVisibleStateUpdate(this.lastPacketUpdate, {
-        sourceAuthority: "client",
-        commandID: command.commandID,
-        phase: "optimistic",
-      });
+      if (optimisticResult.kind === "success") {
+        this.optimisticState = {
+          command,
+          state: optimisticResult.state,
+          view: optimisticResult.view,
+        };
+        // Load optimistic state into the main runtime so that enumerateMoves()
+        // and getAvailableMoves() return post-move legal moves during the
+        // optimistic phase, keeping them consistent with the optimistic board view.
+        this.runtime.loadState(optimisticResult.state);
+        this.emitVisibleStateUpdate(this.lastPacketUpdate, {
+          sourceAuthority: "client",
+          commandID: command.commandID,
+          phase: "optimistic",
+        });
+      }
     }
 
     this.lastRejection = null;
@@ -729,6 +731,7 @@ export class ClientEngine implements GameEngine {
     command: CommandEnvelope,
   ):
     | { kind: "success"; state: MatchState; view: FilteredMatchView }
+    | { kind: "unknown" }
     | { kind: "error"; result: EngineMoveExecutionResult } {
     if (!this.confirmedState) {
       return {
@@ -746,8 +749,9 @@ export class ClientEngine implements GameEngine {
         players: this.config.players,
         seed: this.config.seed,
         capturePatches: false,
-        cardsMaps: createCardsMapsFromStaticResources(this.config.staticResources),
+        cardsMaps: { cardInstances: {}, owners: {} },
         cardCatalog: this.config.staticResources.cards,
+        _prebuiltStaticResources: this.config.staticResources,
       });
       const confirmedState = this.confirmedState as MatchState;
       sandboxRuntime.loadState(confirmedState);
@@ -787,6 +791,16 @@ export class ClientEngine implements GameEngine {
 
       // Use sandbox runtime's current state which includes any post-processing mutations
       const finalState = sandboxRuntime.getState() as MatchState;
+      // A card this client can't name moved, such as a drawn one: only the server knows it.
+      const cardsBefore = confirmedState.ctx.zones.private.cardIndex;
+      const cardsAfter = finalState.ctx.zones.private.cardIndex;
+      if (
+        Object.keys(cardsBefore).some(
+          (id) => id.startsWith("hidden:") && cardsBefore[id]?.zoneKey !== cardsAfter[id]?.zoneKey,
+        )
+      ) {
+        return { kind: "unknown" };
+      }
       return {
         kind: "success",
         state: finalState,

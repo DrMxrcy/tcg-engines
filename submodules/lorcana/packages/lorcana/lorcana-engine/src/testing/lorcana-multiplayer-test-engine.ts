@@ -113,6 +113,11 @@ export interface LorcanaTestEngineConfig {
   staticResources?: MatchStaticResources;
   /** Disable when a simulator session only broadcasts full-state updates and does not need replay patches. */
   capturePatches?: boolean;
+  /**
+   * Send each client only what its player may see, as a server does. Off by default: many tests
+   * read hidden cards through a client.
+   */
+  filterConnections?: boolean;
   /** Time control configuration for the match. Defaults to no clock. */
   timeControl?: TimeControlConfig;
   /**
@@ -207,6 +212,7 @@ export class LorcanaMultiplayerTestEngine {
       debugServerCommunication: debugMode,
       timeControl: config.timeControl,
       matchRules: config.matchRules,
+      filterConnections: config.filterConnections ?? false,
     };
     this.serverEngine = new LorcanaServer(serverInitParams);
 
@@ -356,6 +362,7 @@ export class LorcanaMultiplayerTestEngine {
       capturePatches: resolvedOptions.capturePatches,
       timeControl: resolvedOptions.timeControl,
       matchRules: resolvedOptions.matchRules,
+      filterConnections: resolvedOptions.filterConnections,
     };
 
     const engine = new LorcanaMultiplayerTestEngine(config, resolvedOptions);

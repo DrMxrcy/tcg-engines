@@ -305,6 +305,7 @@ export class ServerEngine implements GameEngine {
   ): void {
     const fullState = this.runtime.getState();
     const { maskForViewer } = this.runtime.getRuntimeConfig();
+    const failures: unknown[] = [];
 
     for (const [playerId, transport] of this.transports) {
       // A card hidden before and after the move stays unnamed.
@@ -337,10 +338,16 @@ export class ServerEngine implements GameEngine {
         );
       }
 
-      transport.simulateReceive(message);
+      // The move is done: a client that fails on it must not keep it from the others.
+      try {
+        transport.simulateReceive(message);
+      } catch (error) {
+        failures.push(error);
+      }
     }
 
     this.notifyStateUpdate(stateID);
+    if (failures.length > 0) throw failures[0];
   }
 
   private sendFullSync(playerId: string): void {
@@ -374,9 +381,13 @@ export class ServerEngine implements GameEngine {
 
   /** The state this connection gets: whoever receives it can read all of it. */
   private getStateFor(playerId: string, fullState: MatchState): MatchState {
-    return this.filterConnections
-      ? (this.runtime.getFilteredView(this.getViewerRole(playerId)) as MatchState)
-      : fullState;
+    if (!this.filterConnections) return fullState;
+    const viewer = this.getViewerRole(playerId);
+    const { connectionState } = this.runtime.getRuntimeConfig();
+    return (
+      connectionState?.(fullState, viewer, this.staticResources) ??
+      (this.runtime.getFilteredView(viewer) as MatchState)
+    );
   }
 
   private canUndoForRecipient(playerId: string): boolean {
