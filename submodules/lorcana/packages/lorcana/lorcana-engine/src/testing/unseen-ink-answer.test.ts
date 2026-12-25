@@ -1,0 +1,142 @@
+// Plan 352, CR 7.5.4: a player answers with the slot of facedown ink they never saw.
+import { describe, expect, it } from "bun:test";
+import type { AuthoritativeCommandStatus, ClientMessage, ServerMessage, Transport } from "#core";
+import { chooseIsmctsMove } from "../automation/ismcts-policy";
+import { LorcanaClient } from "../lorcana-client";
+import {
+  LorcanaMultiplayerTestEngine,
+  PLAYER_ONE,
+  createMockAction,
+  createMockCharacter,
+} from "./index";
+
+const inkCard = createMockCharacter({ id: "unseen-ink-card", name: "Ink Card", cost: 2 });
+const inkTopCard = createMockAction({
+  id: "unseen-ink-action",
+  name: "Ink The Top Card",
+  cost: 1,
+  abilities: [
+    {
+      type: "action",
+      effect: { type: "put-into-inkwell", source: "top-of-deck", facedown: true, exerted: true },
+    },
+  ] as never,
+});
+const returnInk = {
+  type: "return-to-hand",
+  target: { selector: "chosen", count: 1, owner: "you", zones: ["inkwell"] },
+};
+const visionary = (effect: object) =>
+  createMockCharacter({
+    id: "unseen-ink-visionary",
+    name: "Visionary",
+    cost: 5,
+    abilities: [
+      {
+        id: "unseen-ink-return",
+        type: "triggered",
+        trigger: { event: "end-turn", on: "YOU", timing: "at" },
+        effect,
+      },
+    ] as never,
+  });
+
+const slot = `hidden:inkwell:${PLAYER_ONE}:2`;
+/** Two known ink cards and one from the deck, with the trigger of the end of turn in the bag. */
+const setup = (effect: object) => {
+  const engine = LorcanaMultiplayerTestEngine.createWithFixture({
+    play: [visionary(effect)],
+    hand: [inkTopCard],
+    inkwell: [inkCard, inkCard],
+    deck: 5,
+  });
+  const player = engine.asPlayerOne();
+  expect(player.playCard(inkTopCard)).toBeSuccessfulCommand();
+  const ink = engine.getCardInstanceIdsInZone("inkwell", PLAYER_ONE);
+  expect(player.passTurn()).toBeSuccessfulCommand();
+  return { engine, player, ink };
+};
+const setupPending = () => {
+  const game = setup({ type: "optional", chooser: "CONTROLLER", effect: returnInk });
+  expect(game.player.resolveOnlyBag()).toBeSuccessfulCommand();
+  expect(game.player.getPendingEffects()).toHaveLength(1);
+  return game;
+};
+
+describe("the answer that names unseen ink by its slot", () => {
+  it("is taken by a trigger that waits in the bag", () => {
+    const { engine, player, ink } = setup(returnInk);
+    const [bagItem] = engine.getBoard("playerOne").bagEffects;
+    expect(JSON.stringify(bagItem)).toContain(slot);
+    expect(player.resolveBag(bagItem!.id, { targets: [slot] })).toBeSuccessfulCommand();
+    expect(engine.getCardInstanceIdsInZone("hand", PLAYER_ONE)).toEqual([ink[2]!]);
+  });
+
+  it("is sent by a client that shows its own result and knows only its own view", () => {
+    const { engine } = setupPending();
+    const server = engine.getServerEngine();
+    const state = server.getRuntime().getFilteredView({ role: "player", playerID: PLAYER_ONE });
+    const sent: ClientMessage[] = [];
+    let onMessage: (message: ServerMessage) => void = () => {};
+    const status: AuthoritativeCommandStatus = { phase: "idle" };
+    const transport: Transport = {
+      connect: async () => {},
+      disconnect: async () => {},
+      send: (message) => {
+        sent.push(message);
+        if (message.type !== "SYNC_REQUEST") return;
+        onMessage({
+          type: "SYNC_FULL",
+          protocolVersion: message.protocolVersion,
+          matchID: message.matchID,
+          stateID: state.ctx._stateID,
+          canUndo: false,
+          state: state as never,
+        });
+      },
+      onMessage: (handler) => {
+        onMessage = handler;
+      },
+      onDisconnect: () => {},
+      onError: () => {},
+      getState: () => "CONNECTED",
+      getAuthoritativeCommandStatus: () => status,
+      onAuthoritativeCommandStatusChange: () => () => {},
+      requestStateSync: () => {},
+    };
+    const client = new LorcanaClient({
+      seed: "unseen-ink",
+      cardsMaps: engine.getCardsMaps(),
+      cardCatalog: engine.asServer().staticResources.cards,
+      players: state.ctx.playerIds.map((id) => ({ id })),
+      playerId: PLAYER_ONE,
+      role: "player",
+      transport,
+      goingFirst: PLAYER_ONE as never,
+    });
+    client.connectSync();
+    const [pending] = client.getBoard().pendingEffects;
+    expect(JSON.stringify(pending)).toContain(slot);
+    expect(
+      client.resolveEffect(pending!.id, { resolveOptional: true, targets: [slot] } as never),
+    ).toBeSuccessfulCommand();
+    expect(sent.at(-1)).toMatchObject({ type: "UPDATE_ACTION" });
+  });
+
+  it("the search bot tries it in every sampled game", () => {
+    const { engine, ink } = setupPending();
+    const { stats } = chooseIsmctsMove(engine.asServer(), {
+      iterations: 40,
+      seed: "unseen-ink",
+      rolloutMaxTurns: 1,
+    });
+    const targets = stats.flatMap(({ choice, meanReward }) =>
+      choice !== "pass" && "targets" in choice && choice.targets?.length
+        ? [{ id: choice.targets[0], meanReward }]
+        : [],
+    );
+    expect(targets.map(({ id }) => String(id)).sort()).toEqual([...ink].map(String).sort());
+    // A move that can't be made scores 0; without lore every other one scores one half.
+    expect(targets.map(({ meanReward }) => meanReward)).toEqual([0.5, 0.5, 0.5]);
+  });
+});

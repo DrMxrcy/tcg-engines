@@ -550,7 +550,9 @@ export class ClientEngine implements GameEngine {
     // Capture turn number before loading optimistic state into the runtime
     const currentTurn = this.runtime.getState().ctx.status.turn;
 
-    if (this.config.role === "player" && !this.config.skipOptimisticState) {
+    // The client doesn't know which card a hidden slot is, so it can't show the result itself.
+    const namesHiddenCard = JSON.stringify(input).includes('"hidden:');
+    if (this.config.role === "player" && !this.config.skipOptimisticState && !namesHiddenCard) {
       const optimisticResult = this.buildOptimisticState(command);
       if (optimisticResult.kind === "error") {
         return optimisticResult.result;
