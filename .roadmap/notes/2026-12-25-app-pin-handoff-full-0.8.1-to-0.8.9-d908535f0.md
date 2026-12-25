@@ -1,14 +1,14 @@
-# Full pin handoff for the app: 5b6497aa5 (v0.8.1) -> 1ed9b9ee7 (engine v0.8.9, release review pending)
+# Full pin handoff for the app: 5b6497aa5 (v0.8.1) -> d908535f0 (engine v0.8.9, released)
 
 Date: 2026-12-25. From the engine roadmap to illumineer.ink. No app file was changed.
 
-The app is on engine v0.8.1 and skips eight versions. **This note is enough on its own.** It replaces the full note for v0.8.8. Where older notes differ, this one is right.
+The app is on engine v0.8.1 and skips eight versions. **This note is enough on its own.** It replaces the full note for v0.8.8 and the earlier one for v0.8.9 (`1ed9b9ee7`). Where older notes differ, this one is right.
 
 | | |
 |---|---|
-| New pin | `1ed9b9ee7b142816b1268c615fcbdff7cbf613b3` |
+| New pin | `d908535f0ff1bfbd00e02b3061c0c4973e1ee3b7` |
 | Old pin | `5b6497aa5b018e8fe61feca0d9fdded7e86b7c94` |
-| Repository, branch | DrMxrcy/tcg-engines, `ink/app`: a fast-forward of 203 commits |
+| Repository, branch | DrMxrcy/tcg-engines, `ink/app`: a fast-forward of 206 commits |
 | Dependencies | none added or removed, no lockfile change |
 | New cards | none; 84 existing cards changed (list at the end) |
 
@@ -24,7 +24,7 @@ Follow "Moving the pin" in the app's `RULES.md`. These points are special to thi
 6. **Who answers a trigger:** `decision-answers.ts:298` goes by `chooserId`. The player who resolves next is now `bagResolverId` on the board, and the engine refuses the others until it is their turn.
 7. **Ink the player never saw** is offered as `hidden:inkwell:<player>:<index>`. Check that the picker shows it as a facedown card and sends the same id back.
 8. **Baseline:** the engine and card suites now have **zero** known failures. The old list of 8 (the seat admission test and 7 x `generate-legacy-card-map`) is gone, so take a new baseline.
-9. **Moves a player typed:** the app calls `dispatch` without `{ sentByPlayer: true }`. That is fine while every answer is built from the options the server listed. If any route passes on a player's own arguments, add the option there: only then does the engine hide what a guess at a card in another player's hand or in facedown ink would tell.
+9. **Moves a player typed:** the app calls `dispatch` without `{ sentByPlayer: true }`. That is fine while every answer is built from the options the server listed. If any route passes on a player's own arguments, add the option there: only then does the engine hide what a guess at facedown ink would tell. **Keep `withoutPrefilledHiddenTargets`** in `pending-decisions.ts` as a second guard.
 10. **"#960 step 3" in `decision-view.ts`** (one card shown for every mode of a choose-one) is no longer needed: each planned mode now carries only its own cards. It does no harm if it stays.
 
 Points 3 to 7, 9 and 10 come from reading the app's code, not from running it on the new pin.
@@ -43,9 +43,10 @@ Points 3 to 7, 9 and 10 come from reading the app's code, not from running it on
 - **Looks at cards** inside a "you may", a sequence or a choice: send the yes or the mode first, then the `destinations` once the cards are shown. Both in one step is refused.
 - **Mulan - Reflecting and Fairy Godmother - Magical Benefactor** ask before they reveal. For Fairy Godmother the question goes to the player of the banished character.
 - **Choose one:** a mode that can't be done has `legal: false`, and sending it gives `ILLEGAL_CHOICE_OPTION`. For activated abilities, targets without `choiceIndex` give `CHOICE_INDEX_REQUIRED`. A mode sent ahead that turns out to be illegal gives a new prompt.
-- **Cards nobody asked for are refused** with `INVALID_ACTION_TARGET`. An answer may only name the cards or players its prompt, or the chosen mode, asks for. This holds for playing a card, activated abilities, triggers and waiting effects. Before, extra cards were ignored.
+- **Cards nobody asked for are refused** with `INVALID_ACTION_TARGET`. An answer may only name the cards or players its prompt, or the chosen mode, asks for. This holds for actions, activated abilities, triggers and waiting effects. Targets sent while playing a character, item or location are still ignored, not refused (381).
 - **Modes in two steps:** when a mode asks for its card only in a later step, send the mode first and the card at the next prompt. This applies to Wrong Lever! (first mode), This Is Business (second mode), and the "you may play" modes of Woody - Helping a Friend and Buzz Lightyear - Providing Cover.
-- **The opponent chooses:** the player of the card can't name the card for them, not even while playing it. Gunther - Interior Designer is one example. The opponent gets the prompt.
+- **The opponent chooses:** the player of the card can't name the card for them, not even while playing it. Examples are Gunther - Interior Designer, Sign the Scroll, Ursula's Trickery, Shere Khan - Opportunistic Tycoon and Sudden Chill. The opponent gets the prompt.
+- **The Bare Necessities:** play the card first, then choose from the revealed hand at the prompt. Naming the card while playing it is refused, also when that hand was already revealed.
 - **A wrong card with a mode** (for example your own card for Madam Mim's opposing character) is refused, and the player chooses again.
 - **Undermine:** with 2 players, a target for the +2 sent while playing the card is refused. It was asked for again anyway.
 - **Trigger order:** a player who has to choose can't answer while the controller still has several triggers to order.
@@ -115,25 +116,28 @@ Points 3 to 7, 9 and 10 come from reading the app's code, not from running it on
 
 ## 4. Results (fivem)
 
-| Suite | v0.8.2 | 1ed9b9ee7 |
+| Suite | v0.8.2 | d908535f0 |
 |---|---|---|
-| Engine | 1879 pass, 1 fail | 2120 pass, 0 fail |
-| Cards | 12044 pass, 7 fail | 12352 pass, 0 fail |
+| Engine | 1879 pass, 1 fail | 2123 pass, 0 fail |
+| Cards | 12044 pass, 7 fail | 12354 pass, 0 fail |
 | Server adapter | 52 pass | 60 pass |
 | Interaction | not recorded | 61 pass |
 | Types package | not recorded | 78 pass |
 
 - The type checks of the engine, cards and adapter have 0 errors.
-- Bot games on this commit: 100 with 2 players and the registry check, 40 with 4 (Coconut) and 40 with 3 (Pod). All have a winner, with no issues and no refused bot move.
-- Simulator: 1623 pass, 0 fail, one process per file, on this commit.
-- The bot against every card: 11,130 starts, none stuck. This ran one commit earlier; the last commit only changes how a player's own message is read.
-- **Reviews:** an independent reviewer (a different model) read 374 three times and 370 and 373 twice. Its last pass still found a way to guess a card in an opponent's hand. The last commit closes it: the reviewer's own 104 probes are now all refused. That commit had self-review, these probes, the suites and the games, but no new independent review. The release review of v0.8.9 has not been run.
+- Bot games on this engine code (the last commit changed one test only): 100 with 2 players and the registry check, 40 with 4 (Coconut) and 40 with 3 (Pod). All have a winner, with no issues and no refused bot move.
+- Simulator: 1623 pass, 0 fail, one process per file, on the same engine code.
+- The bot against every card: 11,130 starts, none stuck, on the same engine code.
+- **Release review of v0.8.9:** a fresh independent reviewer (a different model) read the whole range and confirmed it after two rounds of fixes. It found that the player of a card could still choose what an opponent discards (Shere Khan, Sign the Scroll, Ursula's Trickery) and that the bot listed cards in an opponent's hand. Both are fixed. In more than 2 million old and new answers compared on 854 cards, the last fix refuses only one more kind of answer, The Bare Necessities above.
 - The app's own suites were **not** run on this pin.
 
 ## 5. Known, not fixed
 
 - **Engine client only:** before the server answers, a search of your own deck can look as if it found nothing, and a few labels in another player's prompt differ. The app does not use this client.
-- **Triggers of another player:** a player who has to answer another player's trigger (Friar Tuck) can name a card in that player's hand with `dispatch` and learn that it is there, unless the host sets `sentByPlayer`.
+- **Prompts the engine's bot lists nothing for** (377, 378, 382, 383, planned for v0.8.10): Mystical Tree at the start of a turn, Tuk Tuk and Transport Pod when only declining is legal, and discards of more than 8 cards (Goliath - Clan Leader, Prince John's Mirror). The first two are the same in v0.8.8; the others were not compared with it. The app's `minimalAnswers` builds answers for such prompts by itself; test one of them after the pin move.
+- **379:** Glimmer vs Glimmer can pass the check and then fail against John Smith - Undaunted Protector.
+- **380:** a refused answer to a look at your own deck, sent while playing the card, tells whether a card is on top.
+- **Triggers of another player:** a player who has to answer another player's trigger (Friar Tuck) could name a card in that player's hand on an earlier commit. The new rule refuses it, but this card was not tested again.
 - **367:** in the shared replay store, a player who already has copies of old saves gets them copied once more.
 
 ## 6. Rulings to confirm
@@ -149,7 +153,8 @@ Made by the agent from the rules. The owner can overrule them.
 - 369: the server's own event and the log of a named card keep the masked text.
 - 370: connections are filtered unless a host turns it off.
 - 374: a mode whose card comes in a later step is answered in two steps (cards listed in section 2).
-- 376: a card in an opponent's hand can't be named before the hand is shown, so "yes" and the card can't be sent together.
+- 373: small differences between the client's and the server's board are accepted (listed in section 5).
+- 376: a card in an opponent's hand can't be named before a prompt offers it, so "yes" and the card can't be sent together.
 - 372: the server adapter does not trust its caller, so it refuses manual moves.
 
 ## 7. Way back

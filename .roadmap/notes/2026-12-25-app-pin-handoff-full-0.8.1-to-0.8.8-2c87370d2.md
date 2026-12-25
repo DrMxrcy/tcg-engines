@@ -1,6 +1,6 @@
 # Full pin handoff for the app: 5b6497aa5 (v0.8.1) -> 2c87370d2 (engine v0.8.8, released)
 
-> **Superseded** by [the full handoff for v0.8.9](2026-12-25-app-pin-handoff-full-0.8.1-to-0.8.9-1ed9b9ee7.md). Do not use this one.
+> **Superseded** by [the full handoff for v0.8.9](2026-12-25-app-pin-handoff-full-0.8.1-to-0.8.9-d908535f0.md). Do not use this one.
 
 Date: 2026-12-25. From the engine roadmap to illumineer.ink. No app file was changed.
 

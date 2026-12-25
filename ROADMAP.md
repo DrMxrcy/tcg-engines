@@ -53,6 +53,15 @@
 
 ### [x] v0.8.9 — 100% · 5 items · shipped 2026-12-25 ([history](CHANGELOG.internal.md))
 
+### [ ] v0.8.10 — 0%
+- [ ] **#377 Lorcana: the bot has no answer for Mystical Tree at the start of a turn** `bug` — 0% ([plan](.roadmap/plans/377-lorcana-the-bot-has-no-answer-for-mystical-tree-at-the-start-of-a-turn.md))
+- [ ] **#378 Lorcana: the bot has no answer when declining Tuk Tuk is the only legal one** `bug` — 0% ([plan](.roadmap/plans/378-lorcana-the-bot-has-no-answer-when-declining-tuk-tuk-is-the-only-legal-one.md))
+- [ ] **#379 Lorcana: Glimmer vs Glimmer passes the check and then fails against John Smith** `bug` — 0% ([plan](.roadmap/plans/379-lorcana-glimmer-vs-glimmer-passes-the-check-and-then-fails-against-john-smith.md))
+- [ ] **#380 Lorcana: a refused guess tells which cards are on top of your own deck** `bug` — 0% ([plan](.roadmap/plans/380-lorcana-a-refused-guess-tells-which-cards-are-on-top-of-your-own-deck.md))
+- [ ] **#381 Lorcana: targets sent while playing a character, item or location are ignored instead of refused** `bug` — 0% ([plan](.roadmap/plans/381-lorcana-targets-sent-while-playing-a-character-item-or-location-are-ignored-instead-of-refused.md))
+- [ ] **#382 Lorcana: the bot has no answer when it must discard more than 8 cards** `bug` — 0% ([plan](.roadmap/plans/382-lorcana-the-bot-has-no-answer-when-it-must-discard-more-than-8-cards.md))
+- [ ] **#383 Lorcana: the bot has no answer when declining Transport Pod is the only legal one** `bug` — 0% ([plan](.roadmap/plans/383-lorcana-the-bot-has-no-answer-when-declining-transport-pod-is-the-only-legal-one.md))
+
 ### [ ] v0.9.0 — 0%
 - [ ] **#251 Bot: quest with Support first when it makes a strength-based removal lethal** `feature` — 0% ([plan](.roadmap/plans/251-bot-quest-with-support-first-when-it-makes-a-strength-based-removal-lethal.md))
 
