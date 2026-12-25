@@ -1,0 +1,21 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/move-input-ids.ts
+  s_e4c6f0cd410830::t_277ce71b841ce1 188-193
+submodules/lorcana/packages/lorcana/lorcana-engine/src/testing/unseen-ink-answer.test.ts
+  s_e4c6f0cd410830::t_2dd10babfb5a1e 120-124
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "95b165dbc793937cf249bdbaf2c14d25bb1e1821",
+  "prompts": {},
+  "sessions": {
+    "s_e4c6f0cd410830": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "38c89785-ec19-4d28-bb06-241dd59a7b1c",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
