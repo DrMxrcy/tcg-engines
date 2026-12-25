@@ -1,0 +1,27 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/rules/static-effect-registry.ts
+  s_e4c6f0cd410830::t_2503b0111749f0 637,640
+  s_e4c6f0cd410830::t_dc63ca51d537aa 649
+  s_e4c6f0cd410830::t_0ab83679ce118d 631-633
+submodules/lorcana/packages/lorcana/lorcana-engine/src/testing/strength-conditional-bonus.test.ts
+  s_e4c6f0cd410830::t_36017dfe14cb9b 125-126
+  s_e4c6f0cd410830::t_98614459210367 133-150
+  s_e4c6f0cd410830::t_a6a96f6a31b238 122-123,128-131
+  s_e4c6f0cd410830::t_bc5ef756b1a2f7 151-153
+  s_e4c6f0cd410830::t_0e83dd9295dfbc 124,127,132
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c5c199952062eec5451b8d15c05e4efd713644e7",
+  "prompts": {},
+  "sessions": {
+    "s_e4c6f0cd410830": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "38c89785-ec19-4d28-bb06-241dd59a7b1c",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
