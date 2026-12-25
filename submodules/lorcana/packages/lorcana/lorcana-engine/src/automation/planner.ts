@@ -1292,6 +1292,21 @@ function getForcedChoiceIndex(args: {
   return legalIndices.length === 1 ? legalIndices[0] : undefined;
 }
 
+/** The cards and players a prompt offers to this player. */
+function getPromptTargets(
+  prompt: DeepReadonly<
+    Extract<ResolutionSelectionContext, { kind: "target-selection" | "discard-choice" }>
+  >,
+): AutomatedActionTargetId[] {
+  return [
+    // A client can't choose a card it doesn't know, except ink, which it names by its slot.
+    ...prompt.cardCandidateIds
+      .filter((cardId) => !cardId.startsWith("hidden:") || cardId.startsWith("hidden:inkwell:"))
+      .map((cardId) => String(cardId) as AutomatedActionTargetId),
+    ...prompt.playerCandidateIds.map((playerId) => String(playerId) as AutomatedActionTargetId),
+  ];
+}
+
 function buildTargetVariants(args: {
   adapter: AutomatedActionPlannerAdapter;
   analysisPlayerId: PlayerId;
@@ -1355,21 +1370,15 @@ function buildTargetVariants(args: {
     selectionContext?.kind === "target-selection" ||
     selectionContext?.kind === "discard-choice"
   ) {
-    const rawPool = [
-      // A client can't choose a card it doesn't know, except ink, which it names by its slot.
-      ...selectionContext.cardCandidateIds
-        .filter((cardId) => !cardId.startsWith("hidden:") || cardId.startsWith("hidden:inkwell:"))
-        .map((cardId) => String(cardId) as AutomatedActionTargetId),
-      ...selectionContext.playerCandidateIds.map(
-        (playerId) => String(playerId) as AutomatedActionTargetId,
-      ),
-    ];
+    const rawPool = getPromptTargets(selectionContext);
+    // An answer needs that many cards, whatever the cap.
+    const poolCap = Math.max(searchCaps.targetPool, selectionContext.minSelections);
     const priorityContext = buildTargetPriorityContext({
       adapter,
       analysisPlayerId,
     });
     const pool =
-      rawPool.length > searchCaps.targetPool
+      rawPool.length > poolCap
         ? prioritizeTargetIds({
             effect,
             family,
@@ -1378,14 +1387,14 @@ function buildTargetVariants(args: {
             targets: rawPool,
           })
             .sort(byForcedTargets)
-            .slice(0, searchCaps.targetPool)
+            .slice(0, poolCap)
         : rawPool;
-    if (rawPool.length > searchCaps.targetPool) {
+    if (rawPool.length > poolCap) {
       diagnostics.push({
         kind: "overflow-skip",
         family,
         reason: "Target pool exceeded the search cap; keeping the highest-priority targets",
-        cap: searchCaps.targetPool,
+        cap: poolCap,
         actual: rawPool.length,
         sourceCardId,
       });
@@ -1472,12 +1481,13 @@ function buildTargetVariants(args: {
     }
     return uncapped([[]]);
   }
+  const poolCap = Math.max(searchCaps.targetPool, analysis.minSelections);
   const priorityContext = buildTargetPriorityContext({
     adapter,
     analysisPlayerId,
   });
   const pool =
-    rawPool.length > searchCaps.targetPool
+    rawPool.length > poolCap
       ? prioritizeTargetIds({
           effect,
           family,
@@ -1486,14 +1496,14 @@ function buildTargetVariants(args: {
           targets: rawPool,
         })
           .sort(byForcedTargets)
-          .slice(0, searchCaps.targetPool)
+          .slice(0, poolCap)
       : rawPool;
-  if (rawPool.length > searchCaps.targetPool) {
+  if (rawPool.length > poolCap) {
     diagnostics.push({
       kind: "overflow-skip",
       family,
       reason: "Target pool exceeded the search cap; keeping the highest-priority targets",
-      cap: searchCaps.targetPool,
+      cap: poolCap,
       actual: rawPool.length,
       sourceCardId,
     });
@@ -2432,6 +2442,54 @@ function enumerateResolveBagCandidates(args: {
   }
 }
 
+/** The most answers the last-resort search asks the rules about. */
+const LAST_RESORT_ATTEMPTS = 3000;
+
+/**
+ * A player must be able to answer every prompt. When none of the planned answers is legal, this
+ * asks the rules about the cards the prompt offers, past the search caps, and then about a "no".
+ */
+function addLastResortAnswers(
+  args: Parameters<typeof enumerateResolveEffectCandidates>[0],
+  { baseResolutionInput, effect }: BagOrPendingEntry,
+  toCandidate: (variant: AutomatedActionResolutionVariant) => AutomatedActionCandidate,
+): void {
+  const { actorId, adapter, candidates, searchCaps } = args;
+  const prompt = baseResolutionInput.selectionContext;
+  const accept = (variant: AutomatedActionResolutionVariant) => {
+    const candidate = toCandidate(variant);
+    const isLegal = adapter.validateCandidate(actorId, candidate).valid;
+    if (isLegal) candidates.push(candidate);
+    return isLegal;
+  };
+  if (prompt?.kind === "target-selection" || prompt?.kind === "discard-choice") {
+    const damageOn = (id: AutomatedActionTargetId) =>
+      getProjectedCard(adapter.board, id as CardInstanceId)?.damage ?? 0;
+    const movesDamage = effectTreeHasMoveDamage(effect);
+    const offered = getPromptTargets(prompt);
+    const pool = movesDamage
+      ? offered.toSorted((left, right) => damageOn(right) - damageOn(left))
+      : offered;
+    const size = Math.max(1, prompt.minSelections);
+    // The order counts when each card has a part of its own, such as from and to.
+    const answers =
+      size === 2
+        ? pool.flatMap((first) =>
+            pool.filter((second) => second !== first).map((second) => [first, second]),
+          )
+        : enumerateBoundedCombinations(pool, size, size, LAST_RESORT_ATTEMPTS).combinations;
+    let found = 0;
+    for (const targets of answers.slice(0, LAST_RESORT_ATTEMPTS)) {
+      // Moving damage from an undamaged character is legal and does nothing: only without a better answer.
+      if (found > 0 && movesDamage && damageOn(targets[0]!) === 0) break;
+      if (accept({ targets })) found += 1;
+      if (found >= searchCaps.targetCombinationsPerFamily) break;
+    }
+    if (found > 0) return;
+  }
+  accept({ resolveOptional: false });
+}
+
 function getPendingEffectsForActor(
   adapter: AutomatedActionPlannerAdapter,
   actorId: PlayerId,
@@ -2472,6 +2530,18 @@ function enumerateResolveEffectCandidates(args: {
 
   for (const pendingEffect of pendingEffects) {
     const extracted = extractPendingEntry(pendingEffect);
+    const countBefore = candidates.length;
+    const toCandidate = (variant: AutomatedActionResolutionVariant): AutomatedActionCandidate => ({
+      family: "resolveEffect",
+      effectId: pendingEffect.id,
+      ...(typeof variant.choiceIndex === "number" ? { choiceIndex: variant.choiceIndex } : {}),
+      ...(variant.destinations ? { destinations: variant.destinations } : {}),
+      ...(typeof variant.namedCard === "string" ? { namedCard: variant.namedCard } : {}),
+      ...(typeof variant.resolveOptional === "boolean"
+        ? { resolveOptional: variant.resolveOptional }
+        : {}),
+      ...(variant.targets && variant.targets.length > 0 ? { targets: variant.targets } : {}),
+    });
     runResolutionAttempts(extracted, candidates, (baseResolutionInput) => {
       const variants = buildResolutionVariants({
         adapter,
@@ -2490,18 +2560,11 @@ function enumerateResolveEffectCandidates(args: {
         return;
       }
 
-      addVariantCandidates(args, extracted.effect, variants, (variant) => ({
-        family: "resolveEffect",
-        effectId: pendingEffect.id,
-        ...(typeof variant.choiceIndex === "number" ? { choiceIndex: variant.choiceIndex } : {}),
-        ...(variant.destinations ? { destinations: variant.destinations } : {}),
-        ...(typeof variant.namedCard === "string" ? { namedCard: variant.namedCard } : {}),
-        ...(typeof variant.resolveOptional === "boolean"
-          ? { resolveOptional: variant.resolveOptional }
-          : {}),
-        ...(variant.targets && variant.targets.length > 0 ? { targets: variant.targets } : {}),
-      }));
+      addVariantCandidates(args, extracted.effect, variants, toCandidate);
     });
+    if (candidates.length === countBefore) {
+      addLastResortAnswers(args, extracted, toCandidate);
+    }
   }
 }
 
