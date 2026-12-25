@@ -15,6 +15,7 @@ import { begone } from "../../010/actions/061-begone";
 import { ragingStorm } from "../actions/028-raging-storm";
 import { strengthOfARagingFire } from "../../002/actions/201-strength-of-a-raging-fire";
 import { goliathClanLeader } from "../../010/characters/173-goliath-clan-leader";
+import { hadesLookingForADeal } from "../../010/characters/056-hades-looking-for-a-deal";
 import { johnSmithUndauntedProtector } from "./193-john-smith-undaunted-protector";
 
 const johnSmithWithWard: CharacterCard = {
@@ -388,4 +389,40 @@ describe("John Smith - Undaunted Protector", () => {
       expect(play(banishAny, [theirs[0]!])).toBe(true);
     });
   });
+});
+
+// Plan 375. The bot looks at 8 targets at most, and John Smith makes all others illegal.
+describe("the bot against John Smith and many other characters", () => {
+  for (const card of [dragonFire, hadesLookingForADeal]) {
+    it(`chooses John Smith for ${card.name}`, () => {
+      const others = Array.from({ length: 12 }, (_, index) => ({
+        ...goliathClanLeader,
+        id: `big-${index}`,
+        name: `Big ${index}`,
+        cost: 9,
+        lore: 4,
+        abilities: [],
+      })) as CharacterCard[];
+      const game = LorcanaMultiplayerTestEngine.createWithFixture(
+        { hand: [card], inkwell: card.cost, deck: 5 },
+        { play: [...others, johnSmithUndauntedProtector], deck: 5 },
+      );
+      const server = game.asServer();
+      const john = game.findCardInstanceId(johnSmithUndauntedProtector, "play", PLAYER_TWO);
+      let targets: readonly string[] | undefined;
+      for (let step = 0; step < 4 && !targets; step += 1) {
+        const offer = server
+          .enumerateAutomatedActionsForCurrentActor()
+          .candidates.find(
+            (candidate) =>
+              candidate.family !== "putCardIntoInkwell" &&
+              !("resolveOptional" in candidate && candidate.resolveOptional === false),
+          );
+        expect(offer).toBeDefined();
+        targets = (offer as { targets?: readonly string[] }).targets;
+        expect(server.executeAutomatedActionCandidateForCurrentActor(offer!).success).toBe(true);
+      }
+      expect(targets).toEqual([john]);
+    });
+  }
 });

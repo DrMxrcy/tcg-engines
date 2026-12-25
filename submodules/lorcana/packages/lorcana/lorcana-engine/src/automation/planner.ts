@@ -43,7 +43,7 @@ import { getAppliedCostReductions } from "../rules/derived-state";
 import { findModalEffect } from "../runtime-moves/resolution/action-effects/selection-context";
 import { cardHasName, getCardNameVariants, getMoveCost } from "../card-utils";
 import { getRevealCardCostCandidateGroups } from "../runtime-moves/moves/abilities/reveal-card-cost-candidates";
-import { analyzeEffectTargets } from "../targeting";
+import { analyzeEffectTargets, mustBeChosenForEffects } from "../targeting/runtime";
 import { isChosenPlayerTarget } from "../targeting/runtime/target-resolver";
 import { classifyEffectPolarity, classifyTargetedStepPolarity } from "./effect-polarity";
 import type {
@@ -1322,6 +1322,21 @@ function buildTargetVariants(args: {
     variants,
   });
   const combinationBudget = getTargetCombinationBudget(searchCaps);
+  // While an opposing character must be chosen if able, other targets are illegal: a cap must
+  // not cut it off (John Smith - Undaunted Protector).
+  const countForced = (targets: AutomatedActionTargetId | readonly AutomatedActionTargetId[]) =>
+    [targets].flat().filter((id) => {
+      const card = getProjectedCard(adapter.board, id as CardInstanceId);
+      return (
+        card?.zone === "play" &&
+        card.controllerId !== analysisPlayerId &&
+        mustBeChosenForEffects(adapter.getDefinitionByInstanceId(id as CardInstanceId))
+      );
+    }).length;
+  const byForcedTargets = (
+    left: AutomatedActionTargetId | readonly AutomatedActionTargetId[],
+    right: AutomatedActionTargetId | readonly AutomatedActionTargetId[],
+  ) => countForced(right) - countForced(left);
   // These prompts ask for no card or player, whatever the effect chose before.
   if (
     selectionContext?.kind === "choice-selection" ||
@@ -1361,7 +1376,9 @@ function buildTargetVariants(args: {
             priorityContext,
             sourceCardId,
             targets: rawPool,
-          }).slice(0, searchCaps.targetPool)
+          })
+            .sort(byForcedTargets)
+            .slice(0, searchCaps.targetPool)
         : rawPool;
     if (rawPool.length > searchCaps.targetPool) {
       diagnostics.push({
@@ -1395,6 +1412,7 @@ function buildTargetVariants(args: {
     });
     const combinationsCapped = prioritizedCombinations.length > combinationBudget;
     if (combinationsCapped) {
+      prioritizedCombinations.sort(byForcedTargets);
       diagnostics.push({
         kind: "overflow-skip",
         family,
@@ -1453,7 +1471,9 @@ function buildTargetVariants(args: {
           priorityContext,
           sourceCardId,
           targets: rawPool,
-        }).slice(0, searchCaps.targetPool)
+        })
+          .sort(byForcedTargets)
+          .slice(0, searchCaps.targetPool)
       : rawPool;
   if (rawPool.length > searchCaps.targetPool) {
     diagnostics.push({
@@ -1487,6 +1507,7 @@ function buildTargetVariants(args: {
   });
   const combinationsCapped = prioritizedCombinations.length > combinationBudget;
   if (combinationsCapped) {
+    prioritizedCombinations.sort(byForcedTargets);
     diagnostics.push({
       kind: "overflow-skip",
       family,

@@ -235,6 +235,20 @@ function getCardControllerId(
     | undefined;
 }
 
+/** Whether opponents must choose this character for their effects if able. */
+export function mustBeChosenForEffects(definition: LorcanaCardDefinition | undefined): boolean {
+  return (
+    definition?.cardType === "character" &&
+    (definition.abilities ?? []).some(
+      (ability) =>
+        ability.type === "static" &&
+        ability.effect.type === "restriction" &&
+        ability.effect.target === "SELF" &&
+        ability.effect.restriction === "must-be-chosen-for-effects",
+    )
+  );
+}
+
 /** Opposing characters in play that this player must choose if able (John Smith - Undaunted Protector). */
 function getForcedEffectTargetCandidates(
   analysis: TargetAnalysis,
@@ -247,16 +261,9 @@ function getForcedEffectTargetCandidates(
     const candidateDefinition = getCardDefinition(context.ctx, candidateId);
     const controllerId = getCardControllerId(context.ctx, candidateId);
     return (
-      candidateDefinition?.cardType === "character" &&
       controllerId !== undefined &&
       controllerId !== context.currentPlayer &&
-      (candidateDefinition.abilities ?? []).some(
-        (ability) =>
-          ability.type === "static" &&
-          ability.effect.type === "restriction" &&
-          ability.effect.target === "SELF" &&
-          ability.effect.restriction === "must-be-chosen-for-effects",
-      )
+      mustBeChosenForEffects(candidateDefinition)
     );
   });
 }
