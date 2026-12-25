@@ -28,6 +28,7 @@ import {
 import {
   buildResolutionSelectionContext,
   startsWithDeckSearch,
+  hasMode,
   isSelectableChoice,
 } from "./action-effects/selection-context";
 import { unwrapTwoSeatChosenOpponent } from "./action-effects/chosen-opponent";
@@ -871,8 +872,13 @@ export const resolveBag: LorcanaMoveDefinition<"resolveBag"> = {
           });
     if (
       params?.choiceIndex !== undefined &&
-      choiceValidationContext?.kind === "choice-selection" &&
-      !isSelectableChoice(choiceValidationContext.options, params.choiceIndex, validationEffect)
+      (!hasMode(validationEffect, params.choiceIndex) ||
+        (choiceValidationContext?.kind === "choice-selection" &&
+          !isSelectableChoice(
+            choiceValidationContext.options,
+            params.choiceIndex,
+            validationEffect,
+          )))
     ) {
       return {
         valid: false,

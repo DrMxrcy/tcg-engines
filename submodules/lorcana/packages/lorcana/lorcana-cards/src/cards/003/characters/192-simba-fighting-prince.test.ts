@@ -79,6 +79,28 @@ describe("Simba - Fighting Prince", () => {
       expect(testEngine.asPlayerOne().getCardZone(simbaFightingPrince)).toBe("play");
     });
 
+    // Plan 353, CR 1.7.7: only a printed mode can be chosen.
+    it("refuses a mode that does not exist, with the yes and after it", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        { inkwell: simbaFightingPrince.cost, hand: [simbaFightingPrince], deck: 4 },
+        { play: [targetCharacter] },
+      );
+      const player = testEngine.asPlayerOne();
+      expect(player.playCard(simbaFightingPrince)).toBeSuccessfulCommand();
+      for (const choiceIndex of [2, 9]) {
+        expect(
+          player.resolvePendingByCard(simbaFightingPrince, { resolveOptional: true, choiceIndex }),
+        ).not.toBeSuccessfulCommand();
+      }
+      expect(player.getBagCount()).toBe(1);
+      expect(
+        player.resolvePendingByCard(simbaFightingPrince, { resolveOptional: true }),
+      ).toBeSuccessfulCommand();
+      expect(player.resolveNextPending({ choiceIndex: 2 })).not.toBeSuccessfulCommand();
+      expect(player.resolveNextPending({ choiceIndex: 0 })).toBeSuccessfulCommand();
+      expect(testEngine.asServer().getZonesCardCount("player_one").hand).toBe(2);
+    });
+
     it("on play: choosing option 1 deals 2 damage to chosen character", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
         {

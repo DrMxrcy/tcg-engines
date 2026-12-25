@@ -2315,13 +2315,14 @@ const actionEffectResolvers: Record<SupportedActionEffectType, ActionEffectResol
       actorId !== chooserId ||
       typeof rawChoiceIndex !== "number" ||
       !Number.isInteger(rawChoiceIndex) ||
-      rawChoiceIndex < 0
+      rawChoiceIndex < 0 ||
+      rawChoiceIndex >= choiceOptions.length
     ) {
-      // When the chooser is not the current actor (e.g. OPPONENT must choose), clear any
-      // choiceIndex from the automation strategy so that buildResolutionSelectionContext
+      // When the chooser is not the current actor (e.g. OPPONENT must choose), or the mode
+      // does not exist, clear any choiceIndex so that buildResolutionSelectionContext
       // correctly builds the "choice-selection" context for the pending effect.
       const pendingResolutionInput =
-        actorId !== chooserId && typeof rawChoiceIndex === "number"
+        typeof rawChoiceIndex === "number"
           ? { ...resolutionInput, choiceIndex: undefined }
           : resolutionInput;
       const pendingEffect = createPendingActionEffect(ctx, {
@@ -2344,8 +2345,8 @@ const actionEffectResolvers: Record<SupportedActionEffectType, ActionEffectResol
       effect,
       resolutionInput,
     );
-    if (!legalOptionIndices.includes(Math.min(rawChoiceIndex, choiceOptions.length - 1))) {
-      const mode = choiceOptions[Math.min(rawChoiceIndex, choiceOptions.length - 1)];
+    if (!legalOptionIndices.includes(rawChoiceIndex)) {
+      const mode = choiceOptions[rawChoiceIndex];
       if (legalOptionIndices.length > 0 && !canModeDoNothing(mode)) {
         // A mode sent ahead can turn out to be illegal here: ask for a legal one instead.
         const pendingResolutionInput = { ...resolutionInput, choiceIndex: undefined };
@@ -2366,7 +2367,6 @@ const actionEffectResolvers: Record<SupportedActionEffectType, ActionEffectResol
       return RESOLVED_ACTION_EFFECT;
     }
 
-    const choiceIndex = Math.min(rawChoiceIndex, choiceOptions.length - 1);
     const baseNested = isChosenPlayerTarget(effect.chooser)
       ? promoteSelectedPlayersToTargetContext(ctx, resolutionInput)
       : resolutionInput;
@@ -2375,7 +2375,7 @@ const actionEffectResolvers: Record<SupportedActionEffectType, ActionEffectResol
     return resolveActionEffect(
       ctx,
       cardPlayed,
-      choiceOptions[choiceIndex],
+      choiceOptions[rawChoiceIndex],
       nestedResolutionInput,
       options,
     );
@@ -2444,11 +2444,11 @@ const actionEffectResolvers: Record<SupportedActionEffectType, ActionEffectResol
       );
     }
 
-    // A mode sent ahead can turn out to be illegal here: ask for a legal one instead.
+    // A mode sent ahead can turn out to be illegal here, or not to exist: ask for a legal one.
     const isSentModeIllegal =
       typeof rawChoiceIndex === "number" &&
       !legalOptionIndices.includes(rawChoiceIndex) &&
-      !canModeDoNothing(orOptions[rawChoiceIndex]);
+      (rawChoiceIndex >= orOptions.length || !canModeDoNothing(orOptions[rawChoiceIndex]));
     if (
       actorId !== chooserId ||
       typeof rawChoiceIndex !== "number" ||
@@ -2477,12 +2477,10 @@ const actionEffectResolvers: Record<SupportedActionEffectType, ActionEffectResol
       return suspendActionEffect(ctx, pendingEffect, resolutionInput);
     }
 
-    const requestedChoiceIndex = Math.min(rawChoiceIndex, orOptions.length - 1);
-    const choiceIndex = legalOptionIndices.includes(requestedChoiceIndex)
-      ? requestedChoiceIndex
-      : legalOptionIndices.length === 1
+    const choiceIndex =
+      legalOptionIndices.length === 1 && !legalOptionIndices.includes(rawChoiceIndex)
         ? legalOptionIndices[0]!
-        : requestedChoiceIndex;
+        : rawChoiceIndex;
     if (!legalOptionIndices.includes(choiceIndex)) {
       markLastEffectPerformed(resolutionInput.eventSnapshot, false);
       return RESOLVED_ACTION_EFFECT;

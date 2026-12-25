@@ -30,6 +30,7 @@ import { isValidActionResolutionAmount } from "./action-effects/resolution-amoun
 import { scopeResolutionToOpponent } from "./action-effects/for-each-opponent-effect";
 import {
   buildResolutionSelectionContext,
+  hasMode,
   isSelectableChoice,
 } from "./action-effects/selection-context";
 import { resolveRecordedVanishTargets } from "./action-effects/vanish";
@@ -983,13 +984,16 @@ function validatePendingEffectParams(
   }
 
   if (
-    pendingEffect.kind === "choice-selection" &&
-    pendingEffect.selectionContext?.kind === "choice-selection" &&
-    !isSelectableChoice(
-      pendingEffect.selectionContext.options,
-      normalizedParams.choiceIndex,
-      pendingEffect.effect,
-    )
+    (pendingEffect.kind === "choice-selection" &&
+      pendingEffect.selectionContext?.kind === "choice-selection" &&
+      !isSelectableChoice(
+        pendingEffect.selectionContext.options,
+        normalizedParams.choiceIndex,
+        pendingEffect.effect,
+      )) ||
+    // Sent along with the answer to an earlier question, such as a "you may".
+    (normalizedParams.choiceIndex !== undefined &&
+      !hasMode(pendingEffect.effect, normalizedParams.choiceIndex))
   ) {
     return {
       valid: false,
