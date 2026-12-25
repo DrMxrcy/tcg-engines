@@ -14,7 +14,16 @@ _Plus behind-the-scenes performance and reliability work._
 
 ## v0.8.6 — 2026-12-24
 
-_Plus behind-the-scenes performance and reliability work._
+A card accuracy and fairness update for Lorcana games:
+
+- Cards that reveal the top of your deck now show it to everyone, and Mulan - Reflecting and Fairy Godmother - Magical Benefactor ask before they reveal.
+- Ursula - Deceiver of All replays only the song she just sang.
+- Mickey Mouse & Minnie Mouse - Adventuring Duo go to your inkwell without counting as banished.
+- Shift keeps everything that was changed on your character this turn.
+- Facedown ink you haven't seen stays a secret, even when you choose one of those cards.
+- The computer opponent finds more ways to pay for its abilities and moves.
+
+Thanks for playing!
 
 ## v0.8.5 — 2026-12-24
 

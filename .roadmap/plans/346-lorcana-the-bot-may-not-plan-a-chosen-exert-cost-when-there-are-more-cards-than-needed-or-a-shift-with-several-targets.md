@@ -38,3 +38,4 @@ foundIn: 312
 ## ⚖️ Rulings
 
 - **Ruling (2026-12-24, agent):** Only the item, reveal and Duo Shift payments were missing. The exert cost of characters named in the title already worked, also with more characters than needed.
+- **Ruling (2026-12-24, agent):** Release review: with "reveal 2 cards with the same name" the bot could miss a pair in a hand of 7 and saw none in a hand of 9 or more. It now groups the hand by name first (commits 5d72a5dee, aa56d7ab5 and 564125575). Reveal costs without a shared name keep the limit of 8 cards, see #359.

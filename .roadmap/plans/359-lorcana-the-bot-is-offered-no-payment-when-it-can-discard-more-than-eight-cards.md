@@ -28,3 +28,7 @@ created: 2026-12-24
 - [ ] Step 1: Write a reproduction test
 - [ ] Step 2: Apply the fix
 - [ ] Step 3: Verify suite is green
+
+## ⚖️ Rulings
+
+- **Ruling (2026-12-24, agent):** The same limit applies to a reveal cost that does not ask for a shared name.

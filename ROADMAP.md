@@ -59,6 +59,7 @@
 - [ ] **#366 Shared: the native protocol schema files are out of date and their test fails** `bug` — 0% ([plan](.roadmap/plans/366-shared-the-native-protocol-schema-files-are-out-of-date-and-their-test-fails.md))
 - [ ] **#367 Shared: a deleted old replay comes back when the page is loaded again** `bug` — 0% ([plan](.roadmap/plans/367-shared-a-deleted-old-replay-comes-back-when-the-page-is-loaded-again.md))
 - [ ] **#368 Shared: the mobile board test for the scroll cue fails in simulator-ui** `bug` — 0% ([plan](.roadmap/plans/368-shared-the-mobile-board-test-for-the-scroll-cue-fails-in-simulator-ui.md))
+- [ ] **#369 Lorcana: a player can choose ink they never saw by its real card id** `bug` — 0% ([plan](.roadmap/plans/369-lorcana-a-player-can-choose-ink-they-never-saw-by-its-real-card-id.md))
 
 ### [ ] v0.9.0 — 0%
 - [ ] **#251 Bot: quest with Support first when it makes a strength-based removal lethal** `feature` — 0% ([plan](.roadmap/plans/251-bot-quest-with-support-first-when-it-makes-a-strength-based-removal-lethal.md))
