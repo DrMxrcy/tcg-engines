@@ -1,0 +1,39 @@
+.roadmap/plans/373-lorcana-a-client-that-knows-only-its-own-view-refuses-a-few-legal-moves.md
+  s_e4c6f0cd410830::t_6854cb3c70c1b2 14
+.roadmap/config.json
+  s_e4c6f0cd410830::t_f27cfe72ec34aa 3228-3232,3307-3308
+CHANGELOG.md
+  s_e4c6f0cd410830::t_f27cfe72ec34aa 17
+ROADMAP.md
+  s_e4c6f0cd410830::t_277c8a66294d85 52
+  s_e4c6f0cd410830::t_c354032febac5a 55
+.roadmap/plans/370-lorcana-the-engine-server-sends-the-full-game-state-to-every-connected-player.md
+  s_e4c6f0cd410830::t_4d3a7ad9f6e42c 20
+  s_e4c6f0cd410830::t_6b48c9261e667e 11
+  s_e4c6f0cd410830::t_277c8a66294d85 6,30-32
+  s_e4c6f0cd410830::t_4d470f5da9f8fe 5,37
+  s_e4c6f0cd410830::t_7e2f32de541868 24
+  s_e4c6f0cd410830::t_daf057245401c8 26
+.roadmap/notes/2026-12-25-app-pin-handoff-full-0.8.1-to-0.8.8-2c87370d2.md
+  s_e4c6f0cd410830::t_0bd20d7dae995f 1-231
+.roadmap/notes/2026-12-24-app-pin-handoff-23c33339d.md
+  s_e4c6f0cd410830::t_70384230b16672 3-4
+CHANGELOG.internal.md
+  s_e4c6f0cd410830::t_03112a6cb65461 18
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a235295e6c8399d517070d3c20041ca47b0a3f1a",
+  "prompts": {},
+  "sessions": {
+    "s_e4c6f0cd410830": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "38c89785-ec19-4d28-bb06-241dd59a7b1c",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
