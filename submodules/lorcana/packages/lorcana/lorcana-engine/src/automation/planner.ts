@@ -61,6 +61,7 @@ import {
   buildAutomatedActionTargetLookups,
 } from "./deck-profile";
 import { deckAwareLoreRaceAutomatedActionStrategy } from "./deck-aware-strategy";
+import { definitionHasSelfStaticCanQuestTurnPlayed } from "./quest-while-drying";
 import { getImmediatePlanningEffect, inspectImmediateResolutionShape } from "./resolution-shape";
 import {
   type AutomatedActionTargetPriorityContext,
@@ -3119,32 +3120,6 @@ function hasGrantedCanQuestTurnPlayed(
   return getEffectsForCard(registry, cardId, "restriction").some(
     (e) => e.payload.restriction === "can-quest-turn-played",
   );
-}
-
-function definitionHasSelfStaticCanQuestTurnPlayed(
-  definition: LorcanaCardDefinition | undefined,
-): boolean {
-  if (!definition) {
-    return false;
-  }
-  for (const ability of definition.abilities ?? []) {
-    if (ability.type !== "static") {
-      continue;
-    }
-    const effect = ability.effect as {
-      type?: string;
-      restriction?: string;
-      target?: string;
-    };
-    if (
-      effect?.type === "restriction" &&
-      effect.restriction === "can-quest-turn-played" &&
-      (effect.target === undefined || effect.target === "SELF")
-    ) {
-      return true;
-    }
-  }
-  return false;
 }
 
 function definitionHasSelfStaticChallengeReadyGrant(

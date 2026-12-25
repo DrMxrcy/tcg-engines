@@ -1,5 +1,7 @@
+import type { CardInstanceId } from "#core";
 import { DEFAULT_LORE_TO_WIN } from "../../runtime-moves/state/game-state-check";
 import type { LorcanaProjectedCard } from "../../types";
+import { definitionHasSelfStaticCanQuestTurnPlayed } from "../quest-while-drying";
 import type { AutomatedActionCandidateHeuristic, AutomatedActionPlanningContext } from "../types";
 import type { DetailedCandidateSummary, LoreRaceHeuristicPreferences } from "./internal-types";
 
@@ -80,13 +82,21 @@ export function getPlayerLoreGoal(
   return context.board.players[playerId]?.loreToWin ?? DEFAULT_LORE_TO_WIN;
 }
 
+/** "Can quest the turn they're played", by keyword or on the card itself. */
+function mayQuestWhileDrying(context: AutomatedActionPlanningContext, cardId: string): boolean {
+  return (
+    getProjectedCard(context, cardId)?.keywords?.includes("QuestWhileDrying") === true ||
+    definitionHasSelfStaticCanQuestTurnPlayed(context.getCardDefinition(cardId as CardInstanceId))
+  );
+}
+
 /** Lore a card in play gives if it quests now. Only characters quest (CR 4.5.1), never with Reckless. */
 function getQuestLore(context: AutomatedActionPlanningContext, cardId: string): number {
   const card = getProjectedCard(context, cardId);
   const canQuest =
     card?.cardType === "character" &&
     card.exerted !== true &&
-    card.drying !== true &&
+    (card.drying !== true || mayQuestWhileDrying(context, cardId)) &&
     card.hasReckless !== true &&
     card.hasQuestRestriction !== true;
 
