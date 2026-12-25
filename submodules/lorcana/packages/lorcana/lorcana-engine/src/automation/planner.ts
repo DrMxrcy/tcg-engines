@@ -1356,9 +1356,9 @@ function buildTargetVariants(args: {
     selectionContext?.kind === "discard-choice"
   ) {
     const rawPool = [
-      // A client doesn't know a facedown card, so it can't choose it.
+      // A client can't choose a card it doesn't know, except ink, which it names by its slot.
       ...selectionContext.cardCandidateIds
-        .filter((cardId) => !cardId.startsWith("hidden:"))
+        .filter((cardId) => !cardId.startsWith("hidden:") || cardId.startsWith("hidden:inkwell:"))
         .map((cardId) => String(cardId) as AutomatedActionTargetId),
       ...selectionContext.playerCandidateIds.map(
         (playerId) => String(playerId) as AutomatedActionTargetId,
@@ -1445,10 +1445,15 @@ function buildTargetVariants(args: {
   }
 
   // Whoever holds a card chooses it, unless a prompt offers it to this player.
-  const choosableCards = analysis.cardCandidates.filter((cardId) => {
-    const card = getProjectedCard(adapter.board, cardId);
-    return !(card?.zone === "hand" && card.ownerId !== analysisPlayerId);
-  });
+  // The state is asked: the board has no entry for a card this player can't see.
+  const { zones } = readContext.framework;
+  const choosableCards = analysis.cardCandidates.filter(
+    (cardId) =>
+      !(
+        String(zones.getCardZone(cardId)).startsWith("hand") &&
+        zones.getCardOwner(cardId) !== analysisPlayerId
+      ),
+  );
   if (analysis.cardCandidates.length > 0 && choosableCards.length === 0) {
     return uncapped([[]]);
   }

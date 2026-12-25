@@ -885,11 +885,6 @@ function normalizeActionTargets(targets: unknown): CardInstanceId[] {
   return [];
 }
 
-/**
- * Split a move-level `targets` value into the slotted form (if present) and the
- * flat form expected by the validator/resolver pipeline. Slot-aware resolvers
- * read `slottedTargets` directly; everything else continues using the flat list.
- */
 /** The targets of an action. Whoever declines all of it chooses none, so those are dropped. */
 function getActionTargets<T>(
   cardDef: LorcanaCard,
@@ -903,6 +898,11 @@ function getActionTargets<T>(
   return declinesAll ? undefined : params.targets;
 }
 
+/**
+ * Split a move-level `targets` value into the slotted form (if present) and the
+ * flat form expected by the validator/resolver pipeline. Slot-aware resolvers
+ * read `slottedTargets` directly; everything else continues using the flat list.
+ */
 function splitActionTargetInput(targets: unknown): {
   slottedTargets: SlottedTargetInput | undefined;
   flatTargets: unknown;

@@ -3,7 +3,7 @@ import { describe, expect, it } from "bun:test";
 import type { ServerMessage, Transport } from "#core";
 import { lorcanaRuntimeConfig } from "../runtime-game";
 import { LorcanaClient, LorcanaMultiplayerTestEngine, PLAYER_ONE, PLAYER_TWO } from "./index";
-import { createMockCharacter } from "./index";
+import { createMockAction, createMockCharacter } from "./index";
 
 const card = createMockCharacter({ id: "own-client-card", name: "Card", cost: 1, lore: 2 });
 const one = { role: "player", playerID: PLAYER_ONE } as const;
@@ -118,6 +118,41 @@ describe("a client on its own view", () => {
     const pass = setup().client;
     expect(pass.passTurn()).toBeSuccessfulCommand();
     expect(pass.getBoard().turnPlayer).toBe(PLAYER_ONE as never);
+  });
+
+  it("gives the bot the slot of its own unseen ink as an answer", () => {
+    const inkThenReturn = createMockAction({
+      id: "own-client-ink",
+      name: "Ink",
+      cost: 0,
+      abilities: [
+        {
+          type: "action",
+          effect: {
+            type: "sequence",
+            steps: [
+              { type: "put-into-inkwell", source: "top-of-deck", facedown: true },
+              {
+                type: "return-to-hand",
+                target: { selector: "chosen", count: 1, owner: "you", zones: ["inkwell"] },
+              },
+            ],
+          },
+        },
+      ] as never,
+    });
+    const engine = LorcanaMultiplayerTestEngine.createWithFixture(
+      { hand: [inkThenReturn], deck: 4 },
+      { deck: 4 },
+      { filterConnections: true },
+    );
+    const client = engine.asPlayerOne();
+    expect(client.playCard(inkThenReturn)).toBeSuccessfulCommand();
+    expect(engine.asServer().getState().G.pendingEffects).toHaveLength(1);
+    const [offer] = client.enumerateAutomatedActions().candidates;
+    expect(offer).toMatchObject({ targets: [`hidden:inkwell:${PLAYER_ONE}:0`] });
+    expect(client.takeAutomatedAction().finalResult.success).toBe(true);
+    expect(engine.getCardInstanceIdsInZone("hand", PLAYER_ONE)).toHaveLength(1);
   });
 
   it("does not keep a move from the others when it fails on it", () => {
