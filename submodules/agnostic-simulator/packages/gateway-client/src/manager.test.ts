@@ -226,6 +226,30 @@ describe("gateway-client manager", () => {
     expect(received).toEqual([{ ticket: "ticket_1", token: "jwt_1" }, { token: "jwt_1" }]);
   });
 
+  it("does not send a used ticket again after setCredentials clears it", () => {
+    const mgr = createGatewayConnectionManager({ gatewayOrigin: "wss://gateway.tcg.online" });
+    mgr.acquire("lorcana", {
+      credentials: { get: () => ({ ticket: "once" }), refresh: async () => ({}) },
+    });
+    const sent: unknown[] = [];
+    authOpts().auth((data) => sent.push(data));
+    mgr.setCredentials("lorcana", { ticket: null });
+    authOpts().auth((data) => sent.push(data));
+    expect(sent).toEqual([{ ticket: "once" }, {}]);
+  });
+
+  it("stops state updates to a released handle while another handle stays", () => {
+    const mgr = createGatewayConnectionManager({ gatewayOrigin: "wss://gateway.tcg.online" });
+    mgr.acquire("lorcana");
+    const handle = mgr.acquire("lorcana");
+    const seen = vi.fn();
+    handle.subscribeState(seen);
+    handle.release();
+    seen.mockClear();
+    fakes[0].__emit("connect");
+    expect(seen).not.toHaveBeenCalled();
+  });
+
   it("clears token/requireAuth when setCredentials passes null (sign-out)", () => {
     const mgr = createGatewayConnectionManager({
       gatewayOrigin: "wss://gateway.tcg.online",
@@ -678,6 +702,91 @@ describe("gateway-client manager", () => {
         expect(refresh).toHaveBeenCalledTimes(3);
       } finally {
         mgr.destroy();
+        vi.useRealTimers();
+      }
+    });
+
+    it("tries again when an auth error follows a failed scheduled renewal", async () => {
+      vi.useFakeTimers();
+      const mgr = createGatewayConnectionManager({ gatewayOrigin: "http://localhost:3003" });
+      try {
+        let failing = true;
+        const refresh = vi.fn(async () => {
+          if (failing) throw new Error("temporarily unavailable");
+          return { token: "fresh", expiresAt: Date.now() + VIEWER_SCOPE_TTL_MS };
+        });
+        const scope = { token: "scope", expiresAt: Date.now() + VIEWER_SCOPE_TTL_MS };
+        mgr.acquire("gundam", { credentials: { get: () => scope, refresh } });
+        authOpts().auth(() => {});
+        fakes[0].__emit("connect");
+        fakes[0].__emit("welcome", { authenticated: true });
+        await vi.advanceTimersByTimeAsync(45 * 60_000);
+        expect(refresh).toHaveBeenCalledTimes(1);
+
+        failing = false;
+        fakes[0].__emit("gateway_error", { code: "viewer_scope_expired" });
+        await vi.advanceTimersByTimeAsync(0);
+        expect(refresh).toHaveBeenCalledTimes(2);
+
+        // A rejected login after that attempt does not start another one.
+        fakes[0].__emit("gateway_error", { code: "viewer_scope_expired" });
+        await vi.advanceTimersByTimeAsync(0);
+        expect(refresh).toHaveBeenCalledTimes(2);
+      } finally {
+        mgr.destroy();
+        vi.useRealTimers();
+      }
+    });
+
+    it("schedules a renewal when the first or an earlier expiry is pushed", async () => {
+      vi.useFakeTimers();
+      const mgr = createGatewayConnectionManager({ gatewayOrigin: "http://localhost:3003" });
+      try {
+        const refresh = vi.fn(async (): Promise<GatewayCredentials> => ({}));
+        mgr.acquire("gundam", { credentials: { get: () => ({}), refresh } });
+        fakes[0].__emit("connect");
+        fakes[0].__emit("welcome", { authenticated: true });
+        mgr.setCredentials("gundam", { expiresAt: Date.now() + 60 * 60_000 });
+        mgr.setCredentials("gundam", { expiresAt: Date.now() + 30 * 60_000 });
+        // The open socket keeps its scope, so a later expiry must not delay the renewal.
+        mgr.setCredentials("gundam", { expiresAt: Date.now() + 90 * 60_000 });
+        await vi.advanceTimersByTimeAsync(15 * 60_000 - 1);
+        expect(refresh).not.toHaveBeenCalled();
+        await vi.advanceTimersByTimeAsync(1);
+        expect(refresh).toHaveBeenCalledTimes(1);
+      } finally {
+        mgr.destroy();
+        vi.useRealTimers();
+      }
+    });
+
+    it("does not reconnect on every tab switch while the device clock runs fast", async () => {
+      vi.useFakeTimers();
+      const page = Object.assign(new EventTarget(), { visibilityState: "visible" });
+      vi.stubGlobal("document", page);
+      const mgr = createGatewayConnectionManager({ gatewayOrigin: "http://localhost:3003" });
+      try {
+        // Fresh access that looks as if only 10 minutes were left.
+        const issue = () => ({ token: "scope", expiresAt: Date.now() + 10 * 60_000 });
+        let current = issue();
+        const refresh = vi.fn(async () => (current = issue()));
+        mgr.acquire("gundam", { credentials: { get: () => current, refresh } });
+        const welcome = () => {
+          fakes[0].__emit("connect");
+          fakes[0].__emit("welcome", { authenticated: true });
+        };
+        welcome();
+        await vi.advanceTimersByTimeAsync(0);
+        welcome();
+        expect(refresh).toHaveBeenCalledTimes(1);
+        for (let index = 0; index < 5; index++) {
+          page.dispatchEvent(new Event("visibilitychange"));
+          await vi.advanceTimersByTimeAsync(1_000);
+        }
+        expect(refresh).toHaveBeenCalledTimes(1);
+      } finally {
+        mgr.destroy();
+        vi.unstubAllGlobals();
         vi.useRealTimers();
       }
     });
