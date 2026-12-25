@@ -37,3 +37,4 @@ created: 2026-12-25
 ## ⚖️ Rulings
 
 - **Ruling (2026-12-25, agent):** Targets sent with a card that is not an action stay ignored. Refusing them breaks 23 tests of 10 cards, and refusing only unknown ids would tell where a card is.
+- **Ruling (2026-12-25, owner):** The owner approves the rulings above (2026-12-25). They are choices of the engine, not card rules, so there is no official answer to compare them with.

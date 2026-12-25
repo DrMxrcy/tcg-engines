@@ -38,3 +38,4 @@ created: 2026-12-25
 
 - **Ruling (2026-12-25, agent):** A card on a deck may still be named by its id, because a look at the top cards can be answered while the card is played. A choice from an opponent's hand can't be answered before the hand is shown.
 - **Ruling (2026-12-25, agent):** Release review of v0.8.9: a card in another player's hand is refused unless a prompt of this player offers it, also when the hand is already revealed. The Bare Necessities is therefore answered in two steps. The player of a card can't name what an opponent discards, whoever sends the move.
+- **Ruling (2026-12-25, owner):** The owner approves the rulings above (2026-12-25). They are choices of the engine, not card rules, so there is no official answer to compare them with.

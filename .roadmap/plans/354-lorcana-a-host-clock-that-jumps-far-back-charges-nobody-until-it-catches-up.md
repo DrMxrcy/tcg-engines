@@ -38,3 +38,4 @@ foundIn: 315
 ## ⚖️ Rulings
 
 - **Ruling (2026-12-24, agent):** The clock goes on from the time the host clock was set back to, and the same step forward later is not charged. The engine cannot tell a corrected clock from a long wait, so if the clock is never corrected, one later interval at least as long as the step is charged that much less, once. Charging a player a correction of an hour would lose them the game, so the small gift is the safer error.
+- **Ruling (2026-12-25, owner):** The owner approves the rulings above (2026-12-25). They are choices of the engine, not card rules, so there is no official answer to compare them with.

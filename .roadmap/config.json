@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "1.0.0",
-  "nextId": 387,
+  "nextId": 390,
   "items": [
     {
       "id": 1,
@@ -3358,6 +3358,30 @@
       "type": "bug",
       "version": "0.8.11",
       "file": "plans/386-lorcana-the-bot-takes-seconds-to-list-its-moves-on-a-very-crowded-board.md"
+    },
+    {
+      "id": 387,
+      "slug": "lorcana-hades-ruthless-tyrant-still-draws-when-the-damage-is-prevented-or-replaced",
+      "title": "Lorcana: Hades - Ruthless Tyrant still draws when the damage is prevented or replaced",
+      "type": "bug",
+      "version": "0.8.11",
+      "file": "plans/387-lorcana-hades-ruthless-tyrant-still-draws-when-the-damage-is-prevented-or-replaced.md"
+    },
+    {
+      "id": 388,
+      "slug": "lorcana-a-hit-that-resist-lowers-to-0-uses-up-a-damage-shield-lilo-bundled-up",
+      "title": "Lorcana: a hit that Resist lowers to 0 uses up a damage shield (Lilo - Bundled Up)",
+      "type": "bug",
+      "version": "0.8.11",
+      "file": "plans/388-lorcana-a-hit-that-resist-lowers-to-0-uses-up-a-damage-shield-lilo-bundled-up.md"
+    },
+    {
+      "id": 389,
+      "slug": "lorcana-damage-that-resist-lowers-to-0-does-not-count-as-dealt-for-merida-formidable-archer",
+      "title": "Lorcana: damage that Resist lowers to 0 does not count as dealt for Merida - Formidable Archer",
+      "type": "bug",
+      "version": "0.8.11",
+      "file": "plans/389-lorcana-damage-that-resist-lowers-to-0-does-not-count-as-dealt-for-merida-formidable-archer.md"
     }
   ],
   "settings": {

@@ -37,3 +37,4 @@ created: 2026-12-24
 ## ⚖️ Rulings
 
 - **Ruling (2026-12-24, agent):** The adapter's dispatch is documented as a player's move, so it is not trusted; LorcanaServer.dispatch stays trusted, since the app calls it with ids the server listed. This also refuses manual moves through the adapter. Accepted: the engine's own MOVE_EXECUTED event keeps the masked text; the adapter does not expose it.
+- **Ruling (2026-12-25, owner):** The owner approves the rulings above (2026-12-25). They are choices of the engine, not card rules, so there is no official answer to compare them with.

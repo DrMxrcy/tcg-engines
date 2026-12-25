@@ -38,3 +38,4 @@ foundIn: 279
 ## ⚖️ Rulings
 
 - **Ruling (2026-12-24, agent):** No change: the location may be banished with no card under it. "All" can be none, as a hand of 0 cards can be discarded (CR glossary, discard). No ruling on the card itself was found; the owner can overrule this.
+- **Ruling (2026-12-25, owner):** The owner leans to no change: the location may be banished with no card under it. No answer for the card was found in the Winterspell release notes, the rules, on the web or in the searches made on the official Discord server (2026-12-25; the search there was not finished).

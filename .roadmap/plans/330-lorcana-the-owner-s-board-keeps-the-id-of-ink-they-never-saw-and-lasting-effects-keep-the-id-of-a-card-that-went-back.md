@@ -39,3 +39,4 @@ bugsFound: 349, 352
 ## ⚖️ Rulings
 
 - **Ruling (2026-12-24, agent):** A card that went facedown into an inkwell unseen is not named to its owner either, until the game ends. Ink a player put down from hand stays known to them. This narrows the ruling of plan 285.
+- **Ruling (2026-12-25, owner):** The owner approves the rulings above (2026-12-25). They are choices of the engine, not card rules, so there is no official answer to compare them with.

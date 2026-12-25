@@ -38,3 +38,4 @@ foundIn: 299
 ## ⚖️ Rulings
 
 - **Ruling (2026-12-24, agent):** An effect on both characters under a Duo Shift stays twice, once from each character (CR 8.10.5 keeps the effects that apply to the character shifted onto). The rules have no example for this case.
+- **Ruling (2026-12-25, owner):** Confirmed: effects on both characters are kept and add up. The official Discord server says the same for Challenger +2 and +3 under a Duo Shift (2026-09-16, citing CR 8.10.5). How two effects without a number and with different end times combine is still open there.

@@ -38,3 +38,4 @@ created: 2026-12-24
 
 - **Ruling (2026-12-25, agent):** Cards for a later step of a mode are asked for in a second step. Wrong Lever! (the character behind "if you do") and the second mode of This Is Business took them together with the mode before; that is now refused, because the engine can't know yet whether the question comes. Answering prompt by prompt, as the app does, is unchanged.
 - **Ruling (2026-12-25, agent):** The same goes for a mode that is itself a "you may" (Woody - Helping a Friend and Buzz Lightyear - Providing Cover, playing a card for free): choose the mode first, the engine then asks for the card. A choice behind another step of a sequence is not checked against its mode; no card has a harmful one.
+- **Ruling (2026-12-25, owner):** The owner approves the rulings above (2026-12-25). They are choices of the engine, not card rules, so there is no official answer to compare them with.
