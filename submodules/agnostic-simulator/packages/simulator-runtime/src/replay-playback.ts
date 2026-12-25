@@ -1,6 +1,9 @@
 import { replayStepPosition } from "@tcg/game-page-contract";
 import { ReplayPlaybackV1Schema, type ReplayPlaybackV1 } from "@tcg/game-page-contract";
-import { materializeReplayStateAtCursor } from "@tcg/game-page-contract/replay-materializer";
+import {
+  clampReplayCursor,
+  materializeReplayStateAtCursor,
+} from "@tcg/game-page-contract/replay-materializer";
 import { withParticipantReplayChat } from "./replay-chat-fetch";
 
 export { applyReplayPatch } from "@tcg/game-page-contract/replay-materializer";
@@ -75,7 +78,7 @@ export class ReplayPlaybackController {
   }
 
   seek(cursor: number): void {
-    const target = Math.max(0, Math.min(Math.trunc(cursor), this.playback.replay.steps.length));
+    const target = clampReplayCursor(cursor, this.playback.replay.steps.length);
     const state = materializeReplayStateAtCursor(
       this.playback.replay,
       target,

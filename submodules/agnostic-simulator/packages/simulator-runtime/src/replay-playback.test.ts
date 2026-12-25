@@ -55,6 +55,15 @@ describe("ReplayPlaybackController", () => {
     expect(controller.snapshot.state).toEqual({ count: 0, cards: ["a"] });
   });
 
+  it.each([Number.NaN, Number.NEGATIVE_INFINITY, -3])("seeks to the start for %s", (cursor) => {
+    const controller = new ReplayPlaybackController(playback);
+    controller.seek(2);
+    controller.seek(cursor);
+    expect(controller.snapshot).toMatchObject({ cursor: 0, state: { count: 0 } });
+    controller.next();
+    expect(controller.snapshot).toMatchObject({ cursor: 1, state: { count: 1 } });
+  });
+
   it("does not mutate the input while applying patches", () => {
     const source = { nested: { value: 1 } };
     expect(applyReplayPatch(source, [{ op: "replace", path: "/nested/value", value: 2 }])).toEqual({
