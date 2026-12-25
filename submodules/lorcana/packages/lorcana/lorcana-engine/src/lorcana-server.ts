@@ -264,6 +264,10 @@ export class LorcanaServer extends LorcanaEngineBase {
     this.engine.resetPlayerTimeAfterSkip(...args);
   }
 
+  followHostClock(now: number): void {
+    this.engine.followHostClock(now);
+  }
+
   canUndoToTurnStart(playerId: string): boolean {
     return this.engine.canUndoToTurnStart(playerId);
   }

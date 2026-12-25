@@ -313,6 +313,7 @@ export * from "./targeting";
 
 export {
   checkTimeout,
+  followHostClock,
   settleClocks,
   getActivePlayerDecisionMs,
   resetPlayerTimeAfterSkip,

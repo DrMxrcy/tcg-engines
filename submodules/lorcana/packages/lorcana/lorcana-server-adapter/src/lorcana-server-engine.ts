@@ -3,6 +3,7 @@ import {
   createEngineLogRecord,
   checkTimeout,
   DEFAULT_AUTOMATED_ACTION_STRATEGY_ID,
+  followHostClock,
   getSafeAutomatedActionStrategyOption,
   LorcanaServer,
   settleClocks,
@@ -161,7 +162,10 @@ export class LorcanaServerEngine implements ServerGameEngine {
   }
 
   evaluateOpponentTimeout(input: EvaluateOpponentTimeoutInput): OpponentTimeoutEvaluation {
-    const state = this.engine.getState() as MatchState;
+    const storedState = this.engine.getState() as MatchState;
+    const state = followHostClock(storedState, input.nowMs);
+    // Keep the new start, or a player who never acts could not run out of time.
+    if (state !== storedState) this.engine.followHostClock(input.nowMs);
     if (state.ctx.time.mode !== "chess" && state.ctx.time.mode !== "dynamic") {
       return {
         skip: { allowed: false, reason: "no_time_control" },

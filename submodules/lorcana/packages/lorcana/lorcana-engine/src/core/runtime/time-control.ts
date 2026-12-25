@@ -38,6 +38,34 @@ export const DEFAULT_DYNAMIC_CLOCK_CONFIG: DynamicClockConfig = {
 // =============================================================================
 
 /**
+ * Keep a running clock going when the host clock is set back, and take the same step
+ * forward when the host clock is corrected, so that neither charges anybody. A step back
+ * is undone at the first settlement that covers at least as much time.
+ */
+export function followHostClock(state: MatchState, now: number): MatchState {
+  const { time } = state.ctx;
+  if (time.mode === "none" || !time.running || !time.startedAtMs) return state;
+
+  const elapsedMs = now - time.startedAtMs;
+  const setBackMs = time.hostSetBackMs ?? 0;
+  if (elapsedMs >= 0 && (setBackMs === 0 || elapsedMs < setBackMs)) return state;
+
+  const stepMs = elapsedMs < 0 ? elapsedMs : setBackMs;
+  return createRuntimeState(state, (draft) => {
+    const draftTime = draft.ctx.time as
+      | ChessClockContext
+      | PriorityClockContext
+      | DynamicClockContext;
+    draftTime.startedAtMs! += stepMs;
+    if (draftTime.mode === "priority" && draftTime.activeWindow) {
+      draftTime.activeWindow.deadlineMs += stepMs;
+    }
+    if (elapsedMs < 0) draftTime.hostSetBackMs = setBackMs - stepMs;
+    else delete draftTime.hostSetBackMs;
+  });
+}
+
+/**
  * Settle elapsed time on the current active player
  *
  * This is the core of passive time management - clocks are only updated
@@ -45,7 +73,8 @@ export const DEFAULT_DYNAMIC_CLOCK_CONFIG: DynamicClockConfig = {
  *
  * Uses Mutative's create() for immutability - safe to call from anywhere.
  */
-export function settleClocks(state: MatchState, now: number): MatchState {
+export function settleClocks(stateBefore: MatchState, now: number): MatchState {
+  const state = followHostClock(stateBefore, now);
   const time = state.ctx.time;
 
   if (time.mode === "none") return state;
@@ -54,8 +83,6 @@ export function settleClocks(state: MatchState, now: number): MatchState {
   if (!time.startedAtMs) return state;
 
   const elapsedMs = now - time.startedAtMs;
-  // A host clock that went back must not give time: there is nothing to charge yet.
-  if (elapsedMs < 0) return state;
 
   return createRuntimeState(state, (draft) => {
     if (time.mode === "chess") {
@@ -599,12 +626,13 @@ export function getActivePlayerDecisionMs(
  * causing the player to hit the forfeit threshold one timeout too early.
  */
 export function resetPlayerTimeAfterSkip(
-  state: MatchState,
+  stateBefore: MatchState,
   playerId: string,
   overrideResetMs?: number,
   options: { incrementTimeoutCount?: boolean; now?: number } = {},
 ): MatchState {
   const { incrementTimeoutCount = true, now = Date.now() } = options;
+  const state = followHostClock(stateBefore, now);
   const time = state.ctx.time;
   if (time.mode !== "chess" && time.mode !== "dynamic") return state;
 

@@ -43,7 +43,7 @@ import type {
   EngineMoveExecutionResult,
   EngineMoveHistoryEntry,
 } from "./contracts";
-import { resetPlayerTimeAfterSkip } from "../runtime/time-control";
+import { followHostClock, resetPlayerTimeAfterSkip } from "../runtime/time-control";
 import { getLogger } from "@logtape/logtape";
 import { resolveTurnOwnerId } from "../runtime/turn-owner";
 
@@ -385,6 +385,11 @@ export class ServerEngine implements GameEngine {
     this.turnStartCheckpoint = null;
     // The next player's turn may already have started: they can still go back to here.
     this.turnStartStateID = isTurnStart ? this.runtime.getCurrentStateID() : null;
+  }
+
+  /** Keeps the clock going when the host clock was set back; charges nobody. */
+  followHostClock(now: number): void {
+    this.runtime.updateClocks((state) => followHostClock(state, now));
   }
 
   canUndo(playerId: string): boolean {

@@ -92,6 +92,23 @@ describe("LorcanaServerEngine timeout recovery", () => {
     });
   });
 
+  // Plan 354
+  it("a player who never acts still runs out of time after the host clock went back", async () => {
+    const engine = await createTimedGame();
+    const time = () => (engine.engine.getState() as MatchState).ctx.time as ChessClockContext;
+    const staller = time().activePlayerID!;
+    const start = time().startedAtMs!;
+    const evaluate = (nowMs: number) =>
+      engine.evaluateOpponentTimeout({
+        requesterPlayerId: staller === "p1" ? "p2" : "p1",
+        opponentPlayerId: staller,
+        nowMs,
+      }).drop.allowed;
+    expect(evaluate(start - 3_600_000)).toBe(false);
+    expect(evaluate(start - 3_600_000 + 590_000)).toBe(false);
+    expect(evaluate(start - 3_600_000 + 700_000)).toBe(true);
+  });
+
   // Plan 314: the reset changes the clock and nothing else.
   for (const [previousTimeoutCount, timeoutCount] of [
     [0, 1],
