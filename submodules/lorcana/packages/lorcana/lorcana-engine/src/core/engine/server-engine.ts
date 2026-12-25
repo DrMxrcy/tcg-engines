@@ -98,7 +98,7 @@ export interface ServerEngineConfig {
   /**
    * Send each connection only what that player or spectator may see. Set it when a connection
    * leaves this process: without it every connection gets the full state, hidden cards included,
-   * and the client hides them. LorcanaClient does not work with it yet (plan 373): it needs the
+   * and only the client's board hides them. LorcanaClient does not work with it yet (plan 373): it needs the
    * hidden cards to check moves and to build its board.
    */
   filterConnections?: boolean;
@@ -325,7 +325,7 @@ export class ServerEngine implements GameEngine {
         matchID: fullState.ctx.matchID,
         processedCommand: command,
         animations,
-        state: this.getStateFor(playerId),
+        state: this.getStateFor(playerId, fullState),
       };
       if (this.debug) {
         logger.debug(
@@ -352,7 +352,7 @@ export class ServerEngine implements GameEngine {
       type: "SYNC_FULL",
       stateID: fullState.ctx._stateID,
       canUndo: this.canUndoForRecipient(playerId),
-      state: this.getStateFor(playerId),
+      state: this.getStateFor(playerId, fullState),
       protocolVersion: PROTOCOL_VERSION,
       matchID: fullState.ctx.matchID,
       matchData: {
@@ -373,10 +373,10 @@ export class ServerEngine implements GameEngine {
   }
 
   /** The state this connection gets: whoever receives it can read all of it. */
-  private getStateFor(playerId: string): MatchState {
+  private getStateFor(playerId: string, fullState: MatchState): MatchState {
     return this.filterConnections
       ? (this.runtime.getFilteredView(this.getViewerRole(playerId)) as MatchState)
-      : this.runtime.getState();
+      : fullState;
   }
 
   private canUndoForRecipient(playerId: string): boolean {
