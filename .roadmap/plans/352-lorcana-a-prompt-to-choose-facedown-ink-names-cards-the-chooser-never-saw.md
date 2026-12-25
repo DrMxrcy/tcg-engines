@@ -38,3 +38,4 @@ foundIn: 330
 ## ⚖️ Rulings
 
 - **Ruling (2026-12-24, agent):** A chooser gets the slot of ink they never saw, and the ids of ink they did see or have looked at. A client can not show the result of such an answer before the server replies.
+- **Ruling (2026-12-24, agent):** Release review: an answer with a slot could reveal the card in it, an opponent's too, through the text of the refusal. A slot now counts only for the prompt being answered, and every wrong answer that holds an offered slot gets the same refusal (commits 7127cd5e8, a771ef764 and 95b165dbc). Naming unseen ink by its real id is still accepted, as before this version, and is filed as #369.

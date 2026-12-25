@@ -80,4 +80,4 @@ Refuted, or no effect found:
 ## Order
 - v0.8.5 is in build order: legal play and hidden information first, then card rules, the bot, the clock and bad input. The items for findings 4, 5, 6, 7, 10, 17 and 22 (undo) should be in the next app pin.
 - The "choose-one mode that does not exist" item comes after plan 267.
-- v0.8.6 is shared code the app does not import (replay files, gateway) plus the deck text limits, so it does not hold a pin.
+- v0.8.6 was planned as shared code the app does not import, plus the deck text limits. It also got the Lorcana fixes 341 to 357, so the app needs it.

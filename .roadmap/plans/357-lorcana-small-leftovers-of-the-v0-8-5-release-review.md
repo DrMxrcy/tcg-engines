@@ -42,3 +42,4 @@ created: 2026-12-24
 ## ⚖️ Rulings
 
 - **Ruling (2026-12-24, agent):** A banish that is replaced ("put them into your inkwell instead") is not a banish: nothing that follows a banish happens, and the card being put into the inkwell triggers and is logged in its place (CR 6.5.4). A card that returns to hand "when banished" was banished. An empty-list check for prompts that are not optional (left over from plan 297) is dropped: no case was found that fails without it.
+- **Ruling (2026-12-24, agent):** Release review: when a card goes from play into an inkwell with cards under it, each card counts, triggers and is logged separately (CR 7.5.2, 8.10.7). The cards that go together do not trigger each other, and a card that was facedown under another stays unnamed (commits b135f084d and 93bf3d767). This also holds for effects that put a character into an inkwell.

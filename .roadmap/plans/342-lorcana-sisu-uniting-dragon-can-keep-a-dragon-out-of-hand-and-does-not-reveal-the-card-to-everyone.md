@@ -34,3 +34,7 @@ foundIn: 301
   > evidence: commit 50a9ff965: 15 cards show the card to everyone, and the minimum is never more than the cards that match (2026-12-24)
 - [x] Step 3: Verify suite is green
   > evidence: suites on fivem at ink/app 224855f6f: engine 2066 pass, cards 12302, server adapter 60, interaction 61, types 78, 0 fail; simulator 1623 pass, 0 fail; type checks clean on every commit (2026-12-24)
+
+## ⚖️ Rulings
+
+- **Ruling (2026-12-24, agent):** Release review: Fairy Godmother - Magical Benefactor showed the top card without asking, although its player "may" reveal it. The player is now asked first (commit 74679f02e, with a test that fails on the old code).

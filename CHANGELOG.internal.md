@@ -26,6 +26,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 - (pending) Shared: the native protocol schema files are out of date and their test fails
 - (pending) Shared: a deleted old replay comes back when the page is loaded again
 - (pending) Shared: the mobile board test for the scroll cue fails in simulator-ui
+- (pending) Lorcana: a player can choose ink they never saw by its real card id
 
 ## v0.8.6 — 2026-12-24
 
