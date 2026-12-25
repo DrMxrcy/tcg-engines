@@ -2876,6 +2876,8 @@ function buildAbilityCostSelectionGroups(args: {
   // Only cards that share a name can pay together for "reveal 2 cards with the same name".
   const pushSameNameRevealGroup = (): boolean => {
     const combinations = new Map<string, CardInstanceId[]>();
+    const cap = searchCaps.targetCombinationsPerFamily;
+    let cut = false;
     for (const sameName of getRevealCardCostCandidateGroups(
       actorHand,
       requiredRevealCards,
@@ -2885,25 +2887,24 @@ function buildAbilityCostSelectionGroups(args: {
         return definition ? getCardNameVariants(definition) : [];
       },
     )) {
-      for (const ids of enumerateBoundedCombinations(
+      const { combinations: payments, overflow } = enumerateBoundedCombinations(
         sameName,
         requiredRevealCards,
         requiredRevealCards,
-        searchCaps.targetCombinationsPerFamily,
-      ).combinations) {
-        combinations.set(ids.join(" "), ids);
-      }
+        cap,
+      );
+      cut ||= overflow;
+      for (const ids of payments) combinations.set(ids.join(" "), ids);
     }
-    const cap = searchCaps.targetCombinationsPerFamily;
     const payments = [...combinations.values()].slice(0, cap);
-    if (combinations.size > cap) {
+    if (cut || combinations.size > cap) {
       diagnostics.push({
         kind: "overflow-skip",
         family: "activateAbility",
         reason:
-          "Reveal cost combinations exceeded the configured automation search cap; keeping the first combinations",
+          "Reveal cost combinations exceeded the configured automation search cap; keeping the first combinations (at least this many)",
         cap,
-        actual: combinations.size,
+        actual: Math.max(combinations.size, cap + 1),
         sourceCardId: cardId,
       });
     }
