@@ -16,6 +16,21 @@ const inkableCard = createMockCharacter({
 
 describe("Gramma Tala - Spirit of the Ocean", () => {
   describe("DO YOU KNOW WHO YOU ARE? - Whenever a card is put into your inkwell, gain 1 lore.", () => {
+    // CR 8.10.7: the cards under her go with her, so she does not see them go.
+    it("gains nothing when she goes into the inkwell with the cards under her", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+        play: [{ card: grammaTalaSpiritOfTheOcean, cardsUnder: [inkableCard] }],
+        hand: [letItGo],
+        inkwell: letItGo.cost,
+      });
+      expect(
+        testEngine.asPlayerOne().playCard(letItGo, { targets: [grammaTalaSpiritOfTheOcean] }),
+      ).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerOne().getCardZone(inkableCard)).toBe("inkwell");
+      expect(testEngine.asPlayerOne().getBagCount()).toBe(0);
+      expect(testEngine.getLore(PLAYER_ONE)).toBe(0);
+    });
+
     it("gains 1 lore when you ink a card from hand", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
         play: [grammaTalaSpiritOfTheOcean],
