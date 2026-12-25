@@ -206,6 +206,21 @@ describe("the bot's choice of what to pay with", () => {
     expect(activations(without)).toEqual([]);
   });
 
+  // Plan 359
+  it("offers the first cards of a pool above the search cap", () => {
+    for (const cost of [{ discardCards: 1 }, { exert: true, revealCards: 1 }]) {
+      const engine = LorcanaMultiplayerTestEngine.createWithFixture({
+        play: [{ card: payer(cost), isDrying: false }],
+        hand: Array.from({ length: 10 }, () => item),
+        deck: 3,
+      });
+      expect(activations(engine)).toHaveLength(8);
+      expect(engine.asPlayerOne().enumerateAutomatedActions().diagnostics).toContainEqual(
+        expect.objectContaining({ kind: "overflow-skip", family: "activateAbility", actual: 10 }),
+      );
+    }
+  });
+
   it("offers a Duo Shift onto one character of each name", () => {
     const mickey = createMockCharacter({ id: "bot-mickey", name: "Mickey", cost: 1 });
     const minnie = createMockCharacter({ id: "bot-minnie", name: "Minnie", cost: 1 });
@@ -458,4 +473,48 @@ describe("a may that looks at the top cards", () => {
       expect(answers).toEqual([true, true]);
     }
   });
+});
+
+// Plan 362
+describe("the bot's choice between a discard and a banish", () => {
+  const other = createMockItem({ id: "bot-or-other", name: "Or Other", cost: 1 });
+  for (const target of [
+    "SELF",
+    "THIS_ITEM",
+    { selector: "self", count: 1, owner: "any", zones: ["play"], cardTypes: ["item"] },
+    "ALL_OPPOSING_ITEMS",
+  ]) {
+    const name = typeof target === "string" ? target : "the self selector";
+    it(`offers both when the banish is of ${name}`, () => {
+      const chooser = createMockItem({
+        id: "bot-or-item",
+        name: "Or Item",
+        cost: 0,
+        abilities: [
+          {
+            id: "bot-or",
+            type: "triggered",
+            trigger: { event: "play", on: "SELF", timing: "when" },
+            effect: {
+              type: "or",
+              options: [
+                { type: "discard", amount: 1, chosen: true, target: "CONTROLLER" },
+                { type: "banish", target },
+              ],
+            },
+          },
+        ] as never,
+      });
+      const engine = LorcanaMultiplayerTestEngine.createWithFixture(
+        { hand: [chooser, other, other], deck: 3 },
+        { play: [other], deck: 3 },
+      );
+      const player = engine.asPlayerOne();
+      expect(player.playCard(chooser)).toBeSuccessfulCommand();
+      const modes = player
+        .enumerateAutomatedActions()
+        .candidates.map((candidate) => (candidate as { choiceIndex?: number }).choiceIndex);
+      expect([...new Set(modes)].sort()).toEqual([0, 1]);
+    });
+  }
 });
