@@ -945,7 +945,7 @@ export abstract class LorcanaEngineBase {
   protected executeMoveViaEngine<K extends keyof LorcanaRuntimeMoveInputs & string>(
     _moveId: K,
     _input: LorcanaRuntimeMoveInputs[K],
-    _ctx: { playerId: string; prevStateID?: number },
+    _ctx: { playerId: string; prevStateID?: number; sentByPlayer?: boolean },
   ): CommandResult | undefined {
     return undefined;
   }
@@ -1392,6 +1392,7 @@ export abstract class LorcanaEngineBase {
     options: {
       autoBagDrainResolverScope?: AutoBagDrainResolverScope;
       skipAutoBagDrain?: boolean;
+      sentByPlayer?: boolean;
     } = {},
   ): CommandResult {
     logger.debug(
@@ -1401,6 +1402,7 @@ export abstract class LorcanaEngineBase {
     const engineResult = this.executeMoveViaEngine(moveId, input, {
       playerId,
       prevStateID,
+      sentByPlayer: options.sentByPlayer,
     });
     const skipAutoBagDrain =
       options.skipAutoBagDrain ||
@@ -1529,8 +1531,16 @@ export abstract class LorcanaEngineBase {
    * through the same `executeMoveInputForPlayer` path used by all convenience
    * methods. Works identically on both LorcanaClient (optimistic + transport)
    * and LorcanaServer (authoritative execution).
+   *
+   * A host that passes on what a player sent sets `sentByPlayer` (see
+   * ServerEngine.executeMoveForPlayer). Without it the ids in `payload` are trusted.
    */
-  dispatch(moveType: string, actorId: string, payload: Record<string, unknown>): CommandResult {
+  dispatch(
+    moveType: string,
+    actorId: string,
+    payload: Record<string, unknown>,
+    options: { sentByPlayer?: boolean } = {},
+  ): CommandResult {
     const resolvedMove = MOVE_ALIASES[moveType] ?? moveType;
 
     if (resolvedMove === "undo") {
@@ -1541,6 +1551,8 @@ export abstract class LorcanaEngineBase {
       resolvedMove as keyof LorcanaRuntimeMoveInputs & string,
       actorId,
       { args: payload } as LorcanaRuntimeMoveInputs[keyof LorcanaRuntimeMoveInputs & string],
+      undefined,
+      options,
     );
   }
 

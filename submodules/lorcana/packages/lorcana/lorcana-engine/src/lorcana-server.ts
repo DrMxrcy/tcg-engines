@@ -416,7 +416,7 @@ export class LorcanaServer extends LorcanaEngineBase {
   protected executeMoveViaEngine<K extends keyof LorcanaRuntimeMoveInputs & string>(
     moveId: K,
     input: LorcanaRuntimeMoveInputs[K],
-    ctx: { playerId: string; prevStateID?: number },
+    ctx: { playerId: string; prevStateID?: number; sentByPlayer?: boolean },
   ): CommandResult {
     const currentStateID = this.getStateID();
     if (ctx.prevStateID !== undefined && ctx.prevStateID !== currentStateID) {
@@ -430,7 +430,13 @@ export class LorcanaServer extends LorcanaEngineBase {
     const runtime = this.engine.getRuntime();
     const { gameEvents: previousGameEventCount, moveLogs: previousLogCount } =
       this.#publishedCounts(runtime);
-    const result = this.engine.executeMoveForPlayer(ctx.playerId, moveId as string, input as never);
+    const result = this.engine.executeMoveForPlayer(
+      ctx.playerId,
+      moveId as string,
+      input as never,
+      "player",
+      { sentByPlayer: ctx.sentByPlayer },
+    );
     if (!result.success) {
       return {
         success: false,

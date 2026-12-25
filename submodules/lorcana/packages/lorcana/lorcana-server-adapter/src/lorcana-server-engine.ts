@@ -49,7 +49,7 @@ export class LorcanaServerEngine implements ServerGameEngine {
     }
     const moveHistoryStartIndex = this.engine.getMoveHistory().length;
     const moveLogStartIndex = this.engine.getMoveLogHistory().length;
-    const result = this.engine.dispatch(moveType, actorId, payload);
+    const result = this.engine.dispatch(moveType, actorId, payload, { sentByPlayer: true });
     // Thread the dispatching actorId so the accepted-move record carries it
     // even when the underlying move-history entry doesn't expose `actor`.
     return this.#toDispatchResult(result, context, {

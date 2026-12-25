@@ -120,7 +120,7 @@ export interface UndoStackEntry {
 }
 
 /** One text for every refused guess at a hidden card, so it does not tell which guess is right. */
-export const HIDDEN_CARD_REFUSAL = "This move names a card you can't see";
+const HIDDEN_CARD_REFUSAL = "This move names a card you can't see";
 
 export class ServerEngine implements GameEngine {
   private runtime: MatchRuntime;
@@ -219,12 +219,7 @@ export class ServerEngine implements GameEngine {
         return;
       }
 
-      const { input, namesHiddenCard } = this.runtime
-        .getRuntimeConfig()
-        .readClientInput?.(this.runtime.getState(), playerId, message.command.input) ?? {
-        input: message.command.input,
-        namesHiddenCard: false,
-      };
+      const { input, namesHiddenCard } = this.readPlayerInput(playerId, message.command.input);
 
       if (this.debug) {
         logger.debug(
@@ -289,11 +284,23 @@ export class ServerEngine implements GameEngine {
     }
   }
 
+  /** A player's input without ids they may not name, and whether it named a hidden card. */
+  private readPlayerInput(playerId: string, input: MoveInput | undefined) {
+    const { readClientInput } = this.runtime.getRuntimeConfig();
+    return (
+      readClientInput?.(this.runtime.getState(), playerId, input) ?? {
+        input,
+        namesHiddenCard: false,
+      }
+    );
+  }
+
   private broadcastStateUpdate(
     result: Extract<CommandResult, { success: true }>,
     stateID: number,
     previousState: MatchState,
-    senderId: string,
+    /** The player who sent the command; none when the host or a bot made it. */
+    senderId?: string,
   ): void {
     const fullState = this.runtime.getState();
     const { maskForViewer } = this.runtime.getRuntimeConfig();
@@ -662,27 +669,48 @@ export class ServerEngine implements GameEngine {
     moveId: string,
     input: MoveInput,
     actorRole?: RuntimeActorRole,
+    options?: { sentByPlayer?: boolean },
   ): EngineMoveExecutionResult;
+  /**
+   * With `sentByPlayer` the input is what a player sent, passed on by the host, and is read as
+   * on a connection: server-only moves are refused, ink they never saw can't be named by its
+   * card id, and no answer or record tells whether a guessed id is right (CR 7.5.4).
+   */
   executeMoveForPlayer(
     playerId: string,
     moveId: string,
     input: MoveInput,
     actorRole: RuntimeActorRole = "player",
+    { sentByPlayer = false }: { sentByPlayer?: boolean } = {},
   ): EngineMoveExecutionResult {
+    if (sentByPlayer && this.runtime.getRuntimeConfig().moves[moveId]?.clientForbidden) {
+      return {
+        success: false,
+        reason: `Move '${moveId}' cannot be sent by a client`,
+        code: "FORBIDDEN",
+      };
+    }
+    const read = sentByPlayer
+      ? this.readPlayerInput(playerId, input)
+      : { input, namesHiddenCard: false };
+    const refusal = (result: { error: string; errorCode: string }): EngineMoveExecutionResult =>
+      read.namesHiddenCard
+        ? { success: false, reason: HIDDEN_CARD_REFUSAL, code: "INVALID_MOVE" }
+        : { success: false, reason: result.error, code: result.errorCode };
     const command: CommandEnvelope = {
       commandID: `server-${Date.now()}-${Math.random().toString(36).slice(2)}`,
       move: moveId as keyof InferMoveInputMap<MoveRecord> & string,
       input,
     };
     if (this.headless) {
-      return this.executeHeadlessMove(command, playerId, actorRole);
+      return this.executeHeadlessMove(command, read.input, playerId, actorRole, refusal);
     }
     const previousState = this.runtime.getState();
     const previousStateID = this.runtime.getCurrentStateID();
     const runtimeSnapshotBeforeMove = this.runtime.createRuntimeSnapshot();
     const commandTimestamp = Date.now();
     const result = this.runtime.processCommand(
-      command,
+      { ...command, input: read.input },
       playerId,
       previousStateID,
       commandTimestamp,
@@ -713,13 +741,18 @@ export class ServerEngine implements GameEngine {
         undoable: result.undoable,
         actorRole,
       });
-      this.broadcastStateUpdate(processedResult, newStateID, previousState, playerId);
+      this.broadcastStateUpdate(
+        processedResult,
+        newStateID,
+        previousState,
+        sentByPlayer ? playerId : undefined,
+      );
 
       return { success: true, result: processedResult };
     }
 
     // TODO: Reply to sender with the error.
-    return { success: false, reason: result.error, code: result.errorCode };
+    return refusal(result);
   }
 
   /**
@@ -728,11 +761,13 @@ export class ServerEngine implements GameEngine {
    */
   private executeHeadlessMove(
     command: CommandEnvelope,
+    readInput: MoveInput | undefined,
     playerId: string,
     actorRole: RuntimeActorRole,
+    refusal: (result: { error: string; errorCode: string }) => EngineMoveExecutionResult,
   ): EngineMoveExecutionResult {
     const result = this.runtime.processCommand(
-      command,
+      { ...command, input: readInput },
       playerId,
       this.runtime.getCurrentStateID(),
       Date.now(),
@@ -747,7 +782,7 @@ export class ServerEngine implements GameEngine {
       };
     }
 
-    return { success: false, reason: result.error, code: result.errorCode };
+    return refusal(result);
   }
 
   enumerateMoves(): Array<keyof InferMoveInputMap<MoveRecord> & string> {
