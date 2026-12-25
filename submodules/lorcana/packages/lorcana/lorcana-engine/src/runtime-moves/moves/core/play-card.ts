@@ -67,7 +67,7 @@ import {
   resolveShiftPlayDefinition,
   withGrantedShift,
 } from "../../rules/granted-shift";
-import { validateModeTargets } from "../../resolution/early-targets";
+import { validateEarlyTargets } from "../../resolution/early-targets";
 import { recomputeLoreToWin } from "../../effects/win-condition-effects";
 import { recordDiscardExitThisTurn } from "../../state/turn-metrics";
 import { resolveActionCardEffects } from "../../resolution/action-effect-resolver";
@@ -2310,28 +2310,12 @@ export const playCard: LorcanaMoveDefinition<"playCard"> = {
         }
 
         const { flatTargets: flatTargetsForValidation } = splitActionTargetInput(params.targets);
-        const selectionValidation = validateInitialActionTargetSelection(
-          actionEffects.map((ability) => ability.effect),
-          flatTargetsForValidation,
-          combinedAnalysis,
-          {
-            currentPlayer: currentPlayer as PlayerId,
-            ctx,
-          },
-        );
-        if (!selectionValidation.valid) {
-          return fail(
-            selectionValidation.error ?? "Action target selection is invalid",
-            selectionValidation.errorCode ?? "INVALID_ACTION_TARGETS",
-            cardDef,
-          );
-        }
-
-        // With one effect the targets can only be its own.
+        // With one effect the targets can only be its own. Checked first: the reply must not
+        // tell in which zone a card is that this player can't see.
         const onlyEffect = actionEffects.length === 1 ? actionEffects[0]!.effect : undefined;
         if (onlyEffect && countExplicitTargetSelections(flatTargetsForValidation) > 0) {
-          const modeTargets = validateModeTargets(
-            ctx as Parameters<typeof validateModeTargets>[0],
+          const modeTargets = validateEarlyTargets(
+            ctx as Parameters<typeof validateEarlyTargets>[0],
             {
               effect: onlyEffect,
               chooserId: currentPlayer as PlayerId,
@@ -2353,6 +2337,23 @@ export const playCard: LorcanaMoveDefinition<"playCard"> = {
               cardDef,
             );
           }
+        }
+
+        const selectionValidation = validateInitialActionTargetSelection(
+          actionEffects.map((ability) => ability.effect),
+          flatTargetsForValidation,
+          combinedAnalysis,
+          {
+            currentPlayer: currentPlayer as PlayerId,
+            ctx,
+          },
+        );
+        if (!selectionValidation.valid) {
+          return fail(
+            selectionValidation.error ?? "Action target selection is invalid",
+            selectionValidation.errorCode ?? "INVALID_ACTION_TARGETS",
+            cardDef,
+          );
         }
 
         const playCardEffect =

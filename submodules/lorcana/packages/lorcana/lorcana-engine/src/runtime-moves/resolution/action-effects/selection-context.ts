@@ -497,7 +497,7 @@ export function canModeDoNothing(mode: unknown): boolean {
 }
 
 /** The first "choose one" in the effect, itself included. */
-export function findModalEffect(effect: unknown): Record<string, unknown> | undefined {
+function findModalEffect(effect: unknown): Record<string, unknown> | undefined {
   if (typeof effect !== "object" || effect === null) return undefined;
   const record = effect as Record<string, unknown>;
   if (record.type === "or" || record.type === "choice") return record;

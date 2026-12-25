@@ -33,7 +33,7 @@ import {
   hasMode,
   isSelectableChoice,
 } from "./action-effects/selection-context";
-import { NO_TARGETS, validateModeTargets } from "./early-targets";
+import { NO_TARGETS, validateEarlyTargets } from "./early-targets";
 import { resolveRecordedVanishTargets } from "./action-effects/vanish";
 import {
   clearPendingActionChoice,
@@ -1019,7 +1019,7 @@ function validatePendingEffectParams(
       return NO_TARGETS;
     }
     if (pendingEffect.kind === "choice-selection" || pendingEffect.kind === "optional-selection") {
-      const modeTargets = validateModeTargets(
+      const modeTargets = validateEarlyTargets(
         ctx,
         { ...pendingEffect, choosesMode: pendingEffect.kind === "choice-selection" },
         normalizedParams,

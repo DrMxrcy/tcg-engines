@@ -9,6 +9,7 @@ import {
 } from "@tcg/lorcana-engine/testing";
 import { trustInMe } from "./010/actions/095-trust-in-me";
 import { pullTheLever } from "./008/actions/080-pull-the-lever";
+import { cursedMerfolkUrsulasHandiwork } from "./003/characters/070-cursed-merfolk-ursulas-handiwork";
 import { ichabodCraneBookishSchoolmaster } from "./010/characters/148-ichabod-crane-bookish-schoolmaster";
 import { tianaCelebratingPrincess } from "./002/characters/196-tiana-celebrating-princess";
 
@@ -74,6 +75,32 @@ describe("a client on its own view", () => {
     expect(full.asPlayerOne().playCard(action)).toBeSuccessfulCommand();
     const empty = start(one, { play: [tiana], deck: 3 });
     expect(empty.asPlayerOne().canPlayCard(action)).toBe(false);
+  });
+
+  it("lets a bot on the client answer without the cards it can't name: Cursed Merfolk", () => {
+    const attacker = createMockCharacter({
+      id: "own-view-attacker",
+      name: "Attacker",
+      cost: 2,
+      strength: 2,
+      willpower: 5,
+    });
+    const game = start(
+      { play: [{ card: attacker, isDrying: false }], hand: [card, card], deck: 4 },
+      { play: [{ card: cursedMerfolkUrsulasHandiwork, exerted: true }], deck: 4 },
+    );
+    expect(
+      game.asPlayerOne().challenge(attacker, cursedMerfolkUrsulasHandiwork),
+    ).toBeSuccessfulCommand();
+    const { candidates } = game.asPlayerTwo().enumerateAutomatedActions();
+    expect(JSON.stringify(candidates)).not.toContain("hidden:");
+    if (candidates.length > 0) {
+      expect(game.asPlayerTwo().takeAutomatedAction().finalResult.success).toBe(true);
+    }
+    expect(game.asPlayerOne().getPendingEffects()[0]?.selectionContext).toMatchObject({
+      kind: "discard-choice",
+      chooserId: PLAYER_ONE,
+    });
   });
 
   for (const modal of [pullTheLever, trustInMe]) {
