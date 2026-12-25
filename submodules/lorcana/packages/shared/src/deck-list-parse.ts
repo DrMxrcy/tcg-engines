@@ -56,19 +56,20 @@ export function parseDeckListTextWithErrors(text: string): {
   type Section = "main" | "side" | "maybe";
   let section: Section = "main";
 
-  const lines = text.split(/\r?\n/);
-  for (let i = 0; i < lines.length; i++) {
-    const line = lines[i];
-    if (line === undefined) continue;
-    const trimmed = line.trim();
-    const lineNumber = i + 1;
+  let start = 0;
+  for (let lineNumber = 1; start <= text.length; lineNumber++) {
+    // Nothing follows the line break that ends the text.
+    if (lineNumber > MAX_LINES && start === text.length) break;
+    const newline = text.indexOf("\n", start);
+    const lineEnd = newline === -1 ? text.length : newline;
+    const trimmed = text.slice(start, lineEnd).trim();
+    start = lineEnd + 1;
 
-    if (trimmed === "") continue;
-    if (i >= MAX_LINES || trimmed.length > MAX_LINE_LENGTH) {
+    if (lineNumber > MAX_LINES) {
       invalid.push({ kind: "malformed", text: trimmed.slice(0, MAX_LINE_LENGTH), lineNumber });
-      if (i >= MAX_LINES) break;
-      continue;
+      break;
     }
+    if (trimmed === "") continue;
 
     if (SIDEBOARD_MARKER.test(trimmed)) {
       section = "side";
@@ -80,6 +81,11 @@ export function parseDeckListTextWithErrors(text: string): {
     }
 
     if (section === "maybe") continue;
+
+    if (trimmed.length > MAX_LINE_LENGTH) {
+      invalid.push({ kind: "malformed", text: trimmed.slice(0, MAX_LINE_LENGTH), lineNumber });
+      continue;
+    }
 
     const match = trimmed.match(LINE_REGEX);
     if (!match) {
