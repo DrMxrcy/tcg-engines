@@ -1,0 +1,27 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/move-adapter.ts
+  s_e4c6f0cd410830::t_e10a6f527afaa8 178-180
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/planner.ts
+  s_e4c6f0cd410830::t_e6e011c95b26bf 825
+  s_e4c6f0cd410830::t_13068488d81fe4 2528-2541
+  s_e4c6f0cd410830::t_cd342e42bdd771 2844-2845,2858-2863,2933-2938,2981-2982
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/types.ts
+  s_e4c6f0cd410830::t_35d48b120352f5 49-50
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/strategy/families/activate-ability.ts
+  s_e4c6f0cd410830::t_8144b27d8edf28 13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c2cdc020123959d08787ae0ec8b985309b70fa21",
+  "prompts": {},
+  "sessions": {
+    "s_e4c6f0cd410830": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "38c89785-ec19-4d28-bb06-241dd59a7b1c",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
