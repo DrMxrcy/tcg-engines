@@ -1,0 +1,53 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/core/engine/server-engine.ts
+  s_e4c6f0cd410830::t_73bbbc5d72ae0b 713
+  s_e4c6f0cd410830::t_3bb8a2c1b2e88a 706
+  s_e4c6f0cd410830::t_8d3f5d8f5b0326 785
+  s_e4c6f0cd410830::t_cc51cb193969fb 222
+  s_e4c6f0cd410830::t_7d9db93b33b5f7 744-749
+  s_e4c6f0cd410830::t_5f487088731fe0 764,767,770
+  s_e4c6f0cd410830::t_14c7692554fb95 287-297
+  s_e4c6f0cd410830::t_1edbfbc6aafeda 672,674-678,684,686-699
+  s_e4c6f0cd410830::t_9ba6c1c9f85b17 755
+  s_e4c6f0cd410830::t_8ba5c6cb8578bc 123
+  s_e4c6f0cd410830::t_de8cc9949aa1c8 302-303
+submodules/lorcana/packages/lorcana/lorcana-engine/src/testing/unseen-ink-answer.test.ts
+  s_e4c6f0cd410830::t_43aae8a96eaf33 175-184,192-200,231-232
+  s_e4c6f0cd410830::t_78bf0d0b8c9b81 212
+  s_e4c6f0cd410830::t_f9bcc535c360fa 214-219
+  s_e4c6f0cd410830::t_8d37296dd1a477 52,185-191,201-211,213,220-230
+submodules/lorcana/packages/lorcana/lorcana-engine/src/lorcana-server.ts
+  s_e4c6f0cd410830::t_d3e5ab872e4291 419
+  s_e4c6f0cd410830::t_4a5863fdd4b495 779
+  s_e4c6f0cd410830::t_93acd287f010d3 433-439
+submodules/lorcana/packages/lorcana/lorcana-server-adapter/src/lorcana-server-engine.persistence.test.ts
+  s_e4c6f0cd410830::t_4d25253cd06fd6 71-77
+  s_e4c6f0cd410830::t_28fb501c39ba4a 85
+submodules/lorcana/packages/lorcana/lorcana-server-adapter/src/lorcana-server-engine.ts
+  s_e4c6f0cd410830::t_c5c352d16a6fb4 52
+submodules/lorcana/packages/lorcana/lorcana-engine/src/testing/connection-view.test.ts
+  s_e4c6f0cd410830::t_754becad381a5d 10
+  s_e4c6f0cd410830::t_67ceebcc48d70b 104-127,129-139
+  s_e4c6f0cd410830::t_e9baf30cd1fbb3 128
+submodules/lorcana/packages/lorcana/lorcana-engine/src/lorcana-engine-base.ts
+  s_e4c6f0cd410830::t_f48e841fa8c303 1534-1536,1538-1543
+  s_e4c6f0cd410830::t_028c9cd250cba5 948
+  s_e4c6f0cd410830::t_c03bb062c50da6 1405
+  s_e4c6f0cd410830::t_cf85310004a5a5 1395
+  s_e4c6f0cd410830::t_c6886f939e01ec 1554-1555
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b036eb26bc7082f57a755abac9aeadfed6ba1af7",
+  "prompts": {},
+  "sessions": {
+    "s_e4c6f0cd410830": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "38c89785-ec19-4d28-bb06-241dd59a7b1c",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": null
+    }
+  }
+}
