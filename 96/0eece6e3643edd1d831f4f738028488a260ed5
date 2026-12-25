@@ -1,0 +1,22 @@
+submodules/lorcana/packages/shared/src/deck-list-parse.ts
+  s_e4c6f0cd410830::t_2ea6c1b0ecb90d 59-68,70,72,85-88
+  s_e4c6f0cd410830::t_eeab7ca0b84ea3 89
+submodules/lorcana/packages/shared/src/deck-list-parse.test.ts
+  s_e4c6f0cd410830::t_8168c83bcbc919 198-216
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "960eece6e3643edd1d831f4f738028488a260ed5",
+  "prompts": {},
+  "sessions": {
+    "s_e4c6f0cd410830": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "38c89785-ec19-4d28-bb06-241dd59a7b1c",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
