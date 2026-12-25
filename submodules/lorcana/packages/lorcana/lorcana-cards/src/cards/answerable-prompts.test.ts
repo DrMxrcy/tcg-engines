@@ -95,6 +95,16 @@ describe("the bot answers", () => {
     expect(theirs.game.getCardInstanceIdsInZone("hand", PLAYER_TWO)).toHaveLength(3);
   });
 
+  it("a discard of almost a whole big hand without trying every part of it", () => {
+    const { game, answerAll, endTurn } = start(
+      { play: [goliathClanLeader], hand: many("hand", 45) },
+      {},
+    );
+    endTurn(PLAYER_ONE);
+    answerAll();
+    expect(game.getCardInstanceIdsInZone("hand", PLAYER_ONE)).toHaveLength(2);
+  });
+
   it("a move to a location when everybody is there already", () => {
     const { answerAll, endTurn } = start(
       {

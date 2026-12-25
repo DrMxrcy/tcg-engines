@@ -81,6 +81,7 @@ interface MatchRuntimeConfigCore {
     state: MatchState,
     playerId: string,
     input: T,
+    moveId: string,
   ) => { input: T; namesHiddenCard: boolean; withoutGuess?: T };
   /**
    * The state a viewer's own engine can run on: the shape of the full one, without what the

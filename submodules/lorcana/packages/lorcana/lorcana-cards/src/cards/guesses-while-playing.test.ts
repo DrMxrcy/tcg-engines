@@ -14,8 +14,30 @@ import { johnSmithUndauntedProtector } from "./011/characters/193-john-smith-und
 const mock = (id: string) => createMockCharacter({ id, name: id, cost: 1 });
 const [mine, other, theirs, held] = ["mine", "other", "theirs", "held"].map(mock);
 
+const looker = createMockCharacter({
+  id: "looker",
+  name: "looker",
+  cost: 1,
+  abilities: [
+    {
+      id: "look",
+      type: "triggered",
+      trigger: { event: "play", on: "SELF", timing: "when" },
+      effect: {
+        type: "scry",
+        amount: 2,
+        target: "CONTROLLER",
+        destinations: [
+          { zone: "deck-top", min: 1, max: 1 },
+          { zone: "deck-bottom", remainder: true },
+        ],
+      },
+    },
+  ] as never,
+});
+
 describe("a guess at the cards on a deck, sent with the card that looks at them", () => {
-  const play = (pick: (deck: string[]) => string[], sentByPlayer = true) => {
+  const play = (pick: (deck: string[]) => string[], sentByPlayer = true, extra = {}) => {
     const game = LorcanaMultiplayerTestEngine.createWithFixture(
       { hand: [developYourBrain], inkwell: developYourBrain.cost, deck: 6 },
       { hand: [held!], deck: 6 },
@@ -32,6 +54,7 @@ describe("a guess at the cards on a deck, sent with the card that looks at them"
         args: {
           cardId,
           cost: "standard",
+          ...extra,
           destinations: [
             { zone: "hand", cards: [chosen] },
             { zone: "deck-bottom", cards: rest },
@@ -65,6 +88,44 @@ describe("a guess at the cards on a deck, sent with the card that looks at them"
       const [offer] = server.enumerateAutomatedActionsForCurrentActor().candidates;
       expect(server.executeAutomatedActionCandidateForCurrentActor(offer!).success).toBe(true);
       expect(game.getCardInstanceIdsInZone("hand", PLAYER_ONE)).toHaveLength(1);
+    }
+  });
+
+  it("costs the play whatever else the player sends", () => {
+    const { result, pending } = play((deck) => [deck[2]!, deck[3]!], true, { effectId: "x" });
+    expect(result.success).toBe(true);
+    expect(pending).toHaveLength(1);
+  });
+
+  it("is not kept in the history, which can be played again", () => {
+    const { server } = play((deck) => [deck[2]!, deck[3]!]);
+    const [last] = server.engine.getMoveHistory(1);
+    expect(last).toMatchObject({ moveId: "playCard" });
+    expect(JSON.stringify(last!.input)).not.toContain("destinations");
+  });
+
+  it("costs the answer of a trigger too", () => {
+    for (const extra of [{}, { effectId: "x" }]) {
+      const game = LorcanaMultiplayerTestEngine.createWithFixture(
+        { hand: [looker], inkwell: looker.cost, deck: 6 },
+        { deck: 6 },
+      );
+      const server = game.asServer();
+      const [cardId] = game.getCardInstanceIdsInZone("hand", PLAYER_ONE);
+      const send = (moveId: string, args: Record<string, unknown>) =>
+        server.engine.executeMoveForPlayer(PLAYER_ONE, moveId, { args } as never, "player", {
+          sentByPlayer: true,
+        });
+      expect(send("playCard", { cardId, cost: "standard" }).success).toBe(true);
+      const [trigger] = server.getState().G.triggeredAbilities.bag.items;
+      const deck = game.getCardInstanceIdsInZone("deck", PLAYER_ONE).toReversed();
+      const destinations = [
+        { zone: "deck-top", cards: [deck[3]] },
+        { zone: "deck-bottom", cards: [deck[4]] },
+      ];
+      const answer = send("resolveBag", { bagId: trigger!.id, ...extra, params: { destinations } });
+      expect(answer.success).toBe(true);
+      expect(server.getState().G.pendingEffects).toHaveLength(1);
     }
   });
 

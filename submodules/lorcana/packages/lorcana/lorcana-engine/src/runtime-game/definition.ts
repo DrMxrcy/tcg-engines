@@ -227,7 +227,7 @@ export const lorcanaRuntimeConfig: MatchRuntimeConfig = {
   // A player names no card they can't see by its id: ink they never saw has a slot (CR 7.5.4), and
   // the hand of another player none. Only their own message is checked: bots and the server
   // itself name every card by its id.
-  readClientInput: (state, playerId, input) => {
+  readClientInput: (state, playerId, input, moveId) => {
     const roleCtx = { role: "player", playerID: playerId } as const;
     const named = [...collectChoiceCardIds(input)];
     const isHidden = createHiddenIdCheck(state, roleCtx, getOfferedCardIds(state, roleCtx));
@@ -247,7 +247,9 @@ export const lorcanaRuntimeConfig: MatchRuntimeConfig = {
       return Object.fromEntries(Object.entries(value).map(([key, child]) => [key, hide(child)]));
     };
     const read = hide(input) as typeof input;
-    const withoutGuess = withoutUnseenPlacements(read, isHidden);
+    // An answer to a look can name every card it may, so it holds no guess.
+    const withoutGuess =
+      moveId === "resolveEffect" ? undefined : withoutUnseenPlacements(read, isHidden);
     return { input: read, namesHiddenCard: true, ...(withoutGuess ? { withoutGuess } : {}) };
   },
 
@@ -295,13 +297,12 @@ export const lorcanaRuntimeConfig: MatchRuntimeConfig = {
 
 /**
  * The input of a play or a trigger without where to place cards nobody showed this player yet;
- * undefined when it places none. Refusing only wrong guesses would tell what is on a deck. An
- * answer to a look (`effectId`) can name every card it may, so it holds no guess.
+ * undefined when it places none. Refusing only wrong guesses would tell what is on a deck.
  */
 function withoutUnseenPlacements<T>(input: T, isHidden: (id: string) => boolean): T | undefined {
   const move = input as { args?: Record<string, unknown> } | undefined;
   const args = move?.args;
-  if (!args || typeof args !== "object" || "effectId" in args) return undefined;
+  if (!args || typeof args !== "object") return undefined;
   const drop = (answer: unknown): Record<string, unknown> | undefined => {
     if (!answer || typeof answer !== "object" || !("destinations" in answer)) return undefined;
     const { destinations, ...rest } = answer;

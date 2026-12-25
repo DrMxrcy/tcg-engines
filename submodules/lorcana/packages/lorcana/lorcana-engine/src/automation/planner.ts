@@ -861,7 +861,9 @@ function enumerateBoundedCombinations<T>(
       return;
     }
 
-    for (let index = startIndex; index < items.length; index += 1) {
+    // Stop where too few items are left to reach the minimum.
+    const lastIndex = items.length - Math.max(1, boundedMin - current.length);
+    for (let index = startIndex; index <= lastIndex; index += 1) {
       current.push(items[index]!);
       visit(index + 1, current);
       current.pop();
