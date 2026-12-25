@@ -1,0 +1,41 @@
+.roadmap/plans/364-lorcana-reading-compact-states-keeps-memory-for-every-match.md
+  s_e4c6f0cd410830::t_1c867cd6714cdc 36-39
+.roadmap/plans/369-lorcana-a-player-can-choose-ink-they-never-saw-by-its-real-card-id.md
+  s_e4c6f0cd410830::t_8124505e37162a 40
+.roadmap/notes/2026-12-24-app-pin-handoff-6361704c6.md
+  s_e4c6f0cd410830::t_7a344c5caa32c3 1-45
+CHANGELOG.internal.md
+  s_e4c6f0cd410830::t_ce0c59bd7f378f 20
+.roadmap/plans/362-lorcana-the-bot-never-considers-banishing-the-card-itself-in-a-do-this-or-banish-choice.md
+  s_e4c6f0cd410830::t_1cd92c8cc60e53 20
+  s_e4c6f0cd410830::t_823a90b05ecc2a 36-39
+.roadmap/plans/359-lorcana-the-bot-is-offered-no-payment-when-it-can-discard-more-than-eight-cards.md
+  s_e4c6f0cd410830::t_acbbd32b7fb839 40
+.roadmap/plans/363-lorcana-a-state-sent-in-compact-form-loses-the-cards-revealed-at-that-time.md
+  s_e4c6f0cd410830::t_1dae7fb7a6521b 36-39
+.roadmap/plans/372-lorcana-the-server-adapter-accepts-the-real-card-id-of-ink-the-player-never-saw.md
+  s_e4c6f0cd410830::t_ce0c59bd7f378f 1-30
+ROADMAP.md
+  s_e4c6f0cd410830::t_ce0c59bd7f378f 55
+CHANGELOG.md
+  s_e4c6f0cd410830::t_7a28dd89c8397f 17
+.roadmap/config.json
+  s_e4c6f0cd410830::t_7a28dd89c8397f 3286-3287
+  s_e4c6f0cd410830::t_ce0c59bd7f378f 4,3238-3245
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "10bc179593b94845fb542025061f5faf5c582d78",
+  "prompts": {},
+  "sessions": {
+    "s_e4c6f0cd410830": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "38c89785-ec19-4d28-bb06-241dd59a7b1c",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
