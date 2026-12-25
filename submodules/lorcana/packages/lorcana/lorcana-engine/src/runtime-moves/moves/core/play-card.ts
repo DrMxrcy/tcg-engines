@@ -150,6 +150,58 @@ import { banishAsAbilityCost } from "../../../operations";
 import { countExplicitTargetSelections } from "../../../targeting/runtime/resolution-requirements";
 import { validateInitialChoiceIndex } from "../../resolution/action-effects/composed-effect-resolver";
 
+/** What all effects of an action may choose. The check and the play itself must read the same. */
+function analyzeActionTargets(
+  actionEffects: readonly ActionAbilityDefinition[],
+  playerId: PlayerId,
+  ctx: MoveValidationContext<MoveInput> | PlayCardExecutionContext,
+  cardId: CardInstanceId,
+): TargetAnalysis {
+  return actionEffects.reduce<TargetAnalysis>(
+    (currentAnalysis, ability) => {
+      const analysis = analyzeEffectTargets(ability.effect, playerId, ctx, cardId);
+      return {
+        targetDsl: [...currentAnalysis.targetDsl, ...analysis.targetDsl],
+        sameOwnerTargetGroups: [
+          ...(currentAnalysis.sameOwnerTargetGroups ?? []),
+          ...(analysis.sameOwnerTargetGroups ?? []),
+        ],
+        cardCandidates: [
+          ...new Set([...currentAnalysis.cardCandidates, ...analysis.cardCandidates]),
+        ],
+        playerCandidates: [
+          ...new Set([...currentAnalysis.playerCandidates, ...analysis.playerCandidates]),
+        ],
+        allowedZones: [...new Set([...currentAnalysis.allowedZones, ...analysis.allowedZones])],
+        minSelections: Math.max(currentAnalysis.minSelections, analysis.minSelections),
+        maxSelections: Math.max(currentAnalysis.maxSelections, analysis.maxSelections),
+        requiresExplicitSelection:
+          currentAnalysis.requiresExplicitSelection || analysis.requiresExplicitSelection,
+        allowsDeferredResolutionWithoutInitialSelection:
+          currentAnalysis.allowsDeferredResolutionWithoutInitialSelection ||
+          analysis.allowsDeferredResolutionWithoutInitialSelection,
+        allowDuplicateTargets:
+          currentAnalysis.allowDuplicateTargets || analysis.allowDuplicateTargets,
+        ...(actionEffects.length === 1 && analysis.cardSlots
+          ? { cardSlots: analysis.cardSlots }
+          : {}),
+      };
+    },
+    {
+      targetDsl: [],
+      sameOwnerTargetGroups: [],
+      cardCandidates: [] as CardInstanceId[],
+      playerCandidates: [] as PlayerId[],
+      allowedZones: [] as ActionSelectionZone[],
+      minSelections: 0,
+      maxSelections: 0,
+      requiresExplicitSelection: false,
+      allowsDeferredResolutionWithoutInitialSelection: false,
+      allowDuplicateTargets: false,
+    },
+  );
+}
+
 function validateInitialActionTargetSelection(
   effectOrAbility: unknown,
   targets: unknown,
@@ -2232,55 +2284,11 @@ export const playCard: LorcanaMoveDefinition<"playCard"> = {
         const actionEffects = (cardDef.abilities ?? []).filter(
           (ability) => ability.type === "action",
         );
-        const combinedAnalysis = actionEffects.reduce<TargetAnalysis>(
-          (currentAnalysis, ability) => {
-            const analysis = analyzeEffectTargets(
-              ability.effect,
-              currentPlayer as PlayerId,
-              ctx,
-              cardId as CardInstanceId,
-            );
-            return {
-              targetDsl: [...currentAnalysis.targetDsl, ...analysis.targetDsl],
-              sameOwnerTargetGroups: [
-                ...(currentAnalysis.sameOwnerTargetGroups ?? []),
-                ...(analysis.sameOwnerTargetGroups ?? []),
-              ],
-              cardCandidates: [
-                ...new Set([...currentAnalysis.cardCandidates, ...analysis.cardCandidates]),
-              ],
-              playerCandidates: [
-                ...new Set([...currentAnalysis.playerCandidates, ...analysis.playerCandidates]),
-              ],
-              allowedZones: [
-                ...new Set([...currentAnalysis.allowedZones, ...analysis.allowedZones]),
-              ],
-              minSelections: Math.max(currentAnalysis.minSelections, analysis.minSelections),
-              maxSelections: Math.max(currentAnalysis.maxSelections, analysis.maxSelections),
-              requiresExplicitSelection:
-                currentAnalysis.requiresExplicitSelection || analysis.requiresExplicitSelection,
-              allowsDeferredResolutionWithoutInitialSelection:
-                currentAnalysis.allowsDeferredResolutionWithoutInitialSelection ||
-                analysis.allowsDeferredResolutionWithoutInitialSelection,
-              allowDuplicateTargets:
-                currentAnalysis.allowDuplicateTargets || analysis.allowDuplicateTargets,
-              ...(actionEffects.length === 1 && analysis.cardSlots
-                ? { cardSlots: analysis.cardSlots }
-                : {}),
-            };
-          },
-          {
-            targetDsl: [],
-            sameOwnerTargetGroups: [],
-            cardCandidates: [] as CardInstanceId[],
-            playerCandidates: [] as PlayerId[],
-            allowedZones: [] as ActionSelectionZone[],
-            minSelections: 0,
-            maxSelections: 0,
-            requiresExplicitSelection: false,
-            allowsDeferredResolutionWithoutInitialSelection: false,
-            allowDuplicateTargets: false,
-          },
+        const combinedAnalysis = analyzeActionTargets(
+          actionEffects,
+          currentPlayer as PlayerId,
+          ctx,
+          cardId as CardInstanceId,
         );
 
         if (isSlottedTargetInput(params.targets) && params.targets.kind === "move-damage") {
@@ -2892,50 +2900,11 @@ export const playCard: LorcanaMoveDefinition<"playCard"> = {
       const actionEffects = (cardDef.abilities ?? []).filter(
         (ability) => ability.type === "action",
       );
-      const combinedAnalysis = actionEffects.reduce<TargetAnalysis>(
-        (currentAnalysis, ability) => {
-          const analysis = analyzeEffectTargets(
-            ability.effect,
-            currentPlayer,
-            ctx,
-            cardId as CardInstanceId,
-          );
-          return {
-            targetDsl: [...currentAnalysis.targetDsl, ...analysis.targetDsl],
-            sameOwnerTargetGroups: [
-              ...(currentAnalysis.sameOwnerTargetGroups ?? []),
-              ...(analysis.sameOwnerTargetGroups ?? []),
-            ],
-            cardCandidates: [
-              ...new Set([...currentAnalysis.cardCandidates, ...analysis.cardCandidates]),
-            ],
-            playerCandidates: [
-              ...new Set([...currentAnalysis.playerCandidates, ...analysis.playerCandidates]),
-            ],
-            allowedZones: [...new Set([...currentAnalysis.allowedZones, ...analysis.allowedZones])],
-            minSelections: Math.max(currentAnalysis.minSelections, analysis.minSelections),
-            maxSelections: Math.max(currentAnalysis.maxSelections, analysis.maxSelections),
-            requiresExplicitSelection:
-              currentAnalysis.requiresExplicitSelection || analysis.requiresExplicitSelection,
-            allowsDeferredResolutionWithoutInitialSelection:
-              currentAnalysis.allowsDeferredResolutionWithoutInitialSelection ||
-              analysis.allowsDeferredResolutionWithoutInitialSelection,
-            allowDuplicateTargets:
-              currentAnalysis.allowDuplicateTargets || analysis.allowDuplicateTargets,
-          };
-        },
-        {
-          targetDsl: [],
-          sameOwnerTargetGroups: [],
-          cardCandidates: [] as CardInstanceId[],
-          playerCandidates: [] as PlayerId[],
-          allowedZones: [] as ActionSelectionZone[],
-          minSelections: 0,
-          maxSelections: 0,
-          requiresExplicitSelection: false,
-          allowsDeferredResolutionWithoutInitialSelection: false,
-          allowDuplicateTargets: false,
-        },
+      const combinedAnalysis = analyzeActionTargets(
+        actionEffects,
+        currentPlayer,
+        ctx,
+        cardId as CardInstanceId,
       );
       const { slottedTargets: playCardSlottedTargets, flatTargets: playCardFlatTargets } =
         splitActionTargetInput(getActionTargets(cardDef, params));
