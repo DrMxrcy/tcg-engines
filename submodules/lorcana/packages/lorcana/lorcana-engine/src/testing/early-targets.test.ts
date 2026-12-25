@@ -182,6 +182,93 @@ describe("cards sent along with an answer that asks for none", () => {
     expect(one.resolveBag(bag!.id, { choiceIndex: 1, targets })).toBeSuccessfulCommand();
   });
 
+  const discardOrBanish = {
+    type: "choice",
+    options: [{ type: "discard", amount: 1, target: "EACH_OPPONENT", chosen: true }, banish],
+  };
+  const wrapped: [string, object, object][] = [
+    [
+      "has a price",
+      { type: "optional", effect: { type: "pay-cost", cost: { ink: 1 }, effect: discardOrBanish } },
+      { resolveOptional: true, choiceIndex: 0 },
+    ],
+    [
+      "depends on a condition",
+      {
+        type: "conditional",
+        condition: {
+          type: "resource-count",
+          what: "cards-in-hand",
+          controller: "you",
+          comparison: "greater-or-equal",
+          value: 9,
+        },
+        then: draw,
+        else: discardOrBanish,
+      },
+      { choiceIndex: 0 },
+    ],
+    ["the opponent makes", { ...discardOrBanish, chooser: "OPPONENT" }, { choiceIndex: 1 }],
+    [
+      "each opponent makes",
+      { type: "for-each-opponent", effect: { ...discardOrBanish, chooser: "OPPONENT" } },
+      { choiceIndex: 1 },
+    ],
+    [
+      "a chosen opponent makes",
+      {
+        type: "for-each-opponent",
+        chosen: true,
+        effect: { ...discardOrBanish, chooser: "OPPONENT" },
+      },
+      { choiceIndex: 1 },
+    ],
+  ];
+  for (const [name, effect, answer] of wrapped) {
+    it(`are refused with a choice that ${name}, in an action and in a trigger`, () => {
+      const action = createMockAction({
+        id: "early-wrapped",
+        name: "Wrapped",
+        cost: 1,
+        abilities: [{ type: "action", effect }] as never,
+      });
+      const entering = createMockCharacter({
+        id: "early-wrapped-entering",
+        name: "Wrapped Entering",
+        cost: 1,
+        abilities: [
+          {
+            id: "e",
+            type: "triggered",
+            trigger: { event: "play", on: "SELF", timing: "when" },
+            effect,
+          },
+        ] as never,
+      });
+      const game = LorcanaMultiplayerTestEngine.createWithFixture(
+        { hand: [action, entering], inkwell: 3, deck: 2 },
+        { play: [watcher], hand: [filler], deck: 2 },
+      );
+      const one = game.asPlayerOne();
+      const inHand = game.getCardInstanceIdsInZone("hand", PLAYER_TWO);
+      const inPlay = game.getCardInstanceIdsInZone("play", PLAYER_TWO);
+      const refusal = { success: false, errorCode: "INVALID_ACTION_TARGET" };
+      const cards = name.endsWith("makes") ? [inHand, inPlay] : [inHand];
+      for (const targets of cards) {
+        expect(one.playCard(action, { ...answer, targets })).toMatchObject({ success: false });
+      }
+      expect(one.playCard(entering)).toBeSuccessfulCommand();
+      const [bag] = one.getBagEffects();
+      // A choice of the opponent is put to them without an answer of the controller.
+      const asked = game.asPlayerTwo().getPendingEffects()[0]?.chooserId;
+      expect(asked).toBe(bag ? undefined : (PLAYER_TWO as never));
+      for (const targets of bag ? cards : []) {
+        expect(one.resolveBag(bag!.id, { ...answer, targets })).toMatchObject(refusal);
+      }
+      expect(game.getLore(PLAYER_TWO)).toBe(0);
+    });
+  }
+
   it("are not chosen when the player declines", () => {
     const { game, inPlay } = start({ type: "optional", chooser: "CONTROLLER", effect: banish });
     const declined = { resolveOptional: false, targets: [inPlay] };

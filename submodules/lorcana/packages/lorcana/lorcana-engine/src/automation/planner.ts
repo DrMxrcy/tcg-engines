@@ -40,6 +40,7 @@ import {
   scryDestinationAcceptsDefinition,
 } from "../runtime-moves/resolution/action-effects/scry-effect";
 import { getAppliedCostReductions } from "../rules/derived-state";
+import { findModalEffect } from "../runtime-moves/resolution/action-effects/selection-context";
 import { cardHasName, getCardNameVariants, getMoveCost } from "../card-utils";
 import { getRevealCardCostCandidateGroups } from "../runtime-moves/moves/abilities/reveal-card-cost-candidates";
 import { analyzeEffectTargets } from "../targeting";
@@ -1714,14 +1715,18 @@ function expandOrderedTargetVariants(args: {
  * "Choose one" picks a mode first, and only that mode's targets matter. Planning the whole
  * effect would add up the targets of every mode.
  */
-function buildActivationVariants(
+function buildModeVariants(
   args: Parameters<typeof buildResolutionVariants>[0],
 ): AutomatedActionResolutionVariant[] | null {
-  const chooseOne = args.effect as { options?: Effect[]; choices?: Effect[] } | undefined;
+  const chooseOne = args.effect as
+    | { options?: Effect[]; choices?: Effect[]; chooser?: unknown }
+    | undefined;
   const modes = chooseOne?.options ?? chooseOne?.choices;
   if (
     (args.effect?.type !== "or" && args.effect?.type !== "choice") ||
     !modes ||
+    (chooseOne?.chooser !== undefined && chooseOne.chooser !== "CONTROLLER") ||
+    typeof args.baseResolutionInput?.choiceIndex === "number" ||
     modes.length > args.searchCaps.choiceIndices ||
     modes.some((mode) => inspectImmediateResolutionShape(mode).choiceCount > 0)
   ) {
@@ -1733,7 +1738,50 @@ function buildActivationVariants(
       choiceIndex,
     })),
   );
-  return variants.length > 0 ? variants : null;
+  if (variants.length > 0) {
+    return variants;
+  }
+  // A trigger must be answered, also when no mode can do anything.
+  return args.family === "resolveBag" ? buildResolutionVariants(args) : null;
+}
+
+/**
+ * Adds the legal answers. The cards of a mode may only come along when the player is asked for
+ * them right away, so a mode of which every answer is refused is tried without cards: the engine
+ * asks for them later.
+ */
+function addVariantCandidates(
+  args: {
+    actorId: PlayerId;
+    adapter: AutomatedActionPlannerAdapter;
+    diagnostics: AutomatedActionDiagnostic[];
+    candidates: AutomatedActionCandidate[];
+  },
+  effect: Effect | undefined,
+  variants: readonly AutomatedActionResolutionVariant[],
+  toCandidate: (variant: AutomatedActionResolutionVariant) => AutomatedActionCandidate,
+): void {
+  const { actorId, adapter, diagnostics, candidates } = args;
+  const refused = new Map<string, AutomatedActionResolutionVariant>();
+  const accepted = new Set<string>();
+  for (const variant of variants) {
+    const answer = `${variant.choiceIndex}:${variant.resolveOptional}`;
+    const before = candidates.length;
+    addValidatedCandidate(adapter, diagnostics, actorId, candidates, toCandidate(variant));
+    if (candidates.length > before) {
+      accepted.add(answer);
+    } else if (variant.targets?.length) {
+      refused.set(answer, { ...variant, targets: undefined });
+    }
+  }
+  if (!findModalEffect(effect)) {
+    return;
+  }
+  for (const [answer, variant] of refused) {
+    if (!accepted.has(answer)) {
+      addValidatedCandidate(adapter, diagnostics, actorId, candidates, toCandidate(variant));
+    }
+  }
 }
 
 function buildResolutionVariants(args: {
@@ -2317,7 +2365,7 @@ function enumerateResolveBagCandidates(args: {
   for (const bagEntry of bagEntries) {
     const extracted = extractBagEntry(bagEntry);
     runResolutionAttempts(extracted, candidates, (baseResolutionInput) => {
-      const variants = buildResolutionVariants({
+      const variants = buildModeVariants({
         adapter,
         analysisPlayerId: bagEntry.controllerId,
         bagId: bagEntry.id,
@@ -2332,19 +2380,17 @@ function enumerateResolveBagCandidates(args: {
         return;
       }
 
-      for (const variant of variants) {
-        addValidatedCandidate(adapter, diagnostics, actorId, candidates, {
-          family: "resolveBag",
-          bagId: bagEntry.id,
-          ...(typeof variant.choiceIndex === "number" ? { choiceIndex: variant.choiceIndex } : {}),
-          ...(variant.destinations ? { destinations: variant.destinations } : {}),
-          ...(typeof variant.namedCard === "string" ? { namedCard: variant.namedCard } : {}),
-          ...(typeof variant.resolveOptional === "boolean"
-            ? { resolveOptional: variant.resolveOptional }
-            : {}),
-          ...(variant.targets && variant.targets.length > 0 ? { targets: variant.targets } : {}),
-        });
-      }
+      addVariantCandidates(args, extracted.effect, variants, (variant) => ({
+        family: "resolveBag",
+        bagId: bagEntry.id,
+        ...(typeof variant.choiceIndex === "number" ? { choiceIndex: variant.choiceIndex } : {}),
+        ...(variant.destinations ? { destinations: variant.destinations } : {}),
+        ...(typeof variant.namedCard === "string" ? { namedCard: variant.namedCard } : {}),
+        ...(typeof variant.resolveOptional === "boolean"
+          ? { resolveOptional: variant.resolveOptional }
+          : {}),
+        ...(variant.targets && variant.targets.length > 0 ? { targets: variant.targets } : {}),
+      }));
     });
   }
 }
@@ -2407,19 +2453,17 @@ function enumerateResolveEffectCandidates(args: {
         return;
       }
 
-      for (const variant of variants) {
-        addValidatedCandidate(adapter, diagnostics, actorId, candidates, {
-          family: "resolveEffect",
-          effectId: pendingEffect.id,
-          ...(typeof variant.choiceIndex === "number" ? { choiceIndex: variant.choiceIndex } : {}),
-          ...(variant.destinations ? { destinations: variant.destinations } : {}),
-          ...(typeof variant.namedCard === "string" ? { namedCard: variant.namedCard } : {}),
-          ...(typeof variant.resolveOptional === "boolean"
-            ? { resolveOptional: variant.resolveOptional }
-            : {}),
-          ...(variant.targets && variant.targets.length > 0 ? { targets: variant.targets } : {}),
-        });
-      }
+      addVariantCandidates(args, extracted.effect, variants, (variant) => ({
+        family: "resolveEffect",
+        effectId: pendingEffect.id,
+        ...(typeof variant.choiceIndex === "number" ? { choiceIndex: variant.choiceIndex } : {}),
+        ...(variant.destinations ? { destinations: variant.destinations } : {}),
+        ...(typeof variant.namedCard === "string" ? { namedCard: variant.namedCard } : {}),
+        ...(typeof variant.resolveOptional === "boolean"
+          ? { resolveOptional: variant.resolveOptional }
+          : {}),
+        ...(variant.targets && variant.targets.length > 0 ? { targets: variant.targets } : {}),
+      }));
     });
   }
 }
@@ -2684,7 +2728,7 @@ function enumeratePlayCardCandidates(args: {
       });
       continue;
     }
-    const resolutionVariants = buildResolutionVariants({
+    const resolutionVariants = buildModeVariants({
       adapter,
       analysisPlayerId: actorId,
       diagnostics,
@@ -2719,18 +2763,17 @@ function enumeratePlayCardCandidates(args: {
       ),
     });
     for (const cost of costModes) {
-      for (const variant of plays) {
-        addValidatedCandidate(adapter, diagnostics, actorId, candidates, {
-          family: "playCard",
-          cardId,
-          cost,
-          ...(typeof variant.choiceIndex === "number" ? { choiceIndex: variant.choiceIndex } : {}),
-          ...(typeof variant.resolveOptional === "boolean"
-            ? { resolveOptional: variant.resolveOptional }
-            : {}),
-          ...(variant.targets && variant.targets.length > 0 ? { targets: variant.targets } : {}),
-        });
-      }
+      const effect = actionAbilities[0]?.effect as Effect | undefined;
+      addVariantCandidates(args, effect, plays, (variant) => ({
+        family: "playCard",
+        cardId,
+        cost,
+        ...(typeof variant.choiceIndex === "number" ? { choiceIndex: variant.choiceIndex } : {}),
+        ...(typeof variant.resolveOptional === "boolean"
+          ? { resolveOptional: variant.resolveOptional }
+          : {}),
+        ...(variant.targets && variant.targets.length > 0 ? { targets: variant.targets } : {}),
+      }));
     }
   }
 }
@@ -3079,7 +3122,7 @@ function enumerateActivateAbilityCandidates(args: {
         continue;
       }
 
-      const resolutionVariants = buildActivationVariants({
+      const resolutionVariants = buildModeVariants({
         adapter,
         analysisPlayerId: actorId,
         diagnostics,
