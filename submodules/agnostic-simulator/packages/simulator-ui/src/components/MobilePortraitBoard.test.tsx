@@ -3,7 +3,7 @@
 import { act, type ReactElement } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, test } from "vite-plus/test";
+import { describe, expect, test, vi } from "vite-plus/test";
 
 import {
   MobileBattlefieldLane,
@@ -174,39 +174,50 @@ describe("mobile portrait board primitives", () => {
     view.unmount();
   });
 
-  test("scroll cue buttons jump to the nearest field edge", async () => {
-    const scrollCalls: ScrollToOptions[] = [];
-    const view = await renderClient(
-      <MobileBattlefieldLane
-        scrollCueLabel="field cards"
-        scrollTargetSelector='[data-testid="field-cards"]'
-        scrollCues={{ before: true, after: true }}
-      >
-        <div
-          data-testid="field-cards"
-          ref={(node) => {
-            if (!node) return;
-            defineMetric(node, "clientWidth", 100);
-            defineMetric(node, "scrollWidth", 280);
-            node.scrollTo = (options?: ScrollToOptions | number) => {
-              if (typeof options === "object") {
-                scrollCalls.push(options);
-              }
-            };
-          }}
+  test.each([
+    [false, "smooth"],
+    [true, "instant"],
+  ])(
+    "scroll cue buttons jump to the nearest field edge (reduced motion: %s)",
+    async (reducedMotion, behavior) => {
+      // jsdom has no matchMedia.
+      vi.stubGlobal("matchMedia", (query: string) => ({
+        matches: reducedMotion && query === "(prefers-reduced-motion: reduce)",
+      }));
+      const scrollCalls: ScrollToOptions[] = [];
+      const view = await renderClient(
+        <MobileBattlefieldLane
+          scrollCueLabel="field cards"
+          scrollTargetSelector='[data-testid="field-cards"]'
+          scrollCues={{ before: true, after: true }}
         >
-          <div />
-        </div>
-      </MobileBattlefieldLane>,
-    );
+          <div
+            data-testid="field-cards"
+            ref={(node) => {
+              if (!node) return;
+              defineMetric(node, "clientWidth", 100);
+              defineMetric(node, "scrollWidth", 280);
+              node.scrollTo = (options?: ScrollToOptions | number) => {
+                if (typeof options === "object") {
+                  scrollCalls.push(options);
+                }
+              };
+            }}
+          >
+            <div />
+          </div>
+        </MobileBattlefieldLane>,
+      );
 
-    await clickButton(view.container, "Jump to right edge of field cards");
-    expect(scrollCalls.at(-1)).toMatchObject({ left: 180, behavior: "smooth" });
+      await clickButton(view.container, "Jump to right edge of field cards");
+      expect(scrollCalls.at(-1)).toMatchObject({ left: 180, behavior });
 
-    await clickButton(view.container, "Jump to left edge of field cards");
-    expect(scrollCalls.at(-1)).toMatchObject({ left: 0, behavior: "smooth" });
-    view.unmount();
-  });
+      await clickButton(view.container, "Jump to left edge of field cards");
+      expect(scrollCalls.at(-1)).toMatchObject({ left: 0, behavior });
+      view.unmount();
+      vi.unstubAllGlobals();
+    },
+  );
 
   test("renders a mirror ledger with stable slots for empty state variants", () => {
     const legends = ["Legend A", "Empty", "Used"];
