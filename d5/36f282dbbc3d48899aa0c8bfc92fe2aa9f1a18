@@ -1,0 +1,48 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-game/definition.ts
+  s_e4c6f0cd410830::t_9c87102aa721b0 297-316
+  s_e4c6f0cd410830::t_1c10edeb0af59f 249-251
+  s_b4b0b1cf66554c::t_4f61fc7241ffb3 296,317
+submodules/lorcana/packages/lorcana/lorcana-engine/src/core/engine/server-engine.ts
+  s_e4c6f0cd410830::t_ba35814cb7b60c 298
+  s_e4c6f0cd410830::t_adeb6f7276dc4e 245-252
+  s_e4c6f0cd410830::t_c6509a02a2371b 736
+  s_e4c6f0cd410830::t_80281afd1d7bca 57-63
+  s_e4c6f0cd410830::t_2910e9fbefdb85 229-230
+  s_e4c6f0cd410830::t_d5a20df037fbb9 796
+  s_e4c6f0cd410830::t_27d8a6cf65843b 742-749
+  s_e4c6f0cd410830::t_97a6dfa2107a45 308-314
+  s_e4c6f0cd410830::t_197251b8c51b19 801-808
+  s_e4c6f0cd410830::t_1ada955f6c6231 315-316
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/moves/core/play-card.ts
+  s_e4c6f0cd410830::t_1a30873c4e1bb8 153-160,203-204,2287-2291,2903-2907
+  s_e4c6f0cd410830::t_25c0edd7f2c7e7 161-202
+submodules/lorcana/packages/lorcana/lorcana-engine/src/core/runtime/match-runtime.types.ts
+  s_e4c6f0cd410830::t_71275af64e3e3e 76-78,84
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/guesses-while-playing.test.ts
+  s_e4c6f0cd410830::t_31a15422c51c21 62
+  s_e4c6f0cd410830::t_a577f315b9a283 1-61,63-123
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d536f282dbbc3d48899aa0c8bfc92fe2aa9f1a18",
+  "prompts": {},
+  "sessions": {
+    "s_b4b0b1cf66554c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "625c0496-1ffa-4199-883b-20bdc8e5c519",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    },
+    "s_e4c6f0cd410830": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "38c89785-ec19-4d28-bb06-241dd59a7b1c",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
