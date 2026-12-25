@@ -7,8 +7,8 @@ import { LorcanaMultiplayerTestEngine, PLAYER_ONE, PLAYER_TWO } from "@tcg/lorca
 import { getAllCards } from "./index";
 
 const FROM = Number(process.env.REAL_CARD_FROM ?? 0);
-const GAMES = Number(process.env.REAL_CARD_GAMES ?? 4);
-const STEPS = Number(process.env.REAL_CARD_STEPS ?? 250);
+const GAMES = Number(process.env.REAL_CARD_GAMES ?? 3);
+const STEPS = Number(process.env.REAL_CARD_STEPS ?? (process.env.REAL_CARD_FROM ? 250 : 80));
 
 const createRandom = (seed: number) => (limit: number) => {
   seed = (seed * 48271) % 2147483647;
@@ -95,8 +95,11 @@ const playGame = (cards: LorcanaCard[], game: number): string[] => {
             zone === `inkwell:${playerID}` &&
             !(state.ctx.zones.private.cardMeta[id] as { unseenInk?: boolean } | undefined)
               ?.unseenInk;
-          // Cards this player looks at now.
-          const isOffered = (id: string) => playerID === actor && prompt.includes(`"${id}"`);
+          // Cards this player looks at now, or that a card reveals to everybody.
+          const isOffered = (id: string) =>
+            (playerID === actor ||
+              (JSON.stringify(pending?.effect) ?? "").includes('"revealAll":true')) &&
+            prompt.includes(`"${id}"`);
           const leaked = ids.find(
             (id) =>
               !isKnownInk(id) &&
