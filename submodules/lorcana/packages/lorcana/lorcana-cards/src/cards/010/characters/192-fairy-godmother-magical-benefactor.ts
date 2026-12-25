@@ -81,6 +81,7 @@ export const fairyGodmotherMagicalBenefactor: CharacterCard = {
               },
               then: {
                 type: "scry",
+                revealAll: true,
                 amount: 1,
                 target: "CARD_OWNER",
                 chooser: "CARD_OWNER",

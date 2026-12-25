@@ -8,6 +8,7 @@
  */
 
 import { describe, expect, it } from "bun:test";
+import type { ScryEffect } from "@tcg/lorcana-types";
 import { canonicalCardsByPrintingId, cardsAuxKv } from "../data";
 import { getAllCards } from "./index";
 
@@ -43,6 +44,36 @@ describe("catalog integrity", () => {
     }
 
     expect(mismatches).toEqual([]);
+  });
+
+  it("a card that reveals the top of the deck shows it to everyone, and keeps a forced card", async () => {
+    const scries = (value: unknown): ScryEffect[] =>
+      Array.isArray(value)
+        ? value.flatMap(scries)
+        : value && typeof value === "object"
+          ? [
+              ...((value as { type?: unknown }).type === "scry" ? [value as ScryEffect] : []),
+              ...Object.values(value).flatMap(scries),
+            ]
+          : [];
+    const hidden: string[] = [];
+    const avoidable: string[] = [];
+    let checked = 0;
+    for (const card of await getAllCards()) {
+      for (const ability of (card.abilities ?? []) as { text?: string }[]) {
+        const text = ability.text ?? "";
+        if (!/reveals? the top/i.test(text)) continue;
+        for (const scry of scries(ability)) {
+          checked++;
+          if (!scry.revealAll) hidden.push(card.id);
+          const hand = scry.destinations?.find((destination) => destination.zone === "hand");
+          const mayTake = /may put [^.]* into (your|their) hand/i.test(text);
+          if (hand && !mayTake && !hand.remainder && !hand.min) avoidable.push(card.id);
+        }
+      }
+    }
+    expect(checked).toBeGreaterThan(20);
+    expect({ hidden, avoidable }).toEqual({ hidden: [], avoidable: [] });
   });
 
   it("no two cards share the same id", async () => {

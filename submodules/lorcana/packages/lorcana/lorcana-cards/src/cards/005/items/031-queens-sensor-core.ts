@@ -153,6 +153,7 @@ export const queensSensorCore: ItemCard = {
         ],
         target: "CONTROLLER",
         type: "scry",
+        revealAll: true,
       },
       id: "1xk-2",
       text: "ROYAL SEARCH {E}, 2 {I} — Reveal the top card of your deck. If it's a Princess or Queen character card, you may put it into your hand. Otherwise, put it on the top of your deck.",

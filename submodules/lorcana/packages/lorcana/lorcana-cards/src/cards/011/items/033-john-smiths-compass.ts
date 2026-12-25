@@ -86,6 +86,7 @@ export const johnSmithsCompass: ItemCard = {
       },
       effect: {
         type: "scry",
+        revealAll: true,
         amount: 1,
         target: "CONTROLLER",
         destinations: [

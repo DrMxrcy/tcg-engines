@@ -50,23 +50,27 @@ export const mulanReflecting: CharacterCard = {
     shift(2),
     {
       effect: {
-        type: "scry",
-        amount: 1,
-        target: "CONTROLLER",
-        revealAll: true,
-        destinations: [
-          {
-            zone: "play",
-            min: 0,
-            max: 1,
-            cost: "free",
-            filter: { type: "song" },
-          },
-          {
-            zone: "deck-top",
-            remainder: true,
-          },
-        ],
+        type: "optional",
+        chooser: "CONTROLLER",
+        effect: {
+          type: "scry",
+          amount: 1,
+          target: "CONTROLLER",
+          revealAll: true,
+          destinations: [
+            {
+              zone: "play",
+              min: 0,
+              max: 1,
+              cost: "free",
+              filter: { type: "song" },
+            },
+            {
+              zone: "deck-top",
+              remainder: true,
+            },
+          ],
+        },
       },
       id: "1ox-2",
       name: "HONOR TO THE ANCESTORS",

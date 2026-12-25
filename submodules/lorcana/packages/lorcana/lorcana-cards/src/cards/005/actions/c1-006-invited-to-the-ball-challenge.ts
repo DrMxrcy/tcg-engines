@@ -38,6 +38,7 @@ export const invitedToTheBallC1Challenge: ActionCard = {
         destinations: [
           {
             zone: "hand",
+            remainder: true,
             min: 0,
             max: 2,
             reveal: true,
@@ -54,6 +55,7 @@ export const invitedToTheBallC1Challenge: ActionCard = {
         ],
         target: "CONTROLLER",
         type: "scry",
+        revealAll: true,
       },
       id: "5ai-1",
       text: "Reveal the top 2 cards of your deck. Put revealed character cards into your hand. Put the rest on the bottom of your deck in any order.",
