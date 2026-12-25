@@ -822,7 +822,7 @@ function getCandidateKey(candidate: AutomatedActionCandidate): string {
     case "playCard":
       return `playCard:${candidate.cardId}:${typeof candidate.cost === "object" ? JSON.stringify(candidate.cost) : candidate.cost}:${candidate.choiceIndex ?? ""}:${candidate.resolveOptional ?? ""}:${candidate.targets?.join(",") ?? ""}`;
     case "activateAbility":
-      return `activateAbility:${candidate.cardId}:${candidate.abilityIndex}:${candidate.choiceIndex ?? ""}:${candidate.targets?.join(",") ?? ""}:${candidate.costs?.banishCharacters?.join(",") ?? ""}:${candidate.costs?.banishItems?.join(",") ?? ""}:${candidate.costs?.discardCards?.join(",") ?? ""}:${candidate.costs?.exertCharacters?.join(",") ?? ""}`;
+      return `activateAbility:${candidate.cardId}:${candidate.abilityIndex}:${candidate.choiceIndex ?? ""}:${candidate.targets?.join(",") ?? ""}:${candidate.costs?.banishCharacters?.join(",") ?? ""}:${candidate.costs?.banishItems?.join(",") ?? ""}:${candidate.costs?.discardCards?.join(",") ?? ""}:${candidate.costs?.exertCharacters?.join(",") ?? ""}:${candidate.costs?.exertItems?.join(",") ?? ""}:${candidate.costs?.revealCards?.join(",") ?? ""}`;
     case "quest":
       return `quest:${candidate.cardId}`;
     case "challenge":
@@ -2525,7 +2525,20 @@ function enumeratePlayCostModes(args: {
           .slice(0, 5)
           .map(({ id }) => id)
       : [];
-    for (const shiftTarget of getShiftCandidates(shiftRules)) {
+    // Duo Shift: every group of characters; the engine checks which names it has.
+    const { multiShift } = shiftRules;
+    const targetGroups = multiShift
+      ? enumerateBoundedCombinations(
+          getShiftCandidates(shiftRules),
+          multiShift.minTargets,
+          multiShift.maxTargets,
+          searchCaps.targetCombinationsPerFamily,
+        ).combinations
+      : [];
+    for (const [shiftTarget, ...additionalShiftTargets] of targetGroups) {
+      costModes.push({ cost: "shift", shiftTarget: shiftTarget!, additionalShiftTargets });
+    }
+    for (const shiftTarget of multiShift ? [] : getShiftCandidates(shiftRules)) {
       costModes.push({ cost: "shift", shiftTarget });
       if (deckBottomTargets.length === 5) {
         costModes.push({ cost: "shift", shiftTarget, deckBottomTargets });
@@ -2827,6 +2840,8 @@ function buildAbilityCostSelectionGroups(args: {
       : ability.cost?.exertCharacter
         ? 1
         : 0;
+  const requiredExertItems = Math.max(0, Math.floor(ability.cost?.exertItems ?? 0));
+  const requiredRevealCards = Math.max(0, Math.floor(ability.cost?.revealCards ?? 0));
   const requiredBanishItems =
     typeof ability.cost?.banishItem === "number"
       ? Math.max(0, Math.floor(ability.cost.banishItem))
@@ -2838,6 +2853,12 @@ function buildAbilityCostSelectionGroups(args: {
 
   const exertCandidatePool = actorCharacters.filter(
     (characterId) => !(ability.cost?.exert === true && characterId === cardId),
+  );
+  const exertItemPool = actorPlayCards.filter(
+    (candidateId) =>
+      adapter.getDefinitionByInstanceId(candidateId)?.cardType === "item" &&
+      getProjectedCard(adapter.board, candidateId)?.exerted !== true &&
+      !(ability.cost?.exert === true && candidateId === cardId),
   );
   const banishItemPool = actorPlayCards.filter(
     (candidateId) =>
@@ -2908,6 +2929,12 @@ function buildAbilityCostSelectionGroups(args: {
     !pushSelectionGroup("activateAbility", requiredExertCharacters, exertCandidatePool, (ids) => ({
       exertCharacters: ids,
     })) ||
+    !pushSelectionGroup("activateAbility", requiredExertItems, exertItemPool, (ids) => ({
+      exertItems: ids,
+    })) ||
+    !pushSelectionGroup("activateAbility", requiredRevealCards, actorHand, (ids) => ({
+      revealCards: ids,
+    })) ||
     !pushSelectionGroup("activateAbility", requiredBanishItems, banishItemPool, (ids) => ({
       banishItems: ids,
     })) ||
@@ -2950,6 +2977,8 @@ function buildAbilityCostSelectionGroups(args: {
         ...(next.banishItems ? { banishItems: next.banishItems } : {}),
         ...(next.discardCards ? { discardCards: next.discardCards } : {}),
         ...(next.exertCharacters ? { exertCharacters: next.exertCharacters } : {}),
+        ...(next.exertItems ? { exertItems: next.exertItems } : {}),
+        ...(next.revealCards ? { revealCards: next.revealCards } : {}),
       }),
       {},
     ),

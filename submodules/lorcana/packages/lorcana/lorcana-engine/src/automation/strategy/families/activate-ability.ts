@@ -10,6 +10,7 @@ function getAbilityComplexity(candidate: ActivateAbilityCandidate): number {
     (candidate.costs?.banishItems?.length ?? 0) +
     (candidate.costs?.discardCards?.length ?? 0) +
     (candidate.costs?.exertCharacters?.length ?? 0) +
+    (candidate.costs?.exertItems?.length ?? 0) +
     (typeof candidate.choiceIndex === "number" ? 1 : 0)
   );
 }
