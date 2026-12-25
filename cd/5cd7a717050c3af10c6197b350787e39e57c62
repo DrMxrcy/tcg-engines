@@ -1,0 +1,27 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/real-card-games.test.ts
+  s_e4c6f0cd410830::t_d577ebea098469 22-39,85-90,92-93,107
+  s_e4c6f0cd410830::t_9fcc17ca98fe04 6,21,100-106
+  s_e4c6f0cd410830::t_0940a0bd62c705 1-5,7-20,40-71,73-74,77-84,108-133,135,137,139,145-147
+  s_e4c6f0cd410830::t_4807da94856468 98-99
+  s_e4c6f0cd410830::t_254f213a26b30c 91
+  s_e4c6f0cd410830::t_25c0edd7f2c7e7 75-76
+  s_e4c6f0cd410830::t_10c066700327d4 134,136,138,140-144
+  s_e4c6f0cd410830::t_ad67afd05f00d5 94-97
+  s_e4c6f0cd410830::t_8fb5c00bce717b 72
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "cd5cd7a717050c3af10c6197b350787e39e57c62",
+  "prompts": {},
+  "sessions": {
+    "s_e4c6f0cd410830": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "38c89785-ec19-4d28-bb06-241dd59a7b1c",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
