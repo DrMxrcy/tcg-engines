@@ -1,6 +1,7 @@
 # 🗺️ Roadmap: tcg-engines (illumineer.ink engine work)
 
 ## 💡 Idea Incubator
+- Lorcana: the bot weighs what a card is worth when it chooses a discard
 - Rerun the search-bot comparison with the real Dogs deck once the app sends it ([notes](.roadmap/notes/2026-12-22-rerun-the-search-bot-comparison-with-the-real-dogs-deck-once-the-app-sends-it.md))
 - Verify ranks 26-50 of the play-rate list once the app sends it ([notes](.roadmap/notes/2026-12-22-verify-ranks-26-50-of-the-play-rate-list-once-the-app-sends-it.md))
 - Replay public game logs through the engine to check rules conformance ([notes](.roadmap/notes/2026-12-19-replay-public-game-logs-through-the-engine-as-a-rules-regression-corpus.md))
@@ -54,6 +55,9 @@
 ### [x] v0.8.9 — 100% · 5 items · shipped 2026-12-25 ([history](CHANGELOG.internal.md))
 
 ### [x] v0.8.10 — 100% · 9 items · shipped 2026-12-25 ([history](CHANGELOG.internal.md))
+
+### [ ] v0.8.11 — 0%
+- [ ] **#386 Lorcana: the bot takes seconds to list its moves on a very crowded board** `bug` — 0% ([plan](.roadmap/plans/386-lorcana-the-bot-takes-seconds-to-list-its-moves-on-a-very-crowded-board.md))
 
 ### [ ] v0.9.0 — 0%
 - [ ] **#251 Bot: quest with Support first when it makes a strength-based removal lethal** `feature` — 0% ([plan](.roadmap/plans/251-bot-quest-with-support-first-when-it-makes-a-strength-based-removal-lethal.md))

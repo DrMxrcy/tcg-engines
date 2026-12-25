@@ -1,4 +1,4 @@
-# Full pin handoff for the app: 5b6497aa5 (v0.8.1) -> 6b56eed7f (engine v0.8.10)
+# Full pin handoff for the app: 5b6497aa5 (v0.8.1) -> aedd75d77 (engine v0.8.10, released)
 
 Date: 2026-12-25. From the engine roadmap to illumineer.ink. No app file was changed.
 
@@ -6,9 +6,9 @@ The app is on engine v0.8.1 and skips nine versions. **This note is enough on it
 
 | | |
 |---|---|
-| New pin | `6b56eed7f7dab217afc585484311b3c095df55d7` |
+| New pin | `aedd75d774b7d30ee3c57c6d4d92739b5e94a831` |
 | Old pin | `5b6497aa5b018e8fe61feca0d9fdded7e86b7c94` |
-| Repository, branch | DrMxrcy/tcg-engines, `ink/app`: a fast-forward of 212 commits |
+| Repository, branch | DrMxrcy/tcg-engines, `ink/app`: a fast-forward of 213 commits |
 | Dependencies | none added or removed, no lockfile change |
 | New cards | none; 84 existing cards changed (list at the end) |
 
@@ -27,7 +27,7 @@ Follow "Moving the pin" in the app's `RULES.md`. These points are special to thi
 9. **Moves a player typed:** the app calls `dispatch` without `{ sentByPlayer: true }`. That is fine while every answer is built from the options the server listed. If any route passes on a player's own arguments, add the option there: only then does the engine hide what a guess at facedown ink or at the cards on a deck would tell. **Keep `withoutPrefilledHiddenTargets`** in `pending-decisions.ts` as a second guard.
 10. **"#960 step 3" in `decision-view.ts`** (one card shown for every mode of a choose-one) is no longer needed: each planned mode now carries only its own cards. It does no harm if it stays.
 
-11. **Prompts the planner used to list nothing for** now have answers, so `minimalAnswers` in `decision-answers.ts` steps in less often. Its order (least harmful first) then no longer applies to those prompts, also when a player's time runs out. For a discard of more than 8 cards the planner lists up to 70 ways, not every one, and the lists tend to share the cards the bot likes least; `minimalAnswers` gave up to 32.
+11. **Prompts the planner used to list nothing for** now have answers, so `minimalAnswers` in `decision-answers.ts` steps in less often. Its order (least harmful first) then no longer applies to those prompts, also when a player's time runs out. For a discard of more than 8 cards the planner lists up to 70 ways, not every one: those that keep the most expensive cards. `minimalAnswers` gave up to 32, also cheapest first.
 
 Points 3 to 7, 9, 10 and 11 come from reading the app's code, not from running it on the new pin.
 
@@ -122,10 +122,10 @@ Points 3 to 7, 9, 10 and 11 come from reading the app's code, not from running i
 
 ## 4. Results (fivem)
 
-| Suite | v0.8.2 | 6b56eed7f |
+| Suite | v0.8.2 | aedd75d77 |
 |---|---|---|
-| Engine | 1879 pass, 1 fail | 2123 pass, 0 fail |
-| Cards | 12044 pass, 7 fail | 12371 pass, 0 fail |
+| Engine | 1879 pass, 1 fail | 2124 pass, 0 fail |
+| Cards | 12044 pass, 7 fail | 12373 pass, 0 fail |
 | Server adapter | 52 pass | 60 pass |
 | Interaction | not recorded | 61 pass |
 | Types package | not recorded | 78 pass |
@@ -134,14 +134,15 @@ Points 3 to 7, 9, 10 and 11 come from reading the app's code, not from running i
 - Bot games: 100 with 2 players and the registry check, 40 with 4 (Coconut) and 40 with 3 (Pod). All have a winner, with no issues and no refused bot move.
 - Simulator: 1623 pass, 0 fail, one process per file.
 - The bot against every card: 11,130 starts, none stuck.
-- **New: random games with real cards**, 2 to 4 players, with every step checked for stuck players, refused offers, crashes and hidden cards shown: 262 games on this commit and 463 on the one before, no faults.
-- **Review of v0.8.10 while it was built:** an independent reviewer (a different model) found that an extra field made guesses free again and that a big discard took the bot 22 seconds. Both are fixed and confirmed. The last commit, which lists several discards instead of one, came after that review and has only the tests and runs above.
+- **New: random games with real cards**, 2 to 4 players, 566 games on this commit, no faults. Every step checks for a stuck player, a crash, a card of another hand among the offers, and that the one move it plays is accepted. What each player can see is checked at every fifth step.
+- **Reviews of v0.8.10:** while it was built, an independent reviewer (a different model) found that an extra field made guesses free again and that a big discard took the bot 22 seconds; both are fixed and confirmed. A second, fresh reviewer read the whole version for the release and found no blocker. Its findings on big discards and on this note are fixed in the last commit, which has its own tests and all runs above but no further independent review.
 - **Release review of v0.8.9:** a fresh independent reviewer (a different model) read the whole range and confirmed it after two rounds of fixes. It found that the player of a card could still choose what an opponent discards (Shere Khan, Sign the Scroll, Ursula's Trickery) and that the bot listed cards in an opponent's hand. Both are fixed. In more than 2 million old and new answers compared on 854 cards, the last fix refuses only one more kind of answer, The Bare Necessities above.
 - The app's own suites were **not** run on this pin.
 
 ## 5. Known, not fixed
 
 - **Engine client only:** before the server answers, a search of your own deck can look as if it found nothing, and a few labels in another player's prompt differ. The app does not use this client.
+- **386, planned for v0.8.11:** the bot can take seconds to list its moves on a very crowded board (30 characters a side). That is as old as v0.8.9 at least. New: when Transport Pod or Tuk Tuk can only be declined, finding that out takes about 0.3 s with 20 characters.
 - **Triggers of another player:** a player who has to answer another player's trigger (Friar Tuck) could name a card in that player's hand on an earlier commit. The new rule refuses it, but this card was not tested again.
 - **367:** in the shared replay store, a player who already has copies of old saves gets them copied once more.
 

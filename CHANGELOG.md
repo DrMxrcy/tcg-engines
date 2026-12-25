@@ -8,6 +8,10 @@ _Plus behind-the-scenes performance and reliability work._
 
 _Plus behind-the-scenes performance and reliability work._
 
+## v0.8.11 — (in progress)
+
+_Plus behind-the-scenes performance and reliability work._
+
 ## v0.8.10 — 2026-12-25
 
 Computer opponents always find an answer now, even with a crowded board or a very full hand, and a few card combinations that could fail now play as they should.

@@ -12,6 +12,11 @@ _Full work log — every item, including internal/dev work. The curated public c
 ### ✨ New
 - (pending) Bot: quest with Support first when it makes a strength-based removal lethal
 
+## v0.8.11 — (in progress)
+
+### 🐛 Fixed
+- (pending) Lorcana: the bot takes seconds to list its moves on a very crowded board
+
 ## v0.8.10 — 2026-12-25
 
 ### 🐛 Fixed
