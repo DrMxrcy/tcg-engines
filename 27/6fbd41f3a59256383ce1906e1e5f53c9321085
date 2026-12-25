@@ -1,0 +1,25 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/013/characters/099-mickey-mouse-minnie-mouse-adventuring-duo.test.ts
+  s_e4c6f0cd410830::t_99a2938a837ece 189-239
+submodules/lorcana/packages/lorcana/lorcana-engine/src/triggered-abilities/index.ts
+  s_e4c6f0cd410830::t_e4f1b11f6952da 57
+  s_e4c6f0cd410830::t_277f8a0e0ae7cb 2230-2257
+  s_e4c6f0cd410830::t_c0238b1276dd6a 2266-2271
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effect-resolver.ts
+  s_e4c6f0cd410830::t_7a482ba62e6096 56-58
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "276fbd41f3a59256383ce1906e1e5f53c9321085",
+  "prompts": {},
+  "sessions": {
+    "s_e4c6f0cd410830": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "38c89785-ec19-4d28-bb06-241dd59a7b1c",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
