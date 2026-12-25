@@ -37,3 +37,4 @@ created: 2026-12-25
 ## ⚖️ Rulings
 
 - **Ruling (2026-12-25, agent):** A refused guess at unseen deck cards is taken out and the card is played without it, instead of refusing every such answer: 124 existing tests answer a look in the same move.
+- **Ruling (2026-12-25, owner):** The owner approves the rulings above (2026-12-25). They are choices of the engine, not card rules, so there is no official answer to compare them with.

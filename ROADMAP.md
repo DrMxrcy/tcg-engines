@@ -58,6 +58,9 @@
 
 ### [ ] v0.8.11 — 0%
 - [ ] **#386 Lorcana: the bot takes seconds to list its moves on a very crowded board** `bug` — 0% ([plan](.roadmap/plans/386-lorcana-the-bot-takes-seconds-to-list-its-moves-on-a-very-crowded-board.md))
+- [ ] **#387 Lorcana: Hades - Ruthless Tyrant still draws when the damage is prevented or replaced** `bug` — 0% ([plan](.roadmap/plans/387-lorcana-hades-ruthless-tyrant-still-draws-when-the-damage-is-prevented-or-replaced.md))
+- [ ] **#388 Lorcana: a hit that Resist lowers to 0 uses up a damage shield (Lilo - Bundled Up)** `bug` — 0% ([plan](.roadmap/plans/388-lorcana-a-hit-that-resist-lowers-to-0-uses-up-a-damage-shield-lilo-bundled-up.md))
+- [ ] **#389 Lorcana: damage that Resist lowers to 0 does not count as dealt for Merida - Formidable Archer** `bug` — 0% ([plan](.roadmap/plans/389-lorcana-damage-that-resist-lowers-to-0-does-not-count-as-dealt-for-merida-formidable-archer.md))
 
 ### [ ] v0.9.0 — 0%
 - [ ] **#251 Bot: quest with Support first when it makes a strength-based removal lethal** `feature` — 0% ([plan](.roadmap/plans/251-bot-quest-with-support-first-when-it-makes-a-strength-based-removal-lethal.md))

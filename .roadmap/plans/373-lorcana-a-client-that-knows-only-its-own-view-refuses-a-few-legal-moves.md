@@ -37,3 +37,4 @@ created: 2026-12-24
 ## ⚖️ Rulings
 
 - **Ruling (2026-12-25, agent):** Accepted differences between the client's board and the server's: ids of hidden cards inside effects are left out instead of masked, so a bag entry of another player can show a different label or prompt kind to a player who does not choose; and before the server answers, a search of the own deck looks as if it found nothing. A client handler that throws still makes the sender's result a failure, although the server and the other clients have the move. A deck search lists the cards in deck order, because the player looks through the deck and it is shuffled afterwards.
+- **Ruling (2026-12-25, owner):** The owner approves the rulings above (2026-12-25). They are choices of the engine, not card rules, so there is no official answer to compare them with.

@@ -16,6 +16,9 @@ _Full work log — every item, including internal/dev work. The curated public c
 
 ### 🐛 Fixed
 - (pending) Lorcana: the bot takes seconds to list its moves on a very crowded board
+- (pending) Lorcana: Hades - Ruthless Tyrant still draws when the damage is prevented or replaced
+- (pending) Lorcana: a hit that Resist lowers to 0 uses up a damage shield (Lilo - Bundled Up)
+- (pending) Lorcana: damage that Resist lowers to 0 does not count as dealt for Merida - Formidable Archer
 
 ## v0.8.10 — 2026-12-25
 

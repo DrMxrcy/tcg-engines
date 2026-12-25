@@ -38,3 +38,4 @@ foundIn: 279
 ## ⚖️ Rulings
 
 - **Ruling (2026-12-24, agent):** No change: the cards are drawn when the damage is prevented, as the official answer for Teeth and Ambitions has it. The owner can overrule this.
+- **Ruling (2026-12-25, owner):** Replaces the earlier ruling. No cards are drawn when the damage is prevented or replaced; damage lowered to 0 by Resist still draws. The owner leaned to this, subject to a Discord check, which agrees: rules-discussion and rules-questions on the official Disney Lorcana server (2026-03-03 and 2026-06-06, Hades with Hercules - Mighty Leader or Rapunzel's shield, citing CR 6.1.5). The Teeth and Ambitions answer used before is about Resist only. The engine still draws; the fix is a new bug for v0.8.11.
