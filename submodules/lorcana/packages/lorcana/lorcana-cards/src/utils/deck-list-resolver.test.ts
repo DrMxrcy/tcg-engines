@@ -1,6 +1,11 @@
 import { describe, expect, it } from "bun:test";
-import { getAllCardsById } from "../cards";
-import { getLorcanaDisplayName, resolveLorcanaDeckListText } from "./deck-list-resolver";
+import { getAllCards, getAllCardsById } from "../cards";
+import {
+  getLorcanaDisplayName,
+  resolveLorcanaCardByDisplayNameFromPool,
+  resolveLorcanaDeckListText,
+  resolveLorcanaDeckListTextFromPool,
+} from "./deck-list-resolver";
 
 describe("deck-list-resolver", () => {
   it("resolves punctuation and case normalization variants", async () => {
@@ -59,6 +64,49 @@ describe("deck-list-resolver", () => {
     expect(result.diagnostics.unresolvedNames).toEqual(["Definitely Not A Real Lorcana Card"]);
     expect(result.diagnostics.malformedLines).toHaveLength(0);
     expect(result.cards).toHaveLength(0);
+  });
+
+  it("reads the names of the cards once, however many lines are unknown", async () => {
+    const [card] = await getAllCards();
+    let reads = 0;
+    const counted = Object.defineProperty({ ...card! }, "name", {
+      get: () => {
+        reads += 1;
+        return card!.name;
+      },
+    });
+    const lines = (count: number) =>
+      Array.from({ length: count }, (_, index) => `1 No Such Card ${index}`).join("\n");
+    const readsFor = (count: number) => {
+      reads = 0;
+      const { diagnostics } = resolveLorcanaDeckListTextFromPool(lines(count), [counted]);
+      expect(diagnostics.unresolvedNames).toHaveLength(count);
+      return reads;
+    };
+    expect(readsFor(1)).toBeGreaterThan(0);
+    expect(readsFor(50)).toBe(readsFor(1));
+  });
+
+  it("finds the same cards as a comparison with every card", async () => {
+    const allCards = await getAllCards();
+    const names = allCards
+      .filter((_, index) => index % 250 === 0)
+      .flatMap((card) => [
+        card.name,
+        getLorcanaDisplayName(card),
+        getLorcanaDisplayName(card).replaceAll("'", "").toUpperCase(),
+        ...(card.i18n.de ? [card.i18n.de.name] : []),
+      ]);
+    const { resolvedByCardName } = resolveLorcanaDeckListTextFromPool(
+      [...new Set(names)].map((name) => `1 ${name}`).join("\n"),
+      allCards,
+    );
+    expect(resolvedByCardName.size).toBeGreaterThan(20);
+    for (const [name, resolution] of resolvedByCardName) {
+      expect(resolution.matches.map((card) => card.id)).toEqual(
+        resolveLorcanaCardByDisplayNameFromPool(name, allCards).matches.map((card) => card.id),
+      );
+    }
   });
 
   it("resolves German localized card names", async () => {

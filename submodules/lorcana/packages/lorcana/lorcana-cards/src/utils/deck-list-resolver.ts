@@ -41,60 +41,42 @@ export function getLorcanaDisplayName(card: LorcanaCard): string {
   return getFullName(card);
 }
 
+/** Every name a card is found by: its name and full name, in each language it has. */
+function getCardDisplayNames(card: LorcanaCard): string[] {
+  const names = [card.name, getLorcanaDisplayName(card)];
+  for (const lang of LANGUAGES) {
+    const i18nProps = card.i18n[lang];
+    if (!i18nProps) continue;
+    names.push(i18nProps.name);
+    if (i18nProps.version) names.push(`${i18nProps.name} - ${i18nProps.version}`);
+  }
+  return names;
+}
+
 /**
  * Compare a query against a card by name + fullName with punctuation/case normalization.
  */
 export function displayNameMatchesLorcana(query: string, card: LorcanaCard): boolean {
-  const normalizedQuery = normalizeDisplayNameForMatch(query);
-  const normalizedName = normalizeDisplayNameForMatch(card.name);
-  const normalizedFullName = normalizeDisplayNameForMatch(getLorcanaDisplayName(card));
-
-  if (normalizedQuery === normalizedName || normalizedQuery === normalizedFullName) {
-    return true;
-  }
-
-  const normalizedQueryNoApostrophe = normalizeDisplayNameApostropheInsensitive(query);
-  const normalizedNameNoApostrophe = normalizeDisplayNameApostropheInsensitive(card.name);
-  const normalizedFullNameNoApostrophe = normalizeDisplayNameApostropheInsensitive(
-    getLorcanaDisplayName(card),
+  // Without apostrophes, names that are equal with them stay equal.
+  const wanted = normalizeDisplayNameApostropheInsensitive(query);
+  return getCardDisplayNames(card).some(
+    (name) => normalizeDisplayNameApostropheInsensitive(name) === wanted,
   );
+}
 
-  if (
-    normalizedQueryNoApostrophe === normalizedNameNoApostrophe ||
-    normalizedQueryNoApostrophe === normalizedFullNameNoApostrophe
-  ) {
-    return true;
-  }
-
-  // Check localized names (i18n) for non-English deck lists
-  for (const lang of LANGUAGES) {
-    const i18nProps = card.i18n[lang];
-    if (!i18nProps) continue;
-
-    const localizedName = i18nProps.name;
-    const localizedFullName = i18nProps.version
-      ? `${i18nProps.name} - ${i18nProps.version}`
-      : i18nProps.name;
-
-    const normLocalName = normalizeDisplayNameForMatch(localizedName);
-    const normLocalFullName = normalizeDisplayNameForMatch(localizedFullName);
-
-    if (normalizedQuery === normLocalName || normalizedQuery === normLocalFullName) {
-      return true;
-    }
-
-    const normLocalNameNoApo = normalizeDisplayNameApostropheInsensitive(localizedName);
-    const normLocalFullNameNoApo = normalizeDisplayNameApostropheInsensitive(localizedFullName);
-
-    if (
-      normalizedQueryNoApostrophe === normLocalNameNoApo ||
-      normalizedQueryNoApostrophe === normLocalFullNameNoApo
-    ) {
-      return true;
+/** The cards of a pool by each of their names, in pool order. */
+function indexCardsByDisplayName(cardPool: Iterable<LorcanaCard>): Map<string, LorcanaCard[]> {
+  const cardsByName = new Map<string, LorcanaCard[]>();
+  for (const card of cardPool) {
+    for (const name of new Set(
+      getCardDisplayNames(card).map(normalizeDisplayNameApostropheInsensitive),
+    )) {
+      const cards = cardsByName.get(name);
+      if (cards) cards.push(card);
+      else cardsByName.set(name, [card]);
     }
   }
-
-  return false;
+  return cardsByName;
 }
 
 /**
@@ -168,10 +150,22 @@ export function resolveLorcanaCardByDisplayNameFromPool(
   cardPool: Iterable<LorcanaCard>,
   options?: LorcanaDeckListResolverOptions,
 ): LorcanaDisplayNameResolution {
+  return resolveDisplayName(
+    cardName,
+    (name) => [...cardPool].filter((card) => displayNameMatchesLorcana(name, card)),
+    options,
+  );
+}
+
+function resolveDisplayName(
+  cardName: string,
+  findCards: (name: string) => LorcanaCard[],
+  options?: LorcanaDeckListResolverOptions,
+): LorcanaDisplayNameResolution {
   const trimmedName = cardName.trim();
   const resolvedCardName = resolveDisplayNameAliases(trimmedName, options);
 
-  const matches = [...cardPool].filter((card) => displayNameMatchesLorcana(resolvedCardName, card));
+  const matches = findCards(resolvedCardName);
   const selectedCard = preferredLorcanaPrinting(matches);
 
   return {
@@ -198,8 +192,13 @@ export function resolveLorcanaDeckListTextFromPool(
   const multiPrintingSelections: LorcanaDisplayNameResolution[] = [];
 
   const uniqueCardNames = [...new Set(entries.map((entry) => entry.cardName))];
+  // Read the pool once: a long list of unknown names must not cost a pool scan each.
+  const cardsByName = indexCardsByDisplayName(cardPool);
+  const findCards = (name: string) => [
+    ...(cardsByName.get(normalizeDisplayNameApostropheInsensitive(name)) ?? []),
+  ];
   for (const cardName of uniqueCardNames) {
-    const resolution = resolveLorcanaCardByDisplayNameFromPool(cardName, cardPool, options);
+    const resolution = resolveDisplayName(cardName, findCards, options);
     resolvedByCardName.set(cardName, resolution);
 
     if (!resolution.selectedCard) {
