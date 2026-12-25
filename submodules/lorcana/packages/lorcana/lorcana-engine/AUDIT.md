@@ -74,7 +74,6 @@ Table of Contents
    replay.ts ← ReplayEngine, ReplayBuilder, ReplayExporter
    persistence.ts ← PersistenceManager, InMemoryPersistence
    auth.ts ← Auth provider
-   security.ts ← Input validation, rate limiting
    engine/
    contracts.ts ← GameEngine, TransportAwareEngine interfaces
    server-engine.ts ← ServerEngine (authoritative host)
