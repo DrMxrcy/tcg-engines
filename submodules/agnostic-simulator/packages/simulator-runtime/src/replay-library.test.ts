@@ -7,6 +7,7 @@ import {
   loadReplayWithSource,
   parseReplayArchive,
   replayArchiveFilename,
+  ReplayArchiveError,
 } from "./replay-library";
 
 const playback: ReplayPlaybackV1 = {
@@ -135,6 +136,81 @@ describe("canonical replay archive", () => {
     await expect(parseReplayArchive(new File([bytes], "tampered.replay.zip"))).rejects.toThrow(
       "Replay manifest does not match replay.json",
     );
+  });
+});
+
+describe("crafted ZIP files", () => {
+  interface Entry {
+    name: string;
+    declaredSize?: number;
+    localOffset?: number;
+    method?: number;
+  }
+  /** One local entry with `data`, and a directory whose entries all describe those bytes. */
+  const craftedZip = (data: Uint8Array, entries: Entry[], directoryOffset?: number) => {
+    const local = new Uint8Array(30 + data.length);
+    new DataView(local.buffer).setUint32(0, 0x04034b50, true);
+    local.set(data, 30);
+    const directory = entries.map((entry) => {
+      const name = new TextEncoder().encode(entry.name);
+      const bytes = new Uint8Array(46 + name.length);
+      const view = new DataView(bytes.buffer);
+      view.setUint32(0, 0x02014b50, true);
+      view.setUint16(10, entry.method ?? 0, true);
+      view.setUint32(20, data.length, true);
+      view.setUint32(24, entry.declaredSize ?? data.length, true);
+      view.setUint16(28, name.length, true);
+      view.setUint32(42, entry.localOffset ?? 0, true);
+      bytes.set(name, 46);
+      return bytes;
+    });
+    const end = new Uint8Array(22);
+    const view = new DataView(end.buffer);
+    view.setUint32(0, 0x06054b50, true);
+    view.setUint16(10, entries.length, true);
+    view.setUint32(16, directoryOffset ?? local.length, true);
+    return new File([local, ...directory, end], "crafted.replay.zip");
+  };
+  const replayBytes = new TextEncoder().encode(JSON.stringify(playback));
+
+  it("reads a crafted file that is valid", async () => {
+    const imported = await parseReplayArchive(craftedZip(replayBytes, [{ name: "replay.json" }]));
+    expect(imported.replay.gameId).toBe("game-1");
+  });
+
+  it("refuses an uncompressed entry that declares another size", async () => {
+    await expect(
+      parseReplayArchive(craftedZip(replayBytes, [{ name: "replay.json", declaredSize: 0 }])),
+    ).rejects.toBeInstanceOf(ReplayArchiveError);
+  });
+
+  it("does not copy the same bytes for every directory entry", async () => {
+    const data = new Uint8Array(1024 * 1024);
+    const entries = Array.from({ length: 200 }, (_, index) => ({
+      name: `${index}.bin`,
+      declaredSize: 0,
+    }));
+    const slice = vi.spyOn(Uint8Array.prototype, "slice");
+    try {
+      await expect(parseReplayArchive(craftedZip(data, entries))).rejects.toBeInstanceOf(
+        ReplayArchiveError,
+      );
+      const copied = slice.mock.results.reduce(
+        (sum, result) => sum + (result.type === "return" ? result.value.byteLength : 0),
+        0,
+      );
+      expect(copied).toBeLessThan(2 * 1024 * 1024);
+    } finally {
+      slice.mockRestore();
+    }
+  });
+
+  it.each([
+    ["directory", craftedZip(replayBytes, [{ name: "replay.json" }], 0xfffffff0)],
+    ["entry", craftedZip(replayBytes, [{ name: "replay.json", localOffset: 0xfffffff0 }])],
+    ["compressed data", craftedZip(replayBytes, [{ name: "replay.json", method: 8 }])],
+  ])("gives the archive error for a bad %s", async (_, file) => {
+    await expect(parseReplayArchive(file)).rejects.toBeInstanceOf(ReplayArchiveError);
   });
 });
 
