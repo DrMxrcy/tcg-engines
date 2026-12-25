@@ -51,11 +51,7 @@
 
 ### [x] v0.8.8 — 100% · 2 items · shipped 2026-12-24 ([history](CHANGELOG.internal.md))
 
-### [ ] v0.8.9 — 50%
-- [ ] **#370 Lorcana: the engine server sends the full game state to every connected player** `bug` — 0% ([plan](.roadmap/plans/370-lorcana-the-engine-server-sends-the-full-game-state-to-every-connected-player.md))
-- [ ] **#373 Lorcana: a client that knows only its own view refuses a few legal moves** `bug` — 0% ([plan](.roadmap/plans/373-lorcana-a-client-that-knows-only-its-own-view-refuses-a-few-legal-moves.md))
-- [x] **#374 Lorcana: an answer to a prompt can add targets the prompt did not ask for** `bug` — 100% ([plan](.roadmap/plans/374-lorcana-an-answer-to-a-prompt-can-add-targets-the-prompt-did-not-ask-for.md))
-- [x] **#375 Lorcana: the bot can miss the only target Do Your Worst allows** `bug` — 100% ([plan](.roadmap/plans/375-lorcana-the-bot-can-miss-the-only-target-do-your-worst-allows.md))
+### [x] v0.8.9 — 100% · 5 items · shipped 2026-12-25 ([history](CHANGELOG.internal.md))
 
 ### [ ] v0.9.0 — 0%
 - [ ] **#251 Bot: quest with Support first when it makes a strength-based removal lethal** `feature` — 0% ([plan](.roadmap/plans/251-bot-quest-with-support-first-when-it-makes-a-strength-based-removal-lethal.md))

@@ -3,7 +3,7 @@ id: 373
 title: Lorcana: a client that knows only its own view refuses a few legal moves
 type: bug
 version: 0.8.9
-status: planned
+status: done
 created: 2026-12-24
 ---
 
@@ -21,10 +21,19 @@ created: 2026-12-24
 
 ## ✅ Acceptance
 - **Passes when:** the repro steps above no longer reproduce the symptom
+  > accepted: 2026-12-25 Ichabod Crane, Tiana, Pull the Lever!, Trust In Me and Cursed Merfolk play on a client with its own view; a filtered client beside every engine and card test refused no legal move and never threw; independent reviewer (sonnet): 114 random games, about 633000 checks, no hidden id sent and no move refused
 - **Passes when:** the regression test fails on the old code and passes on the fix
+  > accepted: 2026-12-25 own-view-client.test.ts in the cards and the engine: 5 of 5 and 3 of 3 fail on the old code, and the 2 cases added after the review fail on the code before them; all pass now
 - **Fails if:** a client learns a card or a deck position its player may not know, or the board of a client that gets the full state changes
 
 ## 🛠️ Checklist
-- [ ] Step 1: Write a reproduction test
-- [ ] Step 2: Apply the fix
-- [ ] Step 3: Verify suite is green
+- [x] Step 1: Write a reproduction test
+  > evidence: Suites at 1ed9b9ee7: engine 2120/0, cards 12352/0, adapter 60/0, interaction 61/0, types 78/0, simulator 1623/0, type checks clean. 180 bot games with 2, 3 and 4 players all end with a winner, no failed move. Independent review by a verifier (sonnet) at 15b88278d and 051e0b651; the last fix (1ed9b9ee7) had self-review and the reviewer's own probes only. (2026-12-25)
+- [x] Step 2: Apply the fix
+  > evidence: Suites at 1ed9b9ee7: engine 2120/0, cards 12352/0, adapter 60/0, interaction 61/0, types 78/0, simulator 1623/0, type checks clean. 180 bot games with 2, 3 and 4 players all end with a winner, no failed move. Independent review by a verifier (sonnet) at 15b88278d and 051e0b651; the last fix (1ed9b9ee7) had self-review and the reviewer's own probes only. (2026-12-25)
+- [x] Step 3: Verify suite is green
+  > evidence: Suites at 1ed9b9ee7: engine 2120/0, cards 12352/0, adapter 60/0, interaction 61/0, types 78/0, simulator 1623/0, type checks clean. 180 bot games with 2, 3 and 4 players all end with a winner, no failed move. Independent review by a verifier (sonnet) at 15b88278d and 051e0b651; the last fix (1ed9b9ee7) had self-review and the reviewer's own probes only. (2026-12-25)
+
+## ⚖️ Rulings
+
+- **Ruling (2026-12-25, agent):** Accepted differences between the client's board and the server's: ids of hidden cards inside effects are left out instead of masked, so a bag entry of another player can show a different label or prompt kind to a player who does not choose; and before the server answers, a search of the own deck looks as if it found nothing. A client handler that throws still makes the sender's result a failure, although the server and the other clients have the move. A deck search lists the cards in deck order, because the player looks through the deck and it is shuffled afterwards.
