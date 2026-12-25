@@ -1,4 +1,4 @@
-// Plan 370: a connection gets what its player may see, not the whole game.
+// Plan 370: a connection of a host that filters gets what its player may see, not the whole game.
 import { describe, expect, it } from "bun:test";
 import {
   PROTOCOL_VERSION,
@@ -18,7 +18,7 @@ const card = createMockCharacter({
 });
 
 /** A server as a host makes it, in the state of a fixture, with every connection open. */
-const open = (engine: LorcanaMultiplayerTestEngine, trustedConnections?: boolean) => {
+const open = (engine: LorcanaMultiplayerTestEngine, filterConnections = true) => {
   const state = engine.asServer().getState();
   const cardsMaps = engine.getCardsMaps();
   const server = new LorcanaServer({
@@ -27,7 +27,7 @@ const open = (engine: LorcanaMultiplayerTestEngine, trustedConnections?: boolean
     cardCatalog: engine.asServer().staticResources.cards,
     players: state.ctx.playerIds.map((id) => ({ id })),
     cardsMaps,
-    trustedConnections,
+    filterConnections,
   });
   server.restoreAuthoritativeSnapshot({ state, cardsMaps } as never);
   const connect = (id: string) => {
@@ -64,6 +64,16 @@ const playing = { hand: [card, card], inkwell: [card], deck: 4 };
 const setup = () => open(LorcanaMultiplayerTestEngine.createWithFixture(playing, playing));
 
 describe("what a connection receives", () => {
+  it("is the full state unless the host filters, because a client needs it", () => {
+    const { ids, server, two } = open(
+      LorcanaMultiplayerTestEngine.createWithFixture(playing, playing),
+      false,
+    );
+    const hand = ids("hand", PLAYER_ONE);
+    server.dispatch("passTurn", PLAYER_ONE, {});
+    expect(named(two.last(), hand)).toEqual(hand);
+  });
+
   it("names no card its player can't see", () => {
     const { ids, one, two, spectator } = setup();
     const [hand1, hand2] = [ids("hand", PLAYER_ONE), ids("hand", PLAYER_TWO)];
@@ -171,13 +181,5 @@ describe("what a connection receives", () => {
       });
       expect(named(last(), [played!])).toEqual([played!]);
     }
-  });
-
-  it("holds everything when the host trusts its connections", () => {
-    const { ids, two } = open(
-      LorcanaMultiplayerTestEngine.createWithFixture(playing, playing),
-      true,
-    );
-    expect(named(two.last(), ids("hand", PLAYER_ONE))).toEqual(ids("hand", PLAYER_ONE));
   });
 });

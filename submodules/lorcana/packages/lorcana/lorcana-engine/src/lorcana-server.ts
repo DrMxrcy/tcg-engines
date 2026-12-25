@@ -104,8 +104,8 @@ export type LorcanaEngineInit = {
    * server. Omitted: the normal server.
    */
   headless?: boolean;
-  /** See ServerEngineConfig.trustedConnections. Omitted: connections get only what they may see. */
-  trustedConnections?: boolean;
+  /** See ServerEngineConfig.filterConnections. Omitted: every connection gets the full state. */
+  filterConnections?: boolean;
   /**
    * Prebuilt static resources for exactly these `cardsMaps` and
    * `cardCatalog`, used by this server as given. The match runtime still
@@ -160,7 +160,7 @@ export class LorcanaServer extends LorcanaEngineBase {
       choosingFirstPlayer: init.goingFirst,
       _skipInitialization: init._skipInitialization,
       ...(this.#headless ? { headless: true } : {}),
-      trustedConnections: init.trustedConnections,
+      filterConnections: init.filterConnections,
       ...(init.staticResources && init.reuseStaticResources === true
         ? { reuseStaticResources: true }
         : {}),
