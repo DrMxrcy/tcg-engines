@@ -1,0 +1,25 @@
+submodules/agnostic-simulator/packages/gateway-client/src/manager.ts
+  s_e4c6f0cd410830::t_bbc634daabed9c 462-464
+  s_e4c6f0cd410830::t_dc473ea668cedf 973-977
+  s_e4c6f0cd410830::t_a99272edc05db3 641-647
+  s_e4c6f0cd410830::t_15af3da2335911 1060-1072
+submodules/agnostic-simulator/packages/gateway-client/src/manager.test.ts
+  s_e4c6f0cd410830::t_4d258c29c8b913 229-252
+  s_e4c6f0cd410830::t_164dcd8845033e 709-793
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e4bda50b886bfe39ba6e7518b6ba13b4e813b749",
+  "prompts": {},
+  "sessions": {
+    "s_e4c6f0cd410830": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "38c89785-ec19-4d28-bb06-241dd59a7b1c",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
