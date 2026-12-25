@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "1.0.0",
-  "nextId": 373,
+  "nextId": 375,
   "items": [
     {
       "id": 1,
@@ -3243,6 +3243,22 @@
       "type": "bug",
       "version": "0.8.8",
       "file": "plans/372-lorcana-the-server-adapter-accepts-the-real-card-id-of-ink-the-player-never-saw.md"
+    },
+    {
+      "id": 373,
+      "slug": "lorcana-a-client-that-knows-only-its-own-view-refuses-a-few-legal-moves",
+      "title": "Lorcana: a client that knows only its own view refuses a few legal moves",
+      "type": "bug",
+      "version": "0.8.9",
+      "file": "plans/373-lorcana-a-client-that-knows-only-its-own-view-refuses-a-few-legal-moves.md"
+    },
+    {
+      "id": 374,
+      "slug": "lorcana-an-answer-to-a-prompt-can-add-targets-the-prompt-did-not-ask-for",
+      "title": "Lorcana: an answer to a prompt can add targets the prompt did not ask for",
+      "type": "bug",
+      "version": "0.8.9",
+      "file": "plans/374-lorcana-an-answer-to-a-prompt-can-add-targets-the-prompt-did-not-ask-for.md"
     }
   ],
   "settings": {
@@ -3250,7 +3266,7 @@
     "gitTagOnRelease": false,
     "requireAcceptance": true
   },
-  "last_seen_sha": "793ed268faf8589f11b5726195aa0c26612f2ce9",
+  "last_seen_sha": "10bc179593b94845fb542025061f5faf5c582d78",
   "versionDates": {
     "0.1.1": "2026-12-12",
     "0.1.0": "2026-12-12",
@@ -3269,7 +3285,8 @@
     "0.8.4": "2026-12-24",
     "0.8.5": "2026-12-24",
     "0.8.6": "2026-12-24",
-    "0.8.7": "2026-12-24"
+    "0.8.7": "2026-12-24",
+    "0.8.8": "2026-12-24"
   },
   "releaseNotes": {
     "0.3.0": "A big round of rules accuracy for Lorcana games. Several cards now match their printed text exactly, multi-player effects resolve in the right order, revealed cards stay hidden once they move, and the computer opponent no longer gets stuck shuffling characters between locations. Saved games now reload exactly as they were, the Hyperia City ban list and set rules are in place, and two new promo cards are playable. Thanks for playing!",
