@@ -1,0 +1,19 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/007/actions/118-the-return-of-hercules.test.ts
+  s_e4c6f0cd410830::t_457fa7d7f28f26 11-12,50,53,56,68,70
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d908535f0ff1bfbd00e02b3061c0c4973e1ee3b7",
+  "prompts": {},
+  "sessions": {
+    "s_e4c6f0cd410830": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "38c89785-ec19-4d28-bb06-241dd59a7b1c",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
