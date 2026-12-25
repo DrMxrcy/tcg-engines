@@ -1,0 +1,87 @@
+.roadmap/config.json
+  s_e4c6f0cd410830::t_acf8b4c6a1b9a8 3381-3382
+  s_e4c6f0cd410830::t_ef00805e2b1978 3399-3400
+  s_e4c6f0cd410830::t_649c80e44534c5 3337-3344
+  s_e4c6f0cd410830::t_77b9bbcd582305 3360
+  s_e4c6f0cd410830::t_e045c546d69a4a 4,3345-3352
+CHANGELOG.md
+  s_e4c6f0cd410830::t_acf8b4c6a1b9a8 11
+  s_e4c6f0cd410830::t_ef00805e2b1978 13
+.roadmap/plans/382-lorcana-the-bot-has-no-answer-when-it-must-discard-more-than-8-cards.md
+  s_e4c6f0cd410830::t_f346e609fbcb93 15-16,19-20,27
+  s_e4c6f0cd410830::t_8d9f948ce11bdb 24
+  s_e4c6f0cd410830::t_4e0f1a65dec27d 6,26,30-35
+CLAUDE.md
+  s_e4c6f0cd410830::t_3b00c2c0a2675f 24
+.roadmap/plans/378-lorcana-the-bot-has-no-answer-when-declining-tuk-tuk-is-the-only-legal-one.md
+  s_e4c6f0cd410830::t_faf202578821a8 15-16,19-20,27
+  s_e4c6f0cd410830::t_3a9ad13c79c3e8 24,26
+  s_e4c6f0cd410830::t_efc2771c2f0d4d 6,30-35
+.roadmap/plans/379-lorcana-glimmer-vs-glimmer-passes-the-check-and-then-fails-against-john-smith.md
+  s_e4c6f0cd410830::t_fcbc975ba86097 26
+  s_e4c6f0cd410830::t_91bc5ae52d2018 15-16,19-20,27
+  s_e4c6f0cd410830::t_1b9d722dacd6f1 24
+  s_e4c6f0cd410830::t_3c40dbb2fed003 6,30-35
+.roadmap/plans/384-lorcana-random-games-with-real-cards-check-every-step-for-stuck-moves-and-hidden-cards.md
+  s_e4c6f0cd410830::t_acf8b4c6a1b9a8 6,27,31-34
+  s_e4c6f0cd410830::t_126064d93cbfb9 25
+  s_e4c6f0cd410830::t_85fdf06722f542 14-15,18-21,24,26,28
+  s_e4c6f0cd410830::t_649c80e44534c5 1-5,7-13,16-17,22-23,29-30
+.roadmap/plans/377-lorcana-the-bot-has-no-answer-for-mystical-tree-at-the-start-of-a-turn.md
+  s_e4c6f0cd410830::t_77b9bbcd582305 6,30-35
+  s_e4c6f0cd410830::t_7565b12e616900 26
+  s_e4c6f0cd410830::t_43a9e17a4508a9 15-16,19-20,27
+  s_e4c6f0cd410830::t_615f5912e4b751 24
+.roadmap/plans/383-lorcana-the-bot-has-no-answer-when-declining-transport-pod-is-the-only-legal-one.md
+  s_e4c6f0cd410830::t_5e87590d9e393f 15-16,19-20,27
+  s_e4c6f0cd410830::t_ddf2f9ce35b884 6,26,30-35
+  s_e4c6f0cd410830::t_c0594a2db64475 24
+ROADMAP.md
+  s_e4c6f0cd410830::t_acf8b4c6a1b9a8 56
+.roadmap/plans/385-lorcana-the-bot-has-no-answer-to-a-target-choice-of-alma-madrigal.md
+  s_e4c6f0cd410830::t_54cc1bdf42be8a 15-16,19-20,27
+  s_e4c6f0cd410830::t_e045c546d69a4a 1-5,7-14,17-18,21-23,25,28-29
+  s_e4c6f0cd410830::t_111e5c90c59c69 24
+  s_e4c6f0cd410830::t_fadfe271f5da8b 6,26,30-35
+.roadmap/notes/2026-12-25-app-pin-handoff-full-0.8.1-to-0.8.10-6b56eed7f.md
+  s_e4c6f0cd410830::t_7ad64628eb565d 1-258
+CHANGELOG.internal.md
+  s_e4c6f0cd410830::t_ddf2f9ce35b884 24
+  s_e4c6f0cd410830::t_fadfe271f5da8b 25
+  s_e4c6f0cd410830::t_55d19361d9a264 21
+  s_e4c6f0cd410830::t_cbd28c3bcffbe7 22
+  s_e4c6f0cd410830::t_efc2771c2f0d4d 19
+  s_e4c6f0cd410830::t_77b9bbcd582305 18
+  s_e4c6f0cd410830::t_acf8b4c6a1b9a8 15,28
+  s_e4c6f0cd410830::t_4e0f1a65dec27d 23
+  s_e4c6f0cd410830::t_649c80e44534c5 27
+  s_e4c6f0cd410830::t_22a00204842e3a 20,26
+.roadmap/plans/381-lorcana-targets-sent-while-playing-a-character-item-or-location-are-ignored-instead-of-refused.md
+  s_e4c6f0cd410830::t_4b0a607725474c 23
+  s_e4c6f0cd410830::t_f866f2f850cb2f 24,36-39
+  s_e4c6f0cd410830::t_814cb655ee410a 15-16,19-20,27
+  s_e4c6f0cd410830::t_cbd28c3bcffbe7 6,26,30-35
+  s_e4c6f0cd410830::t_de902067185e8f 25
+.roadmap/plans/380-lorcana-a-refused-guess-tells-which-cards-are-on-top-of-your-own-deck.md
+  s_e4c6f0cd410830::t_55d19361d9a264 6,26,30-35
+  s_e4c6f0cd410830::t_79443953191149 15-16,19,27
+  s_e4c6f0cd410830::t_695ae4b0bd5601 24
+  s_e4c6f0cd410830::t_21b1a85e2f4ae6 20,39
+  s_e4c6f0cd410830::t_c8b91b87b75431 36-38
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f3da225dc375268058a1e57370c28ff4770baa58",
+  "prompts": {},
+  "sessions": {
+    "s_e4c6f0cd410830": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "38c89785-ec19-4d28-bb06-241dd59a7b1c",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
