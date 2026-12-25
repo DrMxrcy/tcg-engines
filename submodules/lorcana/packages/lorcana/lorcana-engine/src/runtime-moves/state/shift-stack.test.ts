@@ -121,7 +121,7 @@ describe("shift-stack: every temporary effect", () => {
   it("moves to the shifted character, and back when a temporary shift ends", () => {
     const { ctx, metaStore } = createShiftContext({ [BASE_ID]: createEffectsMeta() });
     const expected = temporaryFields(createEffectsMeta());
-    expect(Object.keys(expected)).toHaveLength(14);
+    expect(Object.keys(expected)).toHaveLength(15);
 
     attachShiftStack(ctx, TOP_ID, BASE_ID, PLAYER_ONE);
     expect(temporaryFields(metaStore[TOP_ID])).toEqual(expected);
