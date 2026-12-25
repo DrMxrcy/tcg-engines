@@ -101,6 +101,29 @@ describe("the answer that names unseen ink by its slot", () => {
     }
   });
 
+  it("a refusal is the same for a right and a wrong guess of the card in the slot", () => {
+    for (const start of [() => setup(returnInk), setupPending]) {
+      const { engine, ink } = start();
+      const [bagItem] = engine.getBoard("playerOne").bagEffects;
+      const [pending] = engine.getBoard("playerOne").pendingEffects;
+      const refusal = (targets: string[]) => {
+        const args = bagItem
+          ? { bagId: bagItem.id, params: { targets } }
+          : { effectId: pending!.id, params: { targets } };
+        const result = engine
+          .asServer()
+          .validateMove(bagItem ? "resolveBag" : "resolveEffect", { args } as never);
+        expect(result.valid).toBe(false);
+        return result;
+      };
+      const right = String(ink[2]);
+      const wrong = "t999999";
+      expect(refusal([slot, right])).toEqual(refusal([slot, wrong]));
+      expect(refusal([right, slot])).toEqual(refusal([wrong, slot]));
+      expect(refusal([slot, `|${right}|`])).toEqual(refusal([slot, `|${wrong}|`]));
+    }
+  });
+
   it("is sent by a client that shows its own result and knows only its own view", () => {
     const { engine } = setupPending();
     const server = engine.getServerEngine();
