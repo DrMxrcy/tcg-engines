@@ -193,3 +193,63 @@ no number here
     expect(invalid).toEqual([]);
   });
 });
+
+describe("oversized input", () => {
+  it("refuses a quantity no deck needs", () => {
+    expect(parseDeckListTextWithErrors("999999999 Elsa\n99 Dalmatian Puppy")).toEqual({
+      entries: [
+        {
+          quantity: 99,
+          cardName: "Dalmatian Puppy",
+          source: "99 Dalmatian Puppy",
+          lineNumber: 2,
+        },
+      ],
+      invalid: [{ kind: "malformed", text: "999999999 Elsa", lineNumber: 1 }],
+    });
+    expect(parseDeckListText("999999999 Elsa")).toEqual([]);
+  });
+
+  it("refuses an endless line quickly", () => {
+    const started = performance.now();
+    const { entries, invalid } = parseDeckListTextWithErrors(`1 ${"(".repeat(200_000)}`);
+    expect(performance.now() - started).toBeLessThan(500);
+    expect(entries).toEqual([]);
+    expect(invalid).toHaveLength(1);
+    expect(invalid[0]!.text.length).toBeLessThanOrEqual(300);
+  });
+
+  it("stops after 1,000 lines and reports where", () => {
+    const { entries, invalid } = parseDeckListTextWithErrors("1 Elsa\n".repeat(5_000));
+    expect(entries).toHaveLength(1_000);
+    expect(invalid).toEqual([{ kind: "malformed", text: "1 Elsa", lineNumber: 1_001 }]);
+  });
+
+  it("stops after 1,000 blank lines and reports where", () => {
+    const started = performance.now();
+    const { entries, invalid } = parseDeckListTextWithErrors("\n".repeat(5_000_000));
+    expect(performance.now() - started).toBeLessThan(100);
+    expect(entries).toEqual([]);
+    expect(invalid).toEqual([{ kind: "malformed", text: "", lineNumber: 1_001 }]);
+  });
+
+  it("accepts exactly 1,000 lines with a line break at the end", () => {
+    const { entries, invalid } = parseDeckListTextWithErrors("1 Elsa\n".repeat(1_000));
+    expect(entries).toHaveLength(1_000);
+    expect(invalid).toEqual([]);
+  });
+
+  it("ignores a long note below the maybeboard header", () => {
+    const text = `1 Elsa\n--- MAYBEBOARD\n${"note ".repeat(200)}`;
+    expect(parseDeckListTextWithErrors(text).invalid).toEqual([]);
+  });
+
+  it("strips only the last parenthetical", () => {
+    const name = (line: string) => parseDeckListText(line)[0]?.cardName;
+    expect(name("1 Elsa (A) (Set)")).toBe("Elsa (A)");
+    expect(name("1 Elsa(Set)")).toBe("Elsa");
+    expect(name("1 Elsa ((Set)")).toBe("Elsa");
+    expect(name("1 Elsa ()")).toBe("Elsa ()");
+    expect(name("1 (Set)")).toBe("(Set)");
+  });
+});
