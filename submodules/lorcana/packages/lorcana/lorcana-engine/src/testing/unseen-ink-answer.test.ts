@@ -171,6 +171,30 @@ describe("the answer that names unseen ink by its slot", () => {
     }
   });
 
+  it("an id in a field the move does not read gives no answer", () => {
+    const replies = [2, "deck"].map((where) => {
+      const { engine, ink } = setup({ type: "gain-lore", amount: 1, target: "CONTROLLER" });
+      const server = engine.asServer();
+      const guess = where === 2 ? ink[2]! : engine.getCardInstanceIdsInZone("deck", PLAYER_ONE)[0]!;
+      const { client, server: serverSide } = createInMemoryTransportPair();
+      const received: ServerMessage[] = [];
+      client.onMessage((message) => received.push(message));
+      expect(engine.asPlayerTwo().passTurn()).toBeSuccessfulCommand();
+      server.acceptConnection(PLAYER_ONE, serverSide);
+      client.send({
+        type: "UPDATE_ACTION",
+        prevStateID: server.getStateID(),
+        command: { commandID: "probe", move: "passTurn", input: { args: { x: guess } } },
+        protocolVersion: PROTOCOL_VERSION,
+        matchID: server.getState().ctx.matchID,
+      } as never);
+      const reply = received.at(-1) as { type: string; processedCommand?: { input: unknown } };
+      expect(reply.processedCommand?.input).toEqual({ args: { x: guess } });
+      return reply.type;
+    });
+    expect(replies).toEqual(["UPDATE_FULL", "UPDATE_FULL"]);
+  });
+
   it("is sent by a client that shows its own result and knows only its own view", () => {
     const { engine } = setupPending();
     const server = engine.getServerEngine();

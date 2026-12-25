@@ -210,13 +210,12 @@ export class ServerEngine implements GameEngine {
         return;
       }
 
-      const hiddenCard = this.runtime
+      const { input, namesHiddenCard } = this.runtime
         .getRuntimeConfig()
-        .hiddenCardInInput?.(this.runtime.getState(), playerId, message.command.input);
-      if (hiddenCard === "refused") {
-        this.sendError(playerId, "INVALID_MOVE", HIDDEN_CARD_REFUSAL, false);
-        return;
-      }
+        .readClientInput?.(this.runtime.getState(), playerId, message.command.input) ?? {
+        input: message.command.input,
+        namesHiddenCard: false,
+      };
 
       if (this.debug) {
         logger.debug(
@@ -232,7 +231,7 @@ export class ServerEngine implements GameEngine {
       const shouldPostProcess =
         this.shouldPostProcessClientCommand?.(playerId, message.command) ?? true;
       const result = this.runtime.processCommand(
-        message.command,
+        { ...message.command, input },
         playerId,
         message.prevStateID,
         commandTimestamp,
@@ -245,7 +244,8 @@ export class ServerEngine implements GameEngine {
           : true;
         const undoable = result.undoable && postProcessUndoable;
         const processedResult = this.withPacketAnimations(
-          { ...result, undoable },
+          // The answer repeats the player's own words, not which of them were taken out.
+          { ...result, undoable, processedCommand: message.command },
           previousState,
           message.command,
           playerId,
@@ -270,7 +270,7 @@ export class ServerEngine implements GameEngine {
 
         this.broadcastStateUpdate(processedResult, newStateID);
       } else {
-        const error = hiddenCard ? HIDDEN_CARD_REFUSAL : result.error || "Command failed";
+        const error = namesHiddenCard ? HIDDEN_CARD_REFUSAL : result.error || "Command failed";
         this.sendError(playerId, "INVALID_MOVE", error, false);
       }
     } else if (isUndoRequestMessage(message)) {

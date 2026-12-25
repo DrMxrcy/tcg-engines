@@ -225,12 +225,21 @@ export const lorcanaRuntimeConfig: MatchRuntimeConfig = {
 
   // A player names ink they never saw by its slot (CR 7.5.4). Only their own message is checked:
   // bots and the server itself name every card by its id.
-  hiddenCardInInput: (state, playerId, input) => {
+  readClientInput: (state, playerId, input) => {
     const roleCtx = { role: "player", playerID: playerId } as const;
     const named = [...collectChoiceCardIds(input)];
-    if (named.some((id) => isUnseenInk(state, roleCtx, id))) return "refused";
     const isHidden = createHiddenIdCheck(state, roleCtx, getOfferedCardIds(state, roleCtx));
-    return named.some(isHidden) ? "guess" : undefined;
+    if (!named.some(isHidden)) return { input, namesHiddenCard: false };
+    // Not refused here: a refusal of an id the move does not read would tell which card is ink.
+    const hideInk = (value: unknown): unknown => {
+      if (typeof value === "string") {
+        return isUnseenInk(state, roleCtx, value) ? `unknown:${value}` : value;
+      }
+      if (Array.isArray(value)) return value.map(hideInk);
+      if (!value || typeof value !== "object") return value;
+      return Object.fromEntries(Object.entries(value).map(([key, child]) => [key, hideInk(child)]));
+    };
+    return { input: hideInk(input) as typeof input, namesHiddenCard: true };
   },
 
   // This return ALL the data the UI needs to render the board.

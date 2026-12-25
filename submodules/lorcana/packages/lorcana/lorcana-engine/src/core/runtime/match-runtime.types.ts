@@ -72,14 +72,14 @@ interface MatchRuntimeConfigCore {
     projectionCtx?: RuntimeBoardProjectionContext,
   ) => FilteredMatchView;
   /**
-   * What a move a player sent names among the cards hidden from that player: `"refused"` for a
-   * card a player may never name by its id, `"guess"` for any other.
+   * Reads a move a player sent: `input` without the ids of cards a player may never name by
+   * their id, and whether it named any card hidden from that player.
    */
-  hiddenCardInInput?: (
+  readClientInput?: <T>(
     state: MatchState,
     playerId: string,
-    input: unknown,
-  ) => "refused" | "guess" | undefined;
+    input: T,
+  ) => { input: T; namesHiddenCard: boolean };
   deriveRuntimeCard: RuntimeCardDeriver;
   // TODO: Setup should also include ctx
   setup: (args: SetupArgs) => LorcanaG;
