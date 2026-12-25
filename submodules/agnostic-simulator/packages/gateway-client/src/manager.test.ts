@@ -772,6 +772,7 @@ describe("gateway-client manager", () => {
         const refresh = vi.fn(async () => (current = issue()));
         mgr.acquire("gundam", { credentials: { get: () => current, refresh } });
         const welcome = () => {
+          authOpts().auth(() => {});
           fakes[0].__emit("connect");
           fakes[0].__emit("welcome", { authenticated: true });
         };
