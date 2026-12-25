@@ -1344,6 +1344,10 @@ export const activateAbility: LorcanaMoveDefinition<"activateAbility"> = {
       cardId as CardInstanceId,
     );
     let targets: CardInstanceId[] | undefined = normalizeActivateAbilityTargets(ctx.args.targets);
+    // The slots of the checked targets, not those next to other selections.
+    let slottedTargets: SlottedTargetInput | undefined = isSlottedTargetInput(ctx.args.targets)
+      ? ctx.args.targets
+      : undefined;
     if (ctx.args.effectSelections) {
       const merged = mergeActivateAbilityEffectSelectionsToTargets(
         effectResolutionSlots.map((s) => s.kind),
@@ -1351,6 +1355,7 @@ export const activateAbility: LorcanaMoveDefinition<"activateAbility"> = {
       );
       if (merged !== undefined) {
         targets = merged;
+        slottedTargets = undefined;
       }
     }
 
@@ -1616,8 +1621,8 @@ export const activateAbility: LorcanaMoveDefinition<"activateAbility"> = {
     }
     // Forward the original slotted input so slot-aware resolvers (move-damage,
     // move-to-location, etc.) can read targets by slot key instead of position.
-    if (isSlottedTargetInput(ctx.args.targets)) {
-      resolutionInput.slottedTargets = ctx.args.targets as SlottedTargetInput;
+    if (slottedTargets) {
+      resolutionInput.slottedTargets = slottedTargets;
     }
     if (revealedCostCards.length > 0) {
       resolutionInput.eventSnapshot = {

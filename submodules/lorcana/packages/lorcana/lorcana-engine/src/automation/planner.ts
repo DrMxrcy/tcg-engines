@@ -1860,7 +1860,8 @@ function buildResolutionVariants(args: {
     baseTargets: baseResolutionInput?.targets,
     selectionContext: baseResolutionInput?.selectionContext,
     diagnostics,
-    effect: planningEffect,
+    // The chosen mode asks for its own targets afterwards.
+    effect: pendingKind === "choice-selection" ? undefined : planningEffect,
     excludedTargetId,
     family,
     sourceCardId,
