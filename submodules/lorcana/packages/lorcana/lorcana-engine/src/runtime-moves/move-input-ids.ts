@@ -104,10 +104,17 @@ function withOfferedInkIds<
   for (const entry of [...(pendingEffects ?? []), ...(triggeredAbilities?.bag.items ?? [])] as {
     chooserId?: unknown;
     controllerId?: unknown;
+    effect?: unknown;
     selectionContext?: unknown;
   }[]) {
-    if ((entry.chooserId ?? entry.controllerId) === ctx.playerId) {
+    if ((entry.chooserId ?? entry.controllerId) !== ctx.playerId) continue;
+    if (entry.selectionContext) {
       collectIds(entry.selectionContext, offered);
+    } else if (JSON.stringify(entry.effect ?? null).includes("inkwell")) {
+      // A trigger in the bag has no stored prompt; its own target check decides.
+      for (const [zoneKey, cardIds] of Object.entries(zoneCards)) {
+        if (zoneKey.startsWith("inkwell:")) collectIds(cardIds, offered);
+      }
     }
   }
   const translate = (value: unknown): unknown => {

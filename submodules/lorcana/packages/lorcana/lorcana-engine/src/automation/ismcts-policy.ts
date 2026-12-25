@@ -220,6 +220,8 @@ function relabelIds(value: unknown, relabel: ReadonlyMap<string, string>): unkno
  *   relabelled to the card dealt into that card's slot, so they name the
  *   slot, never the real hidden card. The slot's position is what the seat
  *   saw happen (a card went into the inkwell, onto the bottom of a deck).
+ * - `relabel` maps each real hidden card to the card dealt into its slot, for a move that
+ *   names the slot (a choice among facedown ink).
  * - The copy gets its own match id (engine caches are keyed by it), its own
  *   rules seed and no time control.
  */
@@ -228,7 +230,7 @@ function sampleDeterminization(
   hidden: HiddenInformation,
   seed: string,
   matchID: string,
-): LorcanaMatchState {
+): { state: LorcanaMatchState; relabel: ReadonlyMap<string, string> } {
   const sampled = structuredClone(state) as LorcanaMatchState;
   const random = createFastRolloutRandom(seed);
   const dealt = new Map<string, string[]>();
@@ -291,7 +293,7 @@ function sampleDeterminization(
   sampled.ctx.matchID = matchID;
   sampled.ctx.random.seed = seed;
   sampled.ctx.time = { mode: "none" };
-  return sampled;
+  return { state: sampled, relabel };
 }
 
 /** A headless server of the same class holding `state`; the real server is untouched. */
@@ -338,7 +340,7 @@ export function determinizeLorcanaStateForActor(
     readHiddenInformation(server, actorId, cardsMaps),
     String(seed),
     `${state.ctx.matchID}::ismcts:${String(seed)}`,
-  );
+  ).state;
 }
 
 /** 1 for a win, 0 for a loss, else the lore difference mapped into [0, 1]. */
@@ -431,16 +433,13 @@ export function chooseIsmctsMove(
     if (index < 0) break;
     const iterationSeed = `${context}|${attempt}`;
     attempt += 1;
-    const copy = createDeterminizedServer(
-      server,
-      sampleDeterminization(
-        state,
-        hidden,
-        `${iterationSeed}|deal`,
-        `${state.ctx.matchID}::ismcts:${iterationSeed}`,
-      ),
-      cardsMaps,
+    const sample = sampleDeterminization(
+      state,
+      hidden,
+      `${iterationSeed}|deal`,
+      `${state.ctx.matchID}::ismcts:${iterationSeed}`,
     );
+    const copy = createDeterminizedServer(server, sample.state, cardsMaps);
 
     const choice = choices[index] as IsmctsChoice;
     let applied: boolean;
@@ -459,7 +458,10 @@ export function chooseIsmctsMove(
       }
       applied = true;
     } else {
-      applied = copy.executeAutomatedActionCandidateForCurrentActor(choice, { actorId }).success;
+      applied = copy.executeAutomatedActionCandidateForCurrentActor(
+        relabelIds(choice, sample.relabel) as typeof choice,
+        { actorId },
+      ).success;
     }
 
     let reward = 0;
