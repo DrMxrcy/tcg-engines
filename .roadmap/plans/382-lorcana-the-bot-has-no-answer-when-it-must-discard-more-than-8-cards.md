@@ -21,7 +21,7 @@ created: 2026-12-25
 
 ## ✅ Acceptance
 - **Passes when:** the repro steps above no longer reproduce the symptom
-  > accepted: 2026-12-25 Goliath and Prince John's Mirror with 13 cards, Goliath with 45: answered at once, and with several discards to pick from (6b56eed7f: engine 2123/0, cards 12371/0, simulator 1623/0, sweep 11130 starts 0 stuck, 262 random games 0 reports)
+  > accepted: 2026-12-25 Goliath and Prince John's Mirror with 13 cards, Goliath with 45: answered at once, with up to 70 discards that keep the most expensive cards (aedd75d77: engine 2124/0, cards 12373/0, simulator 1623/0, sweep 11130 starts 0 stuck, 566 random games 0 reports)
 - **Passes when:** the regression test fails on the old code and passes on the fix
   > accepted: 2026-12-25 answerable-prompts.test.ts: fails on d908535f0, passes now
 - **Fails if:** any suite failure, an offered answer that the play itself refuses, or a hidden card named by an answer

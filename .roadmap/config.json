@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "1.0.0",
-  "nextId": 386,
+  "nextId": 387,
   "items": [
     {
       "id": 1,
@@ -3350,6 +3350,14 @@
       "type": "bug",
       "version": "0.8.10",
       "file": "plans/385-lorcana-the-bot-has-no-answer-to-a-target-choice-of-alma-madrigal.md"
+    },
+    {
+      "id": 386,
+      "slug": "lorcana-the-bot-takes-seconds-to-list-its-moves-on-a-very-crowded-board",
+      "title": "Lorcana: the bot takes seconds to list its moves on a very crowded board",
+      "type": "bug",
+      "version": "0.8.11",
+      "file": "plans/386-lorcana-the-bot-takes-seconds-to-list-its-moves-on-a-very-crowded-board.md"
     }
   ],
   "settings": {
