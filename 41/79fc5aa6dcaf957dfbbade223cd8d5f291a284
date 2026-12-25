@@ -1,0 +1,38 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/resolve-effect.ts
+  s_e4c6f0cd410830::t_0d64ba325d42c2 36
+  s_e4c6f0cd410830::t_759ec857bdd475 1017-1025
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/resolve-bag.ts
+  s_e4c6f0cd410830::t_78b3602f01f69f 34
+  s_e4c6f0cd410830::t_3ea8f26926292e 894-910
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/moves/core/play-card.ts
+  s_e4c6f0cd410830::t_6cf8c7d042fee8 2334-2348
+  s_e4c6f0cd410830::t_7134b633d50def 70,893-905,2231,2333,2940,3007
+  s_e4c6f0cd410830::t_bd58e99cca0757 2331-2332,2349-2357
+submodules/lorcana/packages/lorcana/lorcana-engine/src/testing/early-targets.test.ts
+  s_e4c6f0cd410830::t_9e920122f9b80a 155-184
+  s_e4c6f0cd410830::t_7a961bb7b30f78 82-149,151-154
+  s_e4c6f0cd410830::t_639512546de26c 150
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/early-targets.ts
+  s_e4c6f0cd410830::t_6253926187da50 2,53-78,83-84,112
+  s_e4c6f0cd410830::t_200e8069deefb9 13
+  s_e4c6f0cd410830::t_6385ac1073b43f 17
+  s_e4c6f0cd410830::t_43e6ddffa274b2 80-82
+  s_e4c6f0cd410830::t_a589b18842014a 3-12,14-16,18-52,79,85-111,113-115
+  s_e4c6f0cd410830::t_179c4fa8a9fd8d 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4179fc5aa6dcaf957dfbbade223cd8d5f291a284",
+  "prompts": {},
+  "sessions": {
+    "s_e4c6f0cd410830": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "38c89785-ec19-4d28-bb06-241dd59a7b1c",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
