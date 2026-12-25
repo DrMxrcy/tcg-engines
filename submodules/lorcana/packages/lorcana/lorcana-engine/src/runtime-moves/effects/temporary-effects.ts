@@ -637,6 +637,81 @@ export function addTemporaryClassification(
   };
 }
 
+/** Adds every temporary effect of another card, each with its own window (Duo Shift, CR 8.10.5). */
+export function mergeTemporaryEffects(
+  meta: LorcanaCardMeta,
+  added: LorcanaCardMeta,
+): LorcanaCardMeta {
+  let merged = meta;
+  for (const keyword of Object.keys(normalizeEffectMap(added.temporaryKeywords))) {
+    for (const grant of getKeywordGrants(added, keyword)) {
+      merged = addTemporaryKeyword(
+        merged,
+        keyword,
+        grant.expiresAtTurn,
+        grant.value,
+        grant.startsAtTurn,
+        grant.payload,
+      );
+    }
+  }
+
+  const later = normalizeLaterEffects(added.laterTemporaryEffects);
+  const windowsOf = <Payload>(
+    kind: LaterTemporaryEffect["kind"],
+    ends: unknown,
+    starts: unknown,
+    payloads: Record<string, Payload> = {},
+  ) => {
+    const startMap = normalizeEffectMap(starts);
+    return [
+      ...Object.entries(normalizeEffectMap(ends)).map(([key, expiresAtTurn]) => ({
+        key,
+        expiresAtTurn,
+        startsAtTurn: startMap[key] ?? 1,
+        payload: payloads[key],
+      })),
+      ...(later.filter((effect) => effect.kind === kind) as {
+        key: string;
+        expiresAtTurn: number;
+        startsAtTurn: number;
+        payload?: Payload;
+      }[]),
+    ];
+  };
+  for (const { key, expiresAtTurn, startsAtTurn } of windowsOf(
+    "lost-keyword",
+    added.temporaryLostKeywords,
+    added.temporaryLostKeywordStarts,
+  )) {
+    merged = addTemporaryLostKeyword(merged, key, expiresAtTurn, startsAtTurn);
+  }
+  for (const { key, expiresAtTurn, startsAtTurn } of windowsOf(
+    "classification",
+    added.temporaryClassifications,
+    added.temporaryClassificationStarts,
+  )) {
+    merged = addTemporaryClassification(merged, key, expiresAtTurn, startsAtTurn);
+  }
+  for (const { key, expiresAtTurn, startsAtTurn, payload } of windowsOf(
+    "ability",
+    added.temporaryAbilities,
+    added.temporaryAbilityStarts,
+    normalizePayloadMap(added.temporaryAbilityPayloads),
+  )) {
+    merged = addTemporaryAbility(merged, key, expiresAtTurn, startsAtTurn, payload);
+  }
+  for (const { key, expiresAtTurn, startsAtTurn, payload } of windowsOf(
+    "restriction",
+    added.temporaryRestrictions,
+    added.temporaryRestrictionStarts,
+    normalizeRestrictionPayloadMap(added.temporaryRestrictionPayloads),
+  )) {
+    merged = addTemporaryRestriction(merged, key, expiresAtTurn, startsAtTurn, payload);
+  }
+  return merged;
+}
+
 export function hasTemporaryKeyword(
   meta: LorcanaCardMeta | undefined,
   currentTurn: number,
