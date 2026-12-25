@@ -1,0 +1,31 @@
+submodules/agnostic-simulator/packages/game-page-contract/src/replay-array-patches.test.ts
+  s_e4c6f0cd410830::t_f8172a27b4f6aa 33-65
+submodules/agnostic-simulator/packages/simulator-runtime/src/replay-playback.test.ts
+  s_e4c6f0cd410830::t_36e868f743e6c4 58-66
+submodules/agnostic-simulator/packages/game-page-contract/src/replay-materializer.ts
+  s_e4c6f0cd410830::t_eea8418a813a09 4-8
+  s_e4c6f0cd410830::t_4e04a6664aa093 103
+  s_e4c6f0cd410830::t_705305cea4045d 68
+  s_e4c6f0cd410830::t_f01acf43fc39dd 87-88
+  s_e4c6f0cd410830::t_a0342ebff764be 109-115
+  s_e4c6f0cd410830::t_9bdc953bd71256 18,146
+submodules/agnostic-simulator/packages/simulator-runtime/src/replay-playback.ts
+  s_e4c6f0cd410830::t_7801251859df13 81
+  s_e4c6f0cd410830::t_f77bfd2a235dd5 3-6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7d262b3d81f30fe18dda5fe3032507e679e6d974",
+  "prompts": {},
+  "sessions": {
+    "s_e4c6f0cd410830": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "38c89785-ec19-4d28-bb06-241dd59a7b1c",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
