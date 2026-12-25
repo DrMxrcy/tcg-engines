@@ -1,0 +1,27 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/state/shift-stack.ts
+  s_e4c6f0cd410830::t_581d7ee45e2466 7
+  s_e4c6f0cd410830::t_d8d3042bbdd61e 27-48,161,415
+  s_e4c6f0cd410830::t_deb683ce02e5b4 201
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/state/shift-stack.test.ts
+  s_e4c6f0cd410830::t_c484b1b320e606 5-6,8-9
+  s_e4c6f0cd410830::t_400a4344ec5a92 104-163
+  s_e4c6f0cd410830::t_869783c89b555a 14-18
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/effects/temporary-effects.ts
+  s_e4c6f0cd410830::t_2e8ba5acf52adc 640-714
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "12337886b296d44b229049f8d314dbc94c9e04a3",
+  "prompts": {},
+  "sessions": {
+    "s_e4c6f0cd410830": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "38c89785-ec19-4d28-bb06-241dd59a7b1c",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
