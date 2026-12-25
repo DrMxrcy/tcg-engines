@@ -6,6 +6,7 @@ import {
   createMockCharacter,
 } from "@tcg/lorcana-engine/testing";
 import { minnieMouseUrbanVisionary } from "./155-minnie-mouse-urban-visionary";
+import { oneJumpAhead } from "../../001/actions/164-one-jump-ahead";
 import { dragonFire } from "../../001/actions/130-dragon-fire";
 
 const inkCard = createMockCharacter({ id: "minnie-ink", name: "Ink Card", cost: 2 });
@@ -63,6 +64,58 @@ describe("Minnie Mouse - Urban Visionary", () => {
     expect(g.asServer().getAvailableInk(PLAYER_ONE)).toBe(1);
     expect(g.asPlayerTwo().getPendingEffects()).toHaveLength(0);
     expect(g.getLore(PLAYER_TWO)).toBe(6);
+  });
+
+  // Plan 352, CR 7.5.4: ink that went facedown from the deck has no name for its owner either.
+  it("names ink its owner never saw by its slot, and takes that slot as the answer", () => {
+    const g = LorcanaMultiplayerTestEngine.createWithFixture({
+      play: [{ card: minnieMouseUrbanVisionary, exerted: true, isDrying: false }],
+      hand: [oneJumpAhead],
+      inkwell: [inkCard, inkCard],
+      deck: [inkCard, dragonFire, inkCard],
+    });
+    const player = g.asPlayerOne();
+    expect(player.playCard(oneJumpAhead)).toBeSuccessfulCommand();
+    const ink = g.getCardInstanceIdsInZone("inkwell", PLAYER_ONE);
+    const unseen = ink[2]!;
+    const slot = `hidden:inkwell:${PLAYER_ONE}:2`;
+    expect(player.passTurn()).toBeSuccessfulCommand();
+    expect(player.resolvePendingByCard(minnieMouseUrbanVisionary)).toBeSuccessfulCommand();
+    expect(player.resolveNextPending({ resolveOptional: false })).toBeSuccessfulCommand();
+
+    const board = g.getBoard("playerOne");
+    expect(JSON.stringify(board)).not.toContain(unseen);
+    expect(board.pendingEffects[0]!.selectionContext).toMatchObject({
+      cardCandidateIds: [ink[0], ink[1], slot],
+    });
+    expect(board.cards[slot]).toMatchObject({ hidden: true, zone: "inkwell" });
+
+    expect(
+      player.resolveNextPending({ resolveOptional: true, targets: [`${slot}9`] }),
+    ).not.toBeSuccessfulCommand();
+    expect(
+      player.resolveNextPending({ resolveOptional: true, targets: [slot] }),
+    ).toBeSuccessfulCommand();
+    expect(g.getCardInstanceIdsInZone("hand", PLAYER_ONE)).toEqual([unseen]);
+    expect(g.getCardInstanceIdsInZone("inkwell", PLAYER_ONE)).toEqual(ink.slice(0, 2));
+  });
+
+  it("names every ink card once its owner has looked at them", () => {
+    const g = LorcanaMultiplayerTestEngine.createWithFixture({
+      play: [{ card: minnieMouseUrbanVisionary, exerted: true, isDrying: false }],
+      hand: [oneJumpAhead],
+      inkwell: [inkCard, inkCard],
+      deck: 3,
+    });
+    const player = g.asPlayerOne();
+    expect(player.playCard(oneJumpAhead)).toBeSuccessfulCommand();
+    const ink = g.getCardInstanceIdsInZone("inkwell", PLAYER_ONE);
+    expect(player.passTurn()).toBeSuccessfulCommand();
+    expect(player.resolvePendingByCard(minnieMouseUrbanVisionary)).toBeSuccessfulCommand();
+    expect(player.resolveNextPending({ resolveOptional: true })).toBeSuccessfulCommand();
+    expect(g.getBoard("playerOne").pendingEffects[0]!.selectionContext).toMatchObject({
+      cardCandidateIds: ink,
+    });
   });
 
   it("unpaid play and normal inking create no end-turn ability", () => {
