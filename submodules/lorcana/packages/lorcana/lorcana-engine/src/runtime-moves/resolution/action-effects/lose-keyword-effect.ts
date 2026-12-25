@@ -4,6 +4,7 @@ import type { CardPlayedPayload } from "../../../types";
 import type { LorcanaCardMeta } from "../../../types";
 import {
   addTemporaryLostKeyword,
+  pruneExpiredTemporaryEffects,
   resolveTemporaryEffectWindow,
 } from "../../effects/temporary-effects";
 import { resolveTurnOwnerId } from "../../../core/runtime/turn-owner";
@@ -66,7 +67,13 @@ export function resolveLoseKeywordEffect(
           ctx.framework.state.playerIds,
       },
     );
-    const currentMeta = (ctx.cards.require(targetId).meta ?? {}) as LorcanaCardMeta;
+    // Before v0.8.5 a lost keyword stayed stored after it had ended: in a game saved then, the
+    // old one would hide the new one until the turn ends.
+    const currentMeta =
+      pruneExpiredTemporaryEffects(
+        ctx.cards.require(targetId).meta as LorcanaCardMeta | undefined,
+        currentTurn,
+      ) ?? {};
     ctx.cards.patchMeta(
       targetId,
       addTemporaryLostKeyword(currentMeta, keyword, expiresAtTurn, startsAtTurn),
