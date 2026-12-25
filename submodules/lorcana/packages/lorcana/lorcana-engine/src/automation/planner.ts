@@ -3407,7 +3407,11 @@ function enumerateMoveCharacterToLocationCandidates(args: {
   candidates: AutomatedActionCandidate[];
 }): void {
   const { actorId, adapter, diagnostics, candidates } = args;
-  if (!isMoveAvailable(adapter, "moveCharacterToLocation")) {
+  // The availability check knows ink only: a move paid with ink drops is checked below.
+  if (
+    !isMoveAvailable(adapter, "moveCharacterToLocation") &&
+    (adapter.board.players[actorId]?.inkDrops ?? 0) === 0
+  ) {
     return;
   }
 
