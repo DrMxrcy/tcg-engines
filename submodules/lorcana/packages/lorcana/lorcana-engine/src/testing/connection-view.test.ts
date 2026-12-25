@@ -8,7 +8,13 @@ import {
 } from "#core";
 import { LorcanaServer } from "../lorcana-server";
 import { lorcanaRuntimeConfig } from "../runtime-game";
-import { LorcanaMultiplayerTestEngine, PLAYER_ONE, PLAYER_TWO, createMockCharacter } from "./index";
+import {
+  LorcanaMultiplayerTestEngine,
+  PLAYER_ONE,
+  PLAYER_TWO,
+  createMockAction,
+  createMockCharacter,
+} from "./index";
 
 const card = createMockCharacter({
   id: "connection-view-card",
@@ -181,5 +187,48 @@ describe("what a connection receives", () => {
       });
       expect(named(last(), [played!])).toEqual([played!]);
     }
+  });
+
+  it("charges the play for a wrong guess at a deck, and tells nobody else what was guessed", () => {
+    const look = createMockAction({
+      id: "connection-view-look",
+      name: "Look",
+      cost: 1,
+      abilities: [
+        {
+          type: "action",
+          effect: {
+            type: "scry",
+            amount: 2,
+            target: "CONTROLLER",
+            destinations: [
+              { zone: "hand", min: 1, max: 1 },
+              { zone: "deck-bottom", remainder: true },
+            ],
+          },
+        },
+      ] as never,
+    });
+    const { ids, one, two, server } = open(
+      LorcanaMultiplayerTestEngine.createWithFixture(
+        { hand: [look], inkwell: [card], deck: 6 },
+        playing,
+      ),
+    );
+    const guess = ids("deck", PLAYER_ONE).slice(0, 2);
+    const [cardId] = ids("hand", PLAYER_ONE);
+    one.send("playCard", {
+      cardId,
+      cost: "standard",
+      destinations: [
+        { zone: "hand", cards: [guess[0]] },
+        { zone: "deck-bottom", cards: [guess[1]] },
+      ],
+    });
+    expect(server.getState().G.pendingEffects).toHaveLength(1);
+    expect(ids("hand", PLAYER_ONE)).toHaveLength(0);
+    expect(one.last()).toMatchObject({ type: "UPDATE_FULL", canUndo: false });
+    expect(two.last()).toMatchObject({ type: "UPDATE_FULL" });
+    expect(named(two.last(), guess)).toEqual([]);
   });
 });
