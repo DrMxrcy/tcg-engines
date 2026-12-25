@@ -75,6 +75,44 @@ function findModal(
   }
 }
 
+/** Whether only another player chooses in the effect, such as what they discard. */
+function isChoiceOfOpponent(
+  ctx: PromptArgs["ctx"],
+  effect: unknown,
+  cardPlayed: CardPlayedPayload,
+  resolutionInput: ActionResolutionInput,
+  /** Whether this player chooses something in a step; undefined when nobody does. */
+  asksThisPlayer: (step: unknown) => boolean | undefined,
+): boolean | undefined {
+  const node = effect as Record<string, unknown> | undefined;
+  if (!node) return undefined;
+  if (node.chosenBy === "you") return false;
+  if (node.chosenBy === "opponent" || node.chooser === "OPPONENT") return true;
+  const find = (inner: unknown) =>
+    isChoiceOfOpponent(ctx, inner, cardPlayed, resolutionInput, asksThisPlayer);
+  switch (node.type) {
+    case "sequence": {
+      // The cards may be for any step that asks this player (Escape Plan).
+      const found = ((node.steps as unknown[] | undefined) ?? []).map(find);
+      return found.includes(false) ? false : found.includes(true) ? true : undefined;
+    }
+    case "optional":
+    case "for-each-opponent":
+      return find(node.effect);
+    case "conditional":
+    case "pay-cost": {
+      const { plain } = findModal(ctx, node, cardPlayed, resolutionInput);
+      return plain === undefined ? undefined : find(plain);
+    }
+    case "discard":
+      if (node.chosen && ["OPPONENT", "EACH_OPPONENT", "OPPONENTS"].includes(String(node.target))) {
+        return true;
+      }
+  }
+  const asked = asksThisPlayer(node);
+  return asked === undefined ? undefined : !asked;
+}
+
 /**
  * Checks the cards or players sent along with the choice of a mode. Only what the mode would ask
  * this player for by itself may come early. Anything else would count as chosen, which also tells
@@ -116,8 +154,16 @@ export function validateEarlyTargets(
   };
   const { modal, plain, chooser } = findModal(ctx, choice.effect, cardPlayed, resolutionInput);
   if (!modal) {
-    const prompt = plain ? buildPrompt(plain) : undefined;
-    return prompt && prompt.chooserId !== chooserId && !onlyPlayers ? NO_TARGETS : { valid: true };
+    if (!plain || onlyPlayers) return { valid: true };
+    const asksThisPlayer = (step: unknown) => {
+      const prompt = buildPrompt(step);
+      return prompt && prompt.chooserId === chooserId;
+    };
+    const isForOther =
+      asksThisPlayer(plain) === false ||
+      (chooserId === controllerId &&
+        isChoiceOfOpponent(ctx, choice.effect, cardPlayed, resolutionInput, asksThisPlayer));
+    return isForOther ? NO_TARGETS : { valid: true };
   }
   if (!choice.choosesMode && chooser === "chosen player") {
     // The targets are the player who will choose the mode.

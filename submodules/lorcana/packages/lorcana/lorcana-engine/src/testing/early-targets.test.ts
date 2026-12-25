@@ -384,6 +384,58 @@ describe("cards sent along with an answer that asks for none", () => {
     });
   }
 
+  for (const seats of [2, 3]) {
+    it(`leave what each opponent may discard to them with ${seats} players`, () => {
+      const action = createMockAction({
+        id: "early-may-discard",
+        name: "May Discard",
+        cost: 1,
+        abilities: [
+          {
+            type: "action",
+            effect: {
+              type: "for-each-opponent",
+              effect: {
+                type: "sequence",
+                steps: [
+                  {
+                    type: "optional",
+                    chooser: "OPPONENT",
+                    effect: { type: "discard", amount: 1, chosen: true, target: "OPPONENT" },
+                  },
+                  { type: "conditional", condition: { type: "if-you-do" }, else: lore },
+                ],
+              },
+            },
+          },
+        ] as never,
+      });
+      const other = { hand: [filler, filler], deck: 2 };
+      const game = LorcanaMultiplayerTestEngine.createWithFixture(
+        { hand: [action], inkwell: 1, deck: 2 },
+        other,
+        seats === 3 ? { additionalPlayers: { player_three: other } } : {},
+      );
+      const server = game.asServer();
+      const hand = game.getCardInstanceIdsInZone("hand", PLAYER_TWO);
+      const offers = server
+        .enumerateAutomatedActionsForCurrentActor()
+        .candidates.filter((offer) => offer.family === "playCard");
+      expect(offers.length).toBeGreaterThan(0);
+      expect(
+        offers.filter((offer) => hand.some((id) => JSON.stringify(offer).includes(id))),
+      ).toEqual([]);
+      expect(
+        game.asPlayerOne().playCard(action, { targets: [hand[1]!] }),
+      ).not.toBeSuccessfulCommand();
+      expect(game.asPlayerOne().playCard(action)).toBeSuccessfulCommand();
+      expect(
+        game.asPlayerTwo().resolveNextPending({ resolveOptional: true, targets: [hand[0]!] }),
+      ).toBeSuccessfulCommand();
+      expect(game.getCardInstanceIdsInZone("discard", PLAYER_TWO)).toEqual([hand[0]!]);
+    });
+  }
+
   it("are not chosen when the player declines", () => {
     const { game, inPlay } = start({ type: "optional", chooser: "CONTROLLER", effect: banish });
     const declined = { resolveOptional: false, targets: [inPlay] };
