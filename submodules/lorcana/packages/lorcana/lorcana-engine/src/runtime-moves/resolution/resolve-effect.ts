@@ -1019,7 +1019,11 @@ function validatePendingEffectParams(
       return NO_TARGETS;
     }
     if (pendingEffect.kind === "choice-selection" || pendingEffect.kind === "optional-selection") {
-      const modeTargets = validateModeTargets(ctx, pendingEffect, normalizedParams);
+      const modeTargets = validateModeTargets(
+        ctx,
+        { ...pendingEffect, choosesMode: pendingEffect.kind === "choice-selection" },
+        normalizedParams,
+      );
       if (!modeTargets.valid) {
         return modeTargets;
       }

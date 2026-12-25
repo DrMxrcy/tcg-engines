@@ -9,7 +9,11 @@ import {
   getTargetedPlayCardEffect,
   validatePlayCardEffectSelection,
 } from "./action-effects/play-card-effect";
-import { buildResolutionSelectionContext } from "./action-effects/selection-context";
+import { evaluateActionCondition } from "./action-effects/action-condition-evaluator";
+import {
+  buildResolutionSelectionContext,
+  resolveChoiceChooserId,
+} from "./action-effects/selection-context";
 import type { ActionResolutionInput } from "./action-effects/types";
 
 type PromptArgs = Parameters<typeof buildResolutionSelectionContext>[0];
@@ -20,6 +24,56 @@ export const NO_TARGETS = {
   error: "This answer accepts no targets",
   errorCode: "INVALID_ACTION_TARGET",
 } as const;
+
+type Modal = { type?: string; options?: unknown[]; choices?: unknown[]; chooser?: unknown };
+
+/** The modes that the effect asks for first, and who chooses one. */
+function findModal(
+  ctx: PromptArgs["ctx"],
+  effect: unknown,
+  cardPlayed: CardPlayedPayload,
+  resolutionInput: ActionResolutionInput,
+): { modal?: Modal; chooser?: PlayerId | "chosen player" | "opponent" } {
+  const node = effect as
+    | (Modal &
+        Record<"effect" | "then" | "else" | "ifTrue" | "ifFalse", unknown> & {
+          cost?: object;
+          condition?: unknown;
+          chosen?: boolean;
+        })
+    | undefined;
+  const find = (inner: unknown) => findModal(ctx, inner, cardPlayed, resolutionInput);
+  switch (node?.type) {
+    case "choice":
+    case "or":
+      return {
+        modal: node,
+        chooser: isChosenPlayerTarget(node.chooser)
+          ? "chosen player"
+          : resolveChoiceChooserId(ctx, cardPlayed, node as never, resolutionInput),
+      };
+    case "optional":
+      return find(node.effect);
+    case "pay-cost":
+      // Another cost may ask for cards of its own.
+      return Object.keys(node.cost ?? {}).every((key) => key === "ink") ? find(node.effect) : {};
+    case "conditional":
+      return find(
+        evaluateActionCondition(
+          node.condition as never,
+          ctx as never,
+          cardPlayed,
+          resolutionInput as never,
+        )
+          ? (node.then ?? node.effect ?? node.ifTrue)
+          : (node.else ?? node.ifFalse),
+      );
+    case "for-each-opponent":
+      return { ...find(node.effect), chooser: node.chosen ? "chosen player" : "opponent" };
+    default:
+      return {};
+  }
+}
 
 /**
  * Checks the cards or players sent along with the choice of a mode. Only what the mode would ask
@@ -35,20 +89,25 @@ export function validateModeTargets(
     sourceCardId: CardInstanceId;
     cardPlayed: CardPlayedPayload;
     resolutionInput?: ActionResolutionInput;
+    /** The modes are what this player is asked for now. */
+    choosesMode?: boolean;
   },
   answer: { choiceIndex?: number; targets?: unknown },
 ): RuntimeValidationResult {
   const { chooserId, controllerId, sourceCardId, cardPlayed, resolutionInput = {} } = choice;
-  const effect = choice.effect as { type?: string; effect?: unknown } | undefined;
-  const modal = (effect?.type === "optional" ? effect.effect : effect) as
-    | { type?: string; options?: unknown[]; choices?: unknown[]; chooser?: unknown }
-    | undefined;
-  if (modal?.type !== "choice" && modal?.type !== "or") {
+  const { modal, chooser } = findModal(ctx, choice.effect, cardPlayed, resolutionInput);
+  if (!modal) {
     return { valid: true };
   }
-  if (answer.choiceIndex === undefined) {
-    // The targets may be the player who will choose the mode.
-    return isChosenPlayerTarget(modal.chooser) ? { valid: true } : NO_TARGETS;
+  if (!choice.choosesMode && chooser === "chosen player") {
+    // The targets are the player who will choose the mode.
+    const targets = Array.isArray(answer.targets) ? answer.targets : [answer.targets];
+    return targets.every((id) => ctx.framework.state.playerIds.includes(id)) && targets.length > 0
+      ? { valid: true }
+      : NO_TARGETS;
+  }
+  if (answer.choiceIndex === undefined || (!choice.choosesMode && chooser !== chooserId)) {
+    return NO_TARGETS;
   }
   // What a mode asks this player for first, which may come after a step without a choice.
   const findPrompt = (step: unknown): TargetResolutionSelectionContext | undefined => {
