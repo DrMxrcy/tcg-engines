@@ -1,0 +1,39 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/testing/bag-chooser-order.test.ts
+  s_e4c6f0cd410830::t_305ffb48b0a8d3 91,93
+  s_e4c6f0cd410830::t_7d5b737afae112 34-38
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-game/project-board.ts
+  s_e4c6f0cd410830::t_29c679e10460f8 34
+  s_197d8f1a8ea386::t_162d0f3e3dc75c 1214
+submodules/lorcana/packages/lorcana/lorcana-simulator/src/lib/features/simulator/context/game-context.svelte.ts
+  s_e4c6f0cd410830::t_36017dfe14cb9b 6482
+  s_e4c6f0cd410830::t_97eefd262a7404 6473-6477,6480
+  s_e4c6f0cd410830::t_7cad5919a8bd6a 6444-6445
+submodules/lorcana/packages/lorcana/lorcana-simulator/src/lib/features/simulator/context/game-context.mobile-actions.test.ts
+  s_e4c6f0cd410830::t_d321d9534e2a8d 682-724
+submodules/lorcana/packages/lorcana/lorcana-engine/src/types/projected-board.ts
+  s_e4c6f0cd410830::t_37b18ef13b5b3f 176-177
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e14c888ff193bbbbc1c713ae64e25dc1f3464ec2",
+  "prompts": {},
+  "sessions": {
+    "s_197d8f1a8ea386": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "059172d2-321f-48a8-8e64-e5a2d71dec98",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    },
+    "s_e4c6f0cd410830": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "38c89785-ec19-4d28-bb06-241dd59a7b1c",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
