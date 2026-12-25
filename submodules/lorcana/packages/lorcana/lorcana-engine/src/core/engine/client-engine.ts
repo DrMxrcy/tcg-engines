@@ -791,13 +791,15 @@ export class ClientEngine implements GameEngine {
 
       // Use sandbox runtime's current state which includes any post-processing mutations
       const finalState = sandboxRuntime.getState() as MatchState;
-      // A card this client can't name moved, such as a drawn one: only the server knows it.
+      // A card this client can't name moved or was revealed: only the server knows it.
       const cardsBefore = confirmedState.ctx.zones.private.cardIndex;
       const cardsAfter = finalState.ctx.zones.private.cardIndex;
+      const countHidden = (state: MatchState) => JSON.stringify(state).split('"hidden:').length;
       if (
         Object.keys(cardsBefore).some(
           (id) => id.startsWith("hidden:") && cardsBefore[id]?.zoneKey !== cardsAfter[id]?.zoneKey,
-        )
+        ) ||
+        countHidden(finalState) > countHidden(confirmedState)
       ) {
         return { kind: "unknown" };
       }

@@ -8,10 +8,39 @@ import { createMockCharacter } from "./index";
 const card = createMockCharacter({ id: "own-client-card", name: "Card", cost: 1, lore: 2 });
 const one = { role: "player", playerID: PLAYER_ONE } as const;
 
+/** Each opponent reveals the top card of their deck when it quests. */
+const revealer = createMockCharacter({
+  id: "own-client-revealer",
+  name: "Revealer",
+  cost: 1,
+  lore: 1,
+  abilities: [
+    {
+      id: "r",
+      type: "triggered",
+      trigger: { event: "quest", on: "SELF", timing: "whenever" },
+      effect: {
+        type: "for-each-opponent",
+        effect: {
+          type: "scry",
+          amount: 1,
+          target: "OPPONENT",
+          chooser: "OPPONENT",
+          revealAll: true,
+          destinations: [
+            { zone: "hand", min: 0, max: 1, reveal: true },
+            { zone: "deck-bottom", remainder: true, reveal: true },
+          ],
+        },
+      },
+    },
+  ] as never,
+});
+
 /** Player one's client on its own view, with a server that never answers a move. */
-const setup = () => {
+const setup = (inPlay = card) => {
   const engine = LorcanaMultiplayerTestEngine.createWithFixture(
-    { play: [card], hand: [card], inkwell: [card], deck: 4 },
+    { play: [inPlay], hand: [card], inkwell: [card], deck: 4 },
     { hand: [card], deck: 4 },
   );
   const server = engine.asServer();
@@ -79,6 +108,11 @@ describe("a client on its own view", () => {
     const quest = setup().client;
     expect(quest.quest(card)).toBeSuccessfulCommand();
     expect(quest.getBoard().players[PLAYER_ONE]!.lore).toBe(2);
+
+    // It looks at the opponent's top card: the client can't say which one.
+    const look = setup(revealer).client;
+    expect(look.quest(revealer)).toBeSuccessfulCommand();
+    expect(look.getBoard().players[PLAYER_ONE]!.lore).toBe(0);
 
     // The opponent draws a card: the client waits for the server.
     const pass = setup().client;
