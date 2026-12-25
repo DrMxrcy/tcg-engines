@@ -1,0 +1,25 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/utils/fromDeckToCardInstances.test.ts
+  s_e4c6f0cd410830::t_093cfe4969f0c7 1-14
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/__tests__/lose-keyword.test.ts
+  s_e4c6f0cd410830::t_12a1108f9d32ac 101-130
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/lose-keyword-effect.ts
+  s_e4c6f0cd410830::t_5779251a086a80 7,70-76
+submodules/lorcana/packages/lorcana/lorcana-cards/src/utils/fromDeckToCardInstances.ts
+  s_e4c6f0cd410830::t_3e449eda7f8bc6 41-44
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4f68d3341e6bb44bcda4034c79c627028f3a0036",
+  "prompts": {},
+  "sessions": {
+    "s_e4c6f0cd410830": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "38c89785-ec19-4d28-bb06-241dd59a7b1c",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
