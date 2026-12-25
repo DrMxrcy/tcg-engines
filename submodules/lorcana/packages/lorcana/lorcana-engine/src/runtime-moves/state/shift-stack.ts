@@ -4,6 +4,7 @@ import type { LorcanaCardDerived } from "../../types/projected-board";
 import { cleanupDanglingTargetEffects } from "../effects/continuous-effects";
 import { recomputeLoreToWin } from "../effects/win-condition-effects";
 import { getFacedownCardsUnder, noteFacedownCardsDiscarded } from "./facedown-under-cards";
+import { mergeTemporaryEffects } from "../effects/temporary-effects";
 import { applyReplacementEffects } from "../effects/replacement-effects";
 import type { ReplacementEvent } from "../effects/replacement-effects";
 
@@ -21,6 +22,28 @@ function cloneRecord<T>(value: T | undefined): T | undefined {
   }
 
   return { ...value };
+}
+
+/** Every temporary effect on a character, for the card that takes its place in play (CR 8.10.5). */
+function copyTemporaryEffects(meta: Partial<LorcanaCardMeta> | undefined) {
+  return {
+    temporaryKeywords: cloneRecord(meta?.temporaryKeywords),
+    temporaryKeywordStarts: cloneRecord(meta?.temporaryKeywordStarts),
+    temporaryKeywordValues: cloneRecord(meta?.temporaryKeywordValues),
+    temporaryKeywordPayloads: cloneRecord(meta?.temporaryKeywordPayloads),
+    temporaryKeywordGrants: cloneRecord(meta?.temporaryKeywordGrants),
+    temporaryLostKeywords: cloneRecord(meta?.temporaryLostKeywords),
+    temporaryLostKeywordStarts: cloneRecord(meta?.temporaryLostKeywordStarts),
+    temporaryClassifications: cloneRecord(meta?.temporaryClassifications),
+    temporaryClassificationStarts: cloneRecord(meta?.temporaryClassificationStarts),
+    temporaryAbilities: cloneRecord(meta?.temporaryAbilities),
+    temporaryAbilityStarts: cloneRecord(meta?.temporaryAbilityStarts),
+    temporaryAbilityPayloads: cloneRecord(meta?.temporaryAbilityPayloads),
+    temporaryRestrictions: cloneRecord(meta?.temporaryRestrictions),
+    temporaryRestrictionStarts: cloneRecord(meta?.temporaryRestrictionStarts),
+    temporaryRestrictionPayloads: cloneRecord(meta?.temporaryRestrictionPayloads),
+    laterTemporaryEffects: meta?.laterTemporaryEffects?.map((effect) => ({ ...effect })),
+  } satisfies Partial<LorcanaCardMeta>;
 }
 
 function zoneFromZoneKey(zoneKey: string | undefined): string {
@@ -135,17 +158,7 @@ export function attachShiftStack(
     damage: inherited?.damage,
     isDrying: inherited?.isDrying,
     atLocationId: inherited?.atLocationId,
-    temporaryKeywords: cloneRecord(inherited?.temporaryKeywords),
-    temporaryKeywordStarts: cloneRecord(inherited?.temporaryKeywordStarts),
-    temporaryKeywordValues: cloneRecord(inherited?.temporaryKeywordValues),
-    temporaryKeywordGrants: cloneRecord(inherited?.temporaryKeywordGrants),
-    temporaryAbilities: cloneRecord(inherited?.temporaryAbilities),
-    temporaryAbilityStarts: cloneRecord(inherited?.temporaryAbilityStarts),
-    temporaryAbilityPayloads: cloneRecord(inherited?.temporaryAbilityPayloads),
-    temporaryRestrictions: cloneRecord(inherited?.temporaryRestrictions),
-    temporaryRestrictionStarts: cloneRecord(inherited?.temporaryRestrictionStarts),
-    temporaryRestrictionPayloads: cloneRecord(inherited?.temporaryRestrictionPayloads),
-    laterTemporaryEffects: inherited?.laterTemporaryEffects?.map((effect) => ({ ...effect })),
+    ...copyTemporaryEffects(inherited),
     replacementAbilities: Array.isArray(inherited?.replacementAbilities)
       ? [...inherited.replacementAbilities]
       : undefined,
@@ -185,6 +198,7 @@ export function attachAdditionalShiftTarget(
 
   ctx.framework.zones.moveCard(oldTopId, { zone: "limbo", playerId: ownerId });
   ctx.cards.patchMeta(String(newTopId), {
+    ...copyTemporaryEffects(mergeTemporaryEffects(newTopMeta ?? {}, oldTopMeta ?? {})),
     cardsUnder,
     state: inheritsExertedState ? "exerted" : newTopMeta?.state,
     isDrying: inheritsDryingState,
@@ -398,17 +412,7 @@ export function detachTemporaryShiftTopCard(
     damage: 0,
     isDrying: topMeta?.isDrying,
     atLocationId: topMeta?.atLocationId,
-    temporaryKeywords: cloneRecord(topMeta?.temporaryKeywords),
-    temporaryKeywordStarts: cloneRecord(topMeta?.temporaryKeywordStarts),
-    temporaryKeywordValues: cloneRecord(topMeta?.temporaryKeywordValues),
-    temporaryKeywordGrants: cloneRecord(topMeta?.temporaryKeywordGrants),
-    temporaryAbilities: cloneRecord(topMeta?.temporaryAbilities),
-    temporaryAbilityStarts: cloneRecord(topMeta?.temporaryAbilityStarts),
-    temporaryAbilityPayloads: cloneRecord(topMeta?.temporaryAbilityPayloads),
-    temporaryRestrictions: cloneRecord(topMeta?.temporaryRestrictions),
-    temporaryRestrictionStarts: cloneRecord(topMeta?.temporaryRestrictionStarts),
-    temporaryRestrictionPayloads: cloneRecord(topMeta?.temporaryRestrictionPayloads),
-    laterTemporaryEffects: topMeta?.laterTemporaryEffects?.map((effect) => ({ ...effect })),
+    ...copyTemporaryEffects(topMeta),
     replacementAbilities: Array.isArray(topMeta?.replacementAbilities)
       ? [...topMeta.replacementAbilities]
       : undefined,
