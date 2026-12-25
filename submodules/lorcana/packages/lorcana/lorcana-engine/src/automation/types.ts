@@ -46,6 +46,8 @@ export type AutomatedActionCostSelections = {
   banishItems?: CardInstanceId[];
   discardCards?: CardInstanceId[];
   exertCharacters?: CardInstanceId[];
+  exertItems?: CardInstanceId[];
+  revealCards?: CardInstanceId[];
 };
 
 export type AutomatedActionDestinationSelection = {

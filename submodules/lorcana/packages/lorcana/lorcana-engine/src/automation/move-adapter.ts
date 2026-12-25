@@ -175,6 +175,9 @@ export function buildAutomatedActionMoveRequest(
                 ...sharedArgs,
                 cost: "shift",
                 shiftTarget: candidate.cost.shiftTarget,
+                ...(candidate.cost.additionalShiftTargets
+                  ? { additionalShiftTargets: [...candidate.cost.additionalShiftTargets] }
+                  : {}),
                 ...(candidate.cost.deckBottomTargets
                   ? { deckBottomTargets: [...candidate.cost.deckBottomTargets] }
                   : {}),

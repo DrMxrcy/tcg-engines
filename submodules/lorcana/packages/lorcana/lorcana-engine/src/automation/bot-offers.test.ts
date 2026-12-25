@@ -101,6 +101,97 @@ describe("the bot's ink drops", () => {
   }
 });
 
+// Plan 346
+describe("the bot's choice of what to pay with", () => {
+  const item = createMockItem({ id: "bot-pay-item", name: "Pay Item", cost: 1 });
+  const payer = (cost: object) =>
+    createMockCharacter({
+      id: "bot-payer",
+      name: "Bot Payer",
+      cost: 1,
+      abilities: [
+        { id: "bot-pay", type: "activated", cost, effect: { type: "gain-lore", amount: 1 } },
+      ] as never,
+    });
+  const activations = (engine: LorcanaMultiplayerTestEngine) =>
+    engine
+      .asPlayerOne()
+      .enumerateAutomatedActions()
+      .candidates.filter((candidate) => candidate.family === "activateAbility");
+
+  it("offers each ready item for an exert cost", () => {
+    const card = payer({ exertItems: 1 });
+    const engine = LorcanaMultiplayerTestEngine.createWithFixture({
+      play: [{ card, isDrying: true }, item, item, { card: item, exerted: true }],
+      deck: 3,
+    });
+    const items = engine.getCardInstanceIdsInZone("play", PLAYER_ONE).slice(1, 3);
+    expect(activations(engine).map((candidate) => (candidate as { costs?: object }).costs)).toEqual(
+      items.map((id) => ({ exertItems: [id] })),
+    );
+    const { selectedCandidate } = engine.asPlayerOne().takeAutomatedAction();
+    expect(selectedCandidate).toMatchObject({ family: "activateAbility" });
+    expect(engine.getLore(PLAYER_ONE)).toBe(1);
+  });
+
+  it("offers the cards in hand for a reveal cost", () => {
+    const card = payer({ exert: true, revealCards: 2 });
+    const engine = LorcanaMultiplayerTestEngine.createWithFixture({
+      play: [{ card, isDrying: false }],
+      hand: [item, item, item],
+      deck: 3,
+    });
+    expect(activations(engine)).toHaveLength(3);
+  });
+
+  it("offers a Duo Shift onto one character of each name", () => {
+    const mickey = createMockCharacter({ id: "bot-mickey", name: "Mickey", cost: 1 });
+    const minnie = createMockCharacter({ id: "bot-minnie", name: "Minnie", cost: 1 });
+    const duo = createMockCharacter({
+      id: "bot-duo",
+      name: "Mickey & Minnie",
+      cost: 9,
+      abilities: [
+        {
+          id: "bot-duo-shift",
+          type: "keyword",
+          keyword: "Shift",
+          cost: { ink: 1 },
+          text: "Duo Shift 1",
+          multiShift: {
+            targetNames: ["Mickey", "Minnie"],
+            minTargets: 2,
+            maxTargets: 2,
+            requireDistinctNames: true,
+            requireEachTargetName: true,
+          },
+        },
+      ] as never,
+    });
+    const engine = LorcanaMultiplayerTestEngine.createWithFixture({
+      hand: [duo],
+      inkwell: 1,
+      play: [mickey, minnie, mickey],
+      deck: 3,
+    });
+    const [first, other, second] = engine.getCardInstanceIdsInZone("play", PLAYER_ONE);
+    const shifts = engine
+      .asPlayerOne()
+      .enumerateAutomatedActions()
+      .candidates.flatMap((candidate) =>
+        candidate.family === "playCard" && typeof candidate.cost === "object"
+          ? [candidate.cost as { shiftTarget: string; additionalShiftTargets?: string[] }]
+          : [],
+      );
+    const groups = shifts.map((cost) =>
+      [cost.shiftTarget, ...(cost.additionalShiftTargets ?? [])].sort(),
+    );
+    expect(groups).toHaveLength(2);
+    expect(groups).toContainEqual([first!, other!].sort());
+    expect(groups).toContainEqual([second!, other!].sort());
+  });
+});
+
 // Plan 313
 describe("a quest that wins the game", () => {
   const quester = createMockCharacter({ id: "bot-quester", name: "Quester", cost: 3, lore: 2 });
