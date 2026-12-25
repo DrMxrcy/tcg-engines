@@ -116,7 +116,7 @@ function getBagPrompt(ctx: MoveContext, entry: BagEffectEntry, params: unknown):
  */
 function withOfferedInkIds<
   T extends { args?: unknown; G: unknown; playerId?: unknown; framework: { state: unknown } },
->(ctx: T, slotsById = new Map<string, string>()): T {
+>(ctx: T, inkIds = new Set<string>()): T {
   if (!JSON.stringify(ctx.args ?? null).includes('"hidden:inkwell:')) return ctx;
   const { cardIndex, zoneCards } = (ctx.framework.state as MoveContext["framework"]["state"])
     ._zonesPrivate;
@@ -133,16 +133,22 @@ function withOfferedInkIds<
   if (waiting && (waiting.chooserId ?? waiting.controllerId) === ctx.playerId) {
     collectIds(getBagPrompt(ctx as unknown as MoveContext, waiting, answer.params), offered);
   }
+  const inSlot = (value: string): string | undefined => {
+    // In a filtered state the slot is the id of the card itself.
+    if (!value.startsWith("hidden:inkwell:") || Object.hasOwn(cardIndex, value)) return undefined;
+    const separator = value.lastIndexOf(":");
+    const cardId =
+      zoneCards[value.slice("hidden:".length, separator)]?.[Number(value.slice(separator + 1))];
+    return cardId !== undefined && offered.has(cardId) ? cardId : undefined;
+  };
+  for (const value of collectIds(ctx.args, new Set())) {
+    const cardId = inSlot(value);
+    if (cardId !== undefined) inkIds.add(cardId);
+  }
   const translate = (value: unknown): unknown => {
     if (typeof value === "string") {
-      // In a filtered state the slot is the id of the card itself.
-      if (!value.startsWith("hidden:inkwell:") || Object.hasOwn(cardIndex, value)) return value;
-      const separator = value.lastIndexOf(":");
-      const cardId =
-        zoneCards[value.slice("hidden:".length, separator)]?.[Number(value.slice(separator + 1))];
-      if (cardId === undefined || !offered.has(cardId)) return value;
-      slotsById.set(cardId, value);
-      return cardId;
+      // An answer that names the card in its own slot by id is a guess: as wrong as any other.
+      return inkIds.has(value) ? `unknown:${value}` : (inSlot(value) ?? value);
     }
     if (Array.isArray(value)) return value.map(translate);
     if (!value || typeof value !== "object") return value;
@@ -175,15 +181,12 @@ export function withIdFieldChecks(moves: MoveRecord): MoveRecord {
               errorCode: "MALFORMED_MOVE_INPUT",
             };
           }
-          const slotsById = new Map<string, string>();
-          const result = move.validate?.(withOfferedInkIds(ctx, slotsById)) ?? { valid: true };
-          if (result.valid) return result;
-          // The refusal goes to the player, who may not learn which card the slot holds.
-          const error = [...slotsById].reduce(
-            (text, [cardId, slot]) => text.replaceAll(cardId, slot),
-            result.error,
-          );
-          return { ...result, error };
+          const inkIds = new Set<string>();
+          const result = move.validate?.(withOfferedInkIds(ctx, inkIds)) ?? { valid: true };
+          if (result.valid || inkIds.size === 0) return result;
+          // The refusal goes to the player, who may not learn which card the slot holds: one
+          // text for all, since the text of a check names or compares ids.
+          return { ...result, error: "This answer is not legal for the ink that was chosen" };
         },
         execute: (ctx: MoveContext) => move.execute(withOfferedInkIds(ctx)),
       },
