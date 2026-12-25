@@ -1,0 +1,194 @@
+.roadmap/plans/322-shared-a-replay-step-with-a-bad-list-position-breaks-playback.md
+  s_e4c6f0cd410830::t_4c716e8c3c3bb0 20
+  s_e4c6f0cd410830::t_3224cf681107de 6,34-35
+  s_e4c6f0cd410830::t_01d0a70585eb2d 24
+  s_e4c6f0cd410830::t_aa92d20f759d38 30-33
+  s_e4c6f0cd410830::t_7d5ba3ba7e91e2 26
+.roadmap/plans/321-shared-deck-text-with-a-very-long-line-or-millions-of-blank-lines-is-slow-to-read.md
+  s_e4c6f0cd410830::t_26d0208785311e 26,30-31
+  s_e4c6f0cd410830::t_2ecc9b62e3c68e 6,34-35
+  s_e4c6f0cd410830::t_51f3d919462b70 24
+  s_e4c6f0cd410830::t_50d619e2faee70 32-33
+  s_e4c6f0cd410830::t_b8c7280ec4690c 20
+.roadmap/plans/342-lorcana-sisu-uniting-dragon-can-keep-a-dragon-out-of-hand-and-does-not-reveal-the-card-to-everyone.md
+  s_e4c6f0cd410830::t_9f7ba371c968a8 25
+  s_e4c6f0cd410830::t_8f9eebc1c99731 31-34
+  s_e4c6f0cd410830::t_d5222e4432dda7 6,35-36
+  s_e4c6f0cd410830::t_7fcee443ddf725 27
+  s_e4c6f0cd410830::t_45e9acf6f2156c 16-17,20-21,28
+.roadmap/plans/345-lorcana-the-simulator-marks-an-opponent-as-able-to-act-before-the-controller-picks-the-trigger-order.md
+  s_e4c6f0cd410830::t_a316eae73716b9 6,35-36
+  s_e4c6f0cd410830::t_d96f2a85bba702 16-17,20-21,28
+  s_e4c6f0cd410830::t_894d73d0128295 27
+  s_e4c6f0cd410830::t_438e80e18a2ea0 31-34
+  s_e4c6f0cd410830::t_512c61857def42 25
+.roadmap/plans/325-lorcana-measure-the-speed-and-small-gap-findings-of-the-review-and-file-only-the-proven-ones.md
+  s_e4c6f0cd410830::t_92538b88d3c839 26-27
+  s_e4c6f0cd410830::t_47e44a99515017 20,24-25
+  s_e4c6f0cd410830::t_01d4c0c189ffaa 18,30-33
+  s_e4c6f0cd410830::t_2ecc9b62e3c68e 6,28-29
+.roadmap/plans/367-shared-a-deleted-old-replay-comes-back-when-the-page-is-loaded-again.md
+  s_e4c6f0cd410830::t_6bfc1b9e088a23 1-30
+.roadmap/notes/2026-12-24-adversarial-review-890e74980-triage.md
+  s_e4c6f0cd410830::t_552d4577d8825b 50-71,73-79
+  s_e4c6f0cd410830::t_89f9e5e646f272 72
+.roadmap/plans/361-lorcana-with-3-or-4-players-the-bot-can-score-targets-against-a-player-who-left.md
+  s_e4c6f0cd410830::t_082bb9b0487cdb 1-30
+.roadmap/plans/358-lorcana-matching-deck-text-with-unknown-card-names-is-slow.md
+  s_e4c6f0cd410830::t_df2ae1e86f832f 1-30
+.roadmap/plans/320-shared-a-crafted-replay-file-can-use-up-all-memory-on-import.md
+  s_e4c6f0cd410830::t_b63335f9c6e967 20
+  s_e4c6f0cd410830::t_3a60d322b0f6fc 24,26,28
+  s_e4c6f0cd410830::t_2f074ad0a4f90c 6,34-37
+  s_e4c6f0cd410830::t_078e5a9714e588 32-33
+.roadmap/plans/341-lorcana-shift-does-not-carry-over-keywords-lost-and-classifications-gained-for-the-turn.md
+  s_e4c6f0cd410830::t_ffffd04cd6ac56 37-40
+  s_e4c6f0cd410830::t_a766124599c62e 28
+  s_e4c6f0cd410830::t_c9653c06b35253 25
+  s_e4c6f0cd410830::t_1f1d6d8cedbeb6 16-17,20-21
+  s_e4c6f0cd410830::t_711fb663a1d6f0 27,31-32
+  s_e4c6f0cd410830::t_320408259980ec 33-34
+  s_e4c6f0cd410830::t_2ecc9b62e3c68e 6,35-36
+.roadmap/plans/355-lorcana-the-bot-never-moves-to-a-location-when-it-has-to-pay-with-ink-drops.md
+  s_e4c6f0cd410830::t_b4be43d204124c 31-32
+  s_e4c6f0cd410830::t_ca3aee1c74a2c0 25,27
+  s_e4c6f0cd410830::t_d79b10ead25716 6,33-36
+  s_e4c6f0cd410830::t_e78cfc03bae15f 16-17,20-21,28
+.roadmap/plans/352-lorcana-a-prompt-to-choose-facedown-ink-names-cards-the-chooser-never-saw.md
+  s_e4c6f0cd410830::t_fb6415fa8d5496 6,35-36
+  s_e4c6f0cd410830::t_7f84015a3a7e65 37-40
+  s_e4c6f0cd410830::t_f9ad78361cadf6 25
+  s_e4c6f0cd410830::t_eee7bf45f0d9ab 27,31-32
+  s_e4c6f0cd410830::t_e8dec29fa7fb84 33-34
+  s_e4c6f0cd410830::t_726d3925a72fa0 16-17,20-21,28
+.roadmap/plans/343-lorcana-ursula-deceiver-of-all-can-replay-any-song-in-the-discard-not-only-the-one-she-sang.md
+  s_e4c6f0cd410830::t_7b97a6be91dd46 31-32
+  s_e4c6f0cd410830::t_f932e39a7eb924 25,27
+  s_e4c6f0cd410830::t_7f3dbe2a997c0d 6,33-36
+  s_e4c6f0cd410830::t_822080eff7a75d 16-17,20-21,28
+.roadmap/plans/344-lorcana-a-static-strength-bonus-that-is-dropped-once-is-not-given-back-in-the-same-calculation.md
+  s_e4c6f0cd410830::t_478ef7a7938007 25
+  s_e4c6f0cd410830::t_7119f82d5362c2 27,31-32
+  s_e4c6f0cd410830::t_13180c7d0b1949 33-34
+  s_e4c6f0cd410830::t_2ecc9b62e3c68e 6,35-36
+  s_e4c6f0cd410830::t_60f131acf4c8c6 21
+  s_e4c6f0cd410830::t_16e75322f4a699 16-17,20,28
+.roadmap/plans/354-lorcana-a-host-clock-that-jumps-far-back-charges-nobody-until-it-catches-up.md
+  s_e4c6f0cd410830::t_c4c5e554d34413 16-17,20-21,28
+  s_e4c6f0cd410830::t_903f6d3a308d4d 31-34
+  s_e4c6f0cd410830::t_9565eeeb387659 37-40
+  s_e4c6f0cd410830::t_f3ed2a83495303 25
+  s_e4c6f0cd410830::t_914310e9535552 6,35-36
+  s_e4c6f0cd410830::t_e95b9d9b619003 27
+CHANGELOG.md
+  s_e4c6f0cd410830::t_df2ae1e86f832f 11-14
+  s_e4c6f0cd410830::t_e23f2d846377b3 15
+ROADMAP.md
+  s_e4c6f0cd410830::t_7e94edf438b4b3 55-56
+  s_e4c6f0cd410830::t_df2ae1e86f832f 50-51
+  s_e4c6f0cd410830::t_72727a4bec736d 57
+  s_e4c6f0cd410830::t_078e5a9714e588 61
+  s_e4c6f0cd410830::t_e23f2d846377b3 48
+  s_e4c6f0cd410830::t_082bb9b0487cdb 54
+  s_e4c6f0cd410830::t_b69a004bbc751a 58-59
+  s_e4c6f0cd410830::t_dda6999b4e8cc6 52-53
+  s_e4c6f0cd410830::t_6bfc1b9e088a23 60
+  s_e4c6f0cd410830::t_665389c33f846e 49
+.roadmap/plans/360-lorcana-a-manual-move-accepts-amounts-that-are-not-whole-numbers.md
+  s_e4c6f0cd410830::t_dda6999b4e8cc6 1-30
+.roadmap/plans/363-lorcana-a-state-sent-in-compact-form-loses-the-cards-revealed-at-that-time.md
+  s_e4c6f0cd410830::t_7e94edf438b4b3 1-30
+.roadmap/plans/357-lorcana-small-leftovers-of-the-v0-8-5-release-review.md
+  s_e4c6f0cd410830::t_e23f2d846377b3 6,35-36
+  s_e4c6f0cd410830::t_a025a5a8596ae9 37-40
+  s_e4c6f0cd410830::t_9084220c699b84 31-34
+  s_e4c6f0cd410830::t_f472464b4a8c46 27
+  s_e4c6f0cd410830::t_acb455e0e89c5a 25,41-44
+.roadmap/plans/364-lorcana-reading-compact-states-keeps-memory-for-every-match.md
+  s_e4c6f0cd410830::t_72727a4bec736d 1-30
+.roadmap/plans/346-lorcana-the-bot-may-not-plan-a-chosen-exert-cost-when-there-are-more-cards-than-needed-or-a-shift-with-several-targets.md
+  s_e4c6f0cd410830::t_845c4bbf836c21 6,33-36
+  s_e4c6f0cd410830::t_d4980c09b4c7d4 25,27,37-40
+  s_e4c6f0cd410830::t_7a78641c39d75b 16-17,20-21,28
+  s_e4c6f0cd410830::t_30b01520caf113 31-32
+.roadmap/plans/323-shared-after-one-failed-refresh-the-game-connection-can-drop-for-good.md
+  s_e4c6f0cd410830::t_ea13b1dabc02bc 24,26
+  s_e4c6f0cd410830::t_3b27362ca6d6e5 6,32-35
+  s_e4c6f0cd410830::t_d28ba7af03148c 30-31
+  s_e4c6f0cd410830::t_46ff9f65d5658e 20
+.roadmap/plans/366-shared-the-native-protocol-schema-files-are-out-of-date-and-their-test-fails.md
+  s_e4c6f0cd410830::t_b69a004bbc751a 1-30
+.roadmap/plans/324-shared-one-storage-error-hides-the-saved-replays-until-the-page-is-reloaded.md
+  s_e4c6f0cd410830::t_e6a6e88a388676 32-33
+  s_e4c6f0cd410830::t_c4ce38e1b19f2e 6,34-37
+  s_e4c6f0cd410830::t_dc3b2e441a3ae1 24
+  s_e4c6f0cd410830::t_05de72b91b44c5 20
+  s_e4c6f0cd410830::t_befba1d8bb334a 26,28
+.roadmap/plans/353-lorcana-a-you-may-choose-one-prompt-accepts-a-mode-that-does-not-exist-and-uses-the-last-one.md
+  s_e4c6f0cd410830::t_d9f6d63ca6a9ed 33-34
+  s_e4c6f0cd410830::t_43752f33f3c856 16-17,20-21,28
+  s_e4c6f0cd410830::t_d4660120a338fb 27,31-32
+  s_e4c6f0cd410830::t_2ecc9b62e3c68e 6,35-36
+  s_e4c6f0cd410830::t_d3c702881a00f9 25
+.roadmap/config.json
+  s_e4c6f0cd410830::t_2cbacca164db4e 4,2219-2220,3206-3213
+  s_e4c6f0cd410830::t_72727a4bec736d 3174-3181
+  s_e4c6f0cd410830::t_6bfc1b9e088a23 3198-3205
+  s_e4c6f0cd410830::t_078e5a9714e588 3221
+  s_e4c6f0cd410830::t_df2ae1e86f832f 3126-3133
+  s_e4c6f0cd410830::t_082bb9b0487cdb 3150-3157
+  s_e4c6f0cd410830::t_dda6999b4e8cc6 3134-3149
+  s_e4c6f0cd410830::t_b69a004bbc751a 3182-3197
+  s_e4c6f0cd410830::t_7e94edf438b4b3 3158-3173
+  s_e4c6f0cd410830::t_e23f2d846377b3 3238-3239
+CHANGELOG.internal.md
+  s_e4c6f0cd410830::t_6bfc1b9e088a23 27
+  s_e4c6f0cd410830::t_e23f2d846377b3 30,50-51
+  s_e4c6f0cd410830::t_a316eae73716b9 41-42
+  s_e4c6f0cd410830::t_7e94edf438b4b3 22-23
+  s_e4c6f0cd410830::t_fb6415fa8d5496 44
+  s_e4c6f0cd410830::t_082bb9b0487cdb 21
+  s_e4c6f0cd410830::t_3b27362ca6d6e5 36
+  s_e4c6f0cd410830::t_845c4bbf836c21 43
+  s_e4c6f0cd410830::t_df2ae1e86f832f 15,18,29
+  s_e4c6f0cd410830::t_d5222e4432dda7 38-39
+  s_e4c6f0cd410830::t_2cbacca164db4e 28,166
+  s_e4c6f0cd410830::t_c4ce38e1b19f2e 37
+  s_e4c6f0cd410830::t_3224cf681107de 34-35
+  s_e4c6f0cd410830::t_914310e9535552 45-46
+  s_e4c6f0cd410830::t_d79b10ead25716 47
+  s_e4c6f0cd410830::t_7f3dbe2a997c0d 40
+  s_e4c6f0cd410830::t_72727a4bec736d 24
+  s_e4c6f0cd410830::t_dda6999b4e8cc6 19-20
+  s_e4c6f0cd410830::t_b69a004bbc751a 25-26
+  s_e4c6f0cd410830::t_2f074ad0a4f90c 33
+  s_e4c6f0cd410830::t_9aff4bf72c9872 31-32
+CLAUDE.md
+  s_e4c6f0cd410830::t_f2172dd4941d79 24
+.roadmap/notes/2026-12-24-app-pin-handoff-224855f6f.md
+  s_e4c6f0cd410830::t_eaa6aea3630276 1-43
+.roadmap/plans/359-lorcana-the-bot-is-offered-no-payment-when-it-can-discard-more-than-eight-cards.md
+  s_e4c6f0cd410830::t_6c3f569b9949a8 1-30
+.roadmap/plans/362-lorcana-the-bot-never-considers-banishing-the-card-itself-in-a-do-this-or-banish-choice.md
+  s_e4c6f0cd410830::t_4a19d57f0fa5e6 1-30
+.roadmap/plans/365-lorcana-the-unused-command-checks-in-security-ts-do-not-do-what-they-say.md
+  s_e4c6f0cd410830::t_ff0194f0fac90f 1-30
+.roadmap/plans/368-shared-the-mobile-board-test-for-the-scroll-cue-fails-in-simulator-ui.md
+  s_e4c6f0cd410830::t_fd1f0a4826d6a7 1-30
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b2b5a9f4aec01ed61d07b05b35d629176b01d963",
+  "prompts": {},
+  "sessions": {
+    "s_e4c6f0cd410830": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "38c89785-ec19-4d28-bb06-241dd59a7b1c",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
