@@ -1,5 +1,6 @@
 import type { CardInstanceId, PlayerId } from "#core";
 import type { LorcanaCardDefinition } from "@tcg/lorcana-types";
+import { isBanishReplaced } from "../../operations/zones";
 import type { LorcanaG } from "../../types";
 
 type TurnMetricContext = {
@@ -10,6 +11,7 @@ type TurnMetricContext = {
   framework: {
     zones: {
       getCardOwner(cardId: string): string | undefined;
+      getCardZone?(cardId: string): string | undefined;
     };
   };
 };
@@ -128,7 +130,7 @@ export function recordBanishedCharacterThisTurn(
 ): void {
   const turnMetadata = ensureTurnMetadata(ctx);
   const definition = ctx.cards.getDefinition(cardId);
-  if (!isCharacterCard(definition)) {
+  if (!isCharacterCard(definition) || isBanishReplaced(ctx, cardId)) {
     return;
   }
 
@@ -146,7 +148,7 @@ export function recordBanishedCharacterInChallengeThisTurn(
 ): void {
   const turnMetadata = ensureTurnMetadata(ctx);
   const definition = ctx.cards.getDefinition(cardId);
-  if (!isCharacterCard(definition)) {
+  if (!isCharacterCard(definition) || isBanishReplaced(ctx, cardId)) {
     return;
   }
 
