@@ -79,6 +79,109 @@ describe("cards sent along with an answer that asks for none", () => {
     });
   }
 
+  const discards = {
+    type: "discard",
+    amount: 1,
+    chosen: true,
+    target: "OPPONENT",
+  };
+  const unmet = {
+    type: "conditional",
+    condition: { type: "has-named-character", name: "Nobody", controller: "you" },
+    then: banish,
+  };
+  for (const [name, mode] of [
+    ["another player answers", discards],
+    ["has an unmet condition", unmet],
+  ] as const) {
+    it(`are refused with a mode that ${name}`, () => {
+      const { game, inPlay, hidden } = start({ type: "choice", options: [mode, draw] });
+      const [inHand] = game.getCardInstanceIdsInZone("hand", PLAYER_TWO);
+      const replies = [inPlay, hidden, inHand!, "unknown"].map((id) =>
+        game.asPlayerOne().resolveNextPending({ choiceIndex: 0, targets: [id] }),
+      );
+      for (const reply of replies) {
+        expect(reply).toMatchObject({ success: false, errorCode: "INVALID_ACTION_TARGET" });
+      }
+      expect(game.getLore(PLAYER_TWO)).toBe(0);
+    });
+  }
+
+  it("are refused with a mode of a you-may effect", () => {
+    const { game, inPlay, hidden } = start({
+      type: "optional",
+      chooser: "CONTROLLER",
+      effect: { type: "choice", options: [draw, banish] },
+    });
+    const pick = (choiceIndex: number, target: string) =>
+      game
+        .asPlayerOne()
+        .resolveNextPending({ resolveOptional: true, choiceIndex, targets: [target] });
+    for (const target of [inPlay, hidden, "unknown"]) {
+      expect(pick(0, target)).toMatchObject({ errorCode: "INVALID_ACTION_TARGET" });
+    }
+    expect(game.getLore(PLAYER_TWO)).toBe(0);
+    expect(pick(1, inPlay)).toBeSuccessfulCommand();
+  });
+
+  it("are refused while the action is played", () => {
+    const modal = createMockAction({
+      id: "early-modal",
+      name: "Modal",
+      cost: 0,
+      abilities: [{ type: "action", effect: { type: "choice", options: [draw, banish] } }] as never,
+    });
+    const may = createMockAction({
+      id: "early-may",
+      name: "May",
+      cost: 0,
+      abilities: [
+        { type: "action", effect: { type: "optional", chooser: "CONTROLLER", effect: banish } },
+      ] as never,
+    });
+    const game = LorcanaMultiplayerTestEngine.createWithFixture(
+      { hand: [modal, may], deck: 2 },
+      { play: [watcher], deck: 2 },
+    );
+    const targets = game.getCardInstanceIdsInZone("play", PLAYER_TWO);
+    const one = game.asPlayerOne();
+    const refusal = { success: false, errorCode: "INVALID_ACTION_TARGET" };
+    expect(one.playCard(modal, { choiceIndex: 0, targets })).toMatchObject(refusal);
+    expect(one.playCard(may, { resolveOptional: false, targets })).toBeSuccessfulCommand();
+    expect(game.getLore(PLAYER_TWO)).toBe(0);
+    expect(one.playCard(modal, { choiceIndex: 1, targets })).toBeSuccessfulCommand();
+  });
+
+  it("are refused while a trigger is resolved", () => {
+    const entering = createMockCharacter({
+      id: "early-entering",
+      name: "Entering",
+      cost: 1,
+      abilities: [
+        {
+          id: "e",
+          type: "triggered",
+          trigger: { event: "play", on: "SELF", timing: "when" },
+          effect: { type: "choice", options: [draw, banish] },
+        },
+      ] as never,
+    });
+    const game = LorcanaMultiplayerTestEngine.createWithFixture(
+      { hand: [entering], inkwell: 1, deck: 2 },
+      { play: [watcher], deck: 2 },
+    );
+    const targets = game.getCardInstanceIdsInZone("play", PLAYER_TWO);
+    const one = game.asPlayerOne();
+    expect(one.playCard(entering)).toBeSuccessfulCommand();
+    const [bag] = one.getBagEffects();
+    expect(one.resolveBag(bag!.id, { choiceIndex: 0, targets })).toMatchObject({
+      success: false,
+      errorCode: "INVALID_ACTION_TARGET",
+    });
+    expect(game.getLore(PLAYER_TWO)).toBe(0);
+    expect(one.resolveBag(bag!.id, { choiceIndex: 1, targets })).toBeSuccessfulCommand();
+  });
+
   it("are not chosen when the player declines", () => {
     const { game, inPlay } = start({ type: "optional", chooser: "CONTROLLER", effect: banish });
     const declined = { resolveOptional: false, targets: [inPlay] };
