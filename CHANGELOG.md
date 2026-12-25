@@ -14,7 +14,7 @@ _Plus behind-the-scenes performance and reliability work._
 
 ## v0.8.8 — 2026-12-24
 
-_Plus behind-the-scenes performance and reliability work._
+In games with three or four players, the search bot no longer measures itself against a player who already left. We also closed a small gap that could give away hidden ink cards.
 
 ## v0.8.7 — 2026-12-24
 

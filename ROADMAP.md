@@ -49,9 +49,10 @@
 
 ### [x] v0.8.7 — 100% · 12 items · shipped 2026-12-24 ([history](CHANGELOG.internal.md))
 
-### [x] v0.8.8 — 100% · 3 items · shipped 2026-12-24 ([history](CHANGELOG.internal.md))
+### [x] v0.8.8 — 100% · 2 items · shipped 2026-12-24 ([history](CHANGELOG.internal.md))
 
 ### [ ] v0.8.9 — 0%
+- [ ] **#370 Lorcana: the engine server sends the full game state to every connected player** `bug` — 0% ([plan](.roadmap/plans/370-lorcana-the-engine-server-sends-the-full-game-state-to-every-connected-player.md))
 - [ ] **#373 Lorcana: a client that knows only its own view refuses a few legal moves** `bug` — 0% ([plan](.roadmap/plans/373-lorcana-a-client-that-knows-only-its-own-view-refuses-a-few-legal-moves.md))
 - [ ] **#374 Lorcana: an answer to a prompt can add targets the prompt did not ask for** `bug` — 0% ([plan](.roadmap/plans/374-lorcana-an-answer-to-a-prompt-can-add-targets-the-prompt-did-not-ask-for.md))
 
