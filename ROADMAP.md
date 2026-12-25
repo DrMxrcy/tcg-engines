@@ -47,19 +47,11 @@
 
 ### [x] v0.8.6 — 100% · 17 items · shipped 2026-12-24 ([history](CHANGELOG.internal.md))
 
-### [ ] v0.8.7 — 0%
-- [ ] **#358 Lorcana: matching deck text with unknown card names is slow** `bug` — 0% ([plan](.roadmap/plans/358-lorcana-matching-deck-text-with-unknown-card-names-is-slow.md))
-- [ ] **#359 Lorcana: the bot is offered no payment when it can discard more than eight cards** `bug` — 0% ([plan](.roadmap/plans/359-lorcana-the-bot-is-offered-no-payment-when-it-can-discard-more-than-eight-cards.md))
-- [ ] **#360 Lorcana: a manual move accepts amounts that are not whole numbers** `bug` — 0% ([plan](.roadmap/plans/360-lorcana-a-manual-move-accepts-amounts-that-are-not-whole-numbers.md))
-- [ ] **#361 Lorcana: with 3 or 4 players the bot can score targets against a player who left** `bug` — 0% ([plan](.roadmap/plans/361-lorcana-with-3-or-4-players-the-bot-can-score-targets-against-a-player-who-left.md))
-- [ ] **#362 Lorcana: the bot never considers banishing the card itself in a "do this or banish" choice** `bug` — 0% ([plan](.roadmap/plans/362-lorcana-the-bot-never-considers-banishing-the-card-itself-in-a-do-this-or-banish-choice.md))
-- [ ] **#363 Lorcana: a state sent in compact form loses the cards revealed at that time** `bug` — 0% ([plan](.roadmap/plans/363-lorcana-a-state-sent-in-compact-form-loses-the-cards-revealed-at-that-time.md))
-- [ ] **#364 Lorcana: reading compact states keeps memory for every match** `bug` — 0% ([plan](.roadmap/plans/364-lorcana-reading-compact-states-keeps-memory-for-every-match.md))
-- [ ] **#365 Lorcana: the unused command checks in security.ts do not do what they say** `bug` — 0% ([plan](.roadmap/plans/365-lorcana-the-unused-command-checks-in-security-ts-do-not-do-what-they-say.md))
-- [ ] **#366 Shared: the native protocol schema files are out of date and their test fails** `bug` — 0% ([plan](.roadmap/plans/366-shared-the-native-protocol-schema-files-are-out-of-date-and-their-test-fails.md))
-- [ ] **#367 Shared: a deleted old replay comes back when the page is loaded again** `bug` — 0% ([plan](.roadmap/plans/367-shared-a-deleted-old-replay-comes-back-when-the-page-is-loaded-again.md))
-- [ ] **#368 Shared: the mobile board test for the scroll cue fails in simulator-ui** `bug` — 0% ([plan](.roadmap/plans/368-shared-the-mobile-board-test-for-the-scroll-cue-fails-in-simulator-ui.md))
-- [ ] **#369 Lorcana: a player can choose ink they never saw by its real card id** `bug` — 0% ([plan](.roadmap/plans/369-lorcana-a-player-can-choose-ink-they-never-saw-by-its-real-card-id.md))
+### [x] v0.8.7 — 100% · 12 items · shipped 2026-12-24 ([history](CHANGELOG.internal.md))
+
+### [ ] v0.8.8 — 0%
+- [ ] **#370 Lorcana: the engine server sends the full game state to every connected player** `bug` — 0% ([plan](.roadmap/plans/370-lorcana-the-engine-server-sends-the-full-game-state-to-every-connected-player.md))
+- [ ] **#371 Lorcana: the search bot counts the lore of a player who left** `bug` — 0% ([plan](.roadmap/plans/371-lorcana-the-search-bot-counts-the-lore-of-a-player-who-left.md))
 
 ### [ ] v0.9.0 — 0%
 - [ ] **#251 Bot: quest with Support first when it makes a strength-based removal lethal** `feature` — 0% ([plan](.roadmap/plans/251-bot-quest-with-support-first-when-it-makes-a-strength-based-removal-lethal.md))

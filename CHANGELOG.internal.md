@@ -12,21 +12,27 @@ _Full work log — every item, including internal/dev work. The curated public c
 ### ✨ New
 - (pending) Bot: quest with Support first when it makes a strength-based removal lethal
 
-## v0.8.7 — (in progress)
+## v0.8.8 — (in progress)
 
 ### 🐛 Fixed
-- (pending) Lorcana: matching deck text with unknown card names is slow
-- (pending) Lorcana: the bot is offered no payment when it can discard more than eight cards
-- (pending) Lorcana: a manual move accepts amounts that are not whole numbers
-- (pending) Lorcana: with 3 or 4 players the bot can score targets against a player who left
-- (pending) Lorcana: the bot never considers banishing the card itself in a "do this or banish" choice
-- (pending) Lorcana: a state sent in compact form loses the cards revealed at that time
-- (pending) Lorcana: reading compact states keeps memory for every match
-- (pending) Lorcana: the unused command checks in security.ts do not do what they say
-- (pending) Shared: the native protocol schema files are out of date and their test fails
-- (pending) Shared: a deleted old replay comes back when the page is loaded again
-- (pending) Shared: the mobile board test for the scroll cue fails in simulator-ui
-- (pending) Lorcana: a player can choose ink they never saw by its real card id
+- (pending) Lorcana: the engine server sends the full game state to every connected player
+- (pending) Lorcana: the search bot counts the lore of a player who left
+
+## v0.8.7 — 2026-12-24
+
+### 🐛 Fixed
+- Lorcana: matching deck text with unknown card names is slow
+- Lorcana: the bot is offered no payment when it can discard more than eight cards
+- Lorcana: a manual move accepts amounts that are not whole numbers
+- Lorcana: with 3 or 4 players the bot can score targets against a player who left
+- Lorcana: the bot never considers banishing the card itself in a "do this or banish" choice
+- Lorcana: a state sent in compact form loses the cards revealed at that time
+- Lorcana: reading compact states keeps memory for every match
+- Lorcana: the unused command checks in security.ts do not do what they say
+- Shared: the native protocol schema files are out of date and their test fails
+- Shared: a deleted old replay comes back when the page is loaded again
+- Shared: the mobile board test for the scroll cue fails in simulator-ui
+- Lorcana: a player can choose ink they never saw by its real card id
 
 ## v0.8.6 — 2026-12-24
 
