@@ -80,6 +80,15 @@ interface MatchRuntimeConfigCore {
     playerId: string,
     input: T,
   ) => { input: T; namesHiddenCard: boolean };
+  /**
+   * The state a viewer's own engine can run on: the shape of the full one, without what the
+   * viewer may not know. Omitted: the filtered view is sent.
+   */
+  connectionState?: (
+    state: MatchState,
+    roleCtx: ViewRoleContext,
+    staticResources: MatchStaticResources,
+  ) => MatchState;
   /** `value` without the ids of cards that are hidden from this viewer in all of `states`. */
   maskForViewer?: <T>(states: readonly MatchState[], roleCtx: ViewRoleContext, value: T) => T;
   deriveRuntimeCard: RuntimeCardDeriver;

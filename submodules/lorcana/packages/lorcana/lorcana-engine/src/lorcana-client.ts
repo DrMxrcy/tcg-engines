@@ -19,6 +19,7 @@ import {
 } from "#core";
 import type { CardInput } from "./types";
 import { lorcanaRuntimeConfig } from "./runtime-game";
+import { withHiddenCards } from "./runtime-game/connection-state";
 import type { LorcanaMatchState, LorcanaProjectedBoardView } from "./types";
 import { type LorcanaBaseEngineParams } from "./engine-initialization";
 
@@ -45,6 +46,7 @@ export class LorcanaClient extends LorcanaEngineBase {
     super(params);
     this._playerId = params.playerId;
     this.skipOptimisticState = params.skipOptimisticState ?? false;
+    this.staticResources = withHiddenCards(this.staticResources);
     const staticResources = this.getResolvedStaticResources();
 
     const clientEngineConfig: ClientEngineConfig = {
