@@ -111,6 +111,8 @@ export interface CardSelectionFilter {
   sameNameAsChosenCard?: boolean;
   sameInstanceAsSource?: boolean;
   sameInstanceAsTriggerSubject?: boolean;
+  /** The card that caused the trigger, such as the song of a "sings a song" trigger. */
+  sameInstanceAsTriggerSource?: boolean;
   inEventSnapshotCardsUnder?: boolean;
   inEventSnapshotDiscardedCards?: boolean;
   excludeChosenCard?: boolean;

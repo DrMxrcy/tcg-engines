@@ -39,6 +39,32 @@ describe("Ursula - Deceiver of All", () => {
     );
   });
 
+  it("offers and accepts only the song she sang, not another song in the discard", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      hand: [friendsOnTheOtherSide],
+      play: [{ card: ursulaDeceiverOfAll, isDrying: false }],
+      discard: [theBossIsOnARoll, friendsOnTheOtherSide],
+      deck: 8,
+    });
+    const player = testEngine.asPlayerOne();
+    const [bossId, otherCopyId] = testEngine.getCardInstanceIdsInZone("discard", PLAYER_ONE);
+    const sungId = testEngine.findCardInstanceId(friendsOnTheOtherSide, "hand", PLAYER_ONE);
+
+    expect(player.singSong(sungId, ursulaDeceiverOfAll)).toBeSuccessfulCommand();
+    for (const otherSong of [bossId!, otherCopyId!]) {
+      player.resolveOnlyBag({ resolveOptional: true, targets: [otherSong] });
+      expect(testEngine.getCardInstanceIdsInZone("discard", PLAYER_ONE)).toContain(otherSong);
+    }
+    if (player.getBagCount() > 0) {
+      expect(player.resolveOnlyBag({ resolveOptional: true })).toBeSuccessfulCommand();
+    }
+    expect(testEngine.getCardInstanceIdsInZone("deck", PLAYER_ONE)[0]).toBe(sungId);
+    expect(testEngine.getCardInstanceIdsInZone("discard", PLAYER_ONE)).toEqual([
+      bossId!,
+      otherCopyId!,
+    ]);
+  });
+
   it("ruling: What a Deal replays the song immediately or not at all; it can't be saved for later in the turn", () => {
     const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
       hand: [friendsOnTheOtherSide],

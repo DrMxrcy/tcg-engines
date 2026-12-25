@@ -625,6 +625,13 @@ export function passesFilter(
     return false;
   }
 
+  if (
+    filter.sameInstanceAsTriggerSource === true &&
+    options?.eventSnapshot?.triggerSourceCardId !== cardId
+  ) {
+    return false;
+  }
+
   if (filter.inEventSnapshotCardsUnder === true) {
     const cardsUnderIds = options?.eventSnapshot?.cardsUnderIdsBeforeBanish;
     if (!Array.isArray(cardsUnderIds) || !cardsUnderIds.includes(cardId)) {

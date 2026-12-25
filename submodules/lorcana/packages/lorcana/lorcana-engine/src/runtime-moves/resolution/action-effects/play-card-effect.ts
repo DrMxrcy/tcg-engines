@@ -180,6 +180,7 @@ function isDeterministicNameRestrictedPlayCardFilter(effect: PlayCardEffect): bo
     filter?.sameNameAsChosenCard === true ||
     filter?.sameInstanceAsSource === true ||
     filter?.sameInstanceAsTriggerSubject === true ||
+    filter?.sameInstanceAsTriggerSource === true ||
     filter?.inEventSnapshotDiscardedCards === true ||
     filter?.inEventSnapshotCardsUnder === true
   );
@@ -432,6 +433,13 @@ function matchesPlayCardFilter(
   if (
     filter.sameInstanceAsTriggerSubject === true &&
     cardId !== resolutionInput.eventSnapshot?.subjectCardId
+  ) {
+    return false;
+  }
+
+  if (
+    filter.sameInstanceAsTriggerSource === true &&
+    cardId !== resolutionInput.eventSnapshot?.triggerSourceCardId
   ) {
     return false;
   }
