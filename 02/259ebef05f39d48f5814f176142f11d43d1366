@@ -1,0 +1,21 @@
+submodules/agnostic-simulator/packages/simulator-runtime/src/replay-library.ts
+  s_e4c6f0cd410830::t_8a2e0fd319b241 19-20,184-187,190-192,196-208,211-232
+submodules/agnostic-simulator/packages/simulator-runtime/src/replay-library.test.ts
+  s_e4c6f0cd410830::t_48f76025f3c688 260-349
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "02259ebef05f39d48f5814f176142f11d43d1366",
+  "prompts": {},
+  "sessions": {
+    "s_e4c6f0cd410830": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "38c89785-ec19-4d28-bb06-241dd59a7b1c",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
