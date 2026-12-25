@@ -246,7 +246,9 @@ export const lorcanaRuntimeConfig: MatchRuntimeConfig = {
       if (!value || typeof value !== "object") return value;
       return Object.fromEntries(Object.entries(value).map(([key, child]) => [key, hide(child)]));
     };
-    return { input: hide(input) as typeof input, namesHiddenCard: true };
+    const read = hide(input) as typeof input;
+    const withoutGuess = withoutUnseenPlacements(read, isHidden);
+    return { input: read, namesHiddenCard: true, ...(withoutGuess ? { withoutGuess } : {}) };
   },
 
   connectionState: (state, roleCtx, staticResources) =>
@@ -290,6 +292,28 @@ export const lorcanaRuntimeConfig: MatchRuntimeConfig = {
   // It does not alter the raw EngineBoardProjection builder output.
   deriveRuntimeCard: createLorcanaRuntimeCardDeriver(),
 };
+
+/**
+ * The input of a play or a trigger without where to place cards nobody showed this player yet;
+ * undefined when it places none. Refusing only wrong guesses would tell what is on a deck. An
+ * answer to a look (`effectId`) can name every card it may, so it holds no guess.
+ */
+function withoutUnseenPlacements<T>(input: T, isHidden: (id: string) => boolean): T | undefined {
+  const move = input as { args?: Record<string, unknown> } | undefined;
+  const args = move?.args;
+  if (!args || typeof args !== "object" || "effectId" in args) return undefined;
+  const drop = (answer: unknown): Record<string, unknown> | undefined => {
+    if (!answer || typeof answer !== "object" || !("destinations" in answer)) return undefined;
+    const { destinations, ...rest } = answer;
+    const isGuess = [...collectChoiceCardIds(destinations)].some(
+      (id) => id.startsWith("unknown:") || isHidden(id),
+    );
+    return isGuess ? rest : undefined;
+  };
+  const params = drop(args.params);
+  const own = drop(args) ?? (params && args);
+  return own ? { ...input, args: { ...own, ...(params ? { params } : {}) } } : undefined;
+}
 
 /**
  * Apply match rule options (e.g. Pack Rush, CR 10.2) to a runtime config: the

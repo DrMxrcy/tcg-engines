@@ -73,13 +73,15 @@ interface MatchRuntimeConfigCore {
   ) => FilteredMatchView;
   /**
    * Reads a move a player sent: `input` without the ids of cards a player may never name by
-   * their id, and whether it named any card hidden from that player.
+   * their id, and whether it named any card hidden from that player. `withoutGuess` is the same
+   * input without an answer the player can't know yet. It is played when `input` is refused, so
+   * that a guess costs as much as playing without one.
    */
   readClientInput?: <T>(
     state: MatchState,
     playerId: string,
     input: T,
-  ) => { input: T; namesHiddenCard: boolean };
+  ) => { input: T; namesHiddenCard: boolean; withoutGuess?: T };
   /**
    * The state a viewer's own engine can run on: the shape of the full one, without what the
    * viewer may not know. Omitted: the filtered view is sent.

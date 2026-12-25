@@ -54,6 +54,13 @@ import type { MoveRecord, RuntimeMoveInputMap } from "../runtime/match-runtime.t
 
 type InferMoveInputMap<TMoves extends MoveRecord> = RuntimeMoveInputMap<TMoves>;
 
+/** What a player sent, as `readClientInput` read it. */
+type PlayerInput = {
+  input: MoveInput | undefined;
+  namesHiddenCard: boolean;
+  withoutGuess?: MoveInput;
+};
+
 export interface ServerEngineConfig {
   runtimeConfig: MatchRuntimeConfig;
   players: Player[];
@@ -219,7 +226,8 @@ export class ServerEngine implements GameEngine {
         return;
       }
 
-      const { input, namesHiddenCard } = this.readPlayerInput(playerId, message.command.input);
+      const read = this.readPlayerInput(playerId, message.command.input);
+      const { namesHiddenCard } = read;
 
       if (this.debug) {
         logger.debug(
@@ -234,12 +242,14 @@ export class ServerEngine implements GameEngine {
       const commandTimestamp = Date.now();
       const shouldPostProcess =
         this.shouldPostProcessClientCommand?.(playerId, message.command) ?? true;
-      const result = this.runtime.processCommand(
-        { ...message.command, input },
-        playerId,
-        message.prevStateID,
-        commandTimestamp,
-        "player",
+      const result = this.processRead(read, (input) =>
+        this.runtime.processCommand(
+          { ...message.command, input },
+          playerId,
+          message.prevStateID,
+          commandTimestamp,
+          "player",
+        ),
       );
 
       if (result.success) {
@@ -285,7 +295,7 @@ export class ServerEngine implements GameEngine {
   }
 
   /** A player's input without ids they may not name, and whether it named a hidden card. */
-  private readPlayerInput(playerId: string, input: MoveInput | undefined) {
+  private readPlayerInput(playerId: string, input: MoveInput | undefined): PlayerInput {
     const { readClientInput } = this.runtime.getRuntimeConfig();
     return (
       readClientInput?.(this.runtime.getState(), playerId, input) ?? {
@@ -293,6 +303,15 @@ export class ServerEngine implements GameEngine {
         namesHiddenCard: false,
       }
     );
+  }
+
+  /** Plays what a player sent; when that is refused, the same without what they guessed. */
+  private processRead(
+    { input, withoutGuess }: PlayerInput,
+    process: (input: MoveInput | undefined) => CommandResult,
+  ): CommandResult {
+    const result = process(input);
+    return result.success || withoutGuess === undefined ? result : process(withoutGuess);
   }
 
   private broadcastStateUpdate(
@@ -714,18 +733,20 @@ export class ServerEngine implements GameEngine {
       input,
     };
     if (this.headless) {
-      return this.executeHeadlessMove(command, read.input, playerId, actorRole, refusal);
+      return this.executeHeadlessMove(command, read, playerId, actorRole, refusal);
     }
     const previousState = this.runtime.getState();
     const previousStateID = this.runtime.getCurrentStateID();
     const runtimeSnapshotBeforeMove = this.runtime.createRuntimeSnapshot();
     const commandTimestamp = Date.now();
-    const result = this.runtime.processCommand(
-      { ...command, input: read.input },
-      playerId,
-      previousStateID,
-      commandTimestamp,
-      actorRole,
+    const result = this.processRead(read, (readInput) =>
+      this.runtime.processCommand(
+        { ...command, input: readInput },
+        playerId,
+        previousStateID,
+        commandTimestamp,
+        actorRole,
+      ),
     );
 
     if (result.success) {
@@ -772,17 +793,19 @@ export class ServerEngine implements GameEngine {
    */
   private executeHeadlessMove(
     command: CommandEnvelope,
-    readInput: MoveInput | undefined,
+    read: PlayerInput,
     playerId: string,
     actorRole: RuntimeActorRole,
     refusal: (result: { error: string; errorCode: string }) => EngineMoveExecutionResult,
   ): EngineMoveExecutionResult {
-    const result = this.runtime.processCommand(
-      { ...command, input: readInput },
-      playerId,
-      this.runtime.getCurrentStateID(),
-      Date.now(),
-      actorRole,
+    const result = this.processRead(read, (input) =>
+      this.runtime.processCommand(
+        { ...command, input },
+        playerId,
+        this.runtime.getCurrentStateID(),
+        Date.now(),
+        actorRole,
+      ),
     );
 
     if (result.success) {
