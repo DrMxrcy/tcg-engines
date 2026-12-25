@@ -37,3 +37,4 @@ created: 2026-12-24
 ## ⚖️ Rulings
 
 - **Ruling (2026-12-24, agent):** Masked where a player's message enters ServerEngine. Accepted: the server's own MOVE_EXECUTED event and the log of a named card keep the masked text, so a host that forwards those to the sender must filter them. The app does not use this entry; it builds answers from the choices the server listed.
+- **Ruling (2026-12-24, agent):** Release review: this covers messages through ServerEngine only. LorcanaServerEngine.dispatch still takes real ids of unseen ink; filed on its own for v0.8.8. The app is not affected: a player sends the index of a choice the server listed.

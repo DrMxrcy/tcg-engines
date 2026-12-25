@@ -33,3 +33,7 @@ created: 2026-12-24
   > evidence: network-state.test.ts: an earlier match is built again, one match only once (2026-12-24)
 - [x] Step 3: Verify suite is green
   > evidence: fivem, e24512b44: engine 2084 pass, cards 12308, server-adapter 60, interaction 61, types 78, simulator 1623 (one process per file), 0 fail; types 0 errors on every commit; fuzz 180 games all with a winner, 0 issues, 0 refused moves; independent review by a verifier (sonnet), plus self-review (2026-12-24)
+
+## ⚖️ Rulings
+
+- **Ruling (2026-12-24, agent):** Release review: a process that reads one match for two viewers in turn builds the defaults again each time. Accepted: nothing calls this today, and a client reads one view.
