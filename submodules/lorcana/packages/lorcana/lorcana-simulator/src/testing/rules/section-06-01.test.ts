@@ -532,7 +532,7 @@ describe("# 6. ABILITIES, EFFECTS, AND RESOLVING", () => {
       expect(testEngine.asPlayerOne().getLore(PLAYER_ONE)).toEqual(2);
       expect(testEngine.asPlayerOne().getZonesCardCount().hand).toBe(2);
 
-      const [firstBag, secondBag] = testEngine.asPlayerOne().getBagEffects();
+      const [firstBag] = testEngine.asPlayerOne().getBagEffects();
       expect(
         testEngine.asPlayerOne().resolvePendingByCard(firstBag!.sourceId, {
           resolveOptional: true,
@@ -544,12 +544,8 @@ describe("# 6. ABILITIES, EFFECTS, AND RESOLVING", () => {
       expect(testEngine.asServer().getCardZone(sungSongId)).toBe("deck");
       expect(testEngine.asPlayerOne().getCardZone(otherSongId)).toBe("discard");
 
-      expect(
-        // The second trigger should resolve with invalid target, resulting in no effect
-        testEngine.asPlayerOne().resolvePendingByCard(secondBag!.sourceId, {
-          resolveOptional: true,
-        }).success,
-      ).toBe(true);
+      // "That song" is gone for the second trigger: it resolves with no effect by itself.
+      expect(testEngine.asPlayerOne().getBagCount()).toBe(0);
 
       expect(testEngine.asPlayerOne().getLore(PLAYER_ONE)).toEqual(4);
       expect(testEngine.asPlayerOne().getZonesCardCount().hand).toBe(4);
