@@ -2894,7 +2894,19 @@ function buildAbilityCostSelectionGroups(args: {
         combinations.set(ids.join(" "), ids);
       }
     }
-    const payments = [...combinations.values()].slice(0, searchCaps.targetCombinationsPerFamily);
+    const cap = searchCaps.targetCombinationsPerFamily;
+    const payments = [...combinations.values()].slice(0, cap);
+    if (combinations.size > cap) {
+      diagnostics.push({
+        kind: "overflow-skip",
+        family: "activateAbility",
+        reason:
+          "Reveal cost combinations exceeded the configured automation search cap; keeping the first combinations",
+        cap,
+        actual: combinations.size,
+        sourceCardId: cardId,
+      });
+    }
     selectionGroupTotals.push(combinations.size);
     selectionGroups.push(payments.map((revealCards) => ({ revealCards })));
     return payments.length > 0;
