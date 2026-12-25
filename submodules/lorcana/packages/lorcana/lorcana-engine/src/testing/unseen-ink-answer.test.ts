@@ -6,6 +6,7 @@ import { LorcanaClient } from "../lorcana-client";
 import {
   LorcanaMultiplayerTestEngine,
   PLAYER_ONE,
+  PLAYER_TWO,
   createMockAction,
   createMockCharacter,
 } from "./index";
@@ -70,6 +71,34 @@ describe("the answer that names unseen ink by its slot", () => {
     expect(JSON.stringify(bagItem)).toContain(slot);
     expect(player.resolveBag(bagItem!.id, { targets: [slot] })).toBeSuccessfulCommand();
     expect(engine.getCardInstanceIdsInZone("hand", PLAYER_ONE)).toEqual([ink[2]!]);
+  });
+
+  it("a slot the prompt does not offer is refused without naming the card in it", () => {
+    const inkTop = { type: "put-into-inkwell", source: "top-of-deck", facedown: true };
+    for (const effect of [
+      { type: "optional", chooser: "CONTROLLER", effect: inkTop },
+      { type: "optional", chooser: "CONTROLLER", effect: returnInk },
+      returnInk,
+    ]) {
+      const engine = LorcanaMultiplayerTestEngine.createWithFixture(
+        { play: [visionary(effect)], inkwell: [inkCard], deck: 5 },
+        { inkwell: [inkCard], deck: 5 },
+      );
+      const player = engine.asPlayerOne();
+      expect(player.passTurn()).toBeSuccessfulCommand();
+      const [theirInk] = engine.getCardInstanceIdsInZone("inkwell", PLAYER_TWO);
+      const [bagItem] = engine.getBoard("playerOne").bagEffects;
+      const params = {
+        ...(effect.type === "optional" ? { resolveOptional: true } : {}),
+        targets: [`hidden:inkwell:${PLAYER_TWO}:0`],
+      };
+      const result = engine
+        .asServer()
+        .validateMove("resolveBag", { args: { bagId: bagItem!.id, params } } as never);
+      expect(result.valid).toBe(false);
+      expect(JSON.stringify(result)).not.toContain(`${theirInk}`);
+      expect(player.resolveBag(bagItem!.id, params as never)).not.toBeSuccessfulCommand();
+    }
   });
 
   it("is sent by a client that shows its own result and knows only its own view", () => {
