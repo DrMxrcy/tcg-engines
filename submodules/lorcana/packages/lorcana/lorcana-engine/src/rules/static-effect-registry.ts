@@ -628,13 +628,16 @@ export function buildStaticEffectRegistry(
   // Pass 1.5 — Modifiers whose condition reads a strength ("while this
   // character has 5 {S} or more"). They follow the current strength, which
   // one of them may change for another, so they are checked until nothing
-  // changes. One that was switched off stays off: characters that switch each
-  // other on and off would never settle.
+  // changes. A chain of n of them settles within n rounds, so when it still
+  // changes after that, they switch each other on and off: from then on one that
+  // is switched off stays off.
   // ------------------------------------------------------------------
   const appliedModifiers = new Set<StatModifierSource>();
   const droppedModifiers = new Set<StatModifierSource>();
+  let round = 0;
   for (let changed = strengthConditionalModifiers.length > 0; changed; ) {
     changed = false;
+    round += 1;
     for (const modifier of strengthConditionalModifiers) {
       if (droppedModifiers.has(modifier)) continue;
       const applied = appliedModifiers.has(modifier);
@@ -643,7 +646,7 @@ export function buildStaticEffectRegistry(
       if (applied) {
         removeStatModifier(modifier);
         appliedModifiers.delete(modifier);
-        droppedModifiers.add(modifier);
+        if (round > strengthConditionalModifiers.length) droppedModifiers.add(modifier);
       } else {
         addStatModifier(modifier);
         appliedModifiers.add(modifier);

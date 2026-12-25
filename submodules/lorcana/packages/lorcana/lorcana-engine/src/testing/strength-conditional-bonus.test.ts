@@ -119,6 +119,38 @@ describe("a static bonus while a character has some strength", () => {
     }
   });
 
+  // Plan 344: a bonus that was off for a moment while the others settled comes back, and so
+  // does the bonus of a character that needs it.
+  it("has the same result for every order in which the cards are looked at", () => {
+    const strengthOfOthers = (modifier: number) =>
+      ({ stat: "strength", modifier, target: others }) as const;
+    const create = {
+      follower: (id: string) => conditional(id, 1, { value: 1 }),
+      hero: (id: string) => conditional(id, 6, { value: 5, ...strengthOfOthers(1) }),
+      middle: (id: string) => conditional(id, 3, { value: 4, ...strengthOfOthers(-1) }),
+      last: (id: string) => conditional(id, 3, { value: 1, ...strengthOfOthers(-1) }),
+    };
+    const orders = <T>(items: T[]): T[][] =>
+      items.length === 0
+        ? [[]]
+        : items.flatMap((item) =>
+            orders(items.filter((other) => other !== item)).map((rest) => [item, ...rest]),
+          );
+    for (const order of orders(Object.keys(create) as (keyof typeof create)[])) {
+      const play = order.map((role) => create[role](role));
+      const player = LorcanaMultiplayerTestEngine.createWithFixture({ play }).asPlayerOne();
+      const result = Object.fromEntries(
+        order.map((role, index) => [role, player.getCard(play[index]!)]),
+      );
+      expect(result).toMatchObject({
+        follower: { strength: 1, lore: 3 },
+        hero: { strength: 5 },
+        middle: { strength: 3 },
+        last: { strength: 4 },
+      });
+    }
+  });
+
   it("settles when two characters switch each other on and off", () => {
     const giver = conditional("giver", 3, { value: 3, stat: "strength", target: others });
     const taker = conditional("taker", 3, {
