@@ -86,7 +86,10 @@ function isChoiceOfOpponent(
 ): boolean | undefined {
   const node = effect as Record<string, unknown> | undefined;
   if (!node) return undefined;
-  if (node.chosenBy === "you") return false;
+  if (node.chosenBy === "you") {
+    asksThisPlayer(node);
+    return false;
+  }
   if (node.chosenBy === "opponent" || node.chooser === "OPPONENT") return true;
   const find = (inner: unknown) =>
     isChoiceOfOpponent(ctx, inner, cardPlayed, resolutionInput, asksThisPlayer);
@@ -104,6 +107,9 @@ function isChoiceOfOpponent(
       const { plain } = findModal(ctx, node, cardPlayed, resolutionInput);
       return plain === undefined ? undefined : find(plain);
     }
+    case "play-card":
+      // No prompt is built when only one card can be played (The Return of Hercules).
+      return false;
     case "discard":
       if (node.chosen && ["OPPONENT", "EACH_OPPONENT", "OPPONENTS"].includes(String(node.target))) {
         return true;
@@ -155,15 +161,26 @@ export function validateEarlyTargets(
   const { modal, plain, chooser } = findModal(ctx, choice.effect, cardPlayed, resolutionInput);
   if (!modal) {
     if (!plain || onlyPlayers) return { valid: true };
+    const offered = new Set<unknown>();
     const asksThisPlayer = (step: unknown) => {
       const prompt = buildPrompt(step);
-      return prompt && prompt.chooserId === chooserId;
+      if (prompt?.chooserId !== chooserId) return prompt && false;
+      for (const id of prompt.cardCandidateIds) offered.add(id);
+      return true;
     };
     const isForOther =
       asksThisPlayer(plain) === false ||
       (chooserId === controllerId &&
         isChoiceOfOpponent(ctx, choice.effect, cardPlayed, resolutionInput, asksThisPlayer));
-    return isForOther ? NO_TARGETS : { valid: true };
+    // Whoever holds a card chooses it, unless this player is asked for it.
+    const { zones } = ctx.framework;
+    const namesOthersHand = targets.some(
+      (id) =>
+        !offered.has(id) &&
+        String(zones.getCardZone(id)).startsWith("hand") &&
+        zones.getCardOwner(id) !== chooserId,
+    );
+    return isForOther || namesOthersHand ? NO_TARGETS : { valid: true };
   }
   if (!choice.choosesMode && chooser === "chosen player") {
     // The targets are the player who will choose the mode.
