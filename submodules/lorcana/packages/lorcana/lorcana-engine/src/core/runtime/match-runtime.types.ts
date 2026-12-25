@@ -80,6 +80,8 @@ interface MatchRuntimeConfigCore {
     playerId: string,
     input: T,
   ) => { input: T; namesHiddenCard: boolean };
+  /** `value` without the ids of cards that are hidden from this viewer in all of `states`. */
+  maskForViewer?: <T>(states: readonly MatchState[], roleCtx: ViewRoleContext, value: T) => T;
   deriveRuntimeCard: RuntimeCardDeriver;
   // TODO: Setup should also include ctx
   setup: (args: SetupArgs) => LorcanaG;

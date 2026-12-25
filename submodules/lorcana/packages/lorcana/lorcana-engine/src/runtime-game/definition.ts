@@ -242,6 +242,13 @@ export const lorcanaRuntimeConfig: MatchRuntimeConfig = {
     return { input: hideInk(input) as typeof input, namesHiddenCard: true };
   },
 
+  maskForViewer: (states, roleCtx, value) => {
+    const checks = states.map((state) =>
+      createHiddenIdCheck(state, roleCtx, getOfferedCardIds(state, roleCtx)),
+    );
+    return maskHiddenIds(value, (id) => checks.every((isHidden) => isHidden(id)));
+  },
+
   // This return ALL the data the UI needs to render the board.
   projectBoard: (state, roleCtx, staticResources, projectionCtx) => {
     return projectLorcanaBoardView(

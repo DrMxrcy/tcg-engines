@@ -1,0 +1,123 @@
+// Plan 370: a connection gets what its player may see, not the whole game.
+import { describe, expect, it } from "bun:test";
+import {
+  PROTOCOL_VERSION,
+  createInMemoryTransportPair,
+  type PlayerId,
+  type ServerMessage,
+} from "#core";
+import { LorcanaServer } from "../lorcana-server";
+import { LorcanaMultiplayerTestEngine, PLAYER_ONE, PLAYER_TWO, createMockCharacter } from "./index";
+
+const card = createMockCharacter({
+  id: "connection-view-card",
+  name: "Card",
+  cost: 1,
+  inkable: true,
+});
+
+/** A server as a host makes it, in the state of a fixture, with every connection open. */
+const open = (engine: LorcanaMultiplayerTestEngine, trustedConnections?: boolean) => {
+  const state = engine.asServer().getState();
+  const cardsMaps = engine.getCardsMaps();
+  const server = new LorcanaServer({
+    seed: "connection-view",
+    goingFirst: PLAYER_ONE as PlayerId,
+    cardCatalog: engine.asServer().staticResources.cards,
+    players: state.ctx.playerIds.map((id) => ({ id })),
+    cardsMaps,
+    trustedConnections,
+  });
+  server.restoreAuthoritativeSnapshot({ state, cardsMaps } as never);
+  const connect = (id: string) => {
+    const pair = createInMemoryTransportPair();
+    const received: ServerMessage[] = [];
+    pair.client.onMessage((message) => received.push(message));
+    server.acceptConnection(id, pair.server);
+    const send = (move: string, args: object) =>
+      pair.client.send({
+        type: "UPDATE_ACTION",
+        prevStateID: server.getStateID(),
+        command: { commandID: `${id}-${move}`, move, input: { args } },
+        protocolVersion: PROTOCOL_VERSION,
+        matchID: server.getState().ctx.matchID,
+      } as never);
+    return { send, last: () => received.at(-1) as ServerMessage };
+  };
+  const ids = (zone: "hand" | "deck" | "inkwell", player: string) =>
+    (server.getState().ctx.zones.private.zoneCards[`${zone}:${player}`] ?? []).map(String);
+  return {
+    ids,
+    server,
+    one: connect(PLAYER_ONE),
+    two: connect(PLAYER_TWO),
+    spectator: connect("spectator"),
+  };
+};
+const named = (message: ServerMessage, ids: string[]) => {
+  const text = JSON.stringify(message);
+  return ids.filter((id) => text.includes(id));
+};
+
+const playing = { hand: [card, card], inkwell: [card], deck: 4 };
+const setup = () => open(LorcanaMultiplayerTestEngine.createWithFixture(playing, playing));
+
+describe("what a connection receives", () => {
+  it("names no card its player can't see", () => {
+    const { ids, one, two, spectator } = setup();
+    const [hand1, hand2] = [ids("hand", PLAYER_ONE), ids("hand", PLAYER_TWO)];
+    const [ink1, ink2] = [ids("inkwell", PLAYER_ONE), ids("inkwell", PLAYER_TWO)];
+    const decks = [...ids("deck", PLAYER_ONE), ...ids("deck", PLAYER_TWO)];
+    for (const { last } of [one, two, spectator]) expect(last().type).toBe("SYNC_FULL");
+    expect(named(one.last(), [...hand2, ...ink2, ...decks])).toEqual([]);
+    expect(named(two.last(), [...hand1, ...ink1, ...decks])).toEqual([]);
+    expect(named(spectator.last(), [...hand1, ...hand2, ...ink1, ...ink2, ...decks])).toEqual([]);
+    expect(named(one.last(), hand1)).toEqual(hand1);
+    expect(named(two.last(), hand2)).toEqual(hand2);
+  });
+
+  it("does not name the cards another player puts back in a mulligan", () => {
+    const engine = LorcanaMultiplayerTestEngine.createWithFixture(
+      { hand: 0, deck: Array.from({ length: 20 }, () => card) },
+      { hand: 0, deck: Array.from({ length: 20 }, () => card) },
+      { skipPreGame: false },
+    );
+    expect(engine.asLorcanaPlayerOne().chooseFirstPlayer(PLAYER_ONE).success).toBe(true);
+    const { ids, one, two, spectator } = open(engine);
+    const before = [...ids("hand", PLAYER_ONE), ...ids("deck", PLAYER_ONE)];
+    const cardsToMulligan = ids("hand", PLAYER_ONE).slice(0, 2);
+    one.send("alterHand", { playerId: PLAYER_ONE, cardsToMulligan });
+    expect(one.last()).toMatchObject({
+      type: "UPDATE_FULL",
+      processedCommand: { input: { args: { cardsToMulligan } } },
+    });
+    for (const { last } of [two, spectator]) {
+      expect(last()).toMatchObject({
+        type: "UPDATE_FULL",
+        processedCommand: { input: { args: { cardsToMulligan: ["hidden:card", "hidden:card"] } } },
+      });
+      expect(named(last(), before)).toEqual([]);
+    }
+  });
+
+  it("names a card that is played to everyone", () => {
+    const { ids, one, two, spectator } = setup();
+    const [played] = ids("hand", PLAYER_ONE);
+    one.send("playCard", { cardId: played, cost: "standard" });
+    for (const { last } of [two, spectator]) {
+      expect(last()).toMatchObject({
+        type: "UPDATE_FULL",
+        processedCommand: { input: { args: { cardId: played } } },
+      });
+      expect(named(last(), [played!])).toEqual([played!]);
+    }
+  });
+
+  it("holds everything when the host trusts its connections", () => {
+    const { ids, two } = open(
+      LorcanaMultiplayerTestEngine.createWithFixture(playing, playing),
+      true,
+    );
+    expect(named(two.last(), ids("hand", PLAYER_ONE))).toEqual(ids("hand", PLAYER_ONE));
+  });
+});
