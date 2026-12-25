@@ -272,6 +272,49 @@ describe("a quest that wins the game", () => {
         engine.asPlayerOne().takeAutomatedAction({ strategy }).selectedCandidate,
       ).toMatchObject({ family: "quest" });
     });
+
+    it(`comes first when another card lets the character quest that turn (${id})`, () => {
+      const plain = createMockCharacter({ id: "bot-plain", name: "Plain", cost: 3, lore: 2 });
+      const leader = createMockCharacter({
+        id: "bot-leader",
+        name: "Leader",
+        cost: 3,
+        lore: 0,
+        abilities: [
+          {
+            id: "bot-lead",
+            type: "static",
+            effect: {
+              type: "restriction",
+              restriction: "can-quest-turn-played",
+              target: {
+                selector: "all",
+                count: "all",
+                owner: "any",
+                cardTypes: ["character"],
+                zones: ["play"],
+              },
+            },
+          },
+        ] as never,
+      });
+      const engine = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          hand: [playable],
+          inkwell: 3,
+          play: [
+            { card: plain, isDrying: true },
+            { card: leader, exerted: true },
+          ],
+          lore: 18,
+          deck: 3,
+        },
+        { deck: 3 },
+      );
+      expect(
+        engine.asPlayerOne().takeAutomatedAction({ strategy }).selectedCandidate,
+      ).toMatchObject({ family: "quest" });
+    });
   }
 });
 
