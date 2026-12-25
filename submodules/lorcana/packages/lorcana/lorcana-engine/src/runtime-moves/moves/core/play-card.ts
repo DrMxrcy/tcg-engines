@@ -67,6 +67,7 @@ import {
   resolveShiftPlayDefinition,
   withGrantedShift,
 } from "../../rules/granted-shift";
+import { validateModeTargets } from "../../resolution/early-targets";
 import { recomputeLoreToWin } from "../../effects/win-condition-effects";
 import { recordDiscardExitThisTurn } from "../../state/turn-metrics";
 import { resolveActionCardEffects } from "../../resolution/action-effect-resolver";
@@ -889,6 +890,19 @@ function normalizeActionTargets(targets: unknown): CardInstanceId[] {
  * flat form expected by the validator/resolver pipeline. Slot-aware resolvers
  * read `slottedTargets` directly; everything else continues using the flat list.
  */
+/** The targets of an action. Whoever declines all of it chooses none, so those are dropped. */
+function getActionTargets<T>(
+  cardDef: LorcanaCard,
+  params: { targets?: T; resolveOptional?: boolean },
+): T | undefined {
+  const actionEffects = (cardDef.abilities ?? []).filter(({ type }) => type === "action");
+  const declinesAll =
+    params.resolveOptional === false &&
+    actionEffects.length === 1 &&
+    (actionEffects[0] as { effect?: { type?: string } }).effect?.type === "optional";
+  return declinesAll ? undefined : params.targets;
+}
+
 function splitActionTargetInput(targets: unknown): {
   slottedTargets: SlottedTargetInput | undefined;
   flatTargets: unknown;
@@ -2214,7 +2228,7 @@ export const playCard: LorcanaMoveDefinition<"playCard"> = {
         }
       }
 
-      if (params.targets !== undefined) {
+      if (getActionTargets(cardDef, params) !== undefined) {
         const actionEffects = (cardDef.abilities ?? []).filter(
           (ability) => ability.type === "action",
         );
@@ -2314,6 +2328,33 @@ export const playCard: LorcanaMoveDefinition<"playCard"> = {
         }
 
         // With one effect the targets can only be its own.
+        const onlyEffect = actionEffects.length === 1 ? actionEffects[0]!.effect : undefined;
+        if (onlyEffect && countExplicitTargetSelections(flatTargetsForValidation) > 0) {
+          const modeTargets = validateModeTargets(
+            ctx as Parameters<typeof validateModeTargets>[0],
+            {
+              effect: onlyEffect,
+              chooserId: currentPlayer as PlayerId,
+              controllerId: currentPlayer as PlayerId,
+              sourceCardId: cardId as CardInstanceId,
+              cardPlayed: {
+                playerId: currentPlayer as PlayerId,
+                cardId: cardId as CardInstanceId,
+                cardType: cardDef.cardType,
+                costType: cost,
+              },
+            },
+            { choiceIndex: params.choiceIndex, targets: flatTargetsForValidation },
+          );
+          if (!modeTargets.valid) {
+            return fail(
+              modeTargets.error ?? "This answer accepts no targets",
+              modeTargets.errorCode ?? "INVALID_ACTION_TARGET",
+              cardDef,
+            );
+          }
+        }
+
         const playCardEffect =
           actionEffects.length === 1 && params.resolveOptional !== false
             ? getTargetedPlayCardEffect(actionEffects[0]!.effect, params.choiceIndex)
@@ -2896,7 +2937,7 @@ export const playCard: LorcanaMoveDefinition<"playCard"> = {
         },
       );
       const { slottedTargets: playCardSlottedTargets, flatTargets: playCardFlatTargets } =
-        splitActionTargetInput(params.targets);
+        splitActionTargetInput(getActionTargets(cardDef, params));
       const normalizedSelection = validateInitialActionTargetSelection(
         actionEffects.map((ability) => ability.effect),
         playCardFlatTargets,
@@ -2963,7 +3004,7 @@ export const playCard: LorcanaMoveDefinition<"playCard"> = {
       const actionResolutionInput = {
         targets: flattenNormalizedTargetSelection(normalizedSelection.selection),
         slottedTargets: playCardSlottedTargets,
-        targetSelectionResolved: params.targets !== undefined ? true : undefined,
+        targetSelectionResolved: getActionTargets(cardDef, params) !== undefined ? true : undefined,
         amount: params.amount as ActionResolutionInput["amount"],
         namedCard: typeof params.namedCard === "string" ? params.namedCard.trim() : undefined,
         choiceIndex: params.choiceIndex,

@@ -33,6 +33,7 @@ import {
   hasMode,
   isSelectableChoice,
 } from "./action-effects/selection-context";
+import { NO_TARGETS, validateModeTargets } from "./early-targets";
 import { resolveRecordedVanishTargets } from "./action-effects/vanish";
 import {
   clearPendingActionChoice,
@@ -800,77 +801,6 @@ function readPlayerAnswer(
     : answer;
 }
 
-const NO_TARGETS = {
-  valid: false,
-  error: "This answer accepts no targets",
-  errorCode: "INVALID_ACTION_TARGET",
-} as const;
-
-/**
- * Cards or players sent along with an answer that asks for none: a mode, a card name or where
- * looked-at cards go. Only the targets of the chosen mode may come early. Anything else would
- * count as chosen, which also tells whether an id the player can't know is a card.
- */
-function validateEarlyTargets(
-  ctx: ResolveEffectValidationContext,
-  pendingEffect: PendingActionEffect,
-  answer: PendingActionResolutionInput,
-): RuntimeValidationResult {
-  const { choiceIndex } = answer;
-  const { options, choices } = pendingEffect.effect as { options?: unknown[]; choices?: unknown[] };
-  const mode =
-    pendingEffect.kind === "choice-selection" && choiceIndex !== undefined
-      ? (options ?? choices)?.[choiceIndex]
-      : undefined;
-  if (!mode) {
-    return NO_TARGETS;
-  }
-  // The prompt this mode would open by itself knows best who may choose what.
-  const prompt = buildResolutionSelectionContext({
-    origin: "pending-effect",
-    requestId: pendingEffect.id,
-    sourceCardId: pendingEffect.sourceCardId,
-    chooserId: pendingEffect.chooserId,
-    cardPlayed: pendingEffect.cardPlayed,
-    effect: mode,
-    resolutionInput: pendingEffect.resolutionInput,
-    ctx,
-  });
-  const analysis = {
-    ...analyzeEffectTargets(mode, pendingEffect.controllerId, ctx, pendingEffect.sourceCardId, {
-      includeDeferredChosenSelections: true,
-      eventSnapshot: pendingEffect.resolutionInput.eventSnapshot,
-    }),
-    ...((prompt?.kind === "target-selection" || prompt?.kind === "discard-choice") && {
-      cardCandidates: [...prompt.cardCandidateIds],
-      playerCandidates: [...prompt.playerCandidateIds],
-      minSelections: prompt.minSelections,
-      maxSelections: prompt.maxSelections,
-    }),
-  };
-  if (analysis.maxSelections === 0) {
-    return NO_TARGETS;
-  }
-  const validation = validateAndNormalizeTargetSelection(answer.targets, analysis, {
-    currentPlayer: pendingEffect.chooserId,
-    ctx,
-    sourceCardId: pendingEffect.sourceCardId,
-  });
-  if (!validation.valid) {
-    return validation;
-  }
-  const playCardEffect = getTargetedPlayCardEffect(mode);
-  return playCardEffect
-    ? validatePlayCardEffectSelection(
-        ctx as unknown as Parameters<typeof validatePlayCardEffectSelection>[0],
-        pendingEffect.cardPlayed,
-        playCardEffect,
-        { ...pendingEffect.resolutionInput, chooserPlayerId: pendingEffect.chooserId },
-        normalizeResolveEffectTargets(answer.targets) as CardInstanceId[],
-      )
-    : { valid: true };
-}
-
 function getTargetSelectionValidationInput(
   normalizedParams: PendingActionResolutionInput,
   targetSelectionContext: TargetResolutionSelectionContext | undefined,
@@ -1084,15 +1014,15 @@ function validatePendingEffectParams(
     };
   }
 
-  if (
-    explicitTargetCount > 0 &&
-    (pendingEffect.kind === "choice-selection" ||
-      pendingEffect.kind === "scry-selection" ||
-      pendingEffect.kind === "name-card-selection")
-  ) {
-    const earlyTargets = validateEarlyTargets(ctx, pendingEffect, normalizedParams);
-    if (!earlyTargets.valid) {
-      return earlyTargets;
+  if (explicitTargetCount > 0) {
+    if (pendingEffect.kind === "scry-selection" || pendingEffect.kind === "name-card-selection") {
+      return NO_TARGETS;
+    }
+    if (pendingEffect.kind === "choice-selection" || pendingEffect.kind === "optional-selection") {
+      const modeTargets = validateModeTargets(ctx, pendingEffect, normalizedParams);
+      if (!modeTargets.valid) {
+        return modeTargets;
+      }
     }
   }
 
