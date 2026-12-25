@@ -3,7 +3,7 @@ id: 322
 title: Shared: a replay step with a bad list position breaks playback
 type: bug
 version: 0.8.6
-status: planned
+status: done
 created: 2026-12-24
 ---
 
@@ -17,14 +17,19 @@ created: 2026-12-24
 
 ## 🩺 Root Cause
 - **Culprit:** replay-materializer.ts mutatePointer and readPointer, replay-playback.ts seek.
-- **Why:** To be confirmed by the reproduction test.
+- **Why:** The position in a list was read with Number(), which takes an empty name as 0 and any whole number as valid. A cursor that is not a number stayed NaN through the limits.
 
 ## ✅ Acceptance
 - **Passes when:** every case is refused, and the old "length" patches still work
+  > accepted: 2026-12-24 every bad position is refused and a cursor that is not a number means the start; the old "length" patches still play (replay-array-patches.test.ts)
 - **Passes when:** the regression test fails on the old code and passes on the fix
+  > accepted: 2026-12-24 9 tests fail on the old code, 113 pass on the fix
 - **Fails if:** an old recording no longer plays
 
 ## 🛠️ Checklist
-- [ ] Step 1: Write a reproduction test; if the bug does not reproduce, record that with the test and stop
-- [ ] Step 2: Apply the fix
-- [ ] Step 3: Verify the suites of the package and of every importer are green on fivem
+- [x] Step 1: Write a reproduction test; if the bug does not reproduce, record that with the test and stop
+  > evidence: replay-array-patches.test.ts and replay-playback.test.ts: 9 tests fail on the old code of game-page-contract (2026-12-24)
+- [x] Step 2: Apply the fix
+  > evidence: commit 7d262b3d8; game-page-contract 113 pass, 0 fail (2026-12-24)
+- [x] Step 3: Verify the suites of the package and of every importer are green on fivem
+  > evidence: game-page-contract 113 pass, simulator-runtime 53, simulator-presentation 19, 0 fail; the other importers give the same result before and after (2026-12-24)

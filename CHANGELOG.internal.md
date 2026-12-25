@@ -12,28 +12,43 @@ _Full work log — every item, including internal/dev work. The curated public c
 ### ✨ New
 - (pending) Bot: quest with Support first when it makes a strength-based removal lethal
 
-## v0.8.6 — (in progress)
+## v0.8.7 — (in progress)
 
 ### 🐛 Fixed
-- (pending) Shared: a crafted replay file can use up all memory on import
-- (pending) Shared: deck text with a very long line or millions of blank lines is slow to read
-- (pending) Shared: a replay step with a bad list position breaks playback
-- (pending) Shared: after one failed refresh the game connection can drop for good
-- (pending) Shared: one storage error hides the saved replays until the page is reloaded
-- (pending) Lorcana: Shift does not carry over keywords lost and classifications gained for the turn
-- (pending) Lorcana: Sisu - Uniting Dragon can keep a Dragon out of hand and does not reveal the card to everyone
-- (pending) Lorcana: Ursula - Deceiver of All can replay any song in the discard, not only the one she sang
-- (pending) Lorcana: a static strength bonus that is dropped once is not given back in the same calculation
-- (pending) Lorcana: the simulator marks an opponent as able to act before the controller picks the trigger order
-- (pending) Lorcana: the bot may not plan a chosen exert cost when there are more cards than needed, or a Shift with several targets
-- (pending) Lorcana: a prompt to choose facedown ink names cards the chooser never saw
-- (pending) Lorcana: a "you may choose one" prompt accepts a mode that does not exist and uses the last one
-- (pending) Lorcana: a host clock that jumps far back charges nobody until it catches up
-- (pending) Lorcana: the bot never moves to a location when it has to pay with ink drops
+- (pending) Lorcana: matching deck text with unknown card names is slow
+- (pending) Lorcana: the bot is offered no payment when it can discard more than eight cards
+- (pending) Lorcana: a manual move accepts amounts that are not whole numbers
+- (pending) Lorcana: with 3 or 4 players the bot can score targets against a player who left
+- (pending) Lorcana: the bot never considers banishing the card itself in a "do this or banish" choice
+- (pending) Lorcana: a state sent in compact form loses the cards revealed at that time
+- (pending) Lorcana: reading compact states keeps memory for every match
+- (pending) Lorcana: the unused command checks in security.ts do not do what they say
+- (pending) Shared: the native protocol schema files are out of date and their test fails
+- (pending) Shared: a deleted old replay comes back when the page is loaded again
+- (pending) Shared: the mobile board test for the scroll cue fails in simulator-ui
+
+## v0.8.6 — 2026-12-24
+
+### 🐛 Fixed
+- Shared: a crafted replay file can use up all memory on import
+- Shared: deck text with a very long line or millions of blank lines is slow to read
+- Shared: a replay step with a bad list position breaks playback
+- Shared: after one failed refresh the game connection can drop for good
+- Shared: one storage error hides the saved replays until the page is reloaded
+- Lorcana: Shift does not carry over keywords lost and classifications gained for the turn
+- Lorcana: Sisu - Uniting Dragon can keep a Dragon out of hand and does not reveal the card to everyone
+- Lorcana: Ursula - Deceiver of All can replay any song in the discard, not only the one she sang
+- Lorcana: a static strength bonus that is dropped once is not given back in the same calculation
+- Lorcana: the simulator marks an opponent as able to act before the controller picks the trigger order
+- Lorcana: the bot may not plan a chosen exert cost when there are more cards than needed, or a Shift with several targets
+- Lorcana: a prompt to choose facedown ink names cards the chooser never saw
+- Lorcana: a "you may choose one" prompt accepts a mode that does not exist and uses the last one
+- Lorcana: a host clock that jumps far back charges nobody until it catches up
+- Lorcana: the bot never moves to a location when it has to pay with ink drops
 
 ### ⚡ Improved
-- (pending) Lorcana: measure the speed and small-gap findings of the review and file only the proven ones
-- (pending) Lorcana: small leftovers of the v0.8.5 release review
+- Lorcana: measure the speed and small-gap findings of the review and file only the proven ones
+- Lorcana: small leftovers of the v0.8.5 release review
 
 ## v0.8.5 — 2026-12-24
 
@@ -148,7 +163,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 - "Can't ready at the start of their next turn" now lasts through that turn on your own characters too.
 - Every printing of Winnie the Pooh - Hunny Wizard now counts as a Hunny character.
 - Lorcana: the live server keeps every past state in stateHistory, which nothing reads
-- Lorcana: bot planning rebuilds deck profiles on the fast path and lists every combination before cutting
+- Lorcana: the bot no longer rebuilds deck profiles for every target choice; it still lists every target combination, on purpose
 - Sing Together is no longer offered when you can't play actions.
 - Lorcana: a filtered player view still carries the match seed and draw count
 - Lorcana: 8 tests that have failed since the upstream baseline: a stale 2-seat check and 7 legacy-card-map tests that need a repo we do not have

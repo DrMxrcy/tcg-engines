@@ -47,6 +47,36 @@ The review covered ink/app 890e74980. It was checked by reading the code at 35bd
 - #324 (v0.8.6), finding 24: Shared: one storage error hides the saved replays until the page is reloaded
 - #325 (v0.8.6), finding 23 and 26: Lorcana: measure the speed and small-gap findings of the review and file only the proven ones
 
+## Findings 23 and 26, checked by plan 325
+Measured on fivem at ink/app 3682057ca, or read in the code where it says so.
+
+Proven and filed:
+- Deck text with unknown card names: 39 ms for 1 name, 498 ms for 15, 1.8 s for 60, 12.1 s for 400, 30.5 s for 1,000. #358.
+- Cost choices of the bot: 8 offers with 8 cards in hand, none with 9 or more. #359.
+- Manual moves take NaN, Infinity and 1.5 for damage, lore and ink drops. #360.
+- With 3 or 4 players the bot takes a player who left as its opponent. #361.
+- The bot is never offered "banish this character" for Megara - Captivating Cynic. #362.
+- normalizeNetworkView loses the active reveals (1 in the compact state, 0 after). #363. No caller today.
+- normalizationBaselineCache keeps about 9 KB for every match (17 MB for 2,000). #364. No caller today.
+- security.ts: the move name list is not enforced, "__proto__" sets a prototype, the rate limiter never forgets a player. #365. No caller today.
+
+Proven, but too small to change:
+- alter-hand.ts builds all 128 combinations of a 7 card hand: 0.009 ms each time.
+- Replay seek: 7.9 ms for 24 steps of a 49 KB state and 36.6 ms at 198 KB, starting from a checkpoint. Without checkpoints 500 steps need 174 ms and 756 ms; recordings have one every 25 steps. In the Lorcana engine's own replay a jump is an array lookup.
+- Planning on a board of 12 against 12 characters: 176 moves, 343 ms the first time and about 180 ms after.
+- Target combinations are listed before they are cut: at most 255 with the default pool of 8 (ruling of plan 247). Only a caller that raises the limit pays more.
+- The two shared packages named @tcg/shared differ in 210 lines of types.ts. That is upstream's layout; plans 321 and 340 fixed the differences that did harm.
+
+Refuted, or no effect found:
+- The search effect does shuffle when no card fits (fixed before this check).
+- A negative amount in resolveBag removes nothing: 4 damage stays 4. An amount outside the printed range is capped on purpose when the effect resolves.
+- "No" to an optional second step does not skip the mandatory first one: the choice of its target stays open and no damage is dealt.
+- Shift ignores a raised cost: only Gantu - Experienced Enforcer raises costs, for actions and items, and none of those has Shift.
+- The sort key without the named card and the costs only breaks ties, and the order of the list decides then, the same way each time (read in the code).
+- A player target next to slotted targets is left out of the check: no card and no caller sends both (read in the code).
+- A very deep input does not overflow calculateDepth: the size limit refuses it first.
+- The server sends the full state over its transport: that transport stays inside the process, where the state is known anyway. The network goes through getViewerState (read in the code).
+
 ## Order
 - v0.8.5 is in build order: legal play and hidden information first, then card rules, the bot, the clock and bad input. The items for findings 4, 5, 6, 7, 10, 17 and 22 (undo) should be in the next app pin.
 - The "choose-one mode that does not exist" item comes after plan 267.
