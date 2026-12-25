@@ -38,6 +38,10 @@ export function fromDeckToCardInstances(input: Array<{ deck: Deck; owner: string
   }
 
   input.forEach(({ deck, owner }) => {
+    // Not a key of its own on a plain object: the cards would belong to nobody.
+    if (owner === "__proto__") {
+      throw new Error(`Invalid deck owner: ${owner}`);
+    }
     if (!Object.hasOwn(owners, owner)) {
       owners[owner] = [];
     }

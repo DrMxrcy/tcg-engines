@@ -98,4 +98,34 @@ describe("lose-keyword", () => {
     // ...and ends when the controller's next turn (turn 3) starts.
     expect(hasTemporaryLostKeyword(ctx.cards.get(TGT)?.meta, 3, "Evasive")).toBe(false);
   });
+
+  // Plan 357: v0.8.4 kept a lost keyword stored after it had ended.
+  it("applies at once next to one that ended turns ago in an old saved game", () => {
+    const ctx = createTestContext({
+      turn: 5,
+      zoneCards: { "play:player-one": [TGT] },
+      definitions: { tgt: { id: "tgt", cardType: "character" } },
+      cardMeta: {
+        [TGT]: {
+          temporaryLostKeywords: { Evasive: 2 },
+          temporaryLostKeywordStarts: { Evasive: 2 },
+        },
+      },
+    });
+    const effect = {
+      type: "lose-keyword",
+      keyword: "Evasive",
+      duration: "this-turn",
+      target: { selector: "chosen", cardType: "character" },
+    } as unknown as LoseKeywordEffect;
+
+    resolveLoseKeywordEffect(
+      ctx,
+      createCardPlayed({ cardId: "src", playerId: PLAYER_ONE }),
+      effect,
+      { targets: [TGT] },
+    );
+
+    expect(hasTemporaryLostKeyword(ctx.cards.get(TGT)?.meta, 5, "Evasive")).toBe(true);
+  });
 });
