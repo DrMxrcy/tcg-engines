@@ -17,7 +17,7 @@ created: 2026-12-24
 
 ## 🩺 Root Cause
 - **Culprit:** automation/planner.ts, isProjectedOrOptionLegal.
-- **Why:** A banish was legal only for the target "SELF" or a chosen one, so the self selector, THIS_ITEM and every other target counted as illegal and the discard as forced. Now each way to name the source is read, and a target that is not read counts as legal: the engine checks the choice.
+- **Why:** A banish was legal only for the target "SELF" or a chosen one, so the self selector, THIS_ITEM and every other target counted as illegal and the discard as forced. Now the string targets and the self selector that name the source are read, for a banish and a return to hand, and any other target that is not chosen counts as legal: the engine checks the choice.
 
 ## ✅ Acceptance
 - **Passes when:** the repro steps above no longer reproduce the symptom
@@ -33,3 +33,7 @@ created: 2026-12-24
   > evidence: bot-offers.test.ts: both choices offered for SELF, THIS_ITEM, the self selector and ALL_OPPOSING_ITEMS (2026-12-24)
 - [x] Step 3: Verify suite is green
   > evidence: fivem, e24512b44: engine 2084 pass, cards 12308, server-adapter 60, interaction 61, types 78, simulator 1623 (one process per file), 0 fail; types 0 errors on every commit; fuzz 180 games all with a winner, 0 issues, 0 refused moves; independent review by a verifier (sonnet), plus self-review (2026-12-24)
+
+## ⚖️ Rulings
+
+- **Ruling (2026-12-24, agent):** Release review: a banish of all opposing items or characters inside an "or" would be offered to the bot also when there is nothing to banish; the engine then uses the other side. No card has such an "or", so it stays.

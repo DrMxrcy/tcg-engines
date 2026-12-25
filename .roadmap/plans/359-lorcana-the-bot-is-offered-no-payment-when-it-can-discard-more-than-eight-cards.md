@@ -37,3 +37,4 @@ created: 2026-12-24
 ## ⚖️ Rulings
 
 - **Ruling (2026-12-24, agent):** The same limit applies to a reveal cost that does not ask for a shared name.
+- **Ruling (2026-12-24, agent):** Release review: the characters for an exert cost were cut before the check that they can pay, so the only ready Prince could be left out. Fixed in 874c6345f with a test that fails before it.

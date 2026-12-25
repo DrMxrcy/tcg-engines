@@ -14,7 +14,7 @@ _Plus behind-the-scenes performance and reliability work._
 
 ## v0.8.7 — 2026-12-24
 
-_Plus behind-the-scenes performance and reliability work._
+Bots make better choices when they have many cards to pay with, and deck lists with unknown card names load faster. We also fixed a few small bugs behind the scenes, and old replays you delete now stay deleted.
 
 ## v0.8.6 — 2026-12-24
 

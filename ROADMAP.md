@@ -52,6 +52,7 @@
 ### [ ] v0.8.8 — 0%
 - [ ] **#370 Lorcana: the engine server sends the full game state to every connected player** `bug` — 0% ([plan](.roadmap/plans/370-lorcana-the-engine-server-sends-the-full-game-state-to-every-connected-player.md))
 - [ ] **#371 Lorcana: the search bot counts the lore of a player who left** `bug` — 0% ([plan](.roadmap/plans/371-lorcana-the-search-bot-counts-the-lore-of-a-player-who-left.md))
+- [ ] **#372 Lorcana: the server adapter accepts the real card id of ink the player never saw** `bug` — 0% ([plan](.roadmap/plans/372-lorcana-the-server-adapter-accepts-the-real-card-id-of-ink-the-player-never-saw.md))
 
 ### [ ] v0.9.0 — 0%
 - [ ] **#251 Bot: quest with Support first when it makes a strength-based removal lethal** `feature` — 0% ([plan](.roadmap/plans/251-bot-quest-with-support-first-when-it-makes-a-strength-based-removal-lethal.md))
