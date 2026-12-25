@@ -106,9 +106,17 @@ export function mergePresentationRecords(
   previous: PresentationRecords,
   incoming: PresentationRecords,
 ): PresentationRecords {
+  for (const names of [
+    incoming.records,
+    incoming.aliases,
+    ...Object.values(incoming.records).map((card) => card.printings),
+  ]) {
+    // Assigning this name would replace an object's prototype instead of adding an entry.
+    if (Object.hasOwn(names, "__proto__")) throw new Error("Invalid presentation name: __proto__");
+  }
   const records = { ...previous.records };
   for (const [key, value] of Object.entries(incoming.records)) {
-    const existing = previous.records[key];
+    const existing = ownValue(previous.records, key);
     if (existing) {
       const { printings: oldPrintings, ...oldCard } = existing;
       const { printings: newPrintings, ...newCard } = value;
@@ -116,9 +124,10 @@ export function mergePresentationRecords(
         throw new Error(`Conflicting presentation record: ${key}`);
       }
       for (const [printingId, printing] of Object.entries(newPrintings)) {
+        const oldPrinting = ownValue(oldPrintings, printingId);
         if (
-          oldPrintings[printingId] &&
-          stablePresentationJson(oldPrintings[printingId]) !== stablePresentationJson(printing)
+          oldPrinting &&
+          stablePresentationJson(oldPrinting) !== stablePresentationJson(printing)
         ) {
           throw new Error(`Conflicting presentation printing: ${printingId}`);
         }
@@ -130,7 +139,8 @@ export function mergePresentationRecords(
     if (value.canonicalId !== key) throw new Error(`Invalid presentation record key: ${key}`);
   }
   for (const [key, value] of Object.entries(incoming.aliases)) {
-    if (previous.aliases[key] && previous.aliases[key] !== value) {
+    const existing = ownValue(previous.aliases, key);
+    if (existing && existing !== value) {
       throw new Error(`Conflicting presentation alias: ${key}`);
     }
   }
@@ -138,6 +148,11 @@ export function mergePresentationRecords(
     records,
     aliases: { ...previous.aliases, ...incoming.aliases },
   };
+}
+
+/** Names such as "constructor" exist on every object, so only an own entry counts. */
+function ownValue<T>(values: Record<string, T>, key: string): T | undefined {
+  return Object.hasOwn(values, key) ? values[key] : undefined;
 }
 
 /** Canonical object ordering; array order and explicit null remain meaningful. */
