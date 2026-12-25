@@ -1,0 +1,19 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/testing/early-targets.test.ts
+  s_e4c6f0cd410830::t_c9d621844e5dae 263
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "15b88278dba17d946513c65c0e4565238ac41f16",
+  "prompts": {},
+  "sessions": {
+    "s_e4c6f0cd410830": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "38c89785-ec19-4d28-bb06-241dd59a7b1c",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
