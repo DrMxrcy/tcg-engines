@@ -53,7 +53,9 @@ export function resolveActionCardEffects(
       "selector" in ability.effect.target &&
       ability.effect.target.selector === "chosen" &&
       ability.effect.target.count === 1 &&
-      effectiveResolutionInput.eventSnapshot?.lastEffectPerformed === false
+      effectiveResolutionInput.eventSnapshot?.lastEffectPerformed === false &&
+      // With a target the banish was replaced ("put them into your inkwell instead").
+      [effectiveResolutionInput.targets ?? []].flat().length === 0
     ) {
       ctx.framework.log(
         createLorcanaLogProjection(
