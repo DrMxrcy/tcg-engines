@@ -41,6 +41,34 @@ describe("The Return of Hercules", () => {
     expect(testEngine.asPlayerTwo().getCardZone(mickeyMouseTrueFriend)).toBe("play");
   });
 
+  for (const own of [1, 2]) {
+    it(`takes the player's own card with the play, and no card of the opponent, with ${own} in hand`, () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          hand: [theReturnOfHercules, simbaProtectiveCub, simbaProtectiveCub].slice(0, own + 1),
+          inkwell: theReturnOfHercules.cost,
+        },
+        { hand: [mickeyMouseTrueFriend, simbaProtectiveCub] },
+      );
+      const player = testEngine.asPlayerOne();
+      const simbaId = testEngine.findCardInstanceId(simbaProtectiveCub, "hand", "p1");
+      const mickeyId = testEngine.findCardInstanceId(mickeyMouseTrueFriend, "hand", "p2");
+      // As a host sends it, which may name every card.
+      const guess = {
+        cardId: testEngine.findCardInstanceId(theReturnOfHercules, "hand", "p1"),
+        cost: "standard",
+        targets: [mickeyId],
+      };
+      expect(
+        testEngine.asServer().dispatch("playCard", PLAYER_ONE as never, guess as never),
+      ).toMatchObject({ success: false, errorCode: "INVALID_ACTION_TARGET" });
+      expect(
+        player.playCard(theReturnOfHercules, { resolveOptional: true, targets: [simbaId] }),
+      ).toBeSuccessfulCommand();
+      expect(player.getCardZone(simbaId)).toBe("play");
+    });
+  }
+
   it("regression: when-played abilities of characters played via this card should still resolve even if the character is banished before resolution", () => {
     const whenPlayedChar = createMockCharacter({
       id: "hercules-when-played-char",
