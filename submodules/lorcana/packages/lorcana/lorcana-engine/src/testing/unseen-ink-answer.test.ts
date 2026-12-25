@@ -117,10 +117,11 @@ describe("the answer that names unseen ink by its slot", () => {
         return result;
       };
       const right = String(ink[2]);
-      const wrong = "t999999";
-      expect(refusal([slot, right])).toEqual(refusal([slot, wrong]));
-      expect(refusal([right, slot])).toEqual(refusal([wrong, slot]));
-      expect(refusal([slot, `|${right}|`])).toEqual(refusal([slot, `|${wrong}|`]));
+      for (const wrong of ["t999999", String(ink[0])]) {
+        expect(refusal([slot, right])).toEqual(refusal([slot, wrong]));
+        expect(refusal([right, slot])).toEqual(refusal([wrong, slot]));
+        expect(refusal([slot, `|${right}|`])).toEqual(refusal([slot, `|${wrong}|`]));
+      }
     }
   });
 
