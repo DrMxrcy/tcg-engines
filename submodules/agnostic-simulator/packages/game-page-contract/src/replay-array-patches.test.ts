@@ -30,3 +30,36 @@ it("a patch from a replay file can't write to an object's prototype", () => {
   }
   expect(({} as { polluted?: boolean }).polluted).toBeUndefined();
 });
+
+it.each([
+  "/hand/1000000000",
+  "/hand/-1",
+  "/hand/",
+  "/hand/1.0",
+  "/hand/1e0",
+  "/hand/0x1",
+  "/hand/01",
+  "/hand//name",
+  "/hand/7/name",
+])("refuses the list position in %s", (path) => {
+  const state = { hand: [{ name: "a" }, { name: "b" }] };
+  for (const patch of [
+    { op: "replace", path, value: "x" },
+    { op: "add", path, value: "x" },
+    { op: "remove", path },
+    { op: "copy", from: path, path: "/other" },
+  ] as const) {
+    expect(() => applyReplayPatch(state, [patch])).toThrow("Invalid replay array path");
+  }
+});
+
+it("still appends, inserts and removes at the valid ends of a list", () => {
+  expect(
+    applyReplayPatch({ hand: ["a", "b"] }, [
+      { op: "add", path: "/hand/2", value: "c" },
+      { op: "add", path: "/hand/-", value: "d" },
+      { op: "add", path: "/hand/0", value: "z" },
+      { op: "remove", path: "/hand/4" },
+    ]),
+  ).toEqual({ hand: ["z", "a", "b", "c"] });
+});

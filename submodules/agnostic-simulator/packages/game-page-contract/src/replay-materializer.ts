@@ -1,6 +1,11 @@
 import type { JsonPatch } from "./json-patch.js";
 import type { ReplayCheckpoint, ReplayFile, ReplayPlaybackV1 } from "./replay.js";
 
+/** The nearest valid step for a cursor. A cursor that is not a number means the start. */
+export function clampReplayCursor(cursor: number, totalSteps: number): number {
+  return Math.max(0, Math.min(Math.trunc(cursor) || 0, totalSteps));
+}
+
 /**
  * Materialize the replay state at a cursor from the nearest checkpoint.
  * Replay playback, replay forks, and debug exports share this exact function.
@@ -10,7 +15,7 @@ export function materializeReplayStateAtCursor(
   cursor: number,
   additionalCheckpoints: readonly ReplayCheckpoint[] = [],
 ): unknown {
-  const target = Math.max(0, Math.min(Math.trunc(cursor), replay.steps.length));
+  const target = clampReplayCursor(cursor, replay.steps.length);
   const checkpoints = new Map<number, unknown>([[0, replay.initialState]]);
   for (const checkpoint of [...replay.checkpoints, ...additionalCheckpoints]) {
     if (checkpoint.cursor <= replay.steps.length) {
@@ -60,7 +65,7 @@ function mutatePointer(
   const segments = parsePointer(pointer);
   if (segments.length === 0) return op === "remove" ? null : structuredClone(value);
   const parent = segments.slice(0, -1).reduce<unknown>((current, key) => {
-    if (Array.isArray(current)) return current[Number(key)];
+    if (Array.isArray(current)) return current[arrayIndex(key, current.length - 1, pointer)];
     if (isRecord(current)) return Object.hasOwn(current, key) ? current[key] : undefined;
     throw new Error(`Invalid replay patch path: ${pointer}`);
   }, root);
@@ -79,8 +84,8 @@ function mutatePointer(
       parent.splice(value);
       return root;
     }
-    const index = key === "-" ? parent.length : Number(key);
-    if (!Number.isInteger(index)) throw new Error(`Invalid replay array path: ${pointer}`);
+    // One past the end is where "add" appends.
+    const index = key === "-" ? parent.length : arrayIndex(key, parent.length, pointer);
     if (op === "remove") parent.splice(index, 1);
     else if (op === "add") parent.splice(index, 0, structuredClone(value));
     else parent[index] = structuredClone(value);
@@ -95,10 +100,17 @@ function mutatePointer(
 
 function readPointer(root: unknown, pointer: string): unknown {
   return parsePointer(pointer).reduce<unknown>((current, key) => {
-    if (Array.isArray(current)) return current[Number(key)];
+    if (Array.isArray(current)) return current[arrayIndex(key, current.length - 1, pointer)];
     if (isRecord(current)) return Object.hasOwn(current, key) ? current[key] : undefined;
     throw new Error(`Invalid replay pointer: ${pointer}`);
   }, root);
+}
+
+/** RFC 6902 array position: digits only, and never past `maxIndex`. */
+function arrayIndex(key: string, maxIndex: number, pointer: string): number {
+  const index = /^(?:0|[1-9]\d*)$/.test(key) ? Number(key) : Number.NaN;
+  if (!(index <= maxIndex)) throw new Error(`Invalid replay array path: ${pointer}`);
+  return index;
 }
 
 function parsePointer(pointer: string): string[] {
@@ -131,7 +143,7 @@ export function materializeReplayFrameAtCursor(
   presentationBindings?: ReplayPlaybackV1["presentationBindings"];
 } {
   const { replay } = playback;
-  const target = Math.max(0, Math.min(Math.trunc(cursor), replay.steps.length));
+  const target = clampReplayCursor(cursor, replay.steps.length);
   let resourceCursor = 0;
   let presentationBindings = playback.presentationBindings;
   let bindingCursor = 0;
