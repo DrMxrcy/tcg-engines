@@ -1,0 +1,42 @@
+ROADMAP.md
+  s_e4c6f0cd410830::t_0d0f677be1ebbf 54,58
+  s_e4c6f0cd410830::t_e8519ab38e5363 57
+.roadmap/plans/375-lorcana-the-bot-can-miss-the-only-target-do-your-worst-allows.md
+  s_e4c6f0cd410830::t_0d0f677be1ebbf 6,32-35
+  s_e4c6f0cd410830::t_e3f3d01661bbf5 30-31
+  s_e4c6f0cd410830::t_c03b250fe4b993 24,26
+  s_e4c6f0cd410830::t_14cb74bceb40ca 15-16,19-20,27
+  s_e4c6f0cd410830::t_5bf6b17fd757ae 1-5,7-14,17-18,21-23,25,28-29
+CHANGELOG.internal.md
+  s_e4c6f0cd410830::t_e8519ab38e5363 20
+  s_e4c6f0cd410830::t_0d0f677be1ebbf 21
+.roadmap/config.json
+  s_e4c6f0cd410830::t_1cfa8e4bc7a8ad 3280
+  s_e4c6f0cd410830::t_5bf6b17fd757ae 4,3265-3272
+.roadmap/plans/373-lorcana-a-client-that-knows-only-its-own-view-refuses-a-few-legal-moves.md
+  s_e4c6f0cd410830::t_e319cf95811948 15-16,19-20,25
+.roadmap/plans/374-lorcana-an-answer-to-a-prompt-can-add-targets-the-prompt-did-not-ask-for.md
+  s_e4c6f0cd410830::t_f3d49de65a8f9b 27
+  s_e4c6f0cd410830::t_e8519ab38e5363 6,32-35
+  s_e4c6f0cd410830::t_06c761a568efb7 15-16,19-20
+  s_e4c6f0cd410830::t_425679bcd25697 24,40
+  s_e4c6f0cd410830::t_1924754eae6ab8 26
+  s_e4c6f0cd410830::t_1cfa8e4bc7a8ad 30-31
+  s_e4c6f0cd410830::t_6343be4b7105ce 36-39
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "446633bbd453679634a5eaaf669151d8c379204f",
+  "prompts": {},
+  "sessions": {
+    "s_e4c6f0cd410830": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "38c89785-ec19-4d28-bb06-241dd59a7b1c",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
