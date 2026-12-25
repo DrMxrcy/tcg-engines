@@ -92,6 +92,9 @@ describe("Fairy Godmother - Magical Benefactor", () => {
 
       // P2 now gets a pending choice to distribute the scry'd card
       expect(
+        testEngine.asPlayerTwo().resolveNextPending({ resolveOptional: true }),
+      ).toBeSuccessfulCommand();
+      expect(
         testEngine.asPlayerTwo().resolveNextPending({
           destinations: [{ zone: "play", cards: [mickeyMouseTrueFriend] }],
         }),
@@ -138,11 +141,51 @@ describe("Fairy Godmother - Magical Benefactor", () => {
 
       // P2 resolves the scry — Hakuna Matata (action) cannot go to play, goes to deck-bottom via remainder
       expect(
+        testEngine.asPlayerTwo().resolveNextPending({ resolveOptional: true }),
+      ).toBeSuccessfulCommand();
+      expect(
         testEngine.asPlayerTwo().resolveNextPending({ destinations: [] }),
       ).toBeSuccessfulCommand();
 
       // Hakuna Matata (action) should remain in deck (put on bottom, not played)
       expect(testEngine.asPlayerTwo().getCardZone(hakunaMatata)).toBe("deck");
+    });
+
+    // Plan 342: "their player may reveal"
+    it("the card on top stays unknown when its player does not reveal it", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        { play: [fairyGodmotherMagicalBenefactor], deck: 5, inkwell: 10 },
+        { play: [simbaProtectiveCub], deck: [mickeyMouseTrueFriend] },
+      );
+      expect(
+        testEngine.asPlayerOne().activateAbility(fairyGodmotherMagicalBenefactor, {
+          ability: "Boost",
+          preventAutoResolveTriggeredEffects: true,
+        }),
+      ).toBeSuccessfulCommand();
+      expect(
+        testEngine.asPlayerOne().resolvePendingByCard(fairyGodmotherMagicalBenefactor, {
+          resolveOptional: true,
+          targets: [simbaProtectiveCub],
+        }),
+      ).toBeSuccessfulCommand();
+      const topId = testEngine.findCardInstanceId(mickeyMouseTrueFriend, "deck", "player_two");
+      const seen = () =>
+        JSON.stringify([
+          testEngine.getBoard("playerOne"),
+          testEngine
+            .getServerEngine()
+            .getRuntime()
+            .getMoveLogHistory()
+            .flatMap((entry) => entry.public),
+        ]);
+      expect(seen()).not.toContain(`"${topId}"`);
+      expect(
+        testEngine.asPlayerTwo().resolveNextPending({ resolveOptional: false }),
+      ).toBeSuccessfulCommand();
+      expect(seen()).not.toContain(`"${topId}"`);
+      expect(testEngine.asPlayerTwo().getCardZone(mickeyMouseTrueFriend)).toBe("deck");
+      expect(testEngine.asPlayerTwo().getPendingEffects()).toHaveLength(0);
     });
 
     it("controller may decline to banish (optional — choosing not to banish)", () => {
