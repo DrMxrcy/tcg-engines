@@ -6441,7 +6441,8 @@ export class LorcanaSidebarPresenter {
     const activeSession = this.#resolutionSelectionSession;
     const localOwnerSide = this.#game.ownerSide();
     const localPlayerId = localOwnerSide ? this.#game.getOwnerIdForSide(localOwnerSide) : null;
-    const bagItems = this.boardSnapshot.bagEffects.map<PendingEffectsPopoverItem>((bagEffect) => {
+    const { bagEffects, bagResolverId } = this.boardSnapshot;
+    const bagItems = bagEffects.map<PendingEffectsPopoverItem>((bagEffect) => {
       const resolveMove = this.pendingResolutionMoveByBagId.get(bagEffect.id);
       const payloadMeta = getBagEffectPayloadMeta(bagEffect.payload);
       const selectionContext = bagEffect.selectionContext ?? null;
@@ -6469,10 +6470,16 @@ export class LorcanaSidebarPresenter {
       const allowsDirectChooserResolve =
         isCrossChooserBag &&
         (rawSelectionKind === "target-selection" || rawSelectionKind === "discard-choice");
+      // The engine lets the chooser answer only the last trigger of the player whose
+      // turn it is to resolve; before that, this player picks the order (CR 7.7.4).
+      const isControllersTurn = !bagResolverId || bagResolverId === bagEffect.controllerId;
+      const isLastOfController =
+        bagEffects.filter((entry) => entry.controllerId === bagEffect.controllerId).length === 1;
       const isLocallyActionable =
         localPlayerId != null &&
+        isControllersTurn &&
         (bagEffect.controllerId === localPlayerId ||
-          (allowsDirectChooserResolve && effectiveChooser === localPlayerId));
+          (allowsDirectChooserResolve && isLastOfController && effectiveChooser === localPlayerId));
       // Suppress Accept/Reject on the controller's side for cross-chooser
       // optional triggers — they submit a plain resolveBag that creates a
       // pending effect, and the opponent (the real chooser) gets the actual

@@ -173,6 +173,8 @@ export type LorcanaProjectedBoardView = {
   pendingEffects: LorcanaProjectedPendingEffect[];
   pendingChoice?: LorcanaProjectedPendingChoice;
   bagEffects: LorcanaProjectedBagEffect[];
+  /** The player whose turn it is to resolve from the bag (CR 7.7.4). Absent while it is empty. */
+  bagResolverId?: PlayerId;
   playerEffectSourceIds?: Record<string, string[]>;
   temporaryPlayerRestrictions?: Record<string, Record<string, number>>;
 };

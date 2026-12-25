@@ -31,6 +31,11 @@ describe("a player who has to choose waits for the trigger's controller", () => 
     expect(one.quest(quester)).toBeSuccessfulCommand();
     const items = one.getBagEffects();
     expect(items).toHaveLength(2);
+    // Plan 345: the board tells both players whose trigger is next.
+    expect([one, two].map((player) => player.getBoard().bagResolverId)).toEqual([
+      PLAYER_ONE,
+      PLAYER_ONE,
+    ]);
     const card = engine.getCardInstanceIdsInZone("hand", PLAYER_TWO)[0]!;
     for (const item of items) {
       expect(two.resolveBag(item.id, { targets: [card] }).success).toBe(false);
@@ -83,7 +88,9 @@ describe("a player who has to choose waits for the trigger's controller", () => 
     expect(
       engine.getAuthoritativeState().G.triggeredAbilities.bag.lastResolvedPlayerId,
     ).toBeUndefined();
+    expect(one.getBoard().bagResolverId).toBe(PLAYER_ONE);
     expect(one.resolveNextBag({ resolveOptional: true })).toBeSuccessfulCommand();
+    expect(one.getBoard().bagResolverId).toBe(PLAYER_TWO);
     // Now it is player two's turn to resolve and this is their last one.
     expect(one.resolveBag(theirs.id, { targets: [card] })).toBeSuccessfulCommand();
     expect(engine.getCardInstanceIdsInZone("discard", PLAYER_ONE)).toEqual([card]);
