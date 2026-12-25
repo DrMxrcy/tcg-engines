@@ -62,7 +62,7 @@ Points 3 to 7 come from reading the app's code, not from running it on the new p
 
 ### Refusals
 
-- New codes: `SHIFT_DISCARD_DUPLICATE`, `SHIFT_DISCARD_SELF`, `DECK_BOTTOM_SHIFT_TARGET_SELF`, `INVALID_EXERT_TARGETS_DUPLICATE`, `PUT_ON_DECK_BOTTOM_TARGET_SELF`, `INVALID_RESOLVE_BAG_AMOUNT`, `MALFORMED_MOVE_INPUT`, `CHOICE_INDEX_REQUIRED`, `ILLEGAL_CHOICE_OPTION`.
+- New codes: `SHIFT_DISCARD_DUPLICATE`, `SHIFT_DISCARD_SELF`, `DECK_BOTTOM_SHIFT_TARGET_SELF`, `INVALID_EXERT_TARGETS_DUPLICATE`, `PUT_ON_DECK_BOTTOM_TARGET_SELF`, `INVALID_RESOLVE_BAG_AMOUNT`, `MALFORMED_MOVE_INPUT`, `CHOICE_INDEX_REQUIRED`. `ILLEGAL_CHOICE_OPTION` is older but comes up in more cases.
 - Unknown keys in `costs`, moves made for an earlier state, and moves without a payload are refused.
 - Manual damage, lore and ink drops take whole numbers, 0 or more. The error texts are new, the codes are not.
 - A validator that throws returns `EXECUTION_ERROR`.
