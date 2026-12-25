@@ -207,6 +207,8 @@ export class LorcanaMultiplayerTestEngine {
       debugServerCommunication: debugMode,
       timeControl: config.timeControl,
       matchRules: config.matchRules,
+      // Tests look at hidden cards through the clients.
+      trustedConnections: true,
     };
     this.serverEngine = new LorcanaServer(serverInitParams);
 

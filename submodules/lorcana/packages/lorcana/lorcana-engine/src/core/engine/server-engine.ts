@@ -20,6 +20,7 @@ import {
   type MatchStaticResources,
   type RuntimeActorRole,
   type RuntimeSnapshot,
+  type ViewRoleContext,
 } from "../runtime";
 import type { Player } from "../runtime/match-runtime.types";
 import type {
@@ -95,6 +96,12 @@ export interface ServerEngineConfig {
    */
   headless?: boolean;
   /**
+   * Send every connection the full state, hidden cards included, and commands and animations as
+   * they are. Only for clients in the same process that may see everything, such as a test
+   * engine. Omitted: each connection gets only what that player or spectator may see.
+   */
+  trustedConnections?: boolean;
+  /**
    * Use `staticResources` as given instead of rebuilding them from their
    * cards maps. Static resources are immutable, so engines built for the same
    * cards (e.g. from one match template) can share one instance. Omitted: they
@@ -113,7 +120,7 @@ export interface UndoStackEntry {
 }
 
 /** One text for every refused guess at a hidden card, so it does not tell which guess is right. */
-const HIDDEN_CARD_REFUSAL = "This move names a card you can't see";
+export const HIDDEN_CARD_REFUSAL = "This move names a card you can't see";
 
 export class ServerEngine implements GameEngine {
   private runtime: MatchRuntime;
@@ -130,11 +137,13 @@ export class ServerEngine implements GameEngine {
   private turnStartStateID: number | null = null;
   private extendingUndoStep = false;
   private readonly headless: boolean;
+  private readonly trustedConnections: boolean;
   private static readonly UNDO_STACK_MAX_ENTRIES = 25;
 
   constructor(config: ServerEngineConfig) {
     this.debug = config.debugMode ?? false;
     this.headless = config.headless ?? false;
+    this.trustedConnections = config.trustedConnections ?? false;
     this.staticResources = config.staticResources;
     this.postProcessClientCommand = config.postProcessClientCommand;
     this.shouldPostProcessClientCommand = config.shouldPostProcessClientCommand;
@@ -268,7 +277,7 @@ export class ServerEngine implements GameEngine {
           actorRole: "player",
         });
 
-        this.broadcastStateUpdate(processedResult, newStateID);
+        this.broadcastStateUpdate(processedResult, newStateID, previousState, playerId);
       } else {
         const error = namesHiddenCard ? HIDDEN_CARD_REFUSAL : result.error || "Command failed";
         this.sendError(playerId, "INVALID_MOVE", error, false);
@@ -283,12 +292,22 @@ export class ServerEngine implements GameEngine {
   private broadcastStateUpdate(
     result: Extract<CommandResult, { success: true }>,
     stateID: number,
+    previousState: MatchState,
+    senderId: string,
   ): void {
     const fullState = this.runtime.getState();
-    const command = result.processedCommand;
-    const animations = result.animations;
+    const { maskForViewer } = this.runtime.getRuntimeConfig();
 
     for (const [playerId, transport] of this.transports) {
+      // A card hidden before and after the move stays unnamed.
+      const mask = <T>(value: T): T =>
+        this.trustedConnections || !maskForViewer
+          ? value
+          : maskForViewer([previousState, fullState], this.getViewerRole(playerId), value);
+      // Players know what they sent themselves.
+      const command =
+        playerId === senderId ? result.processedCommand : mask(result.processedCommand);
+      const animations = mask(result.animations);
       const message: UpdateFullMessage = {
         type: "UPDATE_FULL",
         reason: "PATCH_DISABLED",
@@ -298,7 +317,7 @@ export class ServerEngine implements GameEngine {
         matchID: fullState.ctx.matchID,
         processedCommand: command,
         animations,
-        state: fullState,
+        state: this.getStateFor(playerId),
       };
       if (this.debug) {
         logger.debug(
@@ -325,7 +344,7 @@ export class ServerEngine implements GameEngine {
       type: "SYNC_FULL",
       stateID: fullState.ctx._stateID,
       canUndo: this.canUndoForRecipient(playerId),
-      state: fullState,
+      state: this.getStateFor(playerId),
       protocolVersion: PROTOCOL_VERSION,
       matchID: fullState.ctx.matchID,
       matchData: {
@@ -336,6 +355,20 @@ export class ServerEngine implements GameEngine {
     };
 
     transport.simulateReceive(message);
+  }
+
+  /** A connection that is not a player's watches the game. */
+  private getViewerRole(playerId: string): ViewRoleContext {
+    return this.runtime.getState().ctx.playerIds.includes(playerId as never)
+      ? { role: "player", playerID: playerId }
+      : { role: "spectator" };
+  }
+
+  /** The state as this connection may see it: whoever receives it can read all of it. */
+  private getStateFor(playerId: string): MatchState {
+    return this.trustedConnections
+      ? this.runtime.getState()
+      : (this.runtime.getFilteredView(this.getViewerRole(playerId)) as MatchState);
   }
 
   private canUndoForRecipient(playerId: string): boolean {
@@ -538,7 +571,7 @@ export class ServerEngine implements GameEngine {
     );
 
     this.onStateTransition?.();
-    this.broadcastStateUpdate(result, nextStateID);
+    this.broadcastStateUpdate(result, nextStateID, previousState, playerId);
 
     return true;
   }
@@ -680,7 +713,7 @@ export class ServerEngine implements GameEngine {
         undoable: result.undoable,
         actorRole,
       });
-      this.broadcastStateUpdate(processedResult, newStateID);
+      this.broadcastStateUpdate(processedResult, newStateID, previousState, playerId);
 
       return { success: true, result: processedResult };
     }
