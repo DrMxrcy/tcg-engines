@@ -1,0 +1,39 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/013/characters/099-mickey-mouse-minnie-mouse-adventuring-duo.test.ts
+  s_e4c6f0cd410830::t_7d8523a538a227 189-243
+submodules/lorcana/packages/lorcana/lorcana-engine/src/operations/zones.ts
+  s_197d8f1a8ea386::t_6a009d80aadd9d 11-24
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/moves/core/challenge.ts
+  s_197d8f1a8ea386::t_fd67220d0f18bd 43,400,472
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/banish-effect.ts
+  s_197d8f1a8ea386::t_dfac82156bb717 20,45,183-186,193,195,197
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/state/turn-metrics.ts
+  s_197d8f1a8ea386::t_d552bcd7c66647 3,14,133,151
+submodules/lorcana/packages/lorcana/lorcana-engine/src/triggered-abilities/index.ts
+  s_197d8f1a8ea386::t_3be833ecf23bc4 1,2237-2243
+submodules/lorcana/packages/lorcana/lorcana-simulator/src/testing/release-notes/archazias-island-set-007.test.ts
+  s_197d8f1a8ea386::t_2ed55d81a87df4 53,193-242
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d62bac5b1da2a7d56b90dec5921b8e62511a2068",
+  "prompts": {},
+  "sessions": {
+    "s_197d8f1a8ea386": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "059172d2-321f-48a8-8e64-e5a2d71dec98",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    },
+    "s_e4c6f0cd410830": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "38c89785-ec19-4d28-bb06-241dd59a7b1c",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
