@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "1.0.0",
-  "nextId": 384,
+  "nextId": 386,
   "items": [
     {
       "id": 1,
@@ -3334,6 +3334,22 @@
       "type": "bug",
       "version": "0.8.10",
       "file": "plans/383-lorcana-the-bot-has-no-answer-when-declining-transport-pod-is-the-only-legal-one.md"
+    },
+    {
+      "id": 384,
+      "slug": "lorcana-random-games-with-real-cards-check-every-step-for-stuck-moves-and-hidden-cards",
+      "title": "Lorcana: random games with real cards check every step for stuck moves and hidden cards",
+      "type": "chore",
+      "version": "0.8.10",
+      "file": "plans/384-lorcana-random-games-with-real-cards-check-every-step-for-stuck-moves-and-hidden-cards.md"
+    },
+    {
+      "id": 385,
+      "slug": "lorcana-the-bot-has-no-answer-to-a-target-choice-of-alma-madrigal",
+      "title": "Lorcana: the bot has no answer to a target choice of Alma Madrigal",
+      "type": "bug",
+      "version": "0.8.10",
+      "file": "plans/385-lorcana-the-bot-has-no-answer-to-a-target-choice-of-alma-madrigal.md"
     }
   ],
   "settings": {
@@ -3341,7 +3357,7 @@
     "gitTagOnRelease": false,
     "requireAcceptance": true
   },
-  "last_seen_sha": "446633bbd453679634a5eaaf669151d8c379204f",
+  "last_seen_sha": "5e2b956e498d32705e570c329b0819fdf86e0fa8",
   "versionDates": {
     "0.1.1": "2026-12-12",
     "0.1.0": "2026-12-12",
@@ -3362,7 +3378,8 @@
     "0.8.6": "2026-12-24",
     "0.8.7": "2026-12-24",
     "0.8.8": "2026-12-24",
-    "0.8.9": "2026-12-25"
+    "0.8.9": "2026-12-25",
+    "0.8.10": "2026-12-25"
   },
   "releaseNotes": {
     "0.3.0": "A big round of rules accuracy for Lorcana games. Several cards now match their printed text exactly, multi-player effects resolve in the right order, revealed cards stay hidden once they move, and the computer opponent no longer gets stuck shuffling characters between locations. Saved games now reload exactly as they were, the Hyperia City ban list and set rules are in place, and two new promo cards are playable. Thanks for playing!",
@@ -3379,6 +3396,7 @@
     "0.8.6": "A card accuracy and fairness update for Lorcana games:\n\n- Cards that reveal the top of your deck now show it to everyone, and Mulan - Reflecting and Fairy Godmother - Magical Benefactor ask before they reveal.\n- Ursula - Deceiver of All replays only the song she just sang.\n- Mickey Mouse & Minnie Mouse - Adventuring Duo go to your inkwell without counting as banished.\n- Shift keeps everything that was changed on your character this turn.\n- Facedown ink you haven't seen stays a secret, even when you choose one of those cards.\n- The computer opponent finds more ways to pay for its abilities and moves.\n\nThanks for playing!",
     "0.8.7": "Bots make better choices when they have many cards to pay with, and deck lists with unknown card names load faster. We also fixed a few small bugs behind the scenes, and old replays you delete now stay deleted.",
     "0.8.8": "In games with three or four players, the search bot no longer measures itself against a player who already left. We also closed a small gap that could give away hidden ink cards.",
-    "0.8.9": "This update makes answers in games more exact: the engine only accepts the cards a question asks for, and nothing you send can reveal an opponent's hand. The practice bot also handles more cards without getting stuck."
+    "0.8.9": "This update makes answers in games more exact: the engine only accepts the cards a question asks for, and nothing you send can reveal an opponent's hand. The practice bot also handles more cards without getting stuck.",
+    "0.8.10": "Computer opponents always find an answer now, even with a crowded board or a very full hand, and a few card combinations that could fail now play as they should."
   }
 }
