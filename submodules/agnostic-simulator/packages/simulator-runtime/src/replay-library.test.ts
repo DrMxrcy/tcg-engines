@@ -279,7 +279,11 @@ describe("old saves after a storage error", () => {
   /** Three old databases with one save each, and the shared store they are copied into. */
   const setup = async () => {
     vi.resetModules();
-    const library = await import("./replay-library");
+    let library = await import("./replay-library");
+    const reload = async () => {
+      vi.resetModules();
+      library = await import("./replay-library");
+    };
     const saved = new Map<string, SavedBrowserReplay>();
     const opened: string[] = [];
     const broken = new Set<string>();
@@ -319,7 +323,7 @@ describe("old saves after a storage error", () => {
       },
     });
     const list = async () => (await library.listDeviceReplays()).map((replay) => replay.gameSlug);
-    return { list, opened, broken, saved };
+    return { list, opened, broken, saved, reload };
   };
 
   it("one old database that fails does not hide the others, and is tried again", async () => {
@@ -356,6 +360,38 @@ describe("old saves after a storage error", () => {
       expect((await list()).sort()).toEqual(["cyberpunk", "gundam", "lorcana"]);
       saved.delete("lorcana");
       expect((await list()).sort()).toEqual(["cyberpunk", "gundam"]);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it("does not copy an old save again after the page is loaded again", async () => {
+    const { list, saved, reload } = await setup();
+    const items = new Map<string, string>();
+    vi.stubGlobal("localStorage", {
+      getItem: (key: string) => items.get(key) ?? null,
+      setItem: (key: string, value: string) => void items.set(key, value),
+    });
+    try {
+      expect((await list()).sort()).toEqual(["cyberpunk", "gundam", "lorcana"]);
+      saved.delete("lorcana");
+      const kept = saved.get("gundam");
+      await reload();
+      expect((await list()).sort()).toEqual(["cyberpunk", "gundam"]);
+      expect(saved.get("gundam")).toBe(kept);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it("copies the old saves when the browser storage can't be read or written", async () => {
+    const { list } = await setup();
+    const blocked = () => {
+      throw new Error("blocked");
+    };
+    vi.stubGlobal("localStorage", { getItem: blocked, setItem: blocked });
+    try {
+      expect(await list()).toHaveLength(3);
     } finally {
       vi.unstubAllGlobals();
     }
