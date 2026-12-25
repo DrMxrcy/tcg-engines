@@ -96,10 +96,9 @@ export interface ServerEngineConfig {
    */
   headless?: boolean;
   /**
-   * Send each connection only what that player or spectator may see. Set it when a connection
-   * leaves this process: without it every connection gets the full state, hidden cards included,
-   * and only the client's board hides them. LorcanaClient does not work with it yet (plan 373): it needs the
-   * hidden cards to check moves and to build its board.
+   * Send each connection only what that player or spectator may see. On by default. With `false`
+   * every connection gets the full state, hidden cards included, and only the client's board
+   * hides them: use that for tests in one process, never for a real connection.
    */
   filterConnections?: boolean;
   /**
@@ -144,7 +143,7 @@ export class ServerEngine implements GameEngine {
   constructor(config: ServerEngineConfig) {
     this.debug = config.debugMode ?? false;
     this.headless = config.headless ?? false;
-    this.filterConnections = config.filterConnections ?? false;
+    this.filterConnections = config.filterConnections ?? true;
     this.staticResources = config.staticResources;
     this.postProcessClientCommand = config.postProcessClientCommand;
     this.shouldPostProcessClientCommand = config.shouldPostProcessClientCommand;

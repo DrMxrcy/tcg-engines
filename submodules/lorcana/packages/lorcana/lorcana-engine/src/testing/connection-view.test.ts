@@ -1,4 +1,4 @@
-// Plan 370: a connection of a host that filters gets what its player may see, not the whole game.
+// Plan 370: a connection gets what its player may see, not the whole game.
 import { describe, expect, it } from "bun:test";
 import {
   PROTOCOL_VERSION,
@@ -18,7 +18,7 @@ const card = createMockCharacter({
 });
 
 /** A server as a host makes it, in the state of a fixture, with every connection open. */
-const open = (engine: LorcanaMultiplayerTestEngine, filterConnections = true) => {
+const open = (engine: LorcanaMultiplayerTestEngine, filterConnections?: false) => {
   const state = engine.asServer().getState();
   const cardsMaps = engine.getCardsMaps();
   const server = new LorcanaServer({
@@ -64,7 +64,7 @@ const playing = { hand: [card, card], inkwell: [card], deck: 4 };
 const setup = () => open(LorcanaMultiplayerTestEngine.createWithFixture(playing, playing));
 
 describe("what a connection receives", () => {
-  it("is the full state unless the host filters, because a client needs it", () => {
+  it("is the full state only when the host asks for it", () => {
     const { ids, server, two } = open(
       LorcanaMultiplayerTestEngine.createWithFixture(playing, playing),
       false,
