@@ -15,6 +15,7 @@ import type {
   StrategyInformationPolicy,
 } from "./types";
 import type { LorcanaProjectedBoardView } from "../types";
+import { filterPlayersInGame } from "../runtime-moves/state/player-removal";
 
 export type RoleWeightMap = Partial<Record<AutomatedActionDeckRoleTag, number>>;
 
@@ -1334,6 +1335,13 @@ function resolveProjectedPlayerIds(board: LorcanaProjectedBoardView): PlayerId[]
   return Object.keys(board.players).sort() as PlayerId[];
 }
 
+/** The first opponent in seat order who is still in the game (CR 9.2.3). */
+function findOpponentId(board: LorcanaProjectedBoardView, actorId: PlayerId): PlayerId | undefined {
+  return filterPlayersInGame(board, resolveProjectedPlayerIds(board)).find(
+    (playerId) => playerId !== actorId,
+  );
+}
+
 function resolveTurnBucket(
   board: LorcanaProjectedBoardView,
   actorId: PlayerId,
@@ -1636,7 +1644,7 @@ export function buildAutomatedActionTargetLookups(args: {
   return {
     getCardDefinition,
     getCardRoles,
-    opponentId: resolveProjectedPlayerIds(args.board).find((playerId) => playerId !== args.actorId),
+    opponentId: findOpponentId(args.board, args.actorId),
   };
 }
 
@@ -1699,7 +1707,7 @@ export function buildAutomatedActionDeckPlanningMetadata(args: {
     }
     return accumulator;
   }, {});
-  const opponentId = playerIds.find((playerId) => playerId !== actorId);
+  const opponentId = findOpponentId(board, actorId);
   const actorDeckProfile = deckProfilesByPlayer[actorId];
   const opponentDeckProfile = opponentId ? deckProfilesByPlayer[opponentId] : undefined;
   const opponentKnowledgeSource: AutomatedActionOpponentKnowledgeSource = opponentDeckProfile
