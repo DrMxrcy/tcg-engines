@@ -25,6 +25,7 @@
 import type { PlayerId } from "#core";
 import type { LorcanaCardsMaps } from "../engine-initialization";
 import type { LorcanaEngineInit, LorcanaServer } from "../lorcana-server";
+import { filterPlayersInGame } from "../runtime-moves/state/player-removal";
 import type { LorcanaG, LorcanaMatchState } from "../types";
 import {
   createFastRolloutRandom,
@@ -343,15 +344,24 @@ export function determinizeLorcanaStateForActor(
   ).state;
 }
 
-/** 1 for a win, 0 for a loss, else the lore difference mapped into [0, 1]. */
-function scorePlayout(rollout: FastRolloutResult, actorId: PlayerId, loreToWin: number): number {
+/**
+ * 1 for a win, 0 for a loss, else the lead over the best opponent still in the game, mapped into
+ * [0, 1]. A player who left (CR 9.2.3) has lost and keeps their lore, so it does not count.
+ */
+function scorePlayout(
+  rollout: FastRolloutResult,
+  actorId: PlayerId,
+  loreToWin: number,
+  playersInGame: readonly PlayerId[],
+): number {
   if (rollout.winner !== undefined) {
     return rollout.winner === actorId ? 1 : 0;
   }
+  if (!playersInGame.includes(actorId)) return 0;
   const own = rollout.lore[actorId] ?? 0;
   let best = 0;
-  for (const [playerId, lore] of Object.entries(rollout.lore)) {
-    if (playerId !== actorId && lore > best) best = lore;
+  for (const playerId of playersInGame) {
+    if (playerId !== actorId) best = Math.max(best, rollout.lore[playerId] ?? 0);
   }
   const score = 0.5 + (own - best) / (2 * Math.max(1, loreToWin));
   return Math.min(1, Math.max(0, score));
@@ -472,7 +482,9 @@ export function chooseIsmctsMove(
         policy: rolloutPolicy,
         searchCaps: options.searchCaps,
       });
-      reward = scorePlayout(rollout, actorId, loreToWin);
+      const { G, ctx } = copy.getState() as LorcanaMatchState;
+      const playersInGame = filterPlayersInGame(G as LorcanaG, ctx.playerIds as PlayerId[]);
+      reward = scorePlayout(rollout, actorId, loreToWin, playersInGame);
     }
     visits[index] = (visits[index] as number) + 1;
     rewards[index] = (rewards[index] as number) + reward;
