@@ -16,8 +16,9 @@ const LEGACY_DATABASES = [
   { name: "gundam-replays", gameSlug: "gundam" },
 ] as const;
 let legacyMigration: Promise<void> | null = null;
-/** Old databases already copied since the page loaded; a retry skips them. */
+/** Old databases and replays already copied since the page loaded; a retry skips them. */
 const migratedDatabases = new Set<string>();
+const migratedReplays = new Set<string>();
 
 /** Stops as soon as the data expands beyond `maxBytes`, whatever size the file declares. */
 async function decompressBytes(
@@ -226,7 +227,11 @@ async function migrateLegacyDatabase(legacy: (typeof LEGACY_DATABASES)[number]):
       // One unreadable old save must not hide the others; its original stays where it is.
       const playback = await decodeLegacyCanonicalPayload(record.data);
       if (!playback || playback.replay.gameType !== legacy.gameSlug) continue;
+      const key = JSON.stringify([legacy.gameSlug, playback.replay.gameId]);
+      // The player may have deleted the copy since.
+      if (migratedReplays.has(key)) continue;
       await saveReplayOnDevice(legacy.gameSlug, playback);
+      migratedReplays.add(key);
     }
   } finally {
     db.close();
@@ -463,6 +468,8 @@ async function unzipReplay(bytes: Uint8Array): Promise<ArchiveFiles> {
     const name = decoder.decode(bytes.subarray(nameStart, nameStart + nameLength));
     const wanted = ARCHIVE_FILES.find((fileName) => fileName === name);
     if (!wanted) continue;
+    // A second entry could unpack the same bytes again, as often as the file likes.
+    if (files[wanted]) throw new ReplayArchiveError("Replay ZIP has the same file twice.");
     requireInside(localOffset + 30);
     const localNameLength = view.getUint16(localOffset + 26, true);
     const localExtraLength = view.getUint16(localOffset + 28, true);
