@@ -242,6 +242,36 @@ describe("a quest that wins the game", () => {
         expect(engine.getLore(PLAYER_ONE)).toBe(goal);
       }
     });
+
+    // Plan 357
+    it(`comes first for a character that may quest the turn it's played (${id})`, () => {
+      const rusher = createMockCharacter({
+        id: "bot-rusher",
+        name: "Rusher",
+        cost: 3,
+        lore: 2,
+        abilities: [
+          {
+            id: "bot-rush",
+            type: "static",
+            effect: { type: "restriction", restriction: "can-quest-turn-played", target: "SELF" },
+          },
+        ] as never,
+      });
+      const engine = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          hand: [playable],
+          inkwell: 3,
+          play: [{ card: rusher, isDrying: true }],
+          lore: 18,
+          deck: 3,
+        },
+        { deck: 3 },
+      );
+      expect(
+        engine.asPlayerOne().takeAutomatedAction({ strategy }).selectedCandidate,
+      ).toMatchObject({ family: "quest" });
+    });
   }
 });
 
