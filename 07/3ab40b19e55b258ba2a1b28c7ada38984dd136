@@ -1,0 +1,32 @@
+CHANGELOG.md
+  s_e4c6f0cd410830::t_a11f847fd757ff 11-14
+.roadmap/notes/2026-12-25-app-pin-handoff-full-0.8.1-to-0.8.10-aedd75d77.md
+  s_e4c6f0cd410830::t_c79368ac31ae52 1,9,11,30,125,127-128,137-138,145
+.roadmap/plans/386-lorcana-the-bot-takes-seconds-to-list-its-moves-on-a-very-crowded-board.md
+  s_e4c6f0cd410830::t_a11f847fd757ff 1-30
+ROADMAP.md
+  s_e4c6f0cd410830::t_a11f847fd757ff 4,59-60
+  s_e4c6f0cd410830::t_738170f59b8e7a 61
+.roadmap/plans/382-lorcana-the-bot-has-no-answer-when-it-must-discard-more-than-8-cards.md
+  s_e4c6f0cd410830::t_b660e3a503542d 24
+CHANGELOG.internal.md
+  s_e4c6f0cd410830::t_a11f847fd757ff 15-19
+.roadmap/config.json
+  s_e4c6f0cd410830::t_a11f847fd757ff 4,3353-3360
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "073ab40b19e55b258ba2a1b28c7ada38984dd136",
+  "prompts": {},
+  "sessions": {
+    "s_e4c6f0cd410830": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "38c89785-ec19-4d28-bb06-241dd59a7b1c",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
