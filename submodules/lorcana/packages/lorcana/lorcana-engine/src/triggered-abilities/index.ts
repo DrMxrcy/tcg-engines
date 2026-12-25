@@ -2254,7 +2254,16 @@ export function emitCardsInkedFromPlay(
         // A card that was facedown under another one was seen by nobody (CR 8.4.2).
         ...(meta?.unseenInk ? { private: true, identityVisibleTo: [] } : { private: false }),
       },
-      { event: "ink", playerId, subjectCardId: cardId, fromZone: "play", triggerCandidates },
+      {
+        event: "ink",
+        playerId,
+        subjectCardId: cardId,
+        fromZone: "play",
+        // Cards that go together do not see each other go.
+        triggerCandidates: triggerCandidates?.filter(
+          ({ sourceId }) => sourceId === cardId || !movedCardIds.includes(sourceId),
+        ),
+      },
     );
   }
 }
