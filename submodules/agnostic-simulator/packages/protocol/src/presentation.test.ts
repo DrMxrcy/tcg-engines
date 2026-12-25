@@ -59,6 +59,37 @@ describe("optional frozen presentation", () => {
     added.records.card!.name = "Changed historical name";
     expect(() => mergePresentationRecords(records, added)).toThrow();
   });
+  it("stores names every object has, and refuses __proto__", () => {
+    const card = records.records.card!;
+    const plain = card.printings.plain!;
+    const named = (name: string): PresentationRecords => ({
+      records: {
+        [name]: { ...card, canonicalId: name, printings: { [name]: plain } },
+      },
+      aliases: { [name]: name },
+    });
+    for (const name of ["constructor", "toString", "hasOwnProperty"]) {
+      const merged = mergePresentationRecords(records, named(name));
+      expect(Object.keys(merged.records)).toEqual(["card", name]);
+      expect(mergePresentationRecords(merged, named(name))).toEqual(merged);
+      const printing = structuredClone(records);
+      printing.records.card!.printings = { [name]: plain };
+      expect(
+        Object.keys(mergePresentationRecords(records, printing).records.card!.printings),
+      ).toEqual(["plain", name]);
+    }
+    const proto = named("__proto__");
+    for (const incoming of [
+      { records: proto.records, aliases: {} },
+      { records: {}, aliases: proto.aliases },
+      {
+        records: { card: { ...card, printings: proto.records.__proto__!.printings } },
+        aliases: {},
+      },
+    ]) {
+      expect(() => mergePresentationRecords(records, incoming)).toThrow("__proto__");
+    }
+  });
   it("requires a manifest reference for cumulative updates", () => {
     expect(
       PresentationEnvelopeSchema.safeParse({
