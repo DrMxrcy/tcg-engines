@@ -69,7 +69,11 @@ type NormalizationBaseline = {
   zoneSummaries: Record<string, PublicZoneSummary>;
 };
 
-const normalizationBaselineCache = new WeakMap<object, Map<string, NormalizationBaseline>>();
+/** Only the last match and viewer of a config: a client reads one match at a time. */
+const lastNormalizationBaseline = new WeakMap<
+  object,
+  { cacheKey: string; baseline: NormalizationBaseline }
+>();
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -122,9 +126,9 @@ function getNormalizationBaseline(
     matchData.playerIds.join(","),
     roleKey,
   ].join("|");
-  const existing = normalizationBaselineCache.get(runtimeConfig)?.get(cacheKey);
-  if (existing) {
-    return existing;
+  const last = lastNormalizationBaseline.get(runtimeConfig);
+  if (last?.cacheKey === cacheKey) {
+    return last.baseline;
   }
 
   const zoneDefs = buildZoneRegistry(runtimeConfig.zones, matchData.playerIds);
@@ -150,9 +154,7 @@ function getNormalizationBaseline(
     ),
   };
 
-  const cacheForConfig = normalizationBaselineCache.get(runtimeConfig) ?? new Map();
-  cacheForConfig.set(cacheKey, baseline);
-  normalizationBaselineCache.set(runtimeConfig, cacheForConfig);
+  lastNormalizationBaseline.set(runtimeConfig, { cacheKey, baseline });
   return baseline;
 }
 
@@ -648,6 +650,7 @@ export function normalizeNetworkView(
           cardIndex,
           cardMeta,
         },
+        reveals: { ...ctxDefaults.zones.reveals, ...compactZones.reveals },
       },
       time: compactCtx.time ?? ctxDefaults.time,
       random: {
