@@ -49,10 +49,11 @@
 
 ### [x] v0.8.7 — 100% · 12 items · shipped 2026-12-24 ([history](CHANGELOG.internal.md))
 
-### [ ] v0.8.8 — 0%
-- [ ] **#370 Lorcana: the engine server sends the full game state to every connected player** `bug` — 0% ([plan](.roadmap/plans/370-lorcana-the-engine-server-sends-the-full-game-state-to-every-connected-player.md))
-- [ ] **#371 Lorcana: the search bot counts the lore of a player who left** `bug` — 0% ([plan](.roadmap/plans/371-lorcana-the-search-bot-counts-the-lore-of-a-player-who-left.md))
-- [ ] **#372 Lorcana: the server adapter accepts the real card id of ink the player never saw** `bug` — 0% ([plan](.roadmap/plans/372-lorcana-the-server-adapter-accepts-the-real-card-id-of-ink-the-player-never-saw.md))
+### [x] v0.8.8 — 100% · 3 items · shipped 2026-12-24 ([history](CHANGELOG.internal.md))
+
+### [ ] v0.8.9 — 0%
+- [ ] **#373 Lorcana: a client that knows only its own view refuses a few legal moves** `bug` — 0% ([plan](.roadmap/plans/373-lorcana-a-client-that-knows-only-its-own-view-refuses-a-few-legal-moves.md))
+- [ ] **#374 Lorcana: an answer to a prompt can add targets the prompt did not ask for** `bug` — 0% ([plan](.roadmap/plans/374-lorcana-an-answer-to-a-prompt-can-add-targets-the-prompt-did-not-ask-for.md))
 
 ### [ ] v0.9.0 — 0%
 - [ ] **#251 Bot: quest with Support first when it makes a strength-based removal lethal** `feature` — 0% ([plan](.roadmap/plans/251-bot-quest-with-support-first-when-it-makes-a-strength-based-removal-lethal.md))
