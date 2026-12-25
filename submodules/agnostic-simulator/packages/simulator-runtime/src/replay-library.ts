@@ -16,9 +16,32 @@ const LEGACY_DATABASES = [
   { name: "gundam-replays", gameSlug: "gundam" },
 ] as const;
 let legacyMigration: Promise<void> | null = null;
-/** Old databases and replays already copied since the page loaded; a retry skips them. */
+/** Old databases already copied since the page loaded; a retry skips them. */
 const migratedDatabases = new Set<string>();
+const MIGRATED_REPLAYS_KEY = "tcg-replays:copied-old-saves";
+/** Old replays already copied, also on earlier page loads: the originals stay where they are. */
 const migratedReplays = new Set<string>();
+
+function readMigratedReplays(): void {
+  try {
+    const keys: unknown = JSON.parse(localStorage.getItem(MIGRATED_REPLAYS_KEY) ?? "[]");
+    if (!Array.isArray(keys)) return;
+    for (const key of keys) if (typeof key === "string") migratedReplays.add(key);
+  } catch {
+    // Without storage the replays are remembered until the page closes.
+  }
+}
+
+function rememberMigratedReplay(key: string): void {
+  // Another tab may have copied others since.
+  readMigratedReplays();
+  migratedReplays.add(key);
+  try {
+    localStorage.setItem(MIGRATED_REPLAYS_KEY, JSON.stringify([...migratedReplays]));
+  } catch {
+    // See above.
+  }
+}
 
 /** Stops as soon as the data expands beyond `maxBytes`, whatever size the file declares. */
 async function decompressBytes(
@@ -197,6 +220,7 @@ export function migrateLegacyBrowserReplays(): Promise<void> {
 /** Resolves to whether every old database is done. */
 async function migrateLegacyBrowserReplaysOnce(): Promise<boolean> {
   let complete = true;
+  readMigratedReplays();
   try {
     const databases = typeof indexedDB.databases === "function" ? await indexedDB.databases() : [];
     const knownNames = new Set(databases.map((database) => database.name));
@@ -231,7 +255,7 @@ async function migrateLegacyDatabase(legacy: (typeof LEGACY_DATABASES)[number]):
       // The player may have deleted the copy since.
       if (migratedReplays.has(key)) continue;
       await saveReplayOnDevice(legacy.gameSlug, playback);
-      migratedReplays.add(key);
+      rememberMigratedReplay(key);
     }
   } finally {
     db.close();
