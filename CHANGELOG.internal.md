@@ -12,13 +12,14 @@ _Full work log — every item, including internal/dev work. The curated public c
 ### ✨ New
 - (pending) Bot: quest with Support first when it makes a strength-based removal lethal
 
-## v0.8.9 — (in progress)
+## v0.8.9 — 2026-12-25
 
 ### 🐛 Fixed
-- (pending) Lorcana: the engine server sends the full game state to every connected player
-- (pending) Lorcana: a client that knows only its own view refuses a few legal moves
+- Lorcana: the engine server sends the full game state to every connected player
+- Lorcana: a client that knows only its own view refuses a few legal moves
 - Lorcana: an answer to a prompt can add targets the prompt did not ask for
 - Lorcana: the bot can miss the only target Do Your Worst allows
+- Lorcana: a card sent along with an opponent's discard tells whether it is in their hand
 
 ## v0.8.8 — 2026-12-24
 
