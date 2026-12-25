@@ -92,7 +92,6 @@ export class MultiplayerTestEngine extends CoreTestEngine<
         seed: config.seed,
         staticResources: config.staticResources,
         debugMode: config.debugServerCommunication,
-        trustedConnections: true,
       });
 
     for (const player of config.players) {

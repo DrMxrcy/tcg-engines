@@ -96,11 +96,12 @@ export interface ServerEngineConfig {
    */
   headless?: boolean;
   /**
-   * Send every connection the full state, hidden cards included, and commands and animations as
-   * they are. Only for clients in the same process that may see everything, such as a test
-   * engine. Omitted: each connection gets only what that player or spectator may see.
+   * Send each connection only what that player or spectator may see. Set it when a connection
+   * leaves this process: without it every connection gets the full state, hidden cards included,
+   * and the client hides them. LorcanaClient does not work with it yet (plan 373): it needs the
+   * hidden cards to check moves and to build its board.
    */
-  trustedConnections?: boolean;
+  filterConnections?: boolean;
   /**
    * Use `staticResources` as given instead of rebuilding them from their
    * cards maps. Static resources are immutable, so engines built for the same
@@ -137,13 +138,13 @@ export class ServerEngine implements GameEngine {
   private turnStartStateID: number | null = null;
   private extendingUndoStep = false;
   private readonly headless: boolean;
-  private readonly trustedConnections: boolean;
+  private readonly filterConnections: boolean;
   private static readonly UNDO_STACK_MAX_ENTRIES = 25;
 
   constructor(config: ServerEngineConfig) {
     this.debug = config.debugMode ?? false;
     this.headless = config.headless ?? false;
-    this.trustedConnections = config.trustedConnections ?? false;
+    this.filterConnections = config.filterConnections ?? false;
     this.staticResources = config.staticResources;
     this.postProcessClientCommand = config.postProcessClientCommand;
     this.shouldPostProcessClientCommand = config.shouldPostProcessClientCommand;
@@ -308,7 +309,7 @@ export class ServerEngine implements GameEngine {
     for (const [playerId, transport] of this.transports) {
       // A card hidden before and after the move stays unnamed.
       const mask = <T>(value: T): T =>
-        this.trustedConnections || !maskForViewer
+        !this.filterConnections || !maskForViewer
           ? value
           : maskForViewer([previousState, fullState], this.getViewerRole(playerId), value);
       // Players know what they sent themselves.
@@ -371,11 +372,11 @@ export class ServerEngine implements GameEngine {
       : { role: "spectator" };
   }
 
-  /** The state as this connection may see it: whoever receives it can read all of it. */
+  /** The state this connection gets: whoever receives it can read all of it. */
   private getStateFor(playerId: string): MatchState {
-    return this.trustedConnections
-      ? this.runtime.getState()
-      : (this.runtime.getFilteredView(this.getViewerRole(playerId)) as MatchState);
+    return this.filterConnections
+      ? (this.runtime.getFilteredView(this.getViewerRole(playerId)) as MatchState)
+      : this.runtime.getState();
   }
 
   private canUndoForRecipient(playerId: string): boolean {
