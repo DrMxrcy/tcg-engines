@@ -1,0 +1,50 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/state/lethal-damage-sweep.ts
+  s_e4c6f0cd410830::t_1d3fab592b7e00 142
+  s_e4c6f0cd410830::t_729055381ec421 105-108
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/put-into-inkwell-effect.ts
+  s_e4c6f0cd410830::t_51abf5615e9178 5,145
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/moves/core/challenge.ts
+  s_e4c6f0cd410830::t_516838005488be 394,467
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/banish-effect.ts
+  s_e4c6f0cd410830::t_3c894124f30fb9 145,181
+submodules/lorcana/packages/lorcana/lorcana-engine/src/operations/banish.ts
+  s_e4c6f0cd410830::t_dc540102802f54 42,72
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/013/characters/099-mickey-mouse-minnie-mouse-adventuring-duo.test.ts
+  s_e4c6f0cd410830::t_fc20753aa13bde 295-319,327-351,353-361
+  s_e4c6f0cd410830::t_62520e38448541 320-326
+  s_e4c6f0cd410830::t_87de8d3164efca 352
+  s_e4c6f0cd410830::t_452d8308d625e2 362-388
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/state/shift-stack.ts
+  s_e4c6f0cd410830::t_c37524c0c66265 374-380
+  s_e4c6f0cd410830::t_e773a43d17b7b5 6
+  s_e4c6f0cd410830::t_1f29cd60aa40f7 381
+submodules/lorcana/packages/lorcana/lorcana-engine/src/triggered-abilities/index.ts
+  s_e4c6f0cd410830::t_7d99afbaed2b1f 2234,2236,2239-2259
+  s_e4c6f0cd410830::t_77e5d731fe700e 2275-2281
+  s_e4c6f0cd410830::t_180ad47e48394d 2269-2270
+  s_e4c6f0cd410830::t_36f5c77613ab18 2231-2232
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/deal-damage-effect.ts
+  s_e4c6f0cd410830::t_44a342a06c5ba3 246,275
+submodules/lorcana/packages/lorcana/lorcana-engine/src/operations/banish-lethal-challenge.ts
+  s_e4c6f0cd410830::t_c0fde5f6e303c9 37
+  s_e4c6f0cd410830::t_0b650fd2d939bf 94
+  s_e4c6f0cd410830::t_751b6c8b9069e4 109
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/move-damage-effect.ts
+  s_e4c6f0cd410830::t_9777445f0087f1 358,379
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b135f084d49c2afa851d93a143f53bd3b5ff8725",
+  "prompts": {},
+  "sessions": {
+    "s_e4c6f0cd410830": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "38c89785-ec19-4d28-bb06-241dd59a7b1c",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
