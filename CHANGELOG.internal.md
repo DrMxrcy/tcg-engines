@@ -15,13 +15,13 @@ _Full work log — every item, including internal/dev work. The curated public c
 ## v0.8.9 — (in progress)
 
 ### 🐛 Fixed
+- (pending) Lorcana: the engine server sends the full game state to every connected player
 - (pending) Lorcana: a client that knows only its own view refuses a few legal moves
 - (pending) Lorcana: an answer to a prompt can add targets the prompt did not ask for
 
 ## v0.8.8 — 2026-12-24
 
 ### 🐛 Fixed
-- Lorcana: the engine server sends the full game state to every connected player
 - Lorcana: the search bot counts the lore of a player who left
 - Lorcana: the server adapter accepts the real card id of ink the player never saw
 

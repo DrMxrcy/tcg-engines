@@ -3225,8 +3225,11 @@
       "slug": "lorcana-the-engine-server-sends-the-full-game-state-to-every-connected-player",
       "title": "Lorcana: the engine server sends the full game state to every connected player",
       "type": "bug",
-      "version": "0.8.8",
-      "file": "plans/370-lorcana-the-engine-server-sends-the-full-game-state-to-every-connected-player.md"
+      "version": "0.8.9",
+      "file": "plans/370-lorcana-the-engine-server-sends-the-full-game-state-to-every-connected-player.md",
+      "dependsOn": [
+        373
+      ]
     },
     {
       "id": 371,
@@ -3301,6 +3304,7 @@
     "0.8.4": "A fairness and card accuracy update for Lorcana games:\n\n- Hidden cards stay hidden: cards under a Boost character, cards chosen from a hidden hand, and cards you look at in private are no longer given away in the log or on the board.\n- \"You may search your deck\" asks you first, shows the cards only after you say yes, and lets you take nothing.\n- Around 80 cards now follow their printed text more closely, including Minnie Mouse - Dazzling Dancer, Belle - Mechanic Extraordinaire and Aunt Cass - Biggest Fan.\n- \"Choose one\" cards no longer let you pick a mode that can't do anything while the other one can.\n- \"You may do this to get that\" now pays out only when you really did it, for example with Sugar Rush Speedway - Finish Line.\n- One undo takes back your move and what it set off.\n\nThanks for playing!",
     "0.8.5": "A fairness and polish update for Lorcana games:\n\n- A finished game, a shuffle and a mulligan decision can't be undone.\n- Cards you haven't seen stay hidden: a card that goes from your deck straight into your inkwell isn't named until the game ends.\n- Cards that search your deck always ask you first, even when only one card fits.\n- When several abilities trigger at once, their player picks the order before anyone else has to choose.\n- Several cards now follow their printed text more closely, including John Smith - Undaunted Protector, Merlin's Wand and Sisu - Uniting Dragon.\n- The computer opponent uses Shift more often and takes a winning quest when it has one.\n\nThanks for playing!",
     "0.8.6": "A card accuracy and fairness update for Lorcana games:\n\n- Cards that reveal the top of your deck now show it to everyone, and Mulan - Reflecting and Fairy Godmother - Magical Benefactor ask before they reveal.\n- Ursula - Deceiver of All replays only the song she just sang.\n- Mickey Mouse & Minnie Mouse - Adventuring Duo go to your inkwell without counting as banished.\n- Shift keeps everything that was changed on your character this turn.\n- Facedown ink you haven't seen stays a secret, even when you choose one of those cards.\n- The computer opponent finds more ways to pay for its abilities and moves.\n\nThanks for playing!",
-    "0.8.7": "Bots make better choices when they have many cards to pay with, and deck lists with unknown card names load faster. We also fixed a few small bugs behind the scenes, and old replays you delete now stay deleted."
+    "0.8.7": "Bots make better choices when they have many cards to pay with, and deck lists with unknown card names load faster. We also fixed a few small bugs behind the scenes, and old replays you delete now stay deleted.",
+    "0.8.8": "In games with three or four players, the search bot no longer measures itself against a player who already left. We also closed a small gap that could give away hidden ink cards."
   }
 }
