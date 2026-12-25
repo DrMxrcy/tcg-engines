@@ -226,7 +226,7 @@ export class ServerEngine implements GameEngine {
         return;
       }
 
-      const read = this.readPlayerInput(playerId, message.command.input);
+      const read = this.readPlayerInput(playerId, message.command.input, message.command.move);
       const { namesHiddenCard } = read;
 
       if (this.debug) {
@@ -242,7 +242,7 @@ export class ServerEngine implements GameEngine {
       const commandTimestamp = Date.now();
       const shouldPostProcess =
         this.shouldPostProcessClientCommand?.(playerId, message.command) ?? true;
-      const result = this.processRead(read, (input) =>
+      const { result, droppedGuess } = this.processRead(read, (input) =>
         this.runtime.processCommand(
           { ...message.command, input },
           playerId,
@@ -268,7 +268,7 @@ export class ServerEngine implements GameEngine {
         const newStateID = this.runtime.getCurrentStateID();
         const newState = this.runtime.getState();
         this.recordMoveTransition({
-          input: message.command.input,
+          input: droppedGuess ?? message.command.input,
           moveId: message.command.move,
           newState,
           newStateID,
@@ -295,23 +295,32 @@ export class ServerEngine implements GameEngine {
   }
 
   /** A player's input without ids they may not name, and whether it named a hidden card. */
-  private readPlayerInput(playerId: string, input: MoveInput | undefined): PlayerInput {
+  private readPlayerInput(
+    playerId: string,
+    input: MoveInput | undefined,
+    moveId: string,
+  ): PlayerInput {
     const { readClientInput } = this.runtime.getRuntimeConfig();
     return (
-      readClientInput?.(this.runtime.getState(), playerId, input) ?? {
+      readClientInput?.(this.runtime.getState(), playerId, input, moveId) ?? {
         input,
         namesHiddenCard: false,
       }
     );
   }
 
-  /** Plays what a player sent; when that is refused, the same without what they guessed. */
+  /**
+   * Plays what a player sent; when that is refused, the same without what they guessed.
+   * `droppedGuess` is that second input, when it was the one played: the history keeps it.
+   */
   private processRead(
     { input, withoutGuess }: PlayerInput,
     process: (input: MoveInput | undefined) => CommandResult,
-  ): CommandResult {
+  ): { result: CommandResult; droppedGuess?: MoveInput } {
     const result = process(input);
-    return result.success || withoutGuess === undefined ? result : process(withoutGuess);
+    return result.success || withoutGuess === undefined
+      ? { result }
+      : { result: process(withoutGuess), droppedGuess: withoutGuess };
   }
 
   private broadcastStateUpdate(
@@ -721,7 +730,7 @@ export class ServerEngine implements GameEngine {
       };
     }
     const read = sentByPlayer
-      ? this.readPlayerInput(playerId, input)
+      ? this.readPlayerInput(playerId, input, moveId)
       : { input, namesHiddenCard: false };
     const refusal = (result: { error: string; errorCode: string }): EngineMoveExecutionResult =>
       read.namesHiddenCard
@@ -739,7 +748,7 @@ export class ServerEngine implements GameEngine {
     const previousStateID = this.runtime.getCurrentStateID();
     const runtimeSnapshotBeforeMove = this.runtime.createRuntimeSnapshot();
     const commandTimestamp = Date.now();
-    const result = this.processRead(read, (readInput) =>
+    const { result, droppedGuess } = this.processRead(read, (readInput) =>
       this.runtime.processCommand(
         { ...command, input: readInput },
         playerId,
@@ -760,7 +769,7 @@ export class ServerEngine implements GameEngine {
         actorRole,
       );
       this.recordMoveTransition({
-        input,
+        input: droppedGuess ?? input,
         moveId,
         newState,
         newStateID,
@@ -798,7 +807,7 @@ export class ServerEngine implements GameEngine {
     actorRole: RuntimeActorRole,
     refusal: (result: { error: string; errorCode: string }) => EngineMoveExecutionResult,
   ): EngineMoveExecutionResult {
-    const result = this.processRead(read, (input) =>
+    const { result } = this.processRead(read, (input) =>
       this.runtime.processCommand(
         { ...command, input },
         playerId,
