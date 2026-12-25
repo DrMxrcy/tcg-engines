@@ -1,0 +1,26 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/010/characters/192-fairy-godmother-magical-benefactor.ts
+  s_e4c6f0cd410830::t_1bc63d6e6856ed 83,85-119
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/010/characters/192-fairy-godmother-magical-benefactor.test.ts
+  s_e4c6f0cd410830::t_cd3d9529c4718a 94,154-188
+  s_e4c6f0cd410830::t_0637b0508c28d2 95-96,143-145
+  s_e4c6f0cd410830::t_12fce2f3dd8ef1 189-190
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/010/characters/192-fairy-godmother-magical-benefactor-three-player.test.ts
+  s_e4c6f0cd410830::t_0637b0508c28d2 61-62
+  s_e4c6f0cd410830::t_58c2dc4f985db4 60
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "74679f02e3f62f6b45ea8260ec9c737d48c895a5",
+  "prompts": {},
+  "sessions": {
+    "s_e4c6f0cd410830": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "38c89785-ec19-4d28-bb06-241dd59a7b1c",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
