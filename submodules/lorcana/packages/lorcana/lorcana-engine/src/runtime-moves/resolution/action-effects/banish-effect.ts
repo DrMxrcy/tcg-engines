@@ -17,7 +17,7 @@ import { createProjectionState, getEffectiveStrength } from "../../../rules/deri
 import { projectLorcanaCardDerived } from "../../../projection/card-derived";
 import { getKeywordsBeforeBanish } from "../../shared/banish-snapshot";
 import { getOrBuildMoveRegistry } from "../../rules/move-registry-cache";
-import { isCardInPlayZone } from "../../../operations/zones";
+import { isBanishReplaced, isCardInPlayZone } from "../../../operations/zones";
 import { sweepLethalDamageInPlay } from "../../state/lethal-damage-sweep";
 
 type ResolvedBanishEffectInput = {
@@ -42,7 +42,7 @@ export function resolveBanishEffect(
 ): void {
   const derivedState = createProjectionState(ctx.framework.state, ctx.G);
   const registry = getOrBuildMoveRegistry(ctx);
-  let banishedAny = false;
+  let movedAny = false;
   let banishedCount = 0;
 
   // Snapshot all board-level trigger candidates BEFORE any cards are moved.
@@ -180,19 +180,21 @@ export function resolveBanishEffect(
       },
     );
     recordBanishedCharacterThisTurn(ctx, targetId);
-    banishedAny = true;
-    banishedCount += 1;
+    movedAny = true;
+    if (!isBanishReplaced(ctx, targetId)) {
+      banishedCount += 1;
+    }
   }
 
   if (resolvedInput.eventSnapshot) {
     resolvedInput.eventSnapshot.triggerAmount = banishedCount;
   }
 
-  markLastEffectPerformed(resolvedInput.eventSnapshot, banishedAny);
+  markLastEffectPerformed(resolvedInput.eventSnapshot, banishedCount > 0);
 
-  // A banished card may have been a source of continuous static abilities
+  // A card that left play may have been a source of continuous static abilities
   // (e.g. +Willpower aura). Re-check all remaining cards for lethal damage.
-  if (banishedAny) {
+  if (movedAny) {
     sweepLethalDamageInPlay(ctx, { reasonCardId: cardPlayed.cardId });
   }
 }

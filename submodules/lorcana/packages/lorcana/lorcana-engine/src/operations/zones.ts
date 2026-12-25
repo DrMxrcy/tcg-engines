@@ -9,6 +9,20 @@ export function isPlayZoneKey(zoneKey: string | undefined): zoneKey is string {
 }
 
 /**
+ * Whether the banish that just took this card from play was replaced, such as by "put them
+ * into your inkwell instead": the card isn't banished then, and nothing that happens "when a
+ * character is banished" applies (CR 6.5.4, glossary "banished"). A card that goes to its
+ * owner's hand was banished: that is how "return to hand when banished" is carried out.
+ */
+export function isBanishReplaced(
+  ctx: { framework: { zones: { getCardZone?: (cardId: string) => string | undefined } } },
+  cardId: string,
+): boolean {
+  const zoneKey = ctx.framework.zones.getCardZone?.(cardId);
+  return zoneKey?.startsWith("inkwell:") === true || zoneKey?.startsWith("deck:") === true;
+}
+
+/**
  * Returns true when the card is in any "play" zone (including sub-zones like
  * `play:locations`). Three move files previously inlined this check.
  */

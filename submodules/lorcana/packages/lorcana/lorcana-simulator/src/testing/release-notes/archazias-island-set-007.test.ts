@@ -50,6 +50,7 @@ import { thunderboltWonderDog } from "@tcg/lorcana-cards/cards/007";
 import { petePirateScoundrel } from "@tcg/lorcana-cards/cards/007";
 
 // Characters from other sets
+import { mickeyMouseMinnieMouseAdventuringDuo } from "@tcg/lorcana-cards/cards/013";
 import { geniePowersUnleashed } from "@tcg/lorcana-cards/cards/001";
 import { buckySquirrelSqueakTutor, sleepyNoddingOff } from "@tcg/lorcana-cards/cards/002";
 import { megaraCaptivatingCynic, rlsLegacysCannon } from "@tcg/lorcana-cards/cards/004";
@@ -189,9 +190,56 @@ describe("Archazia's Island (Set 007) Release Notes", () => {
         "1.1.a. 'If you do' effects check whether the previous effect was completed exactly as described (covered by Ref 4.5.a below)",
       );
 
-      it.todo(
-        "1.1.b. If the first effect was replaced by something else, 'if you do' check fails (not covered yet: section-06-01.test.ts, 6.1.5.1 only covers a first part that is declined or impossible)",
-      );
+      it("1.1.b. If the first effect was replaced by something else, 'if you do' check fails", () => {
+        const sacrifice = createMockAction({
+          id: "rn-007-sacrifice",
+          name: "Sacrifice",
+          cost: 1,
+          abilities: [
+            {
+              type: "action",
+              effect: {
+                type: "sequence",
+                steps: [
+                  {
+                    type: "banish",
+                    target: {
+                      selector: "chosen",
+                      count: 1,
+                      owner: "you",
+                      zones: ["play"],
+                      cardTypes: ["character"],
+                    },
+                  },
+                  {
+                    type: "conditional",
+                    condition: { type: "if-you-do" },
+                    then: { type: "gain-lore", amount: 2, target: "CONTROLLER" },
+                  },
+                ],
+              },
+            },
+          ],
+        });
+        const plain = createMockCharacter({ id: "rn-007-plain", name: "Plain", cost: 1 });
+        // "If this character would be banished, put them into your inkwell instead."
+        for (const [card, zone, lore] of [
+          [plain, "discard", 2],
+          [mickeyMouseMinnieMouseAdventuringDuo, "inkwell", 0],
+        ] as const) {
+          const engine = LorcanaMultiplayerTestEngine.createWithFixture({
+            hand: [sacrifice],
+            inkwell: 1,
+            play: [card],
+            deck: 3,
+          });
+          expect(
+            engine.asPlayerOne().playCard(sacrifice, { targets: [card] }),
+          ).toBeSuccessfulCommand();
+          expect(engine.asPlayerOne().getCardZone(card)).toBe(zone);
+          expect(engine.getLore(PLAYER_ONE)).toBe(lore);
+        }
+      });
     });
 
     describe("### Ref 1.6: Negative Strength Values", () => {

@@ -1,3 +1,4 @@
+import { isBanishReplaced } from "../operations/zones";
 import type {
   CardInstanceId,
   MoveEnumerationContext,
@@ -2233,6 +2234,13 @@ export function emitTriggeredLorcanaEvent<
   data: Parameters<typeof emitLorcanaDomainEvent<TType>>[2],
   triggeredEvent?: TriggeredEventInput | TriggeredEventInput[],
 ): void {
+  if (
+    customType === "cardBanished" &&
+    isBanishReplaced(ctx, (data as { cardId: CardInstanceId }).cardId)
+  ) {
+    return;
+  }
+
   emitLorcanaDomainEvent(ctx.framework.events, customType, data);
   const triggeredEventWithPayload = (entry: TriggeredEventInput): TriggeredEventInput => {
     if (customType !== "cardPlayed") {

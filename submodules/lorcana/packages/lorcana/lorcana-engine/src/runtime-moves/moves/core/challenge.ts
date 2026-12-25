@@ -40,6 +40,7 @@ import { sweepLethalDamageInPlay } from "../../state/lethal-damage-sweep";
 import { invalidateStaticEffects } from "../../rules/static-effects-invalidation";
 import { getOrBuildMoveRegistry } from "../../rules/move-registry-cache";
 import { isPlayerBlockedFromGainingLore } from "../../rules/lore-gain-restriction";
+import { isBanishReplaced } from "../../../operations/zones";
 import {
   applyChallengeDamage,
   applyStaticRestrictionBypass,
@@ -396,6 +397,7 @@ function resolveChallengeDamage(
       attackerHasGainTwoLoreOnBanish &&
       attackerToDefenderDamage > 0 &&
       finalDefenderTargetDef?.cardType === "character" &&
+      !isBanishReplaced(ctx, finalDefenderTargetId) &&
       !isPlayerBlockedFromGainingLore(ctx, attackerOwnerId)
     ) {
       gainLore(ctx, attackerOwnerId, 2);
@@ -467,6 +469,7 @@ function resolveChallengeDamage(
       defenderHasGainTwoLoreOnBanish &&
       defenderToAttackerDamage > 0 &&
       finalAttackerTargetDef?.cardType === "character" &&
+      !isBanishReplaced(ctx, finalAttackerTargetId) &&
       !isPlayerBlockedFromGainingLore(ctx, defenderOwnerId)
     ) {
       gainLore(ctx, defenderOwnerId, 2);

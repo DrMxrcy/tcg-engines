@@ -186,6 +186,61 @@ describe("Mickey Mouse & Minnie Mouse - Adventuring Duo", () => {
     expect(testEngine.asPlayerOne().isExerted(mickeyMouseMinnieMouseAdventuringDuo)).toBe(true);
   });
 
+  // Plan 357, CR 6.5.4: the banish never happens, so nothing that follows a banish does.
+  it("isn't banished by an effect or in a challenge for triggers and for the turn's record", () => {
+    const watcher = createMockCharacter({
+      id: "mickey-minnie-adventuring-duo-watcher",
+      name: "Watcher",
+      cost: 1,
+      abilities: [
+        {
+          id: "watch",
+          type: "triggered",
+          trigger: { event: "banish", timing: "whenever", on: "YOUR_OTHER_CHARACTERS" },
+          effect: { type: "gain-lore", amount: 1, target: "CONTROLLER" },
+        },
+      ] as never,
+    });
+    const killer = createMockCharacter({
+      id: "mickey-minnie-adventuring-duo-killer",
+      name: "Killer",
+      cost: 1,
+      strength: 9,
+      willpower: 9,
+    });
+    for (const [card, lore] of [
+      [mickeyBase, 1],
+      [mickeyMouseMinnieMouseAdventuringDuo, 0],
+    ] as const) {
+      const byEffect = LorcanaMultiplayerTestEngine.createWithFixture({
+        hand: [banishChosenCharacter],
+        play: [watcher, card],
+        inkwell: banishChosenCharacter.cost,
+      });
+      expect(
+        byEffect.asPlayerOne().playCard(banishChosenCharacter, { targets: [card] }),
+      ).toBeSuccessfulCommand();
+      const inChallenge = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          play: [watcher, { card, isDrying: false }],
+          deck: 3,
+        },
+        {
+          play: [{ card: killer, exerted: true }],
+          deck: 3,
+        },
+      );
+      expect(inChallenge.asPlayerOne().challenge(card, killer)).toBeSuccessfulCommand();
+      for (const testEngine of [byEffect, inChallenge]) {
+        expect(testEngine.asPlayerOne().getCardZone(card)).toBe(lore ? "discard" : "inkwell");
+        expect(testEngine.getLore(PLAYER_ONE)).toBe(lore);
+        expect(
+          testEngine.asServer().getState().G.turnMetadata.banishedCharactersThisTurn ?? [],
+        ).toHaveLength(lore);
+      }
+    }
+  });
+
   it("puts the entire shifted stack into the inkwell when banished", () => {
     const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
       hand: [mickeyMouseMinnieMouseAdventuringDuo, banishChosenCharacter],
