@@ -80,39 +80,43 @@ export const fairyGodmotherMagicalBenefactor: CharacterCard = {
                 type: "if-you-do",
               },
               then: {
-                type: "scry",
-                revealAll: true,
-                amount: 1,
-                target: "CARD_OWNER",
+                type: "optional",
                 chooser: "CARD_OWNER",
-                destinations: [
-                  {
-                    zone: "play",
-                    min: 0,
-                    max: 1,
-                    cost: "free",
-                    reveal: true,
-                    filters: [
-                      {
-                        type: "or",
-                        filters: [
-                          {
-                            type: "card-type",
-                            cardType: "character",
-                          },
-                          {
-                            type: "card-type",
-                            cardType: "item",
-                          },
-                        ],
-                      },
-                    ],
-                  },
-                  {
-                    zone: "deck-bottom",
-                    remainder: true,
-                  },
-                ],
+                effect: {
+                  type: "scry",
+                  revealAll: true,
+                  amount: 1,
+                  target: "CARD_OWNER",
+                  chooser: "CARD_OWNER",
+                  destinations: [
+                    {
+                      zone: "play",
+                      min: 0,
+                      max: 1,
+                      cost: "free",
+                      reveal: true,
+                      filters: [
+                        {
+                          type: "or",
+                          filters: [
+                            {
+                              type: "card-type",
+                              cardType: "character",
+                            },
+                            {
+                              type: "card-type",
+                              cardType: "item",
+                            },
+                          ],
+                        },
+                      ],
+                    },
+                    {
+                      zone: "deck-bottom",
+                      remainder: true,
+                    },
+                  ],
+                },
               },
             },
           ],

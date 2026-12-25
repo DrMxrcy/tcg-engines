@@ -58,6 +58,9 @@ describe("Fairy Godmother - Magical Benefactor - three players", () => {
     expect(g.asLorcanaPlayer(third).getCardZone(victimId)).toBe("discard");
 
     expect(
+      g.asLorcanaPlayer(third).resolveNextPending({ resolveOptional: true }),
+    ).toBeSuccessfulCommand();
+    expect(
       g.asLorcanaPlayer(third).resolveNextPending({
         destinations: [{ zone: "play", cards: [thirdTop] }],
       }),
