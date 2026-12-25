@@ -260,6 +260,8 @@ export interface AutomatedActionPlanningContext {
   actorDeckProfile?: AutomatedActionDeckProfile;
   authoritativeHints?: AutomatedActionAuthoritativeHints;
   board: LorcanaProjectedBoardView;
+  /** Whether a character may quest the turn it's played. */
+  canQuestTurnPlayed?(cardId: CardInstanceId): boolean;
   deckProfilesByPlayer: Readonly<Partial<Record<PlayerId, AutomatedActionDeckProfile>>>;
   diagnostics: AutomatedActionDiagnosticSink;
   gameSegment?: string;

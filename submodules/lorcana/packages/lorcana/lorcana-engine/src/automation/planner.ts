@@ -61,7 +61,6 @@ import {
   buildAutomatedActionTargetLookups,
 } from "./deck-profile";
 import { deckAwareLoreRaceAutomatedActionStrategy } from "./deck-aware-strategy";
-import { definitionHasSelfStaticCanQuestTurnPlayed } from "./quest-while-drying";
 import { getImmediatePlanningEffect, inspectImmediateResolutionShape } from "./resolution-shape";
 import {
   type AutomatedActionTargetPriorityContext,
@@ -3091,12 +3090,7 @@ function enumerateQuestCandidates(args: {
       continue;
     }
     if (projected?.drying === true) {
-      const keywords = projected.keywords ?? [];
-      const allowed =
-        keywords.includes("QuestWhileDrying") ||
-        definitionHasSelfStaticCanQuestTurnPlayed(adapter.getDefinitionByInstanceId(cardId)) ||
-        hasGrantedCanQuestTurnPlayed(adapter, cardId);
-      if (!allowed) {
+      if (!canQuestTurnPlayed(adapter, cardId)) {
         continue;
       }
     }
@@ -3105,6 +3099,45 @@ function enumerateQuestCandidates(args: {
       cardId,
     });
   }
+}
+
+/** Whether the card says of itself that it can quest the turn it's played. */
+function definitionHasSelfStaticCanQuestTurnPlayed(
+  definition: LorcanaCardDefinition | undefined,
+): boolean {
+  if (!definition) {
+    return false;
+  }
+  for (const ability of definition.abilities ?? []) {
+    if (ability.type !== "static") {
+      continue;
+    }
+    const effect = ability.effect as {
+      type?: string;
+      restriction?: string;
+      target?: string;
+    };
+    if (
+      effect?.type === "restriction" &&
+      effect.restriction === "can-quest-turn-played" &&
+      (effect.target === undefined || effect.target === "SELF")
+    ) {
+      return true;
+    }
+  }
+  return false;
+}
+
+/** Whether a character may quest the turn it's played: by keyword, by its own text or by another card. */
+function canQuestTurnPlayed(
+  adapter: AutomatedActionPlannerAdapter,
+  cardId: CardInstanceId,
+): boolean {
+  return (
+    getProjectedCard(adapter.board, cardId)?.keywords?.includes("QuestWhileDrying") === true ||
+    definitionHasSelfStaticCanQuestTurnPlayed(adapter.getDefinitionByInstanceId(cardId)) ||
+    hasGrantedCanQuestTurnPlayed(adapter, cardId)
+  );
 }
 
 /** "Can quest the turn they're played" given by another card (Sisu - Emboldened Warrior Coconut). */
@@ -3706,6 +3739,7 @@ function planAutomatedActions(
     actorId,
     authoritativeHints: adapter.authoritativeHints,
     board: adapter.board,
+    canQuestTurnPlayed: (cardId) => canQuestTurnPlayed(adapter, cardId),
     ...buildAutomatedActionDeckPlanningMetadata({
       actorId,
       authoritativeHints: adapter.authoritativeHints,
