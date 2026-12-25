@@ -1128,17 +1128,6 @@ const SELF_TARGETS: ReadonlySet<string> = new Set([
   "THIS_LOCATION",
 ]);
 
-/** The targets of a discard that `getOrTargetPlayerIds` reads. */
-const OR_DISCARD_TARGETS: ReadonlySet<string> = new Set([
-  "ALL_PLAYERS",
-  "CONTROLLER",
-  "CURRENT_TURN",
-  "EACH_OPPONENT",
-  "EACH_PLAYER",
-  "OPPONENT",
-  "OPPONENTS",
-]);
-
 function isProjectedOrOptionLegal(
   adapter: AutomatedActionPlannerAdapter,
   effect: Effect | undefined,
@@ -1165,10 +1154,6 @@ function isProjectedOrOptionLegal(
   }
 
   if (effectType === "discard") {
-    // Whose cards another target means is not known here: the engine checks the choice.
-    if (typeof effectRecord.target === "string" && !OR_DISCARD_TARGETS.has(effectRecord.target)) {
-      return true;
-    }
     const requiredCount =
       effectRecord.amount === "all" ? 1 : resolveOrRequiredSelectionCount(effectRecord.amount);
     const filter =
