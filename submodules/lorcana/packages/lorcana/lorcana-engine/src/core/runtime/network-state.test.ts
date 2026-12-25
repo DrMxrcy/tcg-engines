@@ -48,7 +48,8 @@ describe("a compact view that is read back", () => {
       cardIDs: [],
       visibleTo: "all",
     } as never);
-    expect(roundTrip().ctx.zones.reveals.active).toEqual(reveals.active);
+    // Without a sequence number, like the view: 0 would give a used reveal id again.
+    expect(roundTrip().ctx.zones.reveals).toEqual({ active: reveals.active });
     // A later view without reveals does not show the earlier ones.
     reveals.active.length = 0;
     expect(roundTrip().ctx.zones.reveals.active).toEqual([]);
