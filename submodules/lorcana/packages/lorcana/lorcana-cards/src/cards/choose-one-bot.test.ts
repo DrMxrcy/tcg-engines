@@ -8,6 +8,7 @@ import {
   createMockCharacter,
   createMockItem,
 } from "@tcg/lorcana-engine/testing";
+import { madHatterEccentricHost } from "./006/characters/059-mad-hatter-eccentric-host";
 import { getAllCards } from "./index";
 
 const character = (id: string, classifications: string[]) =>
@@ -79,6 +80,22 @@ const legalModes = (card: LorcanaCard) =>
       game.asPlayerOne().playCard(cardId!, { choiceIndex }).success
     );
   });
+
+it("the bot looks at the deck of a chosen player without choosing the player again", () => {
+  const game = LorcanaMultiplayerTestEngine.createWithFixture(
+    { play: [{ card: madHatterEccentricHost, isDrying: false }], deck: 3 },
+    { deck: 3 },
+  );
+  const server = game.asServer();
+  expect(game.asPlayerOne().quest(madHatterEccentricHost)).toBeSuccessfulCommand();
+  for (let step = 0; isDecisionOpen(server.getState()); step += 1) {
+    expect(step).toBeLessThan(6);
+    const offers = server.enumerateAutomatedActionsForCurrentActor().candidates;
+    const accept = offers.find((offer) => !("resolveOptional" in offer) || offer.resolveOptional);
+    expect(accept).toBeDefined();
+    expect(server.executeAutomatedActionCandidateForCurrentActor(accept!).success).toBe(true);
+  }
+});
 
 describe("the bot and choose one", () => {
   it("offers every mode of an action", () => {

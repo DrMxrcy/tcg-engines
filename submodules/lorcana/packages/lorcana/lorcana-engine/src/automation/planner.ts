@@ -1322,14 +1322,18 @@ function buildTargetVariants(args: {
     variants,
   });
   const combinationBudget = getTargetCombinationBudget(searchCaps);
+  // These prompts ask for no card or player, whatever the effect chose before.
+  if (
+    selectionContext?.kind === "choice-selection" ||
+    selectionContext?.kind === "scry-selection" ||
+    selectionContext?.kind === "name-card-selection"
+  ) {
+    return uncapped([[]]);
+  }
   if ((baseTargets?.length ?? 0) > 0) {
     return uncapped([[...(baseTargets ?? [])]]);
   }
   if (!effect) {
-    return uncapped([[]]);
-  }
-
-  if (selectionContext?.kind === "choice-selection") {
     return uncapped([[]]);
   }
 
