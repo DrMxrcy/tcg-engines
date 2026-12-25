@@ -1,0 +1,44 @@
+.roadmap/plans/346-lorcana-the-bot-may-not-plan-a-chosen-exert-cost-when-there-are-more-cards-than-needed-or-a-shift-with-several-targets.md
+  s_e4c6f0cd410830::t_e56c9fb54ea893 41
+.roadmap/plans/342-lorcana-sisu-uniting-dragon-can-keep-a-dragon-out-of-hand-and-does-not-reveal-the-card-to-everyone.md
+  s_e4c6f0cd410830::t_d271d67f18d0e1 37-40
+.roadmap/plans/357-lorcana-small-leftovers-of-the-v0-8-5-release-review.md
+  s_e4c6f0cd410830::t_379760772bde67 45
+.roadmap/notes/2026-12-24-app-pin-handoff-564125575.md
+  s_e4c6f0cd410830::t_6e752ebd6639ae 1-46
+.roadmap/config.json
+  s_e4c6f0cd410830::t_d1f00833e8b4bc 4,3214-3221
+  s_e4c6f0cd410830::t_2a62da52a73d7d 3260-3261
+ROADMAP.md
+  s_e4c6f0cd410830::t_d1f00833e8b4bc 62
+.roadmap/plans/359-lorcana-the-bot-is-offered-no-payment-when-it-can-discard-more-than-eight-cards.md
+  s_e4c6f0cd410830::t_3aede79bd56f95 31-34
+.roadmap/notes/2026-12-24-app-pin-handoff-224855f6f.md
+  s_e4c6f0cd410830::t_3ded9e7d45c092 1-3
+.roadmap/plans/369-lorcana-a-player-can-choose-ink-they-never-saw-by-its-real-card-id.md
+  s_e4c6f0cd410830::t_d1f00833e8b4bc 1-30
+.roadmap/plans/352-lorcana-a-prompt-to-choose-facedown-ink-names-cards-the-chooser-never-saw.md
+  s_e4c6f0cd410830::t_379760772bde67 41
+.roadmap/notes/2026-12-24-adversarial-review-890e74980-triage.md
+  s_e4c6f0cd410830::t_8565466fb0705d 83
+CHANGELOG.internal.md
+  s_e4c6f0cd410830::t_d1f00833e8b4bc 29
+CHANGELOG.md
+  s_e4c6f0cd410830::t_4e29779fbcf510 17-26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "793ed268faf8589f11b5726195aa0c26612f2ce9",
+  "prompts": {},
+  "sessions": {
+    "s_e4c6f0cd410830": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "38c89785-ec19-4d28-bb06-241dd59a7b1c",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
