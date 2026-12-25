@@ -3,6 +3,7 @@ import type { LorcanaCard, LorcanaCardMeta, LorcanaG, LorcanaRuntimeCard } from 
 import type { LorcanaCardDerived } from "../../types/projected-board";
 import { cleanupDanglingTargetEffects } from "../effects/continuous-effects";
 import { recomputeLoreToWin } from "../effects/win-condition-effects";
+import { isFacedownUnderCardMeta } from "./facedown-under-meta";
 import { getFacedownCardsUnder, noteFacedownCardsDiscarded } from "./facedown-under-cards";
 import { mergeTemporaryEffects } from "../effects/temporary-effects";
 import { applyReplacementEffects } from "../effects/replacement-effects";
@@ -369,6 +370,14 @@ export function moveCardOutOfPlayWithStack(
     }
     if (replacedStackEvent?.replacementPublicFaceState) {
       metaPatch.publicFaceState = replacedStackEvent.replacementPublicFaceState;
+    }
+    // Nobody has seen a card that was facedown under another one (CR 8.4.2).
+    if (
+      moveZoneRef.zone === "inkwell" &&
+      movedCardId !== cardId &&
+      isFacedownUnderCardMeta(ctx.cards.getMeta(String(movedCardId)))
+    ) {
+      metaPatch.unseenInk = true;
     }
     ctx.cards.clearMeta(String(movedCardId));
     if (Object.keys(metaPatch).length > 0) {

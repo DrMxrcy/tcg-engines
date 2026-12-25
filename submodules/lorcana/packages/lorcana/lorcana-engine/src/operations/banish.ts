@@ -39,7 +39,7 @@ export function banishAsAbilityCost(
   const keywordsBeforeBanish = getKeywordsBeforeBanish(ctx, cardId, playerId);
   const triggerCandidates = snapshotTriggeredCandidatesForCard(ctx, cardId);
 
-  moveCardOutOfPlayWithStack(ctx, cardId, {
+  const movedCardIds = moveCardOutOfPlayWithStack(ctx, cardId, {
     zone: "discard",
     playerId,
   });
@@ -69,5 +69,6 @@ export function banishAsAbilityCost(
       triggerCandidates,
       eventSnapshot: snapshot,
     },
+    movedCardIds,
   );
 }

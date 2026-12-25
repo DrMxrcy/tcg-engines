@@ -142,7 +142,7 @@ export function resolveBanishEffect(
       targetDefAsLorcana?.cardType === "location"
         ? getCharacterIdsAtLocation(ctx, targetId)
         : undefined;
-    moveCardOutOfPlayWithStack(ctx, targetId, {
+    const movedCardIds = moveCardOutOfPlayWithStack(ctx, targetId, {
       zone: "discard",
       playerId: ownerId,
     });
@@ -178,6 +178,7 @@ export function resolveBanishEffect(
           charactersAtSourceLocationBeforeBanish: charsAtLocation,
         },
       },
+      movedCardIds,
     );
     recordBanishedCharacterThisTurn(ctx, targetId);
     movedAny = true;
