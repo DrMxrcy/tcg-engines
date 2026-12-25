@@ -4182,7 +4182,7 @@ export abstract class LorcanaEngineBase {
       : Array.isArray(effectRecord.choices)
         ? effectRecord.choices
         : [];
-    if (options.length === 0) {
+    if (requestedChoiceIndex >= options.length) {
       return undefined;
     }
 

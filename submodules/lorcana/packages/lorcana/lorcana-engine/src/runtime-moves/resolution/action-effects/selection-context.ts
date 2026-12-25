@@ -484,6 +484,13 @@ export function isSelectableChoice(
   return canModeDoNothing(Array.isArray(modes) ? modes[choice.index] : undefined);
 }
 
+/** Whether the first "choose one" in the effect has this mode; true for an effect without one. */
+export function hasMode(effect: unknown, choiceIndex: number): boolean {
+  const modal = findModalEffect(effect);
+  const modes = modal?.options ?? modal?.choices;
+  return !Array.isArray(modes) || choiceIndex < modes.length;
+}
+
 /** A mode against each opponent may be chosen although none of them can do it. */
 export function canModeDoNothing(mode: unknown): boolean {
   return (mode as { target?: unknown } | undefined)?.target === "EACH_OPPONENT";
@@ -2292,7 +2299,8 @@ function buildImmediateSelectionContext(
       options.length > 0 &&
       (typeof rawChoiceIndex !== "number" ||
         !Number.isInteger(rawChoiceIndex) ||
-        rawChoiceIndex < 0)
+        rawChoiceIndex < 0 ||
+        rawChoiceIndex >= options.length)
     ) {
       return buildChoiceSelectionContext({
         ...args,
@@ -2306,7 +2314,7 @@ function buildImmediateSelectionContext(
 
     const chosenEffect =
       typeof rawChoiceIndex === "number" && rawChoiceIndex >= 0
-        ? options[Math.min(rawChoiceIndex, Math.max(options.length - 1, 0))]
+        ? options[rawChoiceIndex]
         : undefined;
 
     return chosenEffect
