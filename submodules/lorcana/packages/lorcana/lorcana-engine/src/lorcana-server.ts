@@ -104,7 +104,7 @@ export type LorcanaEngineInit = {
    * server. Omitted: the normal server.
    */
   headless?: boolean;
-  /** See ServerEngineConfig.filterConnections. Omitted: every connection gets the full state. */
+  /** See ServerEngineConfig.filterConnections. Omitted: each connection gets only its own view. */
   filterConnections?: boolean;
   /**
    * Prebuilt static resources for exactly these `cardsMaps` and
