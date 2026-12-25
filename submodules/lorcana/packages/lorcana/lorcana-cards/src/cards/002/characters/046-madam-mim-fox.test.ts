@@ -52,7 +52,7 @@ describe("Madam Mim - Fox", () => {
       expect(testEngine.asPlayerOne().getCardZone(madamMimFox)).toBe("play");
     });
 
-    it("targeting self (invalid due to excludeSelf) when choosing return forces the banish branch", () => {
+    it("targeting self when choosing return is refused, and the player chooses again", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
         inkwell: madamMimFox.cost,
         hand: [madamMimFox],
@@ -63,9 +63,14 @@ describe("Madam Mim - Fox", () => {
 
       // Player attempts the exploit: picks option 1 but targets Mim herself (invalid)
       testEngine.asPlayerOne().resolvePendingByCard(madamMimFox);
-      testEngine.asPlayerOne().resolveNextPending({ choiceIndex: 1, targets: [madamMimFox] });
+      expect(
+        testEngine.asPlayerOne().resolveNextPending({ choiceIndex: 1, targets: [madamMimFox] }),
+      ).not.toBeSuccessfulCommand();
+      expect(testEngine.asPlayerOne().getCardZone(madamMimFox)).toBe("play");
 
-      // Option 1 is not legal (self is not a valid candidate), so option 0 (banish) is forced
+      expect(
+        testEngine.asPlayerOne().resolveNextPending({ choiceIndex: 0 }),
+      ).toBeSuccessfulCommand();
       expect(testEngine.asPlayerOne().getCardZone(madamMimFox)).toBe("discard");
       expect(testEngine.asPlayerOne().getCardZone(allyCharacter)).toBe("play");
     });

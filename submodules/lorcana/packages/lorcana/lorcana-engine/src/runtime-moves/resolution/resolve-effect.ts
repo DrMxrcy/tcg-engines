@@ -789,6 +789,88 @@ function normalizeResolveEffectParams(params: unknown): PendingActionResolutionI
   return normalized;
 }
 
+/** The player's answer. Whoever declines a "you may" chooses no card, so cards sent along are dropped. */
+function readPlayerAnswer(
+  pendingEffect: PendingActionEffect,
+  params: unknown,
+): PendingActionResolutionInput {
+  const answer = normalizeResolveEffectParams(params);
+  return pendingEffect.kind === "optional-selection" && answer.resolveOptional === false
+    ? { ...answer, targets: undefined, currentTargets: undefined, slottedTargets: undefined }
+    : answer;
+}
+
+const NO_TARGETS = {
+  valid: false,
+  error: "This answer accepts no targets",
+  errorCode: "INVALID_ACTION_TARGET",
+} as const;
+
+/**
+ * Cards or players sent along with an answer that asks for none: a mode, a card name or where
+ * looked-at cards go. Only the targets of the chosen mode may come early. Anything else would
+ * count as chosen, which also tells whether an id the player can't know is a card.
+ */
+function validateEarlyTargets(
+  ctx: ResolveEffectValidationContext,
+  pendingEffect: PendingActionEffect,
+  answer: PendingActionResolutionInput,
+): RuntimeValidationResult {
+  const { choiceIndex } = answer;
+  const { options, choices } = pendingEffect.effect as { options?: unknown[]; choices?: unknown[] };
+  const mode =
+    pendingEffect.kind === "choice-selection" && choiceIndex !== undefined
+      ? (options ?? choices)?.[choiceIndex]
+      : undefined;
+  if (!mode) {
+    return NO_TARGETS;
+  }
+  // The prompt this mode would open by itself knows best who may choose what.
+  const prompt = buildResolutionSelectionContext({
+    origin: "pending-effect",
+    requestId: pendingEffect.id,
+    sourceCardId: pendingEffect.sourceCardId,
+    chooserId: pendingEffect.chooserId,
+    cardPlayed: pendingEffect.cardPlayed,
+    effect: mode,
+    resolutionInput: pendingEffect.resolutionInput,
+    ctx,
+  });
+  const analysis = {
+    ...analyzeEffectTargets(mode, pendingEffect.controllerId, ctx, pendingEffect.sourceCardId, {
+      includeDeferredChosenSelections: true,
+      eventSnapshot: pendingEffect.resolutionInput.eventSnapshot,
+    }),
+    ...((prompt?.kind === "target-selection" || prompt?.kind === "discard-choice") && {
+      cardCandidates: [...prompt.cardCandidateIds],
+      playerCandidates: [...prompt.playerCandidateIds],
+      minSelections: prompt.minSelections,
+      maxSelections: prompt.maxSelections,
+    }),
+  };
+  if (analysis.maxSelections === 0) {
+    return NO_TARGETS;
+  }
+  const validation = validateAndNormalizeTargetSelection(answer.targets, analysis, {
+    currentPlayer: pendingEffect.chooserId,
+    ctx,
+    sourceCardId: pendingEffect.sourceCardId,
+  });
+  if (!validation.valid) {
+    return validation;
+  }
+  const playCardEffect = getTargetedPlayCardEffect(mode);
+  return playCardEffect
+    ? validatePlayCardEffectSelection(
+        ctx as unknown as Parameters<typeof validatePlayCardEffectSelection>[0],
+        pendingEffect.cardPlayed,
+        playCardEffect,
+        { ...pendingEffect.resolutionInput, chooserPlayerId: pendingEffect.chooserId },
+        normalizeResolveEffectTargets(answer.targets) as CardInstanceId[],
+      )
+    : { valid: true };
+}
+
 function getTargetSelectionValidationInput(
   normalizedParams: PendingActionResolutionInput,
   targetSelectionContext: TargetResolutionSelectionContext | undefined,
@@ -888,7 +970,7 @@ function validatePendingEffectParams(
     };
   }
 
-  const normalizedParams = normalizeResolveEffectParams(params);
+  const normalizedParams = readPlayerAnswer(pendingEffect, params);
   const normalizedTargets = normalizedParams.targets;
   const hasExplicitTargets = hasExplicitTargetSelectionInput(normalizedTargets);
   const explicitTargetCount = countExplicitTargetSelections(normalizedTargets);
@@ -1000,6 +1082,18 @@ function validatePendingEffectParams(
       error: "resolveEffect choiceIndex must identify an available choice",
       errorCode: "INVALID_RESOLVE_EFFECT_CHOICE_INDEX",
     };
+  }
+
+  if (
+    explicitTargetCount > 0 &&
+    (pendingEffect.kind === "choice-selection" ||
+      pendingEffect.kind === "scry-selection" ||
+      pendingEffect.kind === "name-card-selection")
+  ) {
+    const earlyTargets = validateEarlyTargets(ctx, pendingEffect, normalizedParams);
+    if (!earlyTargets.valid) {
+      return earlyTargets;
+    }
   }
 
   if (
@@ -1344,7 +1438,7 @@ export const resolveEffect: LorcanaMoveDefinition<"resolveEffect"> = {
 
     clearPendingActionChoice(ctx);
 
-    const normalizedParams = normalizeResolveEffectParams(ctx.args.params);
+    const normalizedParams = readPlayerAnswer(pendingEffect, ctx.args.params);
 
     // Decline of an optional that was merged into a target-selection prompt:
     // the player chose to skip rather than pick a target. The pending's
