@@ -35,7 +35,9 @@ async function decompressBytes(
   const chunks: Uint8Array<ArrayBuffer>[] = [];
   let length = 0;
   for (;;) {
-    const { done, value } = await reader.read();
+    const { done, value } = await reader.read().catch(() => {
+      throw new ReplayArchiveError("Replay file is damaged.");
+    });
     if (done) break;
     length += value.byteLength;
     if (length > maxBytes) {
@@ -402,15 +404,25 @@ function findEnd(view: DataView): number {
   throw new ReplayArchiveError("Not a valid replay ZIP file.");
 }
 
-async function unzipReplay(bytes: Uint8Array): Promise<Record<string, Uint8Array>> {
+const ARCHIVE_FILES = ["replay.json", "manifest.json"] as const;
+type ArchiveFiles = Partial<Record<(typeof ARCHIVE_FILES)[number], Uint8Array>>;
+
+/** Reads the two files of a replay archive. Other entries are never copied or unpacked. */
+async function unzipReplay(bytes: Uint8Array): Promise<ArchiveFiles> {
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
   const end = findEnd(view);
   const count = view.getUint16(end + 10, true);
   let cursor = view.getUint32(end + 16, true);
   const decoder = new TextDecoder();
-  const files: Record<string, Uint8Array> = {};
+  const files: ArchiveFiles = {};
+  const requireInside = (endOffset: number): void => {
+    if (endOffset > bytes.byteLength) {
+      throw new ReplayArchiveError("Replay ZIP points outside the file.");
+    }
+  };
   let totalUncompressedBytes = 0;
   for (let index = 0; index < count; index += 1) {
+    requireInside(cursor + 46);
     if (view.getUint32(cursor, true) !== 0x02014b50)
       throw new ReplayArchiveError("Invalid ZIP directory.");
     const method = view.getUint16(cursor + 10, true);
@@ -424,16 +436,26 @@ async function unzipReplay(bytes: Uint8Array): Promise<Record<string, Uint8Array
     const extraLength = view.getUint16(cursor + 30, true);
     const commentLength = view.getUint16(cursor + 32, true);
     const localOffset = view.getUint32(cursor + 42, true);
-    const name = decoder.decode(bytes.slice(cursor + 46, cursor + 46 + nameLength));
+    const nameStart = cursor + 46;
+    cursor = nameStart + nameLength + extraLength + commentLength;
+    requireInside(cursor);
+    const name = decoder.decode(bytes.subarray(nameStart, nameStart + nameLength));
+    const wanted = ARCHIVE_FILES.find((fileName) => fileName === name);
+    if (!wanted) continue;
+    requireInside(localOffset + 30);
     const localNameLength = view.getUint16(localOffset + 26, true);
     const localExtraLength = view.getUint16(localOffset + 28, true);
     const start = localOffset + 30 + localNameLength + localExtraLength;
+    requireInside(start + compressedSize);
+    // An uncompressed entry is copied as it is, so its two sizes must agree with the limit above.
+    if (method === 0 && compressedSize !== uncompressedSize) {
+      throw new ReplayArchiveError("Replay ZIP entry sizes do not match.");
+    }
     const compressed = bytes.slice(start, start + compressedSize);
-    if (method === 0) files[name] = compressed;
+    if (method === 0) files[wanted] = compressed;
     else if (method === 8 && typeof DecompressionStream !== "undefined") {
-      files[name] = await decompressBytes(compressed, "deflate-raw", uncompressedSize);
+      files[wanted] = await decompressBytes(compressed, "deflate-raw", uncompressedSize);
     } else throw new ReplayArchiveError("Replay ZIP uses unsupported compression.");
-    cursor += 46 + nameLength + extraLength + commentLength;
   }
   return files;
 }
