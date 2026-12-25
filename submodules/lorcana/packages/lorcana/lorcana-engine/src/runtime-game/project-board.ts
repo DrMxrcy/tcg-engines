@@ -496,7 +496,11 @@ export function collectChoiceCardIds(
 }
 
 /** Facedown ink this player never saw: a slot to them, until the game is over (CR 7.5.4). */
-function isUnseenInk(state: LorcanaMatchState, roleCtx: ViewRoleContext, cardId: string): boolean {
+export function isUnseenInk(
+  state: LorcanaMatchState,
+  roleCtx: ViewRoleContext,
+  cardId: string,
+): boolean {
   if (roleCtx.role !== "player" || state.ctx.status.gameEnded === true) return false;
   const { cardIndex, cardMeta } = state.ctx.zones.private;
   const zoneKey = Object.hasOwn(cardIndex, cardId) ? cardIndex[cardId]?.zoneKey : undefined;

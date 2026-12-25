@@ -1,6 +1,13 @@
 // Plan 352, CR 7.5.4: a player answers with the slot of facedown ink they never saw.
 import { describe, expect, it } from "bun:test";
-import type { AuthoritativeCommandStatus, ClientMessage, ServerMessage, Transport } from "#core";
+import {
+  PROTOCOL_VERSION,
+  createInMemoryTransportPair,
+  type AuthoritativeCommandStatus,
+  type ClientMessage,
+  type ServerMessage,
+  type Transport,
+} from "#core";
 import { chooseIsmctsMove } from "../automation/ismcts-policy";
 import { LorcanaClient } from "../lorcana-client";
 import {
@@ -122,6 +129,45 @@ describe("the answer that names unseen ink by its slot", () => {
         expect(refusal([right, slot])).toEqual(refusal([wrong, slot]));
         expect(refusal([slot, `|${right}|`])).toEqual(refusal([slot, `|${wrong}|`]));
       }
+    }
+  });
+
+  it("is the only one a player's message may give: an id is refused, right or wrong", () => {
+    for (const start of [() => setup(returnInk), setupPending]) {
+      const { engine, ink } = start();
+      const server = engine.asServer();
+      const [bagItem] = engine.getBoard("playerOne").bagEffects;
+      const [pending] = engine.getBoard("playerOne").pendingEffects;
+      const { client, server: serverSide } = createInMemoryTransportPair();
+      const received: ServerMessage[] = [];
+      client.onMessage((message) => received.push(message));
+      server.acceptConnection(PLAYER_ONE, serverSide);
+      const send = (target: string) => {
+        const params = { targets: [target] };
+        client.send({
+          type: "UPDATE_ACTION",
+          prevStateID: server.getStateID(),
+          command: {
+            commandID: `answer-${target}`,
+            move: bagItem ? "resolveBag" : "resolveEffect",
+            input: {
+              args: bagItem ? { bagId: bagItem.id, params } : { effectId: pending!.id, params },
+            },
+          },
+          protocolVersion: PROTOCOL_VERSION,
+          matchID: server.getState().ctx.matchID,
+        } as never);
+        return received.at(-1);
+      };
+      const before = server.getStateID();
+      const right = send(String(ink[2]));
+      const wrong = send(String(engine.getCardInstanceIdsInZone("deck", PLAYER_ONE)[0]));
+      expect(right).toMatchObject({ type: "ERROR", code: "INVALID_MOVE" });
+      expect(right).toEqual(wrong!);
+      expect(server.getStateID()).toBe(before);
+      send(slot);
+      expect(server.getStateID()).toBeGreaterThan(before);
+      expect(engine.getCardInstanceIdsInZone("hand", PLAYER_ONE)).toEqual([ink[2]!]);
     }
   });
 
