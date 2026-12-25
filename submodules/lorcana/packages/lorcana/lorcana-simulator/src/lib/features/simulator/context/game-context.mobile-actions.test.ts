@@ -679,6 +679,49 @@ describe("LorcanaSidebarPresenter mobile actions", () => {
     expect(resolved).toEqual([]);
   });
 
+  // Plan 345, CR 7.7.4
+  it("lets the choosing opponent act only on the last trigger of the player who resolves", () => {
+    const source = createCardSnapshot({ cardId: "trigger-1", ownerId: "player-2" });
+    const target = createCardSnapshot({ cardId: "target-1", ownerId: "player-1" });
+    const bagEffect = (id: string, controllerId: string, chooserId: string) => ({
+      id,
+      type: "triggered",
+      controllerId,
+      chooserId,
+      sourceId: source.cardId,
+      payload: {},
+      selectionContext: createTargetSelectionContext({
+        sourceCardId: source.cardId,
+        chooserId,
+        cardCandidateIds: [target.cardId],
+      }),
+    });
+    const actionable = (bagEffects: { id: string }[], bagResolverId: string) =>
+      new LorcanaSidebarPresenter(
+        createGameContextStub({
+          ownerSide: () => "playerOne",
+          getOwnerIdForSide: (side) => (side === "playerOne" ? "player-1" : "player-2"),
+          boardSnapshot: () =>
+            ({ pendingChoice: null, pendingEffects: [], bagEffects, bagResolverId }) as never,
+          cardSnapshotsById: () => ({ [source.cardId]: source, [target.cardId]: target }),
+          pendingResolutionMoves: () =>
+            bagEffects.map(({ id }) => ({
+              id: `resolveBag:${id}`,
+              moveId: "resolveBag",
+              params: { bagId: id },
+            })),
+        }),
+      ).pendingEffectsPopoverItems.map((item) => item.isLocalPlayer);
+
+    const forMe = bagEffect("bag-1", "player-2", "player-1");
+    const second = bagEffect("bag-2", "player-2", "player-2");
+    const mine = bagEffect("bag-3", "player-1", "player-1");
+    expect(actionable([forMe], "player-2")).toEqual([true]);
+    expect(actionable([forMe, second], "player-2")).toEqual([false, false]);
+    expect(actionable([forMe, mine], "player-1")).toEqual([false, true]);
+    expect(actionable([forMe, mine], "player-2")).toEqual([true, false]);
+  });
+
   it("exposes controller-ordered pending effects as local actions even when only opponent cards are selectable", () => {
     const resolved: string[] = [];
     const sourceCard = createCardSnapshot({

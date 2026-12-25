@@ -31,6 +31,7 @@ import { buildResolutionSelectionContext } from "../runtime-moves/resolution/act
 import { evaluateActionCondition } from "../runtime-moves/resolution/action-effects/action-condition-evaluator";
 import { getLegalOrOptionIndices } from "../runtime-moves/resolution/action-effects/composed-effect-resolver";
 import type { ActionResolutionInput } from "../runtime-moves/resolution/action-effects/types";
+import { getNextBagResolver } from "../triggered-abilities";
 import { getActivePlayFromUnderPermissions } from "../runtime-moves/effects/play-from-under-permissions";
 import type { ResolutionSelectionRuntimeContext } from "../runtime-moves/resolution/action-effects/selection-context";
 import {
@@ -1210,6 +1211,7 @@ export function projectLorcanaBoardView(
               ) as typeof selectionContext),
       };
     }),
+    bagResolverId: getNextBagResolver({ G: state.G, framework: selectionRuntimeContext.framework }),
     playerEffectSourceIds: mask(projectPlayerEffectSourceIds(state)),
     temporaryPlayerRestrictions:
       state.G.temporaryPlayerRestrictions?.restrictionsByPlayer ?? undefined,
