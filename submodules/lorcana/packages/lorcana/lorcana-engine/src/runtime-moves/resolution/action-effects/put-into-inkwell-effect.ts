@@ -2,6 +2,7 @@ import type { CardInstanceId, PlayerId } from "#core";
 import type { PutIntoInkwellEffect } from "@tcg/lorcana-types";
 import type { CardPlayedPayload } from "../../../types";
 import {
+  emitCardsInkedFromPlay,
   emitTriggeredLorcanaEvent,
   snapshotTriggeredCandidatesForCard,
 } from "../../../triggered-abilities";
@@ -129,10 +130,6 @@ function moveCardIntoInkwell(
         unseenInk: unseenInk(movedCardId),
       });
     }
-    if (movedCardIds.includes(cardId)) {
-      recordCardPutIntoInkwellThisTurn(ctx, cardId);
-    }
-
     // Reveal the moved card (face-down in inkwell) to all players for the rest
     // of the turn so both players understand what was put into the inkwell.
     // Only reveal the top card of a shift stack — cards previously under it
@@ -145,25 +142,7 @@ function moveCardIntoInkwell(
       });
     }
 
-    emitTriggeredLorcanaEvent(
-      ctx,
-      "cardInked",
-      {
-        playerId: ownerId,
-        cardId,
-        from: sourceZoneKey,
-        to: "inkwell",
-        exerted: state === "exerted",
-        private: isPrivateSource,
-      },
-      {
-        event: "ink",
-        playerId: ownerId,
-        subjectCardId: cardId,
-        fromZone: sourceZoneKey,
-        triggerCandidates,
-      },
-    );
+    emitCardsInkedFromPlay(ctx, movedCardIds, triggerCandidates);
     return;
   }
 

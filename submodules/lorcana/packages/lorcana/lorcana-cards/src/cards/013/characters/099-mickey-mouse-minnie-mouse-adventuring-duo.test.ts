@@ -292,6 +292,100 @@ describe("Mickey Mouse & Minnie Mouse - Adventuring Duo", () => {
     }
   });
 
+  // CR 7.5.2: each card is a separate instance.
+  it("counts every card of the stack that goes into the inkwell, banished or put there", () => {
+    const watcher = createMockCharacter({
+      id: "mickey-minnie-adventuring-duo-stack-watcher",
+      name: "Ink Watcher",
+      cost: 1,
+      abilities: [
+        {
+          id: "watch-stack",
+          type: "triggered",
+          trigger: { event: "ink", timing: "whenever", on: "CONTROLLER" },
+          effect: { type: "gain-lore", amount: 1, target: "CONTROLLER" },
+        },
+      ] as never,
+    });
+    const inkChosenCharacter = createMockAction({
+      id: "mickey-minnie-adventuring-duo-ink-action",
+      name: "Ink Chosen Character",
+      cost: 1,
+      abilities: [
+        {
+          type: "action",
+          effect: {
+            type: "put-into-inkwell",
+            source: "chosen-character",
+            target: {
+              selector: "chosen",
+              count: 1,
+              owner: "any",
+              zones: ["play"],
+              cardTypes: ["character"],
+            },
+            facedown: true,
+            exerted: true,
+          },
+        },
+      ] as never,
+    });
+    for (const action of [banishChosenCharacter, inkChosenCharacter]) {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+        hand: [mickeyMouseMinnieMouseAdventuringDuo, action],
+        play: [watcher, mickeyBase, minnieBase],
+        inkwell: action.cost,
+      });
+      const player = testEngine.asPlayerOne();
+      expect(
+        player.playCard(mickeyMouseMinnieMouseAdventuringDuo, {
+          cost: {
+            cost: "shift",
+            shiftTarget: testEngine.findCardInstanceId(mickeyBase, "play", PLAYER_ONE),
+            additionalShiftTargets: [testEngine.findCardInstanceId(minnieBase, "play", PLAYER_ONE)],
+          },
+        }),
+      ).toBeSuccessfulCommand();
+      expect(
+        player.playCard(action, { targets: [mickeyMouseMinnieMouseAdventuringDuo] }),
+      ).toBeSuccessfulCommand();
+      while (player.getBagCount() > 0) {
+        expect(player.resolveNextPending()).toBeSuccessfulCommand();
+      }
+      expect(testEngine.getLore(PLAYER_ONE)).toBe(3);
+      expect(
+        testEngine.asServer().getState().G.turnMetadata.cardsPutIntoInkwellThisTurn,
+      ).toHaveLength(3);
+    }
+  });
+
+  // CR 8.4.2, 7.5.4
+  it("does not name a card that was facedown under the banished Duo, not even to its owner", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      hand: [banishChosenCharacter],
+      play: [
+        {
+          card: mickeyMouseMinnieMouseAdventuringDuo,
+          cardsUnder: [{ card: mickeyBase, publicFaceState: "faceDown" }],
+        },
+      ],
+      inkwell: banishChosenCharacter.cost,
+    });
+    expect(
+      testEngine
+        .asPlayerOne()
+        .playCard(banishChosenCharacter, { targets: [mickeyMouseMinnieMouseAdventuringDuo] }),
+    ).toBeSuccessfulCommand();
+    const underId = testEngine.findCardInstanceId(mickeyBase, "inkwell", PLAYER_ONE);
+    const view = testEngine
+      .getServerEngine()
+      .getRuntime()
+      .getFilteredView({ role: "player", playerID: PLAYER_ONE });
+    for (const seen of [testEngine.getBoard("playerOne"), view]) {
+      expect(JSON.stringify(seen)).not.toContain(`"${underId}"`);
+    }
+  });
+
   it("puts the entire shifted stack into the inkwell when banished", () => {
     const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
       hand: [mickeyMouseMinnieMouseAdventuringDuo, banishChosenCharacter],

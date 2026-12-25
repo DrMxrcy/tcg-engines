@@ -391,6 +391,7 @@ function resolveChallengeDamage(
             ]
           : []),
       ],
+      snapshot.movedCardIds,
     );
 
     if (
@@ -463,6 +464,7 @@ function resolveChallengeDamage(
             ]
           : []),
       ],
+      snapshot.movedCardIds,
     );
 
     if (

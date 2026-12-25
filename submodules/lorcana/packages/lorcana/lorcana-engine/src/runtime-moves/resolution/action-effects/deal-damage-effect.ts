@@ -243,7 +243,7 @@ function applyDamage(
         : cardTriggerCandidates;
       const charsAtLocation =
         runtimeCard.cardType === "location" ? getCharacterIdsAtLocation(ctx, targetId) : undefined;
-      moveCardOutOfPlayWithStack(ctx, targetId, {
+      const movedCardIds = moveCardOutOfPlayWithStack(ctx, targetId, {
         zone: "discard",
         playerId: ownerId,
       });
@@ -272,6 +272,7 @@ function applyDamage(
             charactersAtSourceLocationBeforeBanish: charsAtLocation,
           },
         },
+        movedCardIds,
       );
       recordBanishedCharacterThisTurn(ctx, targetId);
     }

@@ -355,7 +355,7 @@ function applyMoveDamage(
           | CardInstanceId
           | undefined;
         const triggerCandidates = snapshotTriggeredCandidatesForCard(ctx, destinationId);
-        moveCardOutOfPlayWithStack(ctx, destinationId, {
+        const movedCardIds = moveCardOutOfPlayWithStack(ctx, destinationId, {
           zone: "discard",
           playerId: ownerId,
         });
@@ -376,6 +376,7 @@ function applyMoveDamage(
             triggerCandidates,
             eventSnapshot: { keywordsBeforeBanish, subjectAtLocationId },
           },
+          movedCardIds,
         );
         recordBanishedCharacterThisTurn(ctx, destinationId);
       }

@@ -102,7 +102,10 @@ export function sweepLethalDamageInPlay(
         : undefined;
     const sourceId = options.reasonCardId ?? targetId;
 
-    moveCardOutOfPlayWithStack(ctx, targetId, { zone: "discard", playerId: ownerId });
+    const movedCardIds = moveCardOutOfPlayWithStack(ctx, targetId, {
+      zone: "discard",
+      playerId: ownerId,
+    });
     emitTriggeredLorcanaEvent(
       ctx,
       "cardBanished",
@@ -136,6 +139,7 @@ export function sweepLethalDamageInPlay(
           charactersAtSourceLocationBeforeBanish: charsAtLocation,
         },
       },
+      movedCardIds,
     );
     recordBanishedCharacterThisTurn(ctx, targetId);
     flushTriggeredEventsToBag(ctx);

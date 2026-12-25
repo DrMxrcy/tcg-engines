@@ -2228,31 +2228,35 @@ export function openWindow(
 }
 
 /**
- * What happens in place of a replaced banish may trigger abilities too (CR 6.5.4). The
- * only such place in print that triggers read is the inkwell.
+ * Records, logs and triggers for the cards that just went from play into an inkwell: a card
+ * and everything under it (CR 8.10.7), each a separate instance (CR 7.5.2).
  */
-function emitReplacedBanish(
+export function emitCardsInkedFromPlay(
   ctx: TriggerRuntimeContext,
-  cardId: CardInstanceId,
+  movedCardIds: readonly CardInstanceId[],
   triggerCandidates: TriggeredEventInput["triggerCandidates"],
 ): void {
-  const zoneKey = ctx.framework.zones.getCardZone(cardId);
-  if (!zoneKey?.startsWith("inkwell:")) return;
-  const playerId = zoneKey.slice("inkwell:".length) as PlayerId;
-  recordCardPutIntoInkwellThisTurn(ctx, cardId);
-  emitTriggeredLorcanaEvent(
-    ctx,
-    "cardInked",
-    {
-      playerId,
-      cardId,
-      from: "play",
-      to: zoneKey,
-      exerted: ctx.cards.getMeta(cardId)?.state === "exerted",
-      private: false,
-    },
-    { event: "ink", playerId, subjectCardId: cardId, fromZone: "play", triggerCandidates },
-  );
+  for (const cardId of movedCardIds) {
+    const zoneKey = ctx.framework.zones.getCardZone(cardId);
+    if (!zoneKey?.startsWith("inkwell:")) continue;
+    const playerId = zoneKey.slice("inkwell:".length) as PlayerId;
+    const meta = ctx.cards.getMeta(cardId);
+    recordCardPutIntoInkwellThisTurn(ctx, cardId);
+    emitTriggeredLorcanaEvent(
+      ctx,
+      "cardInked",
+      {
+        playerId,
+        cardId,
+        from: "play",
+        to: zoneKey,
+        exerted: meta?.state === "exerted",
+        // A card that was facedown under another one was seen by nobody (CR 8.4.2).
+        ...(meta?.unseenInk ? { private: true, identityVisibleTo: [] } : { private: false }),
+      },
+      { event: "ink", playerId, subjectCardId: cardId, fromZone: "play", triggerCandidates },
+    );
+  }
 }
 
 export function emitTriggeredLorcanaEvent<
@@ -2262,11 +2266,19 @@ export function emitTriggeredLorcanaEvent<
   customType: TType,
   data: Parameters<typeof emitLorcanaDomainEvent<TType>>[2],
   triggeredEvent?: TriggeredEventInput | TriggeredEventInput[],
+  /** For a banish: the card with the cards under it, as they left play. */
+  movedCardIds?: readonly CardInstanceId[],
 ): void {
   if (customType === "cardBanished") {
     const { cardId } = data as { cardId: CardInstanceId };
     if (isBanishReplaced(ctx, cardId)) {
-      emitReplacedBanish(ctx, cardId, [triggeredEvent ?? []].flat()[0]?.triggerCandidates);
+      // What happens instead may trigger abilities too (CR 6.5.4). The only such place in
+      // print that triggers read is the inkwell.
+      emitCardsInkedFromPlay(
+        ctx,
+        movedCardIds ?? [cardId],
+        [triggeredEvent ?? []].flat()[0]?.triggerCandidates,
+      );
       return;
     }
   }

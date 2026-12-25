@@ -34,6 +34,7 @@ export type LethalChallengeBanishSnapshot = {
   strengthBeforeBanish: number | undefined;
   cardsUnderCountBeforeBanish: number;
   cardsUnderIdsBeforeBanish: CardInstanceId[];
+  movedCardIds: CardInstanceId[];
   triggerCandidates: ReturnType<typeof snapshotTriggeredCandidatesForCard>;
   charactersAtSourceLocationBeforeBanish: CardInstanceId[] | undefined;
   ownerId: PlayerId;
@@ -90,7 +91,7 @@ export function snapshotAndBanishLethalCombatant(
     ? "hand"
     : "discard";
 
-  moveCardOutOfPlayWithStack(ctx, cardId, {
+  const movedCardIds = moveCardOutOfPlayWithStack(ctx, cardId, {
     zone: destinationZone,
     playerId: ownerId,
   });
@@ -105,6 +106,7 @@ export function snapshotAndBanishLethalCombatant(
     strengthBeforeBanish,
     cardsUnderCountBeforeBanish,
     cardsUnderIdsBeforeBanish,
+    movedCardIds,
     triggerCandidates,
     charactersAtSourceLocationBeforeBanish,
     ownerId,
