@@ -8,6 +8,7 @@ import {
   parseReplayArchive,
   replayArchiveFilename,
   ReplayArchiveError,
+  type SavedBrowserReplay,
 } from "./replay-library";
 
 const playback: ReplayPlaybackV1 = {
@@ -205,6 +206,13 @@ describe("crafted ZIP files", () => {
     }
   });
 
+  it("does not unpack a second entry with the same name", async () => {
+    const entry = { name: "replay.json" };
+    await expect(parseReplayArchive(craftedZip(replayBytes, [entry, entry]))).rejects.toThrow(
+      "the same file twice",
+    );
+  });
+
   it.each([
     ["directory", craftedZip(replayBytes, [{ name: "replay.json" }], 0xfffffff0)],
     ["entry", craftedZip(replayBytes, [{ name: "replay.json", localOffset: 0xfffffff0 }])],
@@ -272,7 +280,7 @@ describe("old saves after a storage error", () => {
   const setup = async () => {
     vi.resetModules();
     const library = await import("./replay-library");
-    const saved = new Map<string, { gameSlug: string; savedAt: number; playback: unknown }>();
+    const saved = new Map<string, SavedBrowserReplay>();
     const opened: string[] = [];
     const broken = new Set<string>();
     vi.stubGlobal("indexedDB", {
@@ -284,17 +292,23 @@ describe("old saves after a storage error", () => {
         opened.push(name);
         if (broken.has(name)) return answer(null, new Error("storage unavailable"));
         const gameType = name.replace("-replays", "");
-        const data = new TextEncoder().encode(
-          JSON.stringify({ ...playback, replay: { ...playback.replay, gameType } }),
-        ).buffer;
+        const saves = (
+          broken.has("quota") && gameType === "lorcana" ? ["game-1", "big"] : ["game-1"]
+        )
+          .map((gameId) => ({ ...playback, replay: { ...playback.replay, gameType, gameId } }))
+          .map((save) => ({ data: new TextEncoder().encode(JSON.stringify(save)).buffer }));
         return answer({
           close: () => {},
           objectStoreNames: { contains: () => true },
           transaction: () => {
-            const transaction = { oncomplete: null as null | (() => void), objectStore: () => store };
+            const transaction = {
+              oncomplete: null as null | (() => void),
+              objectStore: () => store,
+            };
             const store = {
-              getAll: () => answer(name === "tcg-replays" ? [...saved.values()] : [{ data }]),
-              put: (value: { gameSlug: string; savedAt: number; playback: unknown }) => {
+              getAll: () => answer(name === "tcg-replays" ? [...saved.values()] : saves),
+              put: (value: SavedBrowserReplay) => {
+                if (value.gameId === "big") throw new Error("storage is full");
                 saved.set(value.gameSlug, value);
                 queueMicrotask(() => transaction.oncomplete?.());
               },
@@ -305,7 +319,7 @@ describe("old saves after a storage error", () => {
       },
     });
     const list = async () => (await library.listDeviceReplays()).map((replay) => replay.gameSlug);
-    return { list, opened, broken };
+    return { list, opened, broken, saved };
   };
 
   it("one old database that fails does not hide the others, and is tried again", async () => {
@@ -330,6 +344,18 @@ describe("old saves after a storage error", () => {
       expect(await list()).toEqual([]);
       broken.clear();
       expect(await list()).toHaveLength(3);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it("does not bring back a deleted replay when another one can't be copied", async () => {
+    const { list, broken, saved } = await setup();
+    broken.add("quota");
+    try {
+      expect((await list()).sort()).toEqual(["cyberpunk", "gundam", "lorcana"]);
+      saved.delete("lorcana");
+      expect((await list()).sort()).toEqual(["cyberpunk", "gundam"]);
     } finally {
       vi.unstubAllGlobals();
     }
