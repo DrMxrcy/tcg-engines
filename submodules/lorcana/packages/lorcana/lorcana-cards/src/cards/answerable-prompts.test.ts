@@ -4,6 +4,7 @@ import {
   LorcanaMultiplayerTestEngine,
   PLAYER_ONE,
   PLAYER_TWO,
+  createMockAction,
   createMockCharacter,
 } from "@tcg/lorcana-engine/testing";
 import { princeJohnsMirror } from "./005/items/098-prince-johns-mirror";
@@ -11,6 +12,7 @@ import { transportPod } from "./006/items/100-transport-pod";
 import { mysticalTreeMamaOdiesHome } from "./006/locations/069-mystical-tree-mama-odies-home";
 import { tukTukLivelyPartner } from "./009/characters/129-tuk-tuk-lively-partner";
 import { goliathClanLeader } from "./010/characters/173-goliath-clan-leader";
+import { johnSmithUndauntedProtector } from "./011/characters/193-john-smith-undaunted-protector";
 import { almaMadrigalHeartOfTheFamily } from "./012/characters/045-alma-madrigal-heart-of-the-family";
 
 const mock = (id: string) => createMockCharacter({ id, name: id, cost: 6, willpower: 5 });
@@ -95,6 +97,68 @@ describe("the bot answers", () => {
     expect(discards.length).toBeGreaterThan(30);
     expect(discards.every((cards) => new Set(cards).size === 11)).toBe(true);
     expect(new Set(discards.map((cards) => cards.join())).size).toBe(discards.length);
+  });
+
+  it("a discard of many cards by keeping the most expensive ones", () => {
+    const hand = Array.from({ length: 20 }, (_, index) =>
+      createMockCharacter({ id: `cost-${index}`, name: `cost-${index}`, cost: index + 1 }),
+    );
+    for (const cards of [hand, hand.toReversed()]) {
+      const { game, endTurn } = start({ play: [goliathClanLeader], hand: cards }, {});
+      endTurn(PLAYER_ONE);
+      const server = game.asServer();
+      let offers = server.enumerateAutomatedActionsForCurrentActor().candidates;
+      if (offers[0]?.family === "resolveBag") {
+        server.executeAutomatedActionCandidateForCurrentActor(offers[0]);
+        offers = server.enumerateAutomatedActionsForCurrentActor().candidates;
+      }
+      const inHand = game.getCardInstanceIdsInZone("hand", PLAYER_ONE);
+      const kept = offers.map((offer) => {
+        const discarded = ("targets" in offer ? (offer.targets ?? []) : []) as readonly string[];
+        return inHand
+          .filter((id) => !discarded.includes(id))
+          .map((id) => server.getCardDefinitionByInstanceId(id as never)?.cost ?? 0)
+          .toSorted((left, right) => left - right);
+      });
+      expect(kept).toContainEqual([19, 20]);
+      expect(Math.min(...kept.flat())).toBeGreaterThan(7);
+    }
+  });
+
+  it("a choice of many characters around the one that must be chosen", () => {
+    const banishNine = createMockAction({
+      id: "banish-nine",
+      name: "banish-nine",
+      cost: 0,
+      abilities: [
+        {
+          type: "action",
+          effect: {
+            type: "banish",
+            target: {
+              selector: "chosen",
+              count: 9,
+              owner: "opponent",
+              zones: ["play"],
+              cardTypes: ["character"],
+            },
+          },
+        },
+      ] as never,
+    });
+    const { game } = start(
+      { hand: [banishNine] },
+      { play: [...many("theirs", 14), johnSmithUndauntedProtector] },
+    );
+    const john = game.findCardInstanceId(johnSmithUndauntedProtector, "play", PLAYER_TWO);
+    const { candidates, diagnostics } = game.asServer().enumerateAutomatedActionsForCurrentActor();
+    const lists = candidates.flatMap((offer) =>
+      offer.family === "playCard" && offer.targets ? [offer.targets as readonly string[]] : [],
+    );
+    // No try is spent on a list without that character.
+    expect(diagnostics.filter(({ kind }) => kind === "validation-reject")).toHaveLength(0);
+    expect(lists.length).toBeGreaterThan(30);
+    expect(lists.every((targets) => targets.includes(john))).toBe(true);
   });
 
   it("a discard of more cards than it looks at", () => {

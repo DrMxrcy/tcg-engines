@@ -1380,14 +1380,24 @@ function buildTargetVariants(args: {
     selectionContext?.kind === "target-selection" ||
     selectionContext?.kind === "discard-choice"
   ) {
-    const rawPool = getPromptTargets(selectionContext);
+    const offered = getPromptTargets(selectionContext);
+    const costOf = (id: AutomatedActionTargetId) =>
+      adapter.getDefinitionByInstanceId(id as CardInstanceId)?.cost ?? 0;
+    // Only some ways to discard many cards are listed: those that keep the most expensive ones.
+    const isBigDiscard =
+      selectionContext.kind === "discard-choice" &&
+      offered.length > searchCaps.targetPool &&
+      selectionContext.minSelections >= searchCaps.targetPool;
+    const rawPool = isBigDiscard
+      ? offered.toSorted((left, right) => costOf(left) - costOf(right))
+      : offered;
     const poolCap = getTargetPoolCap(searchCaps, selectionContext.minSelections);
     const priorityContext = buildTargetPriorityContext({
       adapter,
       analysisPlayerId,
     });
     const pool =
-      rawPool.length > poolCap
+      !isBigDiscard && rawPool.length > searchCaps.targetPool
         ? prioritizeTargetIds({
             effect,
             family,
@@ -1496,7 +1506,7 @@ function buildTargetVariants(args: {
     analysisPlayerId,
   });
   const pool =
-    rawPool.length > poolCap
+    rawPool.length > searchCaps.targetPool
       ? prioritizeTargetIds({
           effect,
           family,
