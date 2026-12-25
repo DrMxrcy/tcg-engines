@@ -224,23 +224,29 @@ export const lorcanaRuntimeConfig: MatchRuntimeConfig = {
     return { ...view, G: filterLorcanaGForViewer(state, roleCtx, offeredCardIds) };
   },
 
-  // A player names ink they never saw by its slot (CR 7.5.4). Only their own message is checked:
-  // bots and the server itself name every card by its id.
+  // A player names no card they can't see by its id: ink they never saw has a slot (CR 7.5.4), and
+  // the hand of another player none. Only their own message is checked: bots and the server
+  // itself name every card by its id.
   readClientInput: (state, playerId, input) => {
     const roleCtx = { role: "player", playerID: playerId } as const;
     const named = [...collectChoiceCardIds(input)];
     const isHidden = createHiddenIdCheck(state, roleCtx, getOfferedCardIds(state, roleCtx));
     if (!named.some(isHidden)) return { input, namesHiddenCard: false };
-    // Not refused here: a refusal of an id the move does not read would tell which card is ink.
-    const hideInk = (value: unknown): unknown => {
+    // A card on a deck may be named: a look at it can be answered while the card is played.
+    const isInUnseenHand = (id: string) =>
+      state.ctx.zones.private.cardIndex[id]?.zoneKey?.startsWith("hand:") === true && isHidden(id);
+    // Not refused here: a refusal of an id the move does not read would tell where the card is.
+    const hide = (value: unknown): unknown => {
       if (typeof value === "string") {
-        return isUnseenInk(state, roleCtx, value) ? `unknown:${value}` : value;
+        return isInUnseenHand(value) || isUnseenInk(state, roleCtx, value)
+          ? `unknown:${value}`
+          : value;
       }
-      if (Array.isArray(value)) return value.map(hideInk);
+      if (Array.isArray(value)) return value.map(hide);
       if (!value || typeof value !== "object") return value;
-      return Object.fromEntries(Object.entries(value).map(([key, child]) => [key, hideInk(child)]));
+      return Object.fromEntries(Object.entries(value).map(([key, child]) => [key, hide(child)]));
     };
-    return { input: hideInk(input) as typeof input, namesHiddenCard: true };
+    return { input: hide(input) as typeof input, namesHiddenCard: true };
   },
 
   connectionState: (state, roleCtx, staticResources) =>

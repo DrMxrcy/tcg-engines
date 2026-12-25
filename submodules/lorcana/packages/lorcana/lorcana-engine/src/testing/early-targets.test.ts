@@ -332,6 +332,58 @@ describe("cards sent along with an answer that asks for none", () => {
     }
   });
 
+  for (const seats of [2, 3]) {
+    it(`get the same refusal in every hidden zone of ${seats} players`, () => {
+      const action = createMockAction({
+        id: "early-guess",
+        name: "Guess",
+        cost: 1,
+        abilities: [
+          {
+            type: "action",
+            effect: {
+              type: "discard",
+              amount: 1,
+              chosen: true,
+              from: "hand",
+              target: "EACH_OPPONENT",
+            },
+          },
+        ] as never,
+      });
+      const hidden = { hand: [filler, filler], inkwell: 1, deck: 2 };
+      const game = LorcanaMultiplayerTestEngine.createWithFixture(
+        { hand: [action], inkwell: 1, deck: 2 },
+        hidden,
+        seats === 3 ? { additionalPlayers: { player_three: hidden } } : {},
+      );
+      const server = game.asServer();
+      const cardId = game.getCardInstanceIdsInZone("hand", PLAYER_ONE)[0]!;
+      const others = seats === 3 ? [PLAYER_TWO, "player_three"] : [PLAYER_TWO];
+      const guesses = [
+        ...others.flatMap((player) =>
+          (["hand", "deck", "inkwell"] as const).map(
+            (zone) => game.getCardInstanceIdsInZone(zone, player)[0]!,
+          ),
+        ),
+        game.getCardInstanceIdsInZone("deck", PLAYER_ONE)[0]!,
+      ];
+      const replies = guesses.map((guess) => {
+        const input = { cardId, cost: "standard", targets: [guess] };
+        const reply = server.dispatch("playCard", PLAYER_ONE as never, input as never, {
+          sentByPlayer: true,
+        });
+        return { ...reply };
+      });
+      for (const reply of replies) {
+        expect(reply).toMatchObject({ success: false });
+        expect(reply).toEqual(replies[0]!);
+      }
+      expect(game.asPlayerOne().playCard(action)).toBeSuccessfulCommand();
+      expect(server.getState().G.pendingEffects[0]?.chooserId).toBe(PLAYER_TWO as never);
+    });
+  }
+
   it("are not chosen when the player declines", () => {
     const { game, inPlay } = start({ type: "optional", chooser: "CONTROLLER", effect: banish });
     const declined = { resolveOptional: false, targets: [inPlay] };
