@@ -170,6 +170,33 @@ describe("the bot's choice of what to pay with", () => {
     expect(activations(engine)).toHaveLength(3);
   });
 
+  it("finds the two cards with the same name in a hand of any size", () => {
+    const card = payer({ exert: true, revealCards: 2, revealSameName: true });
+    const twin = createMockItem({ id: "bot-twin", name: "Zz Twin", cost: 9 });
+    const others = [1, 2, 3, 4, 5, 6, 7, 8].map((n) =>
+      createMockItem({ id: `bot-other-${n}`, name: `Other ${n}`, cost: 9 }),
+    );
+    for (const size of [0, 5, 8]) {
+      const engine = LorcanaMultiplayerTestEngine.createWithFixture({
+        play: [{ card, isDrying: false }],
+        hand: [...others.slice(0, size), twin, twin],
+        deck: 3,
+      });
+      const twins = engine.getCardInstanceIdsInZone("hand", PLAYER_ONE).slice(size);
+      const costs = { revealCards: twins };
+      expect(
+        activations(engine).map((candidate) => (candidate as { costs?: object }).costs),
+      ).toEqual([costs]);
+      expect(engine.asPlayerOne().activateAbility(card, { costs })).toBeSuccessfulCommand();
+    }
+    const without = LorcanaMultiplayerTestEngine.createWithFixture({
+      play: [{ card, isDrying: false }],
+      hand: others.slice(0, 3),
+      deck: 3,
+    });
+    expect(activations(without)).toEqual([]);
+  });
+
   it("offers a Duo Shift onto one character of each name", () => {
     const mickey = createMockCharacter({ id: "bot-mickey", name: "Mickey", cost: 1 });
     const minnie = createMockCharacter({ id: "bot-minnie", name: "Minnie", cost: 1 });

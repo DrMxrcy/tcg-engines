@@ -40,7 +40,8 @@ import {
   scryDestinationAcceptsDefinition,
 } from "../runtime-moves/resolution/action-effects/scry-effect";
 import { getAppliedCostReductions } from "../rules/derived-state";
-import { cardHasName, getMoveCost } from "../card-utils";
+import { cardHasName, getCardNameVariants, getMoveCost } from "../card-utils";
+import { getRevealCardCostCandidateGroups } from "../runtime-moves/moves/abilities/reveal-card-cost-candidates";
 import { analyzeEffectTargets } from "../targeting";
 import { isChosenPlayerTarget } from "../targeting/runtime/target-resolver";
 import { classifyEffectPolarity, classifyTargetedStepPolarity } from "./effect-polarity";
@@ -2872,6 +2873,33 @@ function buildAbilityCostSelectionGroups(args: {
     matchesDiscardCostRequirements(adapter.getDefinitionByInstanceId(candidateId), ability),
   );
 
+  // Only cards that share a name can pay together for "reveal 2 cards with the same name".
+  const pushSameNameRevealGroup = (): boolean => {
+    const combinations = new Map<string, CardInstanceId[]>();
+    for (const sameName of getRevealCardCostCandidateGroups(
+      actorHand,
+      requiredRevealCards,
+      true,
+      (id) => {
+        const definition = adapter.getDefinitionByInstanceId(id);
+        return definition ? getCardNameVariants(definition) : [];
+      },
+    )) {
+      for (const ids of enumerateBoundedCombinations(
+        sameName,
+        requiredRevealCards,
+        requiredRevealCards,
+        searchCaps.targetCombinationsPerFamily,
+      ).combinations) {
+        combinations.set(ids.join(" "), ids);
+      }
+    }
+    const payments = [...combinations.values()].slice(0, searchCaps.targetCombinationsPerFamily);
+    selectionGroupTotals.push(combinations.size);
+    selectionGroups.push(payments.map((revealCards) => ({ revealCards })));
+    return payments.length > 0;
+  };
+
   const selectionGroups: AutomatedActionCostSelections[][] = [];
   // Real size of each group before its cap, for the overflow diagnostic.
   const selectionGroupTotals: number[] = [];
@@ -2932,9 +2960,11 @@ function buildAbilityCostSelectionGroups(args: {
     !pushSelectionGroup("activateAbility", requiredExertItems, exertItemPool, (ids) => ({
       exertItems: ids,
     })) ||
-    !pushSelectionGroup("activateAbility", requiredRevealCards, actorHand, (ids) => ({
-      revealCards: ids,
-    })) ||
+    !(ability.cost?.revealSameName === true && requiredRevealCards > 0
+      ? pushSameNameRevealGroup()
+      : pushSelectionGroup("activateAbility", requiredRevealCards, actorHand, (ids) => ({
+          revealCards: ids,
+        }))) ||
     !pushSelectionGroup("activateAbility", requiredBanishItems, banishItemPool, (ids) => ({
       banishItems: ids,
     })) ||
