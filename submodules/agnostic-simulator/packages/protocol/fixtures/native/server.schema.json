@@ -203,14 +203,17 @@
                       "destinationFace": {
                         "$ref": "#/$defs/__schema82"
                       },
-                      "quantity": {
+                      "reveal": {
                         "$ref": "#/$defs/__schema83"
                       },
+                      "quantity": {
+                        "$ref": "#/$defs/__schema86"
+                      },
                       "sourcePresentation": {
-                        "$ref": "#/$defs/__schema84"
+                        "$ref": "#/$defs/__schema87"
                       },
                       "destinationPresentation": {
-                        "$ref": "#/$defs/__schema85"
+                        "$ref": "#/$defs/__schema88"
                       }
                     },
                     "required": ["id", "type", "entity", "sourceFace", "destinationFace"],
@@ -243,6 +246,9 @@
                         "type": "string",
                         "enum": ["pulse", "spotlight"]
                       },
+                      "reveal": {
+                        "$ref": "#/$defs/__schema84"
+                      },
                       "tone": {
                         "type": "string",
                         "enum": ["positive", "negative", "neutral"]
@@ -250,6 +256,20 @@
                       "label": {
                         "type": "string",
                         "minLength": 1
+                      },
+                      "sourceCardId": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "sourceTitle": {
+                        "type": "string"
+                      },
+                      "sourceImageUrl": {
+                        "type": "string"
+                      },
+                      "actorSide": {
+                        "type": "string",
+                        "enum": ["player", "opponent"]
                       }
                     },
                     "required": ["id", "type", "at"],
@@ -271,7 +291,7 @@
                         "$ref": "#/$defs/__schema74"
                       },
                       "type": {
-                        "$ref": "#/$defs/__schema86"
+                        "$ref": "#/$defs/__schema89"
                       },
                       "entity": {
                         "$ref": "#/$defs/__schema76"
@@ -280,7 +300,7 @@
                         "$ref": "#/$defs/__schema78"
                       },
                       "change": {
-                        "$ref": "#/$defs/__schema87"
+                        "$ref": "#/$defs/__schema90"
                       },
                       "sourceFace": {
                         "$ref": "#/$defs/__schema82"
@@ -289,10 +309,10 @@
                         "$ref": "#/$defs/__schema82"
                       },
                       "fromRotationDeg": {
-                        "$ref": "#/$defs/__schema88"
+                        "$ref": "#/$defs/__schema91"
                       },
                       "toRotationDeg": {
-                        "$ref": "#/$defs/__schema89"
+                        "$ref": "#/$defs/__schema92"
                       }
                     },
                     "required": [
@@ -322,40 +342,40 @@
                         "$ref": "#/$defs/__schema74"
                       },
                       "type": {
-                        "type": "string",
-                        "const": "effect"
+                        "$ref": "#/$defs/__schema93"
+                      },
+                      "cinematic": {
+                        "$ref": "#/$defs/__schema94"
+                      },
+                      "scene": {
+                        "$ref": "#/$defs/__schema95"
                       },
                       "source": {
-                        "$ref": "#/$defs/__schema78"
+                        "$ref": "#/$defs/__schema104"
                       },
                       "targets": {
-                        "default": [],
-                        "type": "array",
-                        "items": {
-                          "$ref": "#/$defs/__schema78"
-                        }
+                        "$ref": "#/$defs/__schema105"
                       },
                       "label": {
-                        "type": "string",
-                        "minLength": 1
+                        "$ref": "#/$defs/__schema106"
                       },
                       "presentation": {
-                        "type": "string",
-                        "enum": ["source-card"]
+                        "$ref": "#/$defs/__schema107"
+                      },
+                      "showText": {
+                        "$ref": "#/$defs/__schema108"
                       },
                       "valueLabel": {
-                        "type": "string",
-                        "minLength": 1
+                        "$ref": "#/$defs/__schema109"
                       },
                       "tone": {
-                        "type": "string",
-                        "enum": ["positive", "negative", "neutral"]
+                        "$ref": "#/$defs/__schema110"
                       },
                       "sourceFace": {
-                        "$ref": "#/$defs/__schema82"
+                        "$ref": "#/$defs/__schema111"
                       },
                       "sourceExitTo": {
-                        "$ref": "#/$defs/__schema78"
+                        "$ref": "#/$defs/__schema112"
                       }
                     },
                     "required": ["id", "type"],
@@ -412,6 +432,13 @@
                       },
                       "showText": {
                         "type": "boolean"
+                      },
+                      "defeatedCardIds": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        }
                       }
                     },
                     "required": ["id", "type", "source", "target"],
@@ -571,10 +598,10 @@
                         "type": "array",
                         "prefixItems": [
                           {
-                            "$ref": "#/$defs/__schema90"
+                            "$ref": "#/$defs/__schema113"
                           },
                           {
-                            "$ref": "#/$defs/__schema90"
+                            "$ref": "#/$defs/__schema113"
                           }
                         ]
                       },
@@ -602,16 +629,16 @@
                         "$ref": "#/$defs/__schema74"
                       },
                       "type": {
-                        "$ref": "#/$defs/__schema91"
+                        "$ref": "#/$defs/__schema114"
                       },
                       "outcome": {
-                        "$ref": "#/$defs/__schema92"
+                        "$ref": "#/$defs/__schema115"
                       },
                       "winner": {
-                        "$ref": "#/$defs/__schema93"
+                        "$ref": "#/$defs/__schema116"
                       },
                       "reasonLabel": {
-                        "$ref": "#/$defs/__schema94"
+                        "$ref": "#/$defs/__schema117"
                       }
                     },
                     "required": ["id", "type", "outcome"],
@@ -1993,37 +2020,665 @@
       "enum": ["public", "hidden"]
     },
     "__schema83": {
+      "$ref": "#/$defs/__schema84"
+    },
+    "__schema84": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "card"
+            },
+            "cardId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "audience": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "const": "all"
+                    }
+                  },
+                  "required": ["kind"],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "const": "player"
+                    },
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": ["kind", "id"],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "const": "players"
+                    },
+                    "ids": {
+                      "minItems": 1,
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/$defs/__schema85"
+                      }
+                    }
+                  },
+                  "required": ["kind", "ids"],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "title": {
+              "type": "string"
+            },
+            "imageUrl": {
+              "type": "string"
+            }
+          },
+          "required": ["kind", "cardId", "audience"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "hidden"
+            }
+          },
+          "required": ["kind"],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema85": {
+      "type": "string",
+      "minLength": 1
+    },
+    "__schema86": {
       "type": "integer",
       "exclusiveMinimum": 0,
       "maximum": 9007199254740991
     },
-    "__schema84": {
+    "__schema87": {
       "type": "string",
-      "enum": ["move", "copy"]
+      "enum": ["move", "copy", "hold"]
     },
-    "__schema85": {
+    "__schema88": {
       "type": "string",
       "enum": ["replace", "overlay", "underlay"]
     },
-    "__schema86": {
+    "__schema89": {
       "type": "string",
       "const": "entityStateChange"
     },
-    "__schema87": {
+    "__schema90": {
       "type": "string",
       "enum": ["orientation", "face", "appearance"]
     },
-    "__schema88": {
+    "__schema91": {
       "type": "integer",
       "minimum": -9007199254740991,
       "maximum": 9007199254740991
     },
-    "__schema89": {
+    "__schema92": {
       "type": "integer",
       "minimum": -9007199254740991,
       "maximum": 9007199254740991
     },
-    "__schema90": {
+    "__schema93": {
+      "type": "string",
+      "const": "effect"
+    },
+    "__schema94": {
+      "type": "string",
+      "enum": [
+        "projectile",
+        "volley",
+        "beam",
+        "chain",
+        "burst",
+        "wave",
+        "sweep",
+        "shield",
+        "tether",
+        "drain",
+        "heal",
+        "aura",
+        "dissolve",
+        "summon"
+      ]
+    },
+    "__schema95": {
+      "type": "object",
+      "properties": {
+        "board": {
+          "$ref": "#/$defs/__schema78"
+        },
+        "tracks": {
+          "$ref": "#/$defs/__schema96"
+        }
+      },
+      "required": ["board", "tracks"],
+      "additionalProperties": false
+    },
+    "__schema96": {
+      "minItems": 1,
+      "maxItems": 64,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema97"
+      }
+    },
+    "__schema97": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/__schema98"
+            },
+            "begin": {
+              "$ref": "#/$defs/__schema99"
+            },
+            "end": {
+              "$ref": "#/$defs/__schema100"
+            },
+            "ease": {
+              "$ref": "#/$defs/__schema101"
+            },
+            "kind": {
+              "type": "string",
+              "const": "backdrop"
+            },
+            "color": {
+              "$ref": "#/$defs/__schema102"
+            },
+            "accent": {
+              "$ref": "#/$defs/__schema102"
+            },
+            "pattern": {
+              "type": "string",
+              "enum": ["sky", "grid", "mist", "embers"]
+            },
+            "asset": {
+              "type": "string",
+              "minLength": 1
+            },
+            "opacity": {
+              "default": 0.65,
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.9
+            }
+          },
+          "required": ["id", "begin", "end", "kind", "color", "accent", "pattern"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/__schema98"
+            },
+            "begin": {
+              "$ref": "#/$defs/__schema99"
+            },
+            "end": {
+              "$ref": "#/$defs/__schema100"
+            },
+            "ease": {
+              "$ref": "#/$defs/__schema101"
+            },
+            "kind": {
+              "type": "string",
+              "const": "actor"
+            },
+            "asset": {
+              "type": "string",
+              "minLength": 1
+            },
+            "color": {
+              "$ref": "#/$defs/__schema102"
+            },
+            "from": {
+              "$ref": "#/$defs/__schema103"
+            },
+            "to": {
+              "$ref": "#/$defs/__schema103"
+            },
+            "size": {
+              "type": "number",
+              "minimum": 0.02,
+              "maximum": 0.8
+            },
+            "rotation": {
+              "default": 0,
+              "type": "number",
+              "minimum": -1080,
+              "maximum": 1080
+            },
+            "motion": {
+              "type": "string",
+              "enum": ["glide", "rear", "orbit", "bounce"]
+            }
+          },
+          "required": ["id", "begin", "end", "kind", "asset", "from", "to", "size", "motion"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/__schema98"
+            },
+            "begin": {
+              "$ref": "#/$defs/__schema99"
+            },
+            "end": {
+              "$ref": "#/$defs/__schema100"
+            },
+            "ease": {
+              "$ref": "#/$defs/__schema101"
+            },
+            "kind": {
+              "type": "string",
+              "const": "travel"
+            },
+            "from": {
+              "$ref": "#/$defs/__schema103"
+            },
+            "to": {
+              "$ref": "#/$defs/__schema103"
+            },
+            "path": {
+              "type": "string",
+              "enum": ["straight", "arc", "orbit", "zigzag"]
+            },
+            "color": {
+              "$ref": "#/$defs/__schema102"
+            },
+            "count": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 48
+            },
+            "stagger": {
+              "default": 0.15,
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.8
+            },
+            "trail": {
+              "default": true,
+              "type": "boolean"
+            },
+            "shape": {
+              "default": "orb",
+              "type": "string",
+              "enum": ["orb", "arrow", "ring", "disc"]
+            }
+          },
+          "required": ["id", "begin", "end", "kind", "from", "to", "path", "color", "count"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/__schema98"
+            },
+            "begin": {
+              "$ref": "#/$defs/__schema99"
+            },
+            "end": {
+              "$ref": "#/$defs/__schema100"
+            },
+            "ease": {
+              "$ref": "#/$defs/__schema101"
+            },
+            "kind": {
+              "type": "string",
+              "const": "particles"
+            },
+            "at": {
+              "$ref": "#/$defs/__schema103"
+            },
+            "color": {
+              "$ref": "#/$defs/__schema102"
+            },
+            "count": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 96
+            },
+            "spread": {
+              "type": "number",
+              "minimum": 0.01,
+              "maximum": 1
+            },
+            "motion": {
+              "type": "string",
+              "enum": ["converge", "burst", "rise", "dust", "snow"]
+            },
+            "seed": {
+              "default": 1,
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 65535
+            }
+          },
+          "required": ["id", "begin", "end", "kind", "at", "color", "count", "spread", "motion"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/__schema98"
+            },
+            "begin": {
+              "$ref": "#/$defs/__schema99"
+            },
+            "end": {
+              "$ref": "#/$defs/__schema100"
+            },
+            "ease": {
+              "$ref": "#/$defs/__schema101"
+            },
+            "kind": {
+              "type": "string",
+              "const": "area"
+            },
+            "color": {
+              "$ref": "#/$defs/__schema102"
+            },
+            "motion": {
+              "type": "string",
+              "enum": ["wave", "sweep", "pulse"]
+            },
+            "direction": {
+              "default": "left",
+              "type": "string",
+              "enum": ["left", "right"]
+            }
+          },
+          "required": ["id", "begin", "end", "kind", "color", "motion"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/__schema98"
+            },
+            "begin": {
+              "$ref": "#/$defs/__schema99"
+            },
+            "end": {
+              "$ref": "#/$defs/__schema100"
+            },
+            "ease": {
+              "$ref": "#/$defs/__schema101"
+            },
+            "kind": {
+              "type": "string",
+              "const": "reaction"
+            },
+            "at": {
+              "$ref": "#/$defs/__schema78"
+            },
+            "motion": {
+              "type": "string",
+              "enum": [
+                "recoil",
+                "lunge",
+                "hitstop",
+                "landing",
+                "reveal",
+                "shake",
+                "tuck",
+                "snapback"
+              ]
+            },
+            "toward": {
+              "$ref": "#/$defs/__schema78"
+            },
+            "strength": {
+              "default": 1,
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 4
+            }
+          },
+          "required": ["id", "begin", "end", "kind", "at", "motion"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/__schema98"
+            },
+            "begin": {
+              "$ref": "#/$defs/__schema99"
+            },
+            "end": {
+              "$ref": "#/$defs/__schema100"
+            },
+            "ease": {
+              "$ref": "#/$defs/__schema101"
+            },
+            "kind": {
+              "type": "string",
+              "const": "material"
+            },
+            "at": {
+              "$ref": "#/$defs/__schema78"
+            },
+            "treatment": {
+              "type": "string",
+              "enum": [
+                "flash",
+                "burn",
+                "freeze",
+                "stone",
+                "dissolve",
+                "cracks",
+                "heal",
+                "shield",
+                "glitch"
+              ]
+            },
+            "color": {
+              "$ref": "#/$defs/__schema102"
+            }
+          },
+          "required": ["id", "begin", "end", "kind", "at", "treatment", "color"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/__schema98"
+            },
+            "begin": {
+              "$ref": "#/$defs/__schema99"
+            },
+            "end": {
+              "$ref": "#/$defs/__schema100"
+            },
+            "ease": {
+              "$ref": "#/$defs/__schema101"
+            },
+            "kind": {
+              "type": "string",
+              "const": "camera"
+            },
+            "motion": {
+              "type": "string",
+              "enum": ["shake", "zoom", "pixel"]
+            },
+            "strength": {
+              "default": 1,
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 3
+            }
+          },
+          "required": ["id", "begin", "end", "kind", "motion"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/__schema98"
+            },
+            "begin": {
+              "$ref": "#/$defs/__schema99"
+            },
+            "end": {
+              "$ref": "#/$defs/__schema100"
+            },
+            "ease": {
+              "$ref": "#/$defs/__schema101"
+            },
+            "kind": {
+              "type": "string",
+              "const": "die"
+            },
+            "from": {
+              "$ref": "#/$defs/__schema103"
+            },
+            "to": {
+              "$ref": "#/$defs/__schema103"
+            },
+            "value": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 6
+            },
+            "color": {
+              "$ref": "#/$defs/__schema102"
+            },
+            "size": {
+              "default": 0.1,
+              "type": "number",
+              "minimum": 0.03,
+              "maximum": 0.25
+            }
+          },
+          "required": ["id", "begin", "end", "kind", "from", "to", "value", "color"],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema98": {
+      "type": "string",
+      "minLength": 1
+    },
+    "__schema99": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "__schema100": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "__schema101": {
+      "type": "string",
+      "enum": ["linear", "ease-in", "ease-out", "ease-in-out"]
+    },
+    "__schema102": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "__schema103": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "x": {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 2
+            },
+            "y": {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 2
+            }
+          },
+          "required": ["x", "y"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "ref": {
+              "$ref": "#/$defs/__schema78"
+            }
+          },
+          "required": ["ref"],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema104": {
+      "$ref": "#/$defs/__schema78"
+    },
+    "__schema105": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema78"
+      }
+    },
+    "__schema106": {
+      "type": "string",
+      "minLength": 1
+    },
+    "__schema107": {
+      "type": "string",
+      "enum": ["source-card"]
+    },
+    "__schema108": {
+      "type": "boolean"
+    },
+    "__schema109": {
+      "type": "string",
+      "minLength": 1
+    },
+    "__schema110": {
+      "type": "string",
+      "enum": ["positive", "negative", "neutral"]
+    },
+    "__schema111": {
+      "$ref": "#/$defs/__schema82"
+    },
+    "__schema112": {
+      "$ref": "#/$defs/__schema78"
+    },
+    "__schema113": {
       "type": "object",
       "properties": {
         "entity": {
@@ -2063,18 +2718,18 @@
       "required": ["entity", "label", "valueLabel", "tone"],
       "additionalProperties": false
     },
-    "__schema91": {
+    "__schema114": {
       "type": "string",
       "const": "gameResult"
     },
-    "__schema92": {
+    "__schema115": {
       "type": "string",
       "enum": ["winner", "draw"]
     },
-    "__schema93": {
+    "__schema116": {
       "$ref": "#/$defs/__schema80"
     },
-    "__schema94": {
+    "__schema117": {
       "type": "string",
       "minLength": 1
     }
