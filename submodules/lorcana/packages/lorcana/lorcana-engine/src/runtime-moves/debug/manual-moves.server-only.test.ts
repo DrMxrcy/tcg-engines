@@ -12,6 +12,7 @@ import {
   CANONICAL_PLAYER_TWO,
   LorcanaMultiplayerTestEngine,
 } from "../../testing/lorcana-multiplayer-test-engine";
+import { createMockCharacter } from "../../testing";
 
 /**
  * Plan 195: the manual* debug moves bypass every game rule, so no client may
@@ -133,6 +134,32 @@ describe("manual* debug moves are refused from a client (plan 195)", () => {
       `hand:${PLAYER_ONE}`,
     );
   });
+
+  // Plan 360
+  for (const value of [Number.NaN, Number.POSITIVE_INFINITY, 1.5, -1, "2"]) {
+    it(`refuses ${typeof value} ${value} as damage, lore or ink drops`, () => {
+      const hero = createMockCharacter({ id: "manual-hero", name: "Manual Hero", cost: 1 });
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({ play: [hero] });
+      const server = testEngine.asServer();
+      const before = server.getStateID();
+      const amount = value as number;
+      for (const [move, args, errorCode] of [
+        [
+          "manualSetDamage",
+          { cardId: firstCardIn(testEngine, "play"), damage: amount },
+          "INVALID_DAMAGE",
+        ],
+        ["manualSetLore", { playerId: PLAYER_ONE, amount }, "INVALID_LORE"],
+        ["manualSetInkDrops", { playerId: PLAYER_ONE, amount }, "INVALID_INK_DROPS"],
+      ] as const) {
+        expect(server.dispatch(move, PLAYER_ONE, args)).toMatchObject({
+          success: false,
+          errorCode,
+        });
+      }
+      expect(server.getStateID()).toBe(before);
+    });
+  }
 
   it("the server's own manual* methods (test harness, devtools) still work", () => {
     const testEngine = createEngine();

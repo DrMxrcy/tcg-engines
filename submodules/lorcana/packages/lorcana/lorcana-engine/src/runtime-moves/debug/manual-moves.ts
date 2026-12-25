@@ -29,6 +29,9 @@ function parseZoneRef(zoneId: string): ZoneRefLike {
   return { zone, ...(playerId != null ? { playerId } : {}) };
 }
 
+/** Damage, lore and ink drops are counted: NaN, Infinity or 1.5 would stay in the game state. */
+const isCount = (value: unknown): boolean => Number.isSafeInteger(value) && (value as number) >= 0;
+
 /**
  * The manual moves bypass every game rule, so no client may send them
  * (plan 195): `clientForbidden` refuses them on the network path. The server's
@@ -205,9 +208,12 @@ export const manualSetDamage: LorcanaMoveDefinition<"manualSetDamage"> = {
       return { valid: false, error: "Card must be in play", errorCode: "INVALID_CARD_ZONE" };
     }
 
-    // Damage must be non-negative
-    if (damage < 0) {
-      return { valid: false, error: "Damage cannot be negative", errorCode: "INVALID_DAMAGE" };
+    if (!isCount(damage)) {
+      return {
+        valid: false,
+        error: "Damage must be a whole number, 0 or more",
+        errorCode: "INVALID_DAMAGE",
+      };
     }
 
     return { valid: true };
@@ -244,9 +250,12 @@ export const manualSetLore: LorcanaMoveDefinition<"manualSetLore"> = {
       return { valid: false, error: "Invalid player", errorCode: "INVALID_PLAYER" };
     }
 
-    // Amount must be non-negative
-    if (amount < 0) {
-      return { valid: false, error: "Lore cannot be negative", errorCode: "INVALID_LORE" };
+    if (!isCount(amount)) {
+      return {
+        valid: false,
+        error: "Lore must be a whole number, 0 or more",
+        errorCode: "INVALID_LORE",
+      };
     }
 
     return { valid: true };
@@ -274,11 +283,10 @@ export const manualSetInkDrops: LorcanaMoveDefinition<"manualSetInkDrops"> = {
       return { valid: false, error: "Invalid player", errorCode: "INVALID_PLAYER" };
     }
 
-    // Amount must be non-negative
-    if (amount < 0) {
+    if (!isCount(amount)) {
       return {
         valid: false,
-        error: "Ink drops cannot be negative",
+        error: "Ink drops must be a whole number, 0 or more",
         errorCode: "INVALID_INK_DROPS",
       };
     }
