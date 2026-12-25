@@ -82,6 +82,21 @@ describe("the bot answers", () => {
     expect(game.asPlayerOne().getCard(here!)?.damage).toBe(1);
   });
 
+  it("lists more than one way to discard many cards, for a player who picks from the list", () => {
+    const { game, endTurn } = start({ play: [goliathClanLeader], hand: many("hand", 13) }, {});
+    endTurn(PLAYER_ONE);
+    const server = game.asServer();
+    let offers = server.enumerateAutomatedActionsForCurrentActor().candidates;
+    if (offers[0]?.family === "resolveBag") {
+      server.executeAutomatedActionCandidateForCurrentActor(offers[0]);
+      offers = server.enumerateAutomatedActionsForCurrentActor().candidates;
+    }
+    const discards = offers.map((offer) => ("targets" in offer ? [...(offer.targets ?? [])] : []));
+    expect(discards.length).toBeGreaterThan(30);
+    expect(discards.every((cards) => new Set(cards).size === 11)).toBe(true);
+    expect(new Set(discards.map((cards) => cards.join())).size).toBe(discards.length);
+  });
+
   it("a discard of more cards than it looks at", () => {
     const own = start({ play: [goliathClanLeader], hand: many("hand", 13) }, {});
     own.endTurn(PLAYER_ONE);

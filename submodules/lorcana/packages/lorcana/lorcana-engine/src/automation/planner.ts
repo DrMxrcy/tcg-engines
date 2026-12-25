@@ -964,6 +964,14 @@ function getTargetCombinationBudget(searchCaps: AutomatedActionSearchCaps): numb
   );
 }
 
+/**
+ * How many targets are looked at. A choice of more cards than the cap needs them all: cut to
+ * just enough, one answer would be left to choose from. Its combinations stop at the budget.
+ */
+function getTargetPoolCap(searchCaps: AutomatedActionSearchCaps, minSelections: number): number {
+  return minSelections >= searchCaps.targetPool ? Number.POSITIVE_INFINITY : searchCaps.targetPool;
+}
+
 function cartesianProduct<T>(
   groups: readonly T[][],
   cap: number,
@@ -1373,8 +1381,7 @@ function buildTargetVariants(args: {
     selectionContext?.kind === "discard-choice"
   ) {
     const rawPool = getPromptTargets(selectionContext);
-    // An answer needs that many cards, whatever the cap.
-    const poolCap = Math.max(searchCaps.targetPool, selectionContext.minSelections);
+    const poolCap = getTargetPoolCap(searchCaps, selectionContext.minSelections);
     const priorityContext = buildTargetPriorityContext({
       adapter,
       analysisPlayerId,
@@ -1405,13 +1412,13 @@ function buildTargetVariants(args: {
     // Finding nothing is legal in a deck search, but never better than taking a card.
     const minSelections =
       effect.type === "search-deck" && pool.length > 0 ? 1 : selectionContext.minSelections;
-    // Every combination of the capped pool is enumerated, so the search-cap diagnostic
+    // Every combination of a capped pool is enumerated, so the search-cap diagnostic
     // below reports an exact count.
     const { combinations } = enumerateBoundedCombinations(
       pool,
       minSelections,
       Math.max(minSelections, selectionContext.maxSelections),
-      Number.POSITIVE_INFINITY,
+      pool.length > searchCaps.targetPool ? combinationBudget + 1 : Number.POSITIVE_INFINITY,
     );
 
     const prioritizedCombinations = prioritizeTargetVariants({
@@ -1483,7 +1490,7 @@ function buildTargetVariants(args: {
     }
     return uncapped([[]]);
   }
-  const poolCap = Math.max(searchCaps.targetPool, analysis.minSelections);
+  const poolCap = getTargetPoolCap(searchCaps, analysis.minSelections);
   const priorityContext = buildTargetPriorityContext({
     adapter,
     analysisPlayerId,
@@ -1515,13 +1522,13 @@ function buildTargetVariants(args: {
     analysis.minSelections,
     analysis.allowsDeferredResolutionWithoutInitialSelection ? 0 : 1,
   );
-  // Every combination of the capped pool is enumerated, so the search-cap diagnostic
+  // Every combination of a capped pool is enumerated, so the search-cap diagnostic
   // below reports an exact count.
   const { combinations } = enumerateBoundedCombinations(
     pool,
     minSelections,
     Math.max(minSelections, analysis.maxSelections),
-    Number.POSITIVE_INFINITY,
+    pool.length > searchCaps.targetPool ? combinationBudget + 1 : Number.POSITIVE_INFINITY,
   );
   const prioritizedCombinations = prioritizeTargetVariants({
     effect,
