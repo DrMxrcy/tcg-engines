@@ -45,7 +45,7 @@ const open = (engine: LorcanaMultiplayerTestEngine, trustedConnections?: boolean
       } as never);
     return { send, last: () => received.at(-1) as ServerMessage };
   };
-  const ids = (zone: "hand" | "deck" | "inkwell", player: string) =>
+  const ids = (zone: "hand" | "deck" | "inkwell" | "play", player: string) =>
     (server.getState().ctx.zones.private.zoneCards[`${zone}:${player}`] ?? []).map(String);
   return {
     ids,
@@ -119,6 +119,29 @@ describe("what a connection receives", () => {
     expect(one.last()).toMatchObject({ animations: [{ payload: { mine } }] });
     expect(two.last()).toMatchObject({ animations: [{ payload: { mine: "hidden:card" } }] });
     expect(named(two.last(), [mine!, deckCard!])).toEqual([]);
+  });
+
+  it("repeats to a player what they sent through the host, and to nobody else", () => {
+    const { ids, server, one, two } = setup();
+    const [x] = ids("deck", PLAYER_ONE);
+    server.dispatch("passTurn", PLAYER_ONE, { x }, { sentByPlayer: true });
+    expect(one.last()).toMatchObject({ processedCommand: { input: { args: { x } } } });
+    expect(two.last()).toMatchObject({
+      processedCommand: { input: { args: { x: "hidden:card" } } },
+    });
+  });
+
+  it("still names a card its viewer saw before the move hid it, in the message", () => {
+    const { ids, server, two } = open(
+      LorcanaMultiplayerTestEngine.createWithFixture({ play: [card], deck: 4 }, { deck: 4 }),
+    );
+    const cardId = ids("play", PLAYER_ONE)[0]!;
+    const targetZoneId = `hand:${PLAYER_ONE}`;
+    expect(server.dispatch("manualMoveCard", PLAYER_ONE, { cardId, targetZoneId }).success).toBe(
+      true,
+    );
+    expect(two.last()).toMatchObject({ processedCommand: { input: { args: { cardId } } } });
+    expect(named({ ...two.last(), processedCommand: undefined } as never, [cardId])).toEqual([]);
   });
 
   it("still names a card its viewer saw before the move hid it", () => {
