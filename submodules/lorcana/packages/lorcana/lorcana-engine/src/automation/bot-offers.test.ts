@@ -189,6 +189,15 @@ describe("the bot's choice of what to pay with", () => {
       ).toEqual([costs]);
       expect(engine.asPlayerOne().activateAbility(card, { costs })).toBeSuccessfulCommand();
     }
+    const many = LorcanaMultiplayerTestEngine.createWithFixture({
+      play: [{ card, isDrying: false }],
+      hand: Array(7).fill(twin),
+      deck: 3,
+    });
+    expect(activations(many)).toHaveLength(16);
+    expect(many.asPlayerOne().enumerateAutomatedActions().diagnostics).toContainEqual(
+      expect.objectContaining({ kind: "overflow-skip", family: "activateAbility", cap: 16 }),
+    );
     const without = LorcanaMultiplayerTestEngine.createWithFixture({
       play: [{ card, isDrying: false }],
       hand: others.slice(0, 3),
