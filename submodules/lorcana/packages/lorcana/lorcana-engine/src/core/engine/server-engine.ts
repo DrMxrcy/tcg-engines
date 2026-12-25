@@ -112,6 +112,9 @@ export interface UndoStackEntry {
   undoneMoveId?: string;
 }
 
+/** One text for every refused guess at a hidden card, so it does not tell which guess is right. */
+const HIDDEN_CARD_REFUSAL = "This move names a card you can't see";
+
 export class ServerEngine implements GameEngine {
   private runtime: MatchRuntime;
   private transports: Map<string, InMemoryTransport> = new Map();
@@ -207,6 +210,14 @@ export class ServerEngine implements GameEngine {
         return;
       }
 
+      const hiddenCard = this.runtime
+        .getRuntimeConfig()
+        .hiddenCardInInput?.(this.runtime.getState(), playerId, message.command.input);
+      if (hiddenCard === "refused") {
+        this.sendError(playerId, "INVALID_MOVE", HIDDEN_CARD_REFUSAL, false);
+        return;
+      }
+
       if (this.debug) {
         logger.debug(
           `Received command from player ${playerId}: ${message.command.move} with input:`,
@@ -259,7 +270,8 @@ export class ServerEngine implements GameEngine {
 
         this.broadcastStateUpdate(processedResult, newStateID);
       } else {
-        this.sendError(playerId, "INVALID_MOVE", result.error || "Command failed", false);
+        const error = hiddenCard ? HIDDEN_CARD_REFUSAL : result.error || "Command failed";
+        this.sendError(playerId, "INVALID_MOVE", error, false);
       }
     } else if (isUndoRequestMessage(message)) {
       this.undo(playerId, message.prevStateID, message.commandID);

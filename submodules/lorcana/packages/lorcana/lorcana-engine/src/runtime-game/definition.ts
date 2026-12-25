@@ -33,6 +33,7 @@ import {
   filterLorcanaGForViewer,
   maskHiddenIds,
   getOfferedCardIds,
+  isUnseenInk,
   projectLorcanaBoardView,
 } from "./project-board";
 import { isDeckZoneKey } from "./card-visibility";
@@ -220,6 +221,16 @@ export const lorcanaRuntimeConfig: MatchRuntimeConfig = {
       );
     }
     return { ...view, G: filterLorcanaGForViewer(state, roleCtx, offeredCardIds) };
+  },
+
+  // A player names ink they never saw by its slot (CR 7.5.4). Only their own message is checked:
+  // bots and the server itself name every card by its id.
+  hiddenCardInInput: (state, playerId, input) => {
+    const roleCtx = { role: "player", playerID: playerId } as const;
+    const named = [...collectChoiceCardIds(input)];
+    if (named.some((id) => isUnseenInk(state, roleCtx, id))) return "refused";
+    const isHidden = createHiddenIdCheck(state, roleCtx, getOfferedCardIds(state, roleCtx));
+    return named.some(isHidden) ? "guess" : undefined;
   },
 
   // This return ALL the data the UI needs to render the board.
