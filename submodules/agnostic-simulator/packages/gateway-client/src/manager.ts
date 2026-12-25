@@ -459,6 +459,9 @@ export function createGatewayConnectionManager(
           // 15 minutes remaining. A transient HTTP failure must not throw away
           // that valid realtime session. Keep playing and retry with capped
           // backoff; the final retry at expiry will fail closed below.
+          // The session is untouched, so a later auth failure gets its own attempt.
+          entry.refreshAttempted = false;
+          entry.wasRefreshing = false;
           entry.state.set({
             status: "connected",
             authStatus: "ok",
@@ -635,7 +638,13 @@ export function createGatewayConnectionManager(
 
     const onVisible = (): void => {
       if (globalThis.document?.visibilityState !== "visible") return;
-      if (entry.snapshot.expiresAt && isViewerScopeInRefreshWindow(entry.snapshot.expiresAt)) {
+      const expiresAt = entry.snapshot.expiresAt;
+      if (!expiresAt || !isViewerScopeInRefreshWindow(expiresAt)) return;
+      // With a fast device clock every fresh scope is inside the window.
+      const renewedRecently =
+        entry.refreshedAt !== undefined &&
+        Date.now() - entry.refreshedAt < MIN_SCOPE_RENEWAL_INTERVAL_MS;
+      if (!renewedRecently || isViewerScopeExpired(expiresAt)) {
         void attemptCredentialRefresh(entry, "scope_renewal");
       }
     };
@@ -961,7 +970,11 @@ export function createGatewayConnectionManager(
         tryConnect(entry);
       },
       getState: () => entry.state.get(),
-      subscribeState: (cb) => entry.state.subscribe(cb),
+      subscribeState: (cb) => {
+        const off = entry.state.subscribe(cb);
+        handleCleanups.add(off);
+        return off;
+      },
       release: () => {
         if (released) return;
         released = true;
@@ -1044,9 +1057,19 @@ export function createGatewayConnectionManager(
   function setCredentials(slug: PlayableGameSlug, credentials: GatewayCredentials): void {
     const entry = entries.get(slug);
     if (entry) {
-      // An explicit refresh may supply a brand-new single-use ticket.
-      if (credentials.ticket !== undefined) entry.ticketConsumed = false;
-      entry.snapshot = mergeCredentials(entry.snapshot, credentials);
+      const previousExpiry = entry.snapshot.expiresAt;
+      // Merging re-arms the ticket guard only for a brand-new single-use ticket.
+      mergeRefreshedCredentials(entry, credentials);
+      const expiry = entry.snapshot.expiresAt;
+      if (
+        expiry &&
+        (!previousExpiry || expiry < previousExpiry) &&
+        entry.state.get().authenticated &&
+        !entry.refreshInFlight
+      ) {
+        // A later expiry keeps the earlier timer: the open socket still has the old scope.
+        scheduleCredentialRefresh(entry);
+      }
       const next = peekCredentials(entry);
       const state = entry.state.get();
       if (
