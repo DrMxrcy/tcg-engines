@@ -186,6 +186,57 @@ describe("Mickey Mouse & Minnie Mouse - Adventuring Duo", () => {
     expect(testEngine.asPlayerOne().isExerted(mickeyMouseMinnieMouseAdventuringDuo)).toBe(true);
   });
 
+  // Plan 357, CR 6.5.4: what happens instead may trigger abilities.
+  it("is put into the inkwell for triggers and for the log, by an effect and in a challenge", () => {
+    const watcher = createMockCharacter({
+      id: "mickey-minnie-adventuring-duo-ink-watcher",
+      name: "Ink Watcher",
+      cost: 1,
+      abilities: [
+        {
+          id: "watch-ink",
+          type: "triggered",
+          trigger: { event: "ink", timing: "whenever", on: "CONTROLLER" },
+          effect: { type: "gain-lore", amount: 1, target: "CONTROLLER" },
+        },
+      ] as never,
+    });
+    const killer = createMockCharacter({
+      id: "mickey-minnie-adventuring-duo-ink-killer",
+      name: "Killer",
+      cost: 1,
+      strength: 9,
+      willpower: 9,
+    });
+    const duo = mickeyMouseMinnieMouseAdventuringDuo;
+    const byEffect = LorcanaMultiplayerTestEngine.createWithFixture({
+      hand: [banishChosenCharacter],
+      play: [watcher, duo],
+      inkwell: banishChosenCharacter.cost,
+    });
+    expect(
+      byEffect.asPlayerOne().playCard(banishChosenCharacter, { targets: [duo] }),
+    ).toBeSuccessfulCommand();
+    const inChallenge = LorcanaMultiplayerTestEngine.createWithFixture(
+      { play: [watcher, { card: duo, isDrying: false }], deck: 3 },
+      { play: [{ card: killer, exerted: true }], deck: 3 },
+    );
+    expect(inChallenge.asPlayerOne().challenge(duo, killer)).toBeSuccessfulCommand();
+    for (const testEngine of [byEffect, inChallenge]) {
+      expect(testEngine.getLore(PLAYER_ONE)).toBe(1);
+      const log = JSON.stringify(
+        testEngine
+          .getServerEngine()
+          .getRuntime()
+          .getMoveLogHistory()
+          .flatMap((entry) => entry.public),
+      );
+      expect(log).toContain("lorcana.outcome.cardInked");
+      expect(log).not.toContain("no-valid-targets");
+      expect(log).not.toContain("anished");
+    }
+  });
+
   // Plan 357, CR 6.5.4: the banish never happens, so nothing that follows a banish does.
   it("isn't banished by an effect or in a challenge for triggers and for the turn's record", () => {
     const watcher = createMockCharacter({

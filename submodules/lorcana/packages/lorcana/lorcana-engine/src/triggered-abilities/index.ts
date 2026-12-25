@@ -54,6 +54,7 @@ import { projectLorcanaCardDerived } from "../projection/card-derived";
 import { createProjectionState } from "../rules/derived-state";
 import { getOrBuildMoveRegistry } from "../runtime-moves/rules/move-registry-cache";
 import { getPlayerCoconutIds, isCoconutZoneKey } from "../runtime-moves/state/coconut-source";
+import { recordCardPutIntoInkwellThisTurn } from "../runtime-moves/state/turn-metrics";
 
 export type TriggerWindow =
   | "challenge-declaration"
@@ -2226,6 +2227,34 @@ export function openWindow(
   }
 }
 
+/**
+ * What happens in place of a replaced banish may trigger abilities too (CR 6.5.4). The
+ * only such place in print that triggers read is the inkwell.
+ */
+function emitReplacedBanish(
+  ctx: TriggerRuntimeContext,
+  cardId: CardInstanceId,
+  triggerCandidates: TriggeredEventInput["triggerCandidates"],
+): void {
+  const zoneKey = ctx.framework.zones.getCardZone(cardId);
+  if (!zoneKey?.startsWith("inkwell:")) return;
+  const playerId = zoneKey.slice("inkwell:".length) as PlayerId;
+  recordCardPutIntoInkwellThisTurn(ctx, cardId);
+  emitTriggeredLorcanaEvent(
+    ctx,
+    "cardInked",
+    {
+      playerId,
+      cardId,
+      from: "play",
+      to: zoneKey,
+      exerted: ctx.cards.getMeta(cardId)?.state === "exerted",
+      private: false,
+    },
+    { event: "ink", playerId, subjectCardId: cardId, fromZone: "play", triggerCandidates },
+  );
+}
+
 export function emitTriggeredLorcanaEvent<
   TType extends Parameters<typeof emitLorcanaDomainEvent>[1],
 >(
@@ -2234,11 +2263,12 @@ export function emitTriggeredLorcanaEvent<
   data: Parameters<typeof emitLorcanaDomainEvent<TType>>[2],
   triggeredEvent?: TriggeredEventInput | TriggeredEventInput[],
 ): void {
-  if (
-    customType === "cardBanished" &&
-    isBanishReplaced(ctx, (data as { cardId: CardInstanceId }).cardId)
-  ) {
-    return;
+  if (customType === "cardBanished") {
+    const { cardId } = data as { cardId: CardInstanceId };
+    if (isBanishReplaced(ctx, cardId)) {
+      emitReplacedBanish(ctx, cardId, [triggeredEvent ?? []].flat()[0]?.triggerCandidates);
+      return;
+    }
   }
 
   emitLorcanaDomainEvent(ctx.framework.events, customType, data);
