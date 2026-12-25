@@ -16,6 +16,8 @@ const LEGACY_DATABASES = [
   { name: "gundam-replays", gameSlug: "gundam" },
 ] as const;
 let legacyMigration: Promise<void> | null = null;
+/** Old databases already copied since the page loaded; a retry skips them. */
+const migratedDatabases = new Set<string>();
 
 /** Stops as soon as the data expands beyond `maxBytes`, whatever size the file declares. */
 async function decompressBytes(
@@ -179,36 +181,55 @@ export async function listDeviceReplays(gameSlug?: string): Promise<SavedBrowser
   }
 }
 
-/** Copy convertible old saves into the shared store. Originals remain until the copy commits. */
+/**
+ * Copy convertible old saves into the shared store. Originals remain until the copy commits.
+ * Never rejects: a database that fails is skipped, and the next call tries it again.
+ */
 export function migrateLegacyBrowserReplays(): Promise<void> {
   if (!isBrowserReplayStorageAvailable()) return Promise.resolve();
-  legacyMigration ??= migrateLegacyBrowserReplaysOnce();
+  legacyMigration ??= migrateLegacyBrowserReplaysOnce().then((complete) => {
+    if (!complete) legacyMigration = null;
+  });
   return legacyMigration;
 }
 
-async function migrateLegacyBrowserReplaysOnce(): Promise<void> {
-  const databases = typeof indexedDB.databases === "function" ? await indexedDB.databases() : [];
-  const knownNames = new Set(
-    databases.flatMap((database) => (database.name ? [database.name] : [])),
-  );
-  for (const legacy of LEGACY_DATABASES) {
-    if (!knownNames.has(legacy.name)) continue;
-    const db = await openNamedDatabase(legacy.name);
-    try {
-      if (!db.objectStoreNames.contains(STORE_NAME)) continue;
-      const records = (await requestToPromise(
-        db.transaction(STORE_NAME, "readonly").objectStore(STORE_NAME).getAll(),
-      )) as Array<{ data?: ArrayBuffer }>;
-      for (const record of records) {
-        if (!(record.data instanceof ArrayBuffer)) continue;
-        // One unreadable old save must not hide the others; its original stays where it is.
-        const playback = await decodeLegacyCanonicalPayload(record.data);
-        if (!playback || playback.replay.gameType !== legacy.gameSlug) continue;
-        await saveReplayOnDevice(legacy.gameSlug, playback);
+/** Resolves to whether every old database is done. */
+async function migrateLegacyBrowserReplaysOnce(): Promise<boolean> {
+  let complete = true;
+  try {
+    const databases = typeof indexedDB.databases === "function" ? await indexedDB.databases() : [];
+    const knownNames = new Set(databases.map((database) => database.name));
+    for (const legacy of LEGACY_DATABASES) {
+      if (migratedDatabases.has(legacy.name) || !knownNames.has(legacy.name)) continue;
+      try {
+        await migrateLegacyDatabase(legacy);
+        migratedDatabases.add(legacy.name);
+      } catch {
+        complete = false;
       }
-    } finally {
-      db.close();
     }
+  } catch {
+    complete = false;
+  }
+  return complete;
+}
+
+async function migrateLegacyDatabase(legacy: (typeof LEGACY_DATABASES)[number]): Promise<void> {
+  const db = await openNamedDatabase(legacy.name);
+  try {
+    if (!db.objectStoreNames.contains(STORE_NAME)) return;
+    const records = (await requestToPromise(
+      db.transaction(STORE_NAME, "readonly").objectStore(STORE_NAME).getAll(),
+    )) as Array<{ data?: ArrayBuffer }>;
+    for (const record of records) {
+      if (!(record.data instanceof ArrayBuffer)) continue;
+      // One unreadable old save must not hide the others; its original stays where it is.
+      const playback = await decodeLegacyCanonicalPayload(record.data);
+      if (!playback || playback.replay.gameType !== legacy.gameSlug) continue;
+      await saveReplayOnDevice(legacy.gameSlug, playback);
+    }
+  } finally {
+    db.close();
   }
 }
 

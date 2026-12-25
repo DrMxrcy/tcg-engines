@@ -257,6 +257,96 @@ describe("replay size limits and old saves", () => {
   });
 });
 
+describe("old saves after a storage error", () => {
+  const answer = <T>(result: T, error?: Error) => {
+    const request = {
+      result,
+      error,
+      onsuccess: null as null | (() => void),
+      onerror: null as null | (() => void),
+    };
+    queueMicrotask(() => (error ? request.onerror?.() : request.onsuccess?.()));
+    return request;
+  };
+  /** Three old databases with one save each, and the shared store they are copied into. */
+  const setup = async () => {
+    vi.resetModules();
+    const library = await import("./replay-library");
+    const saved = new Map<string, { gameSlug: string; savedAt: number; playback: unknown }>();
+    const opened: string[] = [];
+    const broken = new Set<string>();
+    vi.stubGlobal("indexedDB", {
+      databases: async () => {
+        if (broken.has("databases")) throw new Error("storage unavailable");
+        return ["lorcana", "cyberpunk", "gundam"].map((slug) => ({ name: `${slug}-replays` }));
+      },
+      open: (name: string) => {
+        opened.push(name);
+        if (broken.has(name)) return answer(null, new Error("storage unavailable"));
+        const gameType = name.replace("-replays", "");
+        const data = new TextEncoder().encode(
+          JSON.stringify({ ...playback, replay: { ...playback.replay, gameType } }),
+        ).buffer;
+        return answer({
+          close: () => {},
+          objectStoreNames: { contains: () => true },
+          transaction: () => {
+            const transaction = { oncomplete: null as null | (() => void), objectStore: () => store };
+            const store = {
+              getAll: () => answer(name === "tcg-replays" ? [...saved.values()] : [{ data }]),
+              put: (value: { gameSlug: string; savedAt: number; playback: unknown }) => {
+                saved.set(value.gameSlug, value);
+                queueMicrotask(() => transaction.oncomplete?.());
+              },
+            };
+            return transaction;
+          },
+        });
+      },
+    });
+    const list = async () => (await library.listDeviceReplays()).map((replay) => replay.gameSlug);
+    return { list, opened, broken };
+  };
+
+  it("one old database that fails does not hide the others, and is tried again", async () => {
+    const { list, opened, broken } = await setup();
+    broken.add("lorcana-replays");
+    try {
+      expect((await list()).sort()).toEqual(["cyberpunk", "gundam"]);
+      broken.clear();
+      expect((await list()).sort()).toEqual(["cyberpunk", "gundam", "lorcana"]);
+      await list();
+      expect(opened.filter((name) => name === "gundam-replays")).toHaveLength(1);
+      expect(opened.filter((name) => name === "lorcana-replays")).toHaveLength(2);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it("lists the replays on the call after a failed migration", async () => {
+    const { list, broken } = await setup();
+    broken.add("databases");
+    try {
+      expect(await list()).toEqual([]);
+      broken.clear();
+      expect(await list()).toHaveLength(3);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it("never runs two migrations at the same time", async () => {
+    const { list, opened, broken } = await setup();
+    broken.add("lorcana-replays");
+    try {
+      await Promise.all([list(), list()]);
+      expect(opened.filter((name) => name === "lorcana-replays")).toHaveLength(1);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+});
+
 describe("loadReplayWithSource", () => {
   it("plays the cloud replay when this browser has no saved copy", async () => {
     vi.stubGlobal("indexedDB", {
