@@ -1,0 +1,23 @@
+submodules/agnostic-simulator/packages/simulator-ui/src/components/MobilePortraitBoard.test.tsx
+  s_e4c6f0cd410830::t_14fd8a990837a6 213-215
+  s_e4c6f0cd410830::t_f7ce73bd3cd30f 177-184
+  s_e4c6f0cd410830::t_4d53a44fca1260 210
+  s_e4c6f0cd410830::t_527ea0d2d5cec4 6
+  s_e4c6f0cd410830::t_b5a04ecc2e7fdd 185-192,194-209,211-212,216-220
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "58d3bddcb4a048cd886fdbdae8330640c4e6d70f",
+  "prompts": {},
+  "sessions": {
+    "s_e4c6f0cd410830": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "38c89785-ec19-4d28-bb06-241dd59a7b1c",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
