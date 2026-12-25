@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "1.0.0",
-  "nextId": 375,
+  "nextId": 376,
   "items": [
     {
       "id": 1,
@@ -3262,6 +3262,14 @@
       "type": "bug",
       "version": "0.8.9",
       "file": "plans/374-lorcana-an-answer-to-a-prompt-can-add-targets-the-prompt-did-not-ask-for.md"
+    },
+    {
+      "id": 375,
+      "slug": "lorcana-the-bot-can-miss-the-only-target-do-your-worst-allows",
+      "title": "Lorcana: the bot can miss the only target Do Your Worst allows",
+      "type": "bug",
+      "version": "0.8.9",
+      "file": "plans/375-lorcana-the-bot-can-miss-the-only-target-do-your-worst-allows.md"
     }
   ],
   "settings": {
@@ -3269,7 +3277,7 @@
     "gitTagOnRelease": false,
     "requireAcceptance": true
   },
-  "last_seen_sha": "10bc179593b94845fb542025061f5faf5c582d78",
+  "last_seen_sha": "9240eaa92b2c40a1ae92367f4b850060747e48fa",
   "versionDates": {
     "0.1.1": "2026-12-12",
     "0.1.0": "2026-12-12",
