@@ -650,7 +650,7 @@ export function normalizeNetworkView(
           cardIndex,
           cardMeta,
         },
-        reveals: { ...ctxDefaults.zones.reveals, ...compactZones.reveals },
+        reveals: compactZones.reveals ?? ctxDefaults.zones.reveals,
       },
       time: compactCtx.time ?? ctxDefaults.time,
       random: {
