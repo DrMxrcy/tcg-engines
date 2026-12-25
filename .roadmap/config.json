@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "1.0.0",
-  "nextId": 377,
+  "nextId": 384,
   "items": [
     {
       "id": 1,
@@ -3278,6 +3278,62 @@
       "type": "bug",
       "version": "0.8.9",
       "file": "plans/376-lorcana-a-card-sent-along-with-an-opponent-s-discard-tells-whether-it-is-in-their-hand.md"
+    },
+    {
+      "id": 377,
+      "slug": "lorcana-the-bot-has-no-answer-for-mystical-tree-at-the-start-of-a-turn",
+      "title": "Lorcana: the bot has no answer for Mystical Tree at the start of a turn",
+      "type": "bug",
+      "version": "0.8.10",
+      "file": "plans/377-lorcana-the-bot-has-no-answer-for-mystical-tree-at-the-start-of-a-turn.md"
+    },
+    {
+      "id": 378,
+      "slug": "lorcana-the-bot-has-no-answer-when-declining-tuk-tuk-is-the-only-legal-one",
+      "title": "Lorcana: the bot has no answer when declining Tuk Tuk is the only legal one",
+      "type": "bug",
+      "version": "0.8.10",
+      "file": "plans/378-lorcana-the-bot-has-no-answer-when-declining-tuk-tuk-is-the-only-legal-one.md"
+    },
+    {
+      "id": 379,
+      "slug": "lorcana-glimmer-vs-glimmer-passes-the-check-and-then-fails-against-john-smith",
+      "title": "Lorcana: Glimmer vs Glimmer passes the check and then fails against John Smith",
+      "type": "bug",
+      "version": "0.8.10",
+      "file": "plans/379-lorcana-glimmer-vs-glimmer-passes-the-check-and-then-fails-against-john-smith.md"
+    },
+    {
+      "id": 380,
+      "slug": "lorcana-a-refused-guess-tells-which-cards-are-on-top-of-your-own-deck",
+      "title": "Lorcana: a refused guess tells which cards are on top of your own deck",
+      "type": "bug",
+      "version": "0.8.10",
+      "file": "plans/380-lorcana-a-refused-guess-tells-which-cards-are-on-top-of-your-own-deck.md"
+    },
+    {
+      "id": 381,
+      "slug": "lorcana-targets-sent-while-playing-a-character-item-or-location-are-ignored-instead-of-refused",
+      "title": "Lorcana: targets sent while playing a character, item or location are ignored instead of refused",
+      "type": "bug",
+      "version": "0.8.10",
+      "file": "plans/381-lorcana-targets-sent-while-playing-a-character-item-or-location-are-ignored-instead-of-refused.md"
+    },
+    {
+      "id": 382,
+      "slug": "lorcana-the-bot-has-no-answer-when-it-must-discard-more-than-8-cards",
+      "title": "Lorcana: the bot has no answer when it must discard more than 8 cards",
+      "type": "bug",
+      "version": "0.8.10",
+      "file": "plans/382-lorcana-the-bot-has-no-answer-when-it-must-discard-more-than-8-cards.md"
+    },
+    {
+      "id": 383,
+      "slug": "lorcana-the-bot-has-no-answer-when-declining-transport-pod-is-the-only-legal-one",
+      "title": "Lorcana: the bot has no answer when declining Transport Pod is the only legal one",
+      "type": "bug",
+      "version": "0.8.10",
+      "file": "plans/383-lorcana-the-bot-has-no-answer-when-declining-transport-pod-is-the-only-legal-one.md"
     }
   ],
   "settings": {

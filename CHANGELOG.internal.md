@@ -12,6 +12,17 @@ _Full work log — every item, including internal/dev work. The curated public c
 ### ✨ New
 - (pending) Bot: quest with Support first when it makes a strength-based removal lethal
 
+## v0.8.10 — (in progress)
+
+### 🐛 Fixed
+- (pending) Lorcana: the bot has no answer for Mystical Tree at the start of a turn
+- (pending) Lorcana: the bot has no answer when declining Tuk Tuk is the only legal one
+- (pending) Lorcana: Glimmer vs Glimmer passes the check and then fails against John Smith
+- (pending) Lorcana: a refused guess tells which cards are on top of your own deck
+- (pending) Lorcana: targets sent while playing a character, item or location are ignored instead of refused
+- (pending) Lorcana: the bot has no answer when it must discard more than 8 cards
+- (pending) Lorcana: the bot has no answer when declining Transport Pod is the only legal one
+
 ## v0.8.9 — 2026-12-25
 
 ### 🐛 Fixed

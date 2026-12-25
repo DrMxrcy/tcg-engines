@@ -8,6 +8,10 @@ _Plus behind-the-scenes performance and reliability work._
 
 _Plus behind-the-scenes performance and reliability work._
 
+## v0.8.10 — (in progress)
+
+_Plus behind-the-scenes performance and reliability work._
+
 ## v0.8.9 — 2026-12-25
 
 This update makes answers in games more exact: the engine only accepts the cards a question asks for, and nothing you send can reveal an opponent's hand. The practice bot also handles more cards without getting stuck.
