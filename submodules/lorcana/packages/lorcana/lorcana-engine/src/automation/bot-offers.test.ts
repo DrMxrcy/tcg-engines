@@ -101,6 +101,32 @@ describe("the bot's ink drops", () => {
   }
 });
 
+// Plan 355
+describe("the bot's move to a location", () => {
+  const hero = createMockCharacter({ id: "bot-mover", name: "Bot Mover", cost: 1 });
+  const place = createMockLocation({ id: "bot-place", name: "Bot Place", cost: 1, moveCost: 2 });
+  for (const [ink, inkDrops, spent] of [
+    [2, 1, undefined],
+    [1, 1, 1],
+    [0, 2, 2],
+    [0, 1, "not offered"],
+  ] as const) {
+    it(`${ink} ink and ${inkDrops} drops for a move that costs 2: ${spent ?? "none"} spent`, () => {
+      const engine = LorcanaMultiplayerTestEngine.createWithFixture({
+        play: [{ card: hero, isDrying: false, exerted: true }, place],
+        inkwell: ink,
+        inkDrops,
+        deck: 3,
+      });
+      const player = engine.asPlayerOne();
+      const move = player
+        .enumerateAutomatedActions()
+        .candidates.find((candidate) => candidate.family === "moveCharacterToLocation");
+      expect(move ? (move as { inkDrops?: number }).inkDrops : "not offered").toBe(spent);
+    });
+  }
+});
+
 // Plan 346
 describe("the bot's choice of what to pay with", () => {
   const item = createMockItem({ id: "bot-pay-item", name: "Pay Item", cost: 1 });
