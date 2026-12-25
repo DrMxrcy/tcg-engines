@@ -8,6 +8,8 @@ import { mickeyMouseTrueFriend, simbaProtectiveCub } from "../../001";
 import { dragonFire } from "../../001/actions/130-dragon-fire";
 import { theReturnOfHercules } from "./118-the-return-of-hercules";
 
+const plainCharacter = createMockCharacter({ id: "hercules-plain", name: "Plain", cost: 1 });
+
 describe("The Return of Hercules", () => {
   it("can resolve free plays for both players in order", () => {
     const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
@@ -45,13 +47,13 @@ describe("The Return of Hercules", () => {
     it(`takes the player's own card with the play, and no card of the opponent, with ${own} in hand`, () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
         {
-          hand: [theReturnOfHercules, simbaProtectiveCub, simbaProtectiveCub].slice(0, own + 1),
+          hand: [theReturnOfHercules, plainCharacter, plainCharacter].slice(0, own + 1),
           inkwell: theReturnOfHercules.cost,
         },
-        { hand: [mickeyMouseTrueFriend, simbaProtectiveCub] },
+        { hand: [mickeyMouseTrueFriend, plainCharacter] },
       );
       const player = testEngine.asPlayerOne();
-      const simbaId = testEngine.findCardInstanceId(simbaProtectiveCub, "hand", "p1");
+      const ownId = testEngine.findCardInstanceId(plainCharacter, "hand", "p1");
       const mickeyId = testEngine.findCardInstanceId(mickeyMouseTrueFriend, "hand", "p2");
       // As a host sends it, which may name every card.
       const guess = {
@@ -63,9 +65,9 @@ describe("The Return of Hercules", () => {
         testEngine.asServer().dispatch("playCard", PLAYER_ONE as never, guess as never),
       ).toMatchObject({ success: false, errorCode: "INVALID_ACTION_TARGET" });
       expect(
-        player.playCard(theReturnOfHercules, { resolveOptional: true, targets: [simbaId] }),
+        player.playCard(theReturnOfHercules, { resolveOptional: true, targets: [ownId] }),
       ).toBeSuccessfulCommand();
-      expect(player.getCardZone(simbaId)).toBe("play");
+      expect(player.getCardZone(ownId)).toBe("play");
     });
   }
 
