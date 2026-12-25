@@ -269,6 +269,69 @@ describe("cards sent along with an answer that asks for none", () => {
     });
   }
 
+  it("tell nothing about the hand of an opponent who discards", () => {
+    const effect = {
+      type: "discard",
+      amount: 1,
+      chosen: true,
+      from: "hand",
+      target: "EACH_OPPONENT",
+    };
+    for (const wrap of [effect, { type: "optional", effect }]) {
+      const action = createMockAction({
+        id: "early-chill",
+        name: "Chill",
+        cost: 1,
+        abilities: [{ type: "action", effect: wrap }] as never,
+      });
+      const entering = createMockCharacter({
+        id: "early-chill-entering",
+        name: "Chill Entering",
+        cost: 1,
+        abilities: [
+          {
+            id: "e",
+            type: "triggered",
+            trigger: { event: "play", on: "SELF", timing: "when" },
+            effect: wrap,
+          },
+        ] as never,
+      });
+      const game = LorcanaMultiplayerTestEngine.createWithFixture(
+        { hand: [action, entering], inkwell: 3, deck: 2 },
+        { hand: [filler, filler], inkwell: 1, deck: 2 },
+      );
+      const one = game.asPlayerOne();
+      const guesses = [
+        game.getCardInstanceIdsInZone("hand", PLAYER_TWO)[0]!,
+        game.getCardInstanceIdsInZone("deck", PLAYER_TWO)[0]!,
+        game.getCardInstanceIdsInZone("inkwell", PLAYER_TWO)[0]!,
+        "unknown",
+      ];
+      const answer = wrap === effect ? {} : { resolveOptional: true };
+      const replies = (send: (targets: string[]) => object) =>
+        guesses.map((guess) => {
+          const { success, error, errorCode } = send([guess]) as Record<string, unknown>;
+          return { success, error, errorCode };
+        });
+      const expected = guesses.map(() => ({
+        success: false,
+        error: expect.any(String),
+        errorCode: "INVALID_ACTION_TARGET",
+      }));
+      const played = replies((targets) => one.playCard(action, { ...answer, targets } as never));
+      expect(played).toEqual(expected);
+      expect(new Set(played.map(({ error }) => error)).size).toBe(1);
+      expect(one.playCard(entering)).toBeSuccessfulCommand();
+      const [bag] = one.getBagEffects();
+      if (bag) {
+        const resolved = replies((targets) => one.resolveBag(bag.id, { ...answer, targets }));
+        expect(resolved).toEqual(expected);
+        expect(new Set(resolved.map(({ error }) => error)).size).toBe(1);
+      }
+    }
+  });
+
   it("are not chosen when the player declines", () => {
     const { game, inPlay } = start({ type: "optional", chooser: "CONTROLLER", effect: banish });
     const declined = { resolveOptional: false, targets: [inPlay] };

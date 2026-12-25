@@ -31,7 +31,7 @@ import {
   hasMode,
   isSelectableChoice,
 } from "./action-effects/selection-context";
-import { validateModeTargets } from "./early-targets";
+import { validateEarlyTargets } from "./early-targets";
 import { unwrapTwoSeatChosenOpponent } from "./action-effects/chosen-opponent";
 import {
   getCurrentSelectionInput,
@@ -892,11 +892,12 @@ export const resolveBag: LorcanaMoveDefinition<"resolveBag"> = {
       (requirements.isOptional || effectContainsOptional(bagEffect.effect));
     const controllerId = bagEffect.controllerId as PlayerId;
     if (explicitTargetCount > 0 && !isDecliningOptional) {
-      const modeTargets = validateModeTargets(
+      const modeTargets = validateEarlyTargets(
         ctx,
         {
           effect: validationEffect,
-          chooserId: controllerId,
+          // The player who has to choose may answer the trigger directly.
+          chooserId: (ctx.playerId as PlayerId | undefined) ?? controllerId,
           controllerId,
           sourceCardId: bagEffect.sourceId as CardInstanceId,
           cardPlayed: bagEffect.cardPlayed as CardPlayedPayload,

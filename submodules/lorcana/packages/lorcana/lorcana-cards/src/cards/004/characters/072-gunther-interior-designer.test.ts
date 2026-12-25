@@ -47,12 +47,15 @@ describe("Gunther - Interior Designer", () => {
     ).toBeSuccessfulCommand();
     expect(testEngine.asPlayerTwo().getBagCount()).toBe(1);
 
-    const [bagEffect] = testEngine.asPlayerTwo().getBagEffects();
+    // The opponent chooses, not Gunther's player.
+    const answer = { targets: [opponentCharacterTwo] };
     expect(
-      testEngine.asPlayerTwo().resolvePendingByCard(guntherInteriorDesigner, {
-        targets: [opponentCharacterTwo],
-      }),
+      testEngine.asPlayerTwo().resolvePendingByCard(guntherInteriorDesigner, answer).success,
+    ).toBe(false);
+    expect(
+      testEngine.asPlayerTwo().resolvePendingByCard(guntherInteriorDesigner),
     ).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().resolveNextPending(answer)).toBeSuccessfulCommand();
 
     expect(testEngine.asPlayerOne().getCardZone(opponentCharacterTwo)).toBe("hand");
     expect(testEngine.asPlayerOne().getCardZone(opponentCharacterOne)).toBe("play");

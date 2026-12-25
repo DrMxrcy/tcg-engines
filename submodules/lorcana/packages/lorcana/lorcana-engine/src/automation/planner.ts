@@ -40,7 +40,6 @@ import {
   scryDestinationAcceptsDefinition,
 } from "../runtime-moves/resolution/action-effects/scry-effect";
 import { getAppliedCostReductions } from "../rules/derived-state";
-import { findModalEffect } from "../runtime-moves/resolution/action-effects/selection-context";
 import { cardHasName, getCardNameVariants, getMoveCost } from "../card-utils";
 import { getRevealCardCostCandidateGroups } from "../runtime-moves/moves/abilities/reveal-card-cost-candidates";
 import { analyzeEffectTargets, mustBeChosenForEffects } from "../targeting/runtime";
@@ -1357,9 +1356,10 @@ function buildTargetVariants(args: {
     selectionContext?.kind === "discard-choice"
   ) {
     const rawPool = [
-      ...selectionContext.cardCandidateIds.map(
-        (cardId) => String(cardId) as AutomatedActionTargetId,
-      ),
+      // A client doesn't know a facedown card, so it can't choose it.
+      ...selectionContext.cardCandidateIds
+        .filter((cardId) => !cardId.startsWith("hidden:"))
+        .map((cardId) => String(cardId) as AutomatedActionTargetId),
       ...selectionContext.playerCandidateIds.map(
         (playerId) => String(playerId) as AutomatedActionTargetId,
       ),
@@ -1444,8 +1444,16 @@ function buildTargetVariants(args: {
     return uncapped([[]]);
   }
 
+  // Whoever holds a card chooses it, unless a prompt offers it to this player.
+  const choosableCards = analysis.cardCandidates.filter((cardId) => {
+    const card = getProjectedCard(adapter.board, cardId);
+    return !(card?.zone === "hand" && card.ownerId !== analysisPlayerId);
+  });
+  if (analysis.cardCandidates.length > 0 && choosableCards.length === 0) {
+    return uncapped([[]]);
+  }
   const rawPool = [
-    ...analysis.cardCandidates
+    ...choosableCards
       .filter((cardId) => cardId !== excludedTargetId)
       .map((cardId) => String(cardId) as AutomatedActionTargetId),
     ...analysis.playerCandidates.map((playerId) => String(playerId) as AutomatedActionTargetId),
@@ -1771,9 +1779,8 @@ function buildModeVariants(
 }
 
 /**
- * Adds the legal answers. The cards of a mode may only come along when the player is asked for
- * them right away, so a mode of which every answer is refused is tried without cards: the engine
- * asks for them later.
+ * Adds the legal answers. Cards may only come along when this player is asked for them right
+ * away, so an answer that is refused with all of them is tried without: the engine asks later.
  */
 function addVariantCandidates(
   args: {
@@ -1799,7 +1806,7 @@ function addVariantCandidates(
       refused.set(answer, { ...variant, targets: undefined });
     }
   }
-  if (!findModalEffect(effect)) {
+  if (isOnlyAnOptionalFreePlay(effect)) {
     return;
   }
   for (const [answer, variant] of refused) {
