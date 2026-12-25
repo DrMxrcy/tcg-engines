@@ -1,0 +1,33 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/core/engine/server-engine.ts
+  s_e4c6f0cd410830::t_e9352a576c7bd0 115-117
+  s_e4c6f0cd410830::t_9d25a8fcc480bc 218-220
+  s_e4c6f0cd410830::t_c716c40c468ec9 213-217
+  s_e4c6f0cd410830::t_7adb7ea3d2d3e8 273-274
+submodules/lorcana/packages/lorcana/lorcana-engine/src/testing/unseen-ink-answer.test.ts
+  s_e4c6f0cd410830::t_126c69602e5978 135-173
+  s_e4c6f0cd410830::t_a33222610baffc 3-10
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-game/project-board.ts
+  s_e4c6f0cd410830::t_0bee02865b62e7 499-503
+submodules/lorcana/packages/lorcana/lorcana-engine/src/core/runtime/match-runtime.types.ts
+  s_e4c6f0cd410830::t_8beb94ee863409 74-82
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-game/definition.ts
+  s_e4c6f0cd410830::t_c4d32aa1276e4b 226-228,230-231,233
+  s_e4c6f0cd410830::t_cd86b6650b4573 229,232,234-235
+  s_e4c6f0cd410830::t_26754d58ac06b4 36
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3b4403cbc22132480a014f647ce3d9ba59a7d713",
+  "prompts": {},
+  "sessions": {
+    "s_e4c6f0cd410830": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "38c89785-ec19-4d28-bb06-241dd59a7b1c",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
