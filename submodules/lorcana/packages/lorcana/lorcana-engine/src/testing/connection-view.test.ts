@@ -7,6 +7,7 @@ import {
   type ServerMessage,
 } from "#core";
 import { LorcanaServer } from "../lorcana-server";
+import { lorcanaRuntimeConfig } from "../runtime-game";
 import { LorcanaMultiplayerTestEngine, PLAYER_ONE, PLAYER_TWO, createMockCharacter } from "./index";
 
 const card = createMockCharacter({
@@ -98,6 +99,42 @@ describe("what a connection receives", () => {
       });
       expect(named(last(), before)).toEqual([]);
     }
+  });
+
+  it("does not name cards a host's own command or an animation holds", () => {
+    const { ids, server, one, two } = setup();
+    const config = server.engine.getRuntime().getRuntimeConfig();
+    const [mine] = ids("hand", PLAYER_ONE);
+    const [deckCard] = ids("deck", PLAYER_ONE);
+    config.derivePacketAnimations = () => [
+      { id: "a", kind: "test", payload: { mine, deckCard } } as never,
+    ];
+    server.dispatch("passTurn", PLAYER_ONE, { x: deckCard });
+    for (const { last } of [one, two]) {
+      expect(last()).toMatchObject({
+        type: "UPDATE_FULL",
+        processedCommand: { input: { args: { x: "hidden:card" } } },
+      });
+    }
+    expect(one.last()).toMatchObject({ animations: [{ payload: { mine } }] });
+    expect(two.last()).toMatchObject({ animations: [{ payload: { mine: "hidden:card" } }] });
+    expect(named(two.last(), [mine!, deckCard!])).toEqual([]);
+  });
+
+  it("still names a card its viewer saw before the move hid it", () => {
+    const engine = LorcanaMultiplayerTestEngine.createWithFixture({ play: [card] }, {});
+    const [seen] = engine.getCardInstanceIdsInZone("play", PLAYER_ONE);
+    const before = engine.asServer().getState();
+    expect(engine.asServer().manualMoveCard(seen!, "hand:player_one" as never).success).toBe(true);
+    const after = engine.asServer().getState();
+    const mask = (...states: object[]) =>
+      lorcanaRuntimeConfig.maskForViewer!(
+        states as never,
+        { role: "player", playerID: PLAYER_TWO },
+        { seen },
+      );
+    expect(mask(before, after)).toEqual({ seen });
+    expect(mask(after, after)).toEqual({ seen: "hidden:card" });
   });
 
   it("names a card that is played to everyone", () => {

@@ -68,6 +68,13 @@ describe("LorcanaServerEngine persistence records", () => {
     } as unknown as LorcanaServer;
     const adapter = new LorcanaServerEngine(server);
 
+    // Plan 372: what a player sent is not trusted.
+    const { dispatch } = server;
+    const options: unknown[] = [];
+    server.dispatch = (...args) => {
+      options.push(args[3]);
+      return dispatch(...args);
+    };
     const result = adapter.dispatch(
       "playCard",
       "player_two",
@@ -75,6 +82,7 @@ describe("LorcanaServerEngine persistence records", () => {
       { gameId: "game-1", sourceAuthority: "server" },
     );
 
+    expect(options).toEqual([{ sentByPlayer: true }]);
     expect(result.success).toBe(true);
     if (!result.success || result.transition !== "move") return;
     expect(result.acceptedMoveRecord).toMatchObject({

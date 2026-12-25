@@ -49,6 +49,7 @@ const visionary = (effect: object) =>
     ] as never,
   });
 
+const fromPlayer = { sentByPlayer: true };
 const slot = `hidden:inkwell:${PLAYER_ONE}:2`;
 /** Two known ink cards and one from the deck, with the trigger of the end of turn in the bag. */
 const setup = (effect: object) => {
@@ -169,6 +170,64 @@ describe("the answer that names unseen ink by its slot", () => {
       expect(server.getStateID()).toBeGreaterThan(before);
       expect(engine.getCardInstanceIdsInZone("hand", PLAYER_ONE)).toEqual([ink[2]!]);
     }
+  });
+
+  // Plan 372
+  it("is the only one a host may pass on for a player: an id is refused, right or wrong", () => {
+    for (const start of [() => setup(returnInk), setupPending]) {
+      const { engine, ink } = start();
+      const server = engine.asServer();
+      const [bagItem] = engine.getBoard("playerOne").bagEffects;
+      const [pending] = engine.getBoard("playerOne").pendingEffects;
+      const send = (target: string) => {
+        const params = { targets: [target] };
+        return bagItem
+          ? server.dispatch("resolveBag", PLAYER_ONE, { bagId: bagItem.id, params }, fromPlayer)
+          : server.dispatch(
+              "resolveEffect",
+              PLAYER_ONE,
+              { effectId: pending!.id, params },
+              fromPlayer,
+            );
+      };
+      const right = send(String(ink[2]));
+      expect(right).toMatchObject({ success: false, errorCode: "INVALID_MOVE" });
+      expect(right).toEqual(send(String(engine.getCardInstanceIdsInZone("deck", PLAYER_ONE)[0])));
+      expect(send(slot).success).toBe(true);
+      expect(engine.getCardInstanceIdsInZone("hand", PLAYER_ONE)).toEqual([ink[2]!]);
+    }
+  });
+
+  it("no answer, record or message of such a move tells which ids are ink", () => {
+    const { engine, ink } = setup({ type: "gain-lore", amount: 1, target: "CONTROLLER" });
+    expect(engine.asPlayerTwo().passTurn()).toBeSuccessfulCommand();
+    const server = engine.asServer();
+    const { client, server: serverSide } = createInMemoryTransportPair();
+    const received: ServerMessage[] = [];
+    client.onMessage((message) => received.push(message));
+    server.acceptConnection(PLAYER_ONE, serverSide);
+    const args = { a: ink[2], b: engine.getCardInstanceIdsInZone("deck", PLAYER_ONE)[0] };
+    const moves = server.getMoveHistory().length;
+    const result = server.dispatch("passTurn", PLAYER_ONE, args, fromPlayer);
+    expect(result.success).toBe(true);
+    expect(server.getMoveHistory()[moves]).toMatchObject({ moveId: "passTurn", input: { args } });
+    // The trigger that resolves by itself is a later message.
+    expect(received.at(-2)).toMatchObject({
+      type: "UPDATE_FULL",
+      processedCommand: { move: "passTurn", input: { args } },
+    });
+    expect(JSON.stringify([server.getMoveHistory(), received])).not.toContain("unknown:");
+  });
+
+  it("a host can't pass on a server-only move for a player", () => {
+    const { engine } = setup(returnInk);
+    const server = engine.asServer();
+    const before = server.getStateID();
+    const lore = { playerId: PLAYER_ONE, amount: 19 };
+    const refused = server.dispatch("manualSetLore", PLAYER_ONE, lore, fromPlayer);
+    expect(refused).toMatchObject({ success: false, errorCode: "FORBIDDEN" });
+    expect(server.getStateID()).toBe(before);
+    expect(server.dispatch("manualSetLore", PLAYER_ONE, lore).success).toBe(true);
   });
 
   it("an id in a field the move does not read gives no answer", () => {
