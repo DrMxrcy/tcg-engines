@@ -1,0 +1,30 @@
+submodules/agnostic-simulator/packages/simulator-runtime/src/replay-library.ts
+  s_e4c6f0cd410830::t_a6df9d54dbe926 471-472
+  s_e4c6f0cd410830::t_00f2e9f8c79ee9 19,21
+  s_e4c6f0cd410830::t_6efb9f7b405ee7 230-232,234
+submodules/agnostic-simulator/packages/simulator-runtime/src/replay-library.test.ts
+  s_e4c6f0cd410830::t_e8aff612dddc67 209-215
+  s_e4c6f0cd410830::t_0380f4379ed4ec 352-363
+  s_e4c6f0cd410830::t_a7fd6e5c10b053 283
+  s_e4c6f0cd410830::t_8c0989cff28bb1 295-297,304-307
+  s_e4c6f0cd410830::t_e834b144450100 11
+  s_e4c6f0cd410830::t_4c740f4dda95de 322
+  s_e4c6f0cd410830::t_b2164b236642da 298-299
+  s_e4c6f0cd410830::t_49742c7abdddf8 309-311
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "31221947e4b6dee4a251b2792507ac089cf3f0c5",
+  "prompts": {},
+  "sessions": {
+    "s_e4c6f0cd410830": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "38c89785-ec19-4d28-bb06-241dd59a7b1c",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
