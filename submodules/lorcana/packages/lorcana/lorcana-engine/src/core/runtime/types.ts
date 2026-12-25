@@ -176,6 +176,8 @@ export type ChessClockContext = {
   running: boolean;
   activePlayerID?: string;
   startedAtMs?: number;
+  /** How far the host clock went back since `startedAtMs`; see `followHostClock`. */
+  hostSetBackMs?: number;
   pausedReason?: ClockPauseReason;
   players: Record<string, ChessClockPlayerState>;
   config: ChessClockConfig;
@@ -194,6 +196,8 @@ export type PriorityClockContext = {
   running: boolean;
   activePlayerID?: string;
   startedAtMs?: number;
+  /** How far the host clock went back since `startedAtMs`; see `followHostClock`. */
+  hostSetBackMs?: number;
   pausedReason?: ClockPauseReason;
   prioritySeq: number;
   activeWindow?: {
@@ -276,6 +280,8 @@ export type DynamicClockContext = {
   running: boolean;
   activePlayerID?: string;
   startedAtMs?: number;
+  /** How far the host clock went back since `startedAtMs`; see `followHostClock`. */
+  hostSetBackMs?: number;
   pausedReason?: ClockPauseReason;
   players: Record<string, DynamicClockPlayerState>;
   config: DynamicClockConfig;

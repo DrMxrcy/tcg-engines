@@ -312,15 +312,39 @@ describe("Time Control", () => {
       it("an earlier time gives nothing back and is not charged later", () => {
         const before = running();
         const early = settleClocks(before, 90_000);
-        expect(clockOf(early).players).toEqual(clockOf(before).players);
+        expect(consumed(early)).toBe(0);
         expect(consumed(settleClocks(early, 101_000))).toBe(1_000);
         const { time: granted } = grantPriority(before, "p2", 90_000).ctx;
-        expect(granted).toMatchObject({ startedAtMs: 100_000 });
+        expect(granted).toMatchObject({ startedAtMs: 90_000, hostSetBackMs: 10_000 });
         if (granted.mode === "priority") {
           expect(granted.activeWindow?.deadlineMs).toBe(
-            100_000 + granted.config.perPriorityWindowMs,
+            90_000 + granted.config.perPriorityWindowMs,
           );
         }
+      });
+
+      // Plan 354
+      it("goes on after the host clock went back, and does not charge the correction", () => {
+        const hour = 3_600_000;
+        const before = running();
+        clockOf(before).startedAtMs = hour + 100_000;
+        if (before.ctx.time.mode === "priority") before.ctx.time.activeWindow!.deadlineMs += hour;
+        // 5 seconds after the start, the host clock goes back one hour.
+        const back = settleClocks(settleClocks(before, hour + 105_000), 106_000);
+        expect(consumed(back)).toBe(5_000);
+        const thinking = settleClocks(back, 126_000);
+        expect(consumed(thinking)).toBe(25_000);
+        // Corrected: 35 seconds have passed since the start.
+        const corrected = settleClocks(thinking, hour + 135_000);
+        expect(consumed(corrected)).toBe(35_000);
+        expect(clockOf(corrected)).toMatchObject({ startedAtMs: hour + 135_000 });
+        expect(clockOf(corrected).hostSetBackMs).toBeUndefined();
+        if (corrected.ctx.time.mode === "priority") {
+          expect(corrected.ctx.time.activeWindow?.deadlineMs).toBe(
+            hour + 100_000 + corrected.ctx.time.config.perPriorityWindowMs,
+          );
+        }
+        expect(consumed(settleClocks(corrected, hour + 137_000))).toBe(37_000);
       });
 
       it("granting priority charges the player who was on the clock", () => {
