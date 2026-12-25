@@ -1,0 +1,25 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/bot-offers.test.ts
+  s_e4c6f0cd410830::t_dd2deb865873fc 245-274
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/strategy/common.ts
+  s_e4c6f0cd410830::t_96da6416d24253 1,4,85-92,99
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/planner.ts
+  s_e4c6f0cd410830::t_b267cbbdcb5d41 64
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/quest-while-drying.ts
+  s_e4c6f0cd410830::t_9f8fad474b1f5c 1-28
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c85ca6a87eeafd861f4a6658c5f0bd03e5f44c1b",
+  "prompts": {},
+  "sessions": {
+    "s_e4c6f0cd410830": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "38c89785-ec19-4d28-bb06-241dd59a7b1c",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
