@@ -1121,6 +1121,24 @@ function getOrTargetPlayerIds(
   }
 }
 
+const SELF_TARGETS: ReadonlySet<string> = new Set([
+  "SELF",
+  "THIS_CHARACTER",
+  "THIS_ITEM",
+  "THIS_LOCATION",
+]);
+
+/** The targets of a discard that `getOrTargetPlayerIds` reads. */
+const OR_DISCARD_TARGETS: ReadonlySet<string> = new Set([
+  "ALL_PLAYERS",
+  "CONTROLLER",
+  "CURRENT_TURN",
+  "EACH_OPPONENT",
+  "EACH_PLAYER",
+  "OPPONENT",
+  "OPPONENTS",
+]);
+
 function isProjectedOrOptionLegal(
   adapter: AutomatedActionPlannerAdapter,
   effect: Effect | undefined,
@@ -1147,6 +1165,10 @@ function isProjectedOrOptionLegal(
   }
 
   if (effectType === "discard") {
+    // Whose cards another target means is not known here: the engine checks the choice.
+    if (typeof effectRecord.target === "string" && !OR_DISCARD_TARGETS.has(effectRecord.target)) {
+      return true;
+    }
     const requiredCount =
       effectRecord.amount === "all" ? 1 : resolveOrRequiredSelectionCount(effectRecord.amount);
     const filter =
@@ -1203,23 +1225,24 @@ function isProjectedOrOptionLegal(
     );
   }
 
-  // A "banish chosen ..." option is legal exactly like a "return chosen ..." option:
-  // when enough candidates are in play (CR 6.1.5.2).
-  const isChosenBanish =
-    effectType === "banish" &&
-    !!effectRecord.target &&
-    typeof effectRecord.target === "object" &&
-    (effectRecord.target as Record<string, unknown>).selector === "chosen";
-
-  if (effectType === "return-to-hand" || isChosenBanish) {
+  if (effectType === "return-to-hand" || effectType === "banish") {
     const target =
       effectRecord.target && typeof effectRecord.target === "object"
         ? (effectRecord.target as Record<string, unknown>)
         : undefined;
-    if (!target || target.selector !== "chosen") {
-      return false;
+    if (
+      target?.selector === "self" ||
+      (typeof effectRecord.target === "string" && SELF_TARGETS.has(effectRecord.target))
+    ) {
+      const zone = getProjectedCard(adapter.board, sourceCardId)?.zone;
+      return zone === "play" || zone === "limbo";
+    }
+    // Any other target is not read here: the engine checks the choice.
+    if (target?.selector !== "chosen") {
+      return true;
     }
 
+    // Legal when enough candidates are in play (CR 6.1.5.2).
     const requiredCount = resolveOrRequiredSelectionCount(target.count);
     const owner =
       target.owner === "you" || target.owner === "opponent" || target.owner === "any"
@@ -1245,15 +1268,6 @@ function isProjectedOrOptionLegal(
       });
 
     return candidates.length >= requiredCount;
-  }
-
-  if (effectType === "banish") {
-    if (effectRecord.target !== "SELF") {
-      return false;
-    }
-
-    const zone = getProjectedCard(adapter.board, sourceCardId)?.zone;
-    return zone === "play" || zone === "limbo";
   }
 
   return true;
@@ -2928,20 +2942,22 @@ function buildAbilityCostSelectionGroups(args: {
       selectionGroupTotals.push(1);
       return true;
     }
-    if (pool.length > searchCaps.targetPool) {
+    // A payment needs `count` cards, whatever the cap.
+    const poolCap = Math.max(searchCaps.targetPool, count);
+    if (pool.length > poolCap) {
       diagnostics.push({
         kind: "overflow-skip",
         family,
-        reason: "Ability cost pool exceeds the configured automation search cap",
-        cap: searchCaps.targetPool,
+        reason:
+          "Ability cost pool exceeds the configured automation search cap; keeping the first cards",
+        cap: poolCap,
         actual: pool.length,
         sourceCardId: cardId,
       });
-      return false;
     }
 
     const { combinations, overflow } = enumerateBoundedCombinations(
-      pool,
+      pool.slice(0, poolCap),
       count,
       count,
       searchCaps.targetCombinationsPerFamily,
