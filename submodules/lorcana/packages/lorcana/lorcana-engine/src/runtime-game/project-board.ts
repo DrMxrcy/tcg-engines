@@ -495,7 +495,37 @@ export function collectChoiceCardIds(
   return ids;
 }
 
-/** The cards this viewer is choosing among in an open prompt. */
+/** Facedown ink this player never saw: a slot to them, until the game is over (CR 7.5.4). */
+function isUnseenInk(state: LorcanaMatchState, roleCtx: ViewRoleContext, cardId: string): boolean {
+  if (roleCtx.role !== "player" || state.ctx.status.gameEnded === true) return false;
+  const { cardIndex, cardMeta } = state.ctx.zones.private;
+  const zoneKey = Object.hasOwn(cardIndex, cardId) ? cardIndex[cardId]?.zoneKey : undefined;
+  return (
+    zoneKey?.startsWith("inkwell:") === true &&
+    (zoneKey !== `inkwell:${roleCtx.playerID}` ||
+      (cardMeta[cardId] as LorcanaCardMeta | undefined)?.unseenInk === true) &&
+    !isCardVisibleToRole(state, cardId, roleCtx)
+  );
+}
+
+/** Names the ink the viewer never saw by its slot, the id it has on their board. */
+function nameUnseenInkBySlot<T>(value: T, state: LorcanaMatchState, roleCtx: ViewRoleContext): T {
+  if (typeof value === "string") {
+    if (!isUnseenInk(state, roleCtx, value)) return value;
+    const { cardIndex, zoneCards } = state.ctx.zones.private;
+    const zoneKey = cardIndex[value]!.zoneKey;
+    return `hidden:${zoneKey}:${zoneCards[zoneKey]?.indexOf(value as string as CardInstanceId)}` as T;
+  }
+  if (Array.isArray(value)) {
+    return value.map((entry) => nameUnseenInkBySlot(entry, state, roleCtx)) as T;
+  }
+  if (!value || typeof value !== "object") return value;
+  return Object.fromEntries(
+    Object.entries(value).map(([key, child]) => [key, nameUnseenInkBySlot(child, state, roleCtx)]),
+  ) as T;
+}
+
+/** The cards this viewer is choosing among in an open prompt, without the ink they never saw. */
 export function getOfferedCardIds(
   state: LorcanaMatchState,
   roleCtx: ViewRoleContext,
@@ -510,6 +540,9 @@ export function getOfferedCardIds(
     if (isViewerTheChooser(roleCtx, entry.chooserId ?? entry.controllerId)) {
       collectChoiceCardIds(entry.selectionContext, offered);
     }
+  }
+  for (const cardId of offered) {
+    if (isUnseenInk(state, roleCtx, cardId)) offered.delete(cardId);
   }
   return offered;
 }
@@ -534,8 +567,14 @@ export function filterLorcanaGForViewer(
   const isHidden = createHiddenIdCheck(state, roleCtx, offeredCardIds);
   const redact = <T>(value: T): T => redactHiddenIdsInG(value, isHidden) as T;
 
-  const filterChoice = <T>(entry: T): T =>
-    redact(sanitizeProjectedBagPayload(entry, state, roleCtx)) as T;
+  const filterChoice = <T extends { chooserId?: unknown; controllerId?: unknown }>(entry: T): T => {
+    const sanitized = sanitizeProjectedBagPayload(entry, state, roleCtx) as T;
+    return redact(
+      isViewerTheChooser(roleCtx, entry.chooserId ?? entry.controllerId)
+        ? nameUnseenInkBySlot(sanitized, state, roleCtx)
+        : sanitized,
+    );
+  };
 
   // Conditions count these cards ("if you've put a card under her this turn"), so a hidden one
   // stays under the id of its slot in the filtered zones, which has an owner but no name. In a
@@ -1088,7 +1127,6 @@ export function projectLorcanaBoardView(
     pendingEffects: projection.pendingEffects
       .filter((pendingEffect) => pendingEffect.source !== "priority")
       .map((pendingEffect) => {
-        const payload = sanitizeProjectedBagPayload(pendingEffect.payload, state, roleCtx);
         const payloadRecord =
           pendingEffect.payload && typeof pendingEffect.payload === "object"
             ? (pendingEffect.payload as { chooserId?: unknown; controllerId?: unknown })
@@ -1096,6 +1134,10 @@ export function projectLorcanaBoardView(
         const redactForViewer =
           roleCtx.role !== "judge" &&
           !isViewerTheChooser(roleCtx, payloadRecord?.chooserId ?? payloadRecord?.controllerId);
+        const sanitizedPayload = sanitizeProjectedBagPayload(pendingEffect.payload, state, roleCtx);
+        const payload = redactForViewer
+          ? sanitizedPayload
+          : nameUnseenInkBySlot(sanitizedPayload, state, roleCtx);
         const redact = <T>(value: T): T =>
           redactForViewer ? (redactHiddenCardReferences(value, state, roleCtx) as T) : value;
         const visiblePayload =
@@ -1162,7 +1204,7 @@ export function projectLorcanaBoardView(
           entry.resolutionInput,
           entry.eventCardPlayed,
         );
-      const selectionContext = conditionMet
+      const rawSelectionContext = conditionMet
         ? buildResolutionSelectionContext({
             origin: "bag",
             requestId: entry.id,
@@ -1176,10 +1218,13 @@ export function projectLorcanaBoardView(
             legalChoiceIndices,
           })
         : undefined;
-      const chooserId = selectionContext?.chooserId ?? entry.chooserId;
+      const chooserId = rawSelectionContext?.chooserId ?? entry.chooserId;
       const redactForViewer =
         roleCtx.role !== "judge" && !isViewerTheChooser(roleCtx, chooserId ?? entry.controllerId);
-      const payload = sanitizeProjectedBagPayload(entry, state, roleCtx);
+      const nameInk = <T>(value: T): T =>
+        redactForViewer ? value : nameUnseenInkBySlot(value, state, roleCtx);
+      const selectionContext = nameInk(rawSelectionContext);
+      const payload = nameInk(sanitizeProjectedBagPayload(entry, state, roleCtx));
       // Nobody has searched yet while the ability waits: its deck cards are shown by the
       // prompt that follows (CR 7.2.2).
       const offeredByEntry = new Set(

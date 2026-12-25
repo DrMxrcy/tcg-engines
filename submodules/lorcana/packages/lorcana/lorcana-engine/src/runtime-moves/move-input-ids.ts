@@ -1,4 +1,5 @@
 import type { MoveRecord, RuntimeValidationResult } from "#core";
+import type { LorcanaG } from "../types";
 import { SLOTTED_TARGET_SLOT_KEYS, isSlottedTargetInput } from "../targeting/slotted-targets";
 
 const ID_KEYS = new Set([
@@ -76,7 +77,59 @@ export function findMalformedIdField(args: unknown): string | undefined {
   return Object.entries(args).find(([key, value]) => !isWellFormed(key, value))?.[0];
 }
 
-/** Refuse a move whose id fields are malformed before the move's own checks read them. */
+type MoveContext = Parameters<MoveRecord[string]["execute"]>[0];
+
+/** The ids a value holds, at any depth. */
+function collectIds(value: unknown, ids: Set<string>): Set<string> {
+  if (typeof value === "string") ids.add(value);
+  else if (value && typeof value === "object") {
+    for (const child of Object.values(value)) collectIds(child, ids);
+  }
+  return ids;
+}
+
+/**
+ * A prompt names the facedown ink its chooser never saw by its slot (`hidden:inkwell:<player>:<n>`,
+ * CR 7.5.4). Gives the arguments of the answer the ids of those cards; only for cards the open
+ * prompt offers this player, so a slot can't be used to test other cards.
+ */
+function withOfferedInkIds<
+  T extends { args?: unknown; G: unknown; playerId?: unknown; framework: { state: unknown } },
+>(ctx: T): T {
+  if (!JSON.stringify(ctx.args ?? null).includes('"hidden:inkwell:')) return ctx;
+  const { cardIndex, zoneCards } = (ctx.framework.state as MoveContext["framework"]["state"])
+    ._zonesPrivate;
+  const { pendingEffects, triggeredAbilities } = ctx.G as LorcanaG;
+  const offered = new Set<string>();
+  for (const entry of [...(pendingEffects ?? []), ...(triggeredAbilities?.bag.items ?? [])] as {
+    chooserId?: unknown;
+    controllerId?: unknown;
+    selectionContext?: unknown;
+  }[]) {
+    if ((entry.chooserId ?? entry.controllerId) === ctx.playerId) {
+      collectIds(entry.selectionContext, offered);
+    }
+  }
+  const translate = (value: unknown): unknown => {
+    if (typeof value === "string") {
+      // In a filtered state the slot is the id of the card itself.
+      if (!value.startsWith("hidden:inkwell:") || Object.hasOwn(cardIndex, value)) return value;
+      const separator = value.lastIndexOf(":");
+      const cardId =
+        zoneCards[value.slice("hidden:".length, separator)]?.[Number(value.slice(separator + 1))];
+      return cardId !== undefined && offered.has(cardId) ? cardId : value;
+    }
+    if (Array.isArray(value)) return value.map(translate);
+    if (!value || typeof value !== "object") return value;
+    return Object.fromEntries(Object.entries(value).map(([key, child]) => [key, translate(child)]));
+  };
+  return { ...ctx, args: translate(ctx.args) };
+}
+
+/**
+ * Refuse a move whose id fields are malformed before the move's own checks read them, and
+ * name the facedown ink of an answer (see `withOfferedInkIds`).
+ */
 export function withIdFieldChecks(moves: MoveRecord): MoveRecord {
   return Object.fromEntries(
     Object.entries(moves).map(([moveId, move]) => [
@@ -97,8 +150,9 @@ export function withIdFieldChecks(moves: MoveRecord): MoveRecord {
               errorCode: "MALFORMED_MOVE_INPUT",
             };
           }
-          return move.validate?.(ctx) ?? { valid: true };
+          return move.validate?.(withOfferedInkIds(ctx)) ?? { valid: true };
         },
+        execute: (ctx: MoveContext) => move.execute(withOfferedInkIds(ctx)),
       },
     ]),
   );
