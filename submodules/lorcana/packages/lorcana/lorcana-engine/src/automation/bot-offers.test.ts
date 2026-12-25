@@ -221,6 +221,32 @@ describe("the bot's choice of what to pay with", () => {
     }
   });
 
+  // Plan 359, release review
+  it("offers the one character that can pay an exert cost among more than the cap", () => {
+    const card = payer({ exertCharacters: 1, exertCharactersClassification: "Prince" });
+    const prince = createMockCharacter({
+      id: "bot-prince",
+      name: "Z Prince",
+      cost: 1,
+      classifications: ["Prince"],
+    });
+    const other = createMockCharacter({ id: "bot-commoner", name: "A Commoner", cost: 1 });
+    const engine = LorcanaMultiplayerTestEngine.createWithFixture({
+      play: [
+        { card, isDrying: false },
+        ...Array.from({ length: 5 }, () => ({ card: other, isDrying: false })),
+        ...Array.from({ length: 5 }, () => ({ card: prince, isDrying: false, exerted: true })),
+        ...Array.from({ length: 5 }, () => ({ card: prince, isDrying: true })),
+        { card: prince, isDrying: false },
+      ],
+      deck: 3,
+    });
+    const payment = engine.getCardInstanceIdsInZone("play", PLAYER_ONE).at(-1);
+    expect(activations(engine).map((candidate) => (candidate as { costs?: object }).costs)).toEqual(
+      [{ exertCharacters: [payment] }],
+    );
+  });
+
   it("offers a Duo Shift onto one character of each name", () => {
     const mickey = createMockCharacter({ id: "bot-mickey", name: "Mickey", cost: 1 });
     const minnie = createMockCharacter({ id: "bot-minnie", name: "Minnie", cost: 1 });

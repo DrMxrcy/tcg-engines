@@ -2851,9 +2851,22 @@ function buildAbilityCostSelectionGroups(args: {
   const requiredBanishCharacters = ability.cost?.banishCharacter ? 1 : 0;
   const requiredDiscardCards = getRequiredDiscardCardCostCount(ability);
 
-  const exertCandidatePool = actorCharacters.filter(
-    (characterId) => !(ability.cost?.exert === true && characterId === cardId),
-  );
+  // Only characters that can pay: the pool is cut at the search cap.
+  const requiredClassification = ability.cost?.exertCharactersClassification;
+  const exertCandidatePool = actorCharacters.filter((characterId) => {
+    const character = getProjectedCard(adapter.board, characterId);
+    const definition = adapter.getDefinitionByInstanceId(characterId);
+    const classifications =
+      (definition && "classifications" in definition ? definition.classifications : undefined) ??
+      [];
+    return (
+      character?.exerted !== true &&
+      character?.drying !== true &&
+      (!requiredClassification ||
+        classifications.some((classification) => classification === requiredClassification)) &&
+      !(ability.cost?.exert === true && characterId === cardId)
+    );
+  });
   const exertItemPool = actorPlayCards.filter(
     (candidateId) =>
       adapter.getDefinitionByInstanceId(candidateId)?.cardType === "item" &&
