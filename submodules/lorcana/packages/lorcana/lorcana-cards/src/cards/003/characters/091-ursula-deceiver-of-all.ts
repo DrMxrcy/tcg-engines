@@ -51,6 +51,7 @@ export const ursulaDeceiverOfAll: CharacterCard = {
           cost: "free",
           filter: {
             cardType: "song",
+            sameInstanceAsTriggerSource: true,
           },
           from: "discard",
           type: "play-card",

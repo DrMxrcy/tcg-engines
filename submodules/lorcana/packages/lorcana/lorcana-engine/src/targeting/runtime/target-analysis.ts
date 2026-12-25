@@ -87,6 +87,7 @@ type PlayCardSelectionDescriptor = {
     sameNameAsSource?: boolean;
     sameNameAsChosenCard?: boolean;
     sameInstanceAsTriggerSubject?: boolean;
+    sameInstanceAsTriggerSource?: boolean;
     inEventSnapshotCardsUnder?: boolean;
     inEventSnapshotDiscardedCards?: boolean;
   };
@@ -1599,6 +1600,13 @@ function matchesPlayCardSelectionCriteria(
   }
 
   if (filter.sameInstanceAsTriggerSubject === true && eventSnapshot?.subjectCardId !== cardId) {
+    return false;
+  }
+
+  if (
+    filter.sameInstanceAsTriggerSource === true &&
+    eventSnapshot?.triggerSourceCardId !== cardId
+  ) {
     return false;
   }
 

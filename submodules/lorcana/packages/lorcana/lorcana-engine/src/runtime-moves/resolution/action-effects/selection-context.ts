@@ -1473,6 +1473,7 @@ function isNameRestrictedPlayCard(effectRecord: Record<string, unknown>): boolea
     filterRecord.sameNameAsChosenCard === true ||
     filterRecord.sameInstanceAsSource === true ||
     filterRecord.sameInstanceAsTriggerSubject === true ||
+    filterRecord.sameInstanceAsTriggerSource === true ||
     filterRecord.inEventSnapshotDiscardedCards === true ||
     filterRecord.inEventSnapshotCardsUnder === true
   );
@@ -1729,6 +1730,12 @@ function getEligibleZoneCardsForPlayCardEffect(
       if (
         filterRecord.sameInstanceAsTriggerSubject === true &&
         args.resolutionInput.eventSnapshot?.subjectCardId !== cardId
+      ) {
+        return false;
+      }
+      if (
+        filterRecord.sameInstanceAsTriggerSource === true &&
+        args.resolutionInput.eventSnapshot?.triggerSourceCardId !== cardId
       ) {
         return false;
       }
