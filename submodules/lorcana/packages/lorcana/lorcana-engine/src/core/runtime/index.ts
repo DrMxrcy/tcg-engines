@@ -271,16 +271,6 @@ export type {
 } from "./auth";
 export { SimpleAuthProvider, AuthService, AccessControl, AuditLogger } from "./auth";
 
-// Security (Phase 8)
-export type { SecurityPolicy, SecurityCheckResult, RateLimitEntry } from "./security";
-export {
-  DEFAULT_SECURITY_POLICY,
-  InputValidator,
-  RateLimiter,
-  StateSanitizer,
-  SecurityManager,
-} from "./security";
-
 // MultiplayerEngine - Server-side game engine
 export type {
   EnginePlayer,

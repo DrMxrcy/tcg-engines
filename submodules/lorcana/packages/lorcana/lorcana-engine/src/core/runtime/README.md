@@ -178,7 +178,7 @@ This replaces the current split where framework internals (`InternalState`) live
 - `match-runtime.validation.ts`
 - `match-runtime.utils.ts`
 
-### ✅ Phase 8: Performance, Security Hardening, and Docs
+### ✅ Phase 8: Performance and Docs
 
 **Status: COMPLETE**
 
@@ -187,11 +187,6 @@ This replaces the current split where framework internals (`InternalState`) live
   - `PerformanceMonitor` for runtime metrics
   - State size measurement
   - Benchmark suites and comparison
-- [x] **Security Hardening** (`security.ts`)
-  - `InputValidator` for command validation
-  - `RateLimiter` for request throttling
-  - `StateSanitizer` for safe command logging
-  - `SecurityManager` for centralized security
 - [x] **Documentation**
   - [Runtime Migration Guide](../../docs/RUNTIME_MIGRATION_GUIDE.md)
   - API documentation in code
@@ -200,7 +195,6 @@ This replaces the current split where framework internals (`InternalState`) live
 **Files:**
 
 - `benchmark.ts`
-- `security.ts`
 - `../../docs/RUNTIME_MIGRATION_GUIDE.md`
 
 ## API Usage
