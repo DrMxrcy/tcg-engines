@@ -1,0 +1,30 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-game/definition.ts
+  s_e4c6f0cd410830::t_a67fa793e6e02a 241-243
+  s_e4c6f0cd410830::t_04e2d31f2fb2ea 247
+  s_e4c6f0cd410830::t_a821d83181028f 249
+  s_e4c6f0cd410830::t_40d587e5856648 227-229
+  s_e4c6f0cd410830::t_03fd6b0a90010e 245
+  s_e4c6f0cd410830::t_720c3af9dcbdb0 235-237
+  s_e4c6f0cd410830::t_142894bcdbe3c0 238-239
+submodules/lorcana/packages/lorcana/lorcana-engine/src/testing/early-targets.test.ts
+  s_e4c6f0cd410830::t_e163312b95409f 344-350
+  s_e4c6f0cd410830::t_a5d899cf081420 335-343,351-386
+submodules/lorcana/packages/lorcana/lorcana-engine/src/testing/promotion-review-boundaries.test.ts
+  s_e4c6f0cd410830::t_bd8b4e856de38a 323,326-328
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1ed9b9ee7b142816b1268c615fcbdff7cbf613b3",
+  "prompts": {},
+  "sessions": {
+    "s_e4c6f0cd410830": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "38c89785-ec19-4d28-bb06-241dd59a7b1c",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
