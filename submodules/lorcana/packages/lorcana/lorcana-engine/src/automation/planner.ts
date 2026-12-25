@@ -728,7 +728,19 @@ function buildScryDestinations(args: {
   const selections: AutomatedActionDestinationSelection[] = [];
   // Same minimums as validateScrySelection (requiresLookedAtLeast lifts one).
   const mins = destinationRules.map((destination) =>
-    Math.max(0, Math.floor(getScryDestinationMin(destination, lookedAtCards.length))),
+    Math.max(
+      0,
+      Math.floor(
+        getScryDestinationMin(
+          destination,
+          lookedAtCards.length,
+          () =>
+            lookedAtCards.filter((cardId) =>
+              cardMatchesScryDestination(adapter, cardId, destination, analysisPlayerId),
+            ).length,
+        ),
+      ),
+    ),
   );
 
   for (const [index, destination] of destinationRules.entries()) {

@@ -48,6 +48,38 @@ describe("Sisu - Uniting Dragon", () => {
       expect(testEngine.asPlayerOne().getCardZone(dragonOne)).toBe("hand");
     });
 
+    it("the revealed Dragon can't stay out of the hand, and everyone sees it", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+        play: [sisuUnitingDragon],
+        deck: [nonDragon, dragonOne],
+      });
+      const player = testEngine.asPlayerOne();
+      const dragonId = testEngine.findCardInstanceId(dragonOne, "deck", PLAYER_ONE);
+      expect(player.quest(sisuUnitingDragon)).toBeSuccessfulCommand();
+      for (const destinations of [
+        [{ zone: "deck-top" as const, cards: [dragonOne] }],
+        [{ zone: "deck-bottom" as const, cards: [dragonOne] }],
+      ]) {
+        player.resolveOnlyBag();
+        expect(player.resolveNextPending({ destinations })).not.toBeSuccessfulCommand();
+      }
+      const publicLog = testEngine
+        .getServerEngine()
+        .getRuntime()
+        .getMoveLogHistory()
+        .flatMap((entry) => entry.public);
+      expect(JSON.stringify(publicLog)).toContain(dragonId);
+      expect(
+        player.resolveNextPending({ destinations: [{ zone: "hand", cards: [dragonOne] }] }),
+      ).toBeSuccessfulCommand();
+      expect(player.getCardZone(dragonOne)).toBe("hand");
+      // The next card is no Dragon, so none is required for the hand.
+      expect(
+        player.resolveNextPending({ destinations: [{ zone: "deck-top", cards: [nonDragon] }] }),
+      ).toBeSuccessfulCommand();
+      expect(player.getCardZone(nonDragon)).toBe("deck");
+    });
+
     it("puts non-dragon on top of deck when player chooses top", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
         play: [sisuUnitingDragon],

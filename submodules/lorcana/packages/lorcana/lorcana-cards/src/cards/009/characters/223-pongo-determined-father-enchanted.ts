@@ -55,6 +55,7 @@ export const pongoDeterminedFatherEnchanted: CharacterCard = {
         destinations: [
           {
             zone: "hand",
+            remainder: true,
             min: 0,
             max: 1,
             filter: {

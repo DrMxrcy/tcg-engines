@@ -347,13 +347,22 @@ export function scryDestinationAcceptsDefinition(
   return filters.every((filter) => evaluateSingleFilter(cardDefinition, filter));
 }
 
-export function getScryDestinationMin(destination: ScryDestination, lookedAtCount: number): number {
+/**
+ * Fewest cards that go to the destination. With a filter, never more than match it
+ * ("If it's a character card, put it into your hand").
+ */
+export function getScryDestinationMin(
+  destination: ScryDestination,
+  lookedAtCount: number,
+  countMatching: () => number,
+): number {
   if (lookedAtCount < (destination.requiresLookedAtLeast ?? 0)) return 0;
-  return typeof destination.min === "number" &&
-    Number.isFinite(destination.min) &&
-    destination.min >= 0
-    ? destination.min
-    : 0;
+  const min =
+    typeof destination.min === "number" && Number.isFinite(destination.min) && destination.min >= 0
+      ? destination.min
+      : 0;
+  const hasFilter = normalizeScryFilters(destination.filters ?? destination.filter).length > 0;
+  return min > 0 && hasFilter ? Math.min(min, countMatching()) : min;
 }
 
 function getScryDestinationMax(destination: ScryDestination): number {
@@ -496,7 +505,15 @@ export function validateScrySelection(
         `Not enough looked-at cards for scry destination ${destination.zone}.`,
       );
     }
-    if (cardsForDestination.length < getScryDestinationMin(destination, lookedAtCards.length)) {
+    const min = getScryDestinationMin(
+      destination,
+      lookedAtCards.length,
+      () =>
+        lookedAtCards.filter((cardId) =>
+          passesScryFilter(ctx, cardId, destination, scryDeckPlayerId),
+        ).length,
+    );
+    if (cardsForDestination.length < min) {
       return createInvalidScrySelection(
         `Not enough cards were selected for scry destination ${destination.zone}.`,
       );

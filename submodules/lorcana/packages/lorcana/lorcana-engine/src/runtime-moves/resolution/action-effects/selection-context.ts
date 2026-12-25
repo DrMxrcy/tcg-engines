@@ -8,6 +8,7 @@ import type {
   LorcanaCardDefinition,
   MoveDamageEffect,
   ScryCardOrdering,
+  ScryDestination,
 } from "@tcg/lorcana-types";
 import type { CardPlayedPayload, LorcanaG, PendingActionResolutionInput } from "../../../types";
 import type {
@@ -23,6 +24,7 @@ import type {
 } from "../../../types";
 import type { DiscardEffect, PlayCardEffect, SearchDeckEffect } from "@tcg/lorcana-types";
 import { matchesPlayableCardCriteria } from "./play-card-effect";
+import { getScryDestinationMin, scryDestinationAcceptsDefinition } from "./scry-effect";
 import { matchesSearchFilter } from "./search-deck-effect";
 import type { ActionResolutionInput } from "./types";
 import { matchesCardFilterArray } from "./card-filter-match-utils";
@@ -860,7 +862,17 @@ function buildScrySelectionContext(
     destinationRules: destinations.map((destination, index) => ({
       id: `${args.requestId}:${destination.zone ?? "destination"}:${index}`,
       zone: String(destination.zone),
-      min: getRecordNumber(destination, "min") ?? 0,
+      min: getScryDestinationMin(
+        destination as unknown as ScryDestination,
+        revealedCardIds.length,
+        () =>
+          revealedCardIds.filter((cardId) =>
+            scryDestinationAcceptsDefinition(
+              args.ctx.cards.getDefinition(cardId) as LorcanaCardDefinition | undefined,
+              destination as unknown as ScryDestination,
+            ),
+          ).length,
+      ),
       max: getRecordNumber(destination, "max") ?? null,
       remainder: destination.remainder === true,
       label: getRecordString(destination, "label"),

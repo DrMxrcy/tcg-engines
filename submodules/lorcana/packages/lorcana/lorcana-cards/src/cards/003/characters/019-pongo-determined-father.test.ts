@@ -57,6 +57,25 @@ describe("Pongo - Determined Father", () => {
       expect(testEngine.asPlayerOne().getCardZone(fillerA)).toBe("deck");
     });
 
+    it("the revealed character can't stay out of the hand", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+        play: [{ card: pongoDeterminedFather, isDrying: false }],
+        inkwell: 2,
+        deck: [fillerA, characterCard],
+      });
+      const player = testEngine.asPlayerOne();
+      expect(
+        player.activateAbility(pongoDeterminedFather, { ability: "TWILIGHT BARK" }),
+      ).toBeSuccessfulCommand();
+      expect(
+        player.resolveNextPending({
+          destinations: [{ zone: "deck-bottom", cards: [characterCard] }],
+        }),
+      ).not.toBeSuccessfulCommand();
+      expect(player.resolveNextPending({ destinations: [] })).toBeSuccessfulCommand();
+      expect(player.getCardZone(characterCard)).toBe("hand");
+    });
+
     it("puts the top card on the bottom of the deck when it's not a character card", () => {
       // deck array: last element = top of deck; nonCharacterCard is at top
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({

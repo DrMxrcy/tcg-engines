@@ -21,7 +21,7 @@ describe("Mulan - Reflecting", () => {
     testEngine.asPlayerOne().quest(mulanId);
 
     // Resolve the triggered ability bag
-    testEngine.asPlayerOne().resolvePendingByCard(mulanReflecting);
+    testEngine.asPlayerOne().resolvePendingByCard(mulanReflecting, { resolveOptional: true });
 
     // Resolve the scry — choose to play the song for free
     testEngine.asPlayerOne().resolveNextPending({
@@ -59,7 +59,7 @@ describe("Mulan - Reflecting", () => {
     testEngine.asPlayerOne().quest(mulanId);
 
     // Resolve triggers
-    testEngine.asPlayerOne().resolvePendingByCard(mulanReflecting);
+    testEngine.asPlayerOne().resolvePendingByCard(mulanReflecting, { resolveOptional: true });
 
     // Non-song doesn't match the play filter — resolve scry with no selection
     testEngine.asPlayerOne().resolveNextPending({ destinations: [] });
@@ -68,6 +68,24 @@ describe("Mulan - Reflecting", () => {
       gastonId
     ]?.zoneKey;
     expect(gastonZone?.startsWith("deck")).toBe(true);
+  });
+
+  it("may leave the top card unrevealed", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      play: [{ card: mulanReflecting, isDrying: false }],
+      deck: [bePrepared],
+    });
+    const player = testEngine.asPlayerOne();
+    const topId = testEngine.findCardInstanceId(bePrepared, "deck", PLAYER_ONE);
+    expect(player.quest(mulanReflecting)).toBeSuccessfulCommand();
+    expect(player.resolveOnlyBag({ resolveOptional: false })).toBeSuccessfulCommand();
+    expect(player.getPendingEffects()).toHaveLength(0);
+    const publicLog = testEngine
+      .getServerEngine()
+      .getRuntime()
+      .getMoveLogHistory()
+      .flatMap((entry) => entry.public);
+    expect(JSON.stringify(publicLog)).not.toContain(topId);
   });
 
   it("ruling: a revealed song you choose not to play is returned to the top of your deck", () => {
@@ -79,7 +97,7 @@ describe("Mulan - Reflecting", () => {
     const deckBefore = testEngine.getCardInstanceIdsInZone("deck", PLAYER_ONE);
 
     expect(testEngine.asPlayerOne().quest(mulanReflecting)).toBeSuccessfulCommand();
-    expect(testEngine.asPlayerOne().resolvePendingByCard(mulanReflecting)).toBeSuccessfulCommand();
+    expect(testEngine.asPlayerOne().resolvePendingByCard(mulanReflecting, { resolveOptional: true })).toBeSuccessfulCommand();
 
     // Decline to play the revealed song.
     expect(

@@ -45,12 +45,13 @@ export const sisuUnitingDragon: CharacterCard = {
     {
       effect: {
         type: "scry",
+        revealAll: true,
         amount: 1,
         repeatOnHandMatch: true,
         destinations: [
           {
             zone: "hand",
-            min: 0,
+            min: 1,
             max: 1,
             filters: [
               {

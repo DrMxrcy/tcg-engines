@@ -64,6 +64,7 @@ export const simbaKingInTheMakingEnchanted: CharacterCard = {
         chooser: "CONTROLLER",
         effect: {
           type: "scry",
+          revealAll: true,
           amount: 1,
           destinations: [
             {

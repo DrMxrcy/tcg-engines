@@ -53,6 +53,7 @@ export const luckyThe15thPuppy: CharacterCard = {
       },
       effect: {
         type: "scry",
+        revealAll: true,
         amount: 3,
         target: "CONTROLLER",
         destinations: [
