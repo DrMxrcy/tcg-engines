@@ -320,9 +320,12 @@ describe("promotion review: deferred choices and ownership", () => {
     expect(
       g.asPlayerOne().resolveNextPending({ resolveOptional: true, targets: [own] }),
     ).not.toBeSuccessfulCommand();
+    // The hand is shown after the yes, so its cards can't be named before.
     expect(
       g.asPlayerOne().resolveNextPending({ resolveOptional: true, targets: [enemy] }),
-    ).toBeSuccessfulCommand();
+    ).not.toBeSuccessfulCommand();
+    expect(g.asPlayerOne().resolveNextPending({ resolveOptional: true })).toBeSuccessfulCommand();
+    expect(g.asPlayerOne().resolveNextPending({ targets: [enemy] })).toBeSuccessfulCommand();
     expect(g.asPlayerTwo().getCardZone(enemy)).toBe("discard");
     expect(g.asPlayerOne().getCardZone(own)).toBe("hand");
   });
