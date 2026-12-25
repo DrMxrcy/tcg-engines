@@ -185,8 +185,12 @@ export function withIdFieldChecks(moves: MoveRecord): MoveRecord {
           const result = move.validate?.(withOfferedInkIds(ctx, inkIds)) ?? { valid: true };
           if (result.valid || inkIds.size === 0) return result;
           // The refusal goes to the player, who may not learn which card the slot holds: one
-          // text for all, since the text of a check names or compares ids.
-          return { ...result, error: "This answer is not legal for the ink that was chosen" };
+          // refusal for all, since a check names, counts or compares ids.
+          return {
+            valid: false,
+            error: "This answer is not legal for the ink that was chosen",
+            errorCode: "INVALID_ACTION_TARGET",
+          };
         },
         execute: (ctx: MoveContext) => move.execute(withOfferedInkIds(ctx)),
       },
