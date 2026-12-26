@@ -37,3 +37,4 @@ created: 2026-12-24
 ## ⚖️ Rulings
 
 - **Ruling (2026-12-25, agent):** RAV_Kyle, 2026-11-04: Supercharge replaces one drop of a multi-drop gain under the current rules; the next rules release changes this to all. The engine already offers all three. Owner to decide whether to follow the current rule until then.
+- **Ruling (2026-12-26, owner):** Follow the rules that are in effect now: Baymax - Amped Up replaces one drop of a multi-drop gain. Switch to all drops when the next rules release takes effect. In general, the engine follows the current rules, not announced changes.
