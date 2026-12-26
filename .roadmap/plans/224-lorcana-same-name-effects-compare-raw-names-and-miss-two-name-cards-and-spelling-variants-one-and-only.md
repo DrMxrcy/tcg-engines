@@ -43,3 +43,4 @@ bugsFound: 257
 
 - **Ruling (2026-12-23, agent):** 2026-12-23: no official source found on whether "Vaiana" (P2-026) counts as "Moana" for name effects or the 4-copy limit (two web searches over the Comprehensive Rules, tournament rules and set release notes; none mentions Vaiana). Per the plan, nothing changes: the engine keeps two different names. Ravensburger card data shares deck_building_id "moana-vaiana", which hints at one card for deck building but is not a ruling.
 - **Ruling (2026-12-23, agent):** 2026-12-23: "Fails if" guard checked: Resolver, target analysis, picker and bot use the same hasSameName / cardHasName helpers; the verifier traced agreement on the changed paths.
+- **Ruling (2026-12-25, agent):** Overturned for Vaiana: a moderator says Vaiana and Moana are the same character. See BUG-393.

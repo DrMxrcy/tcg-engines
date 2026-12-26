@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "1.0.0",
-  "nextId": 390,
+  "nextId": 398,
   "items": [
     {
       "id": 1,
@@ -3382,6 +3382,70 @@
       "type": "bug",
       "version": "0.8.11",
       "file": "plans/389-lorcana-damage-that-resist-lowers-to-0-does-not-count-as-dealt-for-merida-formidable-archer.md"
+    },
+    {
+      "id": 390,
+      "slug": "lorcana-moved-damage-may-leave-john-smith-out-as-the-source",
+      "title": "Lorcana: moved damage may leave John Smith out as the source",
+      "type": "bug",
+      "version": "0.8.11",
+      "file": "plans/390-lorcana-moved-damage-may-leave-john-smith-out-as-the-source.md"
+    },
+    {
+      "id": 391,
+      "slug": "lorcana-kristoff-s-lute-leaves-the-card-on-the-deck-when-it-cannot-be-played",
+      "title": "Lorcana: Kristoff's Lute leaves the card on the deck when it cannot be played",
+      "type": "bug",
+      "version": "0.8.11",
+      "file": "plans/391-lorcana-kristoff-s-lute-leaves-the-card-on-the-deck-when-it-cannot-be-played.md"
+    },
+    {
+      "id": 392,
+      "slug": "lorcana-do-you-want-to-build-a-snowman-refuses-no-with-no-characters",
+      "title": "Lorcana: \"Do You Want to Build a Snowman?\" refuses NO! with no characters",
+      "type": "bug",
+      "version": "0.8.11",
+      "file": "plans/392-lorcana-do-you-want-to-build-a-snowman-refuses-no-with-no-characters.md"
+    },
+    {
+      "id": 393,
+      "slug": "lorcana-vaiana-p2-026-does-not-count-as-moana",
+      "title": "Lorcana: Vaiana (P2-026) does not count as Moana",
+      "type": "bug",
+      "version": "0.8.11",
+      "file": "plans/393-lorcana-vaiana-p2-026-does-not-count-as-moana.md"
+    },
+    {
+      "id": 394,
+      "slug": "lorcana-merida-wisp-conjurer-draws-from-the-horned-king-when-declined",
+      "title": "Lorcana: Merida - Wisp Conjurer draws from The Horned King when declined",
+      "type": "bug",
+      "version": "0.8.11",
+      "file": "plans/394-lorcana-merida-wisp-conjurer-draws-from-the-horned-king-when-declined.md"
+    },
+    {
+      "id": 395,
+      "slug": "lorcana-a-timed-keyword-outlasts-the-same-keyword-from-a-static-ability",
+      "title": "Lorcana: a timed keyword outlasts the same keyword from a static ability",
+      "type": "bug",
+      "version": "0.8.11",
+      "file": "plans/395-lorcana-a-timed-keyword-outlasts-the-same-keyword-from-a-static-ability.md"
+    },
+    {
+      "id": 396,
+      "slug": "lorcana-retro-evolution-device-forces-you-to-play-a-character-from-hand",
+      "title": "Lorcana: Retro Evolution Device forces you to play a character from hand",
+      "type": "bug",
+      "version": "0.8.11",
+      "file": "plans/396-lorcana-retro-evolution-device-forces-you-to-play-a-character-from-hand.md"
+    },
+    {
+      "id": 397,
+      "slug": "lorcana-a-deck-with-one-copy-of-the-glass-slipper-passes-validation",
+      "title": "Lorcana: a deck with one copy of The Glass Slipper passes validation",
+      "type": "bug",
+      "version": "0.8.11",
+      "file": "plans/397-lorcana-a-deck-with-one-copy-of-the-glass-slipper-passes-validation.md"
     }
   ],
   "settings": {

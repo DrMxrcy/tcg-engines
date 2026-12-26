@@ -38,3 +38,4 @@ bugsFound: 348
 ## ⚖️ Rulings
 
 - **Ruling (2026-12-24, agent):** John Smith has to be among the chosen characters if able. The other choices are then free (CR 6.7.3.3).
+- **Ruling (2026-12-25, agent):** Discord check 2026-12-25: RAV_Kyle ruled on John Smith on 2026-02-20. The single, "up to" and Queen cases match the engine. Moved damage does not: BUG-390.

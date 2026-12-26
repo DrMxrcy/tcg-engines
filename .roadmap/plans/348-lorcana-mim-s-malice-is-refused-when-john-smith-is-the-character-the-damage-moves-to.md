@@ -34,3 +34,7 @@ foundIn: 304
   > evidence: the Mim's Malice tests pass at 3682057ca (2026-12-24)
 - [x] Step 3: Verify suite is green
   > evidence: fivem at ink/app 3682057ca: engine 2035 pass, cards 12290, server adapter 59, interaction 61, types 78, simulator 1621, 0 fail. Reviewed by an independent verifier (different model), no regression found. (2026-12-24)
+
+## ⚖️ Rulings
+
+- **Ruling (2026-12-25, agent):** Overturned in part: RAV_Kyle (2026-02-20) says John Smith must be the source of moved damage, so own to John Smith is not allowed. BUG-390 changes the Mim's Malice test.

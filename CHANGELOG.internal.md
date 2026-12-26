@@ -19,6 +19,14 @@ _Full work log — every item, including internal/dev work. The curated public c
 - (pending) Lorcana: Hades - Ruthless Tyrant still draws when the damage is prevented or replaced
 - (pending) Lorcana: a hit that Resist lowers to 0 uses up a damage shield (Lilo - Bundled Up)
 - (pending) Lorcana: damage that Resist lowers to 0 does not count as dealt for Merida - Formidable Archer
+- (pending) Lorcana: moved damage may leave John Smith out as the source
+- (pending) Lorcana: Kristoff's Lute leaves the card on the deck when it cannot be played
+- (pending) Lorcana: "Do You Want to Build a Snowman?" refuses NO! with no characters
+- (pending) Lorcana: Vaiana (P2-026) does not count as Moana
+- (pending) Lorcana: Merida - Wisp Conjurer draws from The Horned King when declined
+- (pending) Lorcana: a timed keyword outlasts the same keyword from a static ability
+- (pending) Lorcana: Retro Evolution Device forces you to play a character from hand
+- (pending) Lorcana: a deck with one copy of The Glass Slipper passes validation
 
 ## v0.8.10 — 2026-12-25
 
