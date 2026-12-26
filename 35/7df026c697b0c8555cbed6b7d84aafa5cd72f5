@@ -1,0 +1,82 @@
+.roadmap/config.json
+  s_e4c6f0cd410830::t_8cac31764b8cf0 3417-3432
+  s_e4c6f0cd410830::t_b429ee525d284f 3385-3392
+  s_e4c6f0cd410830::t_cd8c394c670a45 4,3433-3448
+  s_e4c6f0cd410830::t_468c1fb9359fbc 3393-3400
+  s_e4c6f0cd410830::t_bad9d47d185be2 3401-3408
+  s_e4c6f0cd410830::t_6997d99304f1e9 3409-3416
+CHANGELOG.internal.md
+  s_e4c6f0cd410830::t_cd8c394c670a45 29
+  s_e4c6f0cd410830::t_bad9d47d185be2 24
+  s_e4c6f0cd410830::t_b429ee525d284f 22
+  s_e4c6f0cd410830::t_8cac31764b8cf0 27
+  s_e4c6f0cd410830::t_468c1fb9359fbc 23
+  s_e4c6f0cd410830::t_a16462322e103e 26
+  s_e4c6f0cd410830::t_0257dd97e37678 28
+  s_e4c6f0cd410830::t_6997d99304f1e9 25
+.roadmap/plans/036-lorcana-deck-building-abilities-have-no-engine-model-microbots-any-number-the-glass-slipper-max-2-christopher-robin.md
+  s_e4c6f0cd410830::t_e202f5cc5ce7ba 69
+.roadmap/plans/348-lorcana-mim-s-malice-is-refused-when-john-smith-is-the-character-the-damage-moves-to.md
+  s_e4c6f0cd410830::t_ce03e4644edd53 37-40
+ROADMAP.md
+  s_e4c6f0cd410830::t_0257dd97e37678 70
+  s_e4c6f0cd410830::t_bad9d47d185be2 66
+  s_e4c6f0cd410830::t_8cac31764b8cf0 69
+  s_e4c6f0cd410830::t_a16462322e103e 68
+  s_e4c6f0cd410830::t_b429ee525d284f 64
+  s_e4c6f0cd410830::t_6997d99304f1e9 67
+  s_e4c6f0cd410830::t_468c1fb9359fbc 65
+  s_e4c6f0cd410830::t_cd8c394c670a45 71
+.roadmap/plans/394-lorcana-merida-wisp-conjurer-draws-from-the-horned-king-when-declined.md
+  s_e4c6f0cd410830::t_a16462322e103e 1-30
+.roadmap/plans/395-lorcana-a-timed-keyword-outlasts-the-same-keyword-from-a-static-ability.md
+  s_e4c6f0cd410830::t_8cac31764b8cf0 1-30
+.roadmap/plans/338-lorcana-graveyard-of-christmas-future-banishes-itself-with-no-card-under-it-needs-a-ruling.md
+  s_e4c6f0cd410830::t_3a2c3204150485 42
+.roadmap/plans/126-cross-check-engine-rulings-against-a-second-independent-engine-s-documented-assumptions.md
+  s_e4c6f0cd410830::t_50a50ad8a4022e 44
+.roadmap/plans/396-lorcana-retro-evolution-device-forces-you-to-play-a-character-from-hand.md
+  s_e4c6f0cd410830::t_0257dd97e37678 1-30
+.roadmap/plans/390-lorcana-moved-damage-may-leave-john-smith-out-as-the-source.md
+  s_e4c6f0cd410830::t_b429ee525d284f 1-30
+.roadmap/plans/300-lorcana-in-a-3-or-4-player-game-the-supercharge-choice-goes-to-the-wrong-opponent.md
+  s_e4c6f0cd410830::t_bb105666e038bf 36-39
+.roadmap/plans/393-lorcana-vaiana-p2-026-does-not-count-as-moana.md
+  s_e4c6f0cd410830::t_6997d99304f1e9 1-13,15-30
+  s_e4c6f0cd410830::t_2d33ff7a343b64 14
+.roadmap/plans/224-lorcana-same-name-effects-compare-raw-names-and-miss-two-name-cards-and-spelling-variants-one-and-only.md
+  s_e4c6f0cd410830::t_75d3f00aad8e39 46
+.roadmap/plans/391-lorcana-kristoff-s-lute-leaves-the-card-on-the-deck-when-it-cannot-be-played.md
+  s_e4c6f0cd410830::t_468c1fb9359fbc 1-30
+.roadmap/plans/392-lorcana-do-you-want-to-build-a-snowman-refuses-no-with-no-characters.md
+  s_e4c6f0cd410830::t_bad9d47d185be2 1-30
+.roadmap/notes/rulings.md
+  s_e4c6f0cd410830::t_eff9f63b859d11 12-13,22-29,35-37,53-60,82,88,92-98
+  s_e4c6f0cd410830::t_84782d3718d3a3 42-44
+  s_e4c6f0cd410830::t_970434fdd956bb 90
+  s_e4c6f0cd410830::t_f0be4ddd93e2ca 89
+.roadmap/plans/397-lorcana-a-deck-with-one-copy-of-the-glass-slipper-passes-validation.md
+  s_e4c6f0cd410830::t_cd8c394c670a45 1-30
+.roadmap/plans/152-coconut-record-the-rulings-for-questions-no-official-source-answers.md
+  s_e4c6f0cd410830::t_ef7ed48222113b 57
+.roadmap/plans/158-coconut-deck-validation-60-cards-4-of-the-linked-card-otherwise-singleton-up-to-3-inks-including-the-coconut-bend-to-my.md
+  s_e4c6f0cd410830::t_625529e3766fd3 40
+.roadmap/plans/304-lorcana-john-smith-undaunted-protector-blocks-choosing-him-together-with-another-character.md
+  s_e4c6f0cd410830::t_218d663af2a8e5 41
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "357df026c697b0c8555cbed6b7d84aafa5cd72f5",
+  "prompts": {},
+  "sessions": {
+    "s_e4c6f0cd410830": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "38c89785-ec19-4d28-bb06-241dd59a7b1c",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
