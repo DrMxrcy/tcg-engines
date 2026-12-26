@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "1.0.0",
-  "nextId": 399,
+  "nextId": 400,
   "items": [
     {
       "id": 1,
@@ -3454,6 +3454,14 @@
       "type": "bug",
       "version": "0.8.11",
       "file": "plans/398-lorcana-retro-evolution-device-plays-nothing-when-the-banish-is-replaced.md"
+    },
+    {
+      "id": 399,
+      "slug": "lorcana-baymax-amped-up-replaces-every-drop-of-a-multi-drop-gain",
+      "title": "Lorcana: Baymax - Amped Up replaces every drop of a multi-drop gain",
+      "type": "bug",
+      "version": "0.8.11",
+      "file": "plans/399-lorcana-baymax-amped-up-replaces-every-drop-of-a-multi-drop-gain.md"
     }
   ],
   "settings": {

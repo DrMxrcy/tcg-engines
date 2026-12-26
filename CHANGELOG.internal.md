@@ -28,6 +28,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 - (pending) Lorcana: Retro Evolution Device forces you to play a character from hand
 - (pending) Lorcana: a deck with one copy of The Glass Slipper passes validation
 - (pending) Lorcana: Retro Evolution Device plays nothing when the banish is replaced
+- (pending) Lorcana: Baymax - Amped Up replaces every drop of a multi-drop gain
 
 ## v0.8.10 — 2026-12-25
 
