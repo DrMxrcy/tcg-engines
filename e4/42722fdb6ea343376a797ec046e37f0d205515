@@ -1,0 +1,31 @@
+.roadmap/plans/203-lorcana-multiplayer-a-player-who-leaves-during-choose-first-player-or-mulligan-corrupts-setup-or-wedges-the-game.md
+  s_e4c6f0cd410830::t_42ffbb79e35e22 42
+.roadmap/notes/rulings.md
+  s_e4c6f0cd410830::t_90c7ed8a2cf3c7 30,38-39,93-95
+.roadmap/plans/398-lorcana-retro-evolution-device-plays-nothing-when-the-banish-is-replaced.md
+  s_e4c6f0cd410830::t_02d26034efb574 1-30
+ROADMAP.md
+  s_e4c6f0cd410830::t_02d26034efb574 72
+.roadmap/config.json
+  s_e4c6f0cd410830::t_02d26034efb574 4,3449-3456
+CHANGELOG.internal.md
+  s_e4c6f0cd410830::t_02d26034efb574 30
+.roadmap/plans/144-lorcana-multiplayer-a-player-who-leaves-concede-deck-out-forfeit-clock-is-removed-and-the-game-goes-on-last-player-wins.md
+  s_e4c6f0cd410830::t_ebd31c7da5bcd7 47
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e442722fdb6ea343376a797ec046e37f0d205515",
+  "prompts": {},
+  "sessions": {
+    "s_e4c6f0cd410830": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "38c89785-ec19-4d28-bb06-241dd59a7b1c",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
