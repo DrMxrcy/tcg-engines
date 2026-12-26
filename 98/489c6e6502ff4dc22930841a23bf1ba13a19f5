@@ -1,0 +1,25 @@
+.roadmap/notes/rulings.md
+  s_e4c6f0cd410830::t_4bbfa7b28cdb85 1-78
+CLAUDE.md
+  s_e4c6f0cd410830::t_a143b4da64b000 39
+.roadmap/plans/100-lorcana-draw-mill-gain-lore-and-lose-lore-each-player-switches-still-act-in-seat-order-instead-of-active-player-first.md
+  s_e4c6f0cd410830::t_766cf921d3f1c1 50
+.roadmap/plans/341-lorcana-shift-does-not-carry-over-keywords-lost-and-classifications-gained-for-the-turn.md
+  s_e4c6f0cd410830::t_d982c1b46bfd09 42
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "98489c6e6502ff4dc22930841a23bf1ba13a19f5",
+  "prompts": {},
+  "sessions": {
+    "s_e4c6f0cd410830": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "38c89785-ec19-4d28-bb06-241dd59a7b1c",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
