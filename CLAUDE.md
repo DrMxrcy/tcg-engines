@@ -36,6 +36,7 @@ A standalone roadmap home for **Lorcana engine work** on the fork `DrMxrcy/tcg-e
 
 ## Context links (read before working)
 
+- **Rulings master list**: `.roadmap/notes/rulings.md` (how the engine reads the rules, the source of each answer, and what is still open). Read it before settling a rules question, and add a row for every ruling about a card or a rule.
 - App plan #960 (verify every supported card ability): `/Users/jp/Desktop/Dev/project-ink/.roadmap/plans/960-verify-every-supported-card-ability-through-the-game-engine-and-app.md`
 - App RULES.md, "Moving the pin" and the recorded exceptions (#750, #248, #565, #960 steps 8/9): `/Users/jp/Desktop/Dev/project-ink/RULES.md`
 - Handoff for the pending pin move: `/Users/jp/Desktop/Dev/project-ink/.roadmap/notes/2026-12-03-960-engine-pin-handoff.md` (also `.roadmap/notes/tcg-engines-upstream-findings.md` there, "#750 pin move")
