@@ -37,3 +37,4 @@ created: 2026-12-19
 ## ⚖️ Rulings
 
 - **Ruling (2026-12-21, engine):** Coconut deck copies (engine reading, no official ruling): a card's own copy text overrides the singleton default (Microbots any number, Dalmatian Puppy up to 99); The Glass Slipper is capped at 1 unless the Coconut names it. The Coconut and Robin Hood's Bow are not in the deck list. Coconut is its own format id (validateCoconutDeck), not in LORCANA_FORMATS.
+- **Ruling (2026-12-25, agent):** Confirmed by a moderator, 2026-08-22: up to 99 Dalmatian Puppies in a Coconut deck.

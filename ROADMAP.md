@@ -61,6 +61,14 @@
 - [ ] **#387 Lorcana: Hades - Ruthless Tyrant still draws when the damage is prevented or replaced** `bug` — 0% ([plan](.roadmap/plans/387-lorcana-hades-ruthless-tyrant-still-draws-when-the-damage-is-prevented-or-replaced.md))
 - [ ] **#388 Lorcana: a hit that Resist lowers to 0 uses up a damage shield (Lilo - Bundled Up)** `bug` — 0% ([plan](.roadmap/plans/388-lorcana-a-hit-that-resist-lowers-to-0-uses-up-a-damage-shield-lilo-bundled-up.md))
 - [ ] **#389 Lorcana: damage that Resist lowers to 0 does not count as dealt for Merida - Formidable Archer** `bug` — 0% ([plan](.roadmap/plans/389-lorcana-damage-that-resist-lowers-to-0-does-not-count-as-dealt-for-merida-formidable-archer.md))
+- [ ] **#390 Lorcana: moved damage may leave John Smith out as the source** `bug` — 0% ([plan](.roadmap/plans/390-lorcana-moved-damage-may-leave-john-smith-out-as-the-source.md))
+- [ ] **#391 Lorcana: Kristoff's Lute leaves the card on the deck when it cannot be played** `bug` — 0% ([plan](.roadmap/plans/391-lorcana-kristoff-s-lute-leaves-the-card-on-the-deck-when-it-cannot-be-played.md))
+- [ ] **#392 Lorcana: "Do You Want to Build a Snowman?" refuses NO! with no characters** `bug` — 0% ([plan](.roadmap/plans/392-lorcana-do-you-want-to-build-a-snowman-refuses-no-with-no-characters.md))
+- [ ] **#393 Lorcana: Vaiana (P2-026) does not count as Moana** `bug` — 0% ([plan](.roadmap/plans/393-lorcana-vaiana-p2-026-does-not-count-as-moana.md))
+- [ ] **#394 Lorcana: Merida - Wisp Conjurer draws from The Horned King when declined** `bug` — 0% ([plan](.roadmap/plans/394-lorcana-merida-wisp-conjurer-draws-from-the-horned-king-when-declined.md))
+- [ ] **#395 Lorcana: a timed keyword outlasts the same keyword from a static ability** `bug` — 0% ([plan](.roadmap/plans/395-lorcana-a-timed-keyword-outlasts-the-same-keyword-from-a-static-ability.md))
+- [ ] **#396 Lorcana: Retro Evolution Device forces you to play a character from hand** `bug` — 0% ([plan](.roadmap/plans/396-lorcana-retro-evolution-device-forces-you-to-play-a-character-from-hand.md))
+- [ ] **#397 Lorcana: a deck with one copy of The Glass Slipper passes validation** `bug` — 0% ([plan](.roadmap/plans/397-lorcana-a-deck-with-one-copy-of-the-glass-slipper-passes-validation.md))
 
 ### [ ] v0.9.0 — 0%
 - [ ] **#251 Bot: quest with Support first when it makes a strength-based removal lethal** `feature` — 0% ([plan](.roadmap/plans/251-bot-quest-with-support-first-when-it-makes-a-strength-based-removal-lethal.md))

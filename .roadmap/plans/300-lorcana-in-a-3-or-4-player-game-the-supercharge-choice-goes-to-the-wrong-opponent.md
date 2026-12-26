@@ -33,3 +33,7 @@ created: 2026-12-24
   > evidence: bun test of the item's test files on fivem: 6 fail on the v0.8.4 code (24716f4c5), 7 pass and 0 fail at ink/app e78bcd69e (2026-12-24)
 - [x] Step 3: Verify the engine, card and adapter suites and check-types are green on fivem
   > evidence: fivem at ink/app e78bcd69e: engine 2027 pass, cards 12287, server adapter 58, interaction 61, types 78, simulator 1620, 0 fail; check-types clean. Self-reviewed for spec and quality; the high-risk plans also had one independent review by a different model. (2026-12-24)
+
+## ⚖️ Rulings
+
+- **Ruling (2026-12-25, agent):** RAV_Kyle, 2026-11-04: Supercharge replaces one drop of a multi-drop gain under the current rules; the next rules release changes this to all. The engine already offers all three. Owner to decide whether to follow the current rule until then.
