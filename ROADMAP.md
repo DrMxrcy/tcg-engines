@@ -69,6 +69,7 @@
 - [ ] **#395 Lorcana: a timed keyword outlasts the same keyword from a static ability** `bug` — 0% ([plan](.roadmap/plans/395-lorcana-a-timed-keyword-outlasts-the-same-keyword-from-a-static-ability.md))
 - [ ] **#396 Lorcana: Retro Evolution Device forces you to play a character from hand** `bug` — 0% ([plan](.roadmap/plans/396-lorcana-retro-evolution-device-forces-you-to-play-a-character-from-hand.md))
 - [ ] **#397 Lorcana: a deck with one copy of The Glass Slipper passes validation** `bug` — 0% ([plan](.roadmap/plans/397-lorcana-a-deck-with-one-copy-of-the-glass-slipper-passes-validation.md))
+- [ ] **#398 Lorcana: Retro Evolution Device plays nothing when the banish is replaced** `bug` — 0% ([plan](.roadmap/plans/398-lorcana-retro-evolution-device-plays-nothing-when-the-banish-is-replaced.md))
 
 ### [ ] v0.9.0 — 0%
 - [ ] **#251 Bot: quest with Support first when it makes a strength-based removal lethal** `feature` — 0% ([plan](.roadmap/plans/251-bot-quest-with-support-first-when-it-makes-a-strength-based-removal-lethal.md))
