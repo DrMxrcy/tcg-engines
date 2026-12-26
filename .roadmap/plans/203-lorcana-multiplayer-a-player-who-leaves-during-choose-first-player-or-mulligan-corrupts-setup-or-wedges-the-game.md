@@ -39,3 +39,4 @@ bugsFound: 205
 ## ⚖️ Rulings
 
 - **Ruling (2026-12-20, engine):** Engine assumption (owner to confirm): when the player choosing who goes first leaves, the choice passes to the next player on their left still in the game; when the starting player leaves during setup, the next player in turn order becomes the starting player. CR 2.2.1.1 leaves the method of picking the starting player to the players or format; CR 2.1.3 / 9.2.1 turn order is used as the tie-in.
+- **Ruling (2026-12-26, agent):** Checked 2026-12-26: no source covers leaving during setup. The engine choice fits CR 9.2.1 and the old rule 3.2.1.2, so it stays.

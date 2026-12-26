@@ -44,3 +44,4 @@ bugsFound: 199, 200, 202, 203, 204
 ## ⚖️ Rulings
 
 - **Ruling (2026-12-20, engine):** 2026-12-20 (engine assumption, owner to confirm): when the active player concedes, the normal End-of-Turn Phase still runs for the remaining players (end-of-turn triggers, cleanup). The CR does not say (2.3.3.4 conceding loses; 9.2.3 leave immediately; 3.4.1 starts when the active player declares the end of the turn). Alternative: skip straight to the next player's turn. Removed player's optional/discard choices for others are answered with nothing; mandatory ones are BUG-194.
+- **Ruling (2026-12-26, agent):** Checked 2026-12-26: the rulebooks of August 2024 and February 2025 (3.2.1.2) said the game goes on to the next player's turn after any other effects have resolved; the sentence is gone since 2.0. No current card shows a difference with the End-of-Turn Phase the engine runs, so it stays.

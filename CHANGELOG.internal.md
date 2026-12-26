@@ -27,6 +27,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 - (pending) Lorcana: a timed keyword outlasts the same keyword from a static ability
 - (pending) Lorcana: Retro Evolution Device forces you to play a character from hand
 - (pending) Lorcana: a deck with one copy of The Glass Slipper passes validation
+- (pending) Lorcana: Retro Evolution Device plays nothing when the banish is replaced
 
 ## v0.8.10 — 2026-12-25
 

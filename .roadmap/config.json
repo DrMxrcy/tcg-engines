@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "1.0.0",
-  "nextId": 398,
+  "nextId": 399,
   "items": [
     {
       "id": 1,
@@ -3446,6 +3446,14 @@
       "type": "bug",
       "version": "0.8.11",
       "file": "plans/397-lorcana-a-deck-with-one-copy-of-the-glass-slipper-passes-validation.md"
+    },
+    {
+      "id": 398,
+      "slug": "lorcana-retro-evolution-device-plays-nothing-when-the-banish-is-replaced",
+      "title": "Lorcana: Retro Evolution Device plays nothing when the banish is replaced",
+      "type": "bug",
+      "version": "0.8.11",
+      "file": "plans/398-lorcana-retro-evolution-device-plays-nothing-when-the-banish-is-replaced.md"
     }
   ],
   "settings": {
