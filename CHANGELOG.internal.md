@@ -11,6 +11,17 @@ _Full work log — every item, including internal/dev work. The curated public c
 
 ### ✨ New
 - (pending) Bot: quest with Support first when it makes a strength-based removal lethal
+- (pending) Bot: take a challenge that costs nothing before questing
+- (pending) Bot: human-like mistakes, more likely when moves are close and never on an obvious win
+- (pending) Bot: an Expert level that looks ahead to the end of the turn, only if it beats the improved bot
+
+### 🐛 Fixed
+- (pending) Lorcana: the bot plays its cards before it inks, so it misses the dearer card one more ink would pay for
+- (pending) Lorcana: bot strategies labelled public plan with the opponent's full decklist
+- (pending) Lorcana: the bot counts a Shift at the full price of the card and ranks it after every plain play
+
+### ⚡ Improved
+- (pending) Bot match runner: paired games between two bots with a win rate, its error and an early stop
 
 ## v0.8.11 — (in progress)
 

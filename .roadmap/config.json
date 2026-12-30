@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "1.0.0",
-  "nextId": 400,
+  "nextId": 407,
   "items": [
     {
       "id": 1,
@@ -2246,7 +2246,8 @@
       "title": "Bot: quest with Support first when it makes a strength-based removal lethal",
       "type": "feature",
       "version": "0.9.0",
-      "file": "plans/251-bot-quest-with-support-first-when-it-makes-a-strength-based-removal-lethal.md"
+      "file": "plans/251-bot-quest-with-support-first-when-it-makes-a-strength-based-removal-lethal.md",
+      "order": 7
     },
     {
       "id": 252,
@@ -3462,6 +3463,89 @@
       "type": "bug",
       "version": "0.8.11",
       "file": "plans/399-lorcana-baymax-amped-up-replaces-every-drop-of-a-multi-drop-gain.md"
+    },
+    {
+      "id": 400,
+      "slug": "bot-match-runner-paired-games-between-two-bots-with-a-win-rate-its-error-and-an-early-stop",
+      "title": "Bot match runner: paired games between two bots with a win rate, its error and an early stop",
+      "type": "chore",
+      "version": "0.9.0",
+      "file": "plans/400-bot-match-runner-paired-games-between-two-bots-with-a-win-rate-its-error-and-an-early-stop.md",
+      "audience": "internal",
+      "order": 0
+    },
+    {
+      "id": 401,
+      "slug": "lorcana-the-bot-plays-its-cards-before-it-inks-so-it-misses-the-dearer-card-one-more-ink-would-pay-for",
+      "title": "Lorcana: the bot plays its cards before it inks, so it misses the dearer card one more ink would pay for",
+      "type": "bug",
+      "version": "0.9.0",
+      "file": "plans/401-lorcana-the-bot-plays-its-cards-before-it-inks-so-it-misses-the-dearer-card-one-more-ink-would-pay-for.md",
+      "dependsOn": [
+        400
+      ],
+      "order": 1
+    },
+    {
+      "id": 402,
+      "slug": "lorcana-bot-strategies-labelled-public-plan-with-the-opponent-s-full-decklist",
+      "title": "Lorcana: bot strategies labelled public plan with the opponent's full decklist",
+      "type": "bug",
+      "version": "0.9.0",
+      "file": "plans/402-lorcana-bot-strategies-labelled-public-plan-with-the-opponent-s-full-decklist.md",
+      "order": 2
+    },
+    {
+      "id": 403,
+      "slug": "lorcana-the-bot-counts-a-shift-at-the-full-price-of-the-card-and-ranks-it-after-every-plain-play",
+      "title": "Lorcana: the bot counts a Shift at the full price of the card and ranks it after every plain play",
+      "type": "bug",
+      "version": "0.9.0",
+      "file": "plans/403-lorcana-the-bot-counts-a-shift-at-the-full-price-of-the-card-and-ranks-it-after-every-plain-play.md",
+      "dependsOn": [
+        400,
+        401
+      ],
+      "order": 3
+    },
+    {
+      "id": 404,
+      "slug": "bot-take-a-challenge-that-costs-nothing-before-questing",
+      "title": "Bot: take a challenge that costs nothing before questing",
+      "type": "feature",
+      "version": "0.9.0",
+      "file": "plans/404-bot-take-a-challenge-that-costs-nothing-before-questing.md",
+      "dependsOn": [
+        400,
+        401
+      ],
+      "order": 4
+    },
+    {
+      "id": 405,
+      "slug": "bot-human-like-mistakes-more-likely-when-moves-are-close-and-never-on-an-obvious-win",
+      "title": "Bot: human-like mistakes, more likely when moves are close and never on an obvious win",
+      "type": "feature",
+      "version": "0.9.0",
+      "file": "plans/405-bot-human-like-mistakes-more-likely-when-moves-are-close-and-never-on-an-obvious-win.md",
+      "dependsOn": [
+        400,
+        401
+      ],
+      "order": 5
+    },
+    {
+      "id": 406,
+      "slug": "bot-an-expert-level-that-looks-ahead-to-the-end-of-the-turn-only-if-it-beats-the-improved-bot",
+      "title": "Bot: an Expert level that looks ahead to the end of the turn, only if it beats the improved bot",
+      "type": "feature",
+      "version": "0.9.0",
+      "file": "plans/406-bot-an-expert-level-that-looks-ahead-to-the-end-of-the-turn-only-if-it-beats-the-improved-bot.md",
+      "dependsOn": [
+        400,
+        401
+      ],
+      "order": 6
     }
   ],
   "settings": {
