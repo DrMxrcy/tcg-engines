@@ -1,6 +1,10 @@
 # 🗺️ Roadmap: tcg-engines (illumineer.ink engine work)
 
 ## 💡 Idea Incubator
+- Browser build of the engine for simulations in a web worker ([notes](.roadmap/notes/2026-12-30-browser-build-of-the-engine-for-simulations-in-a-web-worker.md))
+- Prove with random games that listed moves and accepted moves are the same ([notes](.roadmap/notes/2026-12-30-prove-with-random-games-that-listed-moves-and-accepted-moves-are-the-same.md))
+- Bot: learn beginner and expert choices from real game logs ([notes](.roadmap/notes/2026-12-30-bot-learn-beginner-and-expert-choices-from-real-game-logs.md))
+- Bot: keep songs with their singers and combo partners when it inks, discards or mulligans ([notes](.roadmap/notes/2026-12-30-bot-keep-songs-with-their-singers-and-combo-partners-when-it-inks-discards-or-mulligans.md))
 - Lorcana: the bot weighs what a card is worth when it chooses a discard
 - Rerun the search-bot comparison with the real Dogs deck once the app sends it ([notes](.roadmap/notes/2026-12-22-rerun-the-search-bot-comparison-with-the-real-dogs-deck-once-the-app-sends-it.md))
 - Verify ranks 26-50 of the play-rate list once the app sends it ([notes](.roadmap/notes/2026-12-22-verify-ranks-26-50-of-the-play-rate-list-once-the-app-sends-it.md))

@@ -11,7 +11,7 @@ created: 2026-12-30
 > Type: bug · Target: v0.9.0
 
 ## 🔍 Symptom & Reproduction
-- **Observed:** with 3 ink ready, a 3-cost and a 4-cost card in hand and the ink drop still unused, the bot plays the 3-cost card, quests, and inks last. The 4-cost card it could have played stays in hand. Inking first in that case won, against the bot as it is (mirrored games on ink/app aedd75d77, both seats, 400 deck pairs = 800 games per row, standard error in brackets):
+- **Observed:** by the fixed order in the code (the position itself is step 1), with 3 ink ready, a 3-cost and a 4-cost card in hand and the ink drop still unused, the bot plays the 3-cost card, quests, and inks last. The 4-cost card it could have played stays in hand. Inking first in that case won, against the bot as it is (mirrored games on ink/app aedd75d77, both seats, 400 deck pairs = 800 games per row, standard error in brackets):
   - board-control, first sample: 0.656 (0.013); fresh sample: 0.661 (0.014)
   - aggressive (best-total-spend rule): 0.662 (0.012)
   - best-deck-aware, the app's tempo style (best-total-spend rule): 0.574 (0.013)
