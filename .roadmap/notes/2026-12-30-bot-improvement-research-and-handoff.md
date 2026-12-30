@@ -12,7 +12,7 @@ Engine `ink/app` aedd75d77. No engine code changed. Everything below was measure
 
 Two bots, same decks, same seed, both seats; a pair counts 0, 0.5 or 1. The bot against itself gave exactly 0.500. Decks: random two-ink decks with a normal cost curve, 4 copies of 15 cards, at most 3 cards that cannot be inked. Both bots planned from public information. No game was left undecided.
 
-**Limits:** no real tournament decks; two-player games only; not run through the app's difficulty layer, which already moves some Shift and song plays. Expect the gain in the app to differ.
+**Limits:** two-player games only. The app's Shift and song layer was included in a second run (below); its mistakes and action limits for Easy and Medium were not.
 
 ### Simple rules (800 games per row, against the same strategy without the rule)
 
@@ -32,9 +32,31 @@ Two bots, same decks, same seed, both seats; a pair counts 0, 0.5 or 1. The bot 
 
 The first ink rule, the inking stop and the two "never" rules together gave 0.655; with free trades 0.669.
 
+### Checked again with real tournament decks
+
+14 public lists of December 2026, one per ink pair (Ruby/Sapphire has no Core list this season), from Project Ink's trial plan 1691-v. All 105 matchups, mirrors included, 840 games per row; the error is taken over matchups.
+
+| Test | Win rate | Standard error |
+|---|---|---|
+| Ink rule, board-control | 0.615 | 0.014 |
+| Ink rule, aggressive | 0.649 | 0.013 |
+| Ink rule, best-deck-aware (tempo) | 0.561 | 0.012 |
+| Ink rule on top of the app's Hard layer | 0.615 | 0.013 |
+| App's Shift and song layer against the plain bot | 0.505 | 0.009 |
+| Free trades before questing | 0.496 | 0.009 |
+| Free trades on top of the ink rule | 0.518 | 0.009 |
+| Aggressive against board-control | 0.405 | 0.012 |
+| Tempo against board-control | 0.510 | 0.018 |
+| Lookahead (gain of 3 needed) on top of the ink rule, 210 games | 0.671 | 0.025 |
+
+- The ink rule holds. For board-control no deck did worse than with today's bot.
+- Free trades are not confirmed. Plan 404 will probably be closed.
+- The Shift layer makes the bot look right but does not make it win more. Plan 403 is about natural play.
+- Lookahead does at least as well as on generated decks. Its slowest turn was 75 s, so the time limit stays the main work.
+
 ### The styles are not equally strong
 
-Against board-control: aggressive 0.409 (0.011), best-deck-aware 0.477 (0.016). Picking a style in the app also picks a strength.
+On generated decks, against board-control: aggressive 0.409 (0.011), best-deck-aware 0.477 (0.016). On real decks tempo is level. Picking a style in the app also picks a strength.
 
 ### Lookahead (200 games per row; first two rows against the bot named, the rest with the ink fix on both sides)
 
@@ -64,7 +86,7 @@ Times were taken with 24 to 28 games running at once, so they are worse than on 
 | 401 | Ink before playing when it pays | Largest gain, small change |
 | 402 | "Public" strategies see the full decklist by default | Fairness; the app has a workaround |
 | 403 | Shift counted at full price | The app has a workaround |
-| 404 | Free trades before questing | Small gain, may be closed |
+| 404 | Free trades before questing | Not confirmed on real decks, will probably be closed |
 | 405 | Human-like mistakes | Easy and Medium |
 | 406 | Lookahead for Expert | Needs 401 and a time limit |
 | 251 | Support before removal | Was there already |
@@ -79,7 +101,7 @@ Parked as ideas: songs and singers, learning from game logs, listed against acce
 - After 406: add Expert, run it outside the server thread, keep the 35 s turn limit.
 - Styles differ in strength; say so in the lobby or balance them.
 - Vary the pause by how hard the choice is, not a flat second. Not tested.
-- Useful to the engine: 5 to 10 real tournament lists, and logged decisions from real games.
+- Useful to the engine: logged decisions from real games.
 
 ## Next step
 

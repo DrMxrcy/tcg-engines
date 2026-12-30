@@ -16,6 +16,7 @@ created: 2026-12-30
   - one deal of the hidden cards, to the end of the opponent's turn, gain of at least 3 points needed: 0.600 (standard error 0.021)
   - three deals, gain of 1.5 needed: 0.630 (0.026)
   - one deal, one more turn, gain of 3 needed: 0.645 (0.025)
+  - on the 14 real tournament lists, all 105 matchups once from each seat (210 games), the first version above: 0.671 (0.025); median turn 4.2 s, slowest 75 s, 21 games at once
   - own turn only, no gain needed: 0.375 (0.027), worse
   - the first version, with no gain needed, lost too: 0.405 and 0.460
 - **Main risk:** time. With 28 games running at once a median turn took 5 to 11 s and the slowest 140 to 358 s. The app gives a whole bot turn 35 s and cannot interrupt the planner.

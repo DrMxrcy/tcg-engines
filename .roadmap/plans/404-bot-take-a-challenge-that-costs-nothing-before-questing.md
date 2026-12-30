@@ -14,6 +14,8 @@ created: 2026-12-30
 - **Core objective:** when a challenge banishes the defender and the attacker survives, the bot weighs it against questing with the same character instead of nearly always questing. Taking every such challenge before questing won 0.527 (standard error 0.010, 800 games). On top of the ink fix the extra gain was small: 0.669 against 0.655, within the error.
 - **Out of scope:** trades where the attacker is lost; holding characters back from questing. A simple "keep weak characters home" rule lost clearly (0.430) and must not be added without a new measurement.
 
+- **On real decks the gain was not confirmed** (14 tournament lists, 840 games each): 0.496 (0.009) alone, 0.518 (0.009) on top of the ink fix. Do step 1 with more games first and expect to close this item.
+
 ## 🏗️ Architectural Blueprint
 - **Files to create:** none
 - **Files to modify:** `automation/strategy/families/challenge.ts` (`shouldPrioritizeChallenge`)

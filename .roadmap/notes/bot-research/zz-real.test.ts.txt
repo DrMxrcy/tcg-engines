@@ -1,0 +1,98 @@
+import { it } from "bun:test";
+import { createLorcanaMatchTemplate, getSafeAutomatedActionStrategyOption } from "@tcg/lorcana-engine";
+import { PLAYER_ONE, PLAYER_TWO } from "@tcg/lorcana-engine/testing";
+import { allCards } from "./catalog-data";
+import { withCostLines } from "./zz-costlines";
+import { getLorcanaCardCatalogSync } from "./sync";
+// Research probe, never committed to ink/app. Env: V (variant), B (base strategy id), START, COUNT.
+const INKS = ["amber", "amethyst", "emerald", "ruby", "sapphire", "steel"];
+const POOL = (allCards as any[]).filter((c) => c.name != null && !c.missingImplementation);
+function rnd(seed: number) { let s = (seed * 2654435761) >>> 0 || 1; const f = () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; for (let i = 0; i < 8; i++) f(); return f; }
+// 15 names x4 with a sensible curve and at most 3 uninkable names.
+function curveDeck(r: () => number) {
+  const a = Math.floor(r() * 6); let b = Math.floor(r() * 5); if (b >= a) b++;
+  const m = new Map<string, any>();
+  for (const c of POOL) { const ik: string[] = c.inkType ?? []; if (!ik.length || !ik.every((i) => i === INKS[a] || i === INKS[b])) continue; const k = c.name + "-" + (c.version ?? ""); if (!m.has(k)) m.set(k, c); }
+  const all = [...m.values()]; const out: any[] = []; let hard = 0;
+  const take = (n: number, ok: (c: any) => boolean) => { const p = all.filter((c) => ok(c) && !out.includes(c)); while (n > 0 && p.length) { const c = p.splice(Math.floor(r() * p.length), 1)[0]; if (!c.inkable) { if (hard >= 3) continue; hard++; } out.push(c); n--; } };
+  const ch = (c: any) => c.cardType === "character";
+  take(2, (c) => ch(c) && c.cost === 1); take(3, (c) => ch(c) && c.cost === 2); take(3, (c) => ch(c) && c.cost === 3);
+  take(2, (c) => ch(c) && c.cost === 4); take(1, (c) => ch(c) && c.cost === 5); take(1, (c) => ch(c) && c.cost >= 6 && c.cost <= 8);
+  take(2, (c) => c.cardType === "action"); take(1, (c) => c.cardType === "item" || c.cardType === "location");
+  return { ink: INKS[a] + "-" + INKS[b], cards: out.flatMap((c) => [c.id, c.id, c.id, c.id]) };
+}
+const MAND = new Set(["chooseWhoGoesFirst", "alterHand", "resolveBag", "resolveEffect"]);
+const C = (x: any, id: string) => x.board.cards[id];
+const me = (x: any) => x.board.players[x.actorId];
+const avail = (x: any) => (me(x).inkwell ?? []).filter((i: any) => C(x, String(i))?.exerted !== true).length;
+const opp = (x: any) => x.board.playerOrder.find((p: string) => p !== x.actorId);
+const front = (l: any[], c: any) => [c, ...l.filter((s) => s !== c)];
+const V: Record<string, (x: any, l: any[]) => any[]> = {
+  same: (_x, l) => l,
+  inkFirst: (_x, l) => [...l.filter((s) => s.family === "putCardIntoInkwell"), ...l.filter((s) => s.family !== "putCardIntoInkwell")],
+  // Ink first only when one more ink pays for a dearer card than any it can play now.
+  inkCurve: (x, l) => {
+    const n = avail(x); const hand = me(x).hand.map(String);
+    const want = hand.filter((h: string) => C(x, h)?.playCost === n + 1);
+    if (!want.length) return l;
+    const ink = l.find((s) => s.family === "putCardIntoInkwell" && (!want.includes(s.candidate.cardId) || want.length > 1));
+    return ink ? front(l, ink) : l;
+  },
+  noBadChallenge: (_x, l) => l.filter((s) => s.family !== "challenge" || !(s.candidate.preview?.attackerWouldBeBanished === true && s.candidate.preview?.defenderWouldBeBanished !== true)),
+  noZeroQuest: (x, l) => l.filter((s) => s.family !== "quest" || (C(x, s.candidate.cardId)?.lore ?? 0) > 0),
+  // Do not ink when every card in hand is payable already and the inkwell is big.
+  inkStop: (x, l) => { const n = me(x).inkwell.length; const max = Math.max(0, ...me(x).hand.map((h: any) => C(x, String(h))?.playCost ?? 0)); return n >= 6 && max <= n ? l.filter((s) => s.family !== "putCardIntoInkwell") : l; },
+  // Trade before questing whenever the attacker survives and the defender does not.
+  freeTrade: (_x, l) => { const c = l.find((s) => s.family === "challenge" && s.candidate.preview?.defenderWouldBeBanished === true && s.candidate.preview?.attackerWouldBeBanished !== true); return c && l[0]?.family === "quest" ? front(l, c) : l; },
+  // Keep a 1-lore character home when a character of the opponent would banish it and live.
+  safeQuest: (x, l) => { const o = opp(x); const foes = (x.board.players[o]?.play ?? []).map((i: any) => C(x, String(i))).filter((c: any) => c?.cardType === "character");
+    return l.filter((s) => { if (s.family !== "quest") return true; const c = C(x, s.candidate.cardId); if ((c?.lore ?? 0) > 1) return true; const hp = (c?.willpower ?? 0) - (c?.damage ?? 0); return !foes.some((f: any) => (f.strength ?? 0) >= hp && (f.willpower ?? 0) - (f.damage ?? 0) > (c?.strength ?? 0)); }); },
+};
+// Ink first when the best total cost payable this turn goes up, and ink the card that leaves the most to spend.
+V.inkPlan = (x, l) => {
+  const n = avail(x); const hand = me(x).hand.map(String); const cost = (h: string) => C(x, h)?.playCost ?? 0;
+  const best = (hs: string[], ink: number) => { const d = new Set([0]); for (const h of hs) { const k = cost(h); if (k > 0) for (const v of [...d]) if (v + k <= ink) d.add(v + k); } return Math.max(...d); };
+  const now = best(hand, n); let top: any, spend = now;
+  for (const s of l) if (s.family === "putCardIntoInkwell") { const b = best(hand.filter((h: string) => h !== s.candidate.cardId), n + 1); if (b > spend) { spend = b; top = s; } }
+  return top ? front(l, top) : l;
+};
+V.planTrade = (x, l) => V.freeTrade!(x, V.inkPlan!(x, l));
+V.curveTrade = (x, l) => V.freeTrade!(x, V.inkCurve!(x, l));
+V.combo = (x, l) => V.inkStop!(x, V.noZeroQuest!(x, V.noBadChallenge!(x, V.inkCurve!(x, l))));
+V.combo2 = (x, l) => V.freeTrade!(x, V.combo!(x, l));
+function strat(id: string, v: string) {
+  const cl = v.startsWith("cl-"); if (cl) v = v.slice(3);
+  const b0 = { ...(getSafeAutomatedActionStrategyOption(id).strategy as any), informationPolicy: "fair" }; const base: any = cl ? withCostLines(b0) : b0;
+  return { ...base, informationPolicy: "fair", name: id + "+" + v, summarizeCandidates: (x: any, c: any) => { const l = base.summarizeCandidates(x, c) ?? []; if (l.some((s: any) => MAND.has(s.family)) || l[0] === undefined) return l; return V[v]!(x, l); } };
+}
+function play(t: any, seed: string, s1: any, s2: any, first: any, census: any) {
+  const server = t.createServer({ seed });
+  if (!server.chooseFirstPlayer(PLAYER_ONE, first).success) throw new Error("first player");
+  const pol: any = { [PLAYER_ONE]: s1, [PLAYER_TWO]: s2 };
+  const t0 = performance.now();
+  const r = server.fastRollout({ seed, maxSteps: 900, policy: { kind: "custom", choose(ctx: any) {
+    const traceSink: any[] = [];
+    const e = server.enumerateAutomatedActionsForCurrentActor({ ordering: "strategy", strategy: pol[ctx.actorId], traceSink });
+    const c = e.candidates[0];
+    if (census && c) { census[c.family] = (census[c.family] ?? 0) + 1;
+      if (c.family === "challenge") { const p = c.preview ?? {}; if (p.attackerWouldBeBanished && !p.defenderWouldBeBanished) census.badChallenge = (census.badChallenge ?? 0) + 1; else if (!p.defenderWouldBeBanished) census.nothingChallenge = (census.nothingChallenge ?? 0) + 1; } }
+    return c ?? "pass";
+  } } });
+  return { w: r.winner === PLAYER_ONE ? 1 : r.winner === PLAYER_TWO ? 2 : 0, stop: r.stopReason, turn: r.endTurn, ms: Math.round(performance.now() - t0) };
+}
+
+const RAW = JSON.parse(require("node:fs").readFileSync(process.env.DECKS!, "utf8")) as any[];
+const norm = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[‘’ʼ]/g, "'").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+const BY = new Map<string, any>(); for (const c of POOL) { const k = norm(c.name + (c.version ? " - " + c.version : "")); if (!BY.has(k)) BY.set(k, c); }
+const REAL = RAW.map((d) => ({ id: d.id, cards: d.cards.flatMap(([n, k]: [string, number]) => { const c = BY.get(norm(n)); if (!c) throw new Error("no engine card: " + n); return Array(k).fill(c.id); }) }));
+const PAIRS: [number, number][] = []; for (let i = 0; i < REAL.length; i++) for (let j = i; j < REAL.length; j++) PAIRS.push([i, j]);
+
+it("real", () => {
+  const v = process.env.V!, id = process.env.B!, a = strat(id, v), b = strat(process.env.BO!, process.env.VO!), part = Number(process.env.PART), seeds = Number(process.env.SEEDS ?? 4);
+  for (let p = part; p < PAIRS.length; p += 15) { const [i, j] = PAIRS[p]!;
+    const t = createLorcanaMatchTemplate({ cardCatalog: getLorcanaCardCatalogSync(), decks: [{ playerId: PLAYER_ONE, cards: REAL[i]!.cards }, { playerId: PLAYER_TWO, cards: REAL[j]!.cards }] });
+    for (let s = 0; s < seeds; s++) { const first = s % 2 ? PLAYER_ONE : PLAYER_TWO;
+      const g1 = play(t, "rd" + p + "-" + s, a, b, first, null), g2 = play(t, "rd" + p + "-" + s, b, a, first, null);
+      console.log("R " + JSON.stringify({ k: process.env.TAG, p, i, j, s, n: [REAL[i]!.cards.length, REAL[j]!.cards.length], x: g1.w === 1 ? 1 : g1.w === 2 ? 0 : null, y: g2.w === 2 ? 1 : g2.w === 1 ? 0 : null, w1: g1.w, w2: g2.w, turns: [g1.turn, g2.turn], ms: [g1.ms, g2.ms], stop: [g1.stop, g2.stop] })); }
+  }
+}, 7200000);
