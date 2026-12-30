@@ -1,0 +1,42 @@
+.roadmap/plans/404-bot-take-a-challenge-that-costs-nothing-before-questing.md
+  s_9f72381ec48574::t_1df9ed76a9be09 17-18
+.roadmap/notes/bot-research/zz-look-real.test.ts.txt
+  s_9f72381ec48574::t_7373c90a66b8a0 1-132
+.roadmap/plans/401-lorcana-the-bot-plays-its-cards-before-it-inks-so-it-misses-the-dearer-card-one-more-ink-would-pay-for.md
+  s_9f72381ec48574::t_42a5c516919e1e 30
+  s_9f72381ec48574::t_0658e2e850ded3 36
+  s_9f72381ec48574::t_3c224303901894 19
+.roadmap/plans/403-lorcana-the-bot-counts-a-shift-at-the-full-price-of-the-card-and-ranks-it-after-every-plain-play.md
+  s_9f72381ec48574::t_cca889583bb782 18-19
+  s_9f72381ec48574::t_72eadba9458119 26
+.roadmap/plans/400-bot-match-runner-paired-games-between-two-bots-with-a-win-rate-its-error-and-an-early-stop.md
+  s_9f72381ec48574::t_1473482f6914e5 15
+.roadmap/notes/bot-research/zz-real.test.ts.txt
+  s_9f72381ec48574::t_7373c90a66b8a0 1-98
+.roadmap/plans/406-bot-an-expert-level-that-looks-ahead-to-the-end-of-the-turn-only-if-it-beats-the-improved-bot.md
+  s_9f72381ec48574::t_7611b92e5e9389 19
+.roadmap/notes/bot-research/decks.json
+  s_9f72381ec48574::t_7373c90a66b8a0 1
+.roadmap/notes/2026-12-30-bot-improvement-research-and-handoff.md
+  s_9f72381ec48574::t_888d6bd7b3a151 35-56
+  s_9f72381ec48574::t_c2de338a3bc7e7 15
+  s_9f72381ec48574::t_42c675a361637a 89
+  s_9f72381ec48574::t_c6af33bbd5e0cd 104
+  s_9f72381ec48574::t_37902ea7ade522 59
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3050a4960ed7c8813fa8c4c5fd978fff64d59c96",
+  "prompts": {},
+  "sessions": {
+    "s_9f72381ec48574": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4acc7311-3e9c-4714-9c5a-4f47b93f61ab",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
