@@ -1,0 +1,55 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/damage-dealt.test.ts
+  s_f897d6fcc90801::t_928dd18367643e 1-380
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/005/locations/135-sugar-rush-speedway-starting-line.ts
+  s_f897d6fcc90801::t_928dd18367643e 76
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/008/characters/047-madame-medusa-deceiving-partner.ts
+  s_f897d6fcc90801::t_928dd18367643e 48-49,92
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/006/characters/127-scar-heartless-hunter.ts
+  s_f897d6fcc90801::t_928dd18367643e 46-47,58
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/composed-effect-resolver.test.ts
+  s_f897d6fcc90801::t_928dd18367643e 1816,1893
+submodules/lorcana/packages/lorcana/lorcana-types/src/abilities/effect-types/control-flow.ts
+  s_f897d6fcc90801::t_928dd18367643e 46-50
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/rules/challenge-rules.ts
+  s_f897d6fcc90801::t_928dd18367643e 52,1108-1114,1116-1138,1140-1141,1149,1152-1172,1266-1294
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/007/characters/052-hades-fast-talker.ts
+  s_f897d6fcc90801::t_928dd18367643e 48-49,61
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/002/actions/130-teeth-and-ambitions.ts
+  s_f897d6fcc90801::t_928dd18367643e 37-38,49
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/006/characters/p2-014-scar-heartless-hunter-challenge.ts
+  s_f897d6fcc90801::t_928dd18367643e 47-48,59
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/moves/core/challenge.ts
+  s_f897d6fcc90801::t_928dd18367643e 12,185-216,221-222,231-232
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/composed-effect-resolver.ts
+  s_f897d6fcc90801::t_928dd18367643e 1713-1732,1743,1969,3249,3251-3256
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/008/characters/048-hades-ruthless-tyrant.test.ts
+  s_f897d6fcc90801::t_928dd18367643e 56-57,89
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/deal-damage-effect.ts
+  s_f897d6fcc90801::t_928dd18367643e 8,23,27,34-44,110,114,119,123-134,157,162,247-324,328,336-337,341-347,351,363-372
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/014/characters/125-wasabi-called-into-battle.test.ts
+  s_f897d6fcc90801::t_928dd18367643e 232-233,240-243
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/014/characters/126-lady-tremaine-scornful-snob.test.ts
+  s_f897d6fcc90801::t_928dd18367643e 354-355,387-389,391-392
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/008/characters/048-hades-ruthless-tyrant.ts
+  s_f897d6fcc90801::t_928dd18367643e 48-49,80,98-99,130
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/effects/replacement-effects.ts
+  s_f897d6fcc90801::t_928dd18367643e 883-905
+submodules/lorcana/packages/lorcana/lorcana-engine/src/operations/damage.ts
+  s_f897d6fcc90801::t_928dd18367643e 5,24-25,33,40-49,53-63,65-67,109,112
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "cd468efb415f2eaecc61474e75c4bca20cfba88e",
+  "prompts": {},
+  "sessions": {
+    "s_f897d6fcc90801": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4e0af1b7-db51-40af-b2cc-e89a282b3df3",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
