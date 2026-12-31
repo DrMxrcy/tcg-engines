@@ -1,0 +1,23 @@
+.roadmap/notes/2026-12-31-app-pin-handoff-rebased-0.8.11-e4e76d80b.md
+  s_f897d6fcc90801::t_c69f48b4ba4e57 5
+.roadmap/plans/412-rebase-ink-app-and-ink-roadmap-onto-the-upstream-history-reset-6470c6fc2-without-the-player-report-data.md
+  s_f897d6fcc90801::t_a094f609504c8d 35,40
+ROADMAP.md
+  s_f897d6fcc90801::t_a094f609504c8d 70
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d58a0ae1f9e9abc97a004950f14a7ec3f812e60c",
+  "prompts": {},
+  "sessions": {
+    "s_f897d6fcc90801": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4e0af1b7-db51-40af-b2cc-e89a282b3df3",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
