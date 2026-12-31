@@ -53,9 +53,8 @@ describe("Hades - Ruthless Tyrant", () => {
       expect(testEngine.asPlayerOne().getZonesCardCount().deck).toBe(3);
     });
 
-    // Teeth and Ambitions FAQ 2, the same "[A] to [B]" wording: the second part happens
-    // even if the first damage was prevented.
-    it("draws 2 cards when the damage is prevented", () => {
+    // CR 6.1.5.1, 6.5.4: replaced damage was never dealt, so the draw does not happen.
+    it("draws no cards when the damage is replaced", () => {
       const shielded = createMockCharacter({
         id: "hades-ruthless-tyrant-shielded",
         name: "Shielded",
@@ -87,7 +86,7 @@ describe("Hades - Ruthless Tyrant", () => {
       ).toBeSuccessfulCommand();
 
       expect(testEngine.asPlayerOne().getCardByInstance(shielded).damage ?? 0).toBe(0);
-      expect(testEngine.asPlayerOne().getZonesCardCount().hand).toBe(2);
+      expect(testEngine.asPlayerOne().getZonesCardCount().hand).toBe(0);
     });
   });
 });

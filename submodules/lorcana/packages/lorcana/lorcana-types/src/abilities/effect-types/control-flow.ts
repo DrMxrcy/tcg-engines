@@ -43,6 +43,11 @@ export interface SequenceEffect {
   steps?: Effect[];
   /** Alias for steps - both are supported for parser compatibility */
   effects?: Effect[];
+  /**
+   * Printed "[A] to [B]" (CR 6.1.5.1): the first step is [A]. When it is not performed, for
+   * example because its damage is prevented or replaced, the other steps do not happen.
+   */
+  sequential?: true;
 }
 
 /**

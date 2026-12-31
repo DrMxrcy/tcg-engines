@@ -7,7 +7,6 @@ import {
 import { cantHoldItBackAnymore } from "../../010/actions/062-cant-hold-it-back-anymore";
 import { meridaFormidableArcher } from "./191-merida-formidable-archer";
 import { threeArrows } from "../actions/197-three-arrows";
-import { tianaCelebratingPrincess } from "../../002/characters/196-tiana-celebrating-princess";
 import { heHurledHisThunderbolt } from "../../010/actions/197-he-hurled-his-thunderbolt";
 import { fireTheCannons } from "../../001/actions/197-fire-the-cannons";
 import { lyleTiberiusRourkeCunningMercenary } from "../../003/characters/078-lyle-tiberius-rourke-cunning-mercenary";
@@ -190,31 +189,6 @@ describe("Merida - Formidable Archer", () => {
 
       // Only Three Arrows damage, no STEADY AIM bonus
       expect(testEngine.asPlayerOne().getDamage(ownCharacter)).toBe(2);
-    });
-
-    it("does NOT trigger when an action's damage is fully prevented by Resist", () => {
-      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
-        {
-          play: [meridaFormidableArcher],
-          hand: [threeArrows],
-          inkwell: threeArrows.cost,
-          deck: 1,
-        },
-        {
-          play: [tianaCelebratingPrincess],
-          deck: 1,
-        },
-      );
-
-      expect(
-        testEngine.asPlayerOne().playCard(threeArrows, { targets: [tianaCelebratingPrincess] }),
-      ).toBeSuccessfulCommand();
-
-      expect(
-        testEngine.asPlayerOne().resolvePendingEffect(threeArrows, { resolveOptional: false }),
-      ).toBeSuccessfulCommand();
-
-      expect(testEngine.asPlayerTwo().getDamage(tianaCelebratingPrincess)).toBe(0);
     });
 
     it("does NOT trigger when an action puts damage counters", () => {

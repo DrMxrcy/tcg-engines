@@ -73,6 +73,7 @@ export const sugarRushSpeedwayStartingLine: LocationCard = {
               condition: { type: "if-you-do" },
               then: {
                 type: "sequence",
+                sequential: true,
                 steps: [
                   {
                     type: "deal-damage",

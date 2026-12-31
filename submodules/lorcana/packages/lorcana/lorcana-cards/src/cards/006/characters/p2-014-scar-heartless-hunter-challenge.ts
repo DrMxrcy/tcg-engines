@@ -44,9 +44,8 @@ export const scarHeartlessHunterP2Challenge: CharacterCard = {
   classifications: ["Storyborn", "Villain"],
   abilities: [
     {
-      // "[A] to [B]" (CR 6.1.5.1): the first damage is a cost. It can't be paid without a
-      // character of yours, but Resist reducing it to 0 does not stop the second damage
-      // (Teeth and Ambitions FAQ 2), so the second step is not gated on damage actually dealt.
+      // "[A] to [B]" (CR 6.1.5.1): without the damage, the rest does not happen. Resist lowering
+      // it to 0 still deals it (CR 1.9.5); preventing or replacing it does not.
       effect: {
         type: "conditional",
         condition: {
@@ -57,6 +56,7 @@ export const scarHeartlessHunterP2Challenge: CharacterCard = {
         },
         then: {
           type: "sequence",
+          sequential: true,
           steps: [
             {
               amount: 2,

@@ -49,7 +49,7 @@ import {
 } from "../../rules/static-effect-registry";
 import type { StaticEffectRegistry } from "../../rules/static-effect-registry";
 import { previewReplacementEffects } from "../effects/replacement-effects";
-import type { ReplacementContext } from "../effects/replacement-effects";
+import type { applyReplacementEffects, ReplacementContext } from "../effects/replacement-effects";
 
 export const CHALLENGE_DEFENDER_TARGET_DSL = {
   selector: "chosen",
@@ -1105,25 +1105,40 @@ function reduceDamageByResist(
   return Math.max(0, reduced);
 }
 
-export function finalizeChallengeDamageAmount(
-  ctx: ChallengeCardStateContext,
-  targetId: CardInstanceId,
-  targetDef: CharacterCard | LocationCard,
-  incomingDamage: number,
-  opponentCardId: CardInstanceId | undefined,
-  registry: import("../../rules/static-effect-registry").StaticEffectRegistry,
-): number {
-  const reduced = reduceDamageByResist(ctx, targetId, targetDef, incomingDamage, registry);
-  if (takesNoDamageFromChallenges(ctx, targetId, opponentCardId)) {
-    return 0;
-  }
+export interface ChallengeDamageOutcome {
+  /** The card that gets the counters; not the challenged one when the damage is redirected. */
+  targetId: CardInstanceId;
+  amount: number;
+  /** The source deals damage to its opponent, even if modifiers lower it to 0 (CR 1.9.5). */
+  isDealt: boolean;
+}
 
-  // Check registry for "cant-be-dealt-damage" restriction.
-  // The registry is built with a synthetic challengeState so that "being-challenged"
-  // (defender only) resolves correctly: only the challenged card matches, so for
-  // "unless being challenged" damage prevention, the attacker's "NOT being-challenged"
-  // stays true and the restriction can remain active while the defender's does not.
+/**
+ * The damage one combatant deals to the other, in the order of CR 1.9.4: the base damage, then
+ * the modifiers, then replacement effects. Damage lowered to 0 leaves nothing to replace, so it
+ * does not use up a shield. `replace` applies the replacement effects or only previews them.
+ */
+export function resolveChallengeDamageTo(
+  ctx: ChallengeCardStateContext,
+  args: {
+    targetId: CardInstanceId;
+    targetDefinition: CharacterCard | LocationCard;
+    sourceId: CardInstanceId;
+    sourceControllerId: PlayerId;
+    attackerId: CardInstanceId;
+    defenderId: CardInstanceId;
+    baseDamage: number;
+  },
+  registry: StaticEffectRegistry,
+  replace: typeof applyReplacementEffects | typeof previewReplacementEffects,
+): ChallengeDamageOutcome {
+  const { targetId, targetDefinition, sourceId, attackerId, defenderId, baseDamage } = args;
+  const none = { targetId, amount: 0, isDealt: false };
+  // The registry's challenge state makes "being-challenged" true for the defender only, so
+  // "can't be dealt damage unless being challenged" protects the attacker (Hercules).
   if (
+    baseDamage <= 0 ||
+    takesNoDamageFromChallenges(ctx, targetId, sourceId) ||
     hasStaticCardRestriction({
       state: ctx.framework.state as Parameters<typeof hasStaticCardRestriction>[0]["state"],
       cardId: targetId,
@@ -1131,10 +1146,30 @@ export function finalizeChallengeDamageAmount(
       registry,
     })
   ) {
-    return 0;
+    return none;
   }
 
-  return reduced;
+  const amount = reduceDamageByResist(ctx, targetId, targetDefinition, baseDamage, registry);
+  if (amount === 0) {
+    return { ...none, isDealt: true };
+  }
+
+  const replaced = replace(ctx as unknown as ReplacementContext, {
+    kind: "challenge-damage",
+    eventId: `challenge-damage:${attackerId}:${defenderId}:${targetId === defenderId ? "defender" : "attacker"}`,
+    sourceId,
+    controllerId: args.sourceControllerId,
+    attackerId,
+    defenderId,
+    targetId,
+    amount,
+  });
+  return {
+    targetId: replaced.targetId,
+    amount: replaced.amount,
+    // Damage put on another card instead is not dealt (CR 1.9.2.2, 6.5.4).
+    isDealt: replaced.targetId === targetId && replaced.amount > 0,
+  };
 }
 
 export interface ChallengeDamageResult {
@@ -1228,66 +1263,35 @@ export function computeChallengeDamageResult(
   const attackerOwnerId = syntheticChallengeStateForRegistry.attackerOwnerId;
   const defenderOwnerId = syntheticChallengeStateForRegistry.defenderOwnerId;
 
-  // Simulate replacement effects (prevent-damage, redirect-damage) without consuming them,
-  // so the preview reflects what the actual challenge execution would produce.
-  const defenderPreviewEvent = previewReplacementEffects(ctx as unknown as ReplacementContext, {
-    kind: "challenge-damage" as const,
-    eventId: `preview-challenge-damage:${attackerId}:${defenderId}:defender`,
-    sourceId: attackerId,
-    controllerId: attackerOwnerId,
-    attackerId,
-    defenderId,
-    targetId: defenderId,
-    amount: rawAttackerToDefenderDamage,
-  });
-  const attackerPreviewEvent = previewReplacementEffects(ctx as unknown as ReplacementContext, {
-    kind: "challenge-damage" as const,
-    eventId: `preview-challenge-damage:${attackerId}:${defenderId}:attacker`,
-    sourceId: defenderId,
-    controllerId: defenderOwnerId,
-    attackerId,
-    defenderId,
-    targetId: attackerId,
-    amount: rawDefenderToAttackerDamage,
-  });
-
-  const finalDefenderTargetId = defenderPreviewEvent.targetId;
-  const finalDefenderTargetDef = getCardsApi(ctx).getDefinition(finalDefenderTargetId) as
-    | CharacterCard
-    | LocationCard
-    | undefined;
-  const finalAttackerTargetId = attackerPreviewEvent.targetId;
-  const finalAttackerTargetDef = getCardsApi(ctx).getDefinition(finalAttackerTargetId) as
-    | CharacterCard
-    | undefined;
-
-  // Redirected damage keeps the original target's Resist; the new target takes put counters
-  // (CR 8.8.3). Matches resolveChallengeDamage in moves/core/challenge.ts.
-  const attackerToDefenderDamage =
-    finalDefenderTargetDef &&
-    (isCharacterCard(finalDefenderTargetDef) || isLocationCard(finalDefenderTargetDef))
-      ? finalizeChallengeDamageAmount(
-          ctx,
-          defenderId,
-          defenderDef,
-          defenderPreviewEvent.amount,
-          attackerId,
-          registry,
-        )
-      : 0;
-  const defenderToAttackerDamage =
-    isCharacterCard(defenderDef) &&
-    finalAttackerTargetDef &&
-    isCharacterCard(finalAttackerTargetDef)
-      ? finalizeChallengeDamageAmount(
-          ctx,
-          attackerId,
-          attackerDef,
-          attackerPreviewEvent.amount,
-          defenderId,
-          registry,
-        )
-      : 0;
+  // Preview the replacement effects without using them up.
+  const { amount: attackerToDefenderDamage } = resolveChallengeDamageTo(
+    ctx,
+    {
+      targetId: defenderId,
+      targetDefinition: defenderDef,
+      sourceId: attackerId,
+      sourceControllerId: attackerOwnerId,
+      attackerId,
+      defenderId,
+      baseDamage: rawAttackerToDefenderDamage,
+    },
+    registry,
+    previewReplacementEffects,
+  );
+  const { amount: defenderToAttackerDamage } = resolveChallengeDamageTo(
+    ctx,
+    {
+      targetId: attackerId,
+      targetDefinition: attackerDef,
+      sourceId: defenderId,
+      sourceControllerId: defenderOwnerId,
+      attackerId,
+      defenderId,
+      baseDamage: rawDefenderToAttackerDamage,
+    },
+    registry,
+    previewReplacementEffects,
+  );
 
   const attackerNextDamage = attackerCurrentDamage + defenderToAttackerDamage;
   const defenderNextDamage = defenderCurrentDamage + attackerToDefenderDamage;

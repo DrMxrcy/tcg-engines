@@ -880,6 +880,29 @@ function runReplacementEffects<TEvent extends ReplacementEvent>(
   );
 }
 
+/**
+ * Apply only the effect's own "instead" (CR 6.5.6), which sets the base number. Damage needs
+ * this apart: modifiers such as Resist come next, and other replacements see the result.
+ */
+export function applySelfReplacement<TEvent extends ReplacementEvent>(
+  ctx: ReplacementContext,
+  event: TEvent,
+  options: ReplacementEffectsOptions,
+): TEvent {
+  if (!options.selfReplacement || !options.cardPlayed || !options.resolutionInput) {
+    return event;
+  }
+  const candidate = createNumericSelfReplacementCandidate(
+    ctx,
+    options.selfReplacement,
+    event,
+    options.resolutionInput,
+    options.cardPlayed,
+    options.selfReplacementField ?? "amount",
+  );
+  return candidate ? (candidate.apply(event) as TEvent) : event;
+}
+
 export function applyReplacementEffects<TEvent extends ReplacementEvent>(
   ctx: ReplacementContext,
   event: TEvent,

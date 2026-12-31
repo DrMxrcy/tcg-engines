@@ -1710,6 +1710,26 @@ const actionEffectResolvers: Record<SupportedActionEffectType, ActionEffectResol
 
     for (const [index, nestedEffect] of nestedEffects.entries()) {
       const remainingSequenceSteps = nestedEffects.slice(index + 1);
+      // "[A] to [B]" (CR 6.1.5.1): [A] did not happen, so [B] does not either.
+      if (
+        effect.sequential === true &&
+        index === 1 &&
+        resolutionInput.eventSnapshot?.lastEffectPerformed === false
+      ) {
+        break;
+      }
+      // A step that stops for a choice resumes with the rest as separate steps, so the rest
+      // carries the same condition.
+      const stepsAfterPrompt =
+        effect.sequential === true && index === 0 && remainingSequenceSteps.length > 0
+          ? [
+              {
+                type: "conditional",
+                condition: { type: "if-you-do" },
+                then: { type: "sequence", steps: remainingSequenceSteps },
+              },
+            ]
+          : remainingSequenceSteps;
       // Execute a leading draw (or similar no-selection step) immediately when more steps follow.
       // Otherwise the sequence can incorrectly stage target collection on step 0 (e.g. optional
       // { sequence: [draw, discard] }) and skip the draw when replaying after discard selection
@@ -1720,7 +1740,7 @@ const actionEffectResolvers: Record<SupportedActionEffectType, ActionEffectResol
         getEffectType(nestedEffect) === "draw"
       ) {
         const continuation = mergeContinuationEffects(
-          remainingSequenceSteps,
+          stepsAfterPrompt,
           options?.continuation?.remainingEffects
             ? { remainingEffects: options.continuation.remainingEffects }
             : {},
@@ -1946,7 +1966,7 @@ const actionEffectResolvers: Record<SupportedActionEffectType, ActionEffectResol
         });
       }
       const continuation = mergeContinuationEffects(
-        remainingSequenceSteps,
+        stepsAfterPrompt,
         options?.continuation?.remainingEffects
           ? { remainingEffects: options.continuation.remainingEffects }
           : {},
@@ -3226,55 +3246,14 @@ const actionEffectResolvers: Record<SupportedActionEffectType, ActionEffectResol
     }
 
     const resolved = resolveEffectExecutionContext(ctx, cardPlayed, effect, resolutionInput);
-    const replacedAmounts: Record<CardInstanceId, number> = {};
-    const replacedTargetOrder: CardInstanceId[] = [];
-    const redirectedDamage: {
-      originalTargetId: CardInstanceId;
-      targetId: CardInstanceId;
-      amount: number;
-    }[] = [];
-    const rawAmounts = resolvePerTargetFieldAmounts(
-      resolved.resolvedDynamic.amount,
-      resolved.resolvedTargets,
-    );
-    for (const targetId of resolved.resolvedTargets) {
-      const replacedEvent = applyReplacementEffects(
-        ctx,
-        {
-          kind: "deal-damage",
-          eventId: `deal-damage:${cardPlayed.cardId}:${targetId}`,
-          sourceId: cardPlayed.cardId,
-          controllerId: cardPlayed.playerId,
-          targetId,
-          amount: rawAmounts?.[targetId] ?? 0,
-        },
-        {
-          selfReplacement: (effect as DealDamageEffect).selfReplacement,
-          cardPlayed,
-          resolutionInput,
-        },
-      );
-      const finalTargetId = replacedEvent.targetId;
-      if (finalTargetId === targetId) {
-        replacedAmounts[finalTargetId] =
-          (replacedAmounts[finalTargetId] ?? 0) + replacedEvent.amount;
-      } else {
-        // Redirect (Beast - Selfless Protector): the original target's Resist applies first.
-        redirectedDamage.push({
-          originalTargetId: targetId,
-          targetId: finalTargetId,
-          amount: replacedEvent.amount,
-        });
-      }
-      if (!replacedTargetOrder.includes(finalTargetId)) {
-        replacedTargetOrder.push(finalTargetId);
-      }
-    }
-    resolveDealDamageEffect(ctx, cardPlayed, effect as DealDamageEffect, {
+    resolveDealDamageEffect(ctx, cardPlayed, effect, {
       eventSnapshot: resolutionInput.eventSnapshot,
-      amountByTarget: replacedAmounts,
-      redirectedDamage,
-      targets: replacedTargetOrder,
+      amountByTarget: resolvePerTargetFieldAmounts(
+        resolved.resolvedDynamic.amount,
+        resolved.resolvedTargets,
+      ),
+      targets: resolved.resolvedTargets,
+      resolutionInput,
     });
 
     // Record the resolved targets in the shared event snapshot so that

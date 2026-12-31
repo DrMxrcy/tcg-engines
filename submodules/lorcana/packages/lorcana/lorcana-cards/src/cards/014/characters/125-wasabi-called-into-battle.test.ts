@@ -229,14 +229,18 @@ describe("Wasabi - complete behavior boundaries", () => {
     expect(g.asPlayerOne().getDamage(wasabi)).toBe(1);
     expect(g.asPlayerTwo().getBagCount()).toBe(0);
   });
-  it("damage reduced to zero does not trigger", () => {
+  // CR 1.9.5: Wasabi still deals the damage that Resist lowers to 0.
+  it("damage reduced to zero still triggers", () => {
     const g = LorcanaMultiplayerTestEngine.createWithFixture(
       { play: [wasabi] },
       { play: [{ card: immune, exerted: true }, bystander] },
     );
     expect(g.asPlayerOne().challenge(wasabi, immune)).toBeSuccessfulCommand();
     expect(g.asPlayerOne().getDamage(immune)).toBe(0);
-    expect(g.asPlayerOne().getBagCount()).toBe(0);
+    expect(
+      g.asPlayerOne().resolvePendingByCard(wasabi, { targets: [bystander] }),
+    ).toBeSuccessfulCommand();
+    expect(g.asPlayerOne().getDamage(bystander)).toBe(4);
   });
   it("partial Resist reduction triggers but does not reduce the copied Strength amount", () => {
     const g = LorcanaMultiplayerTestEngine.createWithFixture(

@@ -1813,7 +1813,7 @@ describe("resolveActionEffect", () => {
     ]);
   });
 
-  it("keeps if-you-do false when the first damage effect deals zero damage", () => {
+  it("meets if-you-do when Resist lowers the first damage to zero (CR 1.9.5)", () => {
     const source = "source" as CardInstanceId;
     const preventedTarget = "prevented-target" as CardInstanceId;
     const followUpTarget = "follow-up-target" as CardInstanceId;
@@ -1890,7 +1890,7 @@ describe("resolveActionEffect", () => {
     );
 
     expect(state.cardMeta[preventedTarget]?.damage).toBe(0);
-    expect(state.cardMeta[followUpTarget]?.damage).toBe(0);
+    expect(state.cardMeta[followUpTarget]?.damage).toBe(2);
   });
 
   it("resolves the selected branch when both or branches are legal", () => {

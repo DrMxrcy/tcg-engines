@@ -351,8 +351,8 @@ describe("Lady Tremaine - Scornful Snob", () => {
     expect(g.asPlayerOne().getZonesCardCount().deck).toBe(6);
     expect(g.asPlayerTwo().getAvailableInk(PLAYER_TWO)).toBe(availableInk);
   });
-  // CR 6.1.5.1 and 8.8.2: no dealt damage cannot satisfy the conditional draw.
-  it("fully resisted self-damage draws no card", () => {
+  // CR 1.9.5: she takes no damage, but it is still dealt, so "if you do" is met.
+  it("fully resisted self-damage still draws a card", () => {
     const grant = createMockAction({
       id: "tremaine-grant-resist",
       name: "Grant Resist",
@@ -384,15 +384,12 @@ describe("Lady Tremaine - Scornful Snob", () => {
       g.asPlayerOne().resolvePendingByCard(ladyTremaineScornfulSnob, { resolveOptional: true }),
     ).toBeSuccessfulCommand();
     expect(g.asPlayerOne().getDamage(ladyTremaineScornfulSnob)).toBe(0);
-    expect(g.asPlayerOne().getZonesCardCount().hand).toBe(1);
-    expect(g.asPlayerOne().getZonesCardCount().deck).toBe(6);
+    expect(g.asPlayerOne().getZonesCardCount().hand).toBe(2);
+    expect(g.asPlayerOne().getZonesCardCount().deck).toBe(5);
+    // Once during your turn, and it is used now.
     expect(g.asPlayerOne().playCard(secondSong)).toBeSuccessfulCommand();
-    expect(g.asPlayerOne().getBagCount()).toBe(1);
-    expect(
-      g.asPlayerOne().resolvePendingByCard(ladyTremaineScornfulSnob, { resolveOptional: true }),
-    ).toBeSuccessfulCommand();
-    expect(g.asPlayerOne().getDamage(ladyTremaineScornfulSnob)).toBe(0);
-    expect(g.asPlayerOne().getZonesCardCount().deck).toBe(6);
+    expect(g.asPlayerOne().getBagCount()).toBe(0);
+    expect(g.asPlayerOne().getZonesCardCount().deck).toBe(5);
   });
   it("a song removing Tremaine before her trigger resolves cannot damage her in discard or draw", () => {
     const removalSong = createMockSong({

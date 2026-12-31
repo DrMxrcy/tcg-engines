@@ -7,9 +7,9 @@ type LorcanaRuntimeCard = RuntimeCardWithDefinition & LorcanaCardDerived;
 import {
   CHALLENGE_DEFENDER_TARGET_DSL,
   computeChallengeDamageResult,
-  finalizeChallengeDamageAmount,
   getEligibleChallengeAttackers,
   getLegalChallengeDefendersForAttacker,
+  resolveChallengeDamageTo,
   validateChallengeAction,
 } from "../../rules/challenge-rules";
 import { offerFacedownUnderCards } from "../../state/facedown-under-cards";
@@ -34,7 +34,6 @@ import {
 import { projectLorcanaCardDerived } from "../../../projection/card-derived";
 import { createProjectionState } from "../../../rules/derived-state";
 import { getKeywordsBeforeBanish } from "../../shared/banish-snapshot";
-import { hasStaticCardRestriction } from "../../rules/static-ability-utils";
 import type { StaticEffectRegistry } from "../../../rules/static-effect-registry";
 import { sweepLethalDamageInPlay } from "../../state/lethal-damage-sweep";
 import { invalidateStaticEffects } from "../../rules/static-effects-invalidation";
@@ -183,96 +182,44 @@ function resolveChallengeDamage(
     currentTurn,
     "gain-2-lore-on-banish-in-challenge",
   );
-  const defenderEvent = applyReplacementEffects(ctx, {
-    kind: "challenge-damage",
-    eventId: `challenge-damage:${attackerId}:${defenderId}:defender`,
-    sourceId: attackerId,
-    controllerId: attackerOwnerId,
-    attackerId,
-    defenderId,
-    targetId: defenderId,
-    amount: damageResult.rawAttackerToDefenderDamage,
-  });
-  const attackerEvent = applyReplacementEffects(ctx, {
-    kind: "challenge-damage",
-    eventId: `challenge-damage:${attackerId}:${defenderId}:attacker`,
-    sourceId: defenderId,
-    controllerId: defenderOwnerId,
-    attackerId,
-    defenderId,
-    targetId: attackerId,
-    amount: damageResult.rawDefenderToAttackerDamage,
-  });
-  const finalDefenderTargetId = defenderEvent.targetId;
-  const finalAttackerTargetId = attackerEvent.targetId;
-  const finalDefenderTargetDef = ctx.cards.getDefinition(finalDefenderTargetId) as
-    | typeof damageResult.defenderDefinition
-    | typeof damageResult.attackerDefinition;
-  const finalAttackerTargetDef = ctx.cards.getDefinition(finalAttackerTargetId) as
-    | typeof damageResult.defenderDefinition
-    | typeof damageResult.attackerDefinition;
-
-  // Redirected damage (Beast - Selfless Protector) is reduced by the original target's Resist;
-  // the new target takes it as put counters, so its own Resist does not apply (CR 8.8.3).
-  const attackerToDefenderDamage =
-    finalDefenderTargetDef &&
-    "cardType" in finalDefenderTargetDef &&
-    (finalDefenderTargetDef.cardType === "character" ||
-      finalDefenderTargetDef.cardType === "location")
-      ? finalizeChallengeDamageAmount(
-          ctx,
-          defenderId,
-          damageResult.defenderDefinition,
-          defenderEvent.amount,
-          attackerId,
-          registry,
-        )
-      : 0;
-  const defenderToAttackerDamage =
-    finalAttackerTargetDef &&
-    "cardType" in finalAttackerTargetDef &&
-    (finalAttackerTargetDef.cardType === "character" ||
-      finalAttackerTargetDef.cardType === "location")
-      ? finalizeChallengeDamageAmount(
-          ctx,
-          attackerId,
-          damageResult.attackerDefinition,
-          attackerEvent.amount,
-          defenderId,
-          registry,
-        )
-      : 0;
-
-  // "Can't be dealt damage" applies to the card that would be dealt the damage (checked in
-  // finalizeChallengeDamageAmount); a redirect target only gets counters put on it (CR 1.9.1.2).
-  const defenderHasDamageRestriction =
-    finalDefenderTargetId === defenderId &&
-    hasStaticCardRestriction({
-      state: ctx.framework.state as Parameters<typeof hasStaticCardRestriction>[0]["state"],
-      cardId: finalDefenderTargetId,
-      restriction: "cant-be-dealt-damage",
-      registry,
-    });
-  const attackerHasDamageRestriction =
-    finalAttackerTargetId === attackerId &&
-    hasStaticCardRestriction({
-      state: ctx.framework.state as Parameters<typeof hasStaticCardRestriction>[0]["state"],
-      cardId: finalAttackerTargetId,
-      restriction: "cant-be-dealt-damage",
-      registry,
-    });
-
-  const effectiveAttackerToDefenderDamage = defenderHasDamageRestriction
-    ? 0
-    : attackerToDefenderDamage;
-  const effectiveDefenderToAttackerDamage = attackerHasDamageRestriction
-    ? 0
-    : defenderToAttackerDamage;
+  const defenderOutcome = resolveChallengeDamageTo(
+    ctx as ChallengeExecutionContext,
+    {
+      targetId: defenderId,
+      targetDefinition: damageResult.defenderDefinition,
+      sourceId: attackerId,
+      sourceControllerId: attackerOwnerId,
+      attackerId,
+      defenderId,
+      baseDamage: damageResult.rawAttackerToDefenderDamage,
+    },
+    registry,
+    applyReplacementEffects,
+  );
+  const attackerOutcome = resolveChallengeDamageTo(
+    ctx as ChallengeExecutionContext,
+    {
+      targetId: attackerId,
+      targetDefinition: damageResult.attackerDefinition,
+      sourceId: defenderId,
+      sourceControllerId: defenderOwnerId,
+      attackerId,
+      defenderId,
+      baseDamage: damageResult.rawDefenderToAttackerDamage,
+    },
+    registry,
+    applyReplacementEffects,
+  );
+  const { targetId: finalDefenderTargetId, amount: attackerToDefenderDamage } = defenderOutcome;
+  const { targetId: finalAttackerTargetId, amount: defenderToAttackerDamage } = attackerOutcome;
+  const finalDefenderTargetDef = ctx.cards.getDefinition(finalDefenderTargetId);
+  const finalAttackerTargetDef = ctx.cards.getDefinition(finalAttackerTargetId);
 
   const { nextDamage: defenderNextDamage } = applyChallengeDamage(ctx, {
     targetId: finalDefenderTargetId,
     sourceId: attackerId,
-    amount: effectiveAttackerToDefenderDamage,
+    amount: attackerToDefenderDamage,
+    isDealt: defenderOutcome.isDealt,
     attackerId,
     defenderId,
     targetOwnerId: defenderOwnerId,
@@ -281,7 +228,8 @@ function resolveChallengeDamage(
   const { nextDamage: attackerNextDamage } = applyChallengeDamage(ctx, {
     targetId: finalAttackerTargetId,
     sourceId: defenderId,
-    amount: effectiveDefenderToAttackerDamage,
+    amount: defenderToAttackerDamage,
+    isDealt: attackerOutcome.isDealt,
     attackerId,
     defenderId,
     targetOwnerId: attackerOwnerId,

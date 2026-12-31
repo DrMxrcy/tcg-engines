@@ -5,7 +5,7 @@ import type { DynamicAmountEventSnapshot } from "../../../types/domain-events";
 import { projectLorcanaCardDerived } from "../../../projection/card-derived";
 import { createProjectionState } from "../../../rules/derived-state";
 import { moveCardOutOfPlayWithStack, getCharacterIdsAtLocation } from "../../state/shift-stack";
-import type { PlayCardExecutionContext } from "./types";
+import type { ActionResolutionInput, PlayCardExecutionContext } from "./types";
 import { preventsDamageWhileChallenging } from "../../rules/challenge-damage-prevention";
 import { effectLogger } from "./effect-logger";
 import { markLastEffectPerformed } from "./event-snapshot-utils";
@@ -20,25 +20,28 @@ import { isCardInPlayZone } from "../../../operations/zones";
 import { runGameStateCheck } from "../../state/game-state-check";
 import {
   emitTriggeredLorcanaEvent,
+  queueTriggeredEvent,
   snapshotTriggeredCandidatesForCard,
   snapshotBoardTriggerCandidates,
 } from "../../effects/triggered-abilities";
+import { applyReplacementEffects, applySelfReplacement } from "../../effects/replacement-effects";
 import type { TriggeredEventCandidate } from "../../../types/runtime-state";
 
 type ResolvedDealDamageEffectInput = {
   eventSnapshot?: DynamicAmountEventSnapshot;
   targets: CardInstanceId[];
   amountByTarget?: Record<CardInstanceId, number>;
-  /**
-   * Damage a replacement effect moved to another card ("put that many damage counters
-   * on this character instead"). The original target's Resist reduces it first; the
-   * new target takes it as put counters, so its own Resist does not apply (CR 8.8.3).
-   */
-  redirectedDamage?: Array<{
-    originalTargetId: CardInstanceId;
-    targetId: CardInstanceId;
-    amount: number;
-  }>;
+  /** The input the effect resolves with, for its own "instead" clause. */
+  resolutionInput?: ActionResolutionInput;
+};
+
+/** What one card gets from one effect. */
+type DamageHit = {
+  /** The effect deals damage to this card, even if modifiers lower it to 0 (CR 1.9.5). */
+  isDealt: boolean;
+  dealtAmount: number;
+  /** Damage counters put on this card; not dealt, so Resist does not apply (CR 8.8.3). */
+  putAmount: number;
 };
 
 export function isDealDamageEffect(effect: unknown): effect is DealDamageEffect {
@@ -100,68 +103,40 @@ function isDealtDamagePrevented(
 }
 
 type ApplyDamageOptions = {
-  applyResist: boolean;
-  emitDealDamage: boolean;
   outcomeDamageType: "effect" | "put";
-  checkDamageRestriction?: boolean;
-  putAmountByTarget?: Record<CardInstanceId, number>;
   boardCandidatesSnapshot?: TriggeredEventCandidate[];
-  registry?: import("../../../rules/static-effect-registry").StaticEffectRegistry;
 };
 
+/** Place the damage counters. Returns whether any card took damage. */
 function applyDamage(
   ctx: PlayCardExecutionContext,
   cardPlayed: CardPlayedPayload,
-  resolvedInput: ResolvedDealDamageEffectInput,
+  hits: ReadonlyMap<CardInstanceId, DamageHit>,
   options: ApplyDamageOptions,
 ): boolean {
   let changed = false;
 
-  for (const targetId of resolvedInput.targets) {
+  for (const [targetId, { isDealt, dealtAmount, putAmount }] of hits) {
     // A card that left play since is a new card, not the character this names (CR 7.1.6).
     if (!isCardInPlayZone(ctx, targetId)) continue;
 
-    const resolvedAmount = resolvedInput.amountByTarget?.[targetId];
-    let amount =
-      typeof resolvedAmount === "number" && Number.isFinite(resolvedAmount)
-        ? Math.max(0, resolvedAmount)
-        : 0;
-    const putAmount = Math.max(0, options.putAmountByTarget?.[targetId] ?? 0);
-
-    if (amount <= 0 && putAmount <= 0) {
-      effectLogger.warn(`Target ${targetId} has no damage to deal`);
+    const appliedDamage = dealtAmount + putAmount;
+    const dealDamageEvent = {
+      event: "deal-damage" as const,
+      subjectCardId: targetId,
+      triggerSourceCardId: cardPlayed.cardId,
+      sourceCardType: cardPlayed.cardType,
+      playerId: ctx.framework.zones.getCardOwner(targetId) as PlayerId | undefined,
+      eventSnapshot: { triggerAmount: dealtAmount, damageDealt: dealtAmount },
+    };
+    if (appliedDamage <= 0) {
+      // The card takes no damage, but the source still dealt it (CR 1.9.5).
+      if (isDealt) queueTriggeredEvent(ctx, dealDamageEvent);
       continue;
-    }
-
-    // "Can't be dealt damage" stops dealt damage only; counters a redirect puts here stay
-    // (CR 1.9.1.2: put damage isn't dealt damage).
-    if (options.checkDamageRestriction && amount > 0) {
-      if (isDealtDamagePrevented(ctx, targetId, options.registry!)) {
-        if (putAmount <= 0) continue;
-        amount = 0;
-      }
     }
 
     const meta = ctx.cards.require(targetId).meta ?? {};
     const currentDamage = Number(meta.damage ?? 0);
-    const dealtDamage =
-      options.applyResist && amount > 0
-        ? Math.max(0, amount - getResistValue(ctx, targetId, options.registry))
-        : amount;
-    const appliedDamage = dealtDamage + putAmount;
-    if (appliedDamage <= 0) {
-      ctx.framework.log(
-        createLorcanaLogProjection(
-          "lorcana.outcome.damagePrevented",
-          { playerId: cardPlayed.playerId, targetId, amount },
-          { mode: "PUBLIC" },
-          "rules",
-        ),
-      );
-      effectLogger.debug(`Target ${targetId} took no damage after reduction`);
-      continue;
-    }
-
     const nextDamage = currentDamage + appliedDamage;
 
     ctx.cards.patchMeta(targetId, {
@@ -179,24 +154,12 @@ function applyDamage(
         playerId: ctx.framework.zones.getCardOwner(targetId) as PlayerId | undefined,
         eventSnapshot: {
           triggerAmount: appliedDamage,
-          damageDealt: options.emitDealDamage ? appliedDamage : undefined,
+          damageDealt: isDealt ? dealtAmount : undefined,
         },
       },
     ];
 
-    if (options.emitDealDamage) {
-      triggeredEvents.push({
-        event: "deal-damage",
-        subjectCardId: targetId,
-        triggerSourceCardId: cardPlayed.cardId,
-        sourceCardType: cardPlayed.cardType,
-        playerId: ctx.framework.zones.getCardOwner(targetId) as PlayerId | undefined,
-        eventSnapshot: {
-          triggerAmount: appliedDamage,
-          damageDealt: appliedDamage,
-        },
-      });
-    }
+    if (isDealt) triggeredEvents.push(dealDamageEvent);
 
     // Emit "damage" so "whenever this character takes damage" abilities fire.
     // Only dealt damage emits "deal-damage"; putting counters is a distinct rule action.
@@ -281,10 +244,88 @@ function applyDamage(
   return changed;
 }
 
+/**
+ * Work out what each target gets, before any counter is placed (CR 6.7.2.2): the base damage,
+ * then the modifiers (CR 1.9.4), then other replacement effects. Damage lowered to 0 leaves
+ * nothing to replace, so it does not use up a shield.
+ */
+function calculateDealtDamage(
+  ctx: PlayCardExecutionContext,
+  cardPlayed: CardPlayedPayload,
+  effect: DealDamageEffect,
+  resolvedInput: ResolvedDealDamageEffectInput,
+): Map<CardInstanceId, DamageHit> {
+  const registry = getOrBuildMoveRegistry(ctx);
+  const hits = new Map<CardInstanceId, DamageHit>();
+  const hitFor = (targetId: CardInstanceId): DamageHit => {
+    let hit = hits.get(targetId);
+    if (!hit) {
+      hit = { isDealt: false, dealtAmount: 0, putAmount: 0 };
+      hits.set(targetId, hit);
+    }
+    return hit;
+  };
+
+  for (const targetId of resolvedInput.targets) {
+    // A card that left play since is a new card, not the character this names (CR 7.1.6).
+    if (!isCardInPlayZone(ctx, targetId)) continue;
+
+    const event = {
+      kind: "deal-damage" as const,
+      eventId: `deal-damage:${cardPlayed.cardId}:${targetId}`,
+      sourceId: cardPlayed.cardId,
+      controllerId: cardPlayed.playerId,
+      targetId,
+      amount: resolvedInput.amountByTarget?.[targetId] ?? 0,
+    };
+    const base = applySelfReplacement(ctx, event, {
+      selfReplacement: effect.selfReplacement,
+      cardPlayed,
+      resolutionInput: resolvedInput.resolutionInput,
+    }).amount;
+    if (!Number.isFinite(base) || base <= 0) {
+      effectLogger.warn(`Target ${targetId} has no damage to deal`);
+      continue;
+    }
+    // Nothing would be dealt, so there is no event to replace (CR 6.5.3).
+    if (isDealtDamagePrevented(ctx, targetId, registry)) continue;
+
+    const amount =
+      effect.ignoreResist === true
+        ? base
+        : Math.max(0, base - getResistValue(ctx, targetId, registry));
+    if (amount === 0) {
+      hitFor(targetId).isDealt = true;
+      ctx.framework.log(
+        createLorcanaLogProjection(
+          "lorcana.outcome.damagePrevented",
+          { playerId: cardPlayed.playerId, targetId, amount: base },
+          { mode: "PUBLIC" },
+          "rules",
+        ),
+      );
+      effectLogger.debug(`Target ${targetId} took no damage after reduction`);
+      continue;
+    }
+
+    const replaced = applyReplacementEffects(ctx, { ...event, amount });
+    if (replaced.targetId !== targetId) {
+      // Beast - Selfless Protector: "put that many damage counters on this character instead".
+      hitFor(replaced.targetId).putAmount += replaced.amount;
+    } else if (replaced.amount > 0) {
+      const hit = hitFor(targetId);
+      hit.isDealt = true;
+      hit.dealtAmount += replaced.amount;
+    }
+  }
+
+  return hits;
+}
+
 export function resolveDealDamageEffect(
   ctx: PlayCardExecutionContext,
   cardPlayed: CardPlayedPayload,
-  _effect: DealDamageEffect,
+  effect: DealDamageEffect,
   resolvedInput: ResolvedDealDamageEffectInput,
 ): void {
   // Snapshot board trigger candidates before dealing damage so observer triggers
@@ -292,33 +333,22 @@ export function resolveDealDamageEffect(
   // while the observers are still in play.
   const boardCandidatesSnapshot =
     resolvedInput.targets.length > 1 ? snapshotBoardTriggerCandidates(ctx) : undefined;
-  const registry = getOrBuildMoveRegistry(ctx);
-  const applyResist = _effect.ignoreResist !== true;
-  let putAmountByTarget: Record<CardInstanceId, number> | undefined;
-  for (const redirect of resolvedInput.redirectedDamage ?? []) {
-    // The original target is the one that "would be dealt damage" (CR 6.5.3): if it can't be,
-    // there is no event to redirect.
-    if (isDealtDamagePrevented(ctx, redirect.originalTargetId, registry)) continue;
-    const reduced = applyResist
-      ? Math.max(0, redirect.amount - getResistValue(ctx, redirect.originalTargetId, registry))
-      : Math.max(0, redirect.amount);
-    putAmountByTarget ??= {};
-    putAmountByTarget[redirect.targetId] = (putAmountByTarget[redirect.targetId] ?? 0) + reduced;
-  }
-  const dealtAnyDamage = applyDamage(ctx, cardPlayed, resolvedInput, {
-    applyResist,
-    putAmountByTarget,
-    emitDealDamage: true,
+  const hits = calculateDealtDamage(ctx, cardPlayed, effect, resolvedInput);
+  const tookDamage = applyDamage(ctx, cardPlayed, hits, {
     outcomeDamageType: "effect",
-    checkDamageRestriction: true,
     boardCandidatesSnapshot,
-    registry,
   });
-  markLastEffectPerformed(resolvedInput.eventSnapshot, dealtAnyDamage);
+  // "Deal damage to do B" and "If you do": damage lowered to 0 was dealt (CR 1.9.5); damage
+  // that was prevented or replaced with nothing was not (CR 6.5.4). Damage put on Beast -
+  // Selfless Protector instead counts: his official card note has Teeth and Ambitions go on.
+  markLastEffectPerformed(
+    resolvedInput.eventSnapshot,
+    [...hits.values()].some((hit) => hit.isDealt || hit.putAmount > 0),
+  );
 
   // Dealing lethal damage may banish a static buff source (e.g. +Willpower
   // aura), causing other characters to become lethal. Sweep to catch cascades.
-  if (dealtAnyDamage) {
+  if (tookDamage) {
     runGameStateCheck(ctx, { reasonCardId: cardPlayed.cardId });
   }
 }
@@ -330,10 +360,14 @@ export function resolvePutDamageLikeEffect(
 ): void {
   const boardCandidatesSnapshot =
     resolvedInput.targets.length > 1 ? snapshotBoardTriggerCandidates(ctx) : undefined;
-  applyDamage(ctx, cardPlayed, resolvedInput, {
-    applyResist: false,
-    emitDealDamage: false,
-    outcomeDamageType: "put",
-    boardCandidatesSnapshot,
-  });
+  const hits = new Map<CardInstanceId, DamageHit>();
+  for (const targetId of resolvedInput.targets) {
+    const amount = resolvedInput.amountByTarget?.[targetId] ?? 0;
+    if (Number.isFinite(amount) && amount > 0) {
+      hits.set(targetId, { isDealt: false, dealtAmount: 0, putAmount: amount });
+    } else {
+      effectLogger.warn(`Target ${targetId} has no damage to deal`);
+    }
+  }
+  applyDamage(ctx, cardPlayed, hits, { outcomeDamageType: "put", boardCandidatesSnapshot });
 }

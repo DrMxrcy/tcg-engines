@@ -45,8 +45,8 @@ export const madameMedusaDeceivingPartner: CharacterCard = {
     {
       effect: {
         chooser: "CONTROLLER",
-        // "[A] to [B]" (CR 6.1.5.1): the damage is a cost. It can't be paid without another
-        // character of yours, but Resist reducing it to 0 still pays it (Teeth and Ambitions FAQ 2).
+        // "[A] to [B]" (CR 6.1.5.1): without the damage, the rest does not happen. Resist lowering
+        // it to 0 still deals it (CR 1.9.5); preventing or replacing it does not.
         effect: {
           type: "conditional",
           condition: {
@@ -89,6 +89,7 @@ export const madameMedusaDeceivingPartner: CharacterCard = {
               },
             ],
             type: "sequence",
+            sequential: true,
           },
         },
         type: "optional",
