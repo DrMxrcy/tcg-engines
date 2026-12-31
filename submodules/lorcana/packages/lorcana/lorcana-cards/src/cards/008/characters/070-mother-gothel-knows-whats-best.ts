@@ -47,6 +47,7 @@ export const motherGothelKnowsWhatsBest: CharacterCard = {
         chooser: "CONTROLLER",
         effect: {
           type: "sequence",
+          sequential: true,
           steps: [
             {
               amount: 2,

@@ -47,9 +47,11 @@ export const madameMedusaDiamondLover: CharacterCard = {
         chooser: "CONTROLLER",
         effect: {
           type: "sequence",
+          sequential: true,
           steps: [
             {
-              type: "select-target",
+              type: "deal-damage",
+              amount: 2,
               target: {
                 selector: "chosen",
                 count: 1,
@@ -58,17 +60,6 @@ export const madameMedusaDiamondLover: CharacterCard = {
                 cardTypes: ["character"],
                 excludeSelf: true,
               },
-            },
-            {
-              type: "deal-damage",
-              amount: 2,
-              target: {
-                reference: "selected-first",
-              },
-            },
-            {
-              type: "select-target",
-              target: "CHOSEN_PLAYER",
             },
             {
               type: "mill",

@@ -3,9 +3,12 @@ import {
   LorcanaMultiplayerTestEngine,
   createMockAction,
   createMockCharacter,
+  PLAYER_TWO,
 } from "@tcg/lorcana-engine/testing";
 import { resist } from "../helpers/abilities/resist";
 import { teethAndAmbitions } from "./002/actions/130-teeth-and-ambitions";
+import { madameMedusaDiamondLover } from "./007/characters/053-madame-medusa-diamond-lover";
+import { motherGothelKnowsWhatsBest } from "./008/characters/070-mother-gothel-knows-whats-best";
 import { beastSelflessProtector } from "./002/characters/172-beast-selfless-protector";
 import { mulanEliteArcher } from "./004/characters/114-mulan-elite-archer";
 import { sugarRushSpeedwayStartingLine } from "./005/locations/135-sugar-rush-speedway-starting-line";
@@ -181,6 +184,45 @@ describe('"Deal damage to do B": B happens only when the damage is dealt', () =>
       });
     }
 
+    it(`Madame Medusa - Diamond Lover: ${why}`, () => {
+      const game = LorcanaMultiplayerTestEngine.createWithFixture(
+        { play: [madameMedusaDiamondLover, ...play], deck: 5 },
+        { deck: 5 },
+      );
+      const one = game.asPlayerOne();
+      expect(one.quest(madameMedusaDiamondLover)).toBeSuccessfulCommand();
+      expect(
+        one.resolvePendingByCard(madameMedusaDiamondLover, {
+          resolveOptional: true,
+          targets: [own],
+        }),
+      ).toBeSuccessfulCommand();
+      expect(one.getPendingEffects()).toHaveLength(paid ? 1 : 0);
+      if (paid) {
+        expect(
+          one.resolvePendingByCard(madameMedusaDiamondLover, { targets: [PLAYER_TWO] }),
+        ).toBeSuccessfulCommand();
+      }
+      expect(game.asPlayerTwo().getZonesCardCount().discard).toBe(paid ? 3 : 0);
+    });
+
+    it(`Mother Gothel - Knows What's Best: ${why}`, () => {
+      const game = LorcanaMultiplayerTestEngine.createWithFixture({
+        hand: [motherGothelKnowsWhatsBest],
+        inkwell: motherGothelKnowsWhatsBest.cost,
+        play,
+      });
+      const one = game.asPlayerOne();
+      expect(one.playCard(motherGothelKnowsWhatsBest)).toBeSuccessfulCommand();
+      expect(
+        one.resolvePendingByCard(motherGothelKnowsWhatsBest, {
+          resolveOptional: true,
+          targets: [own],
+        }),
+      ).toBeSuccessfulCommand();
+      expect(one.hasKeyword(own, "Challenger")).toBe(paid);
+    });
+
     it(`John Silver - Ferocious Friend, "If you do": ${why}`, () => {
       const game = LorcanaMultiplayerTestEngine.createWithFixture({
         play: [
@@ -220,6 +262,35 @@ describe('"Deal damage to do B": B happens only when the damage is dealt', () =>
       expect(game.asPlayerOne().getPendingEffects().length).toBe(paid ? 1 : 0);
     });
   }
+});
+
+describe("Beast - Selfless Protector with a shield from Rapunzel - Ready for Adventure", () => {
+  it("gets the counters: they are put on him, and the shield is for dealt damage", () => {
+    const game = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        hand: [teethAndAmbitions, dealTwo],
+        inkwell: 9,
+        play: [rapunzelReadyForAdventure, ally, beastSelflessProtector],
+        deck: 2,
+      },
+      { play: [target], deck: 2 },
+    );
+    const one = game.asPlayerOne();
+    expect(one.quest(rapunzelReadyForAdventure)).toBeSuccessfulCommand();
+    expect(
+      one.resolvePendingByCard(rapunzelReadyForAdventure, {
+        resolveOptional: true,
+        targets: [beastSelflessProtector],
+      }),
+    ).toBeSuccessfulCommand();
+    expect(game.getAuthoritativeState().G.replacementEffects?.registrations).toHaveLength(1);
+    expect(one.playCard(teethAndAmbitions, { targets: [ally, target] })).toBeSuccessfulCommand();
+    expect(one.getDamage(beastSelflessProtector)).toBe(2);
+    expect(game.asPlayerTwo().getDamage(target)).toBe(2);
+    // The shield is still there for damage dealt to him.
+    expect(one.playCard(dealTwo, { targets: [beastSelflessProtector] })).toBeSuccessfulCommand();
+    expect(one.getDamage(beastSelflessProtector)).toBe(2);
+  });
 });
 
 describe("a hit that Resist lowers to 0 does not use up a damage shield", () => {

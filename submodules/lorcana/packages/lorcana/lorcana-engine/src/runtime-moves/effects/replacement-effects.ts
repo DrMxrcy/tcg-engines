@@ -552,7 +552,9 @@ function createPrintedReplacementCandidate(
     return {
       id: `${sourceId}:${ability.id ?? "replacement"}:redirect`,
       applicationKey: `${sourceId}:${ability.id ?? "replacement"}:redirect`,
-      apply: (currentEvent) => ({ ...currentEvent, targetId: sourceId }),
+      // The counters are put, not dealt (CR 1.9.2.2): a shield against dealt damage stays.
+      apply: (currentEvent) =>
+        ({ ...currentEvent, kind: "put-damage", targetId: sourceId }) as ReplacementEvent,
       consume: () => undefined,
     };
   }
