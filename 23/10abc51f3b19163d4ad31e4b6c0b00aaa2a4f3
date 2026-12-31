@@ -1,0 +1,23 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/planner.ts
+  s_5584c741798120::t_cad95a74f30a26 2053-2055
+  s_5584c741798120::t_2a62afb4a9acaa 2032-2038
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/011/items/133-kristoffs-lute.test.ts
+  s_5584c741798120::t_245b18eabd3ff7 282-287,289-292
+  s_5584c741798120::t_dab3ac25b27450 288
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2310abc51f3b19163d4ad31e4b6c0b00aaa2a4f3",
+  "prompts": {},
+  "sessions": {
+    "s_5584c741798120": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2de9d532-24d2-43c2-9de1-bfea18ba419b",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
