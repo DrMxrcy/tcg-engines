@@ -115,10 +115,10 @@ describe("Bibbidi Bobbidi Boo", () => {
   // Judges, 2026-07-24: the hand is private, so the player may play nothing. Plan 396.
   it.each([
     { name: "no", answer: { resolveOptional: false } },
-    { name: "an empty list", answer: { targets: [] } },
+    { name: "an empty list", answer: { targets: [] as string[] } },
   ])(
     "lets the player play nothing: $name",
-    ({ answer }: { answer: { resolveOptional?: boolean; targets?: [] } }) => {
+    ({ answer }: { answer: { resolveOptional?: boolean; targets?: string[] } }) => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
         hand: [bibbidiBobbidiBoo, cheshireCatAlwaysGrinning],
         inkwell: bibbidiBobbidiBoo.cost,

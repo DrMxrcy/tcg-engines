@@ -173,6 +173,7 @@ describe("Retro Evolution Device - playing nothing", () => {
       intern: game.findCardInstanceId(sacrificialIntern, "play", PLAYER_ONE),
     };
   };
+  type Intern = ReturnType<typeof setup>["intern"];
   const expectNothingPlayed = ({ one, game }: ReturnType<typeof setup>) => {
     expect(one.getCardZone(sacrificialIntern)).toBe("discard");
     expect(one.getCardZone(evolvedChampion)).toBe("hand");
@@ -183,8 +184,8 @@ describe("Retro Evolution Device - playing nothing", () => {
 
   it.each([
     { name: "only the banish named", play: undefined },
-    { name: "an empty list of cards to play", play: [] },
-  ])("$name", ({ play }: { play?: [] }) => {
+    { name: "an empty list of cards to play", play: [] as Intern[] },
+  ])("$name", ({ play }: { play?: Intern[] }) => {
     const ctx = setup();
     expect(
       ctx.one.activateAbility(retroEvolutionDevice, {
