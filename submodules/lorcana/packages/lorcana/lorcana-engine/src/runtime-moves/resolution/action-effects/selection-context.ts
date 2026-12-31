@@ -1883,7 +1883,10 @@ function hasSeveralSameNameAsChosenCardCandidates(
   return fullNames.size > 1;
 }
 
-/** Who to shift the revealed card onto, or who sings it. Paying ink asks for nothing. */
+/**
+ * Who to shift the revealed card onto, or who sings it. Paying ink asks for nothing, unless the
+ * card may enter play exerted.
+ */
 function buildRevealedPlaySelectionContext(
   args: ResolutionSelectionBuildArgs,
   effect: PlayCardEffect,
@@ -1891,10 +1894,26 @@ function buildRevealedPlaySelectionContext(
   const { G } = args.ctx;
   const choice = G && getRevealedPlayChoice({ ...args.ctx, G }, effect, args.resolutionInput);
   const alreadySelected = normalizeSelectedTargets(getCurrentSelectionInput(args.resolutionInput));
-  if (!choice || choice.candidateIds.length === 0 || (alreadySelected?.length ?? 0) > 0) {
+  if (!choice || (alreadySelected?.length ?? 0) > 0) {
     return undefined;
   }
-  const zones = choice.candidateIds.map(
+  const revealedCardId = getRevealedCardId(args.resolutionInput);
+  const entryModeCandidateIds =
+    revealedCardId && typeof args.resolutionInput.enterPlayExerted !== "boolean"
+      ? getPlayCardEntryModeCandidateIds(args, [revealedCardId])
+      : [];
+  // Paying ink needs no cards: ask for the revealed card itself when it may enter play exerted.
+  const {
+    candidateIds: cardCandidateIds,
+    minSelections,
+    maxSelections,
+  } = choice.candidateIds.length > 0
+    ? choice
+    : { candidateIds: entryModeCandidateIds, minSelections: 1, maxSelections: 1 };
+  if (cardCandidateIds.length === 0) {
+    return undefined;
+  }
+  const zones = cardCandidateIds.map(
     (cardId) => String(args.ctx.framework.zones.getCardZone(cardId)).split(":")[0],
   );
   return {
@@ -1906,13 +1925,16 @@ function buildRevealedPlaySelectionContext(
     currentSelection: normalizeCurrentSelection(args.resolutionInput),
     submitField: "targets",
     targetDsl: [],
-    cardCandidateIds: choice.candidateIds,
+    cardCandidateIds,
     playerCandidateIds: [],
     allowedZones: [...new Set(zones)] as TargetResolutionSelectionContext["allowedZones"],
-    minSelections: choice.minSelections,
-    maxSelections: choice.maxSelections,
+    minSelections,
+    maxSelections,
     ordered: false,
     autoRejected: false,
+    ...(entryModeCandidateIds.length > 0
+      ? { playCardEntryModeCandidateIds: entryModeCandidateIds }
+      : {}),
   };
 }
 

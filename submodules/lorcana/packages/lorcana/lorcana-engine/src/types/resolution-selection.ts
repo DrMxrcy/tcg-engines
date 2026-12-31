@@ -133,6 +133,10 @@ export type TargetResolutionSelectionContext = ResolutionSelectionContextBase & 
    * example, a location referenced as the trigger subject).
    */
   resolvedTargetIdsBySlot?: Readonly<Record<string, CardInstanceId>>;
+  /**
+   * The cards that may enter play exerted (`enterPlayExerted`). One that is not in
+   * `cardCandidateIds` is played whatever is chosen: a revealed card with Shift.
+   */
   playCardEntryModeCandidateIds?: CardInstanceId[];
   /** Presentation metadata only; engine candidate legality remains authoritative. */
   promptLabel?: string;

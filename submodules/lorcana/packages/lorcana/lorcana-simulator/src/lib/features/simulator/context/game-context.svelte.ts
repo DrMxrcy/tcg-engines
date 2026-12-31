@@ -4642,8 +4642,14 @@ function getPlayCardEntryModeTargetId(
   selectedTargets: readonly string[],
 ): string | null {
   const entryModeCandidateIds = context.playCardEntryModeCandidateIds ?? [];
+  // A card that is not a candidate itself (revealed, played with Shift) is played in any case.
+  const playedInAnyCase = entryModeCandidateIds.find(
+    (cardId) => !includesSelectionId(context.cardCandidateIds, cardId),
+  );
   return (
-    selectedTargets.find((targetId) => includesSelectionId(entryModeCandidateIds, targetId)) ?? null
+    selectedTargets.find((targetId) => includesSelectionId(entryModeCandidateIds, targetId)) ??
+    (selectedTargets.length > 0 ? playedInAnyCase : undefined) ??
+    null
   );
 }
 

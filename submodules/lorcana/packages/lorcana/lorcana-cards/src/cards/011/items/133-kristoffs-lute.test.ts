@@ -18,6 +18,7 @@ import { belleApprenticeInventor } from "../../007/characters/159-belle-apprenti
 import { scroogeMcduckResourcefulMiser } from "../../007/characters/154-scrooge-mcduck-resourceful-miser";
 import { handintheboxSidsToy } from "../../012/characters/114-hand-in-the-box-sids-toy";
 import { maleficentDiabloEvilIncarnate } from "../../013/characters/063-maleficent-diablo-evil-incarnate";
+import { meridaWispConjurer } from "../../013/characters/050-merida-wisp-conjurer";
 import { dashParrSuperFast } from "../../013/characters/109-dash-parr-super-fast";
 import { kristoffsLute } from "./133-kristoffs-lute";
 
@@ -435,5 +436,111 @@ describe("paying for the revealed card", () => {
 
     const unpaid = reveal("lute", liShangValorousGeneral, { play: [liShangArcheryInstructor] });
     expect(unpaid.one.getCardZone(liShangValorousGeneral)).toBe("discard");
+  });
+});
+
+// Plan 410, CR 8.3.2: the prompt says that the revealed character may enter play exerted.
+describe("a revealed character that may enter play exerted", () => {
+  const PLAY = 0;
+  const SHIFT = 2;
+  const guard = createMockCharacter({
+    id: "lute-guard",
+    name: "Guard",
+    version: "Shifted",
+    cost: 3,
+    abilities: [
+      { id: "lute-guard-bodyguard", type: "keyword", keyword: "Bodyguard", text: "Bodyguard" },
+      {
+        id: "lute-guard-shift",
+        type: "keyword",
+        keyword: "Shift",
+        cost: { ink: 2 },
+        text: "Shift 2",
+      },
+    ],
+  });
+  const base = createMockCharacter({
+    id: "lute-guard-base",
+    name: "Guard",
+    version: "Base",
+    cost: 1,
+  });
+
+  const start = (source: "lute" | "dash", card: CharacterCard) => {
+    const game = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        play: [source === "lute" ? kristoffsLute : dashParrSuperFast, base],
+        deck: [card],
+        inkwell: card.cost + 2,
+      },
+      { deck: 2 },
+    );
+    const one = game.asPlayerOne();
+    const cardId = game.findCardInstanceId(card, "deck", PLAYER_ONE);
+    if (source === "lute") {
+      expect(one.activateAbility(kristoffsLute)).toBeSuccessfulCommand();
+    } else {
+      expect(one.quest(dashParrSuperFast)).toBeSuccessfulCommand();
+      expect(
+        one.resolvePendingByCard(dashParrSuperFast, { resolveOptional: true }),
+      ).toBeSuccessfulCommand();
+    }
+    return { game, one, cardId };
+  };
+
+  for (const source of ["lute", "dash"] as const) {
+    for (const card of [guard, meridaWispConjurer]) {
+      for (const enterPlayExerted of [true, false]) {
+        it(`${source}, ${card.name}: asks, and it enters ${enterPlayExerted ? "exerted" : "ready"}`, () => {
+          const { one, cardId } = start(source, card);
+          expect(one.resolveNextPending({ choiceIndex: PLAY })).toBeSuccessfulCommand();
+          expect(one.getPendingEffects()[0]?.selectionContext).toMatchObject({
+            kind: "target-selection",
+            cardCandidateIds: [cardId],
+            playCardEntryModeCandidateIds: [cardId],
+            minSelections: 1,
+            maxSelections: 1,
+          });
+          expect(one.resolveNextPending({ targets: [base] }).success).toBe(false);
+          expect(
+            one.resolveNextPending({ targets: [cardId], enterPlayExerted }),
+          ).toBeSuccessfulCommand();
+          expect(one.getCardZone(card)).toBe("play");
+          expect(one.isExerted(card)).toBe(enterPlayExerted);
+        });
+      }
+    }
+  }
+
+  it("does not ask when the answer came with the way to pay", () => {
+    const { one } = start("lute", guard);
+    expect(
+      one.resolveNextPending({ choiceIndex: PLAY, enterPlayExerted: true }),
+    ).toBeSuccessfulCommand();
+    expect(one.getPendingEffects()).toHaveLength(0);
+    expect(one.isExerted(guard)).toBe(true);
+  });
+
+  for (const enterPlayExerted of [true, false]) {
+    it(`says it in the question whom to shift onto, ${enterPlayExerted ? "exerted" : "ready"}`, () => {
+      const { game, one, cardId } = start("lute", guard);
+      const baseId = game.findCardInstanceId(base, "play", PLAYER_ONE);
+      expect(one.resolveNextPending({ choiceIndex: SHIFT })).toBeSuccessfulCommand();
+      expect(one.getPendingEffects()[0]?.selectionContext).toMatchObject({
+        cardCandidateIds: [baseId],
+        playCardEntryModeCandidateIds: [cardId],
+      });
+      expect(one.resolveNextPending({ targets: [base], enterPlayExerted })).toBeSuccessfulCommand();
+      expect(game.getCardsUnder(guard)).toEqual([baseId]);
+      expect(one.isExerted(guard)).toBe(enterPlayExerted);
+    });
+  }
+
+  it("the bot answers it", () => {
+    const { game, one } = start("lute", guard);
+    expect(one.resolveNextPending({ choiceIndex: PLAY })).toBeSuccessfulCommand();
+    game.asServer().takeAutomatedActionForCurrentActor();
+    expect(one.getPendingEffects()).toHaveLength(0);
+    expect(one.getCardZone(guard)).toBe("play");
   });
 });
