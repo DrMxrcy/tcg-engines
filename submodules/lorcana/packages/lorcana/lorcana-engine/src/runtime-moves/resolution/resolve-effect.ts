@@ -972,7 +972,8 @@ function validatePendingEffectParams(
       }
 
       const playCardEffect = getTargetedPlayCardEffect(pendingEffect.effect);
-      if (playCardEffect && normalizedParams.resolveOptional !== false) {
+      // Declining is only an answer to a prompt that can be declined.
+      if (playCardEffect && !allowsOptionalDecline) {
         const playCardValidation = validatePlayCardEffectSelection(
           ctx as unknown as Parameters<typeof validatePlayCardEffectSelection>[0],
           pendingEffect.cardPlayed,

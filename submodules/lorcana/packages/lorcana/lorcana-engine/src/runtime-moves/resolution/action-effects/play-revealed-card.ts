@@ -15,6 +15,8 @@ import {
   getShiftRules,
   getSingTogetherThreshold,
   isSongCard,
+  resolveShiftTargetCandidates,
+  type ShiftRules,
 } from "../../rules/play-card-rules";
 import type { ActionResolutionInput, PlayCardExecutionContext } from "./types";
 
@@ -74,6 +76,76 @@ function getActivePlayerCards(ctx: RevealedPlayContext, zone: "play" | "hand"): 
   }) as CardInstanceId[];
 }
 
+/** The Shift printed on the card and the one it is granted (Format Coconut), the cheapest first. */
+function getShiftWays(
+  ctx: RevealedPlayContext,
+  cardId: CardInstanceId,
+): { granted: boolean; rules: ShiftRules }[] {
+  const cardDef = getDefinition(ctx, cardId);
+  if (!cardDef) return [];
+  const registry = getOrBuildMoveRegistry(
+    ctx as unknown as Parameters<typeof getOrBuildMoveRegistry>[0],
+  );
+  const ways = [false, true].flatMap((granted) => {
+    const rules = getShiftRules(
+      resolveShiftPlayDefinition({
+        registry,
+        playerId: ctx.framework.state.currentPlayer as PlayerId,
+        cardDef,
+        zone: "hand",
+        grantedShift: granted,
+      }),
+    );
+    return rules ? [{ granted, rules }] : [];
+  });
+  return ways.sort((a, b) => (a.rules.inkCost ?? 0) - (b.rules.inkCost ?? 0));
+}
+
+/** Every group of `size` of these cards. */
+function getGroups(cards: readonly CardInstanceId[], size: number): CardInstanceId[][] {
+  if (size === 0) return [[]];
+  return cards.flatMap((card, index) =>
+    getGroups(cards.slice(index + 1), size - 1).map((group) => [card, ...group]),
+  );
+}
+
+/** Whom to shift the card onto with this Shift, and what to discard for it. */
+function getShiftChoice(
+  ctx: RevealedPlayContext,
+  rules: ShiftRules,
+  canPay: (selected: readonly CardInstanceId[]) => boolean,
+): RevealedPlayChoice | undefined {
+  const discardCount = rules.discardCost?.discardCards ?? 0;
+  const discardType = rules.discardCost?.discardCardType;
+  const discards =
+    discardCount === 0
+      ? []
+      : getActivePlayerCards(ctx, "hand").filter((id) => {
+          const card = getDefinition(ctx, id);
+          return (
+            !discardType ||
+            (discardType === "song" ? isSongCard(card) : card?.cardType === discardType)
+          );
+        });
+  if (discards.length < discardCount) return undefined;
+  const { minTargets, maxTargets } = rules.multiShift ?? { minTargets: 1, maxTargets: 1 };
+  const candidates = resolveShiftTargetCandidates(rules, getActivePlayerCards(ctx, "play"), (id) =>
+    getDefinition(ctx, id),
+  );
+  const bases = new Set(
+    getGroups(candidates, minTargets)
+      .filter((group) => canPay([...group, ...discards.slice(0, discardCount)]))
+      .flat(),
+  );
+  return bases.size > 0
+    ? {
+        candidateIds: [...bases, ...discards],
+        minSelections: minTargets + discardCount,
+        maxSelections: Math.min(maxTargets, bases.size) + discardCount,
+      }
+    : undefined;
+}
+
 /** The playCard arguments that pay this way with these cards, the plainest first. */
 function getPaymentVariants(
   ctx: RevealedPlayContext,
@@ -92,20 +164,25 @@ function getPaymentVariants(
     const hand = getActivePlayerCards(ctx, "hand");
     const [shiftTarget, ...additional] = selected.filter((id) => !hand.includes(id));
     const discardCards = selected.filter((id) => hand.includes(id));
-    return [
-      {
-        cardId,
-        cost: "shift",
-        shiftTarget,
-        ...(additional.length > 0 ? { additionalShiftTargets: additional } : {}),
-        ...(discardCards.length > 0 ? { discardCards } : {}),
-      } as PlayArgs,
-    ];
+    return getShiftWays(ctx, cardId).map(
+      ({ granted }) =>
+        ({
+          cardId,
+          cost: "shift",
+          shiftTarget,
+          ...(granted ? { grantedShift: true } : {}),
+          ...(additional.length > 0 ? { additionalShiftTargets: additional } : {}),
+          ...(discardCards.length > 0 ? { discardCards } : {}),
+        }) as PlayArgs,
+    );
   }
   return [{ cardId, cost: "standard" }];
 }
 
-/** The legal way to pay with these cards, or why there is none. Ink drops fill a lack of ink. */
+/**
+ * The legal way to pay with these cards, or why there is none. Ink drops fill a lack of ink; the
+ * number the player sent goes first, but a number that can't be paid does not stop the play.
+ */
 function findPayment(
   ctx: RevealedPlayContext,
   effect: PlayCardEffect,
@@ -118,10 +195,8 @@ function findPayment(
     ctx as unknown as Parameters<typeof getAvailableInkDrops>[0],
     playerId,
   );
-  const drops =
-    typeof input.inkDrops === "number"
-      ? [input.inkDrops]
-      : Array.from({ length: available + 1 }, (_, count) => count);
+  const drops = Array.from({ length: available + 1 }, (_, count) => count);
+  if (typeof input.inkDrops === "number") drops.unshift(input.inkDrops);
   let failure: RuntimeValidationResult = {
     valid: false,
     error: "Choose the character to shift onto or the characters who sing",
@@ -173,37 +248,18 @@ export function getRevealedPlayChoice(
   }
 
   if (effect.playMethod === "shift") {
-    const shiftDefinition = resolveShiftPlayDefinition({
-      registry: getOrBuildMoveRegistry(
-        ctx as unknown as Parameters<typeof getOrBuildMoveRegistry>[0],
-      ),
-      playerId: ctx.framework.state.currentPlayer as PlayerId,
-      cardDef: definition,
-      zone: "hand",
-    });
-    const rules = getShiftRules(shiftDefinition);
-    if (!rules) return undefined;
-    const discardCount = rules.discardCost?.discardCards ?? 0;
-    const discardType = rules.discardCost?.discardCardType;
-    const discards =
-      discardCount === 0
-        ? []
-        : getActivePlayerCards(ctx, "hand").filter((id) => {
-            const card = getDefinition(ctx, id);
-            return (
-              !discardType ||
-              (discardType === "song" ? isSongCard(card) : card?.cardType === discardType)
-            );
-          });
-    if (discards.length < discardCount) return undefined;
-    const bases = inPlay.filter((id) => canPay([id, ...discards.slice(0, discardCount)]));
-    return bases.length > 0
+    const choices = getShiftWays(ctx, cardId).flatMap(
+      ({ rules }) => getShiftChoice(ctx, rules, canPay) ?? [],
+    );
+    const [first, second] = choices;
+    // Printed and granted Shift ask for the same kind of answer: either one's characters.
+    return first && second && first.minSelections === second.minSelections
       ? {
-          candidateIds: [...bases, ...discards],
-          minSelections: 1 + discardCount,
-          maxSelections: Math.min(rules.multiShift?.maxTargets ?? 1, bases.length) + discardCount,
+          candidateIds: [...new Set([...first.candidateIds, ...second.candidateIds])],
+          minSelections: first.minSelections,
+          maxSelections: Math.max(first.maxSelections, second.maxSelections),
         }
-      : undefined;
+      : first;
   }
 
   return canPay([]) ? { candidateIds: [], minSelections: 0, maxSelections: 0 } : undefined;

@@ -10,6 +10,9 @@ import {
 import { liShangArcheryInstructor } from "../../002/characters/187-li-shang-archery-instructor";
 import { liShangValorousGeneral } from "../../004/characters/112-li-shang-valorous-general";
 import { secondStarToTheRight } from "../../009/actions/060-second-star-to-the-right";
+import { mickeyMouseMinnieMouseAdventuringDuo as adventuringDuo } from "../../013/characters/099-mickey-mouse-minnie-mouse-adventuring-duo";
+import { mickeyMouseBraveLittleTailorCoconut } from "../../coconut/006-mickey-mouse-brave-little-tailor";
+import { coconutEngineCard } from "../../coconut/coconut-card";
 import { dashParrSuperFast } from "../../013/characters/109-dash-parr-super-fast";
 import { kristoffsLute } from "./133-kristoffs-lute";
 
@@ -211,6 +214,78 @@ describe("paying for the revealed card", () => {
     expect(one.isExerted(small)).toBe(false);
     expect(one.resolveNextPending({ targets: [PLAYER_TWO] })).toBeSuccessfulCommand();
     expect(one.getCardZone(secondStarToTheRight)).toBe("discard");
+  });
+
+  const mickey = createMockCharacter({ id: "lute-mickey", name: "Mickey Mouse", cost: 2 });
+  const minnie = createMockCharacter({ id: "lute-minnie", name: "Minnie Mouse", cost: 2 });
+
+  it("offers Duo Shift with one of each name, and takes only such a pair", () => {
+    const { one } = reveal("lute", adventuringDuo, { play: [mickey, minnie, other] });
+    expect(one.resolveNextPending({ choiceIndex: SHIFT })).toBeSuccessfulCommand();
+    expect(one.resolveNextPending({ targets: [mickey] }).success).toBe(false);
+    expect(one.resolveNextPending({ targets: [mickey, other] }).success).toBe(false);
+    expect(one.resolveNextPending({ targets: [mickey, minnie] })).toBeSuccessfulCommand();
+    expect(one.getCardZone(adventuringDuo)).toBe("play");
+
+    const alone = reveal("lute", adventuringDuo, { play: [mickey, other] });
+    expect(alone.one.getCardZone(adventuringDuo)).toBe("discard");
+  });
+
+  it("offers a Shift the card is granted besides its own, for the lower cost", () => {
+    const shiftingMickey = createMockCharacter({
+      id: "lute-shifting-mickey",
+      name: "Mickey Mouse",
+      version: "Shifting",
+      cost: 8,
+      abilities: [
+        {
+          id: "lute-shift-6",
+          type: "keyword",
+          keyword: "Shift",
+          cost: { ink: 6 },
+          text: "Shift 6",
+        },
+      ],
+    });
+    const game = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        coconut: coconutEngineCard(mickeyMouseBraveLittleTailorCoconut),
+        play: [kristoffsLute, mickey],
+        deck: [shiftingMickey],
+        inkwell: 4,
+      },
+      { deck: 3 },
+      { additionalPlayers: { player_three: { deck: 3 } } },
+    );
+    const one = game.asPlayerOne();
+    expect(one.activateAbility(kristoffsLute, { choiceIndex: SHIFT })).toBeSuccessfulCommand();
+    expect(one.resolveNextPending({ targets: [mickey] })).toBeSuccessfulCommand();
+    expect(one.getCardZone(shiftingMickey)).toBe("play");
+    expect(one.getAvailableInk(PLAYER_ONE)).toBe(0);
+  });
+
+  it("never leaves the card on the deck after an odd answer", () => {
+    const drops = reveal("lute", shifter, { ink: 3, play: [base] });
+    expect(drops.one.resolveNextPending({ choiceIndex: SHIFT })).toBeSuccessfulCommand();
+    expect(
+      drops.one.resolveNextPending({ targets: [base], inkDrops: 1 } as never),
+    ).toBeSuccessfulCommand();
+    expect(drops.one.getCardZone(shifter)).toBe("play");
+
+    const ink = reveal("lute", small, { ink: 1 });
+    expect(
+      ink.one.resolveNextPending({ choiceIndex: PLAY, inkDrops: 1 } as never),
+    ).toBeSuccessfulCommand();
+    expect(ink.one.getCardZone(small)).toBe("play");
+
+    const eight = createMockCharacter({ id: "lute-eight-2", name: "Eight", cost: 8 });
+    const sung = reveal("lute", secondStarToTheRight, { play: [eight, other] });
+    expect(sung.one.resolveNextPending({ choiceIndex: SING })).toBeSuccessfulCommand();
+    expect(sung.one.resolveNextPending({ targets: [other], resolveOptional: false }).success).toBe(
+      false,
+    );
+    expect(sung.one.resolveNextPending({ resolveOptional: false }).success).toBe(false);
+    expect(sung.one.getPendingEffects()).toHaveLength(1);
   });
 
   it("asks again when the way to pay sent ahead can't be used, and takes no cards ahead", () => {
