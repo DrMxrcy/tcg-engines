@@ -92,7 +92,8 @@ export function applyChallengeDamage(
       amount,
       newDamage: nextDamage,
       sourceId,
-      damageType: "combat",
+      // Counters put on another card instead are not combat damage (CR 1.9.1.2).
+      damageType: isDealt ? "combat" : "put",
     },
     [
       {

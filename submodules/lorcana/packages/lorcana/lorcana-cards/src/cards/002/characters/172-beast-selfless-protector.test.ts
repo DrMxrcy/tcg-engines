@@ -1,5 +1,10 @@
 import { describe, expect, it } from "bun:test";
-import { createMockCharacter, LorcanaMultiplayerTestEngine } from "@tcg/lorcana-engine/testing";
+import {
+  createMockCharacter,
+  LorcanaMultiplayerTestEngine,
+  PLAYER_ONE,
+  PLAYER_TWO,
+} from "@tcg/lorcana-engine/testing";
 import { beastSelflessProtector } from "./172-beast-selfless-protector";
 import { flounderVoiceOfReason } from "../../001/characters/145-flounder-voice-of-reason";
 import { teethAndAmbitions } from "../actions/130-teeth-and-ambitions";
@@ -205,6 +210,45 @@ describe("Beast - Selfless Protector", () => {
         defenderWouldBeBanished: false,
         attackerNextDamage: allyCharacter.strength,
       });
+    });
+
+    it("is logged as put on Beast, not as dealt to the ally", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        { play: [beastSelflessProtector, { card: allyCharacter, exerted: true }] },
+        { play: [opponentAttacker] },
+      );
+      const [beast, ally] = [beastSelflessProtector, allyCharacter].map((card) =>
+        testEngine.findCardInstanceId(card, "play", PLAYER_ONE),
+      );
+      const attacker = testEngine.findCardInstanceId(opponentAttacker, "play", PLAYER_TWO);
+      expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+      expect(
+        testEngine.asPlayerTwo().challenge(opponentAttacker, allyCharacter),
+      ).toBeSuccessfulCommand();
+
+      const log = testEngine.asServer().getMoveLogHistory().at(-1);
+      const damageLines = log?.public.filter(({ key }) => /damage/i.test(key));
+      expect(damageLines).toHaveLength(2);
+      expect(damageLines).toContainEqual(
+        expect.objectContaining({
+          key: "lorcana.outcome.damagePut",
+          values: expect.objectContaining({
+            sourceId: attacker,
+            targetId: beast,
+            amount: opponentAttacker.strength,
+          }),
+        }),
+      );
+      expect(damageLines).toContainEqual(
+        expect.objectContaining({
+          key: "lorcana.outcome.effectDamage",
+          values: expect.objectContaining({
+            sourceId: ally,
+            targetId: attacker,
+            amount: allyCharacter.strength,
+          }),
+        }),
+      );
     });
 
     it("of an attacking ally is not on that ally in the preview", () => {

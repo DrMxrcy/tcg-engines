@@ -429,8 +429,9 @@ function resolveChallengeDamage(
   emitTriggeredLorcanaEvent(ctx, "challenged", {
     attackerId,
     defenderId,
-    attackerDamage: defenderToAttackerDamage,
-    defenderDamage: attackerToDefenderDamage,
+    // What each of the two took; damage put on another card has its own event.
+    attackerDamage: finalAttackerTargetId === attackerId ? defenderToAttackerDamage : 0,
+    defenderDamage: finalDefenderTargetId === defenderId ? attackerToDefenderDamage : 0,
   });
 
   // A banished character may have been a source of continuous static abilities
