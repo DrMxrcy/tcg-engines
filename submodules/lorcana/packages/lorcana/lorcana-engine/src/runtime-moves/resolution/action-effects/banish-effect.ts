@@ -37,7 +37,7 @@ export function isBanishEffect(effect: unknown): effect is BanishEffect {
 export function resolveBanishEffect(
   ctx: PlayCardExecutionContext,
   cardPlayed: CardPlayedPayload,
-  _effect: BanishEffect,
+  effect: BanishEffect,
   resolvedInput: ResolvedBanishEffectInput,
 ): void {
   const derivedState = createProjectionState(ctx.framework.state, ctx.G);
@@ -191,7 +191,10 @@ export function resolveBanishEffect(
     resolvedInput.eventSnapshot.triggerAmount = banishedCount;
   }
 
-  markLastEffectPerformed(resolvedInput.eventSnapshot, banishedCount > 0);
+  markLastEffectPerformed(
+    resolvedInput.eventSnapshot,
+    effect.paysCost ? movedAny : banishedCount > 0,
+  );
 
   // A card that left play may have been a source of continuous static abilities
   // (e.g. +Willpower aura). Re-check all remaining cards for lethal damage.

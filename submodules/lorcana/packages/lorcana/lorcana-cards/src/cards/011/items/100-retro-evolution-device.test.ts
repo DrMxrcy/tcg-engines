@@ -5,6 +5,7 @@ import {
   PLAYER_TWO,
   createMockCharacter,
 } from "@tcg/lorcana-engine/testing";
+import { mickeyMouseMinnieMouseAdventuringDuo } from "../../013/characters/099-mickey-mouse-minnie-mouse-adventuring-duo";
 import { retroEvolutionDevice } from "./100-retro-evolution-device";
 
 const inkReserve = createMockCharacter({
@@ -155,4 +156,89 @@ describe("Retro Evolution Device - paying for TURN INTO DINOSAUR", () => {
     expect(testEngine.asPlayerOne().getAvailableInk(PLAYER_ONE)).toBe(1);
     expect(testEngine.asPlayerOne().isExerted(retroEvolutionDevice)).toBe(false);
   });
+});
+
+// Judges, 2026-07-24: the hand is private, so the player may name no card. Plan 396.
+describe("Retro Evolution Device - playing nothing", () => {
+  const setup = () => {
+    const game = LorcanaMultiplayerTestEngine.createWithFixture({
+      play: [retroEvolutionDevice, sacrificialIntern],
+      hand: [evolvedChampion],
+      inkwell: [inkReserve],
+      deck: 2,
+    });
+    return {
+      game,
+      one: game.asPlayerOne(),
+      intern: game.findCardInstanceId(sacrificialIntern, "play", PLAYER_ONE),
+    };
+  };
+  const expectNothingPlayed = ({ one, game }: ReturnType<typeof setup>) => {
+    expect(one.getCardZone(sacrificialIntern)).toBe("discard");
+    expect(one.getCardZone(evolvedChampion)).toBe("hand");
+    expect(one.isExerted(retroEvolutionDevice)).toBe(true);
+    expect(one).toHavePendingEffectCount(0);
+    expect(game.asServer().getState().ctx.priority.pendingChoice).toBeUndefined();
+  };
+
+  it.each([
+    { name: "only the banish named", play: undefined },
+    { name: "an empty list of cards to play", play: [] },
+  ])("$name", ({ play }: { play?: [] }) => {
+    const ctx = setup();
+    expect(
+      ctx.one.activateAbility(retroEvolutionDevice, {
+        effectSelections: {
+          effectBanishCharacterIds: [ctx.intern],
+          ...(play ? { effectPlayCardFromHandIds: play } : {}),
+        },
+      }),
+    ).toBeSuccessfulCommand();
+    expect(ctx.one.resolveNextPending({ resolveOptional: false })).toBeSuccessfulCommand();
+    expectNothingPlayed(ctx);
+  });
+
+  it("still needs a character of yours to banish", () => {
+    const ctx = setup();
+    const champion = ctx.game.findCardInstanceId(evolvedChampion, "hand", PLAYER_ONE);
+    expect(
+      ctx.one.activateAbility(retroEvolutionDevice, {
+        effectSelections: { effectPlayCardFromHandIds: [champion] },
+      }),
+    ).not.toBeSuccessfulCommand();
+    expect(ctx.one.getCardZone(evolvedChampion)).toBe("hand");
+  });
+});
+
+// RAV_Kyle, Weekly Lorecast 2026-07-09: a cost whose banish is replaced is still paid. Plan 398.
+describe("Retro Evolution Device - the banish of the cost is replaced", () => {
+  const costNine = createMockCharacter({ id: "retro-cost-nine", name: "Cost Nine", cost: 9 });
+  const costTen = createMockCharacter({ id: "retro-cost-ten", name: "Cost Ten", cost: 10 });
+
+  it.each([
+    { cost: 9, card: costNine, zone: "play" },
+    { cost: 10, card: costTen, zone: "hand" },
+  ])(
+    "a cost 7 character allows up to 9: cost $cost ends in $zone",
+    ({ card, zone }: { card: typeof costNine; zone: string }) => {
+      const game = LorcanaMultiplayerTestEngine.createWithFixture({
+        play: [retroEvolutionDevice, mickeyMouseMinnieMouseAdventuringDuo],
+        hand: [card],
+        inkwell: [inkReserve],
+        deck: 2,
+      });
+      const duo = game.findCardInstanceId(mickeyMouseMinnieMouseAdventuringDuo, "play", PLAYER_ONE);
+      const played = game.findCardInstanceId(card, "hand", PLAYER_ONE);
+      expect(
+        game.asPlayerOne().activateAbility(retroEvolutionDevice, {
+          effectSelections: {
+            effectBanishCharacterIds: [duo],
+            effectPlayCardFromHandIds: [played],
+          },
+        }),
+      ).toBeSuccessfulCommand();
+      expect(game.asPlayerOne().getCardZone(duo)).toBe("inkwell");
+      expect(game.asPlayerOne().getCardZone(played)).toBe(zone);
+    },
+  );
 });

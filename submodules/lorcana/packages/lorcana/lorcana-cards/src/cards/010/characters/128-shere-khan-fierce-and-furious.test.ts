@@ -1,5 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { LorcanaMultiplayerTestEngine } from "@tcg/lorcana-engine/testing";
+import { rapunzelReadyForAdventure } from "./003-rapunzel-ready-for-adventure";
 import { shereKhanFierceAndFurious } from "./128-shere-khan-fierce-and-furious";
 
 describe("Shere Khan - Fierce and Furious", () => {
@@ -24,6 +25,33 @@ describe("Shere Khan - Fierce and Furious", () => {
         card: shereKhanFierceAndFurious,
         restriction: "cant-quest",
       });
+    });
+
+    // A cost that is replaced is still paid (RAV_Kyle, 2026-07-09). Plan 398.
+    it("still readies when the damage of the cost is prevented", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+        play: [
+          { card: shereKhanFierceAndFurious, isDrying: false, exerted: true },
+          { card: rapunzelReadyForAdventure, isDrying: false },
+        ],
+        inkwell: 10,
+        deck: 3,
+      });
+      const one = testEngine.asPlayerOne();
+      expect(one.quest(rapunzelReadyForAdventure)).toBeSuccessfulCommand();
+      expect(
+        one.resolvePendingByCard(rapunzelReadyForAdventure, {
+          resolveOptional: true,
+          targets: [shereKhanFierceAndFurious],
+        }),
+      ).toBeSuccessfulCommand();
+      if (one.getBagCount() > 0) expect(one.resolveOnlyBag()).toBeSuccessfulCommand();
+
+      expect(
+        one.activateAbility(shereKhanFierceAndFurious, { ability: "WILD RAGE 1" }),
+      ).toBeSuccessfulCommand();
+      expect(one.getDamage(shereKhanFierceAndFurious)).toBe(0);
+      expect(one.isExerted(shereKhanFierceAndFurious)).toBe(false);
     });
   });
 });

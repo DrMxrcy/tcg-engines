@@ -58,6 +58,7 @@ export const retroEvolutionDevice: ItemCard = {
           {
             type: "banish",
             target: "CHOSEN_CHARACTER_OF_YOURS",
+            paysCost: true,
           },
           {
             type: "conditional",

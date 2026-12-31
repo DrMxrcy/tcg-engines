@@ -1518,10 +1518,21 @@ function isContextDependentPlayCardFilter(filter: unknown): boolean {
     f.sameNameAsChosenCard === true ||
     f.inEventSnapshotDiscardedCards === true ||
     f.inEventSnapshotCardsUnder === true ||
-    f.maxCost === "chosen-card-cost" ||
-    (typeof f.maxCost === "object" &&
-      f.maxCost !== null &&
-      (f.maxCost as Record<string, unknown>).type === "chosen-card-cost")
+    costDependsOnChosenCard(f)
+  );
+}
+
+/** "... with cost up to N more than that card": Retro Evolution Device, Bibbidi Bobbidi Boo. */
+function costDependsOnChosenCard(filter: unknown): boolean {
+  if (!filter || typeof filter !== "object" || Array.isArray(filter)) {
+    return false;
+  }
+  const { maxCost } = filter as { maxCost?: unknown };
+  return (
+    maxCost === "chosen-card-cost" ||
+    (typeof maxCost === "object" &&
+      maxCost !== null &&
+      (maxCost as Record<string, unknown>).type === "chosen-card-cost")
   );
 }
 
@@ -1534,14 +1545,7 @@ function resolveContextDependentMaxCost(
     return undefined;
   }
   const f = filter as Record<string, unknown>;
-  if (
-    f.maxCost !== "chosen-card-cost" &&
-    !(
-      typeof f.maxCost === "object" &&
-      f.maxCost !== null &&
-      (f.maxCost as Record<string, unknown>).type === "chosen-card-cost"
-    )
-  ) {
+  if (!costDependsOnChosenCard(f)) {
     return undefined;
   }
 
@@ -2047,7 +2051,12 @@ function buildPlayCardSelectionContext(
     currentSelection: normalizeCurrentSelection(args.resolutionInput),
     submitField: "targets",
     originatesFromOptional: options?.originatesFromOptional,
-    canDeclineSelection: options?.canDeclineSelection,
+    // The hand is private, so the player may always say there is no card to play (judges,
+    // 2026-07-24). Only when the cost depends on the chosen card (Retro Evolution Device,
+    // Bibbidi Bobbidi Boo; Ursula - Voice Stealer is a "may" already) while Ravensburger reviews
+    // the general rule.
+    canDeclineSelection:
+      options?.canDeclineSelection || costDependsOnChosenCard(effectRecord.filter) || undefined,
     targetDsl: canSelectShiftBase
       ? [
           {

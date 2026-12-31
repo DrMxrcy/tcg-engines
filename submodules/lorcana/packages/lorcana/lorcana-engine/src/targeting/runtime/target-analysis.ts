@@ -2639,6 +2639,7 @@ export function mergeActivateAbilityEffectSelectionsToTargets(
   const play = selections.effectPlayCardFromHandIds ?? [];
   let bi = 0;
   let pi = 0;
+  let unnamedPlays = 0;
   const merged: CardInstanceId[] = [];
 
   for (const kind of slotKinds) {
@@ -2653,13 +2654,16 @@ export function mergeActivateAbilityEffectSelectionsToTargets(
       pi += 1;
       if (typeof id === "string" && id.length > 0) {
         merged.push(id as CardInstanceId);
+      } else {
+        // The hand is private: naming no card to play is always a legal answer.
+        unnamedPlays += 1;
       }
     } else {
       return undefined;
     }
   }
 
-  if (merged.length !== slotKinds.length || merged.length === 0) {
+  if (merged.length + unnamedPlays !== slotKinds.length || merged.length === 0) {
     return undefined;
   }
 

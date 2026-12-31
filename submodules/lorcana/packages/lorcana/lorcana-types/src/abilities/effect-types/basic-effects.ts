@@ -294,6 +294,11 @@ export interface BanishEffect {
   target?: CharacterTarget | ItemTarget | LocationTarget;
   /** Which player chooses the target when the effect uses chosen targeting */
   chosenBy?: "you" | "opponent";
+  /**
+   * The banish is printed before the dash of an activated ability, so it is a cost: it is paid
+   * also when something else happens to the card instead.
+   */
+  paysCost?: true;
 }
 
 /**
