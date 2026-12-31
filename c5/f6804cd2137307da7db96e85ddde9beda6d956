@@ -1,0 +1,34 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/selection-context.ts
+  s_5584c741798120::t_4d514533463ad5 2054-2059
+  s_5584c741798120::t_c33451ddccf035 1521-1535,1548
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/002/actions/096-bibbidi-bobbidi-boo.test.ts
+  s_5584c741798120::t_ce08405364c79f 115-130
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/010/characters/128-shere-khan-fierce-and-furious.test.ts
+  s_5584c741798120::t_2363ec159eddef 3,29-55
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/011/items/100-retro-evolution-device.test.ts
+  s_5584c741798120::t_6f6ded809871ea 8,160-244
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/011/items/100-retro-evolution-device.ts
+  s_5584c741798120::t_acc499303b0c09 61
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/banish-effect.ts
+  s_5584c741798120::t_645249158b1a17 40,194-197
+submodules/lorcana/packages/lorcana/lorcana-engine/src/targeting/runtime/target-analysis.ts
+  s_5584c741798120::t_e714357e941cbd 2643,2658-2660,2667
+submodules/lorcana/packages/lorcana/lorcana-types/src/abilities/effect-types/basic-effects.ts
+  s_5584c741798120::t_48b99fd64cb25a 297-301
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c5f6804cd2137307da7db96e85ddde9beda6d956",
+  "prompts": {},
+  "sessions": {
+    "s_5584c741798120": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2de9d532-24d2-43c2-9de1-bfea18ba419b",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
