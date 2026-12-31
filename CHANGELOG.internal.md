@@ -26,10 +26,10 @@ _Full work log — every item, including internal/dev work. The curated public c
 ## v0.8.11 — (in progress)
 
 ### 🐛 Fixed
-- (pending) Lorcana: the bot takes seconds to list its moves on a very crowded board
-- (pending) Lorcana: Hades - Ruthless Tyrant still draws when the damage is prevented or replaced
-- (pending) Lorcana: a hit that Resist lowers to 0 uses up a damage shield (Lilo - Bundled Up)
-- (pending) Lorcana: damage that Resist lowers to 0 does not count as dealt for Merida - Formidable Archer
+- Lorcana: the bot takes seconds to list its moves on a very crowded board
+- Lorcana: Hades - Ruthless Tyrant still draws when the damage is prevented or replaced
+- Lorcana: a hit that Resist lowers to 0 uses up a damage shield (Lilo - Bundled Up)
+- Lorcana: damage that Resist lowers to 0 does not count as dealt for Merida - Formidable Archer
 - (pending) Lorcana: moved damage may leave John Smith out as the source
 - (pending) Lorcana: Kristoff's Lute leaves the card on the deck when it cannot be played
 - (pending) Lorcana: "Do You Want to Build a Snowman?" refuses NO! with no characters
