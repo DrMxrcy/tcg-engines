@@ -178,7 +178,7 @@ describe("Woody - Jungle Guide", () => {
     });
   });
 
-  describe("LET'S GET MOVIN' + EVERYONE GATHER 'ROUND interaction (player report)", () => {
+  describe("LET'S GET MOVIN' + EVERYONE GATHER 'ROUND interaction", () => {
     it("buffs the freely-played Toy character with Woody's +1 {W} and leaves the turn unblocked", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
         {

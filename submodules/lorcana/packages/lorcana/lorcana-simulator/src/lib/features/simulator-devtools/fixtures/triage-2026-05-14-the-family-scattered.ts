@@ -10,7 +10,7 @@ export const triage20260514TheFamilyScatteredFixture = createFixture({
   id: "triage-2026-05-14-the-family-scattered",
   name: "Triage 2026-05-14 - The Family Scattered three destinations",
   description:
-    "Visual repro for digest reports #14/#18. Cast The Family Scattered targeting player two. Expected: player two chooses three of their characters across the grouped resolution, then one returns to hand, one goes to bottom of deck, and one goes to top of deck. The action should not stop after processing only one character.",
+    "Cast The Family Scattered targeting player two. Expected: player two chooses three of their characters across the grouped resolution, then one returns to hand, one goes to bottom of deck, and one goes to top of deck. The action should not stop after processing only one character.",
   skipPreGame: true,
   playerOne: {
     inkwell: theFamilyScattered.cost,

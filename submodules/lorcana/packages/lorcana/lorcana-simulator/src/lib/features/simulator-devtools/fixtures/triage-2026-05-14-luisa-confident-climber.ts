@@ -7,7 +7,7 @@ export const triage20260514LuisaConfidentClimberFixture = createFixture({
   id: "triage-2026-05-14-luisa-confident-climber",
   name: "Triage 2026-05-14 - Luisa Confident Climber fourth damage",
   description:
-    "Visual repro for digest reports #13/#23. Activate Luisa Madrigal - Confident Climber, move 1 damage from Mulan - Injured Soldier to Luisa, then choose opposing Chief Tui. Expected: Luisa reaches 4 damage only long enough to continue the ability, then all 4 damage move to Chief Tui; Luisa remains in play with 0 damage.",
+    "Activate Luisa Madrigal - Confident Climber, move 1 damage from Mulan - Injured Soldier to Luisa, then choose opposing Chief Tui. Expected: Luisa reaches 4 damage only long enough to continue the ability, then all 4 damage move to Chief Tui; Luisa remains in play with 0 damage.",
   skipPreGame: true,
   playerOne: {
     inkwell: 1,

@@ -123,7 +123,7 @@ describe("Kristoff - Icy Explorer", () => {
     });
 
     it("regression: resolveBag with empty targets drains when Anna is NOT in play", () => {
-      // Repro of player report: Kristoff solo on the board (no Anna), player
+      // Kristoff solo on the board (no Anna), player
       // clicks "Resolve triggered ability" which submits `{ targets: [] }`.
       // With the new trigger-time condition check, the ability never enters
       // the bag when Anna is NOT in play, so there's nothing to drain.

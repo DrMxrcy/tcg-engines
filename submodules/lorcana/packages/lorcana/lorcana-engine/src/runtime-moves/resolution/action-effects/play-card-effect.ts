@@ -3,7 +3,12 @@ import { isCardPlayRestricted } from "../../rules/play-restrictions";
 import { createLorcanaLogProjection } from "../../../types";
 import { projectLorcanaCardDerived } from "../../../projection/card-derived";
 import { sweepLethalDamageInPlay } from "../../state/lethal-damage-sweep";
-import type { CardInstanceId, PlayerId, MoveEnumerationContext, RuntimeValidationResult } from "#core";
+import type {
+  CardInstanceId,
+  MoveEnumerationContext,
+  PlayerId,
+  RuntimeValidationResult,
+} from "#core";
 import type {
   CardSelectionFilter,
   ChosenCardCostMaxCostConstraint,
@@ -1176,7 +1181,6 @@ export function resolvePlayCardEffect(
             ownerID: playerId as PlayerId,
             zoneID: sourceZoneId,
             actorPlayerId: playerId as PlayerId,
-            duringPlay: true,
             getDefinitionByInstanceId: (cardInstanceId) =>
               ctx.cards.getDefinition(cardInstanceId) as LorcanaCardDefinition | undefined,
             playMethod: "standard",

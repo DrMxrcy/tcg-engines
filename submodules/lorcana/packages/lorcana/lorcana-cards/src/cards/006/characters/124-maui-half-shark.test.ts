@@ -212,7 +212,7 @@ describe("Maui - Half-Shark", () => {
       expect(testEngine.getLore(PLAYER_ONE)).toBe(loreBefore);
     });
 
-    it("gains 1 lore from WAYFINDING when Be Prepared banishes Maui (bugrepoxz2jcrs)", () => {
+    it("gains 1 lore from WAYFINDING when Be Prepared banishes Maui", () => {
       const ownFiller = createMockCharacter({
         id: "maui-be-prepared-own-filler",
         name: "Own Filler",

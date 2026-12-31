@@ -5,9 +5,9 @@ import { createFixture } from "./fixture-factory";
 
 export const triage20260505TouchTheSkyFixture = createFixture({
   id: "triage-2026-05-05-touch-the-sky",
-  name: "Triage 2026-05-05 — Touch the Sky (2 reports)",
+  name: "Triage 2026-05-05 — Touch the Sky",
   description:
-    "Player reports: 'would not allow me to choose character to move to which location or confirm'. Repro: play Touch the Sky from hand, then pick a character + a location — both target slots must prompt and confirm.",
+    "Play Touch the Sky from hand, then pick a character + a location — both target slots must prompt and confirm.",
   skipPreGame: true,
   playerOne: {
     inkwell: 5,

@@ -190,7 +190,7 @@ describe("Tiana - Restaurant Owner", () => {
       expect(testEngine.asPlayerTwo().getCardZone(attacker)).toBe("play");
     });
 
-    it("regression: applies -3 before damage when Tiana herself is challenged (bugrepLNEYCOXy)", () => {
+    it("regression: applies -3 before damage when Tiana herself is challenged", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
         {
           play: [{ card: tianaRestaurantOwner, exerted: true }],

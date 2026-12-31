@@ -1,5 +1,5 @@
 /**
- * Bug 3 — "Hades — Infernal Schemer" chooser inversion (17 daily user reports).
+ * Bug 3 — "Hades — Infernal Schemer" chooser inversion.
  *
  * Card text: "When you play this character, you may put chosen opposing
  * character into their player's inkwell facedown."

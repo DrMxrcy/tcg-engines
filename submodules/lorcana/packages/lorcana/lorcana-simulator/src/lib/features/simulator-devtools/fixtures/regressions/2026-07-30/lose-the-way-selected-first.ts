@@ -7,7 +7,7 @@ export const loseTheWaySelectedFirstRegression = createFixture({
   id: "lose-the-way-selected-first",
   name: "Lose the Way - original character stays exerted",
   description:
-    "Player report regression: play Lose the Way on Darkwing Duck, accept the optional discard, discard Mickey Mouse, then pass the turn. Darkwing Duck must remain exerted through Player Two's ready step; the discard card must not receive the ready restriction.",
+    "Regression: play Lose the Way on Darkwing Duck, accept the optional discard, discard Mickey Mouse, then pass the turn. Darkwing Duck must remain exerted through Player Two's ready step; the discard card must not receive the ready restriction.",
   skipPreGame: true,
   seed: "lose-the-way-selected-first",
   playerOne: {

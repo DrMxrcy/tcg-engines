@@ -6,7 +6,7 @@ export const mulanCreatedByTheVineSelfTriggerRegression = createFixture({
   id: "mulan-created-by-the-vine-self-trigger",
   name: "Mulan - Created by the Vine self trigger",
   description:
-    "Player report regression: playing Mulan herself must offer DEMOLISH and allow her controller to banish an opposing Medallion Weights.",
+    "Regression: playing Mulan herself must offer DEMOLISH and allow her controller to banish an opposing Medallion Weights.",
   skipPreGame: true,
   seed: "mulan-created-by-the-vine-self-trigger",
   playerOne: {
