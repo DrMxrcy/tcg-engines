@@ -54,17 +54,17 @@ export const kristoffsLute: ItemCard = {
           {
             type: "or",
             chooser: "CONTROLLER",
+            optionLabels: [
+              "Play it for its ink cost",
+              "Put it into your discard",
+              "Play it with Shift",
+              "Sing it",
+            ],
             options: [
-              {
-                type: "play-card",
-                from: "revealed",
-                target: "CONTROLLER",
-              },
-              {
-                type: "mill",
-                amount: 1,
-                target: "CONTROLLER",
-              },
+              { type: "play-card", from: "revealed", target: "CONTROLLER" },
+              { type: "mill", amount: 1, target: "CONTROLLER" },
+              { type: "play-card", from: "revealed", playMethod: "shift", target: "CONTROLLER" },
+              { type: "play-card", from: "revealed", playMethod: "sing", target: "CONTROLLER" },
             ],
           },
         ],

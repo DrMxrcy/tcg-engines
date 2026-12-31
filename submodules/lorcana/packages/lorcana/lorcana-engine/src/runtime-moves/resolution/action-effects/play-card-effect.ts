@@ -62,6 +62,12 @@ import {
   getCurrentSelectionInput,
   getEffectTargetSelectionInput,
 } from "./selection-state";
+import {
+  getRevealedCardId,
+  isRevealedPlay,
+  playRevealedCard,
+  validateRevealedPlay,
+} from "./play-revealed-card";
 import { isLockedInkwellCard } from "../../state/locked-inkwell";
 import { getPlayerCollectionIds } from "../../state/coconut-source";
 
@@ -697,6 +703,9 @@ export function validatePlayCardEffectSelection(
   resolutionInput: ActionResolutionInput,
   selectedTargets: CardInstanceId[],
 ): RuntimeValidationResult {
+  if (isRevealedPlay(effect)) {
+    return validateRevealedPlay(ctx, effect, resolutionInput, selectedTargets);
+  }
   const sourceZones = [effect.from ?? "hand"].flat();
   if (
     selectedTargets.length === 0 ||
@@ -1050,6 +1059,21 @@ export function resolvePlayCardEffect(
   options?: ActionEffectResolutionOptions,
 ): void {
   let didPlayCard = false;
+
+  if (isRevealedPlay(effect)) {
+    resolutionInput.eventSnapshot ??= {};
+    const played = playRevealedCard(
+      ctx,
+      effect,
+      resolutionInput,
+      normalizeSelectedTargets(getCurrentSelectionInput(resolutionInput)),
+    );
+    resolutionInput.eventSnapshot.lastEffectPerformed = played;
+    resolutionInput.eventSnapshot.chosenCardId = played
+      ? getRevealedCardId(resolutionInput)
+      : undefined;
+    return;
+  }
 
   const costType: CardPlayedPayload["costType"] =
     effect.cost === "free" || effect.free === true ? "free" : "standard";

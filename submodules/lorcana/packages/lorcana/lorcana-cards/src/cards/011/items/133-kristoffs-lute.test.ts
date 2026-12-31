@@ -1,5 +1,16 @@
 import { describe, expect, it } from "bun:test";
-import { LorcanaMultiplayerTestEngine, createMockCharacter } from "@tcg/lorcana-engine/testing";
+import type { ActionCard, CharacterCard, ItemCard } from "@tcg/lorcana-types";
+import {
+  LorcanaMultiplayerTestEngine,
+  PLAYER_ONE,
+  PLAYER_TWO,
+  createMockCharacter,
+  createMockSong,
+} from "@tcg/lorcana-engine/testing";
+import { liShangArcheryInstructor } from "../../002/characters/187-li-shang-archery-instructor";
+import { liShangValorousGeneral } from "../../004/characters/112-li-shang-valorous-general";
+import { secondStarToTheRight } from "../../009/actions/060-second-star-to-the-right";
+import { dashParrSuperFast } from "../../013/characters/109-dash-parr-super-fast";
 import { kristoffsLute } from "./133-kristoffs-lute";
 
 const inspiredSinger = createMockCharacter({
@@ -45,5 +56,204 @@ describe("Kristoff's Lute", () => {
     ).toBeSuccessfulCommand();
 
     expect(testEngine.asPlayerOne().getCardZone(discardedBallad)).toBe("discard");
+  });
+});
+
+// CR 1.5.5, 4.3.2 and 4.3.2.2: a card played by an effect is paid for like any other card, with its
+// ink cost or an alternate cost such as Shift or singing. Plan 391.
+describe("paying for the revealed card", () => {
+  const PLAY = 0;
+  const DISCARD = 1;
+  const SHIFT = 2;
+  const SING = 3;
+
+  const big = createMockCharacter({ id: "lute-big", name: "Big One", cost: 9 });
+  const base = createMockCharacter({ id: "lute-base", name: "Shifter", version: "Base", cost: 2 });
+  const shifter = createMockCharacter({
+    id: "lute-shifter",
+    name: "Shifter",
+    version: "Shifted",
+    cost: 7,
+    abilities: [
+      { id: "lute-shift", type: "keyword", keyword: "Shift", cost: { ink: 3 }, text: "Shift 3" },
+    ],
+  });
+  const singer = createMockCharacter({ id: "lute-singer", name: "Singer", cost: 4 });
+  const small = createMockCharacter({ id: "lute-small", name: "Small", cost: 1 });
+  const other = createMockCharacter({ id: "lute-other", name: "Other", cost: 3 });
+  const song = createMockSong({
+    id: "lute-song",
+    name: "Lute Song",
+    cost: 4,
+    text: "Deal 2 damage to chosen character.",
+    abilities: [
+      {
+        type: "action",
+        effect: { type: "deal-damage", amount: 2, target: "CHOSEN_CHARACTER" },
+      },
+    ],
+  });
+
+  /** Reveals the card with the Lute (2 ink) or with Dash Parr, up to the question. */
+  const reveal = (
+    source: "lute" | "dash",
+    top: CharacterCard | ActionCard | ItemCard,
+    { ink = 0, play = [] as unknown[], hand = [] as CharacterCard[] } = {},
+  ) => {
+    const card = source === "lute" ? kristoffsLute : dashParrSuperFast;
+    const game = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        play: [card, ...play],
+        hand,
+        deck: [top],
+        inkwell: ink + (source === "lute" ? 2 : 0),
+      } as never,
+      { deck: 8 },
+    );
+    const one = game.asPlayerOne();
+    if (source === "lute") {
+      expect(one.activateAbility(kristoffsLute)).toBeSuccessfulCommand();
+    } else {
+      expect(one.quest(dashParrSuperFast)).toBeSuccessfulCommand();
+      expect(
+        one.resolvePendingByCard(dashParrSuperFast, { resolveOptional: true }),
+      ).toBeSuccessfulCommand();
+    }
+    const question = () => {
+      const context = one.getPendingEffects()[0]?.selectionContext;
+      return context?.kind === "choice-selection"
+        ? context.options.map(({ index, label, legal }) => ({ index, label, legal }))
+        : undefined;
+    };
+    return { game, one, question };
+  };
+
+  for (const source of ["lute", "dash"] as const) {
+    describe(source === "lute" ? "Kristoff's Lute" : "Dash Parr - Super Fast", () => {
+      it("discards a card that can't be paid for", () => {
+        const { one } = reveal(source, big, { ink: 3 });
+        expect(one.getPendingEffects()).toHaveLength(0);
+        expect(one.getCardZone(big)).toBe("discard");
+        expect(one.getAvailableInk(PLAYER_ONE)).toBe(3);
+      });
+
+      it("offers only the ways that can be paid, and pays the ink cost", () => {
+        const { one, question } = reveal(source, small, { ink: 3 });
+        expect(question()?.map(({ label, legal }) => [label, legal !== false])).toEqual([
+          ["Play it for its ink cost", true],
+          ["Put it into your discard", true],
+          ["Play it with Shift", false],
+          ["Sing it", false],
+        ]);
+        expect(one.resolveNextPending({ choiceIndex: SHIFT }).success).toBe(false);
+        expect(one.resolveNextPending({ choiceIndex: SING }).success).toBe(false);
+        expect(one.resolveNextPending({ choiceIndex: PLAY })).toBeSuccessfulCommand();
+        expect(one.getCardZone(small)).toBe("play");
+        expect(one.getAvailableInk(PLAYER_ONE)).toBe(2);
+      });
+
+      it("shifts it onto a character with its name for the Shift cost", () => {
+        const { game, one } = reveal(source, shifter, { ink: 4, play: [base, other] });
+        expect(one.resolveNextPending({ choiceIndex: PLAY }).success).toBe(false);
+        expect(one.resolveNextPending({ choiceIndex: SHIFT })).toBeSuccessfulCommand();
+        expect(one.resolveNextPending({ targets: [other] }).success).toBe(false);
+        const baseId = game.findCardInstanceId(base, "play", PLAYER_ONE);
+        expect(one.resolveNextPending({ targets: [baseId] })).toBeSuccessfulCommand();
+        expect(one.getCardZone(shifter)).toBe("play");
+        expect(game.getCardInstanceIdsInZone("play", PLAYER_ONE)).not.toContain(baseId);
+        expect(one.getAvailableInk(PLAYER_ONE)).toBe(1);
+        expect(one.getPendingEffects()).toHaveLength(0);
+      });
+
+      it("sings a song with a ready character, for no ink", () => {
+        const { one } = reveal(source, song, { play: [singer, small, other] });
+        expect(one.resolveNextPending({ choiceIndex: SING })).toBeSuccessfulCommand();
+        expect(one.resolveNextPending({ targets: [small] }).success).toBe(false);
+        expect(one.resolveNextPending({ targets: [singer] })).toBeSuccessfulCommand();
+        expect(one.isExerted(singer)).toBe(true);
+        expect(one.resolveNextPending({ targets: [other] })).toBeSuccessfulCommand();
+        expect(one.getDamage(other)).toBe(2);
+        expect(one.getCardZone(song)).toBe("discard");
+        expect(one.getPendingEffects()).toHaveLength(0);
+        expect(one.getBagCount()).toBe(0);
+      });
+
+      it("discards a song nobody can sing or pay for", () => {
+        const { one } = reveal(source, song, { play: [small, { card: singer, exerted: true }] });
+        // Dash Parr himself has quested and is exerted.
+        expect(one.getCardZone(song)).toBe("discard");
+        expect(one.getPendingEffects()).toHaveLength(0);
+      });
+
+      it("the bot can answer every question", () => {
+        const { game, one } = reveal(source, shifter, { ink: 3, play: [base] });
+        for (let step = 0; step < 4 && one.getPendingEffects().length > 0; step += 1) {
+          const [offer] = game.asServer().enumerateAutomatedActionsForCurrentActor().candidates;
+          expect(offer).toBeDefined();
+          expect(
+            game.asServer().executeAutomatedActionCandidateForCurrentActor(offer!).success,
+          ).toBe(true);
+        }
+        expect(one.getPendingEffects()).toHaveLength(0);
+        expect(["play", "discard"]).toContain(one.getCardZone(shifter) as string);
+      });
+    });
+  }
+
+  it("lets characters sing it together when their costs reach the total", () => {
+    const eight = createMockCharacter({ id: "lute-eight", name: "Eight", cost: 8 });
+    const { one } = reveal("lute", secondStarToTheRight, { play: [eight, other, small] });
+    expect(one.resolveNextPending({ choiceIndex: SING })).toBeSuccessfulCommand();
+    expect(one.resolveNextPending({ targets: [eight, small] }).success).toBe(false);
+    expect(one.resolveNextPending({ targets: [eight, other] })).toBeSuccessfulCommand();
+    expect(one.isExerted(eight)).toBe(true);
+    expect(one.isExerted(other)).toBe(true);
+    expect(one.isExerted(small)).toBe(false);
+    expect(one.resolveNextPending({ targets: [PLAYER_TWO] })).toBeSuccessfulCommand();
+    expect(one.getCardZone(secondStarToTheRight)).toBe("discard");
+  });
+
+  it("asks again when the way to pay sent ahead can't be used, and takes no cards ahead", () => {
+    const start = () => {
+      const game = LorcanaMultiplayerTestEngine.createWithFixture(
+        { play: [kristoffsLute, base, other], deck: [shifter], inkwell: 5 },
+        { deck: 2 },
+      );
+      return game.asPlayerOne();
+    };
+    const sing = start();
+    expect(sing.activateAbility(kristoffsLute, { choiceIndex: SING })).toBeSuccessfulCommand();
+    expect(sing.getPendingEffects()[0]?.selectionContext?.kind).toBe("choice-selection");
+    expect(sing.getCardZone(shifter)).toBe("deck");
+
+    const ahead = start();
+    for (const target of [base, other]) {
+      expect(
+        ahead.activateAbility(kristoffsLute, { choiceIndex: SHIFT, targets: [target] }).success,
+      ).toBe(false);
+    }
+    expect(ahead.activateAbility(kristoffsLute, { choiceIndex: SHIFT })).toBeSuccessfulCommand();
+    expect(ahead.resolveNextPending({ targets: [other] }).success).toBe(false);
+    expect(ahead.resolveNextPending({ targets: [base] })).toBeSuccessfulCommand();
+    expect(ahead.getCardZone(shifter)).toBe("play");
+  });
+
+  it("pays a Shift that discards a card, and needs that card", () => {
+    const paid = reveal("lute", liShangValorousGeneral, {
+      play: [liShangArcheryInstructor],
+      hand: [small],
+    });
+    expect(paid.one.resolveNextPending({ choiceIndex: SHIFT })).toBeSuccessfulCommand();
+    expect(paid.one.resolveNextPending({ targets: [liShangArcheryInstructor] }).success).toBe(
+      false,
+    );
+    expect(
+      paid.one.resolveNextPending({ targets: [liShangArcheryInstructor, small] }),
+    ).toBeSuccessfulCommand();
+    expect(paid.one.getCardZone(liShangValorousGeneral)).toBe("play");
+    expect(paid.one.getCardZone(small)).toBe("discard");
+
+    const unpaid = reveal("lute", liShangValorousGeneral, { play: [liShangArcheryInstructor] });
+    expect(unpaid.one.getCardZone(liShangValorousGeneral)).toBe("discard");
   });
 });

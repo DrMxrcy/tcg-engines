@@ -1088,8 +1088,10 @@ function hasPlayCardShiftMethod(effect: unknown): boolean {
     return false;
   }
   const effectRecord = effect as Record<string, unknown>;
+  // A revealed card names its own bases once it is revealed (play-revealed-card.ts).
   if (
     effectRecord.type === "play-card" &&
+    effectRecord.from !== "revealed" &&
     (effectRecord.playMethod === "shift" || effectRecord.playMethod === "either")
   ) {
     return true;

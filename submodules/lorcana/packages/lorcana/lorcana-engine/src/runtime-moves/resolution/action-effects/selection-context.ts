@@ -24,6 +24,7 @@ import type {
 } from "../../../types";
 import type { DiscardEffect, PlayCardEffect, SearchDeckEffect } from "@tcg/lorcana-types";
 import { matchesPlayableCardCriteria } from "./play-card-effect";
+import { getRevealedCardId, getRevealedPlayChoice, isRevealedPlay } from "./play-revealed-card";
 import { getScryDestinationMin, scryDestinationAcceptsDefinition } from "./scry-effect";
 import { matchesSearchFilter } from "./search-deck-effect";
 import type { ActionResolutionInput } from "./types";
@@ -742,6 +743,15 @@ function deriveLegalChoiceIndices(
         effectiveOption,
         args.resolutionInput,
       )
+    ) {
+      return [];
+    }
+
+    if (
+      isRevealedPlay(effectiveOption) &&
+      args.ctx.G &&
+      getRevealedCardId(args.resolutionInput) &&
+      !getRevealedPlayChoice({ ...args.ctx, G: args.ctx.G }, effectiveOption, args.resolutionInput)
     ) {
       return [];
     }
@@ -1874,6 +1884,39 @@ function hasSeveralSameNameAsChosenCardCandidates(
   return fullNames.size > 1;
 }
 
+/** Who to shift the revealed card onto, or who sings it. Paying ink asks for nothing. */
+function buildRevealedPlaySelectionContext(
+  args: ResolutionSelectionBuildArgs,
+  effect: PlayCardEffect,
+): TargetResolutionSelectionContext | undefined {
+  const { G } = args.ctx;
+  const choice = G && getRevealedPlayChoice({ ...args.ctx, G }, effect, args.resolutionInput);
+  const alreadySelected = normalizeSelectedTargets(getCurrentSelectionInput(args.resolutionInput));
+  if (!choice || choice.candidateIds.length === 0 || (alreadySelected?.length ?? 0) > 0) {
+    return undefined;
+  }
+  const zones = choice.candidateIds.map((cardId) =>
+    String(args.ctx.framework.zones.getCardZone(cardId)).startsWith("hand") ? "hand" : "play",
+  );
+  return {
+    origin: args.origin,
+    requestId: args.requestId,
+    kind: "target-selection",
+    sourceCardId: args.sourceCardId,
+    chooserId: args.chooserId,
+    currentSelection: normalizeCurrentSelection(args.resolutionInput),
+    submitField: "targets",
+    targetDsl: [],
+    cardCandidateIds: choice.candidateIds,
+    playerCandidateIds: [],
+    allowedZones: [...new Set(zones)] as TargetResolutionSelectionContext["allowedZones"],
+    minSelections: choice.minSelections,
+    maxSelections: choice.maxSelections,
+    ordered: false,
+    autoRejected: false,
+  };
+}
+
 function buildPlayCardSelectionContext(
   args: ResolutionSelectionBuildArgs,
   effectRecord: Record<string, unknown>,
@@ -1887,6 +1930,9 @@ function buildPlayCardSelectionContext(
   // with unrelated hand candidates (Dash Parr - Super Fast), and selecting one
   // of those candidates then resolves to no playable revealed card.
   // A Coconut's collection cards are likewise a fixed source, never a hand pick.
+  if (isRevealedPlay(effectRecord)) {
+    return buildRevealedPlaySelectionContext(args, effectRecord);
+  }
   if (effectRecord.from === "revealed" || effectRecord.from === "collection") {
     return undefined;
   }

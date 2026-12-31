@@ -146,6 +146,7 @@ import {
   matchesPlayableCardCriteria,
   resolvePlayCardEffect,
 } from "./play-card-effect";
+import { getRevealedCardId, getRevealedPlayChoice, isRevealedPlay } from "./play-revealed-card";
 import {
   isPropertyModificationEffect,
   resolvePropertyModificationEffect,
@@ -4218,6 +4219,11 @@ function isEffectCurrentlyLegal(
         resolutionInput.eventSnapshot,
       ) ?? [];
     return targets.length > 0;
+  }
+
+  // Before the card is revealed nobody knows whether it can be played.
+  if (isRevealedPlay(effect) && getRevealedCardId(resolutionInput)) {
+    return getRevealedPlayChoice(ctx, effect, resolutionInput) !== undefined;
   }
 
   return !lacksRequiredChosenCard(ctx, cardPlayed, effect, resolutionInput);

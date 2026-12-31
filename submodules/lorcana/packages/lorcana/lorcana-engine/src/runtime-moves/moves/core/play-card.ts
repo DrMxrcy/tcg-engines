@@ -1457,8 +1457,14 @@ function getSelfPlayConditionError(
   };
 }
 
+/**
+ * Set when an effect plays the card ("you may play it as if it were in your hand"): it may come
+ * from another zone, and it is played while that effect resolves.
+ */
+export type PlayedByEffect = { playedByEffect?: true };
+
 export const playCard: LorcanaMoveDefinition<"playCard"> = {
-  validate: (ctx): RuntimeValidationResult => {
+  validate: (ctx: PlayCardValidationContext & PlayedByEffect): RuntimeValidationResult => {
     const params = ctx.args;
     const cost = params.cost ?? "standard";
     const { cardId } = params;
@@ -1470,11 +1476,12 @@ export const playCard: LorcanaMoveDefinition<"playCard"> = {
     ): RuntimeValidationResult =>
       tracePlayCardValidationFailure(ctx, error, errorCode, tracedCardId, cardDef);
 
-    if (hasPendingActionEffectResolution(ctx)) {
+    const playedByEffect = ctx.playedByEffect === true;
+    if (!playedByEffect && hasPendingActionEffectResolution(ctx)) {
       return fail("Cannot play cards while an action effect is pending", EFFECT_PENDING_ERROR_CODE);
     }
 
-    if (hasPendingBagItems(ctx)) {
+    if (!playedByEffect && hasPendingBagItems(ctx)) {
       return fail("Cannot play cards while bag effects are pending", "BAG_PENDING");
     }
 
@@ -1493,7 +1500,7 @@ export const playCard: LorcanaMoveDefinition<"playCard"> = {
       playerId: currentPlayer,
     });
     const isInHand = handCards.includes(cardId);
-    if (!isInHand) {
+    if (!isInHand && !playedByEffect) {
       const cardZone = ctx.framework.zones.getCardZone(cardId);
       const isInLimbo =
         cardZone === "limbo" || (typeof cardZone === "string" && cardZone.startsWith("limbo:"));
@@ -1608,7 +1615,9 @@ export const playCard: LorcanaMoveDefinition<"playCard"> = {
           registry,
           playerId: currentPlayer as PlayerId,
           cardDef,
-          zone: getZoneFromZoneKey(ctx.framework.zones.getCardZone(cardId)),
+          zone: ctx.playedByEffect
+            ? "hand"
+            : getZoneFromZoneKey(ctx.framework.zones.getCardZone(cardId)),
           grantedShift: "grantedShift" in params && params.grantedShift === true,
         }) as LorcanaCard | undefined;
         const shiftRules = shiftCardDef ? getShiftRules(shiftCardDef) : null;
@@ -2407,7 +2416,7 @@ export const playCard: LorcanaMoveDefinition<"playCard"> = {
     return { valid: true };
   },
 
-  execute: (ctx) => {
+  execute: (ctx: PlayCardExecutionContext & PlayedByEffect) => {
     const params = ctx.args;
     const { cardId } = params;
     const cost = params.cost ?? "standard";
@@ -2505,7 +2514,9 @@ export const playCard: LorcanaMoveDefinition<"playCard"> = {
           registry: executeRegistry,
           playerId: currentPlayer as PlayerId,
           cardDef,
-          zone: getZoneFromZoneKey(ctx.framework.zones.getCardZone(cardId)),
+          zone: ctx.playedByEffect
+            ? "hand"
+            : getZoneFromZoneKey(ctx.framework.zones.getCardZone(cardId)),
           grantedShift: "grantedShift" in params && params.grantedShift === true,
         }) as LorcanaCard | undefined;
         const shiftRules = shiftCardDef ? getShiftRules(shiftCardDef) : null;

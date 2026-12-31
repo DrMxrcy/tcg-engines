@@ -217,8 +217,9 @@ export interface PlayCardEffect {
    * - "either": the controller chooses at resolution time. If a legal shift base for the chosen
    *   source card is included in the selection, the card is played via Shift; otherwise it falls
    *   back to a standard play. Use for printed text like "play or shift" where the player chooses.
+   * - "sing": exert the chosen characters to play the song. Only with from: "revealed".
    */
-  playMethod?: "shift" | "standard" | "either";
+  playMethod?: "shift" | "standard" | "either" | "sing";
   /** Where to send the card after its effects resolve instead of the default discard */
   afterPlay?: "bottom-of-deck";
 }
