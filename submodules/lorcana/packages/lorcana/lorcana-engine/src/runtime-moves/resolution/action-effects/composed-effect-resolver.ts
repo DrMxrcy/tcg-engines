@@ -2809,27 +2809,14 @@ const actionEffectResolvers: Record<SupportedActionEffectType, ActionEffectResol
               filters: [{ type: "seat", playerId }],
             } satisfies LorcanaPlayerTarget as unknown as PlayerTarget);
       };
-      // Each incoming drop can be replaced once. Re-evaluate the board and
-      // deck for each drop so an exhausted deck leaves the remaining gains intact.
-      if (gainAmount > 1 || targetPlayerIds.length > 1) {
-        const steps: Effect[] = targetPlayerIds.flatMap((playerId) =>
-          canReplace(playerId)
-            ? Array.from(
-                { length: gainAmount },
-                (): GainInkDropEffect => ({
-                  type: "gain-ink-drop",
-                  amount: 1,
-                  target: targetFor(playerId),
-                }),
-              )
-            : [
-                {
-                  type: "gain-ink-drop",
-                  amount: gainAmount,
-                  target: targetFor(playerId),
-                  replacementDecision: "keep-drop",
-                } satisfies GainInkDropEffect,
-              ],
+      if (targetPlayerIds.length > 1) {
+        const steps: Effect[] = targetPlayerIds.map(
+          (playerId): GainInkDropEffect => ({
+            type: "gain-ink-drop",
+            amount: gainAmount,
+            target: targetFor(playerId),
+            ...(canReplace(playerId) ? {} : { replacementDecision: "keep-drop" }),
+          }),
         );
         return resolveActionEffect(
           ctx,
@@ -2840,22 +2827,38 @@ const actionEffectResolvers: Record<SupportedActionEffectType, ActionEffectResol
         );
       }
       const target = targetFor(targetPlayerIds[0]!);
+      // The whole gain is one event with one chance to replace (CR 6.5.5, 6.5.8), and it
+      // replaces one ink drop: "an ink drop" (RAV_Kyle, 2026-11-04). The rest is still gained.
+      const topCardToInkwell = {
+        type: "put-into-inkwell",
+        source: "top-of-deck",
+        target,
+        facedown: true,
+        exerted: true,
+      } as const;
+      const keepDrops = (amount: number): GainInkDropEffect => ({
+        type: "gain-ink-drop",
+        amount,
+        target,
+        replacementDecision: "keep-drop",
+      });
+      const dropsText = (amount: number) => `${amount} ink drop${amount === 1 ? "" : "s"}`;
+      const replaceText =
+        "Supercharge: put the top card of your deck into your inkwell facedown and exerted instead";
       const replacementChoice: ChoiceEffect = {
         type: "choice",
         chooser: target,
         optionLabels: [
-          "Supercharge: put the top card of your deck into your inkwell facedown and exerted instead.",
-          "Get 1 ink drop.",
+          gainAmount > 1
+            ? `${replaceText} of 1 of them, and get ${dropsText(gainAmount - 1)}.`
+            : `${replaceText}.`,
+          `Get ${dropsText(gainAmount)}.`,
         ],
         options: [
-          {
-            type: "put-into-inkwell",
-            source: "top-of-deck",
-            target,
-            facedown: true,
-            exerted: true,
-          },
-          { type: "gain-ink-drop", amount: 1, target, replacementDecision: "keep-drop" },
+          gainAmount > 1
+            ? { type: "sequence", steps: [topCardToInkwell, keepDrops(gainAmount - 1)] }
+            : topCardToInkwell,
+          keepDrops(gainAmount),
         ],
       };
       return resolveActionEffect(

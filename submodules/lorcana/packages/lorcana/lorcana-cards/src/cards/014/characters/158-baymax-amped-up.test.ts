@@ -1,6 +1,6 @@
 // Rules grounding: Hyperia City ink drops — "Shift Remove 2 ink drops" removes
 // 2 ink drops instead of paying ink; drops are spendable the turn they are
-// gained. Supercharge is optional for each incoming ink drop; replacement
+// gained. Supercharge is optional, once for each gain, and replaces one drop of it; replacement
 // happens before the drop is gained (CR 6.5.1–6.5.5 replacement effects).
 // Shift retains the exact base, damage, drying and exertion (CR 8.10.1–8.10.6).
 // https://files.disneylorcana.com/Comprehensive-Rules_2.2.0-EN.pdf
@@ -210,22 +210,31 @@ describe("Baymax - Amped Up (Supercharge)", () => {
     },
   );
 
-  it("offers a separate replacement for every drop of a three-drop gain", () => {
-    const game = LorcanaMultiplayerTestEngine.createWithFixture({
-      play: [baymaxAmpedUp],
-      hand: [higitusFigitus],
-      inkwell: 6,
-      deck: 5,
-    });
-    expect(game.asPlayerOne().playCard(higitusFigitus)).toBeSuccessfulCommand();
-    for (const choiceIndex of [0, 1, 0]) {
-      expect(game.asPlayerOne().resolveNextPending({ choiceIndex })).toBeSuccessfulCommand();
-    }
-    expect(game.getInkDrops(PLAYER_ONE)).toBe(1);
-    expect(game.asPlayerOne().getZonesCardCount().inkwell).toBe(8);
-    expect(game.asPlayerOne().getZonesCardCount().deck).toBe(3);
-    expect(game.asPlayerOne().getAvailableInk(PLAYER_ONE)).toBe(0);
-  });
+  // RAV_Kyle, 2026-11-04 (CR 6.5.5, 6.5.8): one chance for the whole gain, and it replaces one
+  // drop. The next rules release changes this to every drop; follow it once it applies. Plan 399.
+  for (const copies of [1, 2]) {
+    it.each([
+      { choiceIndex: 0, drops: 2, inkwell: 7, deck: 4 },
+      { choiceIndex: 1, drops: 3, inkwell: 6, deck: 5 },
+    ])(
+      `offers one replacement for a three-drop gain with ${copies} Baymax (choice $choiceIndex)`,
+      ({ choiceIndex, drops, inkwell, deck }: Record<string, number>) => {
+        const game = LorcanaMultiplayerTestEngine.createWithFixture({
+          play: Array.from({ length: copies }, () => baymaxAmpedUp),
+          hand: [higitusFigitus],
+          inkwell: 6,
+          deck: 5,
+        });
+        expect(game.asPlayerOne().playCard(higitusFigitus)).toBeSuccessfulCommand();
+        expect(game.asPlayerOne().resolveNextPending({ choiceIndex })).toBeSuccessfulCommand();
+        expect(game.asPlayerOne().getPendingEffects()).toHaveLength(0);
+        expect(game.getInkDrops(PLAYER_ONE)).toBe(drops);
+        expect(game.asPlayerOne().getZonesCardCount().inkwell).toBe(inkwell);
+        expect(game.asPlayerOne().getZonesCardCount().deck).toBe(deck);
+        expect(game.asPlayerOne().getAvailableInk(PLAYER_ONE)).toBe(0);
+      },
+    );
+  }
 
   it("keeps the remaining drops when replacement uses the last deck card", () => {
     const game = LorcanaMultiplayerTestEngine.createWithFixture({

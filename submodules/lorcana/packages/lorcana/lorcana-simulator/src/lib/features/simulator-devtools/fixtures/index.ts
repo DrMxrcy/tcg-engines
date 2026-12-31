@@ -6267,7 +6267,7 @@ const fixtureLoaderRegistry = createFixtureLoaderRegistry(
     {
       id: "set14-audit-baymax",
       name: "Hyperia audit: Baymax's optional Supercharge",
-      description: "Choose whether to replace each incoming drop with exerted ink.",
+      description: "Choose whether to replace one drop of each gain with exerted ink.",
       load: () =>
         loadAndValidateFixture("set14-audit-baymax", () =>
           import("./set14-audit-regressions.js").then((m) => m.set14AuditBaymaxFixture),

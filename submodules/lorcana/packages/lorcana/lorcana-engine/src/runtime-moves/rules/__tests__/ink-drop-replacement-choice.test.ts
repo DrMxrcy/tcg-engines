@@ -53,16 +53,15 @@ describe("optional ink-drop replacement choices", () => {
     expect(game.asPlayerOne().playCard(sharedGain)).toBeSuccessfulCommand();
     expect(game.asPlayerTwo().resolveNextPending({ choiceIndex: 0 })).not.toBeSuccessfulCommand();
     expect(game.asPlayerOne().resolveNextPending({ choiceIndex: 0 })).toBeSuccessfulCommand();
-    expect(game.asPlayerOne().resolveNextPending({ choiceIndex: 1 })).toBeSuccessfulCommand();
     expect(game.asPlayerTwo().resolveNextPending({ choiceIndex: 1 })).toBeSuccessfulCommand();
-    expect(game.asPlayerTwo().resolveNextPending({ choiceIndex: 0 })).toBeSuccessfulCommand();
+    expect(game.asPlayerTwo().getPendingEffects()).toHaveLength(0);
     expect(game.getInkDrops(PLAYER_ONE)).toBe(1);
-    expect(game.getInkDrops(PLAYER_TWO)).toBe(1);
+    expect(game.getInkDrops(PLAYER_TWO)).toBe(2);
     expect(game.asPlayerOne().getZonesCardCount().deck).toBe(3);
-    expect(game.asPlayerTwo().getZonesCardCount().deck).toBe(3);
+    expect(game.asPlayerTwo().getZonesCardCount().deck).toBe(4);
     expect(game.asServer().getState().G.turnMetadata.inkDropsGainedThisTurn).toEqual({
       [PLAYER_ONE]: 1,
-      [PLAYER_TWO]: 1,
+      [PLAYER_TWO]: 2,
     });
     game.dispose();
   });
