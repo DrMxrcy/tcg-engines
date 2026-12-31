@@ -1264,7 +1264,7 @@ export function computeChallengeDamageResult(
   const defenderOwnerId = syntheticChallengeStateForRegistry.defenderOwnerId;
 
   // Preview the replacement effects without using them up.
-  const { amount: attackerToDefenderDamage } = resolveChallengeDamageTo(
+  const defenderOutcome = resolveChallengeDamageTo(
     ctx,
     {
       targetId: defenderId,
@@ -1278,7 +1278,7 @@ export function computeChallengeDamageResult(
     registry,
     previewReplacementEffects,
   );
-  const { amount: defenderToAttackerDamage } = resolveChallengeDamageTo(
+  const attackerOutcome = resolveChallengeDamageTo(
     ctx,
     {
       targetId: attackerId,
@@ -1292,6 +1292,12 @@ export function computeChallengeDamageResult(
     registry,
     previewReplacementEffects,
   );
+
+  // Damage put on another card instead (Beast - Selfless Protector) is not on this one.
+  const attackerToDefenderDamage =
+    defenderOutcome.targetId === defenderId ? defenderOutcome.amount : 0;
+  const defenderToAttackerDamage =
+    attackerOutcome.targetId === attackerId ? attackerOutcome.amount : 0;
 
   const attackerNextDamage = attackerCurrentDamage + defenderToAttackerDamage;
   const defenderNextDamage = defenderCurrentDamage + attackerToDefenderDamage;

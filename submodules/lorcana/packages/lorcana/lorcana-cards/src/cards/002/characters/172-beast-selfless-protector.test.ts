@@ -186,6 +186,45 @@ describe("Beast - Selfless Protector", () => {
       expect(testEngine.asPlayerOne().getDamage(resistAlly)).toBe(0);
     });
 
+    // Plan 411: the preview used to show the damage on the challenged ally.
+    it("is not on the challenged ally in the preview either", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        { play: [beastSelflessProtector, { card: allyCharacter, exerted: true }] },
+        { play: [opponentAttacker] },
+      );
+      expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+
+      const attacker = testEngine.asPlayerTwo();
+      const preview = attacker.previewChallenge(opponentAttacker, allyCharacter);
+      expect(attacker.challenge(opponentAttacker, allyCharacter)).toBeSuccessfulCommand();
+
+      expect(testEngine.asPlayerOne().getDamage(allyCharacter)).toBe(0);
+      expect(preview).toMatchObject({
+        attackerDamageDealt: 0,
+        defenderNextDamage: 0,
+        defenderWouldBeBanished: false,
+        attackerNextDamage: allyCharacter.strength,
+      });
+    });
+
+    it("of an attacking ally is not on that ally in the preview", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        { play: [beastSelflessProtector, allyCharacter] },
+        { play: [{ card: opponentAttacker, exerted: true }] },
+      );
+      const attacker = testEngine.asPlayerOne();
+      const preview = attacker.previewChallenge(allyCharacter, opponentAttacker);
+      expect(attacker.challenge(allyCharacter, opponentAttacker)).toBeSuccessfulCommand();
+
+      expect(attacker.getDamage(beastSelflessProtector)).toBe(opponentAttacker.strength);
+      expect(preview).toMatchObject({
+        defenderDamageDealt: 0,
+        attackerNextDamage: 0,
+        attackerWouldBeBanished: false,
+        defenderNextDamage: allyCharacter.strength,
+      });
+    });
+
     it("is not reduced by Beast's own Resist (damage counters are put, CR 8.8.3)", () => {
       const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
         { play: [resistantBeast, { card: allyCharacter, exerted: true }] },
