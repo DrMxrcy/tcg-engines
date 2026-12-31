@@ -129,8 +129,7 @@ import {
   cardHasName,
   getCardNameVariants,
   hasAdvancedMimicry,
-  hasBodyguard,
-  hasMayEnterPlayExertedOption,
+  offersExertedEntry,
 } from "../../../card-utils";
 import {
   evaluateStaticCondition,
@@ -2775,6 +2774,9 @@ export const playCard: LorcanaMoveDefinition<"playCard"> = {
       currentTurn,
     );
 
+    const choseExerted =
+      offersExertedEntry(cardDef) &&
+      (params.enterPlayExerted === true || params.resolveOptional === true);
     const cardPlayedPayload: CardPlayedPayload = {
       playerId: currentPlayer,
       cardId,
@@ -2791,6 +2793,7 @@ export const playCard: LorcanaMoveDefinition<"playCard"> = {
       ...(cost === "standard" || cost === "shift"
         ? { paidWithInkDrops: inkDropsSpent || undefined }
         : {}),
+      ...(choseExerted ? { choseExerted } : {}),
     };
 
     // If the card was in limbo under an item, detach it from the stack before playing.
@@ -3059,8 +3062,7 @@ export const playCard: LorcanaMoveDefinition<"playCard"> = {
       const entersExerted =
         playFromDiscardPermission?.entersExerted === true ||
         entersPlayExerted(ctx, cardId, cardDef) ||
-        ((hasBodyguard(cardDef) || hasMayEnterPlayExertedOption(cardDef)) &&
-          (params.enterPlayExerted === true || params.resolveOptional === true));
+        choseExerted;
       // Lethal inherited or entry damage is banished by the game state check
       // below, after the play event is recorded (CR 1.8.1, 4.3.3, 4.3.4.2).
       executeShiftPlay(ctx, cardId, shiftTarget, currentPlayer, cardDef, {
@@ -3075,8 +3077,7 @@ export const playCard: LorcanaMoveDefinition<"playCard"> = {
       const entersExerted =
         playFromDiscardPermission?.entersExerted === true ||
         entersPlayExerted(ctx, cardId, cardDef) ||
-        ((hasBodyguard(cardDef) || hasMayEnterPlayExertedOption(cardDef)) &&
-          (params.enterPlayExerted === true || params.resolveOptional === true));
+        choseExerted;
       ctx.cards.setMeta(cardId, {
         state: entersExerted ? "exerted" : "ready",
         damage: entersWithDamage,

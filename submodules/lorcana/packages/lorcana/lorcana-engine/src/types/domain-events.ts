@@ -41,7 +41,12 @@ export interface DynamicAmountEventSnapshot {
    * CR 6.2.3: the played card's exerted state and damage as it entered play, read only once
    * that card has left play (e.g. banished by the game state check for lethal damage, CR 1.8).
    */
-  subjectStateAtPlay?: Readonly<{ exerted: boolean; damage: number }>;
+  subjectStateAtPlay?: Readonly<{
+    exerted: boolean;
+    damage: number;
+    /** Its player chose to have it enter play exerted; read also while it is in play. */
+    choseExerted?: true;
+  }>;
   keywordsBeforeBanish?: ReadonlyArray<string>;
   damageDealt?: number;
   healedAmount?: number;
@@ -241,6 +246,8 @@ export interface CardPlayedPayload {
   usedShift?: boolean;
   /** Ink drops removed to pay this card's ink cost (Hyperia City). */
   paidWithInkDrops?: number;
+  /** Its player chose to have it enter play exerted (Bodyguard, "may enter play exerted"). */
+  choseExerted?: true;
 }
 
 export interface QuestedPayload {

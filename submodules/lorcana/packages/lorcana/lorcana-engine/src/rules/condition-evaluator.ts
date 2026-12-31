@@ -1587,6 +1587,9 @@ export function evaluateCondition(
       // first by another bag effect or by the game state check, CR 1.8) reads the card's state
       // as it entered play ("This character may enter play exerted to ...").
       const eventSnapshot = ctx.resolutionInput?.eventSnapshot;
+      if ("byChoice" in condition && condition.byChoice) {
+        return eventSnapshot?.subjectStateAtPlay?.choseExerted === true;
+      }
       const stateAtPlay =
         eventSnapshot?.subjectCardId === targetId &&
         ctx.framework.zones.getCardZone?.(targetId)?.split(":")[0] !== "play"

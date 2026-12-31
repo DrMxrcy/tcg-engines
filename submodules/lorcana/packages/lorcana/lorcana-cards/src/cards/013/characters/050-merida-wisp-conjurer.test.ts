@@ -1,5 +1,14 @@
 import { describe, expect, it } from "bun:test";
-import { LorcanaMultiplayerTestEngine, createMockCharacter } from "@tcg/lorcana-engine/testing";
+import {
+  LorcanaMultiplayerTestEngine,
+  PLAYER_ONE,
+  createMockCharacter,
+} from "@tcg/lorcana-engine/testing";
+import { justInTime } from "../../001/actions/029-just-in-time";
+import { lordDingwallBullheaded } from "../../012/characters/186-lord-dingwall-bullheaded";
+import { lordMacguffinCleverSwordsman } from "../../012/characters/078-lord-macguffin-clever-swordsman";
+import { lordMacintoshWiryAndHighstrung } from "../../012/characters/181-lord-macintosh-wiry-and-high-strung";
+import { theHornedKingMercilessMaster } from "./022-the-horned-king-merciless-master";
 import { bodyguard } from "../../../helpers/abilities/bodyguard";
 import { shift } from "../../../helpers/abilities/shift";
 import { meridaWispConjurer } from "./050-merida-wisp-conjurer";
@@ -396,5 +405,74 @@ describe("Merida - Wisp Conjurer - FOCUSED ENERGY after she is banished", () => 
     expect(testEngine.asPlayerOne().getCardZone(meridaWispConjurer)).toBe("discard");
     expect(testEngine.asPlayerOne().getCardZone(focusedEnergyDraw)).toBe("deck");
     expect(testEngine.asPlayerOne().getBagCount()).toBe(0);
+  });
+});
+
+// RAV_Kyle, 2026-07-22: the character's own choice comes first. Without it she still enters
+// exerted because of The Horned King, but there is no reward. Plan 394.
+describe("may enter play exerted to ..., played another way", () => {
+  const fromDiscard = (card: typeof meridaWispConjurer, enterPlayExerted?: boolean) => {
+    const game = LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        play: [
+          { card: theHornedKingMercilessMaster, exerted: true },
+          { card: beckonOpponentAttacker, damage: 1 },
+        ],
+        discard: [card],
+        deck: [focusedEnergyDraw],
+        inkwell: card.cost,
+      },
+      { deck: 2 },
+    );
+    const one = game.asPlayerOne();
+    const cardId = game.findCardInstanceId(card, "discard", PLAYER_ONE);
+    expect(
+      one.playCard(cardId, enterPlayExerted === undefined ? {} : { enterPlayExerted }),
+    ).toBeSuccessfulCommand();
+    expect(one.isExerted(cardId)).toBe(true);
+    return one;
+  };
+
+  for (const merida of [meridaWispConjurer, meridaWispConjurerEnchanted]) {
+    it(`${merida.id}: draws through The Horned King only when her own choice was yes`, () => {
+      expect(fromDiscard(merida, true).getCardZone(focusedEnergyDraw)).toBe("hand");
+      expect(fromDiscard(merida, false).getCardZone(focusedEnergyDraw)).toBe("deck");
+      expect(fromDiscard(merida).getCardZone(focusedEnergyDraw)).toBe("deck");
+    });
+  }
+
+  for (const lord of [
+    lordMacintoshWiryAndHighstrung,
+    lordDingwallBullheaded,
+    lordMacguffinCleverSwordsman,
+  ]) {
+    it(`${lord.name}: the same`, () => {
+      expect(fromDiscard(lord, true).getBagCount()).toBe(1);
+      expect(fromDiscard(lord, false).getBagCount()).toBe(0);
+    });
+  }
+
+  it("can be chosen when an effect plays her for free", () => {
+    for (const enterPlayExerted of [true, false]) {
+      const game = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          hand: [justInTime, meridaWispConjurer],
+          deck: [focusedEnergyDraw],
+          inkwell: justInTime.cost,
+        },
+        { deck: 2 },
+      );
+      const one = game.asPlayerOne();
+      expect(one.playCard(justInTime)).toBeSuccessfulCommand();
+      expect(
+        one.resolveNextPending({
+          resolveOptional: true,
+          targets: [meridaWispConjurer],
+          enterPlayExerted,
+        }),
+      ).toBeSuccessfulCommand();
+      expect(one.isExerted(meridaWispConjurer)).toBe(enterPlayExerted);
+      expect(one.getCardZone(focusedEnergyDraw)).toBe(enterPlayExerted ? "hand" : "deck");
+    }
   });
 });

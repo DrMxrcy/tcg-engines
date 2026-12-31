@@ -65,6 +65,7 @@ export const lordMacguffinCleverSwordsman: CharacterCard = {
       },
       condition: {
         type: "is-exerted",
+        byChoice: true,
       },
       effect: {
         type: "deal-damage",

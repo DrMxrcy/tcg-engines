@@ -6,12 +6,7 @@ import type { CardPlayedPayload, LorcanaG } from "../../../types/index";
 import type { PlayCardExecutionContext } from "./types";
 import { emitTriggeredLorcanaEvent } from "../../effects/triggered-abilities";
 import { recordCardPutIntoInkwellThisTurn } from "../../state/turn-metrics";
-import {
-  cardHasName,
-  cardMatchesNameFilter,
-  hasBodyguard,
-  hasMayEnterPlayExertedOption,
-} from "../../../card-utils";
+import { cardHasName, cardMatchesNameFilter, offersExertedEntry } from "../../../card-utils";
 import { getOrBuildMoveRegistry, type MoveRegistryCtx } from "../../rules/move-registry-cache";
 import { isCardPlayRestricted } from "../../rules/play-restrictions";
 import { findUnmetSelfPlayCondition } from "../../rules/static-ability-utils";
@@ -662,7 +657,7 @@ function moveDestinationCards(
           options?.enterPlayExerted === true &&
           cardType === "character" &&
           definition !== undefined &&
-          (hasBodyguard(definition) || hasMayEnterPlayExertedOption(definition));
+          offersExertedEntry(definition);
         if (playDest.entersExerted === true || offersEntryModeChoice) {
           ctx.cards.patchMeta(cardId, { state: "exerted", isDrying: true });
         } else {

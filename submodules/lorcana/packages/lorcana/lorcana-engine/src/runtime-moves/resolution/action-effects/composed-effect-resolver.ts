@@ -147,6 +147,7 @@ import {
   resolvePlayCardEffect,
 } from "./play-card-effect";
 import { getRevealedCardId, getRevealedPlayChoice, isRevealedPlay } from "./play-revealed-card";
+import { offersExertedEntry } from "../../../card-utils";
 import {
   isPropertyModificationEffect,
   resolvePropertyModificationEffect,
@@ -3086,6 +3087,10 @@ const actionEffectResolvers: Record<SupportedActionEffectType, ActionEffectResol
             cardId: cardId as CardInstanceId,
             cardType: def.cardType,
             costType: "free",
+            ...(resolutionInput.enterPlayExerted === true &&
+            offersExertedEntry(def as LorcanaCardDefinition)
+              ? { choseExerted: true }
+              : {}),
           },
           {
             event: "play",

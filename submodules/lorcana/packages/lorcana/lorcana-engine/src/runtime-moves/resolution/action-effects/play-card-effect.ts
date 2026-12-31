@@ -1,4 +1,4 @@
-import { cardHasName, hasSameName } from "../../../card-utils";
+import { cardHasName, hasSameName, offersExertedEntry } from "../../../card-utils";
 import { isCardPlayRestricted } from "../../rules/play-restrictions";
 import { createLorcanaLogProjection } from "../../../types";
 import { projectLorcanaCardDerived } from "../../../projection/card-derived";
@@ -85,18 +85,6 @@ type PlayCardFilterLike = CardSelectionFilter;
 type PlayCardTypeConstraint = CardDefinitionLike["cardType"] | "song" | "floodborn";
 
 type PlayerTargetLike = Parameters<typeof resolveTargetPlayerIds>[2];
-
-function hasBodyguardKeyword(definition: CardDefinitionLike): boolean {
-  return Array.isArray(definition.abilities)
-    ? definition.abilities.some(
-        (ability) =>
-          typeof ability === "object" &&
-          ability !== null &&
-          "keyword" in ability &&
-          (ability as { keyword?: unknown }).keyword === "Bodyguard",
-      )
-    : false;
-}
 
 export function isPlayCardEffect(effect: unknown): effect is PlayCardEffect {
   return (
@@ -1475,15 +1463,17 @@ export function resolvePlayCardEffect(
     // Record the card so turn-metric conditions count effect-played cards.
     ctx.G.turnMetadata.cardsPlayedThisTurn.push(chosenCardId);
 
+    const choseExerted =
+      cardType === "character" &&
+      resolutionInput.enterPlayExerted === true &&
+      offersExertedEntry(definition as unknown as LorcanaCardDefinition);
     initializePlayedCardMeta(
       ctx,
       chosenCardId,
       definition,
       effect.entersExerted === true ||
         cardEntersPlayExerted(ctx, chosenCardId, definition, playerId as PlayerId, registry) ||
-        (cardType === "character" &&
-          resolutionInput.enterPlayExerted === true &&
-          hasBodyguardKeyword(definition)),
+        choseExerted,
       costType,
       playerId as PlayerId,
     );
@@ -1496,6 +1486,7 @@ export function resolvePlayCardEffect(
         cardId: chosenCardId,
         cardType,
         costType,
+        ...(choseExerted ? { choseExerted } : {}),
       },
       {
         event: "play",

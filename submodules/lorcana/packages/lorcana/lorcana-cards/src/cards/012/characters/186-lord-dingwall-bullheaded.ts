@@ -65,6 +65,7 @@ export const lordDingwallBullheaded: CharacterCard = {
       },
       condition: {
         type: "is-exerted",
+        byChoice: true,
       },
       effect: {
         type: "gain-keyword",

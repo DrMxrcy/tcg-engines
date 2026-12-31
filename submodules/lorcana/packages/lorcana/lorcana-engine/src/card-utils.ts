@@ -280,6 +280,11 @@ export function hasBodyguard(card: LorcanaCardDefinition): boolean {
   return hasKeyword(card, "Bodyguard");
 }
 
+/** Whether its player may choose to have this card enter play exerted, for any printed reason. */
+export function offersExertedEntry(card: LorcanaCardDefinition | undefined): boolean {
+  return card !== undefined && (hasBodyguard(card) || hasMayEnterPlayExertedOption(card));
+}
+
 /**
  * Check if a card offers the player the option to enter play exerted on play.
  *

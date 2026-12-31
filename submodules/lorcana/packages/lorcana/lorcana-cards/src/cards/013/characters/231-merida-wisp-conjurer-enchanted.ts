@@ -70,6 +70,7 @@ export const meridaWispConjurerEnchanted: CharacterCard = {
       },
       condition: {
         type: "is-exerted",
+        byChoice: true,
       },
       effect: {
         type: "draw",

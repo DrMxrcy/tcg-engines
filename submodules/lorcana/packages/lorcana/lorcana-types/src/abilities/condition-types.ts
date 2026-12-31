@@ -460,6 +460,11 @@ export interface NoDamageCondition {
  */
 export interface IsExertedCondition {
   type: "is-exerted";
+  /**
+   * The player chose to have this character enter play exerted ("may enter play exerted to draw
+   * a card"). Being exerted for another reason does not count.
+   */
+  byChoice?: true;
 }
 
 /**

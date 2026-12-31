@@ -57,7 +57,7 @@ import {
   getCurrentSelectionInput,
 } from "./selection-state";
 import type { SlottedTargetKind } from "../../../targeting/slotted-targets";
-import { hasBodyguard, hasMayEnterPlayExertedOption, hasSameName } from "../../../card-utils";
+import { hasSameName, offersExertedEntry } from "../../../card-utils";
 import { getShiftRules, resolveShiftTargetCandidates } from "../../rules/play-card-rules";
 import { isLockedInkwellCard } from "../../state/locked-inkwell";
 import {
@@ -1571,12 +1571,7 @@ function getPlayCardEntryModeCandidateIds(
   args: ResolutionSelectionBuildArgs,
   eligibleCards: readonly CardInstanceId[],
 ): CardInstanceId[] {
-  return eligibleCards.filter((cardId) => {
-    const definition = args.ctx.cards.getDefinition(cardId);
-    return definition
-      ? hasBodyguard(definition) || hasMayEnterPlayExertedOption(definition)
-      : false;
-  });
+  return eligibleCards.filter((cardId) => offersExertedEntry(args.ctx.cards.getDefinition(cardId)));
 }
 
 function getLegalShiftBaseCandidateIds(

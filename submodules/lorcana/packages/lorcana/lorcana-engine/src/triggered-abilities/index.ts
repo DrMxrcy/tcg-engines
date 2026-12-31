@@ -1491,6 +1491,9 @@ function evaluateTriggeredAbilityCondition(args: {
       // CR 6.7.6: a self play trigger checked after the card left play (lethal damage, CR 1.8)
       // reads the card's state as it entered play.
       const eventSnapshot = resolutionInput.eventSnapshot;
+      if ("byChoice" in condition && condition.byChoice) {
+        return eventSnapshot?.subjectStateAtPlay?.choseExerted === true;
+      }
       const stateAtPlay =
         eventSnapshot !== undefined &&
         eventSnapshot.subjectCardId === targetId &&
@@ -2312,6 +2315,7 @@ export function emitTriggeredLorcanaEvent<
               subjectStateAtPlay: {
                 exerted: subjectMeta.state === "exerted",
                 damage: Number(subjectMeta.damage ?? 0),
+                ...(cardPlayed.choseExerted ? { choseExerted: true as const } : {}),
               },
             },
           }
