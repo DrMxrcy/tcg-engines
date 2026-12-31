@@ -1,0 +1,44 @@
+.roadmap/plans/397-lorcana-a-deck-with-one-copy-of-the-glass-slipper-passes-validation.md
+  s_5584c741798120::t_919e0f608be52f 15-16,19-20,24,26
+  s_5584c741798120::t_a56ba1899fe4c2 6,27,30-35
+.roadmap/notes/rulings.md
+  s_5584c741798120::t_6400644b129479 75
+  s_5584c741798120::t_fbe4016d83f18e 78
+  s_5584c741798120::t_306bd691f231bd 77
+  s_5584c741798120::t_251f0a227eddff 76
+.roadmap/plans/392-lorcana-do-you-want-to-build-a-snowman-refuses-no-with-no-characters.md
+  s_5584c741798120::t_c60f97b46a8f1a 15-16,19-20,24,26
+  s_5584c741798120::t_1e7f3b4324193a 6,27,30-35
+.roadmap/plans/391-lorcana-kristoff-s-lute-leaves-the-card-on-the-deck-when-it-cannot-be-played.md
+  s_5584c741798120::t_bb7907d525e9e6 21-22,25-26,30,32
+  s_5584c741798120::t_c5ea27e153037b 6,8-13,33,36-46
+.roadmap/plans/393-lorcana-vaiana-p2-026-does-not-count-as-moana.md
+  s_5584c741798120::t_84f959be2b860e 15-16,19-20,24,26
+  s_5584c741798120::t_64be06dbaa3f9e 6,27,30-35
+.roadmap/config.json
+  s_5584c741798120::t_0c6001c808ac50 4,3549-3556,3564
+.roadmap/plans/384-lorcana-random-games-with-real-cards-check-every-step-for-stuck-moves-and-hidden-cards.md
+  s_5584c741798120::t_003bf895914bff 8
+.roadmap/plans/407-lorcana-a-look-at-the-top-cards-locks-the-game-when-the-deck-has-fewer-cards-than-must-go-to-your-hand.md
+  s_5584c741798120::t_8545f92aa0bc32 1-31
+CHANGELOG.internal.md
+  s_5584c741798120::t_0553381705a905 35-36,40,43
+ROADMAP.md
+  s_5584c741798120::t_9d03726be5ebf2 63,69-71,75,78
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "16347476540f7d15fadff158e0905ac3007a185f",
+  "prompts": {},
+  "sessions": {
+    "s_5584c741798120": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2de9d532-24d2-43c2-9de1-bfea18ba419b",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
