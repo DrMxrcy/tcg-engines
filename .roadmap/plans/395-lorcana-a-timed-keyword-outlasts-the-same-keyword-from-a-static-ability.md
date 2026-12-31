@@ -30,6 +30,7 @@ created: 2026-12-25
 - [x] Step 1: Write a reproduction test
   > evidence: 055-peter-pans-shadow-not-sewn-on.test.ts: 3 tests fail on v0.8.10. 8 test files on v0.8.10: 20 fail / 49 pass. (2026-12-31)
 - [x] Step 2: Apply the fix
+  > evidence: 62bfa0d4c. Independent review (Sonnet, read-only): confirmed, no defect. Own spec and quality pass. Left out on purpose: a static keyword that works only during your turn, because no ruling covers it. Speed, 60 random games three times each way: 146 to 162 s with the added check, 133 to 160 s without; the runs overlap, so no clear difference. (2026-12-31)
   > evidence: 62bfa0d4c. Independent review (Sonnet, read-only): confirmed, no defect. Own spec and quality pass. Left out on purpose: a static keyword that works only during your turn, because no ruling covers it. The speed of the added check was not measured. (2026-12-31)
 - [x] Step 3: Verify suite is green
   > evidence: Full suites on the final code (same tree as ef63206ca): engine 2132 pass / 0 fail, cards 12491 / 0, server-adapter 60 / 0, interaction 61 / 0, types 79 / 0. Random real-card games (20 x 30, from 60000), run before the last step of plan 391 was added: 20 of 20 clean. (2026-12-31)

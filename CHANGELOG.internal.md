@@ -23,7 +23,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 ### ⚡ Improved
 - (pending) Bot match runner: paired games between two bots with a win rate, its error and an early stop
 
-## v0.8.11 — (in progress)
+## v0.8.11 — 2026-12-31
 
 ### 🐛 Fixed
 - Lorcana: the bot takes seconds to list its moves on a very crowded board
@@ -31,7 +31,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 - Lorcana: a hit that Resist lowers to 0 uses up a damage shield (Lilo - Bundled Up)
 - Lorcana: damage that Resist lowers to 0 does not count as dealt for Merida - Formidable Archer
 - Lorcana: moved damage may leave John Smith out as the source
-- (pending) Lorcana: Kristoff's Lute leaves the card on the deck when it cannot be played
+- Lorcana: Kristoff's Lute leaves the card on the deck when it cannot be played
 - Lorcana: "Do You Want to Build a Snowman?" refuses NO! with no characters
 - Lorcana: Vaiana (P2-026) does not count as Moana
 - Lorcana: Merida - Wisp Conjurer draws from The Horned King when declined

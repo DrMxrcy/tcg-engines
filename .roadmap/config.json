@@ -3561,7 +3561,7 @@
     "gitTagOnRelease": false,
     "requireAcceptance": true
   },
-  "last_seen_sha": "16347476540f7d15fadff158e0905ac3007a185f",
+  "last_seen_sha": "72b9ca4c717e026e35635b279ffcd8afeef9266a",
   "versionDates": {
     "0.1.1": "2026-12-12",
     "0.1.0": "2026-12-12",
@@ -3583,7 +3583,8 @@
     "0.8.7": "2026-12-24",
     "0.8.8": "2026-12-24",
     "0.8.9": "2026-12-25",
-    "0.8.10": "2026-12-25"
+    "0.8.10": "2026-12-25",
+    "0.8.11": "2026-12-31"
   },
   "releaseNotes": {
     "0.3.0": "A big round of rules accuracy for Lorcana games. Several cards now match their printed text exactly, multi-player effects resolve in the right order, revealed cards stay hidden once they move, and the computer opponent no longer gets stuck shuffling characters between locations. Saved games now reload exactly as they were, the Hyperia City ban list and set rules are in place, and two new promo cards are playable. Thanks for playing!",

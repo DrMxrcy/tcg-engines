@@ -8,7 +8,7 @@ _Plus behind-the-scenes performance and reliability work._
 
 _Plus behind-the-scenes performance and reliability work._
 
-## v0.8.11 — (in progress)
+## v0.8.11 — 2026-12-31
 
 _Plus behind-the-scenes performance and reliability work._
 

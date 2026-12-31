@@ -3,14 +3,8 @@ id: 391
 title: Lorcana: Kristoff's Lute leaves the card on the deck when it cannot be played
 type: bug
 version: 0.8.11
-status: active
+status: done
 created: 2026-12-25
-claim_stage: fixing
-claim_updated: 2026-12-31
-claim_owner: DrMxrcy
-claim_refreshed: 2026-12-31T08:54:50Z
-claim_token: 934d61956cc29d61
-claim_rev: 6de59de1c203827edc1bc6faa1bc6184cd126a5f
 ---
 
 # 🐛 Plan 391: Lorcana: Kristoff's Lute leaves the card on the deck when it cannot be played
@@ -40,7 +34,8 @@ claim_rev: 6de59de1c203827edc1bc6faa1bc6184cd126a5f
   > evidence: f8a733589 and 41113fcc4. An independent review (Sonnet) refuted the first version on Duo Shift, granted Shift and odd answers; those are fixed with regression tests. The second commit was self-reviewed. Known limit: a card's own alternate cost is not offered, filed as a separate bug. (2026-12-31)
 - [x] Step 3: Verify suite is green
   > evidence: Full suites on 41113fcc4: engine 2132 pass / 0 fail, cards 12462 / 0, server-adapter 60 / 0, interaction 61 / 0, types 79 / 0. Random real-card games (20 x 30, from 50000): 19 of 20 runs clean; the one stuck game (50039, Dig a Little Deeper) also gets stuck on v0.8.10 and is filed and fixed as plan 407. (2026-12-31)
-- [ ] Step 4: Fix: Lorcana: a revealed card can't be paid with its own alternate cost (Kristoff's Lute, Dash Parr) -> target: TBD
+- [x] Step 4: Fix: Lorcana: a revealed card can't be paid with its own alternate cost (Kristoff's Lute, Dash Parr) -> target: TBD
+  > evidence: 76c94599c and 2310abc51. The 6 tests for the printed alternate costs fail on v0.8.10 and pass on the fix. Independent review (Sonnet, read-only): payments, prompts and hidden information hold; it found that a bot limited to 4 options skipped the question, fixed in 2310abc51 with a test (self-reviewed). Full suites on that code: engine 2132 pass / 0 fail, cards 12492 / 0, server-adapter 60 / 0, interaction 61 / 0, types 79 / 0. Random real-card games: 20 x 30 from 70000 on ef63206ca and 60 from 80000 on 2310abc51, all clean. Not checked: how the app shows one question with cards from play and discard together (Maleficent & Diablo). (2026-12-31)
 
 ## 🐞 Found during build
 
