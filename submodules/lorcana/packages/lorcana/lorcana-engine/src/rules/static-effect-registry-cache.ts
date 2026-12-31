@@ -31,7 +31,11 @@
 import { isDraft } from "mutative";
 import type { CardInstanceId } from "#core";
 import type { LorcanaCardDefinition } from "@tcg/lorcana-types";
-import { isCommittedState, isCommittedStatePart } from "../core/runtime/committed-state";
+import {
+  getCommittedPartStamp,
+  isCommittedState,
+  isCommittedStatePart,
+} from "../core/runtime/committed-state";
 import type { DerivedStateContext } from "./derived-state";
 import { buildStaticEffectRegistry, type StaticEffectRegistry } from "./static-effect-registry";
 
@@ -48,6 +52,8 @@ type RegistryCacheArgs = {
 };
 
 type CommittedRegistryEntry = {
+  /** The mark `G` had: a state marked for one task only may change before its next mark. */
+  stamp: object | undefined;
   zonesPrivate: unknown;
   status: unknown;
   priority: unknown;
@@ -85,7 +91,7 @@ function readVerifyFlag(): boolean {
   }
 }
 
-const verifyCacheHits = readVerifyFlag();
+export const verifyRegistryCacheHits = readVerifyFlag();
 
 /** Serializes a registry with Map entries in insertion order and object keys sorted. */
 export function serializeStaticEffectRegistry(registry: StaticEffectRegistry): string {
@@ -129,7 +135,7 @@ function verifyHit(
   cached: StaticEffectRegistry,
   layer: string,
 ): StaticEffectRegistry {
-  if (verifyCacheHits) {
+  if (verifyRegistryCacheHits) {
     const stateID = (args.state.ctx as { _stateID?: unknown })._stateID;
     const version = args.state.G?.staticEffectsVersion;
     assertSameStaticEffectRegistry(
@@ -179,9 +185,11 @@ function getOrBuildCommittedPartsRegistry(
   const { state, definitionsKey, getDefinitionByInstanceId } = args;
   const zonesPrivate = state.ctx.zones?.private;
   const { status, priority, playerIds } = state.ctx;
+  const stamp = getCommittedPartStamp(G);
   let entries = committedRegistries.get(G);
   const hit = entries?.find(
     (entry) =>
+      entry.stamp === stamp &&
       entry.zonesPrivate === zonesPrivate &&
       entry.status === status &&
       entry.priority === priority &&
@@ -200,7 +208,7 @@ function getOrBuildCommittedPartsRegistry(
     committedRegistries.set(G, entries);
   }
   if (entries.length >= MAX_ENTRIES_PER_G) entries.shift();
-  entries.push({ zonesPrivate, status, priority, playerIds, definitionsKey, registry });
+  entries.push({ stamp, zonesPrivate, status, priority, playerIds, definitionsKey, registry });
   return registry;
 }
 

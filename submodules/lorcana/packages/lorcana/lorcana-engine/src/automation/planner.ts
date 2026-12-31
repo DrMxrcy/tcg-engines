@@ -10,6 +10,7 @@ import type {
 import type { Effect, LorcanaCard, ScryDestination, ScryEffect } from "@tcg/lorcana-types";
 import { toTwoSeatPlanningAdapter } from "./two-seat-chosen-opponent";
 import { filterPlayersInGame } from "../runtime-moves/state/player-removal";
+import { withStableState } from "../core/runtime/committed-state";
 import { buildValidationContext } from "../core/runtime/match-runtime.utils";
 import type { ChallengePreviewResult, PlayCardCostInput } from "../lorcana-engine-base";
 import { lorcanaRuntimeConfig } from "../runtime-game";
@@ -3872,10 +3873,21 @@ function buildStrategyFallbackChain(strategy: AutomatedActionExecutionOptions["s
   return [];
 }
 
+/** Planning only reads the state, and checks up to thousands of candidates against it. */
 function planAutomatedActions(
   adapter: AutomatedActionPlannerAdapter,
   options: AutomatedActionEnumerationOptions = {},
   seedDiagnostics: AutomatedActionDiagnostic[] = [],
+): PlannedAutomatedActions {
+  return withStableState(adapter.state, () =>
+    planAutomatedActionsForStableState(adapter, options, seedDiagnostics),
+  );
+}
+
+function planAutomatedActionsForStableState(
+  adapter: AutomatedActionPlannerAdapter,
+  options: AutomatedActionEnumerationOptions,
+  seedDiagnostics: AutomatedActionDiagnostic[],
 ): PlannedAutomatedActions {
   const diagnostics = [...seedDiagnostics];
   const actorId = adapter.actorId;

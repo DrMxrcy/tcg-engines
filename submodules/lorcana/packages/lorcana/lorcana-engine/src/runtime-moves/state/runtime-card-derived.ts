@@ -9,7 +9,10 @@ import type {
 import type { LorcanaCardDerived } from "../../types/projected-board";
 import type { PlayerId } from "#core";
 import type { StateScopedValueCache } from "../../core/runtime/state-scoped-value-cache";
-import { getOrBuildDerivedLorcanaCardProjection } from "./derived-card-cache";
+import {
+  getOrBuildCommittedCardProjection,
+  getOrBuildDerivedLorcanaCardProjection,
+} from "./derived-card-cache";
 import type { StaticEffectRegistry } from "../../rules/static-effect-registry";
 import { getOrBuildStaticEffectRegistry } from "../../rules/static-effect-registry-cache";
 
@@ -49,23 +52,36 @@ export function createLorcanaRuntimeCardDeriver(
         definitionsKey: staticResources,
         getDefinitionByInstanceId,
       });
-    const projected = getOrBuildDerivedLorcanaCardProjection({
-      runtimeCardCache: runtimeCardCache as
-        | StateScopedValueCache<ProjectedLorcanaCardDerived>
-        | undefined,
-      stateID: state.ctx._stateID,
-      definition: card.definition,
-      meta: card.meta,
-      state,
-      cardInstanceId: card.instanceId as CardInstanceId,
-      ownerID: card.ownerID as PlayerId,
-      controllerID: card.controllerID as PlayerId,
-      zoneID: card.zoneID,
-      actorPlayerId: actorPlayerId as PlayerId | undefined,
-      getDefinitionByInstanceId,
-      registry: undefined,
-      getRegistry,
-    });
+    const project = (): ProjectedLorcanaCardDerived =>
+      getOrBuildDerivedLorcanaCardProjection({
+        runtimeCardCache: runtimeCardCache as
+          | StateScopedValueCache<ProjectedLorcanaCardDerived>
+          | undefined,
+        stateID: state.ctx._stateID,
+        definition: card.definition,
+        meta: card.meta,
+        state,
+        cardInstanceId: card.instanceId as CardInstanceId,
+        ownerID: card.ownerID as PlayerId,
+        controllerID: card.controllerID as PlayerId,
+        zoneID: card.zoneID,
+        actorPlayerId: actorPlayerId as PlayerId | undefined,
+        getDefinitionByInstanceId,
+        registry: undefined,
+        getRegistry,
+      });
+    // Each validation builds its own card query API, so checking a thousand candidates of one
+    // state would derive every card a thousand times. A given registry or cache is the caller's.
+    const projected =
+      registry || runtimeCardCache
+        ? project()
+        : getOrBuildCommittedCardProjection({
+            state,
+            staticResources,
+            actorPlayerId,
+            cardInstanceId: card.instanceId,
+            build: project,
+          });
 
     // Apply defaults to produce required LorcanaCardDerived (all fields present)
     return {
