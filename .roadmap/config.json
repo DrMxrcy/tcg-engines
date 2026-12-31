@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "1.0.0",
-  "nextId": 413,
+  "nextId": 416,
   "items": [
     {
       "id": 1,
@@ -3594,7 +3594,35 @@
       "type": "chore",
       "version": "0.8.12",
       "file": "plans/412-rebase-ink-app-and-ink-roadmap-onto-the-upstream-history-reset-6470c6fc2-without-the-player-report-data.md",
-      "audience": "internal"
+      "audience": "internal",
+      "followUps": [
+        415
+      ]
+    },
+    {
+      "id": 413,
+      "slug": "take-the-upstream-public-sync-2026-w53-upstream-pr-250-into-ink-app-after-it-merges",
+      "title": "Take the upstream public sync 2026-W53 (upstream PR 250) into ink/app after it merges",
+      "type": "chore",
+      "version": "1.0.0",
+      "file": "plans/413-take-the-upstream-public-sync-2026-w53-upstream-pr-250-into-ink-app-after-it-merges.md"
+    },
+    {
+      "id": 414,
+      "slug": "offer-our-lorcana-fixes-upstream-again-from-the-new-history-prs-236-and-237-were-closed-by-the-reset",
+      "title": "Offer our Lorcana fixes upstream again from the new history (PRs 236 and 237 were closed by the reset)",
+      "type": "chore",
+      "version": "1.0.0",
+      "file": "plans/414-offer-our-lorcana-fixes-upstream-again-from-the-new-history-prs-236-and-237-were-closed-by-the-reset.md"
+    },
+    {
+      "id": 415,
+      "slug": "follow-up-rebase-ink-app-and-ink-roadmap-onto-the-upstream-history-reset-6470c6fc2-without-the-player-report-data",
+      "title": "Follow-up: Rebase ink/app and ink/roadmap onto the upstream history reset (6470c6fc2) without the player report data \u2014 remaining steps",
+      "type": "chore",
+      "version": "1.0.0",
+      "file": "plans/415-follow-up-rebase-ink-app-and-ink-roadmap-onto-the-upstream-history-reset-6470c6fc2-without-the-player-report-data.md",
+      "followUpOf": 412
     }
   ],
   "settings": {

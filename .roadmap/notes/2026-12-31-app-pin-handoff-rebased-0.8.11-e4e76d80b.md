@@ -4,9 +4,9 @@ Date: 2026-12-31. From the engine roadmap to illumineer.ink (plan 412). No app f
 
 **Not yet: the owner decided on 2026-12-31 that the app moves its pin after engine v0.8.12 or v0.9.0.** That release gets its own handoff note; this one is the record of the rebase. If the app must move earlier, pin this commit and not 383f05f83. Upstream reset its public history on 2026-12-31 (`6470c6fc2`) to remove player report data, and asked forks to delete or rebase the older history.
 
-- **Commit:** `e4e76d80bb805d3b72eb64f481cb775f31ef7b9b`, branch `ink/app-reset` on the fork `DrMxrcy/tcg-engines`.
+- **Commit:** `e4e76d80bb805d3b72eb64f481cb775f31ef7b9b`, branch `ink/app` on the fork `DrMxrcy/tcg-engines`.
 - **Replaces:** `383f05f83` (v0.8.11, never pushed). The app's pin today, `d908535f0`, is in the old history.
-- **After the move:** tell the engine roadmap. The old branches on the fork, which still hold the report data, are deleted only then. Until then the old pin keeps working.
+- **After the move:** tell the engine roadmap. The branch `app-pin/d908535f0` keeps the old pin working until then, and is deleted only after the move.
 
 ## What changes in behaviour
 

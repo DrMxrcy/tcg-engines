@@ -62,12 +62,12 @@
 
 ### [x] v0.8.11 — 100% · 15 items · shipped 2026-12-31 ([history](CHANGELOG.internal.md))
 
-### [ ] v0.8.12 — 19%
+### [ ] v0.8.12 — 20%
 - [ ] **#408 Lorcana: a Merlin - Squirrel put into the deck is still named as the source of his trigger** `bug` — 0% ([plan](.roadmap/plans/408-lorcana-a-merlin-squirrel-put-into-the-deck-is-still-named-as-the-source-of-his-trigger.md))
 - [ ] **#409 Lorcana: a character shifted by an effect ignores the choice to enter exerted** `bug` — 0% ([plan](.roadmap/plans/409-lorcana-a-character-shifted-by-an-effect-ignores-the-choice-to-enter-exerted.md))
 - [ ] **#410 Lorcana: a revealed character is played without the question to enter exerted** `bug` — 0% ([plan](.roadmap/plans/410-lorcana-a-revealed-character-is-played-without-the-question-to-enter-exerted.md))
 - [ ] **#411 Lorcana: the challenge preview shows damage on the defender that Beast takes** `bug` — 0% ([plan](.roadmap/plans/411-lorcana-the-challenge-preview-shows-damage-on-the-defender-that-beast-takes.md))
-- [ ] **#412 Rebase ink/app and ink/roadmap onto the upstream history reset (6470c6fc2) without the player report data** `chore` — 75% (+1 waiting) ([plan](.roadmap/plans/412-rebase-ink-app-and-ink-roadmap-onto-the-upstream-history-reset-6470c6fc2-without-the-player-report-data.md))
+- [x] **#412 Rebase ink/app and ink/roadmap onto the upstream history reset (6470c6fc2) without the player report data** `chore` — 100% ([plan](.roadmap/plans/412-rebase-ink-app-and-ink-roadmap-onto-the-upstream-history-reset-6470c6fc2-without-the-player-report-data.md))
 
 ### [ ] v0.9.0 — 0%
 - [ ] **#400 Bot match runner: paired games between two bots with a win rate, its error and an early stop** `chore` — 0% ([plan](.roadmap/plans/400-bot-match-runner-paired-games-between-two-bots-with-a-win-rate-its-error-and-an-early-stop.md))
@@ -81,4 +81,7 @@
 
 ### [ ] v1.0.0 — 0%
 - [ ] **#89 Follow-up: Track upstream intake of #236, #237 and #238 so the app can return its pin to an upstream commit — remaining steps** `chore` — 0% (+1 waiting) ([plan](.roadmap/plans/089-follow-up-track-upstream-intake-of-236-237-and-238-so-the-app-can-return-its-pin-to-an-upstream-commit-remaining-steps.md))
+- [ ] **#413 Take the upstream public sync 2026-W53 (upstream PR 250) into ink/app after it merges** `chore` — 0% ([plan](.roadmap/plans/413-take-the-upstream-public-sync-2026-w53-upstream-pr-250-into-ink-app-after-it-merges.md))
+- [ ] **#414 Offer our Lorcana fixes upstream again from the new history (PRs 236 and 237 were closed by the reset)** `chore` — 0% ([plan](.roadmap/plans/414-offer-our-lorcana-fixes-upstream-again-from-the-new-history-prs-236-and-237-were-closed-by-the-reset.md))
+- [ ] **#415 Follow-up: Rebase ink/app and ink/roadmap onto the upstream history reset (6470c6fc2) without the player report data — remaining steps** `chore` — 0% (+1 waiting) ([plan](.roadmap/plans/415-follow-up-rebase-ink-app-and-ink-roadmap-onto-the-upstream-history-reset-6470c6fc2-without-the-player-report-data.md))
 <!-- roadmap:auto:end -->

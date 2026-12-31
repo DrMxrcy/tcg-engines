@@ -2,7 +2,7 @@
 
 Upstream reset its public history on 2026-12-31 (`6470c6fc2`). Older notes, plans and handoffs name the SHAs on the left. The commit on the right has the same change on the new history.
 
-New on `ink/app-reset`, without an old commit: `1f10d5e53` (simulator files restored without report data), `150ccb01d` (quotes the reset missed), `e4e76d80b` (types of two tests).
+The `-reset` branches took the plain names `ink/app`, `ink/roadmap` and `ink/audit-suite` on 2026-12-31. New on `ink/app`, without an old commit: `1f10d5e53` (simulator files restored without report data), `150ccb01d` (quotes the reset missed), `e4e76d80b` (types of two tests).
 
 ## ink/app (520 commits)
 
