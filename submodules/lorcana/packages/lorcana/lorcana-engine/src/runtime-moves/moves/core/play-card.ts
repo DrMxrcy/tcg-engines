@@ -185,6 +185,9 @@ function analyzeActionTargets(
         ...(actionEffects.length === 1 && analysis.cardSlots
           ? { cardSlots: analysis.cardSlots }
           : {}),
+        ...(actionEffects.length === 1 && analysis.damageMoveEndpoints
+          ? { damageMoveEndpoints: analysis.damageMoveEndpoints }
+          : {}),
       };
     },
     {

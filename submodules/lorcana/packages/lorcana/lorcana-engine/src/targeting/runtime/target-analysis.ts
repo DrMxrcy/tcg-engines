@@ -125,15 +125,41 @@ type TargetAnalysisOptions = {
   eventSnapshot?: DynamicAmountEventSnapshot;
 };
 
+/** The cards each end of a move-damage may name, as printed on the card. */
+export type DamageMoveEndpoints = {
+  from: CardInstanceId[];
+  to: CardInstanceId[];
+  /** Characters the player must choose, for each end in turn, if able. */
+  forced: CardInstanceId[];
+};
+
+/**
+ * Whether damage may be moved this way. The source is chosen first (CR 6.7.2.3), so a character
+ * that must be chosen is the source when it can be, and the destination only when it is not the
+ * source (RAV_Kyle on John Smith - Undaunted Protector, 2026-02-20). The two ends are different
+ * characters (CR 1.9.2.4).
+ */
+export function isLegalDamageMove(
+  { from, to, forced }: DamageMoveEndpoints,
+  source: CardInstanceId,
+  destination: CardInstanceId,
+): boolean {
+  const mustPick = (candidates: readonly CardInstanceId[], picked: CardInstanceId) =>
+    candidates.includes(picked) &&
+    (forced.includes(picked) || !candidates.some((candidate) => forced.includes(candidate)));
+  return (
+    mustPick(from, source) &&
+    mustPick(
+      to.filter((candidate) => candidate !== source),
+      destination,
+    )
+  );
+}
+
 export type TargetAnalysis = {
   movementTargetPairs?: Array<{ subject: TargetDescriptor; location: TargetDescriptor }>;
-  /**
-   * A move-damage whose source and destination are both chosen: the cards
-   * each end may name. A flat two-card answer names the source first; it is
-   * legal when that order is, or (for callers that sent it the other way
-   * round) when the reverse is.
-   */
-  damageMoveEndpoints?: { from: CardInstanceId[]; to: CardInstanceId[] };
+  /** A move-damage whose source and destination are both chosen. */
+  damageMoveEndpoints?: DamageMoveEndpoints;
   /**
    * Set when several cards are chosen for different parts of one effect ("chosen character of
    * yours", then "chosen opposing character"): the cards each part may name and how many.
@@ -235,6 +261,12 @@ function getCardControllerId(
     | undefined;
 }
 
+const FORCED_TARGET_LEFT_OUT: TargetValidationFailure = {
+  valid: false,
+  error: "A different character must be chosen for this action or ability if able",
+  errorCode: "TARGET_DO_YOUR_WORST_RESTRICTION",
+};
+
 /** Whether opponents must choose this character for their effects if able. */
 export function mustBeChosenForEffects(definition: LorcanaCardDefinition | undefined): boolean {
   return (
@@ -251,10 +283,10 @@ export function mustBeChosenForEffects(definition: LorcanaCardDefinition | undef
 
 /** Opposing characters in play that this player must choose if able (John Smith - Undaunted Protector). */
 function getForcedEffectTargetCandidates(
-  analysis: TargetAnalysis,
+  cardCandidates: readonly CardInstanceId[],
   context: TargetSelectionRestrictionContext,
 ): CardInstanceId[] {
-  return analysis.cardCandidates.filter((candidateId) => {
+  return cardCandidates.filter((candidateId) => {
     if (getCardZone(context.ctx, candidateId) !== "play") {
       return false;
     }
@@ -282,7 +314,7 @@ function validateForcedEffectTargetSelection(args: {
     return undefined;
   }
 
-  const forced = getForcedEffectTargetCandidates(analysis, context);
+  const forced = getForcedEffectTargetCandidates(analysis.cardCandidates, context);
   const leftOut = forced.filter((cardId) => !selection.cardIds.includes(cardId));
   const { cardSlots } = analysis;
   const couldBeChosenInstead = selection.cardIds.some(
@@ -294,13 +326,7 @@ function validateForcedEffectTargetSelection(args: {
           !cardSlots || fitsCardSlots(selection.cardIds.with(index, forcedCardId), cardSlots),
       ),
   );
-  return couldBeChosenInstead
-    ? {
-        valid: false,
-        error: "A different character must be chosen for this action or ability if able",
-        errorCode: "TARGET_DO_YOUR_WORST_RESTRICTION",
-      }
-    : undefined;
+  return couldBeChosenInstead ? FORCED_TARGET_LEFT_OUT : undefined;
 }
 
 function normalizeTargetOwner(target: unknown): "you" | "opponent" | "any" {
@@ -1820,17 +1846,17 @@ export function analyzeEffectTargets(
   const movementTargetPairs = collectMovementTargetPairs(effect);
   const removeDamageTargetDescriptors = collectRemoveDamageTargetDescriptors(effect);
   const chosenDamageMovePair = findChosenDamageMovePair(effect);
-  const damageMoveEndpoints = chosenDamageMovePair
-    ? {
-        from: resolveActionTargetCandidates(
-          [chosenDamageMovePair.from],
-          playerId,
-          ctx,
-          sourceCardId,
-        ),
-        to: resolveActionTargetCandidates([chosenDamageMovePair.to], playerId, ctx, sourceCardId),
-      }
-    : undefined;
+  let damageMoveEndpoints: DamageMoveEndpoints | undefined;
+  if (chosenDamageMovePair) {
+    const [from, to] = [chosenDamageMovePair.from, chosenDamageMovePair.to].map((end) =>
+      resolveActionTargetCandidates([end], playerId, ctx, sourceCardId),
+    ) as [CardInstanceId[], CardInstanceId[]];
+    const forced = getForcedEffectTargetCandidates([...new Set([...from, ...to])], {
+      currentPlayer: playerId,
+      ctx,
+    });
+    damageMoveEndpoints = { from, to, forced };
+  }
   const returnToHandTargetDescriptors = collectReturnToHandTargetDescriptors(effect);
   const returnFromDiscardTargetDescriptors = collectReturnFromDiscardTargetDescriptors(effect);
   const discardTargetDescriptors = collectDiscardTargetDescriptors(effect);
@@ -2292,24 +2318,30 @@ export function validateAndNormalizeTargetSelection(
     };
   }
 
-  // A flat two-card answer to a chosen-to-chosen damage move names a source
-  // and a destination; at least one order must be legal for its two ends.
+  // An answer to a chosen-to-chosen damage move names a source and a destination. In a flat
+  // answer the source comes first, unless the card allows only the reverse (callers that sent
+  // it the other way round).
   const damageMoveEndpoints = analysis.damageMoveEndpoints;
-  if (
-    damageMoveEndpoints &&
-    !isSlottedTargetInput(targets) &&
-    cardIds.length === 2 &&
-    playerIds.length === 0
-  ) {
+  if (damageMoveEndpoints && cardIds.length === 2 && playerIds.length === 0) {
     const [first, second] = cardIds as [CardInstanceId, CardInstanceId];
-    const legal = (source: CardInstanceId, destination: CardInstanceId) =>
-      damageMoveEndpoints.from.includes(source) && damageMoveEndpoints.to.includes(destination);
-    if (!legal(first, second) && !legal(second, first)) {
+    const printed = { ...damageMoveEndpoints, forced: [] };
+    const move = (
+      isSlottedTargetInput(targets)
+        ? [[first, second] as const]
+        : ([
+            [first, second],
+            [second, first],
+          ] as const)
+    ).find(([source, destination]) => isLegalDamageMove(printed, source, destination));
+    if (!move) {
       return {
         valid: false,
         error: "Choose a character to move damage from and a legal character to move it to",
         errorCode: "INVALID_ACTION_TARGETS",
       };
+    }
+    if (!isLegalDamageMove(damageMoveEndpoints, ...move)) {
+      return FORCED_TARGET_LEFT_OUT;
     }
   }
 

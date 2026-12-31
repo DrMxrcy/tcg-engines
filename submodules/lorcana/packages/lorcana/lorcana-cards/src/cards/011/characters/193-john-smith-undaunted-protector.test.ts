@@ -3,6 +3,7 @@ import type { CommandFailure } from "@tcg/lorcana-engine";
 import type { CharacterCard } from "@tcg/lorcana-types";
 import {
   createMockAction,
+  createMockCharacter,
   LorcanaMultiplayerTestEngine,
   LorcanaTestEngine,
   PLAYER_ONE,
@@ -15,6 +16,8 @@ import { begone } from "../../010/actions/061-begone";
 import { ragingStorm } from "../actions/028-raging-storm";
 import { strengthOfARagingFire } from "../../002/actions/201-strength-of-a-raging-fire";
 import { goliathClanLeader } from "../../010/characters/173-goliath-clan-leader";
+import { almaMadrigalHeartOfTheFamily } from "../../012/characters/045-alma-madrigal-heart-of-the-family";
+import { mimsMalice } from "../../014/actions/061-mims-malice";
 import { hadesLookingForADeal } from "../../010/characters/056-hades-looking-for-a-deal";
 import { johnSmithUndauntedProtector } from "./193-john-smith-undaunted-protector";
 
@@ -425,4 +428,118 @@ describe("the bot against John Smith and many other characters", () => {
       expect(targets).toEqual([john]);
     });
   }
+});
+
+// RAV_Kyle, 2026-02-20: he is chosen for every choice he is legal for, the source first, and
+// moved damage needs two different characters. Plan 390.
+describe("moving damage from a chosen character to a chosen opposing character", () => {
+  const character = (id: string) =>
+    createMockCharacter({ id, name: id, cost: 2, strength: 2, willpower: 6 });
+  const own = character("john-smith-own");
+  const enemy = character("john-smith-enemy");
+  const otherEnemy = character("john-smith-other-enemy");
+  const LEFT_OUT = { success: false, errorCode: "TARGET_DO_YOUR_WORST_RESTRICTION" };
+
+  const setup = (enemies: unknown[]) => {
+    const game = LorcanaMultiplayerTestEngine.createWithFixture(
+      { hand: [mimsMalice], inkwell: 2, play: [{ card: own, damage: 3 }], deck: 2 },
+      { play: enemies, deck: 2 } as never,
+    );
+    const theirs = game.getCardInstanceIdsInZone("play", PLAYER_TWO) as string[];
+    const [mine] = game.getCardInstanceIdsInZone("play", PLAYER_ONE) as string[];
+    const slots = (from: string, to: string) =>
+      game.asPlayerOne().playCard(mimsMalice, {
+        targets: { kind: "move-damage", from: [from], to: [to] },
+      } as never);
+    const flat = (first: string, second: string) =>
+      game.asPlayerOne().playCard(mimsMalice, { targets: [first, second] } as never);
+    return { game, theirs, mine: mine!, slots, flat };
+  };
+
+  it("takes the damage from him, to another character", () => {
+    const { game, theirs, mine, slots } = setup([
+      { card: johnSmithUndauntedProtector, damage: 2 },
+      enemy,
+    ]);
+    const [john, victim] = theirs as [string, string];
+    expect(slots(mine, john)).toMatchObject(LEFT_OUT);
+    expect(slots(mine, victim)).toMatchObject(LEFT_OUT);
+    expect(slots(victim, john)).toMatchObject(LEFT_OUT);
+    expect(slots(john, john).success).toBe(false);
+    expect(slots(john, victim)).toBeSuccessfulCommand();
+    expect(game.asPlayerTwo().getDamage(johnSmithUndauntedProtector)).toBe(0);
+    expect(game.asPlayerTwo().getDamage(enemy)).toBe(2);
+    expect(game.asPlayerOne().getDamage(own)).toBe(3);
+  });
+
+  it("reads a list as source, destination, and does not turn it around to fit him in", () => {
+    const { game, theirs, mine, flat } = setup([johnSmithUndauntedProtector, enemy]);
+    const [john, victim] = theirs as [string, string];
+    expect(flat(mine, john).success).toBe(false);
+    expect(flat(john, mine).success).toBe(false);
+    expect(flat(victim, john).success).toBe(false);
+    // He is the source even with no damage on him, so nothing moves.
+    expect(flat(john, victim)).toBeSuccessfulCommand();
+    expect(game.asPlayerTwo().getDamage(enemy)).toBe(0);
+    expect(game.asPlayerOne().getDamage(own)).toBe(3);
+  });
+
+  it("two of him: either one for either choice, and nobody else", () => {
+    for (const [from, to] of [
+      [0, 1],
+      [1, 0],
+    ] as const) {
+      const { theirs, mine, slots } = setup([
+        johnSmithUndauntedProtector,
+        johnSmithUndauntedProtector,
+        enemy,
+      ]);
+      expect(slots(theirs[from]!, theirs[2]!)).toMatchObject(LEFT_OUT);
+      expect(slots(mine, theirs[to]!)).toMatchObject(LEFT_OUT);
+      expect(slots(theirs[from]!, theirs[to]!)).toBeSuccessfulCommand();
+    }
+  });
+
+  it("moves nothing when he is the only opposing character", () => {
+    const { game } = setup([{ card: johnSmithUndauntedProtector, damage: 1 }]);
+    expect(game.asPlayerOne().playCard(mimsMalice)).toBeSuccessfulCommand();
+    expect(game.asPlayerOne().getPendingEffects()).toHaveLength(0);
+    expect(game.asPlayerOne().getCardZone(mimsMalice)).toBe("discard");
+    expect(game.asPlayerTwo().getDamage(johnSmithUndauntedProtector)).toBe(1);
+    expect(game.asPlayerOne().getDamage(own)).toBe(3);
+  });
+
+  it("is the destination when only your characters can be the source", () => {
+    const game = LorcanaMultiplayerTestEngine.createWithFixture(
+      { play: [almaMadrigalHeartOfTheFamily, { card: own, damage: 3 }], deck: 2 },
+      { play: [johnSmithUndauntedProtector, enemy], deck: 2 },
+    );
+    const one = game.asPlayerOne();
+    expect(one.quest(almaMadrigalHeartOfTheFamily)).toBeSuccessfulCommand();
+    const move = (to: typeof enemy) =>
+      one.resolvePendingByCard(almaMadrigalHeartOfTheFamily, {
+        targets: { kind: "move-damage", from: [own], to: [to] },
+      });
+    expect(move(enemy).success).toBe(false);
+    expect(move(johnSmithUndauntedProtector)).toBeSuccessfulCommand();
+    expect(game.asPlayerTwo().getDamage(johnSmithUndauntedProtector)).toBe(1);
+  });
+
+  it("the bot offers only moves from him", () => {
+    const { game, theirs } = setup([enemy, otherEnemy, johnSmithUndauntedProtector]);
+    const john = theirs[2]!;
+    const offers = game
+      .asServer()
+      .enumerateAutomatedActionsForCurrentActor()
+      .candidates.flatMap((candidate) =>
+        candidate.family === "playCard" && "targets" in candidate && candidate.targets
+          ? [candidate.targets as readonly string[]]
+          : [],
+      );
+    expect(offers.length).toBeGreaterThan(0);
+    for (const [source, destination] of offers) {
+      expect(source).toBe(john);
+      expect([theirs[0], theirs[1]]).toContain(destination);
+    }
+  });
 });

@@ -43,7 +43,11 @@ import {
 import { getAppliedCostReductions } from "../rules/derived-state";
 import { cardHasName, getCardNameVariants, getMoveCost } from "../card-utils";
 import { getRevealCardCostCandidateGroups } from "../runtime-moves/moves/abilities/reveal-card-cost-candidates";
-import { analyzeEffectTargets, mustBeChosenForEffects } from "../targeting/runtime";
+import {
+  analyzeEffectTargets,
+  isLegalDamageMove,
+  mustBeChosenForEffects,
+} from "../targeting/runtime";
 import { isChosenPlayerTarget } from "../targeting/runtime/target-resolver";
 import { classifyEffectPolarity, classifyTargetedStepPolarity } from "./effect-polarity";
 import type {
@@ -1629,10 +1633,8 @@ function orderDamageMoveTargetVariants(args: {
   if (!endpoints) {
     return targetVariants;
   }
-  const sources = new Set(endpoints.from.map(String));
-  const destinations = new Set(endpoints.to.map(String));
   const legal = (source: AutomatedActionTargetId, destination: AutomatedActionTargetId) =>
-    source !== destination && sources.has(String(source)) && destinations.has(String(destination));
+    isLegalDamageMove(endpoints, source as CardInstanceId, destination as CardInstanceId);
   const seen = new Set<string>();
   const ordered: AutomatedActionTargetId[][] = [];
   let pairs = 0;

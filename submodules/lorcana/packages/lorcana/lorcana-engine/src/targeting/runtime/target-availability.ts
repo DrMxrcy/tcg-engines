@@ -5,7 +5,7 @@ import type {
   MoveValidationContext,
   PlayerId,
 } from "#core";
-import { analyzeEffectTargets, type TargetAnalysis } from "./target-analysis";
+import { analyzeEffectTargets, isLegalDamageMove, type TargetAnalysis } from "./target-analysis";
 import {
   allowsExplicitEmptyTargetSelection,
   analyzeResolutionRequirements,
@@ -47,7 +47,7 @@ export function hasNoLegalDamageMovePair(analysis: TargetAnalysis): boolean {
   const endpoints = analysis.damageMoveEndpoints;
   if (!endpoints) return false;
   return !endpoints.from.some((source) =>
-    endpoints.to.some((destination) => destination !== source),
+    endpoints.to.some((destination) => isLegalDamageMove(endpoints, source, destination)),
   );
 }
 
