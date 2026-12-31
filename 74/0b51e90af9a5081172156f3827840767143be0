@@ -1,0 +1,40 @@
+.roadmap/plans/386-lorcana-the-bot-takes-seconds-to-list-its-moves-on-a-very-crowded-board.md
+  s_5584c741798120::t_24f45948f40251 15-16,19-20,24,26
+  s_5584c741798120::t_869f4f4d86f92f 6,27,30-35
+.roadmap/plans/387-lorcana-hades-ruthless-tyrant-still-draws-when-the-damage-is-prevented-or-replaced.md
+  s_5584c741798120::t_327b509188f0b8 15-16,19-20,24,26
+  s_5584c741798120::t_05e0dc9c62e8ea 6,27,30-35
+.roadmap/plans/388-lorcana-a-hit-that-resist-lowers-to-0-uses-up-a-damage-shield-lilo-bundled-up.md
+  s_5584c741798120::t_299efe9e9179f2 15-16,19-20,24,26
+  s_5584c741798120::t_a53ba301f61621 6,27,30-35
+.roadmap/plans/389-lorcana-damage-that-resist-lowers-to-0-does-not-count-as-dealt-for-merida-formidable-archer.md
+  s_5584c741798120::t_528fee7a5a7090 15-16,19-20,24,26
+  s_5584c741798120::t_eb2720a4452c14 6,27,30-35
+.roadmap/notes/rulings.md
+  s_5584c741798120::t_072cfed1af3193 78
+  s_5584c741798120::t_f956544b7ebf5a 76
+  s_5584c741798120::t_3dba3c118c2ef4 77
+  s_5584c741798120::t_5732b6c9df7609 38-39
+.roadmap/config.json
+  s_5584c741798120::t_1b2ec57395a899 3556
+CHANGELOG.internal.md
+  s_5584c741798120::t_c91ab46a47c8c9 29-32
+ROADMAP.md
+  s_5584c741798120::t_c703d51257a878 63-67
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "740b51e90af9a5081172156f3827840767143be0",
+  "prompts": {},
+  "sessions": {
+    "s_5584c741798120": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2de9d532-24d2-43c2-9de1-bfea18ba419b",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
