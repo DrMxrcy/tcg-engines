@@ -1,0 +1,30 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/008/characters/211-mother-gothel-knows-whats-best-enchanted.ts
+  s_5584c741798120::t_bb1db9f2b9170a 51
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/007/characters/053-madame-medusa-diamond-lover.ts
+  s_5584c741798120::t_660ffb0b0fa51a 50,53-54
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/effects/replacement-effects.ts
+  s_5584c741798120::t_693b129a0608ae 555-557
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/damage-dealt.test.ts
+  s_5584c741798120::t_06ea9e78063022 273,279,281-284
+  s_5584c741798120::t_6b92c12425bea5 6
+  s_5584c741798120::t_a6485f2b294c6d 10-11,187-225,267-272,274-278,280,285-293
+  s_5584c741798120::t_e4cf8ab563358b 294-295
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/008/characters/070-mother-gothel-knows-whats-best.ts
+  s_5584c741798120::t_3572de661268a5 50
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5cb5c95dfacbdb510bf99abe7f1d2fdcd97c9b72",
+  "prompts": {},
+  "sessions": {
+    "s_5584c741798120": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2de9d532-24d2-43c2-9de1-bfea18ba419b",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
