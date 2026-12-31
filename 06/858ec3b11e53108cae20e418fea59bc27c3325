@@ -1,0 +1,35 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/013/characters/109-dash-parr-super-fast.ts
+  s_5584c741798120::t_756c34f9b995aa 90-95
+  s_5584c741798120::t_b9dc100194ba9b 83
+submodules/lorcana/packages/lorcana/lorcana-types/src/abilities/effect-types/movement-effects.ts
+  s_5584c741798120::t_7fd6509b3223bf 221-222,224
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/011/items/133-kristoffs-lute.ts
+  s_5584c741798120::t_23a198998b62e4 62
+  s_5584c741798120::t_756c34f9b995aa 69-74
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/play-revealed-card.ts
+  s_5584c741798120::t_ee1998a9ebceed 10,76,153-254,263-266,312,360
+  s_5584c741798120::t_756c34f9b995aa 73-75
+  s_5584c741798120::t_a2c1d87ca13483 361
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/011/items/133-kristoffs-lute.test.ts
+  s_5584c741798120::t_d556367a0b901f 8,17-20
+  s_5584c741798120::t_331d1c9acd0d6b 77,110-115,122,162,219-298
+  s_5584c741798120::t_9e27efc006c76e 299
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/selection-context.ts
+  s_5584c741798120::t_4d514533463ad5 2055-2060
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "06858ec3b11e53108cae20e418fea59bc27c3325",
+  "prompts": {},
+  "sessions": {
+    "s_5584c741798120": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2de9d532-24d2-43c2-9de1-bfea18ba419b",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
