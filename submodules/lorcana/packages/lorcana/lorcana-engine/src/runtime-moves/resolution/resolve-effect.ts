@@ -796,9 +796,32 @@ function readPlayerAnswer(
   params: unknown,
 ): PendingActionResolutionInput {
   const answer = normalizeResolveEffectParams(params);
+  if (choosesNothing(pendingEffect, params)) {
+    return { ...answer, resolveOptional: false, targets: undefined, currentTargets: undefined };
+  }
   return pendingEffect.kind === "optional-selection" && answer.resolveOptional === false
     ? { ...answer, targets: undefined, currentTargets: undefined, slottedTargets: undefined }
     : answer;
+}
+
+/**
+ * An empty list of cards declines a prompt that may be declined but is not part of a "you may"
+ * (Retro Evolution Device, Bibbidi Bobbidi Boo). The interaction view and the simulator answer so.
+ */
+function choosesNothing(pendingEffect: PendingActionEffect, params: unknown): boolean {
+  const { kind, selectionContext } = pendingEffect;
+  if (kind !== "target-selection" || selectionContext?.kind !== "target-selection") {
+    return false;
+  }
+  const { targets, resolveOptional } = params as { targets?: unknown; resolveOptional?: unknown };
+  return (
+    selectionContext.canDeclineSelection === true &&
+    selectionContext.originatesFromOptional !== true &&
+    selectionContext.minSelections > 0 &&
+    resolveOptional === undefined &&
+    Array.isArray(targets) &&
+    targets.length === 0
+  );
 }
 
 function getTargetSelectionValidationInput(

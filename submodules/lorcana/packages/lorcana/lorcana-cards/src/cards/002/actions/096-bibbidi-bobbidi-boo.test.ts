@@ -113,20 +113,26 @@ describe("Bibbidi Bobbidi Boo", () => {
   });
 
   // Judges, 2026-07-24: the hand is private, so the player may play nothing. Plan 396.
-  it("lets the player play nothing", () => {
-    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
-      hand: [bibbidiBobbidiBoo, cheshireCatAlwaysGrinning],
-      inkwell: bibbidiBobbidiBoo.cost,
-      play: [tamatoaDrabLittleCrab],
-    });
-    const one = testEngine.asPlayerOne();
-    const returnId = testEngine.findCardInstanceId(tamatoaDrabLittleCrab, "play", "p1");
-    expect(one.playCard(bibbidiBobbidiBoo, { targets: [returnId] })).toBeSuccessfulCommand();
-    expect(one.resolveNextPending({ resolveOptional: false })).toBeSuccessfulCommand();
-    expect(one.getPendingEffects()).toHaveLength(0);
-    expect(one.getCardZone(returnId)).toBe("hand");
-    expect(one.getCardZone(cheshireCatAlwaysGrinning)).toBe("hand");
-  });
+  it.each([
+    { name: "no", answer: { resolveOptional: false } },
+    { name: "an empty list", answer: { targets: [] } },
+  ])(
+    "lets the player play nothing: $name",
+    ({ answer }: { answer: { resolveOptional?: boolean; targets?: [] } }) => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+        hand: [bibbidiBobbidiBoo, cheshireCatAlwaysGrinning],
+        inkwell: bibbidiBobbidiBoo.cost,
+        play: [tamatoaDrabLittleCrab],
+      });
+      const one = testEngine.asPlayerOne();
+      const returnId = testEngine.findCardInstanceId(tamatoaDrabLittleCrab, "play", "p1");
+      expect(one.playCard(bibbidiBobbidiBoo, { targets: [returnId] })).toBeSuccessfulCommand();
+      expect(one.resolveNextPending(answer)).toBeSuccessfulCommand();
+      expect(one.getPendingEffects()).toHaveLength(0);
+      expect(one.getCardZone(returnId)).toBe("hand");
+      expect(one.getCardZone(cheshireCatAlwaysGrinning)).toBe("hand");
+    },
+  );
 
   it("does offer the returned character as the follow-up character to play", () => {
     const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({

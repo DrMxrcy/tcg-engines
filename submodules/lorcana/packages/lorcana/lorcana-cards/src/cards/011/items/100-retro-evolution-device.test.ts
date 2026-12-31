@@ -198,6 +198,18 @@ describe("Retro Evolution Device - playing nothing", () => {
     expectNothingPlayed(ctx);
   });
 
+  // The interaction view and the simulator decline with an empty list.
+  it("an empty list answers the prompt with nothing", () => {
+    const ctx = setup();
+    expect(
+      ctx.one.activateAbility(retroEvolutionDevice, {
+        effectSelections: { effectBanishCharacterIds: [ctx.intern] },
+      }),
+    ).toBeSuccessfulCommand();
+    expect(ctx.one.resolveNextPending({ targets: [] })).toBeSuccessfulCommand();
+    expectNothingPlayed(ctx);
+  });
+
   it("still needs a character of yours to banish", () => {
     const ctx = setup();
     const champion = ctx.game.findCardInstanceId(evolvedChampion, "hand", PLAYER_ONE);
