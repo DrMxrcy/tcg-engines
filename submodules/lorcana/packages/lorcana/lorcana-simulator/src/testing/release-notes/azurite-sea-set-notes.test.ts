@@ -313,10 +313,11 @@ describe("Azurite Sea Set Notes (Unofficial - LorcanaJudges.com)", () => {
     });
 
     describe("John Silver - Ferocious Friend", () => {
-      it("should NOT ready a character with Resist +1 if the 1 damage is fully resisted", () => {
+      it("should ready a character with Resist +1 even though the 1 damage is fully resisted", () => {
         // John Silver: "YOU HAVE TO CHART YOUR OWN COURSE" - Whenever this character quests,
         // you may deal 1 damage to one of your other characters. If you do, ready that character.
-        // "If you do" fails when Resist blocks all damage.
+        // Damage that Resist lowers to 0 is still dealt (CR 1.9.5), so "if you do" is met. The
+        // unofficial note this test came from says otherwise; the rulebook wins (plan 387).
         const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
           {
             play: [
@@ -341,9 +342,8 @@ describe("Azurite Sea Set Notes (Unofficial - LorcanaJudges.com)", () => {
           }),
         ).toBeSuccessfulCommand();
 
-        // Resist +1 blocks the 1 damage → "if you do" fails → character stays exerted
         expect(testEngine.asPlayerOne().getDamage(resistCharacter)).toBe(0);
-        expect(testEngine.asPlayerOne().isExerted(resistCharacter)).toBe(true);
+        expect(testEngine.asPlayerOne().isExerted(resistCharacter)).toBe(false);
       });
     });
 
