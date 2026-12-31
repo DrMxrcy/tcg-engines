@@ -30,7 +30,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 - Lorcana: Hades - Ruthless Tyrant still draws when the damage is prevented or replaced
 - Lorcana: a hit that Resist lowers to 0 uses up a damage shield (Lilo - Bundled Up)
 - Lorcana: damage that Resist lowers to 0 does not count as dealt for Merida - Formidable Archer
-- (pending) Lorcana: moved damage may leave John Smith out as the source
+- Lorcana: moved damage may leave John Smith out as the source
 - (pending) Lorcana: Kristoff's Lute leaves the card on the deck when it cannot be played
 - (pending) Lorcana: "Do You Want to Build a Snowman?" refuses NO! with no characters
 - (pending) Lorcana: Vaiana (P2-026) does not count as Moana

@@ -60,12 +60,12 @@
 
 ### [x] v0.8.10 — 100% · 9 items · shipped 2026-12-25 ([history](CHANGELOG.internal.md))
 
-### [ ] v0.8.11 — 29%
+### [ ] v0.8.11 — 36%
 - [x] **#386 Lorcana: the bot takes seconds to list its moves on a very crowded board** `bug` — 100% ([plan](.roadmap/plans/386-lorcana-the-bot-takes-seconds-to-list-its-moves-on-a-very-crowded-board.md))
 - [x] **#387 Lorcana: Hades - Ruthless Tyrant still draws when the damage is prevented or replaced** `bug` — 100% ([plan](.roadmap/plans/387-lorcana-hades-ruthless-tyrant-still-draws-when-the-damage-is-prevented-or-replaced.md))
 - [x] **#388 Lorcana: a hit that Resist lowers to 0 uses up a damage shield (Lilo - Bundled Up)** `bug` — 100% ([plan](.roadmap/plans/388-lorcana-a-hit-that-resist-lowers-to-0-uses-up-a-damage-shield-lilo-bundled-up.md))
 - [x] **#389 Lorcana: damage that Resist lowers to 0 does not count as dealt for Merida - Formidable Archer** `bug` — 100% ([plan](.roadmap/plans/389-lorcana-damage-that-resist-lowers-to-0-does-not-count-as-dealt-for-merida-formidable-archer.md))
-- [ ] **#390 Lorcana: moved damage may leave John Smith out as the source** `bug` — 0% ([plan](.roadmap/plans/390-lorcana-moved-damage-may-leave-john-smith-out-as-the-source.md))
+- [x] **#390 Lorcana: moved damage may leave John Smith out as the source** `bug` — 100% ([plan](.roadmap/plans/390-lorcana-moved-damage-may-leave-john-smith-out-as-the-source.md))
 - [ ] **#391 Lorcana: Kristoff's Lute leaves the card on the deck when it cannot be played** `bug` — 0% ([plan](.roadmap/plans/391-lorcana-kristoff-s-lute-leaves-the-card-on-the-deck-when-it-cannot-be-played.md))
 - [ ] **#392 Lorcana: "Do You Want to Build a Snowman?" refuses NO! with no characters** `bug` — 0% ([plan](.roadmap/plans/392-lorcana-do-you-want-to-build-a-snowman-refuses-no-with-no-characters.md))
 - [ ] **#393 Lorcana: Vaiana (P2-026) does not count as Moana** `bug` — 0% ([plan](.roadmap/plans/393-lorcana-vaiana-p2-026-does-not-count-as-moana.md))
