@@ -4284,6 +4284,7 @@ export function getLegalChoiceOptionIndices(
   resolutionInput: ActionResolutionInput,
 ): number[] {
   const options = effect.options ?? effect.choices ?? [];
+  if (effect.anyAnswer) return options.map((_, index) => index);
   return options.flatMap((option, index) => {
     // A mode whose "if" is false is legal and does nothing (CR 6.1.2). Naming a target for
     // it stays an illegal answer.

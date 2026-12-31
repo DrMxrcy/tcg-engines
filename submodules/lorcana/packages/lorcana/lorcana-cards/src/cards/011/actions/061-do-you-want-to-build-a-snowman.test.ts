@@ -79,4 +79,39 @@ describe("Do You Want to Build a Snowman?", () => {
     );
     expect(testEngine.asPlayerTwo().getZonesCardCount().deck).toBe(6);
   });
+
+  // Moderators, 2026-01-21 and 2026-03-01: NO! is always allowed. Plan 392.
+  it("lets an opponent without characters answer NO!, and nothing happens", () => {
+    const game = LorcanaMultiplayerTestEngine.createWithFixture(
+      { hand: [doYouWantToBuildASnowman], inkwell: doYouWantToBuildASnowman.cost, deck: 2 },
+      { deck: 5 },
+    );
+    expect(game.asPlayerOne().playCard(doYouWantToBuildASnowman)).toBeSuccessfulCommand();
+    const opponent = game.asPlayerTwo();
+    const context = opponent.getPendingEffects()[0]?.selectionContext;
+    expect(
+      context?.kind === "choice-selection" && context.options.map((option) => option.legal),
+    ).not.toContain(false);
+    expect(opponent.resolveNextPending({ choiceIndex: 2 }).success).toBe(false);
+    expect(opponent.resolveNextPending({ choiceIndex: 1 })).toBeSuccessfulCommand();
+    expect(opponent.getPendingEffects()).toHaveLength(0);
+    expect(game.asPlayerOne().getLore("player_one")).toBe(0);
+    expect(game.asPlayerOne().getCardZone(doYouWantToBuildASnowman)).toBe("discard");
+    expect(opponent.getZonesCardCount().deck).toBe(5);
+  });
+
+  it("three players: the chosen opponent answers NO! while another one has a character", () => {
+    const game = LorcanaMultiplayerTestEngine.createWithFixture(
+      { hand: [doYouWantToBuildASnowman], inkwell: doYouWantToBuildASnowman.cost, deck: 2 },
+      { play: [donaldDuckGhostHunter], deck: 5 },
+      { additionalPlayers: { player_three: { deck: 5 } } },
+    );
+    expect(game.asPlayerOne().playCard(doYouWantToBuildASnowman)).toBeSuccessfulCommand();
+    expect(game.asPlayerOne().respondWith("player_three" as never)).toBeSuccessfulCommand();
+    const three = game.asLorcanaPlayer("player_three");
+    expect(three.resolveNextPending({ choiceIndex: 1 })).toBeSuccessfulCommand();
+    expect(three.getPendingEffects()).toHaveLength(0);
+    expect(game.asPlayerOne().getLore("player_one")).toBe(0);
+    expect(game.asPlayerTwo().getCardZone(donaldDuckGhostHunter)).toBe("play");
+  });
 });

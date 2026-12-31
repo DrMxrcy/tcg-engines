@@ -13,7 +13,6 @@ import { divebomb } from "./003/actions/128-divebomb";
 import { scarHeartlessHunter } from "./006/characters/127-scar-heartless-hunter";
 import { hadesFastTalker } from "./007/characters/052-hades-fast-talker";
 import { madameMedusaDeceivingPartner } from "./008/characters/047-madame-medusa-deceiving-partner";
-import { doYouWantToBuildASnowman } from "./011/actions/061-do-you-want-to-build-a-snowman";
 import { bellwetherHighlyQualified } from "./014/characters/159-bellwether-highly-qualified";
 
 const own = createMockCharacter({ id: "illegal-own", name: "Own", cost: 1, willpower: 6 });
@@ -178,17 +177,5 @@ describe("illegal answers are refused", () => {
     expect(opponent.resolveNextPending({ choiceIndex: 1 })).not.toBeSuccessfulCommand();
     expect(opponent.getPendingEffects()).toHaveLength(1);
     expect(opponent.resolveNextPending({ choiceIndex: 0 })).toBeSuccessfulCommand();
-  });
-
-  it("Do You Want to Build A Snowman?: an opponent with no character can't choose to banish one", () => {
-    const game = LorcanaMultiplayerTestEngine.createWithFixture(
-      { hand: [doYouWantToBuildASnowman], inkwell: doYouWantToBuildASnowman.cost, deck: 2 },
-      { deck: 5 },
-    );
-    expect(game.asPlayerOne().playCard(doYouWantToBuildASnowman)).toBeSuccessfulCommand();
-    const opponent = game.asPlayerTwo();
-    expect(opponent.resolveNextPending({ choiceIndex: 1 })).not.toBeSuccessfulCommand();
-    expect(opponent.resolveNextPending({ choiceIndex: 0 })).toBeSuccessfulCommand();
-    expect(game.asPlayerOne().getLore(PLAYER_ONE)).toBe(3);
   });
 });

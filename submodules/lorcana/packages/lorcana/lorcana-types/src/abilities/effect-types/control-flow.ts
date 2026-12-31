@@ -72,6 +72,11 @@ export interface ChoiceEffect {
   chosenBy?: "you" | "opponent" | "TARGET";
   /** Label/name for each option (for display) */
   optionLabels?: string[];
+  /**
+   * The chooser may give any of the answers, also one that then does nothing (the YES! or NO! of
+   * "Do You Want to Build A Snowman?").
+   */
+  anyAnswer?: true;
 }
 
 /**

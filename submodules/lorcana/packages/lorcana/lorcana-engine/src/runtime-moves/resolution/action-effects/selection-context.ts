@@ -2354,7 +2354,9 @@ function buildImmediateSelectionContext(
         effect: effectRecord,
         legalChoiceIndices:
           args.legalChoiceIndices ??
-          deriveLegalChoiceIndices(args, options, effectRecord.type === "choice"),
+          (effectRecord.anyAnswer === true
+            ? options.map((_, index) => index)
+            : deriveLegalChoiceIndices(args, options, effectRecord.type === "choice")),
       });
     }
 

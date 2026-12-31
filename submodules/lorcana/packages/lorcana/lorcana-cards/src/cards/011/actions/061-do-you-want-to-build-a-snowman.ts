@@ -53,6 +53,7 @@ export const doYouWantToBuildASnowman: ActionCard = {
         effect: {
           type: "choice",
           chooser: "OPPONENT",
+          anyAnswer: true,
           optionLabels: [
             "YES! They gain 3 lore.",
             "NO! Choose one of your characters and put it on the bottom of your deck.",
