@@ -1,0 +1,25 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/014/characters/158-baymax-amped-up.test.ts
+  s_5584c741798120::t_43308ea5c3216f 3,213-237
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/composed-effect-resolver.ts
+  s_5584c741798120::t_aad5ef5420ad25 2812-2819,2830-2847,2852-2855,2858-2861
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/rules/__tests__/ink-drop-replacement-choice.test.ts
+  s_5584c741798120::t_5334fb46166f62 57,59,61,64
+submodules/lorcana/packages/lorcana/lorcana-simulator/src/lib/features/simulator-devtools/fixtures/index.ts
+  s_5584c741798120::t_958602a9caf5c7 6606
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "100b95740d1f4fc29db24379b810a37910eb78c4",
+  "prompts": {},
+  "sessions": {
+    "s_5584c741798120": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2de9d532-24d2-43c2-9de1-bfea18ba419b",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
