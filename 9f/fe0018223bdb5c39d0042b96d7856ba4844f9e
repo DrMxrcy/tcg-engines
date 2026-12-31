@@ -1,0 +1,27 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/composed-effect-resolver.ts
+  s_5584c741798120::t_03eda4826fb9de 4287
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/011/actions/061-do-you-want-to-build-a-snowman.ts
+  s_5584c741798120::t_0640a8b3d224af 56
+submodules/lorcana/packages/lorcana/lorcana-types/src/abilities/effect-types/control-flow.ts
+  s_5584c741798120::t_93dc42ddfce1bd 75-79
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/011/actions/061-do-you-want-to-build-a-snowman.test.ts
+  s_5584c741798120::t_696478f34f0779 82-116
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/selection-context.ts
+  s_5584c741798120::t_ee8632114d14e6 2357-2359
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9ffe0018223bdb5c39d0042b96d7856ba4844f9e",
+  "prompts": {},
+  "sessions": {
+    "s_5584c741798120": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2de9d532-24d2-43c2-9de1-bfea18ba419b",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
