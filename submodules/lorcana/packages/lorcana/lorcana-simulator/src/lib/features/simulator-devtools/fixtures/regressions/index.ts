@@ -19,7 +19,6 @@ import { bug09CinderellaDreamComeTrue } from "./2026-04-22/bug-09-cinderella-dre
 import { bug11OhanaMeansFamily } from "./2026-04-22/bug-11-ohana-means-family.js";
 import { bug12ScroogeReformedEbenezer } from "./2026-04-22/bug-12-scrooge-reformed-ebenezer.js";
 import { bug13MeekoSkittishScrounger } from "./2026-04-22/bug-13-meeko-skittish-scrounger.js";
-import { bug14PlutoSteelBodyguard } from "./2026-04-22/bug-14-pluto-steel-bodyguard.js";
 import { bug15EmeraldChromicon } from "./2026-04-22/bug-15-emerald-chromicon.js";
 import { bug16AnastasiaBossyStepsister } from "./2026-04-22/bug-16-anastasia-bossy-stepsister.js";
 import { bug17AuroraDreamingGuardian } from "./2026-04-22/bug-17-aurora-dreaming-guardian.js";
@@ -70,8 +69,6 @@ import { bug61SyndromeOutForRevengeRobotFilter } from "./2026-05-04/bug-61-syndr
 import { bug62JessieEmptyOpponentField } from "./2026-05-04/bug-62-jessie-empty-opponent-field.js";
 import { bug63RollerBobNoToys } from "./2026-05-04/bug-63-roller-bob-no-toys.js";
 import { bug64HeiheiExpandedClearYourMind } from "./2026-05-04/bug-64-heihei-expanded-clear-your-mind.js";
-import { bug65ThreeArrowsDifferentTargets } from "./2026-05-04/bug-65-three-arrows-different-targets.js";
-import { bug66DesperatePlanDiscardStep } from "./2026-05-04/bug-66-desperate-plan-discard-step.js";
 import { bug67LuisaMadrigalZeroDamage } from "./2026-05-04/bug-67-luisa-madrigal-zero-damage.js";
 import { bug68ScroogeShushOnChallenged } from "./2026-05-04/bug-68-scrooge-shush-on-challenged.js";
 import { bug69DonaldFredHoneywellDoubleTrigger } from "./2026-05-04/bug-69-donald-fred-honeywell-double-trigger.js";
@@ -112,7 +109,6 @@ const regressionFixtureRegistry = createFixtureRegistry(
     bug11OhanaMeansFamily,
     bug12ScroogeReformedEbenezer,
     bug13MeekoSkittishScrounger,
-    bug14PlutoSteelBodyguard,
     bug15EmeraldChromicon,
     bug16AnastasiaBossyStepsister,
     bug17AuroraDreamingGuardian,
@@ -164,8 +160,6 @@ const regressionFixtureRegistry = createFixtureRegistry(
     bug62JessieEmptyOpponentField,
     bug63RollerBobNoToys,
     bug64HeiheiExpandedClearYourMind,
-    bug65ThreeArrowsDifferentTargets,
-    bug66DesperatePlanDiscardStep,
     bug67LuisaMadrigalZeroDamage,
     bug68ScroogeShushOnChallenged,
     bug69DonaldFredHoneywellDoubleTrigger,

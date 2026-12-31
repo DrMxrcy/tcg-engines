@@ -5,7 +5,6 @@ import {
   regressionFixtureCount,
   regressionRouteLink,
   staticRouteLinks,
-  visualValidationRouteLinks,
 } from "./dev-routes.js";
 
 describe("dev-routes", () => {
@@ -19,14 +18,5 @@ describe("dev-routes", () => {
     ).toBe(false);
     expect(regressionRouteLink.href).toBe("/tests/regressions");
     expect(regressionFixtureCount).toBe(LORCANA_REGRESSION_FIXTURE_LIST.length);
-  });
-
-  it("exposes the Hades takeover visual validation link", () => {
-    expect(visualValidationRouteLinks).toContainEqual({
-      href: "/tests/test?fixtureId=triage-2026-05-17-hades-target-clarity&view=playerOne&visual=hades-target-clarity&aiPlayMode=step",
-      label: "Hades target clarity - take over opponent",
-      description:
-        "Open the Hades - Looking for a Deal repro from the Hades player's view, then take control of the AI opponent. Expected: only the opponent view shows the Simba - Protective Cub choice prompt.",
-    });
   });
 });

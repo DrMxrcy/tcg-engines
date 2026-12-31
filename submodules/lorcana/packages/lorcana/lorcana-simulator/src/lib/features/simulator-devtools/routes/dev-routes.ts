@@ -52,14 +52,7 @@ export const generalFixtureRouteLinks: RouteLink[] = LORCANA_SIMULATOR_FIXTURE_M
   }),
 );
 
-export const visualValidationRouteLinks: RouteLink[] = [
-  {
-    href: "/tests/test?fixtureId=triage-2026-05-17-hades-target-clarity&view=playerOne&visual=hades-target-clarity&aiPlayMode=step",
-    label: "Hades target clarity - take over opponent",
-    description:
-      "Open the Hades - Looking for a Deal repro from the Hades player's view, then take control of the AI opponent. Expected: only the opponent view shows the Simba - Protective Cub choice prompt.",
-  },
-];
+export const visualValidationRouteLinks: RouteLink[] = [];
 
 export const regressionRouteLink: RouteLink = {
   href: REGRESSION_FIXTURE_INDEX_ROUTE,

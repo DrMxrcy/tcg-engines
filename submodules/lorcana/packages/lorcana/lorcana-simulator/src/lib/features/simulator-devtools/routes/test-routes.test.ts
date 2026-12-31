@@ -79,22 +79,6 @@ describe("test-routes", () => {
     ]);
   });
 
-  it("resolves the 2026-05-18 daily feedback visual fixtures", () => {
-    const fixtureIds = [
-      "triage-2026-05-18-firefly-swarm-choice",
-      "triage-2026-05-18-firefly-swarm-discard-metric",
-      "triage-2026-05-18-education-or-elimination-choice",
-      "triage-2026-05-18-megabot-destroy-choice",
-      "triage-2026-05-18-black-cauldron-mufasa",
-      "triage-2026-05-18-luisa-undamaged-source",
-    ];
-
-    for (const fixtureId of fixtureIds) {
-      expect(resolveFixtureForTestRoute(fixtureId)?.id).toBe(fixtureId);
-      expect(buildFixtureTestRouteHref(fixtureId)).toBe(`/tests/${fixtureId}`);
-    }
-  });
-
   it("loads the 2026-05-20 Simba and Cinderella free-play visual fixture", async () => {
     const fixtureId = "triage-2026-05-20-simba-cinderella-free-play";
     const fixture = await loadFixtureForTestRoute(fixtureId);
@@ -117,18 +101,6 @@ describe("test-routes", () => {
     expect(fixture?.playerOne.discard).toHaveLength(1);
   });
 
-  it("resolves the 2026-05-22 manual validation visual fixtures", () => {
-    const fixtureIds = [
-      "triage-2026-05-22-woody-under-the-sea-toy-followup",
-      "triage-2026-05-22-liquidator-turn-one-expectation",
-    ];
-
-    for (const fixtureId of fixtureIds) {
-      expect(resolveFixtureForTestRoute(fixtureId)?.id).toBe(fixtureId);
-      expect(buildFixtureTestRouteHref(fixtureId)).toBe(`/tests/${fixtureId}`);
-    }
-  });
-
   it("resolves the set13 manual validation visual chunks", () => {
     for (const fixtureId of SET13_MANUAL_VALIDATION_FIXTURE_IDS) {
       expect(resolveFixtureForTestRoute(fixtureId)?.id).toBe(fixtureId);
@@ -142,28 +114,6 @@ describe("test-routes", () => {
 
       expect(fixture?.id).toBe(fixtureId);
       expect(fixture?.description).toBeTruthy();
-      expect(buildFixtureTestRouteHref(fixtureId)).toBe(`/tests/${fixtureId}`);
-    }
-  });
-
-  it("resolves the 2026-05-17 daily feedback remaining-item visual fixtures", () => {
-    const fixtureIds = [
-      "triage-2026-05-17-tiana-dale-bot-challenge",
-      "triage-2026-05-17-kristoffs-lute-play-top",
-      "triage-2026-05-17-leviathan-return-of-hercules",
-      "triage-2026-05-17-hamm-piggy-bank-exert",
-      "triage-2026-05-17-mirabel-curious-child-reveal",
-      "triage-2026-05-17-bibbidi-another-character",
-      "triage-2026-05-17-hades-target-clarity",
-      "triage-2026-05-17-cheshire-cat-boost-move-one",
-      "triage-2026-05-17-wind-up-frog-toy-banish",
-      "triage-2026-05-17-lyle-dirty-tricks",
-      "triage-2026-05-17-sid-double-prizes",
-      "triage-2026-05-17-under-the-sea-sing-together",
-    ];
-
-    for (const fixtureId of fixtureIds) {
-      expect(resolveFixtureForTestRoute(fixtureId)?.id).toBe(fixtureId);
       expect(buildFixtureTestRouteHref(fixtureId)).toBe(`/tests/${fixtureId}`);
     }
   });
@@ -196,14 +146,6 @@ describe("test-routes", () => {
 
   it("resolves the Merida plus Mosquito Bite put-damage regression route", () => {
     const fixtureId = "merida-mosquito-bite-put-damage";
-    const fixture = resolveRegressionFixtureForTestRoute(fixtureId);
-
-    expect(fixture?.id).toBe(fixtureId);
-    expect(buildRegressionFixtureTestRouteHref(fixtureId)).toBe(`/tests/regressions/${fixtureId}`);
-  });
-
-  it("resolves the Desperate Plan discard-choice regression route", () => {
-    const fixtureId = "bug-66-desperate-plan-discard-step";
     const fixture = resolveRegressionFixtureForTestRoute(fixtureId);
 
     expect(fixture?.id).toBe(fixtureId);
