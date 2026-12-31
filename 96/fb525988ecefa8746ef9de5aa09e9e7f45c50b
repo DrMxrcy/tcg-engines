@@ -1,0 +1,21 @@
+.roadmap/plans/386-lorcana-the-bot-takes-seconds-to-list-its-moves-on-a-very-crowded-board.md
+  s_5584c741798120::t_0a30fd123323dd 16
+.roadmap/plans/389-lorcana-damage-that-resist-lowers-to-0-does-not-count-as-dealt-for-merida-formidable-archer.md
+  s_5584c741798120::t_e1378cbf64a891 24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "96fb525988ecefa8746ef9de5aa09e9e7f45c50b",
+  "prompts": {},
+  "sessions": {
+    "s_5584c741798120": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2de9d532-24d2-43c2-9de1-bfea18ba419b",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
