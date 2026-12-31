@@ -206,15 +206,18 @@ describe("validateCoconutDeck", () => {
       expect(validateCoconutDeck(deck, lookupOf(cards), stitchCoconut).valid).toBe(true);
     });
 
-    it("keeps a card's own lower limit under the singleton rule (The Glass Slipper)", () => {
+    // RAV_Kyle, August 2026: exactly 2 in Coconut too. Plan 397.
+    it("needs exactly 2 of The Glass Slipper", () => {
       const cards = {
         ...baseCards(),
         slipper: card("slipper", { fullName: "The Glass Slipper", cardCopyLimit: 2 }),
       };
-      const deck = swapIn(baseDeck(), [{ cardId: "slipper", quantity: 2 }]);
-      expect(
-        rule(validateCoconutDeck(deck, lookupOf(cards), stitchCoconut), "CARD_QUANTITY")?.passed,
-      ).toBe(false);
+      for (const quantity of [1, 2, 3]) {
+        const deck = swapIn(baseDeck(), [{ cardId: "slipper", quantity }]);
+        expect(
+          rule(validateCoconutDeck(deck, lookupOf(cards), stitchCoconut), "CARD_QUANTITY")?.passed,
+        ).toBe(quantity === 2);
+      }
     });
   });
 

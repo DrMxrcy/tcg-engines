@@ -327,6 +327,8 @@ export interface FormatValidationCardDetail {
   fullName: string;
   sets: LorcanaSetCode[];
   quantity?: number;
+  /** Set when the deck needs this many copies of the card or none. */
+  minimum?: number;
   maximum?: number | "unlimited";
 }
 
@@ -424,13 +426,28 @@ function normalizeFullName(fullName: string): string {
     .replace(/^vaiana - /, "moana - ");
 }
 
-/** The CARD_QUANTITY result: lines with an invalid quantity, then cards over their copy limit. */
+/**
+ * Whether a deck that plays the card needs exactly this many copies: "You may only have 2 copies
+ * of The Glass Slipper in your deck" means 2 or none (RAV_Kyle, August 2026: Core, Infinity,
+ * Limited and Coconut).
+ */
+function hasExactCopyCount(data: CardFormatData): data is CardFormatData & {
+  cardCopyLimit: number;
+} {
+  return typeof data.cardCopyLimit === "number" && data.cardCopyLimit < 4;
+}
+
+/**
+ * The CARD_QUANTITY result: lines with an invalid quantity, then cards over their copy limit,
+ * then cards below the exact number of copies they need.
+ */
 function buildQuantityRule(
   cards: DeckCard[],
   lookup: (id: string) => CardFormatData | undefined,
   groups: Iterable<{ data: CardFormatData; totalQty: number; publicIds: string[] }>,
   maxCopies: (data: CardFormatData) => number,
 ): FormatRuleResult {
+  const tooFewCopies: string[] = [];
   const invalidQuantities: string[] = [];
   const tooManyCopies: string[] = [];
   const details: FormatValidationCardDetail[] = [];
@@ -458,6 +475,17 @@ function buildQuantityRule(
         quantity: totalQty,
         maximum: renderedMax,
       });
+    } else if (hasExactCopyCount(data) && totalQty > 0 && totalQty < data.cardCopyLimit) {
+      const minimum = data.cardCopyLimit;
+      tooFewCopies.push(`${data.fullName}: ${totalQty} (exactly ${minimum})`);
+      details.push({
+        publicId: publicIds[0] ?? data.canonicalId,
+        fullName: data.fullName,
+        sets: data.sets,
+        quantity: totalQty,
+        minimum,
+        maximum: max,
+      });
     }
   }
   const problems = [
@@ -465,6 +493,7 @@ function buildQuantityRule(
       ? [`Quantities must be positive whole numbers: ${invalidQuantities.join("; ")}.`]
       : []),
     ...(tooManyCopies.length > 0 ? [`Too many copies: ${tooManyCopies.join("; ")}.`] : []),
+    ...(tooFewCopies.length > 0 ? [`Too few copies: ${tooFewCopies.join("; ")}.`] : []),
   ];
   return {
     kind: "CARD_QUANTITY",
@@ -819,14 +848,15 @@ export interface CoconutDeckFormatResult extends Omit<DeckFormatResult, "formatI
 
 /**
  * Copy limit for one card in a Coconut deck. A card's own text wins over the
- * singleton rule in both directions: a permission above 4 (Dalmatian Puppy,
- * Microbots) lifts it, a lower limit (The Glass Slipper, 2) still caps it.
+ * singleton rule: a permission above 4 (Dalmatian Puppy, Microbots) lifts it, and an exact
+ * number (The Glass Slipper, 2) replaces it.
  */
 function resolveCoconutMaxCopies(data: CardFormatData, coconutNamed: boolean): number {
   const base = coconutNamed ? COCONUT_FORMAT.coconutCardCopyLimit : COCONUT_FORMAT.defaultCopyLimit;
   if (data.cardCopyLimit == null) return base;
+  if (hasExactCopyCount(data)) return data.cardCopyLimit;
   const cardLimit = resolveMaxCopies(data.cardCopyLimit);
-  return cardLimit > 4 ? cardLimit : Math.min(base, cardLimit);
+  return cardLimit > 4 ? cardLimit : base;
 }
 
 /**

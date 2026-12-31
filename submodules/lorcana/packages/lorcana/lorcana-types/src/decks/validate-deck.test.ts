@@ -598,6 +598,31 @@ describe("validateDeckForFormat", () => {
       expect(qtyRule?.message).toContain("3 copies (maximum 2)");
     });
 
+    // RAV_Kyle, August 2026: a deck that plays The Glass Slipper needs exactly 2. Plan 397.
+    it("needs exactly 2 of The Glass Slipper, or none", () => {
+      const lookup = buildLookup({
+        slipper: card("slipper", { fullName: "The Glass Slipper", cardCopyLimit: 2 }),
+        enchanted: card("slipper", { fullName: "The Glass Slipper", cardCopyLimit: 2 }),
+        other: card("other"),
+      });
+      const quantityRule = (cards: DeckCard[]) =>
+        validateDeckForFormat(cards, lookup, coreFormat({ minDeckSize: 1 })).rules.find(
+          (rule) => rule.kind === "CARD_QUANTITY",
+        );
+      const one = quantityRule([{ cardId: "slipper", quantity: 1 }]);
+      expect(one?.passed).toBe(false);
+      expect(one?.message).toContain("Too few copies: The Glass Slipper: 1 (exactly 2)");
+      expect(one?.details).toMatchObject({ cards: [{ quantity: 1, minimum: 2, maximum: 2 }] });
+      expect(quantityRule([{ cardId: "slipper", quantity: 2 }])?.passed).toBe(true);
+      expect(
+        quantityRule([
+          { cardId: "slipper", quantity: 1 },
+          { cardId: "enchanted", quantity: 1 },
+        ])?.passed,
+      ).toBe(true);
+      expect(quantityRule([{ cardId: "other", quantity: 1 }])?.passed).toBe(true);
+    });
+
     it("aggregates reprints/variants under one canonicalId against the override limit", () => {
       // Both variants share canonicalId "ci_slipper" via the card() helper.
       const lookup = buildLookup({
