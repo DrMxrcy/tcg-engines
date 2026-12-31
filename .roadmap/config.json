@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "1.0.0",
-  "nextId": 407,
+  "nextId": 408,
   "items": [
     {
       "id": 1,
@@ -3546,6 +3546,14 @@
         401
       ],
       "order": 6
+    },
+    {
+      "id": 407,
+      "slug": "lorcana-a-look-at-the-top-cards-locks-the-game-when-the-deck-has-fewer-cards-than-must-go-to-your-hand",
+      "title": "Lorcana: a look at the top cards locks the game when the deck has fewer cards than must go to your hand",
+      "type": "bug",
+      "version": "0.8.11",
+      "file": "plans/407-lorcana-a-look-at-the-top-cards-locks-the-game-when-the-deck-has-fewer-cards-than-must-go-to-your-hand.md"
     }
   ],
   "settings": {
@@ -3553,7 +3561,7 @@
     "gitTagOnRelease": false,
     "requireAcceptance": true
   },
-  "last_seen_sha": "96fb525988ecefa8746ef9de5aa09e9e7f45c50b",
+  "last_seen_sha": "aa6707a61ef2cd6233494a351bb1e95c03561325",
   "versionDates": {
     "0.1.1": "2026-12-12",
     "0.1.0": "2026-12-12",

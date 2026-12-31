@@ -5,6 +5,7 @@ type: chore
 version: 0.8.10
 status: done
 created: 2026-12-25
+bugsFound: 407
 ---
 
 # Plan 384: Lorcana: random games with real cards check every step for stuck moves and hidden cards
