@@ -1,0 +1,29 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/rules/static-effect-registry-cache.ts
+  s_5584c741798120::t_36a802ab84a936 191-193
+  s_5584c741798120::t_59c7e8af2749c1 55-59
+  s_5584c741798120::t_1339f2d7b1232a 197
+  s_5584c741798120::t_6b7af873afdfed 216
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/crowded-board.test.ts
+  s_5584c741798120::t_8cab5a4081b90b 2
+  s_5584c741798120::t_3a21d276d9af42 155-178
+submodules/lorcana/packages/lorcana/lorcana-engine/src/core/runtime/committed-state.ts
+  s_5584c741798120::t_7fa4343fff82ae 69
+  s_5584c741798120::t_37368df46fb598 23-27
+  s_5584c741798120::t_204856d204c8ae 32
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7474a613bdd0de32fa8b12809bab023c360c8f50",
+  "prompts": {},
+  "sessions": {
+    "s_5584c741798120": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2de9d532-24d2-43c2-9de1-bfea18ba419b",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
