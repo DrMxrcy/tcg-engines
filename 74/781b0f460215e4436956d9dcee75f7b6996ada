@@ -1,0 +1,40 @@
+.roadmap/notes/2026-12-31-app-pin-handoff-0.8.10-to-0.8.11-383f05f83.md
+  s_5584c741798120::t_6283c9c038b8cf 1-47,49-57
+  s_5584c741798120::t_eda7885ac24294 48
+.roadmap/config.json
+  s_5584c741798120::t_7a706a109c53ed 4,3557-3588,3637-3638
+.roadmap/plans/394-lorcana-merida-wisp-conjurer-draws-from-the-horned-king-when-declined.md
+  s_5584c741798120::t_a0b03170f5fb15 36-39
+.roadmap/plans/396-lorcana-retro-evolution-device-forces-you-to-play-a-character-from-hand.md
+  s_5584c741798120::t_d1be0eec434de3 36-39
+.roadmap/plans/408-lorcana-a-merlin-squirrel-put-into-the-deck-is-still-named-as-the-source-of-his-trigger.md
+  s_5584c741798120::t_522773536bd2b1 1-30
+.roadmap/plans/409-lorcana-a-character-shifted-by-an-effect-ignores-the-choice-to-enter-exerted.md
+  s_5584c741798120::t_b11fe9f995a34e 1-30
+.roadmap/plans/410-lorcana-a-revealed-character-is-played-without-the-question-to-enter-exerted.md
+  s_5584c741798120::t_d9d1ba2beff10a 1-30
+.roadmap/plans/411-lorcana-the-challenge-preview-shows-damage-on-the-defender-that-beast-takes.md
+  s_5584c741798120::t_226ac666d689c1 1-30
+CHANGELOG.internal.md
+  s_5584c741798120::t_b9c68e5ceab7c5 26-33
+CHANGELOG.md
+  s_5584c741798120::t_c6f8bbb1c699de 11,15-27
+ROADMAP.md
+  s_5584c741798120::t_a7b65bfb6993d4 65-70
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "74781b0f460215e4436956d9dcee75f7b6996ada",
+  "prompts": {},
+  "sessions": {
+    "s_5584c741798120": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2de9d532-24d2-43c2-9de1-bfea18ba419b",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
