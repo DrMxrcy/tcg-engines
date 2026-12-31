@@ -1,0 +1,36 @@
+submodules/lorcana/packages/lorcana/lorcana-types/src/decks/validate-deck.ts
+  s_5584c741798120::t_32f285eae6180b 382-388
+  s_5584c741798120::t_b06533a9a9e548 398-400
+  s_5584c741798120::t_765b699d50d2f9 405
+  s_5584c741798120::t_39c9631734e98a 423-424
+submodules/lorcana/packages/lorcana/lorcana-engine/src/card-utils.ts
+  s_5584c741798120::t_88d53d2cf6e22e 440-446,448-449
+submodules/lorcana/packages/lorcana/lorcana-engine/src/targeting/runtime/target-resolver.ts
+  s_5584c741798120::t_7cdcea30c0c5a9 848
+  s_5584c741798120::t_a112751f706480 18-24,847
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/007/characters/p2-026-vaiana-adventurer-of-land-and-sea-promo.test.ts
+  s_5584c741798120::t_865e887a07fe3c 3
+  s_5584c741798120::t_e4ac98e4a7f7cf 2,6,17,25,35
+  s_5584c741798120::t_24ab0685e3696c 1,4-5,7-16,18-20,26-34,36-62
+  s_5584c741798120::t_95f6eb1ef3efbe 21-24
+submodules/lorcana/packages/lorcana/lorcana-engine/src/card-utils.test.ts
+  s_5584c741798120::t_b26c48ed6c895f 6-7
+  s_5584c741798120::t_8f255f3cd276a8 100
+  s_5584c741798120::t_27437a615d2d89 96-99,101-103
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2490d000d89d2fdee0bd484022e3d283125668e8",
+  "prompts": {},
+  "sessions": {
+    "s_5584c741798120": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2de9d532-24d2-43c2-9de1-bfea18ba419b",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
