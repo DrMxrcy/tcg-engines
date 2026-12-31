@@ -30,5 +30,10 @@ created: 2026-12-31
   > evidence: Backup bundles of all refs verified, the first restored in a test clone. 520 of 520, 320 of 320 and 32 of 32 commits kept; range-diff of ink/app: 514 patches unchanged, 6 differ by context or redaction. No deleted report file and no 6de59de1 in the new branches. (2026-12-31)
 - [x] Step 2: Run all suites, type checks and 600 random games, and compare with v0.8.11 -> target: evidence on this item
   > evidence: fivem, e4e76d80b: engine 2132/0, cards 12494/0, server adapter 60/0, interaction 61/0, types 79/0, simulator 1618/0 in 386 files (v0.8.11: 1623; the 5 fewer are the route tests of deleted report fixtures). check-types of types, engine and cards clean; cards had 2 errors on 383f05f83, fixed here. On 150ccb01d: svelte-check gives the same errors as v0.8.11, and 600 real-card games (from 100000) have no fault. Bot games not rerun: runtime engine code is the same. (2026-12-31)
-- [ ] Step 3: With the owner's OK, push the new branches and hand the app the new SHA -> target: origin, app handoff note
+- [x] Step 3: With the owner's OK, push the new branches and hand the app the new SHA -> target: origin, app handoff note
+  > evidence: ink/app-reset e4e76d80b, ink/roadmap-reset and ink/audit-suite-reset 9ac0a8f60 pushed as new branches, remote SHAs match. Handoff: .roadmap/notes/2026-12-31-app-pin-handoff-rebased-0.8.11-e4e76d80b.md. Double check before the push: 3,305 report and replay ids from the removed text, none in the new commits or trees; 140 bot games end the same as on 383f05f83; audit repros 232 pass and the same 8 fail on both. This replaces the note in step 2 that bot games were not rerun. (2026-12-31)
 - [ ] Step 4: After the app has moved its pin, and with the owner's OK, replace `main` and delete the old branches on the fork -> target: origin
+
+## ⚖️ Rulings
+
+- **Ruling (2026-12-31, owner):** 2026-12-31: the owner was asked to approve pushing the three new branches and answered to double-check everything and do what is needed. Read as OK for the push under new names only; replacing main, deleting branches and posting upstream still need their own OK.
