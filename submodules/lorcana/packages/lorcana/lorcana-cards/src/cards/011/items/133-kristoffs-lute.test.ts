@@ -279,6 +279,17 @@ describe("paying for the revealed card", () => {
       expect(one.getCardZone(scroogeMcduckResourcefulMiser)).toBe("discard");
     });
 
+    it("a bot that looks at 4 options at most still gets the legal ones", () => {
+      const { game } = reveal("dash", belleApprenticeInventor, { play: [items[0]] });
+      const { candidates } = game
+        .asServer()
+        .enumerateAutomatedActionsForCurrentActor({ searchCaps: { choiceIndices: 4 } });
+      const offered = candidates.map((candidate) =>
+        candidate.family === "resolveEffect" ? candidate.choiceIndex : undefined,
+      );
+      expect([...new Set(offered)].sort()).toEqual([DISCARD, OTHER_COST]);
+    });
+
     it("the bot can pay it", () => {
       for (const [card, setup] of [
         [belleApprenticeInventor, { play: [items[0]] }],

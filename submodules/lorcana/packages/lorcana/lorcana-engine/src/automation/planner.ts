@@ -2029,7 +2029,13 @@ function buildResolutionVariants(args: {
         ? [forcedChoiceIndex]
         : pendingKind === "choice-selection" || shape.choiceCount > 0
           ? (() => {
-              const optionCount = shape.choiceOptionCount ?? 0;
+              // An open prompt says which options are legal; only those are worth a search.
+              const prompt = baseResolutionInput?.selectionContext;
+              const legalIndexes =
+                prompt?.kind === "choice-selection"
+                  ? prompt.options.filter(({ legal }) => legal).map(({ index }) => index)
+                  : [];
+              const optionCount = legalIndexes.length || (shape.choiceOptionCount ?? 0);
               if (optionCount > searchCaps.choiceIndices) {
                 diagnostics.push({
                   kind: "overflow-skip",
@@ -2044,7 +2050,9 @@ function buildResolutionVariants(args: {
                 return null;
               }
 
-              return Array.from({ length: optionCount }, (_, index) => index);
+              return legalIndexes.length > 0
+                ? legalIndexes
+                : Array.from({ length: optionCount }, (_, index) => index);
             })()
           : [undefined];
   if (!choiceValues) {
