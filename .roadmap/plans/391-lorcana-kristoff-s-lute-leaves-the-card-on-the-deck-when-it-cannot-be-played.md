@@ -36,6 +36,7 @@ claim_rev: 6de59de1c203827edc1bc6faa1bc6184cd126a5f
 - [x] Step 1: Write a reproduction test
   > evidence: 133-kristoffs-lute.test.ts: 15 new tests fail on v0.8.10. (2026-12-31)
 - [x] Step 2: Apply the fix
+  > evidence: f8a733589 and 41113fcc4. An independent review (Sonnet) refuted the first version on Duo Shift, granted Shift and odd answers; those are fixed with regression tests. The second commit was self-reviewed. A card's own alternate cost was still missing here; step 4 adds it. (2026-12-31)
   > evidence: f8a733589 and 41113fcc4. An independent review (Sonnet) refuted the first version on Duo Shift, granted Shift and odd answers; those are fixed with regression tests. The second commit was self-reviewed. Known limit: a card's own alternate cost is not offered, filed as a separate bug. (2026-12-31)
 - [x] Step 3: Verify suite is green
   > evidence: Full suites on 41113fcc4: engine 2132 pass / 0 fail, cards 12462 / 0, server-adapter 60 / 0, interaction 61 / 0, types 79 / 0. Random real-card games (20 x 30, from 50000): 19 of 20 runs clean; the one stuck game (50039, Dig a Little Deeper) also gets stuck on v0.8.10 and is filed and fixed as plan 407. (2026-12-31)

@@ -34,13 +34,13 @@ _Full work log — every item, including internal/dev work. The curated public c
 - (pending) Lorcana: Kristoff's Lute leaves the card on the deck when it cannot be played
 - Lorcana: "Do You Want to Build a Snowman?" refuses NO! with no characters
 - Lorcana: Vaiana (P2-026) does not count as Moana
-- (pending) Lorcana: Merida - Wisp Conjurer draws from The Horned King when declined
-- (pending) Lorcana: a timed keyword outlasts the same keyword from a static ability
-- (pending) Lorcana: Retro Evolution Device forces you to play a character from hand
+- Lorcana: Merida - Wisp Conjurer draws from The Horned King when declined
+- Lorcana: a timed keyword outlasts the same keyword from a static ability
+- Lorcana: Retro Evolution Device forces you to play a character from hand
 - Lorcana: a deck with one copy of The Glass Slipper passes validation
-- (pending) Lorcana: Retro Evolution Device plays nothing when the banish is replaced
-- (pending) Lorcana: Baymax - Amped Up replaces every drop of a multi-drop gain
-- (pending) Lorcana: a look at the top cards locks the game when the deck has fewer cards than must go to your hand
+- Lorcana: Retro Evolution Device plays nothing when the banish is replaced
+- Lorcana: Baymax - Amped Up replaces every drop of a multi-drop gain
+- Lorcana: a look at the top cards locks the game when the deck has fewer cards than must go to your hand
 
 ## v0.8.10 — 2026-12-25
 
