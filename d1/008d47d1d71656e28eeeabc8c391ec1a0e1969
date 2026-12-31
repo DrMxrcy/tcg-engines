@@ -1,0 +1,29 @@
+.roadmap/config.json
+  s_5584c741798120::t_c8cac202fa2a8f 3564,3586-3587
+.roadmap/plans/391-lorcana-kristoff-s-lute-leaves-the-card-on-the-deck-when-it-cannot-be-played.md
+  s_5584c741798120::t_82a705436191c3 6,37-38
+.roadmap/plans/395-lorcana-a-timed-keyword-outlasts-the-same-keyword-from-a-static-ability.md
+  s_5584c741798120::t_2d8e2390bedbd7 33
+CHANGELOG.internal.md
+  s_5584c741798120::t_fc546c0ba70570 26,34
+CHANGELOG.md
+  s_5584c741798120::t_84570d8067946c 11
+ROADMAP.md
+  s_5584c741798120::t_c7a0440813a25e 63
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d1008d47d1d71656e28eeeabc8c391ec1a0e1969",
+  "prompts": {},
+  "sessions": {
+    "s_5584c741798120": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2de9d532-24d2-43c2-9de1-bfea18ba419b",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
