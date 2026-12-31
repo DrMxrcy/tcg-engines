@@ -6,6 +6,8 @@ Guidance for the engine coder working in this clone. This branch, `ink/roadmap`,
 
 A standalone roadmap home for **Lorcana engine work** on the fork `DrMxrcy/tcg-engines` (MIT; `origin`), a fork of the public export `TheCardGoat/tcg-engines` (upstream). The only consumer that matters is the app **illumineer.ink** at `/Users/jp/Desktop/Dev/project-ink`, which runs this engine from a pinned commit. Upstream force-rewrites its public export weekly (disjoint histories; replace, never merge). The fork's `main` equals upstream `6de59de1` (Public sync 2026-W41).
 
+**History reset (2026-12-31, plan 412).** Upstream replaced its public history with `6470c6fc2` to remove player report data. Our work was rebased onto it: `ink/app-reset`, `ink/roadmap-reset` and `ink/audit-suite-reset` replace `ink/app`, `ink/roadmap` and `ink/audit-suite`. Where this file names `6de59de1` as upstream main, use `6470c6fc2` or newer. Never cut a branch from, merge or push the old history (anything that contains `6de59de1`). Old SHAs in notes and plans: `.roadmap/notes/2026-12-31-history-reset-sha-map.md`. The old branches stay on the fork until the app has moved its pin.
+
 ## Scope
 
 - Lorcana rules fixes in `submodules/lorcana/packages/lorcana*` (`lorcana-engine`, `lorcana-cards`, `lorcana-types`).
