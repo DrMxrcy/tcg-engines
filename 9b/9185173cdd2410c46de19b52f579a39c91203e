@@ -1,0 +1,55 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/triggered-abilities/index.ts
+  s_5584c741798120::t_91941c072b5d80 1494-1496
+  s_5584c741798120::t_5b43f0a5dfbb1e 2318
+submodules/lorcana/packages/lorcana/lorcana-types/src/abilities/condition-types.ts
+  s_5584c741798120::t_5b60f13125dad5 463-467
+submodules/lorcana/packages/lorcana/lorcana-engine/src/rules/condition-evaluator.ts
+  s_5584c741798120::t_59c61634a290ab 1590-1592
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/013/characters/050-merida-wisp-conjurer.test.ts
+  s_5584c741798120::t_760e077a5a5176 2-11,410-476
+  s_5584c741798120::t_59f80e71640ad5 477-478
+submodules/lorcana/packages/lorcana/lorcana-engine/src/card-utils.ts
+  s_5584c741798120::t_d6a8c92d8e7870 283-287
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/013/characters/050-merida-wisp-conjurer.ts
+  s_5584c741798120::t_248f5f5536fcf9 72
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/012/characters/186-lord-dingwall-bullheaded.ts
+  s_5584c741798120::t_bd92f56f1b0215 68
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/scry-effect.ts
+  s_5584c741798120::t_95f3b71b63757c 9
+  s_5584c741798120::t_6d04c422a91346 660
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/composed-effect-resolver.ts
+  s_5584c741798120::t_153d7e206c2bfe 150
+  s_5584c741798120::t_5fa351d5f55385 3093-3096
+submodules/lorcana/packages/lorcana/lorcana-engine/src/types/domain-events.ts
+  s_5584c741798120::t_c8463d0fcf014e 44-49
+  s_5584c741798120::t_5d00d6b2847278 249-250
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/012/characters/078-lord-macguffin-clever-swordsman.ts
+  s_5584c741798120::t_c653d4a6423374 68
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/play-card-effect.ts
+  s_5584c741798120::t_b5e983837dfacf 1,1465-1468,1475,1488
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/selection-context.ts
+  s_5584c741798120::t_c815778f8a8eb4 60
+  s_5584c741798120::t_a32d87dddafcaf 1574
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/moves/core/play-card.ts
+  s_5584c741798120::t_a4ded1b0623b56 132,2777-2779,2796,3065,3080
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/013/characters/231-merida-wisp-conjurer-enchanted.ts
+  s_5584c741798120::t_16875f9859b756 73
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/012/characters/181-lord-macintosh-wiry-and-high-strung.ts
+  s_5584c741798120::t_11fead6dee9712 68
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9b9185173cdd2410c46de19b52f579a39c91203e",
+  "prompts": {},
+  "sessions": {
+    "s_5584c741798120": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2de9d532-24d2-43c2-9de1-bfea18ba419b",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
