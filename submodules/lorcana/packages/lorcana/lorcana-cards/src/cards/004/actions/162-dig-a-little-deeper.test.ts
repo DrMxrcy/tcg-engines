@@ -57,4 +57,24 @@ describe("Dig a Little Deeper", () => {
       fireTheCannons.id,
     ]);
   });
+
+  // CR 1.2.3: the player does as much as possible with a short deck. Plan 407.
+  it("puts the only card of the deck into your hand", () => {
+    const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+      hand: [digALittleDeeper],
+      inkwell: digALittleDeeper.cost,
+      deck: [aladdinPrinceAli],
+    });
+    const one = testEngine.asPlayerOne();
+    expect(one.playCard(digALittleDeeper)).toBeSuccessfulCommand();
+    const refused = one.resolveNextPending({
+      destinations: [{ zone: "deck-bottom", cards: [aladdinPrinceAli] }],
+    });
+    expect(refused).not.toBeSuccessfulCommand();
+    expect(
+      one.resolveNextPending({ destinations: [{ zone: "hand", cards: [aladdinPrinceAli] }] }),
+    ).toBeSuccessfulCommand();
+    expect(one.getCardZone(aladdinPrinceAli)).toBe("hand");
+    expect(one.getPendingEffects()).toHaveLength(0);
+  });
 });

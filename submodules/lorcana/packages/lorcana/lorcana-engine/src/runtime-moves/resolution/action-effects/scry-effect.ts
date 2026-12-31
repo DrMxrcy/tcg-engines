@@ -357,7 +357,8 @@ export function getScryDestinationMin(
       ? destination.min
       : 0;
   const hasFilter = normalizeScryFilters(destination.filters ?? destination.filter).length > 0;
-  return min > 0 && hasFilter ? Math.min(min, countMatching()) : min;
+  // CR 1.2.3: with fewer cards to look at than asked for, the player does as much as possible.
+  return min > 0 && hasFilter ? Math.min(min, countMatching()) : Math.min(min, lookedAtCount);
 }
 
 function getScryDestinationMax(destination: ScryDestination): number {

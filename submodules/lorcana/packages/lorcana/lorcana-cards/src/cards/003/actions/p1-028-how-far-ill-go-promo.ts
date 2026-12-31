@@ -47,6 +47,7 @@ export const howFarIllGoP1Promo: ActionCard = {
           {
             zone: "inkwell",
             min: 1,
+            requiresLookedAtLeast: 2,
             max: 1,
             exerted: true,
             facedown: true,

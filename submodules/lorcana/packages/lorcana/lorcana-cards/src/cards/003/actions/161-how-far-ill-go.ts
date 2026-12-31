@@ -46,6 +46,7 @@ export const howFarIllGo: ActionCard = {
           {
             zone: "inkwell",
             min: 1,
+            requiresLookedAtLeast: 2,
             max: 1,
             exerted: true,
             facedown: true,

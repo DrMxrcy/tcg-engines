@@ -1,6 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { LorcanaMultiplayerTestEngine } from "@tcg/lorcana-engine/testing";
 import { aladdinPrinceAli, arielOnHumanLegs } from "../../001";
+import { whatElseCanIDo } from "../../012/actions/163-what-else-can-i-do";
 import { howFarIllGo } from "./161-how-far-ill-go";
 
 describe("How Far I'll Go", () => {
@@ -30,4 +31,25 @@ describe("How Far I'll Go", () => {
     expect(testEngine.asPlayerOne().getCardZone(aladdinPrinceAli)).toBe("inkwell");
     expect(testEngine.isExerted(aladdinPrinceAli)).toBe(true);
   });
+
+  // CR 1.2.3: with one card there is no "other" one, so it goes to the hand. Plan 407.
+  for (const action of [howFarIllGo, whatElseCanIDo]) {
+    it(`${action.name}: puts the only card of the deck into your hand`, () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture({
+        hand: [action],
+        inkwell: action.cost,
+        deck: [aladdinPrinceAli],
+      });
+      const one = testEngine.asPlayerOne();
+      expect(one.playCard(action)).toBeSuccessfulCommand();
+      expect(
+        one.resolveNextPending({ destinations: [{ zone: "inkwell", cards: [aladdinPrinceAli] }] }),
+      ).not.toBeSuccessfulCommand();
+      expect(
+        one.resolveNextPending({ destinations: [{ zone: "hand", cards: [aladdinPrinceAli] }] }),
+      ).toBeSuccessfulCommand();
+      expect(one.getCardZone(aladdinPrinceAli)).toBe("hand");
+      expect(one.getPendingEffects()).toHaveLength(0);
+    });
+  }
 });
