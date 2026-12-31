@@ -1,0 +1,25 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/operations/damage.ts
+  s_bd557745e06818::t_92fe91b75f0c2f 95-96
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/002/characters/172-beast-selfless-protector.test.ts
+  s_bd557745e06818::t_fafae37589c275 215-251
+  s_bd557745e06818::t_7e08302a7cc2b8 2-7
+  s_bd557745e06818::t_1218a95fc128a0 252-253
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/moves/core/challenge.ts
+  s_bd557745e06818::t_4a2b5a9fc4537e 432-434
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3c37dcf7677ae39a1387c4d50849425acf06f894",
+  "prompts": {},
+  "sessions": {
+    "s_bd557745e06818": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d6516dd9-9525-4f5f-b76f-f4ab94e0402e",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
