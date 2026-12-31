@@ -1,0 +1,38 @@
+.roadmap/plans/390-lorcana-moved-damage-may-leave-john-smith-out-as-the-source.md
+  s_5584c741798120::t_5be0c5797461fb 15-16,19-20,27
+  s_5584c741798120::t_152f75341ed1e5 24
+  s_5584c741798120::t_d05232425bb44d 26
+  s_b1f1561a82507a::t_40fdb27d9cdedd 6,30-35
+.roadmap/notes/rulings.md
+  s_5584c741798120::t_5dbfd622a6f119 78
+.roadmap/config.json
+  s_5584c741798120::t_26826fc8c7b5f6 3556
+CHANGELOG.internal.md
+  s_5584c741798120::t_831826fc732b26 33
+ROADMAP.md
+  s_5584c741798120::t_0b3ade3e746f3f 63,68
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "aa6707a61ef2cd6233494a351bb1e95c03561325",
+  "prompts": {},
+  "sessions": {
+    "s_5584c741798120": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2de9d532-24d2-43c2-9de1-bfea18ba419b",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    },
+    "s_b1f1561a82507a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-ae097df63607df280",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
