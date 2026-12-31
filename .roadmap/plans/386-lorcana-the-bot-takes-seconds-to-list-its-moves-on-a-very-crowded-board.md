@@ -13,7 +13,7 @@ created: 2026-12-25
 ## 🔍 Symptom & Reproduction
 - **Observed:** Release review of v0.8.10, loaded test box: Painting the Roses Red took 6 to 9 s with 30 characters a side, and a board with Sherwood Forest - Outlaw Hideaway and 14 a side 5 to 10 s. About the same on d908535f0. Transport Pod or Tuk Tuk with everybody at the only location takes 0.3 s with 20 characters and 2.5 s with 45 (new in v0.8.10, before that there was no answer).
 - **Expected:** Listing the bot's moves takes well under a second on the same boards, and the moves are the same as before.
-- **Repro steps:** `bun test src/automation/crowded-board.test.ts` in `lorcana-engine`: it builds the crowded boards of the release review and limits how often each card is read while the moves are listed.
+- **Repro steps:** `bun test src/automation/crowded-board.test.ts` in `lorcana-engine`: it builds the crowded boards of the release review and limits how often the static effects are built while the moves are listed.
 
 ## 🩺 Root Cause
 - **Culprit:** the static effect registry and the projected cards were built again for every candidate move while the bot listed its moves.

@@ -21,7 +21,7 @@ created: 2026-12-25
 
 ## ✅ Acceptance
 - **Passes when:** the repro steps above no longer reproduce the symptom
-  > accepted: 2026-12-31 damage-dealt.test.ts: Merida, Mulan, Wasabi and Lady Tremaine cases pass
+  > accepted: 2026-12-31 damage-dealt.test.ts (Merida, Mulan, Wasabi) and 126-lady-tremaine-scornful-snob.test.ts pass
 - **Passes when:** the regression test fails on the old code and passes on the fix
   > accepted: 2026-12-31 the same cases fail on v0.8.10 code; the test in 191-merida-formidable-archer.test.ts that pinned the wrong result is gone
 - **Fails if:** a "takes damage" ability triggers for 0 damage, or prevented or redirected damage triggers "deals damage".
