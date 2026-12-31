@@ -1,0 +1,29 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/planner.ts
+  s_5584c741798120::t_63e79ebb1cd0e3 1621,1642,1646-1647,1652,1657
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/011/characters/193-john-smith-undaunted-protector.test.ts
+  s_5584c741798120::t_f19a824e743fc4 21-23,531-540,542-544,548-566,572-605
+  s_5584c741798120::t_f27475a676cda3 541,571
+  s_5584c741798120::t_4bfe91086e3bef 545-547,567-570
+  s_5584c741798120::t_30b9f5f15bfcc0 606
+submodules/lorcana/packages/lorcana/lorcana-engine/src/targeting/runtime/target-analysis.ts
+  s_5584c741798120::t_341072b32129ff 2326-2327
+  s_5584c741798120::t_e5195112bc064e 2322-2323
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/012/characters/048-violet-parr-learning-new-powers.test.ts
+  s_5584c741798120::t_c00a96f0cc2a7f 87
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "37b0265fb8b93bb25374b61887c50d1572b7f408",
+  "prompts": {},
+  "sessions": {
+    "s_5584c741798120": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2de9d532-24d2-43c2-9de1-bfea18ba419b",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
