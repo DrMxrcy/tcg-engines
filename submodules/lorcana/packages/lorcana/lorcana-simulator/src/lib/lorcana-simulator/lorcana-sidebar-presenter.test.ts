@@ -2307,6 +2307,93 @@ describe("LorcanaSidebarPresenter", () => {
     expect(presenter.selectedActionSessionCardIds).toEqual([targetCard.cardId]);
   });
 
+  it("asks whether a revealed card played with Shift enters exerted (plan 410)", () => {
+    const executedMoves: Array<Record<string, unknown>> = [];
+    const sourceCard = createCardSnapshot("playerOne", "play", {
+      id: "lute",
+      name: "Kristoff's Lute",
+      type: "item",
+    });
+    const shiftBase = createCardSnapshot("playerOne", "play", {
+      id: "base",
+      name: "Pluto - Friendly Pooch",
+      type: "character",
+    });
+    const revealedCard = createCardSnapshot("playerOne", "deck", {
+      id: "revealed",
+      name: "Pluto - Determined Defender",
+      type: "character",
+    });
+    const board = createBoardWithPendingEffect({
+      id: "pending-1",
+      sourceId: sourceCard.cardId as CardInstanceId,
+      sourceCardId: sourceCard.cardId as CardInstanceId,
+      controllerId: "player_one",
+      chooserId: "player_one",
+      kind: "target-selection",
+      effect: { type: "play-card", from: "revealed", playMethod: "shift" },
+    });
+    board.pendingEffects = [
+      {
+        ...board.pendingEffects[0]!,
+        selectionContext: {
+          origin: "pending-effect",
+          requestId: "pending-1",
+          kind: "target-selection",
+          sourceCardId: sourceCard.cardId as CardInstanceId,
+          chooserId: playerOneId,
+          currentSelection: {},
+          submitField: "targets",
+          targetDsl: [],
+          cardCandidateIds: [shiftBase.cardId as CardInstanceId],
+          playerCandidateIds: [],
+          allowedZones: ["play"],
+          minSelections: 1,
+          maxSelections: 1,
+          ordered: false,
+          autoRejected: false,
+          playCardEntryModeCandidateIds: [revealedCard.cardId as CardInstanceId],
+        },
+      },
+    ];
+    const presenter = new LorcanaSidebarPresenter(
+      createGameContextStub({
+        boardSnapshot: () => board,
+        cardSnapshotsById: () => ({
+          [sourceCard.cardId]: sourceCard,
+          [shiftBase.cardId]: shiftBase,
+          [revealedCard.cardId]: revealedCard,
+        }),
+        pendingResolutionMoves: () => [
+          {
+            id: "resolveEffect:pending-1",
+            moveId: "resolveEffect",
+            params: { effectId: "pending-1" },
+          },
+        ],
+        executeMove: (_moveId, params) => {
+          executedMoves.push(params as Record<string, unknown>);
+          return true;
+        },
+      }),
+    );
+    presenter.handleResolvePendingEffect({
+      id: "resolveEffect:pending-1",
+      moveId: "resolveEffect",
+      params: { effectId: "pending-1" },
+    });
+
+    expect(presenter.selectResolutionEnterPlayExerted(true)).toBe(false);
+    expect(presenter.handleAvailableMovesSelectionCard(shiftBase.cardId)).toBe(true);
+    // Not sent before the player answers; the answer sends it.
+    expect(presenter.confirmActionSelection()).toBe(false);
+    expect(executedMoves).toEqual([]);
+    expect(presenter.selectResolutionEnterPlayExerted(true)).toBe(true);
+    expect(executedMoves).toEqual([
+      { effectId: "pending-1", params: { targets: [shiftBase.cardId], enterPlayExerted: true } },
+    ]);
+  });
+
   it("tracks scry assignment and submits ordered destinations", () => {
     const executedMoves: Array<Record<string, unknown>> = [];
     const sourceCard = createCardSnapshot("playerOne", "play", {
