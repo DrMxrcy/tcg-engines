@@ -1,4 +1,5 @@
 // Plan 386: checking thousands of candidates of one state derives each card once, not once per check.
+import { getOrBuildCommittedStateRegistry } from "../rules/static-effect-registry-cache";
 import { afterEach, describe, expect, it, spyOn } from "bun:test";
 import * as committedState from "../core/runtime/committed-state";
 import * as staticRegistry from "../rules/static-effect-registry";
@@ -150,5 +151,29 @@ describe("a state marked for one task", () => {
       expect([read("one"), read("one"), read("two"), read("two")]).toEqual([3, 3, 4, 4]);
     });
     withStableState(state, () => expect(read("one")).toBe(5));
+  });
+
+  it("builds the static effects again when a loaded state shares its G with a committed one", () => {
+    const { G } = markCommittedState(createState());
+    const state = {
+      G,
+      ctx: {
+        zones: { private: { zoneCards: {}, cardIndex: {}, cardMeta: {} } },
+        status: { turn: 1 },
+        priority: {},
+      },
+    } as unknown as Parameters<typeof getOrBuildCommittedStateRegistry>[0]["state"];
+    const read = () =>
+      getOrBuildCommittedStateRegistry({
+        state,
+        definitionsKey: G,
+        getDefinitionByInstanceId: () => undefined,
+      });
+    const first = withStableState(state, () => {
+      expect(read()).toBe(read());
+      return read();
+    });
+    // Between the two calls the owner may have moved a card, on the same objects.
+    expect(withStableState(state, read)).not.toBe(first);
   });
 });

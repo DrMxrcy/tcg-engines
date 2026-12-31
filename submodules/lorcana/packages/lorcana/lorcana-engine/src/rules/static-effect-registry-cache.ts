@@ -52,8 +52,11 @@ type RegistryCacheArgs = {
 };
 
 type CommittedRegistryEntry = {
-  /** The mark `G` had: a state marked for one task only may change before its next mark. */
-  stamp: object | undefined;
+  /**
+   * The marks of `G`, the private zones, status and priority: a state marked for one task only
+   * may change before its next mark.
+   */
+  stamps: readonly (object | undefined)[];
   zonesPrivate: unknown;
   status: unknown;
   priority: unknown;
@@ -185,11 +188,13 @@ function getOrBuildCommittedPartsRegistry(
   const { state, definitionsKey, getDefinitionByInstanceId } = args;
   const zonesPrivate = state.ctx.zones?.private;
   const { status, priority, playerIds } = state.ctx;
-  const stamp = getCommittedPartStamp(G);
+  // A loaded state can share its `G` with a committed one and still own its other parts, so
+  // each part brings its own stamp.
+  const stamps = [G, zonesPrivate, status, priority].map(getCommittedPartStamp);
   let entries = committedRegistries.get(G);
   const hit = entries?.find(
     (entry) =>
-      entry.stamp === stamp &&
+      entry.stamps.every((stamp, index) => stamp === stamps[index]) &&
       entry.zonesPrivate === zonesPrivate &&
       entry.status === status &&
       entry.priority === priority &&
@@ -208,7 +213,7 @@ function getOrBuildCommittedPartsRegistry(
     committedRegistries.set(G, entries);
   }
   if (entries.length >= MAX_ENTRIES_PER_G) entries.shift();
-  entries.push({ stamp, zonesPrivate, status, priority, playerIds, definitionsKey, registry });
+  entries.push({ stamps, zonesPrivate, status, priority, playerIds, definitionsKey, registry });
   return registry;
 }
 

@@ -20,13 +20,16 @@ const committedStates = new WeakMap<object, object>();
 const committedParts = new WeakMap<object, object>();
 
 function getStateParts(state: object): object[] {
-  const { G, ctx } = state as { G?: unknown; ctx?: { zones?: { private?: unknown } } };
-  return [G, ctx?.zones?.private].filter(
+  const { G, ctx } = state as {
+    G?: unknown;
+    ctx?: { zones?: { private?: unknown }; status?: unknown; priority?: unknown };
+  };
+  return [G, ctx?.zones?.private, ctx?.status, ctx?.priority].filter(
     (part): part is object => typeof part === "object" && part !== null,
   );
 }
 
-/** Marks `state`, its `G` and its private zones as committed by the runtime and returns it. */
+/** Marks `state`, its `G`, private zones, status and priority as committed by the runtime and returns it. */
 export function markCommittedState<TState extends object>(state: TState): TState {
   const stamp = {};
   if (!committedStates.has(state)) committedStates.set(state, stamp);
@@ -63,7 +66,7 @@ export function getCommittedStateStamp(state: unknown): object | undefined {
   return typeof state === "object" && state !== null ? committedStates.get(state) : undefined;
 }
 
-/** The mark of the `G` or the private zones of a committed state. */
+/** The mark of the `G`, private zones, status or priority of a committed state. */
 export function getCommittedPartStamp(part: unknown): object | undefined {
   return typeof part === "object" && part !== null ? committedParts.get(part) : undefined;
 }
