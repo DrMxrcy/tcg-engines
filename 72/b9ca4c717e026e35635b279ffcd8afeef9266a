@@ -1,0 +1,52 @@
+.roadmap/plans/398-lorcana-retro-evolution-device-plays-nothing-when-the-banish-is-replaced.md
+  s_5584c741798120::t_06408e3c363746 15-16,19-20,24,26
+  s_5584c741798120::t_e89324f741e90d 6,27,30-35
+.roadmap/notes/rulings.md
+  s_5584c741798120::t_b6dcadae2ea868 75
+  s_5584c741798120::t_f90b343f78b40c 73
+  s_5584c741798120::t_728eddefb9b77c 74
+  s_5584c741798120::t_1d56c6a1686f2b 15,17
+  s_5584c741798120::t_8d045af2e55339 76
+  s_5584c741798120::t_9fede73c71cff2 98
+  s_5584c741798120::t_3fd9965466f64b 77
+  s_5584c741798120::t_cc3c810401e7b6 96
+.roadmap/plans/395-lorcana-a-timed-keyword-outlasts-the-same-keyword-from-a-static-ability.md
+  s_5584c741798120::t_d8068b738c899e 15-16,19-20,24,26
+  s_5584c741798120::t_070e278ad439d1 6,27,30-35
+.roadmap/plans/394-lorcana-merida-wisp-conjurer-draws-from-the-horned-king-when-declined.md
+  s_5584c741798120::t_57b1af9075d22f 15-16,19-20,24,26
+  s_5584c741798120::t_edf8dd41c92890 6,27,30-35
+.roadmap/plans/407-lorcana-a-look-at-the-top-cards-locks-the-game-when-the-deck-has-fewer-cards-than-must-go-to-your-hand.md
+  s_5584c741798120::t_0a293ccc225069 16-17,20-21,25,27
+  s_5584c741798120::t_76474da8e95b10 6,28,31-36
+.roadmap/plans/399-lorcana-baymax-amped-up-replaces-every-drop-of-a-multi-drop-gain.md
+  s_5584c741798120::t_23d352eb9e3566 15-16,19-20,24,26
+  s_5584c741798120::t_d6864b06e4bac5 6,27,30-35
+.roadmap/plans/396-lorcana-retro-evolution-device-forces-you-to-play-a-character-from-hand.md
+  s_5584c741798120::t_22544e527a8171 15-16,19-20,24,26
+  s_5584c741798120::t_3e1bfeb453c985 6,27,30-35
+.roadmap/config.json
+  s_5584c741798120::t_867e573aa29f25 3564
+.roadmap/plans/391-lorcana-kristoff-s-lute-leaves-the-card-on-the-deck-when-it-cannot-be-played.md
+  s_5584c741798120::t_96a749ee5a00a8 39
+CHANGELOG.internal.md
+  s_5584c741798120::t_7b2cd59a7869bb 37-39,41-43
+ROADMAP.md
+  s_5584c741798120::t_44b8c9bb059cdb 63,72-74,76-78
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "72b9ca4c717e026e35635b279ffcd8afeef9266a",
+  "prompts": {},
+  "sessions": {
+    "s_5584c741798120": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2de9d532-24d2-43c2-9de1-bfea18ba419b",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
