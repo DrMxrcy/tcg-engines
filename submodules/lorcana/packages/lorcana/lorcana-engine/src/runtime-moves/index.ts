@@ -17,6 +17,7 @@ import {
 import { alterHand, chooseWhoGoesFirst } from "./moves/setup";
 import { concede, forfeitGame, passTurn } from "./moves/turn";
 import { resolveBag, resolveEffect } from "./resolution";
+import { endOutlastedKeywords } from "./state/outlasted-keywords";
 import {
   manualDryCard,
   manualExertCard,
@@ -52,7 +53,27 @@ const createUnimplementedRuntimeMove = <TInput extends keyof LorcanaRuntimeMoveI
 
 const sing = createUnimplementedRuntimeMove("sing");
 const singTogether = createUnimplementedRuntimeMove("singTogether");
-export const lorcanaRuntimeMoves = {
+
+/** Ends timed keywords that a static ability outlasts once a move is done (CR 8.1.2). */
+function endingOutlastedKeywords<TMoves extends LorcanaRuntimeMoveRegistry>(moves: TMoves): TMoves {
+  const wrapped = Object.entries(moves).map(([name, move]) => {
+    const execute = move.execute as (ctx: Parameters<typeof endOutlastedKeywords>[0]) => unknown;
+    return [
+      name,
+      {
+        ...move,
+        execute: (ctx: Parameters<typeof endOutlastedKeywords>[0]) => {
+          const result = execute(ctx);
+          endOutlastedKeywords(ctx);
+          return result;
+        },
+      },
+    ];
+  });
+  return Object.fromEntries(wrapped) as TMoves;
+}
+
+export const lorcanaRuntimeMoves = endingOutlastedKeywords({
   // Setup
   chooseWhoGoesFirst,
   alterHand,
@@ -97,7 +118,7 @@ export const lorcanaRuntimeMoves = {
   manualSetInkDrops,
   manualShuffleDeck,
   manualPassTurn,
-} satisfies LorcanaRuntimeMoveRegistry;
+});
 
 // Re-export individual moves
 export { activateAbility } from "./moves/abilities";

@@ -220,6 +220,62 @@ function setKeywordGrants(
   }
 }
 
+/** Whether a grant is a plain keyword (no number) that is active now and has an end. */
+function isTimedPlainGrant(grant: TemporaryKeywordGrant, currentTurn: number): boolean {
+  return (
+    grant.value === undefined &&
+    grant.payload?.activeWhileSourceInPlay !== true &&
+    isKeywordGrantInWindow(grant, currentTurn)
+  );
+}
+
+export function hasTimedKeywordGrant(
+  meta: LorcanaCardMeta,
+  currentTurn: number,
+  keyword: string,
+): boolean {
+  return getKeywordGrants(meta, keyword).some((grant) => isTimedPlainGrant(grant, currentTurn));
+}
+
+/** Ends the active timed grants of these keywords (CR 8.1.2). Later and numbered grants stay. */
+export function removeTimedKeywordGrants(
+  meta: LorcanaCardMeta,
+  currentTurn: number,
+  keywords: readonly string[],
+): LorcanaCardMeta {
+  const maps = {
+    keywords: normalizeEffectMap(meta.temporaryKeywords),
+    starts: normalizeEffectMap(meta.temporaryKeywordStarts),
+    values: normalizeValueMap(meta.temporaryKeywordValues),
+    payloads: normalizeKeywordPayloadMap(meta.temporaryKeywordPayloads),
+    grants: normalizeKeywordGrantMap(meta.temporaryKeywordGrants),
+  };
+  for (const keyword of keywords) {
+    setKeywordGrants(
+      maps,
+      keyword,
+      getKeywordGrants(meta, keyword).filter((grant) => !isTimedPlainGrant(grant, currentTurn)),
+    );
+  }
+  return withKeywordMaps(meta, maps);
+}
+
+/** Stores the keyword maps on the card, leaving out the empty ones. */
+function withKeywordMaps(
+  meta: LorcanaCardMeta,
+  maps: Parameters<typeof setKeywordGrants>[0],
+): LorcanaCardMeta {
+  const filled = <T extends object>(map: T) => (Object.keys(map).length > 0 ? map : undefined);
+  return {
+    ...meta,
+    temporaryKeywords: filled(maps.keywords),
+    temporaryKeywordStarts: filled(maps.starts),
+    temporaryKeywordValues: filled(maps.values),
+    temporaryKeywordPayloads: filled(maps.payloads),
+    temporaryKeywordGrants: filled(maps.grants),
+  };
+}
+
 function normalizeRestrictionPayloadMap(raw: unknown): Record<string, TemporaryRestrictionPayload> {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
     return {};
@@ -517,14 +573,7 @@ export function addTemporaryKeyword(
   };
   setKeywordGrants(maps, normalizedKeyword, [...getKeywordGrants(meta, normalizedKeyword), grant]);
 
-  return {
-    ...meta,
-    temporaryKeywords: maps.keywords,
-    temporaryKeywordStarts: Object.keys(maps.starts).length > 0 ? maps.starts : undefined,
-    temporaryKeywordValues: Object.keys(maps.values).length > 0 ? maps.values : undefined,
-    temporaryKeywordPayloads: Object.keys(maps.payloads).length > 0 ? maps.payloads : undefined,
-    temporaryKeywordGrants: Object.keys(maps.grants).length > 0 ? maps.grants : undefined,
-  };
+  return withKeywordMaps(meta, maps);
 }
 
 export function addTemporaryLostKeyword(
