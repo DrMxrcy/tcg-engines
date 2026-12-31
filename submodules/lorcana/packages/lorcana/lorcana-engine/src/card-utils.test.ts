@@ -3,6 +3,8 @@ import type { CardText, LorcanaCardDefinition } from "@tcg/lorcana-types";
 
 import {
   cardHasName,
+  cardMatchesNameFilter,
+  countCardsWithDifferentNames,
   getCardNameVariants,
   getPrintedKeywordTitles,
   getPrintedKeywordValues,
@@ -90,6 +92,14 @@ describe("cardHasName / ampersand names (CR 5.2.6.1)", () => {
       cardType: "character",
     };
   }
+
+  it("reads Vaiana and Moana as one name (plan 393)", () => {
+    const [vaiana, moana, maui] = ["Vaiana", "Moana", "Maui"].map(characterNamed);
+    expect(cardMatchesNameFilter(vaiana!, { contains: "Moana" })).toBe(true);
+    expect(cardMatchesNameFilter(maui!, { contains: "Moana" })).toBe(false);
+    expect(countCardsWithDifferentNames([vaiana!, moana!, maui!].map(getCardNameVariants))).toBe(2);
+    expect(getCardNameVariants(vaiana!)).toEqual(["Vaiana"]);
+  });
 
   it("matches the full printed name and each ampersand half", () => {
     const team = characterNamed("Darkwing Duck & Launchpad");

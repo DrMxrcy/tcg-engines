@@ -379,6 +379,13 @@ export interface DeckFormatResult {
 // Internal helpers
 // ---------------------------------------------------------------------------
 
+/**
+ * Vaiana - Adventurer of Land and Sea (P2 #26, European name) is Moana - Adventurer of Land and
+ * Sea: one deck-building id in the Ravensburger card data, so their copies count together.
+ */
+const VAIANA_CANONICAL_ID = "ci_HtH";
+const MOANA_CANONICAL_ID = "ci_MeA";
+
 /** Group deck cards by canonicalId, summing quantities for reprints. */
 function groupByCanonical(
   cards: DeckCard[],
@@ -388,12 +395,14 @@ function groupByCanonical(
   for (const card of cards) {
     const data = lookup(card.cardId);
     if (!data) continue;
-    const existing = groups.get(data.canonicalId);
+    const canonicalId =
+      data.canonicalId === VAIANA_CANONICAL_ID ? MOANA_CANONICAL_ID : data.canonicalId;
+    const existing = groups.get(canonicalId);
     if (existing) {
       existing.totalQty += card.quantity;
       existing.publicIds.push(card.cardId);
     } else {
-      groups.set(data.canonicalId, { data, totalQty: card.quantity, publicIds: [card.cardId] });
+      groups.set(canonicalId, { data, totalQty: card.quantity, publicIds: [card.cardId] });
     }
   }
   return groups;
@@ -411,7 +420,8 @@ function normalizeFullName(fullName: string): string {
     .replace(/\p{M}/gu, "")
     .replace(/[\u2018\u2019]/g, "'")
     .trim()
-    .toLowerCase();
+    .toLowerCase()
+    .replace(/^vaiana - /, "moana - ");
 }
 
 /** The CARD_QUANTITY result: lines with an invalid quantity, then cards over their copy limit. */

@@ -437,8 +437,16 @@ export function hasSameName(
   return haveCommonName([card1, card2]);
 }
 
+/**
+ * One character with two names: Vaiana is Moana's name in much of Europe, printed on P2 #26
+ * (moderator ruling of 2025-05-22, and one deck-building id in the Ravensburger card data).
+ */
+const SAME_CHARACTER: Readonly<Record<string, string>> = { vaiana: "moana" };
+
+/** A name as it is compared: without case, accents and outer spaces, one name per character. */
 export function normalizeCardName(name: string): string {
-  return name.normalize("NFD").replace(/\p{M}/gu, "").trim().toLowerCase();
+  const plain = name.normalize("NFD").replace(/\p{M}/gu, "").trim().toLowerCase();
+  return Object.hasOwn(SAME_CHARACTER, plain) ? SAME_CHARACTER[plain]! : plain;
 }
 
 function getExplicitNameAliases(card: LorcanaCardDefinition): string[] {

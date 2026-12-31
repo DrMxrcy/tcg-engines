@@ -15,7 +15,13 @@ import type {
 import { normalizeLorcanaTarget } from "@tcg/lorcana-types/targeting";
 import type { CardPlayedPayload, LorcanaG } from "../../types";
 import type { DynamicAmountEventSnapshot } from "../../types/domain-events";
-import { cardHasName, hasKeyword, hasSameName, isSong } from "../../card-utils";
+import {
+  cardHasName,
+  cardMatchesNameFilter,
+  hasKeyword,
+  hasSameName,
+  isSong,
+} from "../../card-utils";
 import { compareOperator } from "../../rules/operator-utils";
 import {
   createProjectionState,
@@ -838,20 +844,8 @@ export function passesFilter(
     }
 
     case "name": {
-      if (typeof filter.name === "string") {
-        return cardDefinition ? cardHasName(cardDefinition, filter.name) : false;
-      }
-      if (typeof filter.equals === "string") {
-        return cardDefinition ? cardHasName(cardDefinition, filter.equals) : false;
-      }
-      if (typeof filter.contains === "string") {
-        const cardName = typeof cardDefinition?.name === "string" ? cardDefinition.name : "";
-        const normalizedCardName = cardName.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
-        const normalizedContains = filter.contains
-          .normalize("NFD")
-          .replace(/\p{M}/gu, "")
-          .toLowerCase();
-        return normalizedCardName.includes(normalizedContains);
+      if ([filter.name, filter.equals, filter.contains].some((name) => typeof name === "string")) {
+        return cardDefinition ? cardMatchesNameFilter(cardDefinition, filter) : false;
       }
       return true;
     }
