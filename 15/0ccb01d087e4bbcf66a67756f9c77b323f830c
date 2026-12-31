@@ -1,0 +1,55 @@
+submodules/lorcana/packages/lorcana/lorcana-simulator/src/lib/features/simulator-devtools/fixtures/regressions/2026-09-03/look-what-youve-done-single-replay.ts
+  s_f897d6fcc90801::t_e3dc68c4a6befe 9
+submodules/lorcana/packages/lorcana/lorcana-simulator/src/lib/features/simulator-devtools/fixtures/triage-2026-05-14-the-family-scattered.ts
+  s_f897d6fcc90801::t_9fd43c1cf6d8fe 13
+submodules/lorcana/packages/lorcana/lorcana-simulator/src/lib/features/simulator-devtools/fixtures/regressions/2026-07-30/lose-the-way-selected-first.ts
+  s_f897d6fcc90801::t_648aafd8b2bb13 10
+submodules/lorcana/packages/lorcana/lorcana-simulator/src/lib/features/simulator-devtools/fixtures/triage-2026-05-14-luisa-confident-climber.ts
+  s_f897d6fcc90801::t_1a94b053b9d38f 10
+submodules/lorcana/packages/lorcana/lorcana-simulator/src/lib/features/simulator-devtools/fixtures/regressions/retro-evolution-device-genie.ts
+  s_f897d6fcc90801::t_769811aff308f7 12
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/012/characters/015-woody-jungle-guide.test.ts
+  s_f897d6fcc90801::t_b73863466dddd2 181
+submodules/lorcana/packages/lorcana/lorcana-simulator/src/lib/features/simulator-devtools/fixtures/triage-2026-05-05-diablo-discard-shift.ts
+  s_f897d6fcc90801::t_ec2e98c1a95aaa 7,9
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/011/characters/051-kristoff-icy-explorer.test.ts
+  s_f897d6fcc90801::t_aea1a8de0bc673 126
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/006/characters/124-maui-half-shark.test.ts
+  s_f897d6fcc90801::t_6a30b808df86d8 215
+submodules/lorcana/packages/lorcana/lorcana-simulator/src/lib/features/simulator-devtools/fixtures/triage-2026-05-05-touch-the-sky.ts
+  s_f897d6fcc90801::t_4ca148a27717fd 8,10
+submodules/lorcana/packages/lorcana/lorcana-simulator/src/lib/features/simulator-devtools/fixtures/triage-2026-05-05-goofy-set-for-adventure.ts
+  s_f897d6fcc90801::t_1146e8aeccea72 8,10
+submodules/lorcana/packages/lorcana/lorcana-simulator/src/lib/features/simulator-devtools/fixtures/regressions/2026-09-03/mulan-created-by-the-vine-self-trigger.ts
+  s_f897d6fcc90801::t_c7df237339cdf4 9
+submodules/lorcana/packages/lorcana/lorcana-simulator/src/lib/features/simulator-devtools/fixtures/sing-second-star.ts
+  s_f897d6fcc90801::t_89fd8f8b73e117 16
+submodules/lorcana/packages/lorcana/lorcana-simulator/src/lib/features/simulator-devtools/fixtures/triage-2026-05-14-captain-hook-underhanded.ts
+  s_f897d6fcc90801::t_ad12c1a9378dad 13
+submodules/lorcana/packages/lorcana/lorcana-simulator/src/lib/features/simulator-devtools/fixtures/triage-2026-05-05-mufasa-bogo-reveal-play.ts
+  s_f897d6fcc90801::t_212b9e6bfa44b8 13
+submodules/lorcana/packages/lorcana/lorcana-simulator/src/lib/features/simulator-devtools/fixtures/triage-2026-05-14-bibbidi-bobbidi-boo.ts
+  s_f897d6fcc90801::t_3abcbbf6f485fa 13
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/006/characters/016-tiana-restaurant-owner.test.ts
+  s_f897d6fcc90801::t_f754d1640dd366 193
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/play-card-effect.ts
+  s_f897d6fcc90801::t_a2d09647fd588f 6-11
+submodules/lorcana/packages/lorcana/lorcana-engine/src/triggered-abilities/bug-3-optional-chooser-vs-target-destination.test.ts
+  s_f897d6fcc90801::t_adc86ad7c135a4 2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "150ccb01d087e4bbcf66a67756f9c77b323f830c",
+  "prompts": {},
+  "sessions": {
+    "s_f897d6fcc90801": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4e0af1b7-db51-40af-b2cc-e89a282b3df3",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": null
+    }
+  }
+}
