@@ -67,7 +67,7 @@
 - [ ] **#409 Lorcana: a character shifted by an effect ignores the choice to enter exerted** `bug` — 0% ([plan](.roadmap/plans/409-lorcana-a-character-shifted-by-an-effect-ignores-the-choice-to-enter-exerted.md))
 - [ ] **#410 Lorcana: a revealed character is played without the question to enter exerted** `bug` — 0% ([plan](.roadmap/plans/410-lorcana-a-revealed-character-is-played-without-the-question-to-enter-exerted.md))
 - [ ] **#411 Lorcana: the challenge preview shows damage on the defender that Beast takes** `bug` — 0% ([plan](.roadmap/plans/411-lorcana-the-challenge-preview-shows-damage-on-the-defender-that-beast-takes.md))
-- [ ] **#412 Rebase ink/app and ink/roadmap onto the upstream history reset (6470c6fc2) without the player report data** `chore` — 75% ([plan](.roadmap/plans/412-rebase-ink-app-and-ink-roadmap-onto-the-upstream-history-reset-6470c6fc2-without-the-player-report-data.md))
+- [ ] **#412 Rebase ink/app and ink/roadmap onto the upstream history reset (6470c6fc2) without the player report data** `chore` — 75% (+1 waiting) ([plan](.roadmap/plans/412-rebase-ink-app-and-ink-roadmap-onto-the-upstream-history-reset-6470c6fc2-without-the-player-report-data.md))
 
 ### [ ] v0.9.0 — 0%
 - [ ] **#400 Bot match runner: paired games between two bots with a win rate, its error and an early stop** `chore` — 0% ([plan](.roadmap/plans/400-bot-match-runner-paired-games-between-two-bots-with-a-win-rate-its-error-and-an-early-stop.md))
