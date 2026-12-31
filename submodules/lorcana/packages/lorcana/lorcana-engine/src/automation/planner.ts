@@ -1618,7 +1618,7 @@ function orderDamageMoveTargetVariants(args: {
   const { adapter, analysisPlayerId, effect, sourceCardId, targetVariants } = args;
   if (
     !effect ||
-    !targetVariants.some((variant) => variant.length === 2) ||
+    !targetVariants.some((variant) => variant.length >= 2) ||
     !effectTreeHasMoveDamage(effect)
   ) {
     return targetVariants;
@@ -1639,21 +1639,22 @@ function orderDamageMoveTargetVariants(args: {
   const ordered: AutomatedActionTargetId[][] = [];
   let pairs = 0;
   for (const variant of targetVariants) {
-    if (variant.length !== 2) {
+    if (variant.length < 2) {
       ordered.push(variant);
       continue;
     }
-    const [first, second] = variant as [AutomatedActionTargetId, AutomatedActionTargetId];
+    const before = variant.slice(0, -2);
+    const [first, second] = variant.slice(-2) as [AutomatedActionTargetId, AutomatedActionTargetId];
     for (const [source, destination] of [
       [first, second],
       [second, first],
     ] as const) {
-      const key = `${source}>${destination}`;
+      const key = [...before, source, destination].join(">");
       if (!legal(source, destination) || seen.has(key)) {
         continue;
       }
       seen.add(key);
-      ordered.push([source, destination]);
+      ordered.push([...before, source, destination]);
       pairs += 1;
     }
   }

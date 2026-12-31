@@ -18,6 +18,9 @@ import { strengthOfARagingFire } from "../../002/actions/201-strength-of-a-ragin
 import { goliathClanLeader } from "../../010/characters/173-goliath-clan-leader";
 import { almaMadrigalHeartOfTheFamily } from "../../012/characters/045-alma-madrigal-heart-of-the-family";
 import { mimsMalice } from "../../014/actions/061-mims-malice";
+import { mysticalRose } from "../../004/items/064-mystical-rose";
+import { amethystCoil } from "../../007/items/084-amethyst-coil";
+import { violetParrLearningNewPowers } from "../../012/characters/048-violet-parr-learning-new-powers";
 import { hadesLookingForADeal } from "../../010/characters/056-hades-looking-for-a-deal";
 import { johnSmithUndauntedProtector } from "./193-john-smith-undaunted-protector";
 
@@ -523,6 +526,82 @@ describe("moving damage from a chosen character to a chosen opposing character",
     expect(move(enemy).success).toBe(false);
     expect(move(johnSmithUndauntedProtector)).toBeSuccessfulCommand();
     expect(game.asPlayerTwo().getDamage(johnSmithUndauntedProtector)).toBe(1);
+  });
+
+  it("is the source without damage on Violet Parr and Amethyst Coil, so nothing moves", () => {
+    const inkable = createMockCharacter({ id: "john-ink", name: "Ink Me", cost: 1, inkable: true });
+    for (const card of [violetParrLearningNewPowers, amethystCoil]) {
+      const isCoil = card === amethystCoil;
+      const game = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          hand: isCoil ? [inkable] : [violetParrLearningNewPowers],
+          play: [{ card: own, damage: 3 }, ...(isCoil ? [amethystCoil] : [])],
+          inkwell: violetParrLearningNewPowers.cost,
+          deck: 2,
+        } as never,
+        { play: [johnSmithUndauntedProtector, enemy], deck: 2 },
+      );
+      const one = game.asPlayerOne();
+      expect(
+        isCoil ? one.ink(inkable) : one.playCard(card as CharacterCard),
+      ).toBeSuccessfulCommand();
+      const move = (from: CharacterCard, to: CharacterCard) =>
+        one.resolvePendingByCard(card, {
+          resolveOptional: true,
+          targets: { kind: "move-damage", from: [from], to: [to] },
+        });
+      expect(move(own, johnSmithUndauntedProtector).success).toBe(false);
+      expect(move(own, enemy).success).toBe(false);
+      expect(move(johnSmithUndauntedProtector, enemy)).toBeSuccessfulCommand();
+      expect(game.asPlayerTwo().getDamage(johnSmithUndauntedProtector)).toBe(0);
+      expect(game.asPlayerTwo().getDamage(enemy)).toBe(0);
+      expect(one.getDamage(own)).toBe(3);
+    }
+  });
+
+  describe("Mystical Rose, which also chooses a Beast", () => {
+    const beast = createMockCharacter({ id: "john-beast", name: "Beast", cost: 4, lore: 1 });
+    const belle = createMockCharacter({ id: "john-belle", name: "Belle", cost: 4 });
+    const rose = (theirs: Parameters<typeof setup>[0], withBelle = true) =>
+      LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          play: [mysticalRose, beast, ...(withBelle ? [belle] : []), { card: own, damage: 3 }],
+          deck: 2,
+        },
+        { play: theirs, deck: 2 } as never,
+      );
+
+    it("takes the damage from him", () => {
+      const game = rose([{ card: johnSmithUndauntedProtector, damage: 2 }, enemy]);
+      const use = (...targets: CharacterCard[]) =>
+        game.asPlayerOne().activateAbility(mysticalRose, { targets });
+      expect(use(beast, own, johnSmithUndauntedProtector).success).toBe(false);
+      expect(use(beast, own, enemy).success).toBe(false);
+      expect(use(beast, johnSmithUndauntedProtector, enemy)).toBeSuccessfulCommand();
+      expect(game.asPlayerTwo().getDamage(johnSmithUndauntedProtector)).toBe(0);
+      expect(game.asPlayerTwo().getDamage(enemy)).toBe(2);
+    });
+
+    it("moves nothing onto him when he is the only opposing character", () => {
+      const game = rose([johnSmithUndauntedProtector]);
+      const one = game.asPlayerOne();
+      expect(
+        one.activateAbility(mysticalRose, { targets: [beast, own, johnSmithUndauntedProtector] })
+          .success,
+      ).toBe(false);
+      expect(one.activateAbility(mysticalRose, { targets: [beast] })).toBeSuccessfulCommand();
+      expect(one.getPendingEffects()).toHaveLength(0);
+      expect(one.getCardLore(beast)).toBe(3);
+      expect(game.asPlayerTwo().getDamage(johnSmithUndauntedProtector)).toBe(0);
+    });
+
+    it("without Belle only the Beast is chosen", () => {
+      const game = rose([johnSmithUndauntedProtector, enemy], false);
+      const one = game.asPlayerOne();
+      expect(one.activateAbility(mysticalRose, { targets: [beast] })).toBeSuccessfulCommand();
+      expect(one.getPendingEffects()).toHaveLength(0);
+      expect(one.getCardLore(beast)).toBe(3);
+    });
   });
 
   it("the bot offers only moves from him", () => {

@@ -53,11 +53,6 @@ export const amethystCoil: ItemCard = {
             owner: "any",
             zones: ["play"],
             cardTypes: ["character"],
-            filter: [
-              {
-                type: "damaged",
-              },
-            ],
           },
           to: {
             selector: "chosen",

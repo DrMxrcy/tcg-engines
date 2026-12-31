@@ -83,11 +83,6 @@ export const mysticalRose: ItemCard = {
                 owner: "any",
                 zones: ["play"],
                 cardTypes: ["character"],
-                filter: [
-                  {
-                    type: "damaged",
-                  },
-                ],
               },
               to: {
                 selector: "chosen",

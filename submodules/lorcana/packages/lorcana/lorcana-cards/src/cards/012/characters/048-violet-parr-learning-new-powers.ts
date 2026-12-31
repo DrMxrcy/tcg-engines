@@ -70,7 +70,6 @@ export const violetParrLearningNewPowers: CharacterCard = {
             owner: "any",
             zones: ["play"],
             cardTypes: ["character"],
-            filters: [{ type: "status", status: "damaged" }],
           },
           to: "CHOSEN_OPPOSING_CHARACTER",
         },

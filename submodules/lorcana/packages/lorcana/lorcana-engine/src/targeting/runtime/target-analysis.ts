@@ -2318,12 +2318,12 @@ export function validateAndNormalizeTargetSelection(
     };
   }
 
-  // An answer to a chosen-to-chosen damage move names a source and a destination. In a flat
-  // answer the source comes first, unless the card allows only the reverse (callers that sent
+  // An answer to a chosen-to-chosen damage move names a source and a destination, after the
+  // targets of the parts before it (Mystical Rose's Beast). In a flat answer the source comes first, unless the card allows only the reverse (callers that sent
   // it the other way round).
   const damageMoveEndpoints = analysis.damageMoveEndpoints;
-  if (damageMoveEndpoints && cardIds.length === 2 && playerIds.length === 0) {
-    const [first, second] = cardIds as [CardInstanceId, CardInstanceId];
+  if (damageMoveEndpoints && cardIds.length >= 2 && playerIds.length === 0) {
+    const [first, second] = cardIds.slice(-2) as [CardInstanceId, CardInstanceId];
     const printed = { ...damageMoveEndpoints, forced: [] };
     const move = (
       isSlottedTargetInput(targets)

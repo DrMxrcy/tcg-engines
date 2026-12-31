@@ -84,10 +84,7 @@ describe("Violet Parr - Learning New Powers", () => {
     const targetSelectionContext =
       selectionContext?.kind === "target-selection" ? selectionContext : undefined;
     expect(targetSelectionContext?.expectedSlottedKind).toBe("move-damage");
-    expect(targetSelectionContext?.targetDsl[0]).toMatchObject({
-      owner: "any",
-      filters: [{ type: "status", status: "damaged" }],
-    });
+    expect(targetSelectionContext?.targetDsl[0]).toMatchObject({ owner: "any" });
     expect(
       testEngine.asPlayerOne().resolveNextPending({
         targets: {
