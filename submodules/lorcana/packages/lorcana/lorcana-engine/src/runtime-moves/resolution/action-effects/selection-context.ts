@@ -1895,8 +1895,8 @@ function buildRevealedPlaySelectionContext(
   if (!choice || choice.candidateIds.length === 0 || (alreadySelected?.length ?? 0) > 0) {
     return undefined;
   }
-  const zones = choice.candidateIds.map((cardId) =>
-    String(args.ctx.framework.zones.getCardZone(cardId)).startsWith("hand") ? "hand" : "play",
+  const zones = choice.candidateIds.map(
+    (cardId) => String(args.ctx.framework.zones.getCardZone(cardId)).split(":")[0],
   );
   return {
     origin: args.origin,

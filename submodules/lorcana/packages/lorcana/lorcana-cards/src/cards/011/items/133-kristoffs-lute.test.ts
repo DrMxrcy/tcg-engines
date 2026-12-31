@@ -5,6 +5,7 @@ import {
   PLAYER_ONE,
   PLAYER_TWO,
   createMockCharacter,
+  createMockItem,
   createMockSong,
 } from "@tcg/lorcana-engine/testing";
 import { liShangArcheryInstructor } from "../../002/characters/187-li-shang-archery-instructor";
@@ -13,6 +14,10 @@ import { secondStarToTheRight } from "../../009/actions/060-second-star-to-the-r
 import { mickeyMouseMinnieMouseAdventuringDuo as adventuringDuo } from "../../013/characters/099-mickey-mouse-minnie-mouse-adventuring-duo";
 import { mickeyMouseBraveLittleTailorCoconut } from "../../coconut/006-mickey-mouse-brave-little-tailor";
 import { coconutEngineCard } from "../../coconut/coconut-card";
+import { belleApprenticeInventor } from "../../007/characters/159-belle-apprentice-inventor";
+import { scroogeMcduckResourcefulMiser } from "../../007/characters/154-scrooge-mcduck-resourceful-miser";
+import { handintheboxSidsToy } from "../../012/characters/114-hand-in-the-box-sids-toy";
+import { maleficentDiabloEvilIncarnate } from "../../013/characters/063-maleficent-diablo-evil-incarnate";
 import { dashParrSuperFast } from "../../013/characters/109-dash-parr-super-fast";
 import { kristoffsLute } from "./133-kristoffs-lute";
 
@@ -69,6 +74,7 @@ describe("paying for the revealed card", () => {
   const DISCARD = 1;
   const SHIFT = 2;
   const SING = 3;
+  const OTHER_COST = 4;
 
   const big = createMockCharacter({ id: "lute-big", name: "Big One", cost: 9 });
   const base = createMockCharacter({ id: "lute-base", name: "Shifter", version: "Base", cost: 2 });
@@ -101,13 +107,19 @@ describe("paying for the revealed card", () => {
   const reveal = (
     source: "lute" | "dash",
     top: CharacterCard | ActionCard | ItemCard,
-    { ink = 0, play = [] as unknown[], hand = [] as CharacterCard[] } = {},
+    {
+      ink = 0,
+      play = [] as unknown[],
+      hand = [] as CharacterCard[],
+      discard = [] as CharacterCard[],
+    } = {},
   ) => {
     const card = source === "lute" ? kristoffsLute : dashParrSuperFast;
     const game = LorcanaMultiplayerTestEngine.createWithFixture(
       {
         play: [card, ...play],
         hand,
+        discard,
         deck: [top],
         inkwell: ink + (source === "lute" ? 2 : 0),
       } as never,
@@ -147,6 +159,7 @@ describe("paying for the revealed card", () => {
           ["Put it into your discard", true],
           ["Play it with Shift", false],
           ["Sing it", false],
+          ["Play it for its other cost", false],
         ]);
         expect(one.resolveNextPending({ choiceIndex: SHIFT }).success).toBe(false);
         expect(one.resolveNextPending({ choiceIndex: SING }).success).toBe(false);
@@ -202,6 +215,87 @@ describe("paying for the revealed card", () => {
       });
     });
   }
+
+  describe("the alternate cost printed on the revealed card", () => {
+    const items = Array.from({ length: 4 }, (_, index) =>
+      createMockItem({ id: `lute-item-${index}`, name: `Item ${index}`, cost: 1 }),
+    );
+    const toy = createMockCharacter({
+      id: "lute-toy",
+      name: "Toy",
+      cost: 1,
+      classifications: ["Toy"],
+    });
+    const plain = Array.from({ length: 5 }, (_, index) =>
+      createMockCharacter({ id: `lute-plain-${index}`, name: `Plain ${index}`, cost: 1 }),
+    );
+    const diablo = createMockCharacter({ id: "lute-diablo", name: "Diablo", cost: 1 });
+
+    it("banishes an item for Belle - Apprentice Inventor", () => {
+      const { one } = reveal("dash", belleApprenticeInventor, { play: [items[0], other] });
+      expect(one.resolveNextPending({ choiceIndex: PLAY }).success).toBe(false);
+      expect(one.resolveNextPending({ choiceIndex: OTHER_COST })).toBeSuccessfulCommand();
+      expect(one.resolveNextPending({ targets: [other] }).success).toBe(false);
+      expect(one.resolveNextPending({ targets: [items[0]!] })).toBeSuccessfulCommand();
+      expect(one.getCardZone(items[0]!)).toBe("discard");
+      expect(one.getCardZone(belleApprenticeInventor)).toBe("play");
+      expect(one.getPendingEffects()).toHaveLength(0);
+    });
+
+    it("exerts 4 items for Scrooge McDuck - Resourceful Miser, and not 3", () => {
+      const { one } = reveal("dash", scroogeMcduckResourcefulMiser, { play: items });
+      expect(one.resolveNextPending({ choiceIndex: OTHER_COST })).toBeSuccessfulCommand();
+      expect(one.resolveNextPending({ targets: items.slice(1) }).success).toBe(false);
+      expect(one.resolveNextPending({ targets: items })).toBeSuccessfulCommand();
+      expect(items.every((item) => one.isExerted(item))).toBe(true);
+      expect(one.getCardZone(scroogeMcduckResourcefulMiser)).toBe("play");
+    });
+
+    it("takes a Toy from the discard for Hand-in-the-Box - Sid's Toy", () => {
+      const { one } = reveal("dash", handintheboxSidsToy, { discard: [toy, plain[0]!] });
+      expect(one.resolveNextPending({ choiceIndex: OTHER_COST })).toBeSuccessfulCommand();
+      expect(one.resolveNextPending({ targets: [plain[0]!] }).success).toBe(false);
+      expect(one.resolveNextPending({ targets: [toy] })).toBeSuccessfulCommand();
+      expect(one.getCardZone(toy)).toBe("deck");
+      expect(one.getCardZone(handintheboxSidsToy)).toBe("play");
+    });
+
+    it("shifts Maleficent & Diablo for 5 characters from the discard", () => {
+      const { game, one } = reveal("dash", maleficentDiabloEvilIncarnate, {
+        play: [diablo, other],
+        discard: plain,
+      });
+      const base = game.findCardInstanceId(diablo, "play", PLAYER_ONE);
+      expect(one.resolveNextPending({ choiceIndex: OTHER_COST })).toBeSuccessfulCommand();
+      expect(one.resolveNextPending({ targets: [other, ...plain] }).success).toBe(false);
+      expect(one.resolveNextPending({ targets: [diablo, ...plain] })).toBeSuccessfulCommand();
+      expect(game.getCardsUnder(maleficentDiabloEvilIncarnate)).toEqual([base]);
+      expect(plain.every((card) => one.getCardZone(card) === "deck")).toBe(true);
+    });
+
+    it("discards the card when that cost can't be paid either", () => {
+      const { one } = reveal("dash", scroogeMcduckResourcefulMiser, { play: items.slice(1) });
+      expect(one.getPendingEffects()).toHaveLength(0);
+      expect(one.getCardZone(scroogeMcduckResourcefulMiser)).toBe("discard");
+    });
+
+    it("the bot can pay it", () => {
+      for (const [card, setup] of [
+        [belleApprenticeInventor, { play: [items[0]] }],
+        [scroogeMcduckResourcefulMiser, { play: items }],
+        [handintheboxSidsToy, { discard: [toy] }],
+        [maleficentDiabloEvilIncarnate, { play: [diablo], discard: plain }],
+      ] as const) {
+        const { game, one } = reveal("dash", card, setup as never);
+        expect(one.resolveNextPending({ choiceIndex: OTHER_COST })).toBeSuccessfulCommand();
+        const [offer] = game.asServer().enumerateAutomatedActionsForCurrentActor().candidates;
+        expect(offer).toBeDefined();
+        const result = game.asServer().executeAutomatedActionCandidateForCurrentActor(offer!);
+        expect(result.success).toBe(true);
+        expect(one.getPendingEffects()).toHaveLength(0);
+      }
+    });
+  });
 
   it("lets characters sing it together when their costs reach the total", () => {
     const eight = createMockCharacter({ id: "lute-eight", name: "Eight", cost: 8 });

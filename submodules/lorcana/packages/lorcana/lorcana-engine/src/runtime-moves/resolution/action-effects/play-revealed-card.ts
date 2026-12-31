@@ -7,6 +7,7 @@ import type {
 } from "#core";
 import type { LorcanaCardDefinition, PlayCardEffect } from "@tcg/lorcana-types";
 import type { LorcanaRuntimeMoveParams } from "../../../types";
+import { getExertItemsCostTargetRejection } from "../../moves/core/exert-items-cost-target";
 import { playCard } from "../../moves/core/play-card";
 import { resolveShiftPlayDefinition } from "../../rules/granted-shift";
 import { getOrBuildMoveRegistry } from "../../rules/move-registry-cache";
@@ -69,7 +70,10 @@ function getDefinition(ctx: RevealedPlayContext, cardId: CardInstanceId) {
   return ctx.cards.getDefinition(cardId) as LorcanaCardDefinition | undefined;
 }
 
-function getActivePlayerCards(ctx: RevealedPlayContext, zone: "play" | "hand"): CardInstanceId[] {
+function getActivePlayerCards(
+  ctx: RevealedPlayContext,
+  zone: "play" | "hand" | "discard",
+): CardInstanceId[] {
   return ctx.framework.zones.getCards({
     zone,
     playerId: ctx.framework.state.currentPlayer as PlayerId,
@@ -146,6 +150,108 @@ function getShiftChoice(
     : undefined;
 }
 
+/** The card's own alternate cost: how many cards of which kind, and the playCard arguments. */
+type AlternateCost = {
+  parts: { cards: CardInstanceId[]; count: number }[];
+  toArgs: (selected: readonly CardInstanceId[]) => PlayArgs;
+};
+
+function getAlternateCost(
+  ctx: RevealedPlayContext,
+  cardId: CardInstanceId,
+): AlternateCost | undefined {
+  const playerId = ctx.framework.state.currentPlayer as PlayerId;
+  const inPlay = getActivePlayerCards(ctx, "play");
+  const discardedCharacters = getActivePlayerCards(ctx, "discard").filter(
+    (id) => getDefinition(ctx, id)?.cardType === "character",
+  );
+  for (const ability of getDefinition(ctx, cardId)?.abilities ?? []) {
+    if (ability.type !== "action") continue;
+    switch (ability.alternativeCost) {
+      case "sacrifice-item":
+        return {
+          parts: [
+            {
+              cards: inPlay.filter((id) => getDefinition(ctx, id)?.cardType === "item"),
+              count: 1,
+            },
+          ],
+          toArgs: ([sacrificeTarget]) =>
+            ({ cardId, cost: "sacrifice", sacrificeTarget }) as PlayArgs,
+        };
+      case "exert-4-items":
+        return {
+          parts: [
+            {
+              cards: inPlay.filter(
+                (id) =>
+                  !getExertItemsCostTargetRejection(
+                    ctx as unknown as Parameters<typeof getExertItemsCostTargetRejection>[0],
+                    playerId,
+                    id,
+                  ),
+              ),
+              count: 4,
+            },
+          ],
+          toArgs: (selected) =>
+            ({ cardId, cost: "exert-items", exertTargets: [...selected] }) as PlayArgs,
+        };
+      case "put-toy-character-on-deck-bottom":
+        return {
+          parts: [
+            {
+              cards: discardedCharacters.filter((id) =>
+                getDefinition(ctx, id)?.classifications?.includes("Toy"),
+              ),
+              count: 1,
+            },
+          ],
+          toArgs: ([deckBottomTarget]) =>
+            ({ cardId, cost: "put-on-deck-bottom", deckBottomTarget }) as PlayArgs,
+        };
+      case "put-5-character-cards-on-deck-bottom-to-shift":
+        return {
+          parts: [
+            { cards: inPlay, count: 1 },
+            { cards: discardedCharacters, count: 5 },
+          ],
+          toArgs: (selected) => {
+            const deckBottomTargets = selected.filter((id) => discardedCharacters.includes(id));
+            const shiftTarget = selected.find((id) => !deckBottomTargets.includes(id));
+            return { cardId, cost: "shift", shiftTarget, deckBottomTargets } as PlayArgs;
+          },
+        };
+    }
+  }
+  return undefined;
+}
+
+/** The cards that can pay the card's own alternate cost. */
+function getAlternateChoice(
+  ctx: RevealedPlayContext,
+  cardId: CardInstanceId,
+  canPay: (selected: readonly CardInstanceId[]) => boolean,
+): RevealedPlayChoice | undefined {
+  const parts = getAlternateCost(ctx, cardId)?.parts;
+  if (!parts || parts.some(({ cards, count }) => cards.length < count)) return undefined;
+  const count = parts.reduce((sum, part) => sum + part.count, 0);
+  // The first part decides what is legal (which item, which character to shift onto).
+  const [first, ...others] = parts;
+  const rest = others.flatMap((part) => part.cards.slice(0, part.count));
+  const legal = first!.cards.filter((id) => {
+    const fill = first!.cards.filter((other) => other !== id).slice(0, first!.count - 1);
+    return canPay([id, ...fill, ...rest]);
+  });
+  return legal.length >= first!.count
+    ? {
+        candidateIds: [...legal, ...others.flatMap(({ cards }) => cards)],
+        minSelections: count,
+        maxSelections: count,
+      }
+    : undefined;
+}
+
 /** The playCard arguments that pay this way with these cards, the plainest first. */
 function getPaymentVariants(
   ctx: RevealedPlayContext,
@@ -154,6 +260,10 @@ function getPaymentVariants(
   selected: readonly CardInstanceId[],
 ): PlayArgs[] {
   if (effect.playMethod !== undefined && selected.length === 0) return [];
+  if (effect.playMethod === "alternate") {
+    const cost = getAlternateCost(ctx, cardId);
+    return cost ? [cost.toArgs(selected)] : [];
+  }
   if (effect.playMethod === "sing") {
     const together = { cardId, cost: "singTogether", singers: [...selected] } as PlayArgs;
     return selected.length === 1
@@ -199,7 +309,7 @@ function findPayment(
   if (typeof input.inkDrops === "number") drops.unshift(input.inkDrops);
   let failure: RuntimeValidationResult = {
     valid: false,
-    error: "Choose the character to shift onto or the characters who sing",
+    error: "Choose the cards that pay for it",
     errorCode: "RESOLVE_EFFECT_TARGETS_REQUIRED",
   };
   for (const variant of getPaymentVariants(ctx, effect, cardId, selected)) {
@@ -246,6 +356,8 @@ export function getRevealedPlayChoice(
       ? { candidateIds: singers, minSelections: 1, maxSelections: singers.length }
       : undefined;
   }
+
+  if (effect.playMethod === "alternate") return getAlternateChoice(ctx, cardId, canPay);
 
   if (effect.playMethod === "shift") {
     const choices = getShiftWays(ctx, cardId).flatMap(

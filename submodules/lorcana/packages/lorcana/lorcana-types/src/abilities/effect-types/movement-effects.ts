@@ -218,8 +218,10 @@ export interface PlayCardEffect {
    *   source card is included in the selection, the card is played via Shift; otherwise it falls
    *   back to a standard play. Use for printed text like "play or shift" where the player chooses.
    * - "sing": exert the chosen characters to play the song. Only with from: "revealed".
+   * - "alternate": the card's own printed alternate cost ("You may banish chosen item of yours to
+   *   play this character for free"). Only with from: "revealed".
    */
-  playMethod?: "shift" | "standard" | "either" | "sing";
+  playMethod?: "shift" | "standard" | "either" | "sing" | "alternate";
   /** Where to send the card after its effects resolve instead of the default discard */
   afterPlay?: "bottom-of-deck";
 }
