@@ -1,0 +1,76 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/006/characters/127-scar-heartless-hunter.ts
+  s_5584c741798120::t_808517358ddee6 46-47,58
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/006/characters/p2-014-scar-heartless-hunter-challenge.ts
+  s_5584c741798120::t_f54fc82170af9c 47-48,59
+submodules/lorcana/packages/lorcana/lorcana-types/src/abilities/effect-types/control-flow.ts
+  s_5584c741798120::t_dc04fe3be19d41 46-50
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/moves/core/challenge.ts
+  s_5584c741798120::t_0d253482ea8704 12,185-216,221-222,231-232
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/007/characters/052-hades-fast-talker.ts
+  s_5584c741798120::t_7e261bee38a07d 48-49,61
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/rules/challenge-rules.ts
+  s_5584c741798120::t_894d705b845f01 52,1108-1114,1116-1138,1140-1141,1149,1152-1172,1266-1294
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/deal-damage-effect.ts
+  s_5584c741798120::t_c58c99d3de69e8 23
+  s_5584c741798120::t_c5173f24d67b63 34-44
+  s_5584c741798120::t_f8e06a743fbbfd 8
+  s_5584c741798120::t_3bf346ec592d25 342-343,346
+  s_5584c741798120::t_6c55df34e72090 123-134,157,162,247-306,308-324,328,336-337,341,344-345,347,351,363-372
+  s_5584c741798120::t_d1c14151b7f6bf 307
+  s_5584c741798120::t_22bc203390c82f 110,114,119
+  s_5584c741798120::t_bc2088e731f945 27
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/damage-dealt.test.ts
+  s_5584c741798120::t_6ca7c905913360 1-26,29-81,98-107,110-113,115-142,144,148-293,295-316,318-380
+  s_5584c741798120::t_ccb42963746239 108
+  s_5584c741798120::t_aa872a43ca437b 143,145-147
+  s_5584c741798120::t_ed2d55d929b26f 114,294,317
+  s_5584c741798120::t_b74da3366871ab 27-28,82-97,109
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/effects/replacement-effects.ts
+  s_5584c741798120::t_382111cf723beb 883-905
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/002/actions/130-teeth-and-ambitions.ts
+  s_5584c741798120::t_b7d97d52bd7aca 37-38,49
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/014/characters/126-lady-tremaine-scornful-snob.test.ts
+  s_5584c741798120::t_04ca47fbc1a2bf 387-389,391-392
+  s_5584c741798120::t_dd2938d7f2f650 354-355
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/008/characters/048-hades-ruthless-tyrant.test.ts
+  s_5584c741798120::t_27c468d24be6cd 56-57,89
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/008/characters/047-madame-medusa-deceiving-partner.ts
+  s_5584c741798120::t_38826afa868577 48-49,92
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/composed-effect-resolver.ts
+  s_5584c741798120::t_da86dc0ffdfb60 1743
+  s_5584c741798120::t_67c65cd1102072 1713-1732
+  s_5584c741798120::t_85dfefa32088fd 1969
+  s_5584c741798120::t_03430a6539ddf8 3249,3251-3256
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/resolution/action-effects/composed-effect-resolver.test.ts
+  s_5584c741798120::t_010e79ecad1572 1816,1893
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/014/characters/125-wasabi-called-into-battle.test.ts
+  s_5584c741798120::t_d32ebc83498b7b 240-243
+  s_5584c741798120::t_14830daa0a90ab 232-233
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/008/characters/048-hades-ruthless-tyrant.ts
+  s_5584c741798120::t_2e4804dce772a2 48-49,80,98-99,130
+submodules/lorcana/packages/lorcana/lorcana-engine/src/operations/damage.ts
+  s_5584c741798120::t_a47cb586d03dda 53-63,65-70
+  s_5584c741798120::t_05d63df10cf0df 111,114
+  s_5584c741798120::t_f2b8239fcc3358 24-25
+  s_5584c741798120::t_ac1b29c1ba3de6 33
+  s_5584c741798120::t_091f8ce11c77db 40-49
+  s_5584c741798120::t_1f3e4d805550bf 5
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/005/locations/135-sugar-rush-speedway-starting-line.ts
+  s_5584c741798120::t_9664bcbba0189b 76
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d38601ffe400c651544cda619f2dc7c65c577f27",
+  "prompts": {},
+  "sessions": {
+    "s_5584c741798120": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2de9d532-24d2-43c2-9de1-bfea18ba419b",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
