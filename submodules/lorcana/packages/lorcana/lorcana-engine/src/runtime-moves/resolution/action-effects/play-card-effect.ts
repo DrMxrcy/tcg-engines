@@ -1390,6 +1390,15 @@ export function resolvePlayCardEffect(
       continue;
     }
 
+    const choseExerted =
+      cardType === "character" &&
+      resolutionInput.enterPlayExerted === true &&
+      offersExertedEntry(definition as unknown as LorcanaCardDefinition);
+    const entersExerted = () =>
+      effect.entersExerted === true ||
+      cardEntersPlayExerted(ctx, chosenCardId, definition, playerId as PlayerId, registry) ||
+      choseExerted;
+
     if (shouldShiftRoute) {
       const shiftTarget = legalShiftBase!;
       const chosenDef = chosenDefForShift!;
@@ -1412,7 +1421,7 @@ export function resolvePlayCardEffect(
         shiftTarget as CardInstanceId,
         playerId as PlayerId,
         chosenDef,
-        { entersExerted: effect.entersExerted === true },
+        { entersExerted: entersExerted() },
       );
 
       // Lethal inherited or entry damage is banished by the sweep after the
@@ -1432,6 +1441,7 @@ export function resolvePlayCardEffect(
           // and skips the trigger entirely.
           usedShift: true,
           shiftTargetId: shiftTarget,
+          ...(choseExerted ? { choseExerted } : {}),
         },
         {
           event: "play",
@@ -1467,17 +1477,11 @@ export function resolvePlayCardEffect(
     // Record the card so turn-metric conditions count effect-played cards.
     ctx.G.turnMetadata.cardsPlayedThisTurn.push(chosenCardId);
 
-    const choseExerted =
-      cardType === "character" &&
-      resolutionInput.enterPlayExerted === true &&
-      offersExertedEntry(definition as unknown as LorcanaCardDefinition);
     initializePlayedCardMeta(
       ctx,
       chosenCardId,
       definition,
-      effect.entersExerted === true ||
-        cardEntersPlayExerted(ctx, chosenCardId, definition, playerId as PlayerId, registry) ||
-        choseExerted,
+      entersExerted(),
       costType,
       playerId as PlayerId,
     );
