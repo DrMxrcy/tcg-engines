@@ -31,6 +31,9 @@ _Full work log — every item, including internal/dev work. The curated public c
 - (pending) Lorcana: a revealed character is played without the question to enter exerted
 - (pending) Lorcana: the challenge preview shows damage on the defender that Beast takes
 
+### ⚡ Improved
+- (pending) Rebase ink/app and ink/roadmap onto the upstream history reset (6470c6fc2) without the player report data
+
 ## v0.8.11 — 2026-12-31
 
 ### 🐛 Fixed

@@ -1,0 +1,886 @@
+# SHA map of the history reset (plan 412)
+
+Upstream reset its public history on 2026-12-31 (`6470c6fc2`). Older notes, plans and handoffs name the SHAs on the left. The commit on the right has the same change on the new history.
+
+New on `ink/app-reset`, without an old commit: `1f10d5e53` (simulator files restored without report data), `150ccb01d` (quotes the reset missed), `e4e76d80b` (types of two tests).
+
+## ink/app (520 commits)
+
+- c0fe333c2 is aca2837e8: fix(lorcana): Jafar - Lamp Thief puts one looked-at card on top and the other on the bottom
+- 1cb776887 is e3658cf68: feat(lorcana): match rule options for Pack Rush (hand size, lore goal, empty deck, starting ink)
+- 7ce196543 is b8e30b02c: fix(lorcana): a chosen target answered at a prompt is reused by the sequence's later same-target steps
+- de7debdab is fa4eac0eb: fix(lorcana): a damage move offers each chosen end from its printed side, and both directions between two characters
+- ad5354945 is abc21038f: fix(lorcana): Ambush! deals damage equal to the exerted character's strength
+- febf86cc6 is b6fe6daaf: fix(lorcana): scry planner reads the top of the deck (#235)
+- 8a8398d29 is 1fdf5c8e4: test(lorcana): once-per-turn tests follow CR 6.1.1 and 6.1.13.2
+- 94ef51318 is 564ba1881: fix(lorcana): scry planner plans with the validator's filters and minimums
+- e1a4b2bef is 15d9a138c: fix(lorcana): pay a triggered ability's ink cost with ink drops
+- eca8b4eac is 3fc30ffd4: fix(lorcana): restore Gigi - Best in Snow's Alert keyword ability
+- 56f14ef87 is b08e3ea9c: fix(lorcana): Anna - Diplomatic Queen pays 2 {I} before choosing a mode
+- 00e20794d is 590c2ae79: fix(lorcana): Iago - Loud-Mouthed Parrot's Reckless lasts during their next turn
+- 75d77b100 is 58424805a: fix(lorcana): Rapunzel - High Climber's WRAPPED UP lasts during their next turn
+- 400a5feb8 is bf568fe9c: fix(lorcana): Gazelle - Angel with Horns grants Evasive until the start of your next turn
+- cd40cd00c is 3dae23ffe: fix(lorcana): Leaning Tower of Cheese-a's EXTRA CHEESY needs exactly four copies
+- 75b1e84d0 is d928fffe5: fix(lorcana): "one or more of your characters sings" triggers once per song
+- 869d53356 is 3c9db1d4c: fix(lorcana): Pocahontas - Guiding the Tribe PD1 promo plays only a cost 1 character
+- be749174b is 8c9012dc0: fix(lorcana): D23 Oswald and Bruno promos carry their base card's rules text
+- 3d770bce2 is 36287f7e5: test(lorcana): promo reprints equal their base card; normalise 17 promo texts
+- a342ec500 is d420988b7: test(lorcana): fix stale top-of-deck expectations in card tests
+- d6ddd6f98 is b28c262b7: test(lorcana): use non-lethal damage in damage-moving card fixtures
+- db509c5c0 is b32cb46d0: test(lorcana): update optional-selection event-log keys in card tests
+- 78dab91a0 is 92807e016: fix(lorcana): a controller may choose an opponent's discard when the effect says "of your choice"
+- 7c66366eb is d147bd08f: feat(lorcana): public fast-rollout APIs for the app bot
+- 76504801d is 89e0df159: fix(lorcana): offer "banish chosen" modes of a choose-one ability when a target exists
+- 0a0c9b4a2 is 2462346dc: fix(lorcana): alterHand shuffles the deck and accepts only the sender's own distinct hand cards
+- ad85e4b6c is 6e8162e05: fix(lorcana): after-challenge bag starts with the active player after a "challenged" trigger
+- f0c2f684d is 3a0980921: fix(lorcana): "{cost} — If X, Y" activated abilities can be used while X is false
+- c8de54146 is 3ad680773: fix(lorcana): end "until the start of your next turn" effects at the controller's next turn
+- 44ca321ae is 8e9e2d0ff: fix(lorcana): check secondary "if" trigger conditions when the ability resolves (CR 6.2.4)
+- 9fdc28c21 is d83cffa3b: fix(lorcana): temporary keyword grants keep their own duration and value
+- 7c8bea1dd is 448096b0f: fix(lorcana): "during an opponent's turn" gates read the turn owner, not the priority holder
+- 52186f4c7 is 96057b4e7: fix(lorcana): pay static cost increases when playing a card with ink
+- bd701e95c is 745369d6b: fix(lorcana): evaluate the printed "if" conditions of Alistair Krei, Bucky, Lena Sabrewing and Ichabod Crane
+- a55f49160 is 9f888fdbb: fix(lorcana): add up move-cost reductions and limit Raksha's discount to once per turn
+- 58e48fdc9 is 21afcff4e: style(lorcana): format three test files (vp fmt)
+- 11036e28a is e12630ddd: fix(lorcana): ready-only-one-character limit counts and blocks characters only
+- 1cd961b7a is c106a2fc8: fix(lorcana): Reckless must-challenge pass-turn check reads derived keywords
+- 80b4a1eda is 261a01dfb: fix(lorcana): player-wide "can't be challenged" protects only characters
+- acb3e2414 is 5f2f24bf1: fix(lorcana): "next [card] you play" cost reductions are used up by every play of that card
+- b313415c2 is 960866120: fix(lorcana): challenger strength filters use the attacker's current strength
+- 1e28ef642 is b3c7c2c5f: fix(lorcana): a ready Bodyguard binds attackers that can challenge ready characters
+- 198897590 is 339b365fd: fix(lorcana): simultaneous lore wins go to the first player in turn order from the active player
+- a0c58abcc is e48b9301e: fix(lorcana): fire "your next turn" delayed triggers on the controller's very next turn
+- e4ad9b926 is d5a3124d1: fix(lorcana): can't-gain-lore honours its condition and blocks every lore source
+- 361cdb51d is b7964bf84: fix(lorcana): Christopher Robin - Hunny Sage lets other Hunny characters into a deck regardless of ink type
+- 44677291f is d3f3cf9e4: fix(lorcana): banish characters whose Willpower drops to their damage, including 0 damage at 0 or less Willpower
+- 6e2cd7040 is b9bf3571b: fix(lorcana): Raya - Guardian of the Dragon Gem readies only your character at a location and restricts that character from questing
+- 772c287dc is ac44ff04a: fix(lorcana): Chernabog - Creature of the Night makes the opponent exert a ready character that can't ready next turn
+- c1f69f515 is dd4b589f2: fix(lorcana): Honey Lemon - Chemical Genius charges 2 ink for its discard
+- a95906d9b is e811e0f07: fix(lorcana): activated abilities pay their printed ink cost on Maui - Whale, Obscurosphere, Cobra Bubbles and Elsa - Fierce Protector
+- 40927c2ab is 9aaa3f438: feat(lorcana): headless engine option for simulations
+- 2d1a17b83 is dfe9900c5: fix(lorcana): headless moves report undoable false; trim headless card test to 5 seeds
+- 2490b989e is df781bd74: feat(lorcana): reusable match template for seeded simulations
+- ff5d3fc42 is 6b71552b4: feat(lorcana): per-game telemetry summary for headless simulations
+- 0291830cd is cc408aaec: fix(lorcana): reuse prebuilt static resources only on explicit opt-in
+- fd9638fe8 is dc2ff6d1e: fix(lorcana): telemetry counts shift plays banished at once; isolate throwing listeners
+- 28c0d6d98 is 15e32bbd4: fix(lorcana): restrict Alma, Calhoun and Rolly to the printed card type
+- 6f41ff788 is 64711a79c: fix(lorcana): apply the plural discard "filters" field when choosing cards to discard
+- 68c57a968 is 7b8f512e4: fix(lorcana): Kenai - Protective Brother readies the chosen character even if undamaged
+- 14af86eb6 is 95af8ec58: fix(lorcana): declining Prophetic Vision's free play leaves the card on top with no lore swap
+- 4466989ab is 11e5fef49: fix(lorcana): King Candy - Royal Racer banish is mandatory for the opponent
+- 810a63761 is bead737d7: fix(lorcana): Pocahontas - Steadfast Traveler location return is mandatory
+- 943f58467 is b9553ffb4: fix(lorcana): exclude self from "another chosen character" on Namaari and Shere Khan
+- 64633f1a4 is f230ba035: fix(lorcana): add missing "until the start of your next turn" durations
+- ff6c4cf0d is fe7b59a64: test(lorcana): cover Magical Hunny Staff GIFT OF THE HIVE duration
+- ec27077b4 is 708a8226f: fix(lorcana): gate "during your turn" triggers to their controller's turn
+- 4fee360ea is 710d4ab7b: fix(lorcana): Moana - Of Motunui restricts only the Princesses it readies
+- b9a768136 is e603f050e: fix(lorcana): ask before printed "you may" effects of Anna, Mickey and Bruno's grant
+- a650442ae is 8d1cf4adb: fix(lorcana): Wrong Lever! puts one Pull the Lever! on the bottom, not all
+- c322a4881 is 8101e4387: fix(lorcana): honour { type: "name" } filters on scry destinations
+- d11eec41d is 0937da68e: fix(lorcana): Ursula's Lair SLIPPERY HALLS triggers only on banish in a challenge
+- e5df91649 is c3ba37c08: fix(lorcana): enforce cost limit on Closet Door Portal and The Queen - Diviner free plays
+- 68b83884f is 92746e415: fix(lorcana): count cards put into the inkwell from play this turn
+- 0ed8391d7 is 9eec0ae29: fix(lorcana): drop the duplicate Gazelle - Angel with Horns duration from the BUG-66 pick (already set on ink/app by 400a5feb8)
+- 52dec9483 is c6d6743d3: test(lorcana): Alma - Accepting Grandmother gate test includes the stack's once-per-song restriction
+- 0cdcdfb1e is e67de06b9: perf(lorcana): cache the static-effect registry per committed state and per move
+- 0036b8df8 is f8edb9a26: fix(lorcana): key the move-draft registry on the inputs a move changes without a version bump
+- 6e21c5f41 is 2586c0fb5: fix(lorcana): bot planner keeps the first answers past the search cap instead of none
+- ebc122d49 is 42dc395cd: fix(lorcana): bot no longer moves a character between two copies of the same location
+- 98a41ff16 is ea2d0f316: fix(lorcana): finish a zero-minimum discard chooser resolved with no cards
+- 9e1609b6d is 6a67e9a68: fix(lorcana): bot planner keeps the first orderings past the search cap instead of none
+- 1b0098659 is b52f6dba0: fix(lorcana): bot planner plans afresh when an entry's stored targets are not legal
+- b7b053528 is c190a65db: fix(lorcana): search-deck reveal shows the card to all players (CR 6.1.14.1)
+- 3e2836781 is 17c1c8f3f: fix(lorcana): Antonio Madrigal - Friend to All reveals the searched card
+- 0d034abf7 is d24ddc6bf: fix(lorcana): "look at an opponent's hand" is private to its controller
+- 59be0bb04 is e613ec017: fix(lorcana): projected board hides another player's private selection
+- ee959f6a7 is 0eab0ed90: fix(lorcana): match card ids with Object.hasOwn in the projection redaction
+- ac231d05f is 3b3d655a1: fix(lorcana): available moves validate alternative-cost plays before listing them
+- 45b6cff45 is d1a61d0f8: fix(lorcana): bot scry planner uses the engine's destination filters
+- 5d53c8587 is 9b2c70459: fix(lorcana): a mandatory damage move with no legal pair resolves as a no-op
+- 591e5a1f4 is c75f8a9a9: fix(lorcana): start each player's discard choice without earlier players' cards
+- c56be0f56 is ba4987e12: fix(lorcana): public deck reveal windows expire
+- 6ee720a8a is 17a0ec99b: fix(lorcana): sing-cost boosts add to Singer and reach the planner and play options (CR 8.11.3)
+- 6c28013d0 is dcaa2298c: fix(lorcana): each-player choices start with the active player (CR 6.7.5)
+- ff2197441 is be3bde95b: fix(lorcana): revealed hands stop being visible once the reveal ends
+- 087a76bef is d69a69573: feat(lorcana): win-game and exert-inkwell effects; public inkwell reveal; distinct-name count
+- 2306a376e is 32c94217f: feat(lorcana): Hades - Dark Usurper (C3 #28a, #28b, #29)
+- ae40e4b0d is ff8c7d824: test(lorcana): promo-equivalence skips promo-only Hades - Dark Usurper
+- 3adcdc2cb is b1fde4aa4: fix(lorcana): win-game reads the live game status
+- 85c7de61d is 72425d218: fix(lorcana): public inkwell reveals expire
+- 0a40a5017 is d233b2036: fix(lorcana): bot reveals Hades - Dark Usurper's inkwell only when it wins
+- 5ce1b4726 is 8baf05a1c: fix(lorcana-cards): Hades - Dark Usurper identity, rotation and sort data
+- 441e5b53b is ae176cc5d: fix(lorcana): each-player draw, mill, lore and ink-drop effects act active player first (CR 6.7.5)
+- 59c2a6285 is ff0d1d174: fix(lorcana): blocked players keep their gain-lore replacement; test plural opponent order
+- e6c559f42 is 7feace526: fix(lorcana): Mirabel - Curious Child's reveal opens a public reveal window
+- df5c656fb is 5c8aec95c: fix(lorcana): bare reveal only exposes context targets still in hand
+- 63d02d0b9 is a3ad49f1a: fix(lorcana): bot planner spreads its ordering cap over every target combination
+- 6cbb99db3 is 50d84dd26: fix(lorcana): ordered may-effects keep their decline past the cap; overflow counts are honest
+- d70be4dab is fd56defcb: test(lorcana): the may-effect ordering-cap test needs a late combination to fail on the old planner
+- 4a5ab28ed is eefd47f20: fix(lorcana): available moves try other item combinations for the exert-items alternative cost
+- 60fe19e89 is 9530125d1: fix(lorcana): scope a zero-card discard answer to its chooser so later players are still asked
+- 64f397810 is 2a80c5a94: fix(lorcana): key a zero discard answer by the discarding player; each any-number discarder chooses on their own
+- 5b8b5bed3 is a38763c20: refactor(lorcana): drop the unreachable resolve-effect discard branch; the per-player discard fix lives in discard-effect
+- 1edd10459 is c8ede10df: fix(lorcana): gain-lore runs the per-player replacement before the zero check
+- aa0d4e5c8 is 90474772b: test(lorcana): chosen-by per-player discard tests assert every prompt
+- 992fac072 is c851cd02c: fix(lorcana): planner overflow diagnostics flag every lower-bound count
+- fd8bff845 is e7e24a28c: fix(lorcana): flag the damage-move resolution count as a lower bound
+- 683335320 is e25466334: chore(lorcana): reveal-window-expiry.ts and discard-zero-minimum-per-player.test.ts are not executable (100755 -> 100644)
+- 9a61b1ccd is cef029b7b: test(lorcana): damage-move resolution count lower-bound note (fd8bff845)
+- 9bf3e3f6e is 7c67b51a1: fix(lorcana): an any-number discard takes a selection as a discarder's answer only from that discarder's chooser
+- 711c54225 is 0d8bb7f86: fix(lorcana): planner reaches target combinations past the per-family cap
+- 111ed7020 is 42108a63d: fix(lorcana): exert-items cost search drops items the validator's target check rejects
+- 7de6b9dba is afd8d3c72: fix(lorcana): Hades - Dark Usurper tests use the real format lookup and two winners; public inkwell reveal logs its own entry
+- b0ac88df0 is f31121c12: fix(lorcana): nothing resolves after win-game ends the game; fair bot does not read its inkwell; different names use every card name
+- a88fd717c is 4bf0fea1e: chore(lorcana-cards): move Hades - Dark Usurper out of folder 015 / set15 into a promo folder
+- 2434a3d12 is 2fdb46675: test(lorcana): replay of a pre-active-first each-player log diverges when player two is active (BUG-112)
+- 207b5cfe5 is 6fc8f6cdc: fix(lorcana): add Hyperia City to Infinity and Core; Core bans My Adventure Book
+- 3b6b8f7e5 is d8f11e3c5: fix(lorcana): a public reveal window ends for a card that leaves the hand or inkwell it was revealed in
+- 773a9fbf8 is 11f5fc872: test(lorcana): bot planner quests with must-quest characters (Adventurous, CR 8.16)
+- 0c197078a is 0241b125c: feat(lorcana-cards): Oswald - Unpredictable Rabbit (D23 Collection #0)
+- 663d7c719 is 4500fc00d: test(lorcana): promo-equivalence skips promo-only Oswald - Unpredictable Rabbit
+- 875ef2825 is 04449630e: fix(lorcana): shift play records the play event before lethal-damage GSC (CR 4.3.3, 6.7.9)
+- 7545297d8 is a6e7284eb: fix(lorcana): bot no longer moves a character between two different free locations
+- 49da8950e is 6db401933: fix(lorcana): Maximus - Relentless Pursuer has no Rush
+- 7595903d0 is a4f9cec54: fix(lorcana): give the five printed-Alert cards the Alert keyword ability
+- ea0f368fc is ae2b90036: fix(lorcana): Scar - Heartless Hunter and Kanga - Nurturing Mother target "another" character
+- 618f86528 is 39020d093: test(lorcana): regression tests for the CR 2.3.0 / Hyperia City rulings
+- c3c5db2e1 is 77919ab17: test(lorcana): Rapunzel alone asserts Picture Perfect was queued before resolving
+- efdebbf8b is 3b6657ee6: test(lorcana): Ancestral Guitar adds +2 to an existing Singer (Hyperia City ruling)
+- 353e29520 is fa3469502: fix(lorcana): free play-card effects respect self-play conditions
+- 161738d04 is 56101bc81: fix(lorcana): Merlin's Wand reveal cost counts every name a card has
+- 327f52626 is 270ee81de: fix(lorcana): Thomas O'Malley's Lucky Break resolves active player first
+- 169e637c9 is eec2e9d52: test(lorcana): snapshot save/load round trip for every pending-decision type
+- 1ae6a7885 is 4067e05f0: fix(lorcana): clearMeta ignores undefined static fields when bumping staticEffectsVersion
+- d87382cde is d9082e5c0: fix(lorcana): scry play destinations respect self-play conditions
+- da3a59a07 is ade1210a5: chore(lorcana): cite CR 2.3.0 rule numbers in engine comments and tests
+- bfd72f948 is ba28db5aa: test(lorcana-cards): behaviour tests for untested set 001 cards
+- 07828e8b9 is 24bf73a2e: test(lorcana-cards): behaviour tests for untested set 003 cards
+- 58a276acf is a52e3a127: test(lorcana-cards): behaviour tests for untested set 004 cards
+- 694813d31 is e6acbb6b5: test(lorcana-cards): behaviour tests for untested set 005 cards
+- 78ad10731 is f12f5135f: test(lorcana-cards): behaviour tests for untested set 006 cards
+- 6aa5c6c0b is c22b1805c: test(lorcana-cards): behaviour tests for untested set 007 cards
+- 233b1c257 is 61b9b749f: test(lorcana-cards): behaviour tests for untested set 009 cards
+- e9d00adfd is 4b51befc3: test(lorcana-cards): behaviour tests for untested set 010 cards
+- c6b034565 is acdf67c2e: test(lorcana-cards): behaviour tests for untested set 011 cards
+- 905bd534e is f4a14dfd5: test(lorcana-cards): behaviour tests for untested set 012 cards
+- fc806196d is fa40dc652: test(lorcana-cards): behaviour tests for untested set 013 cards
+- 6bd17581b is 435a8f162: test(lorcana-cards): behaviour tests for set 001 untested cards (CHORE-75 batch B)
+- 706796d1e is 4ab31703b: test(lorcana-cards): behaviour tests for set 003 untested cards (CHORE-75 batch B)
+- c62575f30 is d470622bb: test(lorcana-cards): behaviour tests for set 004 untested cards (CHORE-75 batch B)
+- 9fb835a8b is 5878fc266: test(lorcana-cards): behaviour tests for set 005 untested cards (CHORE-75 batch B)
+- 37d5d56de is 258560e07: test(lorcana-cards): behaviour tests for set 006 untested cards (CHORE-75 batch B)
+- e830ce946 is c30afcb39: test(lorcana-cards): behaviour tests for set 007 untested cards (CHORE-75 batch B)
+- 1210d21f1 is 6ba0a5d14: test(lorcana-cards): behaviour tests for set 010 untested cards (CHORE-75 batch B)
+- 41ca8ced1 is d2d5baa18: test(lorcana-cards): behaviour tests for set 012 untested cards (CHORE-75 batch B)
+- 8d4f1903e is 031976c19: test(lorcana-cards): behaviour tests for set 013 untested cards (CHORE-75 batch B)
+- 655d331b8 is f4cfcf42e: test(lorcana-cards): tighten CHORE-75 card tests after review
+- 48ce9fff0 is b1588c9f2: test(lorcana-cards): app handoff 3 regression tests
+- 95538a8f2 is d4a648d1e: feat(lorcana): telemetry records lore and ink per own turn, the lore-goal turn and the decided turn (plan 117)
+- 3aaba0853 is 36e98c289: feat(lorcana): telemetry records which card removed which (plan 118)
+- a02520714 is 36fd68748: feat(lorcana): optional mulligan callback for fast rollouts and headless games; export the opening plan (plan 119)
+- 4f48ac980 is b0f478d45: feat(lorcana): export the bot's per-card role tags; evasiveThreat from the Evasive keyword (plan 120)
+- c41c61cc9 is e4bd68d68: test(lorcana): tests for the LorcanaJSON clarifications no test covered (plan 121)
+- adc57a656 is 4515faa49: feat(lorcana): opt-in root-level ISMCTS policy with determinization (plan 128)
+- 1bdeac5bc is 064cd85a2: fix(lorcana): ISMCTS pool never falls back to the real hidden slot contents (plan 128)
+- a608ba3cd is d2d9ba434: fix(lorcana): correct card text glitches on 11 cards, effects unchanged (plan 135)
+- 157292aed is 7b6f69af2: fix(lorcana): Cinderella The Right One, Raya Fierce Protector, Chi-Fu Imperial Advisor, Brom Bones Burly Bully keep their printed cost, count and condition (plan 138)
+- 1963e4811 is 84a82c6cd: fix(lorcana): Hana's Inkcaster removes up to 2 damage, not a flat 2 (plan 140)
+- 603293d04 is f7c936c1d: fix(lorcana): Spanish text of Scar - Heartless Hunter and Kanga - Nurturing Mother says another character; drop stale missingTests on five Alert cards; generator inputs carry the current Scar/Kanga text (plan 143)
+- 166038ce0 is 174fd5a9c: fix(lorcana): Lucky - The 15th Puppy must take all revealed cost-2-or-less characters or none (plan 169)
+- 3b62ccc8a is 78506cd4b: fix(lorcana): Sheriff of Nottingham - Corrupt Official triggers once per discarded card (plan 170)
+- e78a97b75 is c8aaf8479: fix(lorcana): Under the Sea lets the owner order the characters put on the bottom of their deck (CR 7.2.3) (plan 137)
+- 85e977b8f is 7864dc14b: fix(lorcana): Metamorphosis only shifts a character whose conditional Shift is active; Anna - Soothing Sister stays in the discard when no card left a discard this turn (plan 161)
+- bb20f5780 is 9adce8e97: test(lorcana): King Louie banished with the other character stays banished; CR 7.4.3 trigger (plan 165)
+- 05a599c4b is 69d337750: fix(lorcana): Rapunzel & Flynn Rider - Unlikely Pair FRESH START triggers once per discarded character card (plan 174)
+- 3d42ef31f is ae1dbc8ff: fix(lorcana): a classification gained from a static ability counts for other static abilities (Chief Bogo DEPUTIZE + Judy Hopps LATERAL THINKING) (plan 139)
+- 9b482022e is 18590595f: fix(lorcana): granted classifications count for static restrictions and challenge legality; skip allocation without grants (plan 139)
+- e349da910 is 4cd0b257b: fix(lorcana): automated planner sees granted classifications for can't-be-challenged restrictions (plan 139)
+- 5ea7896c4 is 2de7bdbdb: fix(lorcana): Lucifer - Cunning Cat "discard 2 cards" can be chosen with one card in hand and discards it (plan 167)
+- f4939124f is 412d39849: fix(lorcana): Teeth and Ambitions deals the second damage when Resist reduces the first to 0 (plan 171)
+- 461f14425 is 12311379f: fix(lorcana): a delayed end-of-turn banish no longer follows a character that left play (Madam Mim - Rival of Merlin ruling, plan 166)
+- 5637e8ae9 is 0169712c4: fix(lorcana): Scar - Heartless Hunter and Hades - Fast Talker resolve the second part when Resist reduces the cost damage to 0 (plan 175)
+- b54887956 is 7f60239d5: fix(lorcana): Beast - Selfless Protector redirected damage is reduced by the original target's Resist (plan 168)
+- b5a63f6d8 is f9b928b6d: fix(lorcana): Mickey Mouse - Trumpeter's Sound the Call can play a character with Shift for free (plan 164)
+- 64affc325 is 58c527d5e: fix(lorcana): challenge damage redirected by Beast - Selfless Protector is reduced by the original target's Resist, not Beast's (plan 178)
+- 292da1aae is cb765f264: fix(lorcana): a trigger can't move its card after that card changed zones (CR 7.1.6, Gramma Tala + Dr. Facilier ruling) (plan 163)
+- f16556331 is d3a6851ef: fix(lorcana): never project engine-internal zonesAtTrigger in bag payloads (plan 163)
+- ad9d8fdbc is d52ed2c6c: fix(lorcana): classifications granted until a later turn (Detective's Badge, Magical Hunny Staff) count for static abilities that filter on a classification (plan 177)
+- e4a3b593d is 7a819a635: fix(lorcana): a lethal Shift through a play-card effect keeps its own play trigger (plan 136)
+- a03798b65 is b9df218df: fix(lorcana): activateAbility accepts an amount with targets so "up to N" activated effects can choose fewer (plan 172)
+- 2b4a7811f is 5e850bfb6: fix(lorcana): activateAbility amount must be an integer; an aggregate remove-damage honors a chosen amount only when up to, capped at N (plan 172)
+- 1f5dba50a is b9fe06361: fix(lorcana): Vine Pod rejects a different-name card for its same-name free play instead of resolving with no effect (plan 141)
+- 3733a92e8 is c15b70e71: fix(lorcana): same-name-as-chosen-card play offers a picker when different full names match (plan 173)
+- d8d5795a7 is 0d4674083: fix(lorcana): static Villain/classification counts see classifications granted by Pass 1.9 (Hades - King of Olympus + The Thunderquack) (plan 179)
+- c8a616eec is ce1f8a7f3: fix(lorcana): play triggers see an entrant banished by lethal damage as it entered play (CR 6.2.3, Merida BECKON) (plan 180)
+- 8c1895dba is 8d2cc9843: fix(lorcana): exerted-entry self play triggers resolve after the card leaves play (CR 6.7.6, Merida FOCUSED ENERGY) (plan 182)
+- df0b7bbed is b041d4984: fix(lorcana): strip engine-internal eventSnapshot fields from projected pendingEffects (plan 185)
+- 01bd4fb8e is 0bfacf3b4: fix(lorcana): an each-opponent discard asks every opponent in a 3+ player game (plan 131)
+- b32401731 is 63a2a6f5e: fix(lorcana): bot reads the match lore goal instead of a fixed 20 (plan 149)
+- 51d5e3c78 is 90f5aaf8c: feat(lorcana): server adapter seats 3-4 players, forwards matchRules, one clock per seat (plan 150)
+- 625bfd6e2 is 5d7129cf6: fix(lorcana): opponents player restrictions reach every opponent in multiplayer (plan 162)
+- 863a98010 is ddfb1d7a0: fix(lorcana): redirected damage checks can't-be-dealt-damage on the original target, not on Beast (plan 186)
+- e1ffcaaba is 72e0683cd: fix(lorcana): redact hidden card data from G in playerView for non-judge viewers (plan 190)
+- 45b61ac21 is c42db5468: fix(lorcana): playerView G drops hidden-source trigger registrations, hidden ids in composite keys, and non-choice hidden ids for the chooser (plan 190)
+- de111f48d is ecb489fc9: fix(lorcana): a character played from a scry play destination enters with its entry damage (plan 191)
+- f87826669 is 8187fc2b5: fix(lorcana): a lethal entrant from a scry play destination keeps its own play trigger (plan 189)
+- 252125bd3 is 83e093e9a: feat(lorcana): a player who leaves a multiplayer game is removed and play goes on; last player wins (CR 9.2.3, 1.8.1.3, 2.3.3.4) (plan 144)
+- 9b3f4edd9 is 097604d0f: fix(lorcana): leaving player's choices resolve empty, own-turn concede runs end of turn, priority moves on (plan 144)
+- eea415c0f is 726c7d970: fix(lorcana): concede is rejected unless the acting player concedes for themselves (CR 2.3.3.4) (plan 193)
+- 9a2bc68b9 is 7c11041da: fix(lorcana): a mandatory choice a leaving player was making is skipped and the controller's effect goes on (CR 9.2.3) (plan 194)
+- 60dae54dd is de33530b0: fix(lorcana): manual* debug moves are server-only; players are refused, the server's manual* methods run as judge (plan 195)
+- 9cd891424 is 68defad30: fix(lorcana): refuse manual* moves only from a client connection; server dispatch and judge-free path unchanged (plan 195)
+- d8d2be712 is f557a4fd9: feat(lorcana): each opponent effects reach every opponent; per-opponent choices asked of each opponent (plan 145)
+- 5081c4e2d is 041e37853: feat(lorcana): opponent conditions check any or each opponent and skip players who left (plan 147)
+- 99588c7ab is 8dca7041a: fix(lorcana): "during their next turn" lasts for the target owner's next turn with 3+ seats (plan 147)
+- 6ca21b87f is b49e7ee3a: feat(lorcana): chosen opponent offers a real choice among remaining opponents (plan 146)
+- 45a941b6d is c9c479a7a: fix(lorcana): bots read a two-seat chosen opponent as its child, so 2-player planning is unchanged (plan 146)
+- 76817e54c is 1e271d59d: test(lorcana): a two-seat bot plans The Bare Necessities exactly as its printed effect (plan 146)
+- 7c3134106 is 2b941d683: feat(lorcana): Peter Pan, Goliath and Prince John's Mirror read each opponent or the turn player with 3+ seats (plan 147)
+- 1c1e805df is bcc261a8e: fix(lorcana): turn windows inside for-each-opponent count every seat; "their next turn" cards use their-next-turn (plan 196)
+- 9d05bb4d9 is d9b052131: fix(lorcana): "that player" choosers and targets resolve to the right seat with N players (plan 147)
+- b4f940860 is fba3bcee9: test(lorcana): lose-keyword and player-restriction windows inside for-each-opponent, four players (plan 147)
+- 6b33cd436 is eb962c1b3: fix(lorcana): a chosen-opponent child takes no target before the opponent is chosen (plan 197)
+- 100beea40 is 01bff3677: test(lorcana): three-player tests for Jasper - Common Crook and HeiHei - Not-So-Tricky Chicken "their/its next turn" windows (plan 148)
+- 8c5b8723d is 608a7d818: feat(lorcana): pod match preset: Core/Infinity decks, 20 lore, 3-4 seats, seeded random starting player; CR 1.8.4 tie tests (plan 151)
+- 9950d3fd3 is 9d21ea1ea: fix(lorcana): mulligan order runs in turn order from the starting player with 3-4 seats (plan 198)
+- 7660f6b24 is d6656bd0f: fix(lorcana): adapter forfeit takes an optional loserId so a clock or disconnect loss removes one seat in 3-4 player games (plan 199)
+- 03f5f4edb is bd94c8a13: fix(lorcana): ServerGameEngine.forfeit takes the optional losing seat; adapter tests reject invalid losers (plan 199)
+- 801adb01a is f06ab8119: fix(lorcana): shared ServerGameEngine.forfeit takes the optional losing seat in the agnostic-simulator copy (plan 199)
+- 4f621deea is 65139cdd3: fix(lorcana): players who left a multiplayer game are no longer opponents or choosable player targets (plan 200)
+- 7bd91f772 is 8acb195bc: fix(lorcana): replacement effects use seat distance for their-next-turn and until-start-of-next-turn windows with 3-4 seats (plan 201)
+- 3942d5fc8 is 1f256ec60: fix(lorcana): floating triggers, cost reductions and play-from-discard/under permissions use seat distance for their windows with 3-4 seats (plan 201)
+- c4b7a80e7 is 64f16c892: fix(lorcana): trigger restrictions and end-of-turn delayed triggers follow the turn owner after a removed seat is skipped (plan 202)
+- c1f572295 is 694e2a525: fix(lorcana): a player who leaves during setup is skipped and setup goes on with 3-4 seats (plan 203)
+- 33a7de8c3 is e0d29e396: fix(lorcana): clock expiry with 3-4 seats leaves the game running for the leave-game forfeit (plan 204)
+- 5b5a0c767 is 228409cda: fix(lorcana): a player may concede during the setup stages, CR 2.3.3.4 (plan 205)
+- dc798b547 is 4f75d5f3b: feat(lorcana): Coconut deck validation (60+, 4 of the Coconut's cards, singleton, 3 inks incl. the Coconut's, Bend to My Will banned) (plan 158)
+- e1c48edc6 is 6c6f2e18d: feat(lorcana): once-per-game activated abilities, per player and per ability copy (plan 153)
+- 967af0d95 is 09a0f2bc0: feat(lorcana): amounts read trigger refs; otherAbilities trigger source filter (plan 153)
+- 9c4ed5b2d is ce6f633ab: feat(lorcana): Coconut small effects: Boost cost reduction, {E} while drying, without-ability and strength-vs-each-opposing filters (plan 154)
+- 158d34d72 is 1ca4a9b51: test(lorcana): bot quests with a Sisu-allowed drying character; Boost location discount; ability-cost-reduction is beneficial (plan 154)
+- 0e3920c17 is 2fbf9e23d: feat(lorcana): grant Shift to cards outside play (gain-shift, Mickey Coconut) (plan 155)
+- 57889796b is 726c12cc5: test(lorcana): granted Shift skips same-player other names and takes Shift cost reductions (plan 155)
+- 356a7de7c is 6e2cb8490: feat(lorcana): Coconut source per player outside the game (plan 156)
+- 6378d5b6c is 8face8926: fix(lorcana): Coconut source review fixes (plan 156)
+- 2808ffe24 is 27b523fc4: test(lorcana): un-skip John Silver draw test now that trigger-subject amounts resolve (plans 153, 154)
+- fad8b296f is b18082710: feat(lorcana): Coconut definitions outside the card catalog, match glue, Scar, Ariel, Dumbo (plan 157)
+- 96202c455 is 7d4f60ced: feat(lorcana): conditional additional-inkwell and a minCost floor on cost reductions and played-actions (plan 157)
+- 4e448ed83 is 574f1ef5c: feat(lorcana): Coconuts Winnie the Pooh, Ursula, Mickey Mouse, Donald Duck, Moana, John Silver, Sisu, The Vine, Maui (plan 157)
+- b51463b96 is e263dcdde: feat(lorcana): Coconuts Stitch, Mufasa, Nick Wilde, Snow White, Pocahontas, Woody & Buzz, Peter Pan & Tinker Bell, Merida (plan 157)
+- 312b97b5d is fdb7a5b08: feat(lorcana): trigger-subject strength filter and put-under from trigger subject (plan 157)
+- 6e2ede9b9 is 57fe554f2: feat(lorcana): Coconuts 011, 015, 020, 022, 023, 025, 026, 027, 029 with tests (plan 157)
+- 50a6093ae is 81fc4407a: feat(lorcana): Coconut match preset, 25 lore and a Coconut per seat (plan 159)
+- dd12f916d is e13af8d87: feat(lorcana): Coconut Robin Hood and Scrooge McDuck, the last two of 31 (plan 157)
+- 28060f67d is 8facd1535: fix(lorcana): Coconut Scrooge McDuck choice comes before the turn or challenge goes on (plan 157 review)
+- 9de929659 is 1788afdb0: fix(lorcana): Coconut Stitch asks who gets +1 lore (plan 206)
+- f9b906f7d is 5c1f7ec46: fix(lorcana): a challenge goes on, or ends, when a player leaves during it (plan 207)
+- 17a6ffa46 is f56b4d7f6: fix(lorcana): the server adapter seats and restores real Coconuts (plan 208)
+- a0d7ecce5 is 23c599f69: fix(lorcana): the turn player gets priority back when a player leaves during a resolution (plan 207)
+- 07ce899c6 is b29b70075: test(lorcana): full restore context in the adapter Coconut test (plan 208)
+- 161274836 is 28224f2c8: fix(lorcana): a leave that finishes the turn change gives priority to the new turn player (plan 207)
+- 6ac36f4de is afbb776a4: fix(lorcana): a free-play choice offers only cards the effect can play, and one decline (plan 209)
+- 56295b7b2 is 7157a80f1: fix(lorcana): no controller prompt when only the challenging or current player decides (plan 210)
+- ece1d4f80 is 1a65c858a: fix(lorcana): a determinized copy keeps no zone entry for an undealt unseen card (plan 187)
+- bf9b6e0c5 is d1a16c273: fix(lorcana): a trigger's free play refuses a card the effect cannot play (plan 209)
+- 81d1b2390 is 5c115614f: feat(lorcana): the board-control bot inks around live Shift pairs (plan 211)
+- 7426c4002 is 24990acb6: fix(lorcana): the free-play check of a trigger reads only stored event data (plan 209)
+- e0428a6c9 is fb80501fe: fix(lorcana): the deck-aware bot weighs a targetless decline against the best accept (plan 209)
+- 43af13169 is 8bc67d70a: fix(lorcana): a free-play choice offers only cards it accepts, and the bot never activates without a target (plan 213, 214)
+- b352e8987 is f78d64e68: fix(lorcana): protection from "the challenge" ends with that challenge, and Retro Evolution Device needs a character to banish (plan 184)
+- 07f541a33 is e94ba3043: fix(lorcana): waiting triggers survive a deciding player who left, free plays refuse illegal cards, skipped questions log a decline, the bot keeps free-play actions it can't use, moves can't replace trigger data (plan 212, 215, 216, 217, 218)
+- 72e3ce997 is a48b27386: test(lorcana): cover every listed ability of the 25 most-played cards (plan 184)
+- 45bc9667d is 2765329bf: fix(lorcana): a player leaving at a prompt gives the same result as one leaving before it, and an implied banish cost is accepted again (review of plan 215, 217, 218)
+- d389458e5 is 2ef0f92f4: fix(lorcana): a free play from hand skipped when its trigger fires is logged as a decline (plan 217)
+- ebc3b8839 is d57550cc7: fix(lorcana): every skipped question about the hidden hand is logged as a decline (plan 217)
+- 5b6497aa5 is ec9650476: fix(lorcana): a player who picked an option and leaves before carrying it out counts as not having done it (plan 220)
+- 38fe7ab74 is d9674f15f: fix(lorcana): moves read the static effects of the current state after a lore or this-turn change (plan 221)
+- 72c02af5d is d79f31a44: fix(lorcana): a move that shows a hidden card cannot be undone (plan 222)
+- 9fbde8ec6 is efab18c1f: fix(lorcana): an effect no longer plays a card its player is not allowed to play (plan 223)
+- 19ad7454f is a83354269: fix(lorcana): name comparisons match two-name cards and ignore case (plan 224)
+- f369e6b2f is 470f923ec: fix(lorcana): inking a card from the discard counts as a card leaving the discard (plan 225)
+- f97baf0cf is 753089c40: fix(lorcana): Shift discard and exert-items costs need distinct cards, never the card being played (plan 226)
+- 8c406dde1 is 01e6fe26e: fix(lorcana): a Shift with a discard cost is offered only when the cost can be paid (plan 227)
+- 96f4c1640 is 589b2a0bc: fix(lorcana): cards put on the deck bottom in a random order follow the match seed (plan 228)
+- be3ef4d2b is 62df9409d: fix(lorcana): a card played from the discard can't be put on the deck bottom to pay for itself (review of plan 226)
+- a9f70f0f2 is d0e2793a5: fix(lorcana): a free play offers only cards its player is allowed to play (review of plan 223)
+- fc559e28b is 048ede431: test(lorcana): the seat test follows 2-4 seats, the legacy card map tests build their own files (plan 254)
+- 48d89f8de is 3b6f8b14a: fix(lorcana): a hidden card carries only its position and exerted state (plan 229)
+- eaa5c6bb1 is a829f088b: fix(lorcana): a move whose automatic trigger showed a card can't be undone (plan 230)
+- 41852c6d8 is 6575792bb: fix(lorcana): declining a later target can't skip a mandatory effect, and a declined 'you may' keeps the steps after it (plan 231)
+- c25335595 is 5e0fd1842: fix(lorcana): malformed move input is refused instead of throwing or matching a card (plan 232)
+- a9e71dde7 is a665617ad: fix(lorcana): the server refuses a move made for an earlier state (plan 234)
+- b2c79d328 is 7d7101daf: fix(lorcana): a chosen amount must be a whole number (plan 233)
+- 4756d2ceb is 33ffcbdfc: fix(lorcana): cards discarded to pay for Shift trigger 'whenever you discard a card' (plan 235)
+- 557cbb2f4 is 4b4a1ccf8: fix(lorcana): a trigger refuses only fractional amounts and still caps whole ones (plan 233)
+- 677bb7135 is c195cd755: fix(lorcana): the priority clock charges overtime once and a time loss names a winner still in the game (plans 236, 237)
+- 58e0564a5 is 487e923d7: fix(lorcana): keep the seat order for player ids that look like integers (plan 238)
+- deb799d10 is c6d746010: fix(lorcana): the bot's blocked-prompt count starts again after a move or an undo (plan 239)
+- 15b0a9ea3 is 139ca4193: fix(lorcana): the deck validator refuses unknown cards and invalid quantities (plan 240)
+- fbb1e2a93 is 368ff5947: fix(lorcana): cap deck-list text and drop the slow pattern (plan 241)
+- b339323fa is bbc278585: fix(lorcana): refuse to restore a snapshot that has no card ids (plan 242)
+- 5bce5ea6d is 8f8541eff: fix(lorcana): Sir Pellinore and Elisa Maza count only other characters (plan 243)
+- d619ee9b3 is b17cdd704: fix(lorcana): "can't ready at the start of their next turn" lasts on your own character (plan 244)
+- 0ed97b271 is 41418cb86: fix(lorcana): every printing of Winnie the Pooh - Hunny Wizard is a Hunny character (plan 245)
+- 292d73c44 is 25246a518: fix(lorcana): the live server no longer keeps every past state (plan 246)
+- 61659fc1c is 2c84e4888: perf(lorcana): bot target choices build no deck profile; per-turn action limit counts per player (plan 247)
+- 3ed6ab535 is 3645d2525: fix(lorcana): Sing Together is only offered when the song may be played (plan 248)
+- e2b6174a2 is 3b511b437: fix(lorcana): no viewer receives the seed or draw count of the match (plan 253)
+- 3acf599c5 is 271894153: fix(lorcana): every way a card leaves the discard triggers "leaves your discard" abilities (plan 255)
+- f6fe46f17 is c8b4966c3: fix(lorcana): printed replacement effects are read from the game, not from a shared cache (plan 256)
+- 059163204 is f6761f2e9: fix(lorcana): Merlin's Wand discounts every name the revealed cards share (plan 257)
+- 6fed6d272 is 7a94ceb20: fix(lorcana): refuse answers the prompt does not allow: unchecked playerTargets, an opposing character as your payment, an illegal mode (plan 249)
+- 984b38f03 is 907fd4753: fix(lorcana): declining a revealed card gives one result however it is declined (plan 249)
+- cf67e2114 is 4ebfbe6c4: fix(lorcana): a validator that throws is reported as an engine fault, so the host logs it (plan 232)
+- d10b15705 is 76d5f7550: fix(gateway-client): no refresh loop on a fast device clock, and release a handle once (plan 258)
+- db5bc6baa is 3c94f46af: fix(game-page-contract): replay patches can't reach an object's prototype (plan 258)
+- 89d3aa302 is e0b0c3ec6: fix(simulator-runtime): bound unpacked replay size, and list replays past a corrupt old save (plan 258)
+- a9a116b68 is a54113341: fix(shared): keep private list items in order, hide malformed private log fields, look up only real cards (plan 258)
+- 2d56f0105 is 2b65a1f8e: fix(lorcana): object property names are not cards, and read the score from the engine's own viewer state (plans 249, 258)
+- c118b4496 is 821aa4f13: fix(lorcana-engine): check every bag target that will be used, and keep modes apart from parts (plan 249)
+- 58c9e6ad6 is b775e6014: fix(lorcana-engine): "for each ... return a chosen card" asks once per repeat (Maleficent - Formidable Queen)
+- 9aabd2d98 is 32a245ecf: test(lorcana-cards): cover the missing cases of six Coconut cards (plan 252)
+- 3d2f35f09 is 559c4fe4b: fix(lorcana-engine): one rule for which modes can be picked, and a fixed-destination move needs a mover (plan 249)
+- 890e74980 is 2d3bbced4: fix(lorcana): taking a revealed card ends the choice even when its lore is prevented (plan 249)
+- 1e6fcf161 is d603342a1: fix(lorcana): a card put on top of the deck from the discard counts as leaving it (Gyro Gearloose, plan 255)
+- 715b65ace is 8bf28a28d: fix(lorcana): declining at the target prompt keeps a "once per turn" ability unused (Ares - God of War, plan 231)
+- 781820abf is 96ba044ad: fix(lorcana): the bot's blocked-prompt count also restarts after a connected player's move (plan 239)
+- 251c171ac is 0e09113e7: fix(lorcana): a move without a payload is refused instead of throwing (plan 232)
+- d7105382a is 8431587e0: test(lorcana): a connected player's move restarts the blocked-prompt count (plan 239)
+- 31825f4f5 is 4798e6339: fix(lorcana): a public log message names only cards every player can identify (plan 259)
+- eb6684e6a is ee995553d: fix(lorcana): a card facedown under another card is hidden from every player, its owner too (plan 260)
+- e0ad0f519 is 2a44bf8da: fix(lorcana): a player's own deck is hidden from them unless an effect shows it (plan 261)
+- 8cc37922a is 54657b7f6: fix(lorcana): Charles Muntz looks at the top card privately and reveals only a Kevin he takes (plan 262)
+- 9f55852f6 is 6e417e14d: fix(lorcana): Charles Muntz asks one question whatever the top card is, so nobody learns it was Kevin (plan 262)
+- 895df8c69 is 95cc59596: fix(lorcana): an effect no longer banishes or damages a card that already left play (plan 279)
+- ea9caedc0 is ab64b4b59: fix(lorcana): an effect no longer exerts a card that already left play (plan 279)
+- 093946f45 is 7597a4cbb: fix(lorcana): an ability with a chosen cost is not offered while its own cost cannot be paid (plan 280)
+- 266acd8db is 1b46969b8: fix(lorcana): a choose-one ability takes only the targets of its mode, and MegaBot cannot target itself (plan 282)
+- f93769cf4 is f549003c3: fix(lorcana): a replay exported for one player no longer holds the hidden cards of anyone (plan 263)
+- 66c1f4685 is 80ef1235f: fix(lorcana): a player replay keeps only finished move logs (plan 263)
+- 6af9acab7 is 01b568ffe: fix(lorcana): no undo once Merlin's Cottage or Roz has shown a top card (plan 283)
+- 784810520 is d2b4bf68a: fix(lorcana): no viewer is sent the id of a card facedown in an inkwell or under a card, nor their own looked-at cards (plans 284, 285)
+- f511f7e07 is d3c607a4a: fix(lorcana): a player who leaves shows nobody their hand, inkwell and deck (plan 286)
+- 6a964ddf7 is d002da224: fix(lorcana): every viewer sees faceup deck tops and Thomas O'Malley's reveal, and a look at an inkwell ends (plan 287)
+- a4ed2d639 is c699395e5: fix(lorcana): a player and the search bot can choose a facedown card their own prompt offers (plan 260)
+- 1ce84af90 is fdc63ed9c: test(lorcana): a private look at an inkwell expires too (plan 287)
+- 35bdfceb1 is 8ded03e96: fix(lorcana): a facedown card offered to a player keeps only its id (plan 260)
+- 3c6dd336d is 1869a9a27: fix(lorcana): the cards of a player who leaves move facedown in the event stream too (plan 286)
+- da5ea1d44 is 0fdd76ca0: fix(lorcana): one undo on the server takes back a move with its automatic triggers (plan 281)
+- d3bf7bbb4 is b297b1933: fix(lorcana): a player leaving the game cannot be undone (plan 286)
+- a87a99be1 is 9292cb46b: fix(lorcana): cost reductions of a card itself respect Shift, moves and shuffles report whether they happened (plans 269, 271)
+- 4719c5888 is 4b8ba3ddb: fix(lorcana): 63 card files now follow their printed text (plans 268 to 278)
+- 9ed019455 is 97b27a597: test(lorcana): Louis, Tinker Bell and Ursula tests follow the printed text (plans 271, 278)
+- 147b47e98 is 500629442: fix(lorcana): a mode with no card to choose can't be picked, and declining a chosen player's "you may" keeps the steps after it (plans 266, 267)
+- e8abd8edc is 23c7e722a: test(lorcana): run the skipped tests; Television Set shows its card only to you, a private look ends with the turn (plan 264)
+- bdfd8a32b is 1ec06dc5a: chore(lorcana): the log translation and custom event checks run with the tests and can fail, CI installs from the lockfile (plan 265)
+- 83e2a7130 is 3771937b6: fix(lorcana): an activated choose-one refuses a mode with no legal card; Finish Line, Syndrome's Remote and Yokai pay out only for what was done; Bruno and Coconut Madrigal Family trigger only on damage you remove (plans 326, 327)
+- 4e9956d5a is 41ddac26f: fix(lorcana): a choose-one mode whose condition is false stays a legal choice with no effect (plan 326)
+- 7470e0dac is 6c4ca1b76: fix(lorcana): naming a target for a choose-one mode that does nothing stays refused (plan 326)
+- 4af072e49 is 0e1881e75: fix(lorcana): your own view keeps counting your ink, hides your facedown Boost card in a waiting trigger, and matches offered facedown cards to their place (plan 329)
+- 7ab7cdfe4 is 2e43fe3ef: fix(lorcana): a deck search shows its cards only once it has begun and can't be undone after, an animation names no facedown card, your own view counts every card you played (plans 334, 335)
+- fbb5940b5 is 3865adff9: fix(lorcana): a banished character is not moved, a cost can't be its own target, choose-one takes only the targets of its mode, and ten more cards follow their printed text (plans 331, 332, 333)
+- 7fc8a16a5 is 151ac1fa4: fix(lorcana): "you may search your deck" asks yes or no before it shows a card (plan 334)
+- 063e7c8ef is 9bf901974: fix(lorcana): a search you agreed to can't be declined once you saw the cards, and a choose-one ability asks for its mode before a target (plans 331, 332, 334)
+- b7061a092 is f00e3b6b8: fix(lorcana): a player who searched their deck may find nothing, and the deck is shuffled then too (plan 334)
+- 24716f4c5 is f66e97711: fix(lorcana): the bot takes a card from a deck search, and only the answer to the search prompt can mean "found nothing" (plan 334)
+- 4088eac83 is f89adc946: fix(lorcana): cards are placed only after a nested look showed them (plan 288)
+- ff5a982d1 is 57eb610b3: fix(lorcana): a decline flag does not let early placements through (plan 288)
+- 6ab1f36f2 is 5bc71e865: fix(lorcana): quest with all checks every character when its turn comes (plan 289)
+- 19caceb61 is 4c935d1b6: fix(lorcana): the resolving player picks the order before a chooser answers (plan 290)
+- 17daa5866 is eaa55c991: fix(lorcana): a finished game can't be undone (plan 291)
+- 647ebeb08 is 616a33ba1: fix(lorcana): a shuffle can't be undone (plan 292)
+- f0499ccb8 is ff6f0aa14: fix(lorcana): a mulligan decision is final, also when the whole hand is kept (plan 293)
+- 586daa6d4 is 746919551: fix(lorcana): a required part of an effect can't be skipped for a later one (plan 294)
+- 1d1b2ee44 is c3461ecfb: fix(lorcana): an illegal card for a free play is refused with the move (plan 295)
+- 6392ac060 is 5f25c69aa: fix(lorcana): a mode that isn't printed or legal is refused with the move (plan 296)
+- 7c01994b0 is e067feace: fix(lorcana): an empty candidate list means nothing is legal (plan 297)
+- d0f76d9e6 is b4ff232d2: fix(lorcana): a card that was seen can't be located after it moves or is shuffled (plan 298)
+- 86a938ddf is 7ff65173a: fix(lorcana): a Bodyguard this attacker can't challenge doesn't protect the others (plan 303)
+- f7b87bfd8 is 9e3ddb760: fix(lorcana): John Smith - Undaunted Protector leaves the other choices free once he is chosen (plan 304)
+- 7822ad875 is aa77cdc2b: fix(lorcana): an effect for a later turn keeps the same effect that applies now (plan 299)
+- f5401e314 is 3cf19cb25: fix(lorcana): the player who would get an ink drop replaces it, also with several opponents (plan 300)
+- 7a2bec74a is 72e8ebea0: fix(lorcana): "repeat this effect" keeps the rest of the ability waiting (plan 301)
+- 74cfa8b1d is fc6981860: fix(lorcana): a static bonus with a strength condition follows the current strength (plan 302)
+- 366d8faac is 3d39bf52f: fix(lorcana): a discount for "that name" needs a name (plan 305)
+- c6be25cbb is ba741a812: fix(lorcana): Evil Incarnate's Shift is offered whenever one of its costs can be paid (plan 306)
+- ebf2c5c77 is 38d86c1bc: fix(lorcana): "for each" asks for its chosen target every time, however it is written (plan 307)
+- 40611cf2f is 1a886f167: fix(lorcana): a discard mode is offered by the rule that picks the cards (plan 308)
+- 97b91e863 is a3ab54efa: fix(lorcana): cards Bob Cratchit moves from the discard have left it (plan 309)
+- 24634eec2 is 0c6a98c0d: fix(lorcana): a card can't be exerted twice for one cost (plan 310)
+- b7d80d5d9 is 94cec19bd: fix(lorcana): the deck-aware bots quest for the win first (plan 313)
+- ae94d1b76 is 3410b4a76: fix(lorcana): the bot considers every Shift and pays with ink drops (plan 312)
+- cfb14f7b3 is 51708cf6c: fix(lorcana): clocks never give time and a skip keeps the game's logs (plans 314 and 315)
+- 285c58bdb is 5f641af33: fix(lorcana): names every object inherits are unknown cards, and bad quantities are refused (plan 316)
+- 39be2aeca is 576ce5592: fix(shared): a private value inside another one is shown only where both allow it (plan 317)
+- 0b8da838f is 8048540b3: fix(lorcana): private log values are shown only where every layer allows it (plan 317)
+- 5556a5786 is e3419632f: fix(lorcana): drop the unused log copy of the state, which kept every hand and deck (plan 318)
+- d4f893986 is 8860e89f4: test(lorcana): empty tests check their ruling or name the test that does (plan 319)
+- f95d66282 is ece0da82c: test(lorcana): the simulator suite is green and runs in full (plan 328)
+- 4d5e94ccb is d0d075af6: test(lorcana): Hades draws when the damage he deals is prevented (plan 336)
+- 231741b2c is 68e366b5e: test(lorcana): Graveyard of Christmas Future may be banished with nothing under it (plan 338)
+- d8b886012 is 8ec2d91f5: fix(lorcana): a player's replay shows the top card of a faceup deck (plan 337)
+- a75f1f21d is 33f1474de: fix(lorcana): a move the server refuses is reported as failed by the client (plan 340)
+- 7c0d94956 is 3e379a8d4: fix(lorcana): a deck search always asks, and the bot can accept it (plan 339)
+- e78bcd69e is b6007ea3d: fix(lorcana): players are not told which unseen card went into their inkwell (plan 330)
+- 0c7530b10 is 6f715300f: fix(lorcana): only characters without Reckless count for a winning quest (plan 347)
+- 303605535 is e56401357: fix(lorcana): Mim's Malice accepts John Smith as the character the damage moves to (plan 348)
+- 45865e9a1 is 0a514f32c: fix(lorcana): ink its owner has seen keeps its name for them (plan 349)
+- a039d252d is 188970f3e: fix(lorcana): the player after a skipped turn can go back to the start of their turn (plan 350)
+- 411486aed is 0b4a5b8f8: fix(lorcana): an undo the server refuses is reported as failed by the client (plan 351)
+- 3682057ca is 4d7fb5aa1: test(lorcana): cover the gaps the v0.8.5 review found (plan 356)
+- 4d5e6d3ca is a3b27bee1: fix(shared): refuse a replay ZIP with false sizes or offsets (plan 320)
+- 87dae7284 is 65ee3330f: fix(shared): limit the deck text reader in the simulator package (plan 321)
+- 960eece6e is 7827bb696: fix(shared): stop reading deck text after 1,000 lines, blank ones too (plan 321)
+- 7d262b3d8 is 7b2c468ba: fix(shared): refuse a bad list position in a replay step (plan 322)
+- e4bda50b8 is 7cee865af: fix(shared): recover the game connection after a failed refresh (plan 323)
+- 02259ebef is 413faed41: fix(shared): try the old replay copy again after a storage error (plan 324)
+- 312e23571 is a1df6c2a0: fix(shared): store presentation names every object has safely (plan 324)
+- 099a9c330 is 2ffab4401: test(shared): hand over the credentials in the tab switch test (plan 323)
+- 12337886b is 71868cc46: fix(lorcana): keep every temporary effect of a character under a Shift (plan 341)
+- de0bf337f is 682489304: fix(lorcana): Ursula - Deceiver of All replays only the song she sang (plan 343)
+- 50a9ff965 is 9a9707623: fix(lorcana): show a revealed top card to everyone and keep a forced card in hand (plan 342)
+- f4169c8db is c4c441299: test(lorcana): count the added shift state check (plan 341)
+- 3cfbbda7a is 2424ec98a: test(lorcana): the second song trigger does nothing once that song has moved (plan 343)
+- c5c199952 is a27f74120: fix(lorcana): give the same strength bonuses in every order of the cards (plan 344)
+- e14c888ff is 6675d9d5a: fix(lorcana): tell a chooser when their trigger is the next one to resolve (plan 345)
+- 520426ec0 is 7fc735fea: fix(lorcana): offer the bot item, reveal and Duo Shift payments (plan 346)
+- 4c86b94e1 is 3a61928b5: fix(lorcana): name unseen ink by its slot in a prompt (plan 352)
+- 42d1ed83f is 2a6cef948: fix(lorcana): refuse a mode that does not exist (plan 353)
+- b8a62f655 is c6a69f93c: fix(lorcana): keep the clock right when the host clock is set back (plan 354)
+- f059e7676 is 01bb95555: fix(lorcana): offer the bot a move it can pay with ink drops (plan 355)
+- d62bac5b1 is 304c70bd7: fix(lorcana): do not count a replaced banish as a banish (plan 357)
+- c85ca6a87 is dffb9513b: fix(lorcana): let every bot strategy see a quest on the turn a character is played (plan 357)
+- 4f68d3341 is 17eafa113: fix(lorcana): drop expired keyword losses and refuse a deck owner that is no key (plan 357)
+- 31221947e is 129d25702: fix(shared): refuse a file twice in a replay ZIP and keep a deleted old replay away (plans 320, 324)
+- 347d9726b is d51fedf92: fix(lorcana): take a slot as the answer in the bag, in the search bot and from a predicting client (plan 352)
+- ffb309c04 is cf41793a0: fix(lorcana): log and trigger what happens instead of a banish (plan 357)
+- 224855f6f is 5fc3f57e5: fix(lorcana): let every bot strategy see a quest another card allows (plan 357)
+- 7127cd5e8 is a1e38101f: fix(lorcana): take a slot only for ink the answered prompt offers, and never name the card in a refusal (plan 352)
+- b135f084d is 3db5163b5: fix(lorcana): count every card of a stack that goes into an inkwell (CR 7.5.2) (plan 357)
+- 74679f02e is d3e450b58: fix(lorcana): ask the player before Fairy Godmother reveals their top card (plan 342)
+- 5d72a5dee is 85aa0c0eb: fix(lorcana): let the bot find cards with the same name for a reveal cost in any hand (plan 346)
+- a771ef764 is 41dba1a9a: fix(lorcana): refuse a guess of the card in an ink slot like any other wrong answer (plan 352)
+- 93bf3d767 is 095c9a71f: fix(lorcana): cards that go into an inkwell together do not trigger each other (plan 357)
+- aa56d7ab5 is 64748e42f: fix(lorcana): report when reveal costs are cut at the search limit (plan 346)
+- 95b165dbc is 17aedc582: fix(lorcana): give one refusal for every wrong answer to an ink slot (plan 352)
+- 564125575 is d0cfbdc50: fix(lorcana): report a cut reveal cost also for many cards with one name (plan 346)
+- 3b4403cbc is 0d111b8f3: fix(lorcana): refuse a player's message that names unseen ink by its card id (plan 369)
+- 3371021fa is 671019c6f: fix(lorcana): read the card names once for a deck list (plan 358)
+- 39e31e8d2 is 1c003926a: fix(lorcana): offer the bot the first payments of a large hand and both sides of a discard or banish (plans 359, 362)
+- 04bc0d720 is 395dc62a6: fix(lorcana): refuse manual damage, lore and ink drops that are not a count (plan 360)
+- 08faf82d0 is 75757dc55: fix(lorcana): let the bot read an opponent who is still in the game (plan 361)
+- ceabf52b8 is cb99182ff: fix(lorcana): keep reveals and only one set of defaults when a compact view is read (plans 363, 364)
+- 05d8e8b19 is 71acc7bd9: refactor(lorcana): remove the unused security checks (plan 365)
+- a0f0bf0f0 is 231fae765: fix(shared): regenerate the native protocol schemas (plan 366)
+- 98e4679da is 5a7ad86a1: fix(shared): copy each old saved replay once, also after the page is loaded again (plan 367)
+- 58d3bddcb is 51867d75b: test(shared): give the scroll cue test a matchMedia and cover reduced motion (plan 368)
+- cb7b30985 is f09ba6adb: fix(lorcana): mask unseen ink ids in a player's message instead of refusing it (plan 369)
+- 0c0caa982 is 4e1f9263a: fix(lorcana): read whose cards a discard option means as before (plan 362)
+- e24512b44 is ebfd9f980: docs(lorcana): drop the removed security file from the audit (plan 365)
+- 874c6345f is 1e696d794: fix(lorcana): offer the bot only characters that can pay an exert cost (plan 359)
+- 6361704c6 is 80aa21c9c: fix(lorcana): keep the reveals of a compact view as they were sent (plan 363)
+- aa9336c6b is c46f10519: fix(lorcana): let the search bot ignore the lore of a player who left (plan 371)
+- faba3e5e9 is 808883755: fix(lorcana): send each connection only what its player may see (plan 370)
+- b036eb26b is 14f3704b0: fix(lorcana): read a move a host passes on for a player like one from a connection (plan 372)
+- 23c33339d is fc6647461: test(lorcana): cover the names a connection keeps and a host's command for a player (plans 370, 372)
+- f7416ed2f is c8d90c4e5: fix(lorcana): filter a connection only when the host asks for it (plan 370)
+- 2c87370d2 is 8d138824e: fix(lorcana): send every connection the same state of a move (plan 370)
+- b8dd76b99 is 44f4558ca: fix(lorcana): refuse cards sent along with an answer that asks for none
+- 4179fc5aa is 22cbe5a09: fix(lorcana): check targets sent with a mode in every move, by the prompt of that mode
+- aa978491f is 15b258783: fix(lorcana): a client on its own view plays by the same rules (plan 373)
+- 9e63a62b3 is 9467d1d8a: fix(lorcana): check the cards of a wrapped choice, and let the bot plan each mode by itself (plan 374)
+- 912dfefab is ec73494f7: fix(lorcana): send each connection only its own view by default (plan 370)
+- 15b88278d is f7d973d66: test(lorcana): read the player who is asked from the state (plan 374)
+- c04c31e68 is afb7e1b0d: fix(lorcana): the bot sends no card or player with an answer that asks for none (plan 374)
+- 08d92ae62 is e5471b54d: fix(lorcana): the bot keeps a character that must be chosen among its targets (plan 375)
+- a0e5ed7a2 is 3ba58f311: fix(lorcana): a client waits for the server when a card it can't name is revealed (plan 373)
+- 051e0b651 is 239bc19b2: fix(lorcana): only the player who has to choose may name the card (plans 373 and 376)
+- 1ed9b9ee7 is 08b27f664: fix(lorcana): a player can't name a card in another player's hand (plan 376)
+- 1b33d7f30 is 75cd000d2: fix(lorcana): a player can't choose what an opponent discards, and the bot lists no such card (plan 376)
+- a8ad51b9b is acc71de6e: fix(lorcana): a card in another player's hand is refused unless this player is asked for it (plan 376)
+- d908535f0 is ae7527298: test(lorcana): use a plain character for The Return of Hercules (plan 376)
+- 0888c14be is 6c5fd9b6d: fix(lorcana): the bot finds an answer to every prompt, past its search caps
+- d536f282d is a3e6d2abe: fix(lorcana): play an action by the targets its check accepted, and make a guess at a deck cost the play
+- cd5cd7a71 is a2b057185: test(lorcana): random games with real cards check every step
+- 118a5c8ba is 32ac15f8e: test(lorcana): random real-card games know a public reveal, and run short by default
+- c64680299 is 4610f1fa5: fix(lorcana): no extra field makes a guess free, and a big discard is answered at once
+- 6b56eed7f is ec6e662d1: fix(lorcana): the bot lists several ways to discard many cards, not one
+- aedd75d77 is d7d0b01f6: fix(lorcana): a big discard keeps the most expensive cards, a big choice the forced one
+- 130c037fc is 13b086c48: fix(lorcana): the bot reads each card once per state when it lists its moves (plan 386)
+- 7474a613b is adb8964ef: fix(lorcana): cached static effects also compare the marks of the private zones, status and priority (plan 386)
+- d38601ffe is cd468efb4: fix(lorcana): Resist applies before damage shields, and damage it lowers to 0 still counts as dealt (plans 387, 388, 389)
+- 5cb5c95df is cc2404f80: fix(lorcana): Madame Medusa - Diamond Lover and Mother Gothel - Knows What's Best need their damage dealt, and a shield against dealt damage leaves counters put on Beast alone (plan 387)
+- e68f336c8 is c08d203c9: fix(lorcana): John Smith - Undaunted Protector is the character damage is moved from when he can be (plan 390)
+- 37b0265fb is de1576555: fix(lorcana): John Smith is the source also without damage on him, and with Mystical Rose (plan 390)
+- f8a733589 is 73c974274: fix(lorcana): a card revealed by Kristoff's Lute or Dash Parr can be paid with ink, Shift or singing, and is discarded when not played (plan 391)
+- 9ffe00182 is 953849116: fix(lorcana): NO! is always an answer to Do You Want to Build A Snowman? (plan 392)
+- 2490d000d is 5f026bf8a: fix(lorcana): Vaiana - Adventurer of Land and Sea counts as Moana, by name and in a deck (plan 393)
+- 038298507 is 1226bec15: fix(lorcana): a deck with The Glass Slipper needs exactly 2 copies, in Coconut too (plan 397)
+- 41113fcc4 is 71eae99bc: fix(lorcana): a revealed card can also be paid with Duo Shift or a granted Shift, and an odd answer never leaves it on the deck (plan 391)
+- 76c94599c is c23e55f7e: fix(lorcana): a revealed card can be paid for with its own printed alternate cost (plan 391)
+- 08541d7a4 is 7b31d9d56: fix(lorcana): the May enter exerted rewards ask whether the player chose it (plan 394)
+- 62bfa0d4c is 3637bcf38: fix(lorcana): a keyword gained for a time ends for good while the card has it anyway (plan 395)
+- c5f6804cd is ba18320f1: fix(lorcana): Retro Evolution Device may play nothing, and a replaced banish still pays its cost (plans 396 and 398)
+- 100b95740 is 9e8a1efc1: fix(lorcana): Baymax - Amped Up replaces one ink drop of a gain (plan 399)
+- ef63206ca is d4ec4dd60: fix(lorcana): looking at more cards than the deck holds no longer blocks the game (plan 407)
+- 2310abc51 is 75cd6157b: fix(lorcana): the bot counts only the legal options of a question (plan 391)
+- ceec40c23 is 8cff1cf95: test(lorcana): John Silver readies a character whose Resist lowers the damage to 0 (plan 387)
+- 383f05f83 is c85e1154a: fix(lorcana): an empty answer declines the play of Retro Evolution Device and Bibbidi Bobbidi Boo (plan 396)
+
+## ink/roadmap (320 commits)
+
+- 47e252b97 is c47c3475d: docs(roadmap): engine roadmap home on ink/roadmap
+- 2f399f292 is b24833f58: docs(roadmap): engine repo folder is now /Users/jp/Desktop/Dev/tcg-engines
+- 4914d0066 is 58cd3f419: chore(roadmap): install roadmap 0.19.0, agent 0.7.0 and roadmap commands; keep engine adaptations
+- 1b3adfec3 is e08fe3218: chore(roadmap): gameplay bugs first (5, 19, 10, 9); app-patched bugs after promos; drop FEAT-24 (Illumineer's Quest out of scope, owner ruling)
+- 9af8b91a5 is 52d2a4283: chore(roadmap): move app-patched bugs (11, 12, 8) ahead of promos so engine fixes retire the app's corrections and known-wrong entries
+- a98651d5a is fec8ee5c5: chore(roadmap): BUG-5 done (3 stale once-per-turn tests, fix/lorcana-once-per-turn-stale-tests baab0c555); file BUG-29 for Alma under Sing Together
+- 08cbc434b is c8329caf2: chore(roadmap): BUG-19 done (scry planner filtered looks, fix/lorcana-scry-planner-filtered-looks 5ca0d2ca1); app handoff note
+- 35951b3c0 is 70100f60e: chore(roadmap): BUG-10 step 1 (ink-drop pay-cost repro, fix/lorcana-pay-cost-ink-drops 96791a533); rule-source ruling
+- 9a9cfcd52 is 55a0b26fe: chore(roadmap): BUG-10 done (ink drops pay a trigger's pay-cost, fix/lorcana-pay-cost-ink-drops 96791a533); app handoff note
+- 987b872e5 is 6902db1a9: chore(roadmap): BUG-9 step 1 (Gigi Alert definition repro)
+- 592951c56 is 6553486c5: chore(roadmap): BUG-9 done (Gigi Alert definition, fix/lorcana-gigi-alert 05c82201e); app handoff note
+- 9e4aeee0d is 79a2571ee: chore(roadmap): BUG-11 step 1 (Anna free discard mode repro)
+- 9e07677b9 is 6d839f737: chore(roadmap): BUG-11 done (Anna pays before choosing, fix/lorcana-anna-pay-before-choice fcbae1e2c); app handoff note
+- a50b272d0 is 025d25410: chore(roadmap): BUG-11 step 3 checked (suites at baseline); item complete
+- c4962dd63 is 51b36ea43: chore(roadmap): BUG-12 step 1 (duration repro tests)
+- bb5f44182 is 384b5817d: chore(roadmap): BUG-12 done (Iago bc56a8d38, Rapunzel 99c38b92f, Gazelle 9349fdccf durations); app handoff note
+- 4c90a0fff is fb22daf97: chore(roadmap): BUG-8 step 1 (Leaning Tower exactly-four repro); ruling source
+- 005d304d3 is 291dc47d9: chore(roadmap): BUG-8 done (Leaning Tower exactly four, fix/lorcana-leaning-tower-exactly-four 6a1ba8de8); app handoff note
+- 020f42df3 is 948f03a7d: chore(roadmap): internal changelog for BUG-8, 9, 11, 12 (CLI output missed in earlier commits)
+- a124ca169 is ca2debdbc: chore(roadmap): BUG-29 plan filled in; step 1 (Alma Sing Together repro)
+- f04861541 is 1295ba430: chore(roadmap): BUG-29 done (one-or-more singers trigger once per song, fix/lorcana-one-or-more-singers-once-per-song e135ce19d)
+- 07fb3b9c3 is b451d2f6f: chore(roadmap): BUG-20 step 1 (Pocahontas PD1 cost repro)
+- d1377dca3 is f10a506c8: chore(roadmap): BUG-20 done (Pocahontas PD1 promo cost exactly 1, fix/lorcana-pocahontas-pd1-cost-exactly-one e7faa1583)
+- 413ba3476 is 9c66deb1a: chore(roadmap): app stack 2026-12-04 handoff note (febf86cc6 + 11 fixes, suites 32/2, 0 new)
+- 8212d4ec7 is 3cecc1025: chore(roadmap): BUG-21 step 1 (D23 promo text repro); printed-text source ruling
+- 47752a0f5 is e4d4877f5: chore(roadmap): BUG-21 done (D23 promo text matches base, fix/lorcana-d23-promo-text-matches-base 4a6c7c2e4)
+- 08f1c425c is a78660774: chore(roadmap): remove BUG-23 (Moana and Vaiana P2-026 are two official EN printings, not a duplicate); park the Vaiana name-matching question
+- 585f70bca is bb84fc81e: chore(roadmap): FEAT-25 step 1 (promo universe from dlpromos, Mushu Report, lorcanaplayer: 110 printings without an engine file); step 2 waits on the owner
+- dcc87cdfb is b7ea522a3: chore(roadmap): FEAT-25 step 2 waits on the owner (promo printing files wanted?)
+- e1732a86b is 77c40235f: chore(roadmap): CHORE-27 step 1 (D23 16/16 verified; app's 13 rows are the 2022/2024 Expo collector sets); step 2 waits on the owner
+- fe028c552 is e06cb7d7c: chore(roadmap): REF-28 step 1 (promo equivalence test red on 6de59de1c)
+- 875231e6f is 262f2a8d0: chore(roadmap): REF-28 done (promo equivalence test, refactor/lorcana-promo-equivalence-test 8d03a7309)
+- 8d8cc3bcc is c9185c92a: chore(roadmap): BUG-3, 4, 6 done (stale card tests: ceef59765, e34c86f65, 6a0255db6); BUG-7 done (discard chooser fix bbd2dabec, seat guard drafted for upstream)
+- fa76647e7 is b6f2465b7: chore(roadmap): CHORE-13 done (W42/W43 change no Lorcana code; W43 bumps bun to 1.4.3)
+- aea2b3c61 is 37c8133a3: chore(roadmap): CHORE-13 step 3 (rebase recommendation)
+- a3402e539 is 15a5b5b71: chore(roadmap): CHORE-15 step 1 (upstream state: #235-#238 open, no Lorcana fix in W42/W43); step 2 waits for the next sync
+- 0146b2252 is 91ae4b12c: chore(roadmap): CHORE-26 done (DIS/EPCOT promos classified from the owner's sources); FEAT-30 filed for promo-only cards with no definition
+- 0621ee500 is 3423d8829: chore(roadmap): app stack handoff 2 (78dab91a0: +6 fixes, cards 7 env-only fails, engine 1)
+- 5168b0c0b is d9a65c66b: chore(roadmap): FEAT-25 done (name resolution is enough, no promo printing files); CHORE-27 mapping handed over, waits on the app
+- 4ac878295 is 8dc948bf4: chore(roadmap): CHORE-14 done (Ambush! issue upstream #240; seat question #241)
+- ab4695404 is bb176ea8b: chore(roadmap): CHORE-27 done (13 app D23 rows map to no engine file; delete under app BUG-316); CHORE-15 tracks #240, #241
+- 283eb9182 is 96b9f9664: chore(roadmap): CHORE-27 step 3 checked
+- 727b4778d is 500db6a12: chore(roadmap): plan v0.1.1 — BUG-31..36 audit-found engine bug candidates (reproduce first) and CHORE-37 full ability audit
+- 3b3600572 is 60eb7aaac: chore(roadmap): file 2026-12-09/10 audit findings (BUG-39..81, CHORE-38, CHORE-75) with repro tests; plan FEAT-82 fast rollout for app #1266
+- b468aff37 is f65d8c20e: chore(roadmap): FEAT-82 done — fast rollout APIs pushed as feat/lorcana-fast-rollout 7c66366ebad97a81338194917670a0b1eb25cf29; app #1266 return handoff
+- f6495de81 is b79144e6a: chore(roadmap): CHORE-38 steps 1-2 — audit suite on ink/audit-suite, repro baseline at 78dab91a0; pin-candidate handoff template
+- b801c21a2 is 14e43580e: chore(roadmap): CHORE-38 done — audit regression suite on ink/audit-suite; gate passes on pin candidate 7c66366eb (repro 0 regression, fuzz 1200/1200 same as baseline)
+- 3fe57bea7 is d15abda1c: chore(roadmap): remove BUG-32, BUG-34, BUG-35 (audit 2026-12-09 refuted: engine correct, app ability-audit harness gap)
+- 5521fdb05 is bdfccfa52: chore(roadmap): BUG-31 steps 1-4 — fix/lorcana-modal-after-self-banish 4a922fd77, suites clean, verifier confirmed; cherry-picked to ink/app-stack-2026-12-11
+- f2bb72943 is 2864c7fbe: chore(roadmap): BUG-31 re-map step evidence (template + plan checklists)
+- d058013e8 is b6b6b4797: chore(roadmap): BUG-39 steps 1-7 — fix/lorcana-mulligan-shuffle-and-input-checks 35b5fe663, verifier confirmed; on ink/app-stack-2026-12-11
+- 4e7d9e466 is 409ba2893: chore(roadmap): BUG-40 steps 1-7 — fix/lorcana-after-challenge-bag-active-player-first c23e92aa7; on ink/app-stack-2026-12-11
+- af44edfe0 is 5731377cc: chore(roadmap): BUG-33 steps 1-7 — fix/lorcana-activated-if-condition eb4a92fc2, verifier confirmed, census note; on ink/app-stack-2026-12-11
+- 97aaa596b is 09443f527: chore(roadmap): BUG-41 steps 1-7 — fix/lorcana-until-start-of-next-turn-window 0a7894602; on ink/app-stack-2026-12-11
+- 128a0aff2 is 543401227: chore(roadmap): BUG-43 steps 1-7 — fix/lorcana-secondary-if-condition-at-resolution f5b12ad83, census note; on ink/app-stack-2026-12-11
+- a9b277d1c is 7a1e058b6: chore(roadmap): BUG-42 steps 1-7 — fix/lorcana-temporary-valued-keyword-stacking 6a3e91d99; on ink/app-stack-2026-12-11
+- 3a91e4a12 is 319455b3f: chore(roadmap): BUG-45 steps 1-7 — fix/lorcana-opponent-turn-gate-uses-turn-owner a8980e280; on ink/app-stack-2026-12-11
+- 67a62a80c is ce69086bd: chore(roadmap): BUG-46 steps 1-7 — fix/lorcana-gantu-cost-increase-paid bcac74756; on ink/app-stack-2026-12-11
+- bd78b506a is 78b71fb27: chore(roadmap): BUG-44 steps 1-7 — fix/lorcana-if-condition-type-unsupported 49fc22761; on ink/app-stack-2026-12-11
+- b5b6f990a is ce9f91f93: chore(roadmap): BUG-48 steps 1-7 — fix/lorcana-move-cost-reductions-stack 319774a5c; on ink/app-stack-2026-12-11
+- c8364c91e is aea1d9bd8: chore(roadmap): BUG-51 steps 1-7 — fix/lorcana-marshmallow-ready-limit-characters-only 8dd4129fe; on ink/app-stack-2026-12-11
+- 4e220d654 is b3af309ea: chore(roadmap): BUG-49 steps 1-7 — fix/lorcana-reckless-pass-turn-check 4663a25d1; on ink/app-stack-2026-12-11; style commits for 3 earlier test files
+- de5fb37c2 is f810b5299: chore(roadmap): BUG-50 steps 1-7 — fix/lorcana-restoring-atlantis-characters-only b928504fd; on ink/app-stack-2026-12-11
+- dcf7c4af5 is 53cb6a164: chore(roadmap): BUG-47 steps 1-7 — fix/lorcana-next-play-reduction-consumed-by-alt-cost 46054cc53; on ink/app-stack-2026-12-11
+- aaf788447 is 6eb7c8a91: chore(roadmap): BUG-52 steps 1-7 — fix/lorcana-mr-big-current-strength 72e3baa5d; on ink/app-stack-2026-12-11
+- e84f5f818 is 773dad36f: chore(roadmap): BUG-54 steps 1-7 — fix/lorcana-bodyguard-ready-vs-can-challenge-ready ffe329bd6; on ink/app-stack-2026-12-11
+- 645bcda69 is 0b633f26e: chore(roadmap): BUG-55 steps 1-7 — fix/lorcana-lore-win-tie-turn-order ac73e41a7; on ink/app-stack-2026-12-11
+- e63ac2eb7 is 80637eeb8: chore(roadmap): BUG-79 steps 1-7 — fix/lorcana-delayed-next-turn-trigger-timing f751098db; on ink/app-stack-2026-12-11
+- ef1702bb6 is 72d85b39c: chore(roadmap): BUG-53 steps 1-7 — fix/lorcana-cant-gain-lore-locations-and-quest-events 3082a8c9a; on ink/app-stack-2026-12-11
+- b802072c5 is 83df02048: chore(roadmap): BUG-36 steps 1-7 — fix/lorcana-deck-building-card-rules 9f1c62ff0; on ink/app-stack-2026-12-11
+- 7af820604 is d9198b791: chore(roadmap): BUG-78 steps 1-7 — fix/lorcana-zero-willpower-banish 41f6d934c; on ink/app-stack-2026-12-11
+- d85289dd8 is cf12d27c3: chore(roadmap): BUG-33 step 8 — suite evidence
+- 79f94acec is dd2dcf39e: chore(roadmap): BUG-57 steps 1-7 — fix/lorcana-raya-guardian-ready-at-location 06f228834; on ink/app-stack-2026-12-11
+- 62a1c150b is 30d7cfcff: chore(roadmap): BUG-56 steps 1-7 — fix/lorcana-chernabog-creature-of-the-night 2ec15c160; on ink/app-stack-2026-12-11
+- e63f5d751 is e84b2af87: chore(roadmap): BUG-58 steps 1-7 — fix/lorcana-honey-lemon-pay-2-ink a77e0627e; on ink/app-stack-2026-12-11
+- 1bb788bde is bdff889ee: chore(roadmap): BUG-59 steps 1-7 — fix/lorcana-activated-ability-ink-costs e72c32e22; on ink/app-stack-2026-12-11
+- d472f8235 is 782f54e0a: chore(roadmap): CHORE-37 step 1 — group the 1,574 unverified abilities; probe slices
+- 32e4d0ad0 is 76147d900: chore(roadmap): CHORE-37 steps 2-4, 6 — 1,574 abilities classified (11 a, 1,496 b, 65 c, 2 unprobed); BUG-83..87 filed
+- 581581853 is 4c678b381: chore(roadmap): CHORE-37 ruling — correct step 3 (a) count
+- 35012ca17 is 74c3f14b2: chore(roadmap): v0.1.1 stack gate — 26 items on ink/app-stack-2026-12-11 a95906d9b; CHORE-37 fuzz step; pin-candidate handoff
+- b1e10dfea is 3619ef963: chore(roadmap): v0.1.1 complete — 26 fixes on ink/app-stack-2026-12-11 a95906d9b, CHORE-37 audit done
+- 741bfb11a is 92117acb2: chore(roadmap): plan FEAT-88 headless sim speedups for app #1323/#1326 in v0.1.1
+- cd01fcdaf is a2269a568: chore(roadmap): FEAT-88 step 1 — measurements and design ruling
+- 3776160fa is 727119e88: chore(roadmap): FEAT-88 step 2 — headless option
+- a94286725 is 61e25284b: chore(roadmap): FEAT-88 steps 3-4 — match template and telemetry
+- 9bb81149f is ced4c65f1: chore(roadmap): FEAT-88 done — headless sim APIs on ink/app-stack-2026-12-11 fd9638fe8; app handoff
+- caff4a7cb is 829c8a5ed: chore(roadmap): release v0.1.0 and v0.1.1; CHORE-15 open steps split to CHORE-89 in v0.1.2
+- 26641281d is 7ebf55ee2: chore(roadmap): ink/app is the single app branch; retire dated stack branches
+- f3ef12378 is 2b36316e7: chore(roadmap): plan FEAT-90 static-effect registry cache for app #1323/#1326 in v0.1.2
+- 9dfebdd3f is 042976f07: chore(roadmap): BUG-60, BUG-61 steps 1-7 — fixes and suites on hp
+- f9381d070 is a784f60b7: chore(roadmap): BUG-62, BUG-63 steps 1-7
+- 42d029c1b is f2956eec3: chore(roadmap): BUG-64 steps 1-7; file Pocahontas and Magical Hunny Staff bugs
+- b94a347c2 is f4fb8d3d7: chore(roadmap): BUG-65 steps 1-7; BUG-66 plan filled
+- 510c4cf78 is 32fa35327: chore(roadmap): BUG-66, BUG-67 steps 1-7
+- 15de36ad5 is 5d8405dab: chore(roadmap): BUG-64 step 9 (Pocahontas), BUG-68 steps 1-7
+- c2cadea31 is a983eb2ae: chore(roadmap): BUG-81, BUG-83 steps 1-7
+- d82701261 is cdd020cca: chore(roadmap): BUG-81, BUG-83 steps 1-7
+- 0814948d1 is 815d50ee0: chore(roadmap): BUG-84, 85, 86 fixed on branches; file BUG-91 planner filter gap
+- f437a4d97 is 3a2cd2f9a: chore(roadmap): BUG-87 fixed on branch
+- ca4e82947 is 239728fb4: chore(roadmap): v0.1.2 bug fixes landed on ink/app 52dec9483 — BUG-60..68, 81, 83..87 done; pin-candidate handoff
+- 089f15bea is a49daee64: chore(roadmap): FEAT-90 plan — scope, design constraint, acceptance and steps
+- f12071347 is 47d318ee5: chore(roadmap): FEAT-90 step 1 — profile and cache design
+- 89e8c1398 is 2a906631c: chore(roadmap): FEAT-90 step 2 — registry cache built and reviewed
+- c220ad777 is 92de4f2a8: chore(roadmap): FEAT-90 done — static-effect registry cache on ink/app 0036b8df8 (-17.8% p50 bot games and goldfish); app handoff
+- b81ef96b7 is 30c700326: chore(roadmap): BUG-80 ruling — CR 2.2.0 8.11.3: Singer and +N cost-to-sing boosts add
+- 77a199a21 is 1e708e6ce: chore(skills): lorcana-research skill with Comprehensive Rules 2.2.0 text and card-data sources
+- ad6981987 is fc7b91eee: chore(roadmap): BUG-72 done — planner keeps the first answers past its search cap (ink/app 6e21c5f41); BUG-92 filed for Juju
+- 3099f1c50 is ff23cc3b6: chore(roadmap): BUG-72 step 5 — on ink/app 6e21c5f41, acceptance marked, handoff note
+- 2237dde8e is 3899337eb: chore(roadmap): BUG-73 done — bot skips copy-to-copy location moves (ink/app ebc122d49); idea for the different-location loop
+- 8b55ab101 is c4eea3f40: chore(roadmap): idea — cap free location moves per bot turn (BUG-73 gap)
+- cfa88edfe is bae44512e: chore(roadmap): BUG-76 done — zero-card Desperate Plan discard finishes (ink/app 98a41ff16); fuzz action-limit 0
+- 82a90a9ca is 718d3da99: chore(roadmap): BUG-77 done — two planner gaps fixed (ink/app 1b0098659); fuzz 1200/1200 winners; BUG-93 filed
+- 520911f21 is bfcf226a6: chore(roadmap): BUG-69 done — search-deck reveal to all players (ink/app 3e2836781); follow-up bug for never-expiring reveal windows
+- e0b3f548a is 1eba990c3: chore(roadmap): BUG-70 done — look-at-hand private to its controller (ink/app 0d034abf7); BUG-94 retargeted to 0.1.3
+- 11ec43065 is f1239fe50: chore(roadmap): BUG-71 done — projection hides another player's private selection (ink/app ee959f6a7)
+- 42fff701d is 5efd471b6: chore(roadmap): BUG-74 done — available moves validate alt-cost plays (ink/app ac231d05f)
+- 5a8daeefc is 49b33ba59: chore(roadmap): BUG-91 done — planner shares the engine's scry filters (upstream branch); tests on ink/app 45b6cff45
+- 431a90452 is 3ec6c026d: chore(roadmap): BUG-92 done — no-pair damage move fizzles (ink/app 5d53c8587); fuzz 1200/1200 winners
+- fa66f0d8f is 0835d5a6b: chore(roadmap): BUG-93 done — each player's discard choice starts empty (ink/app 591e5a1f4); follow-up bug for each-player choice order
+- 475cfc22d is 9db30f6b4: chore(roadmap): BUG-94 done — public deck reveal windows expire (ink/app c56be0f56); BUG-96 filed
+- bfb729a7d is 6b39f0176: chore(roadmap): BUG-80 done — sing-cost boosts add to Singer (CR 8.11.3), planner and play options read them (ink/app 6ee720a8a); v0.1.3 complete
+- 558340606 is 58c9a0134: chore(roadmap): v0.1.3 review — 13/13 items match spec; BUG-97/98/99 filed for v0.2.0; handoff note export correction
+- 6513a1595 is b2abbef52: chore(roadmap): BUG-95 done — each-player choices start with the active player (ink/app 6c28013d0); BUG-100 filed for v0.2.0
+- ec804b717 is aa13aea41: chore(roadmap): BUG-96 done — revealed hands expire (ink/app ff2197441); BUG-101 filed for v0.2.0
+- c1a588f52 is a4e3d988f: chore(roadmap): release v0.1.2 and v0.1.3; CHORE-89 retargeted to v0.2.0 (upstream idle since W41)
+- beee4f3e1 is 18249bfb0: chore(roadmap): FEAT-30 plan — Hades - Dark Usurper only; Oswald parked until its text is published
+- 4e80d348c is c348c0334: chore(roadmap): FEAT-30 step 1 — Hades card data and inkable recorded
+- 42189047d is b4b74ffe8: chore(roadmap): FEAT-30 done — Hades - Dark Usurper with win-game effect (ink/app 5ce1b4726)
+- ce001ffc8 is f19c94c03: chore(roadmap): BUG-100 done — each-player effects act active player first (ink/app 59c2a6285)
+- 23fc33b8b is e323f0618: chore(roadmap): BUG-101 done — Mirabel reveal opens a public window (ink/app df5c656fb)
+- a655f3df1 is 837fea736: chore(roadmap): BUG-97 done — planner ordering cap covers every combination (ink/app d70be4dab)
+- 0cb7c2bf4 is 5a4258de3: chore(roadmap): BUG-98 done — exert-items cost tries other combinations (ink/app 4a5ab28ed)
+- de4ca7206 is 337224c3b: chore(roadmap): BUG-99 done — each-player any-number discards ask every player (ink/app 5b8b5bed3)
+- e64effaa8 is fd95310bd: chore(roadmap): release v0.2.0 — review clean (3 Opus verifiers, 0 blockers); CHORE-75 and CHORE-89 retargeted to v0.3.0
+- 734276e42 is 07bd96ac0: chore(roadmap): cut v0.2.0; CHORE-89 to v1.0.0 (upstream-gated); file v0.2.0 review findings as BUG-102..106 in v0.3.0
+- 11b98dc86 is 4e16d95a2: chore(roadmap): Fable adversarial review of v0.2.0 — BUG-100 ruling source corrected (unofficial); findings filed as BUG-107..112 in v0.3.0
+- 27c754ea3 is 7d2fefd22: chore(research): CR 2.3.0 (effective 2026-10-16) replaces the 2.2.0 copy in lorcana-research
+- 1397ca821 is 11b000b7a: docs(notes): Format Coconut deep research — official sources, engine design, card audit, live probes
+- 4800df9af is 831d60922: chore(roadmap): CR 2.3.0 / Hyperia City conformance filed for v0.3.0 (CHORE-113, BUG-114, BUG-115, CHORE-116); thin-client session interface idea parked
+- e6efe6310 is f4ef0560e: chore(research): add LorcanaJSON (clarifications, errata, historicData) as a card-data and rulings source
+- e59db2f7b is 6225fa1ff: chore(roadmap): file app handoff 2026-12-19 asks 1-4 and the LorcanaJSON clarifications check in v0.4.0 (FEAT-117..120, CHORE-121); ask 5 parked
+- 0a5f850cd is 7f5d505ec: chore(roadmap): tidy the Idea Incubator — drop 3 closed not-a-bug plans (#32, #34, #35), 3 superseded or out-of-scope (#22 by REF-28, #23 not-a-bug, #24 owner ruled IQ out of scope), and app ask 5 (types already expose phase triggers and location subjects)
+- 06574ec0d is 9ee555973: chore(roadmap): BUG-122 filed and reproduced (two different free locations loop the bot; fivem ink/app 5b8b5bed3, 200 actions, no pass)
+- 9c509bfcd is 36add8ffe: chore(roadmap): promote Oswald - Unpredictable Rabbit (D23 #0) to FEAT-123 in v0.3.0 with owner-supplied card text; BUG-122 fail condition filled
+- f88ebc2c0 is 3e958d0cd: chore(roadmap): BUG-124 (formats miss set 14 and the current Core bans), CHORE-125 (card text diff vs Lorcast and LorcanaJSON); four engine ideas parked (internal)
+- c60a6e37b is 2e667ee78: chore(roadmap): CHORE-126 (second-engine assumptions diff) promoted; multiplayer idea dropped (covered by Coconut design notes); BUG-124 official source pointer; Coconut handoff note
+- 6b96a581a is d4ef9d46c: docs(notes): Format Coconut community research and Ravensburger Discord staff rulings
+- 9a201b622 is da2722359: docs(notes): Coconut handoff lists every repo checked, with Coconut files and licenses
+- e8e274719 is 309c4c5c6: docs(notes): Coconut — status of the five open rules questions; repo prior art and Coconut revision history
+- 08a0073d6 is d743860ec: chore(roadmap): CHORE-127 move Hades out of folder 015 before the real Set 15
+- 04926866c is df4385fd8: chore(roadmap): fill BUG-102/104/105/106 plan prose
+- c0aca2e39 is 7b7f0e399: chore(roadmap): fill BUG-103 and BUG-107..112 plan prose
+- 6b4a1f0c2 is 1832e9410: chore(roadmap): intake app handoff 2 and its ask-3 follow-up
+- 943287706 is c88d083bd: chore(roadmap): file BUG-131 (3-player each-opponent any-number discard) from the BUG-109 build
+- eb43d7615 is 41451040e: chore(roadmap): BUG-102, BUG-104, BUG-106 done (ink/app 683335320)
+- 689aba167 is c0f222888: chore(roadmap): BUG-102, 104, 106, 109 done
+- f5d52e0a6 is 5a1576c3d: chore(roadmap): BUG-105 done (stack test feb9e0ae2)
+- 3cadd4a80 is 08b2332b2: chore(roadmap): BUG-108 done; BUG-112 app handoff note
+- 5fd16a3f4 is 9c2411b1d: chore(roadmap): BUG-112 done (replay divergence documented; app note)
+- 128f708e7 is 38a7df7a2: chore(roadmap): BUG-107 done
+- 70fb48fd4 is 9cc150c4a: chore(roadmap): BUG-124 done (official 2026-11-03 ban list ruling)
+- 9d148bc8d is f83467b2a: chore(roadmap): BUG-124 official-source ruling
+- 7e794ed51 is 88436fb0b: chore(roadmap): BUG-103, BUG-111, CHORE-127 done (feat/lorcana-hades-dark-usurper 7e039d3eb)
+- b4844c242 is e59a59d0c: chore(roadmap): BUG-114 closed not-a-bug (guard test a6104f8be)
+- 232ca984a is 0848af02a: chore(roadmap): BUG-110 done
+- 85a685b63 is 61f6d1023: chore(roadmap): file three bugs found by CHORE-113 ruling tests
+- f0d5bf2f6 is 3c2bec4f8: chore(roadmap): CHORE-125 done (card text diff report + script); file its four findings
+- 55bc4c46a is 6f70efed8: chore(roadmap): FEAT-123 steps 1-2, data-source ruling
+- 958542fec is 05a126272: chore(roadmap): BUG-115 done (shift lethal play triggers); follow-up filed
+- e14e63ab9 is 129bec1a0: chore(roadmap): BUG-115 acceptance 2 evidence corrected
+- 2de90f3a3 is 39cfebed1: chore(roadmap): BUG-122 done (free-move order only)
+- e817cf45a is e60328aae: chore(roadmap): CHORE-126 done (engine cross-check note); Under the Sea bug filed
+- 26013870c is de46765bf: chore(roadmap): BUG-132, BUG-133, BUG-134 done
+- b56cc8c2c is 207c10dec: chore(roadmap): FEAT-123 done (ink/app 875ef2825)
+- b9b2dbb19 is a1cbe1f2a: chore(roadmap): CHORE-113 steps 1-5, 7-9
+- 2497c5b0d is 7ac73c033: chore(roadmap): file scry self-play-condition bug (from CHORE-113 review)
+- 6ca3336fb is c8d225f23: chore(roadmap): CHORE-75 step 1 (ranked untested cards note)
+- 933187e74 is 17c3088b6: chore(roadmap): CHORE-75 step 2 (snapshot round-trip + clearMeta fix)
+- e1223df1b is fdfc36f22: chore(roadmap): CHORE-113 step 6 (ink/app 327f52626)
+- edba43351 is 00e2399e3: chore(roadmap): file card-definition bugs from CHORE-75 batch B
+- b622abb8f is 55c27e747: chore(roadmap): CHORE-116 step 1 (citation table)
+- cfa09cd0d is 6b1b4e61d: chore(roadmap): file bugs from CHORE-75 batch A
+- dba9b65d6 is efc98a657: chore(roadmap): CHORE-113 and CHORE-116 done (ink/app 8d4f1903e)
+- 650ff8bac is e3ae41215: chore(roadmap): file Vine Pod bug from CHORE-75 test review
+- 44b827155 is 5b30f9d48: chore(roadmap): CHORE-75 done (ink/app 655d331b8)
+- a37291900 is 412d4e5da: chore(roadmap): v0.3.0 review — rulings for 112/126, follow-up bugs filed
+- 3cfb8db60 is f1b102be2: chore(roadmap): release v0.3.0; current version v0.4.0
+- 9171a5cc7 is cb8eafe76: chore(roadmap): ruling on pay-2-or-less with free plays (CHORE-126)
+- f9e269540 is 61bdd0f93: chore(roadmap): plan pods (v0.5.0) and Format Coconut (v0.6.0); fill v0.4.0 bug plans
+- bf932383e is f073f1ca8: chore(roadmap): owner approval for FEAT-150 (N-seat adapter contract)
+- 453c4505d is ddae749f1: chore(roadmap): plan triage of app handoff 3
+- eb9b57539 is e545225c9: chore(roadmap): CHORE-160 done (app handoff 3 triage; BUG-161, BUG-162 filed; ink/app 48ce9fff0)
+- 46b417479 is f10c62c4e: chore(roadmap): FEAT-117 done (ink/app 95538a8f2)
+- eabcfa2c5 is 1e625f4c5: chore(roadmap): FEAT-118 done (ink/app 3aaba0853)
+- 5ad3168cf is 9e303c610: chore(roadmap): FEAT-119 done (ink/app a02520714)
+- b7f7feebe is ad2dcd7f9: docs(claude): workspace layout rule; worktrees move to tcg-engines-work/
+- c8a15e998 is 6308e1377: chore(roadmap): FEAT-120 done (ink/app 4f48ac980)
+- ba569ce76 is 4f4cd981b: chore(roadmap): CHORE-121 step 1 (clarification map)
+- ca1e4b41b is 2a8d2307d: chore(roadmap): CHORE-121 done (ink/app c41c61cc9); BUG-163..171 filed
+- af9ac9ac1 is 7528e329e: chore(roadmap): FEAT-128 steps 1-4 (ink/app adc57a656)
+- e16d0b6fc is 305b5bab7: chore(roadmap): FEAT-128 steps 5 (gauntlet note); step 6 waits on the app Dogs list (ink/app 1bdeac5bc)
+- 29752137e is cee3db259: chore(roadmap): BUG-135, 138, 140, 143 done (ink/app 603293d04); 2 lane findings filed
+- 7df9f8c08 is bf2165252: chore(roadmap): BUG-137, 161, 165, 169, 170, 174 done (ink/app 05a599c4b); BUG-175 filed
+- bc697a5b0 is 63f71ba04: chore(roadmap): BUG-137, 161, 165, 169, 170, 174 done (ink/app 05a599c4b); BUG-175, 176 filed
+- 97d41fe0e is 4dda89e75: chore(roadmap): BUG-165 closed as not-a-bug (CR 7.4.3)
+- fac72bdcb is 253d26afb: chore(roadmap): BUG-176 closed as not reproducible; Taran ordering question recorded
+- 9f97bf585 is 223bc7b73: chore(roadmap): BUG-139, 167, 171 done (ink/app f4939124f); BUG-177 filed
+- a1009626b is 0de383f73: chore(roadmap): BUG-166 done (ink/app 461f14425); BUG-142 closed as not-a-bug
+- 33b845371 is 1469c4b9e: chore(roadmap): BUG-164, 168, 175 done (ink/app b5a63f6d8); BUG-178 filed
+- 62ed7f219 is 180879321: chore(roadmap): BUG-163, 177, 178 done (ink/app ad9d8fdbc); BUG-179, 180 filed
+- c8e481c68 is b1e471700: chore(roadmap): BUG-181 closed as not-a-bug (Widow Tweed "him" is the returned Tod)
+- af742192b is 0a6b0f37a: chore(roadmap): BUG-136, 141, 172, 173, 179 done (ink/app d8d5795a7)
+- 14d158957 is 3faa147a1: chore(roadmap): BUG-180 done (ink/app c8a616eec); BUG-182 filed
+- 59b542f65 is a18b00251: chore(roadmap): BUG-182 done (ink/app 8c1895dba); CHORE-89 upstream still W41
+- dd9d8ba8e is 3689c44ed: chore(roadmap): split FEAT-128 and CHORE-130 open steps to v0.7.0 (#183, #184)
+- 9a9a34296 is 1c41cdffb: chore(roadmap): v0.4.0 review: BUG-185 done (ink/app df0b7bbed); BUG-186 to 190 filed
+- cbe71f5ad is c524b70e4: chore(roadmap): release v0.4.0; current version v0.5.0
+- 1871b0800 is 55148dfc5: chore(roadmap): v0.4.0 release notes wording
+- 2d66ea5ee is 5c4ad4f82: chore(roadmap): BUG-188 closed as not reproducible
+- 8a2668d44 is ce7d225cc: chore(roadmap): BUG-131, 149, 162, 186 and FEAT-150 done (ink/app 863a98010); BUG-191, 192 filed
+- 0867b2e8e is 731b851f2: chore(roadmap): BUG-149 done; BUG-193 filed
+- 53589d942 is 719291dc3: chore(roadmap): BUG-192 closed as not reproducible
+- a8d883865 is 3f75dc79b: chore(roadmap): BUG-189, 190, 191 done (ink/app f87826669)
+- aea5aa575 is 1f0fd5f10: chore(roadmap): FEAT-144 and BUG-193 done (ink/app eea415c0f); BUG-194, 195 filed
+- e3d05b181 is 5b2aa575a: chore(roadmap): FEAT-145, BUG-194, BUG-195 done (ink/app 99588c7ab); FEAT-147 part 1 merged; BUG-196 filed
+- f8c99872f is 6d66ec98e: chore(roadmap): FEAT-146 and BUG-196 done (ink/app 1c1e805df); FEAT-147 part 2 merged
+- 30745eb72 is ad78b4980: chore(roadmap): FEAT-147 done (ink/app b4f940860)
+- 2c5a44a34 is 0eb1d380d: docs(roadmap): CHORE-148 multiplayer coverage list (120 corrected card files, 3-player tests)
+- d28373f05 is f04ac80f6: chore(roadmap): CHORE-148 and BUG-197 done (ink/app 100beea40)
+- 45f6c5ee3 is d697062fd: chore(roadmap): CHORE-148 and BUG-197 done (ink/app 100beea40)
+- eb05b1d04 is 26c0453b3: chore(roadmap): FEAT-151 done (ink/app 8c5b8723d); BUG-198 filed
+- d79ea8c25 is e8b045bd5: chore(roadmap): BUG-198 done (ink/app 9950d3fd3); v0.5.0 complete
+- 2bc0b923e is 11507907c: chore(roadmap): v0.5.0 review files BUG-199, BUG-200, BUG-201
+- 316a3337c is ecd8c0b90: chore(roadmap): file BUG-202..204 from external audit; triage note
+- 5fc299d4a is 0e8beafbe: chore(roadmap): BUG-199..204 done (ink/app 33a7de8c3); 203 ruling; concede-in-setup follow-up
+- 0ffc2d902 is 661070a05: chore(roadmap): release v0.5.0; current version v0.6.0
+- d7d724190 is 8ba9f2770: docs(roadmap): app pin handoff 0036b8df8 -> 33a7de8c3 (v0.1.3-v0.5.0)
+- b341b8128 is 225c38dd8: chore(roadmap): CHORE-152 Coconut rulings recorded; sources re-checked
+- 97239129a is f3a011447: chore(roadmap): CHORE-152 done
+- 29332b083 is 7adea368e: chore(roadmap): CHORE-152 Q11 correction (Nick Wilde Pawpsicle)
+- 5456584e4 is ff09a7e31: chore(roadmap): v0.6.0 lane rulings (153, 154, 158, 205)
+- b49ff7a0e is d1b7e23fc: chore(roadmap): 153, 154, 155, 156, 158, 205 done (ink/app 2808ffe24)
+- 67cfea311 is d5a059bf6: docs(roadmap): Coconut v2.1 texts verified against the official Discord images
+- 42ec1be7d is 0a8577955: docs(roadmap): Coconut Scrooge Beta 3 and catalog 026-030 images re-read
+- 8a65b8dc1 is 37fc1233e: chore(roadmap): FEAT-157 and FEAT-159 done, v0.6.0 complete (ink/app 28060f67d)
+- daad33f64 is dd0c309f8: chore(roadmap): release v0.6.0; current version v0.7.0
+- a6c3088f5 is bfb2dc483: docs(roadmap): idea, tighten thin Coconut card tests
+- 99c28e05c is b4d1c4edb: chore(roadmap): BUG-187, 209, 210 and FEAT-211 done (ink/app e0428a6c9), app pin handoff
+- aba076f7d is 5beec73c4: chore(roadmap): FEAT-183 and CHORE-184 move to v0.8.0, waiting on app data
+- ddd209760 is 8e4097286: chore(roadmap): release v0.7.0 (ink/app 43af13169); current version v0.8.0
+- 693761f07 is a97ef4373: chore(roadmap): release v0.8.0 (ink/app ebc3b8839); current version v0.9.0
+- 937ed8974 is 14352d8ad: chore(roadmap): release v0.8.1 (ink/app 5b6497aa5), BUG-220 done; current version v1.0.0
+- 3a63d7b11 is 351785f9d: chore(roadmap): plan the 2026-12-22 adversarial review findings (v0.8.2: 221-228, v0.8.3: 229-249)
+- 2c3428157 is 1ff7d27bd: chore(roadmap): clear finished ideas, plan the Coconut test gaps and the Support bot play, add the Vaiana ruling step to 224
+- 9161f7825 is 4fcaf6076: chore(roadmap): BUG-221 done (ink/app 38fe7ab74)
+- a7a82e690 is 62d986974: chore(roadmap): BUG-222 done (ink/app 72c02af5d)
+- 5df2057d8 is fca986450: chore(roadmap): BUG-223 done (ink/app 9fbde8ec6)
+- 5a8654642 is 205168820: chore(roadmap): BUG-224 done (ink/app 19ad7454f)
+- 749ecfebe is fa996ade0: chore(roadmap): BUG-225 done (ink/app f369e6b2f)
+- 1fc4e4d07 is a7742cdf5: chore(roadmap): BUG-226 done (ink/app f97baf0cf)
+- b45461d48 is c7691e836: chore(roadmap): BUG-227 done (ink/app 8c406dde1)
+- 448a195b8 is b16423538: chore(roadmap): BUG-228 done (ink/app 96f4c1640)
+- 433220ca8 is 513134eca: chore(roadmap): note the nested-id input case on BUG-232
+- ea506cffe is a4bef0c40: chore(roadmap): record the guard evidence for BUG-221 and BUG-224
+- 9069a9779 is a98b7e4ed: docs: shared code Lorcana depends on is in scope, known failures are bugs to fix (owner, 2026-12-24)
+- e97629844 is 647d88963: chore(roadmap): release v0.8.2 (ink/app a9f70f0f2), review fixes, BUG-254 to 257 and CHORE-258 planned
+- ceffa67b4 is 4ed6309ef: chore(roadmap): record the shared code review on CHORE-258
+- 484b149b6 is ebbf6e158: chore(roadmap): BUG-254, BUG-229 and BUG-230 done (ink/app eaa5c6bb1)
+- c70296fa8 is d5a33adfb: chore(roadmap): BUG-231 and BUG-232 done (ink/app c25335595)
+- 92172ac9e is c42419af3: chore(roadmap): BUG-233 to BUG-242 done (ink/app b339323fa)
+- 4f649aa72 is 0f9233805: chore(roadmap): BUG-243 to BUG-248 done (ink/app 3ed6ab535)
+- f7821cac5 is be2ccf6f7: chore(roadmap): BUG-253, BUG-255, BUG-256 and BUG-257 done (ink/app 059163204)
+- 2e4de9770 is 3d7036b57: chore(roadmap): complete BUG-253, BUG-255, BUG-256 and BUG-257
+- da6c1b8bf is 7c27a0cbc: chore(roadmap): complete CHORE-249, CHORE-252 and CHORE-258; file 259 to 267
+- 8b99d3403 is 332235475: chore(roadmap): v0.8.3 notes, and the test baseline is zero failures
+- a83f74df1 is b296b8080: docs: the Lorcana test baseline is zero failures
+- 0d5ef0e77 is 8c7289785: chore(roadmap): v0.8.3 pin handoff (ink/app 890e74980)
+- b1ad4ce39 is 2a7bea6c5: chore(roadmap): CHORE-89 rechecked, upstream main has not moved
+- bbf54b2db is 0ff90daba: chore(roadmap): v0.8.3 release review, 11 bugs filed from the card-text hunt (268 to 278)
+- 7124b8227 is c4cfe840e: chore(roadmap): release v0.8.3 (ink/app d7105382a)
+- d783774d5 is 4913cf612: chore(roadmap): file 279 to 282 from the rules-interaction hunt, keep the repro tests
+- 23b10f5cd is 9185348fe: chore(roadmap): file 283 to 287 from the hidden-information hunt
+- da036a18c is 10f84ca29: chore(roadmap): 279, 280 and 282 done (ink/app 266acd8db, not pushed yet)
+- 4c662086b is 9e626c705: chore(roadmap): 259 to 263 and 283 to 287 done, hidden information (ink/app 35bdfceb1)
+- 74a729795 is 5c0717dc9: chore(roadmap): file 288 to 325 from the adversarial review of 890e74980 (v0.8.5 and v0.8.6)
+- 990a8aaa7 is 10d3e3117: chore(roadmap): 266 to 278 and 281 done (ink/app 147b47e98)
+- 1cd1caa14 is 64e12b01c: chore(roadmap): 264, 265, 326 and 327 done, 328 filed (ink/app 7470e0dac)
+- 613ff4b3d is 1b4f1da00: chore(roadmap): release v0.8.4 (ink/app 4af072e49)
+- a38def7c3 is 41205b6e1: chore(roadmap): release v0.8.4 again after a second review, 331 to 335 done, 336 to 340 filed (ink/app 24716f4c5)
+- c2b0a7d28 is dfae3003f: chore(roadmap): v0.8.5 items 288 to 319, 328, 330 and 336 to 340 done, 341 to 346 filed (ink/app e78bcd69e)
+- 60a11cdd5 is 95ec39a78: chore(roadmap): release v0.8.5 (ink/app 3682057ca), 347 to 351 and 356 done after the release review, 352 to 355 and 357 filed
+- b2b5a9f4a is b88661691: chore(roadmap): v0.8.6 items 320 to 325, 341 to 346, 352 to 355 and 357 done, 358 to 368 filed (ink/app 224855f6f)
+- e1e4900c5 is f52e346b0: chore(roadmap): correct the review count in the v0.8.6 handoff
+- 793ed268f is a9e89fe05: chore(roadmap): release v0.8.6 (ink/app 564125575), four gaps of the release review fixed, 369 filed
+- 66a6e8f68 is 832876d14: chore(roadmap): v0.8.7 items 358 to 369 done, 370 and 371 filed (ink/app e24512b44)
+- 10bc17959 is f6fd4f7fc: chore(roadmap): release v0.8.7 (ink/app 6361704c6), two gaps of the release review fixed, 372 filed
+- 580c6cb90 is 06f629548: chore(roadmap): v0.8.8 items 370 to 372 done, 373 and 374 filed (ink/app 23c33339d)
+- a235295e6 is 7ca29cfd5: chore(roadmap): release v0.8.8 (ink/app 2c87370d2), 370 moved to v0.8.9 by the release review, full app handoff from v0.8.1
+- 9240eaa92 is f816d0323: chore(roadmap): correct a refusal code in the full app handoff
+- 446633bbd is 4c38a2400: chore(roadmap): v0.8.9 items 374 and 375 done (ink/app 08d92ae62)
+- 84f1213c0 is 8d13333d5: chore(roadmap): v0.8.9 items 370, 373 and 376 done, full app handoff from v0.8.1 (ink/app 1ed9b9ee7)
+- 5e2b956e4 is 30af2da18: chore(roadmap): release v0.8.9 (ink/app d908535f0), review faults fixed, 377 to 383 filed, full app handoff
+- f3da225dc is c86db3675: chore(roadmap): v0.8.10 items 377 to 385 done (ink/app 6b56eed7f), review while coding, full app handoff from v0.8.1
+- 073ab40b1 is 479c36b3b: chore(roadmap): release v0.8.10 (ink/app aedd75d77), review findings fixed, 386 filed, full app handoff from v0.8.1
+- d34a80ec5 is db4680b5d: chore(roadmap): owner rulings on 14 plans, 336 overturned after a Discord check, bugs for v0.8.11 filed
+- 98489c6e6 is 32418eec3: docs(roadmap): add the rulings master list, checked against Comprehensive Rules 2.3.0
+- 357df026c is f6ecb37b1: docs(roadmap): rulings from the full Discord search, 390 to 397 filed for v0.8.11
+- e442722fd is 9edc182a9: docs(roadmap): Retro Evolution Device answered (398 filed), old rulebook text for conceding recorded
+- 033a3845f is 359acc618: docs(roadmap): owner ruling, follow the rules in effect; Baymax - Amped Up filed for v0.8.11
+- 419d7ddaa is 19497b452: docs(roadmap): plan v0.9.0 bot work (400 to 406), ecosystem handoff note
+- 20a9c98f8 is dc9086cdf: docs(roadmap): bot research results and handoff, plan 406 measured, four ideas parked
+- 3050a4960 is 5a2c8f1bf: docs(roadmap): bot research checked with 14 tournament decks, plans 400 to 406 updated
+- 740b51e90 is 48c605941: chore(roadmap): plans 386 to 389 done, rulings updated
+- 96fb52598 is 4283988e8: chore(roadmap): correct the test descriptions of plans 386 and 389
+- aa6707a61 is 932731793: chore(roadmap): plan 390 done, ruling settled
+- 163474765 is a2754d601: chore(roadmap): plans 391, 392, 393 and 397 done, plan 407 filed, rulings settled
+- 72b9ca4c7 is ab96c59c8: chore(roadmap): plans 394, 395, 396, 398, 399 and 407 done, rulings settled
+- d1008d47d is 384f46e2e: chore(roadmap): plan 391 done, v0.8.11 complete
+- 7f5c5544a is e296b39fe: chore(roadmap): ruling on John Silver and Resist added
+- 74781b0f4 is 555c82a74: chore(roadmap): release v0.8.11 (ink/app 383f05f83), review finding fixed, 408 to 411 filed, app handoff
+
+## ink/audit-suite (32 commits)
+
+- c0fe333c2 is f1b347458: fix(lorcana): Jafar - Lamp Thief puts one looked-at card on top and the other on the bottom
+- 1cb776887 is a21a35d9a: feat(lorcana): match rule options for Pack Rush (hand size, lore goal, empty deck, starting ink)
+- 7ce196543 is cbe4efc54: fix(lorcana): a chosen target answered at a prompt is reused by the sequence's later same-target steps
+- de7debdab is 7d51d225f: fix(lorcana): a damage move offers each chosen end from its printed side, and both directions between two characters
+- ad5354945 is 1a9e588d5: fix(lorcana): Ambush! deals damage equal to the exerted character's strength
+- febf86cc6 is b39c013c7: fix(lorcana): scry planner reads the top of the deck (#235)
+- 8a8398d29 is 3e8d25732: test(lorcana): once-per-turn tests follow CR 6.1.1 and 6.1.13.2
+- 94ef51318 is 04c8e0fae: fix(lorcana): scry planner plans with the validator's filters and minimums
+- e1a4b2bef is 9b7ef12da: fix(lorcana): pay a triggered ability's ink cost with ink drops
+- eca8b4eac is 031b8e4d7: fix(lorcana): restore Gigi - Best in Snow's Alert keyword ability
+- 56f14ef87 is 9548664db: fix(lorcana): Anna - Diplomatic Queen pays 2 {I} before choosing a mode
+- 00e20794d is 3c153036e: fix(lorcana): Iago - Loud-Mouthed Parrot's Reckless lasts during their next turn
+- 75d77b100 is 30f1189af: fix(lorcana): Rapunzel - High Climber's WRAPPED UP lasts during their next turn
+- 400a5feb8 is 460102224: fix(lorcana): Gazelle - Angel with Horns grants Evasive until the start of your next turn
+- cd40cd00c is a57868276: fix(lorcana): Leaning Tower of Cheese-a's EXTRA CHEESY needs exactly four copies
+- 75b1e84d0 is 2fdc66f98: fix(lorcana): "one or more of your characters sings" triggers once per song
+- 869d53356 is 878c49048: fix(lorcana): Pocahontas - Guiding the Tribe PD1 promo plays only a cost 1 character
+- be749174b is fdd8e1291: fix(lorcana): D23 Oswald and Bruno promos carry their base card's rules text
+- 3d770bce2 is c1448b7e5: test(lorcana): promo reprints equal their base card; normalise 17 promo texts
+- a342ec500 is 22829f5a3: test(lorcana): fix stale top-of-deck expectations in card tests
+- d6ddd6f98 is de88a0654: test(lorcana): use non-lethal damage in damage-moving card fixtures
+- db509c5c0 is e7f6e05b4: test(lorcana): update optional-selection event-log keys in card tests
+- 78dab91a0 is 854272b6a: fix(lorcana): a controller may choose an opponent's discard when the effect says "of your choice"
+- 54f5bf4b5 is 7529e9257: test(lorcana): audit regression suite for pin candidates (CHORE-38)
+- 7e0bd58ef is da381be0f: test(lorcana): audit fuzz report compares the game course, not the id-bearing fingerprint (CHORE-38)
+- c66aac74c is dfd7e6d2d: test(lorcana): audit suite tracks the 2026-12-11 stack: drop landed known failures; fix BUG-56/78 repro harness (CHORE-38)
+- c9fbd2368 is 5f1c705f7: test(lorcana): fuzz report treats a staticEffectsVersion-only snapshot divergence as the known CHORE-75 issue (CHORE-38)
+- f5ed2b314 is d6b5c1e59: test(lorcana): audit suite tracks the 2026-12-12 stack: drop landed known failures (BUG-60..68, 81, 83..87); fix K5/K9/X10-5 repros to the correct rules (CHORE-38)
+- 9c1b382da is 2bc58def2: test(lorcana): audit runner passes LORCANA_STATIC_REGISTRY_VERIFY into the container (FEAT-90 gate)
+- 0cc8936c5 is 39639a3e3: test(lorcana): audit fuzz plays 3- and 4-seat bot games with FUZZ_SEATS (CHORE-148)
+- 5bb52fe00 is 68e5e6fd9: test(lorcana): audit fuzz FUZZ_PRESET=pod opens multi-seat games with the seeded random starting player (plan 151)
+- 3b34f6097 is 9ac0a8f60: test(lorcana): audit fuzz FUZZ_PRESET=coconut plays Coconut games, 25 lore and a Coconut per seat (plan 159)

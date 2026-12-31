@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "1.0.0",
-  "nextId": 412,
+  "nextId": 413,
   "items": [
     {
       "id": 1,
@@ -3586,6 +3586,15 @@
       "type": "bug",
       "version": "0.8.12",
       "file": "plans/411-lorcana-the-challenge-preview-shows-damage-on-the-defender-that-beast-takes.md"
+    },
+    {
+      "id": 412,
+      "slug": "rebase-ink-app-and-ink-roadmap-onto-the-upstream-history-reset-6470c6fc2-without-the-player-report-data",
+      "title": "Rebase ink/app and ink/roadmap onto the upstream history reset (6470c6fc2) without the player report data",
+      "type": "chore",
+      "version": "0.8.12",
+      "file": "plans/412-rebase-ink-app-and-ink-roadmap-onto-the-upstream-history-reset-6470c6fc2-without-the-player-report-data.md",
+      "audience": "internal"
     }
   ],
   "settings": {
@@ -3593,7 +3602,7 @@
     "gitTagOnRelease": false,
     "requireAcceptance": true
   },
-  "last_seen_sha": "72b9ca4c717e026e35635b279ffcd8afeef9266a",
+  "last_seen_sha": "555c82a749d1d52efeaae0b14c5a8ce9d8afeb4a",
   "versionDates": {
     "0.1.1": "2026-12-12",
     "0.1.0": "2026-12-12",
