@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "1.0.0",
-  "nextId": 408,
+  "nextId": 412,
   "items": [
     {
       "id": 1,
@@ -3554,6 +3554,38 @@
       "type": "bug",
       "version": "0.8.11",
       "file": "plans/407-lorcana-a-look-at-the-top-cards-locks-the-game-when-the-deck-has-fewer-cards-than-must-go-to-your-hand.md"
+    },
+    {
+      "id": 408,
+      "slug": "lorcana-a-merlin-squirrel-put-into-the-deck-is-still-named-as-the-source-of-his-trigger",
+      "title": "Lorcana: a Merlin - Squirrel put into the deck is still named as the source of his trigger",
+      "type": "bug",
+      "version": "0.8.12",
+      "file": "plans/408-lorcana-a-merlin-squirrel-put-into-the-deck-is-still-named-as-the-source-of-his-trigger.md"
+    },
+    {
+      "id": 409,
+      "slug": "lorcana-a-character-shifted-by-an-effect-ignores-the-choice-to-enter-exerted",
+      "title": "Lorcana: a character shifted by an effect ignores the choice to enter exerted",
+      "type": "bug",
+      "version": "0.8.12",
+      "file": "plans/409-lorcana-a-character-shifted-by-an-effect-ignores-the-choice-to-enter-exerted.md"
+    },
+    {
+      "id": 410,
+      "slug": "lorcana-a-revealed-character-is-played-without-the-question-to-enter-exerted",
+      "title": "Lorcana: a revealed character is played without the question to enter exerted",
+      "type": "bug",
+      "version": "0.8.12",
+      "file": "plans/410-lorcana-a-revealed-character-is-played-without-the-question-to-enter-exerted.md"
+    },
+    {
+      "id": 411,
+      "slug": "lorcana-the-challenge-preview-shows-damage-on-the-defender-that-beast-takes",
+      "title": "Lorcana: the challenge preview shows damage on the defender that Beast takes",
+      "type": "bug",
+      "version": "0.8.12",
+      "file": "plans/411-lorcana-the-challenge-preview-shows-damage-on-the-defender-that-beast-takes.md"
     }
   ],
   "settings": {
@@ -3602,6 +3634,7 @@
     "0.8.7": "Bots make better choices when they have many cards to pay with, and deck lists with unknown card names load faster. We also fixed a few small bugs behind the scenes, and old replays you delete now stay deleted.",
     "0.8.8": "In games with three or four players, the search bot no longer measures itself against a player who already left. We also closed a small gap that could give away hidden ink cards.",
     "0.8.9": "This update makes answers in games more exact: the engine only accepts the cards a question asks for, and nothing you send can reveal an opponent's hand. The practice bot also handles more cards without getting stuck.",
-    "0.8.10": "Computer opponents always find an answer now, even with a crowded board or a very full hand, and a few card combinations that could fail now play as they should."
+    "0.8.10": "Computer opponents always find an answer now, even with a crowded board or a very full hand, and a few card combinations that could fail now play as they should.",
+    "0.8.11": "A rules accuracy update for Lorcana games:\n\n- Resist and damage shields now work in the right order, and rewards for dealing damage follow the official rulings.\n- Kristoff's Lute and Dash Parr let you pay for the revealed card in every way the card allows.\n- Retro Evolution Device and Bibbidi Bobbidi Boo let you play nothing if you prefer.\n- Vaiana counts as Moana, and a deck with The Glass Slipper needs exactly two copies.\n- Looking at more cards than your deck holds no longer stops the game.\n- The computer opponent is much faster on a crowded board.\n\nThanks for playing!"
   }
 }

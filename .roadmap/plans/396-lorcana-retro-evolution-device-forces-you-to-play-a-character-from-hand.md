@@ -33,3 +33,7 @@ created: 2026-12-25
   > evidence: c5f6804cd. Independent review (Sonnet, read-only): confirmed, no defect. It found one wrong code comment, corrected. Own spec and quality pass. Other required plays from hand are unchanged while the general rule is under review. (2026-12-31)
 - [x] Step 3: Verify suite is green
   > evidence: Full suites on the final code (same tree as ef63206ca): engine 2132 pass / 0 fail, cards 12491 / 0, server-adapter 60 / 0, interaction 61 / 0, types 79 / 0. Random real-card games (20 x 30, from 60000), run before the last step of plan 391 was added: 20 of 20 clean. (2026-12-31)
+
+## ⚖️ Rulings
+
+- **Ruling (2026-12-31, agent):** Release review: declining with an empty list, as the interaction view and the simulator do, was refused. Fixed in 383f05f83 with a test for both cards that fails without the fix. The reviewer (a different model) confirmed the fix by reading.

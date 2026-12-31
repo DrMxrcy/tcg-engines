@@ -62,6 +62,12 @@
 
 ### [x] v0.8.11 — 100% · 15 items · shipped 2026-12-31 ([history](CHANGELOG.internal.md))
 
+### [ ] v0.8.12 — 0%
+- [ ] **#408 Lorcana: a Merlin - Squirrel put into the deck is still named as the source of his trigger** `bug` — 0% ([plan](.roadmap/plans/408-lorcana-a-merlin-squirrel-put-into-the-deck-is-still-named-as-the-source-of-his-trigger.md))
+- [ ] **#409 Lorcana: a character shifted by an effect ignores the choice to enter exerted** `bug` — 0% ([plan](.roadmap/plans/409-lorcana-a-character-shifted-by-an-effect-ignores-the-choice-to-enter-exerted.md))
+- [ ] **#410 Lorcana: a revealed character is played without the question to enter exerted** `bug` — 0% ([plan](.roadmap/plans/410-lorcana-a-revealed-character-is-played-without-the-question-to-enter-exerted.md))
+- [ ] **#411 Lorcana: the challenge preview shows damage on the defender that Beast takes** `bug` — 0% ([plan](.roadmap/plans/411-lorcana-the-challenge-preview-shows-damage-on-the-defender-that-beast-takes.md))
+
 ### [ ] v0.9.0 — 0%
 - [ ] **#400 Bot match runner: paired games between two bots with a win rate, its error and an early stop** `chore` — 0% ([plan](.roadmap/plans/400-bot-match-runner-paired-games-between-two-bots-with-a-win-rate-its-error-and-an-early-stop.md))
 - [ ] **#401 Lorcana: the bot plays its cards before it inks, so it misses the dearer card one more ink would pay for** `bug` — 0% ([plan](.roadmap/plans/401-lorcana-the-bot-plays-its-cards-before-it-inks-so-it-misses-the-dearer-card-one-more-ink-would-pay-for.md))

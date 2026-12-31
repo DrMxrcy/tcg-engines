@@ -33,3 +33,7 @@ created: 2026-12-25
   > evidence: 08541d7a4. Independent review (Sonnet, read-only): confirmed, no defect. Own spec and quality pass. Also fixed: a free play by an effect now honours the choice for "may enter play exerted" cards, not only for Bodyguard. (2026-12-31)
 - [x] Step 3: Verify suite is green
   > evidence: Full suites on the final code (same tree as ef63206ca): engine 2132 pass / 0 fail, cards 12491 / 0, server-adapter 60 / 0, interaction 61 / 0, types 79 / 0. Random real-card games (20 x 30, from 60000), run before the last step of plan 391 was added: 20 of 20 clean. (2026-12-31)
+
+## ⚖️ Rulings
+
+- **Ruling (2026-12-31, agent):** Known limit, found by the release review: the Fails-if line is not met on every way to play a character. A Shift made by an effect and a card revealed by Kristoff's Lute or Dash Parr do not carry the choice to enter exerted. Both are as old as v0.8.10 and are filed for v0.8.12.

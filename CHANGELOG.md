@@ -8,9 +8,22 @@ _Plus behind-the-scenes performance and reliability work._
 
 _Plus behind-the-scenes performance and reliability work._
 
-## v0.8.11 — 2026-12-31
+## v0.8.12 — (in progress)
 
 _Plus behind-the-scenes performance and reliability work._
+
+## v0.8.11 — 2026-12-31
+
+A rules accuracy update for Lorcana games:
+
+- Resist and damage shields now work in the right order, and rewards for dealing damage follow the official rulings.
+- Kristoff's Lute and Dash Parr let you pay for the revealed card in every way the card allows.
+- Retro Evolution Device and Bibbidi Bobbidi Boo let you play nothing if you prefer.
+- Vaiana counts as Moana, and a deck with The Glass Slipper needs exactly two copies.
+- Looking at more cards than your deck holds no longer stops the game.
+- The computer opponent is much faster on a crowded board.
+
+Thanks for playing!
 
 ## v0.8.10 — 2026-12-25
 
