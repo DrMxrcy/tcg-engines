@@ -85,8 +85,17 @@ const playGame = (cards: LorcanaCard[], game: number): string[] => {
         const board = server.engine
           .getRuntime()
           .getProjectedBoardView({ role: "player", playerID }, { serverTimestamp: 0 } as never);
-        const text = JSON.stringify(board);
-        const shown = (board as unknown as { cards: Record<string, { hidden?: boolean }> }).cards;
+        const { bagEffects, cards: shown } = board as unknown as {
+          bagEffects: { chooserId?: string; sourceId?: string }[];
+          cards: Record<string, { hidden?: boolean }>;
+        };
+        // Who answers an ability knows its source, also when that went to a hidden zone (plan 408).
+        const text = JSON.stringify({
+          ...board,
+          bagEffects: bagEffects.map((entry) =>
+            entry.chooserId === playerID ? { ...entry, sourceId: undefined } : entry,
+          ),
+        });
         for (const [zone, ids] of Object.entries(state.ctx.zones.private.zoneCards)) {
           // Players keep the ids of their own hand, and of ink they saw.
           if (!/^(hand|deck|inkwell):/.test(zone) || zone === `hand:${playerID}`) continue;

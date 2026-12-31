@@ -10,6 +10,8 @@ import {
   createMockLocation,
 } from "@tcg/lorcana-engine/testing";
 import { almaMadrigalFamilyMatriarch } from "./004/characters/002-alma-madrigal-family-matriarch";
+import { merlinSquirrel } from "./002/characters/054-merlin-squirrel";
+import { underTheSea } from "./004/actions/095-under-the-sea";
 import { theIslandsIPulledFromTheSea } from "./006/actions/130-the-islands-i-pulled-from-the-sea";
 import { waterHasMemory } from "./007/actions/177-water-has-memory";
 
@@ -188,4 +190,26 @@ describe("a deck search (plan 334)", () => {
     expect(player.getPendingEffects()).toHaveLength(1);
     expect(player.canUndo()).toBe(false);
   });
+});
+
+// Plan 408: everybody saw the character leave play, and its player has to know which ability they
+// answer. So that ability names its source; nothing else on a board does.
+it("a character put into the deck is named only as the source of its trigger, to its player", () => {
+  const g = LorcanaMultiplayerTestEngine.createWithFixture(
+    { hand: [underTheSea], inkwell: underTheSea.cost, deck },
+    { play: [merlinSquirrel], deck },
+  );
+  const merlin = g.findCardInstanceId(merlinSquirrel, "play", PLAYER_TWO);
+  expect(g.asPlayerOne().playCard(underTheSea)).toBeSuccessfulCommand();
+  expect(g.getCardInstanceIdsInZone("deck", PLAYER_TWO)).toContain(merlin);
+
+  const own = g.asPlayerTwo().getBoard();
+  expect(own.bagEffects.map(({ sourceId }) => sourceId)).toEqual([merlin]);
+  expect(
+    JSON.stringify({
+      ...own,
+      bagEffects: own.bagEffects.map((entry) => ({ ...entry, sourceId: "" })),
+    }),
+  ).not.toContain(`"${merlin}"`);
+  expect(JSON.stringify(g.asPlayerOne().getBoard())).not.toContain(`"${merlin}"`);
 });
