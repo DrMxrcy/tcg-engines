@@ -26,13 +26,13 @@ _Full work log — every item, including internal/dev work. The curated public c
 ### ⚡ Improved
 - (pending) Bot match runner: paired games between two bots with a win rate, its error and an early stop
 
-## v0.8.12 — (in progress)
+## v0.8.12 — 2026-12-31
 
 ### 🐛 Fixed
 - Lorcana: a Merlin - Squirrel put into the deck is still named as the source of his trigger
 - Lorcana: a character shifted by an effect ignores the choice to enter exerted
 - Lorcana: a revealed character is played without the question to enter exerted
-- (pending) Lorcana: the challenge preview shows damage on the defender that Beast takes
+- Lorcana: the challenge preview shows damage on the defender that Beast takes
 
 ### ⚡ Improved
 - Rebase ink/app and ink/roadmap onto the upstream history reset (6470c6fc2) without the player report data

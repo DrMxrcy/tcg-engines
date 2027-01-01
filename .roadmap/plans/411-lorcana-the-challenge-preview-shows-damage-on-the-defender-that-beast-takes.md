@@ -3,7 +3,7 @@ id: 411
 title: Lorcana: the challenge preview shows damage on the defender that Beast takes
 type: bug
 version: 0.8.12
-status: planned
+status: done
 created: 2026-12-31
 ---
 
@@ -21,10 +21,15 @@ created: 2026-12-31
 
 ## ✅ Acceptance
 - **Passes when:** the repro steps above no longer reproduce the symptom
+  > accepted: 2026-12-31 Preview and game log leave the damage off the challenged character; the log puts it on Beast.
 - **Passes when:** the regression test fails on the old code and passes on the fix
+  > accepted: 2026-12-31 The 2 preview tests and the log test fail on the old code and pass on the fix.
 - **Fails if:** the real damage of a challenge changes.
 
 ## 🛠️ Checklist
-- [ ] Step 1: Write a reproduction test
-- [ ] Step 2: Apply the fix
-- [ ] Step 3: Verify suite is green
+- [x] Step 1: Write a reproduction test
+  > evidence: 172-beast-selfless-protector.test.ts: both preview tests fail on the e4e76d80b engine. (2026-12-31)
+- [x] Step 2: Apply the fix
+  > evidence: fc5795f55 for the preview. An independent read-only review (Sonnet) of a6c9783ae..fc5795f55 confirmed it. It also found that the game log named the wrong character: fixed in 3c37dcf76 with a test that fails without it (self-reviewed). (2026-12-31)
+- [x] Step 3: Verify suite is green
+  > evidence: Full run on 3c37dcf76 (fivem): engine 2132 pass / 0 fail, cards 12512 / 0 (12494 before), server-adapter 60 / 0, interaction 61 / 0, types 79 / 0, simulator 1619 / 0, type checks clean. Random real-card games: 600 from 120000 on fc5795f55 and 300 from 130000 on 3c37dcf76, all clean. (2026-12-31)
