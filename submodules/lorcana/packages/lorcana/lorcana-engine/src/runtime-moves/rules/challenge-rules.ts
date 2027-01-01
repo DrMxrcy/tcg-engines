@@ -1308,8 +1308,9 @@ export function computeChallengeDamageResult(
   const attackerLethal = attackerWillpower > 0 && attackerNextDamage >= attackerWillpower;
   const defenderLethal = defenderWillpower > 0 && defenderNextDamage >= defenderWillpower;
 
-  const defenderDamageIsReduced = attackerToDefenderDamage < rawAttackerToDefenderDamage;
-  const attackerDamageIsReduced = defenderToAttackerDamage < rawDefenderToAttackerDamage;
+  // Damage that only moves to another card is not reduced.
+  const defenderDamageIsReduced = defenderOutcome.amount < rawAttackerToDefenderDamage;
+  const attackerDamageIsReduced = attackerOutcome.amount < rawDefenderToAttackerDamage;
 
   return {
     rawAttackerToDefenderDamage,

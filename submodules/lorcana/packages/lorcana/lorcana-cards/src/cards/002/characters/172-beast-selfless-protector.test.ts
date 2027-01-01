@@ -458,4 +458,29 @@ describe("Beast - Selfless Protector", () => {
       expect(testEngine.asPlayerOne().getDamage(beastSelflessProtector)).toBe(0);
     });
   });
+
+  // Plan 417: a shield means that Resist or the like lowered the damage.
+  it.each([
+    ["no shield for damage that only moves to Beast", allyCharacter, false],
+    ["a shield when Resist lowered it first", resistAlly, true],
+  ])("the preview shows %s", (_name, ally, reduced) => {
+    const defending = LorcanaMultiplayerTestEngine.createWithFixture(
+      { play: [beastSelflessProtector, { card: ally, exerted: true }] },
+      { play: [opponentAttacker] },
+    );
+    expect(defending.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+    expect(defending.asPlayerTwo().previewChallenge(opponentAttacker, ally)).toMatchObject({
+      attackerDamageDealt: 0,
+      defenderDamageIsReduced: reduced,
+    });
+
+    const attacking = LorcanaMultiplayerTestEngine.createWithFixture(
+      { play: [beastSelflessProtector, ally] },
+      { play: [{ card: opponentAttacker, exerted: true }] },
+    );
+    expect(attacking.asPlayerOne().previewChallenge(ally, opponentAttacker)).toMatchObject({
+      defenderDamageDealt: 0,
+      attackerDamageIsReduced: reduced,
+    });
+  });
 });
