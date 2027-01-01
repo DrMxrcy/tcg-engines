@@ -1,0 +1,32 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/strategy/ink-timing.ts
+  s_2cf657a0ae459a::t_feeaf5c9132776 74-77
+  s_2cf657a0ae459a::t_aeec5e782e8e99 13
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/strategy/strength-strike.ts
+  s_2cf657a0ae459a::t_d110e696a10658 205-206
+  s_2cf657a0ae459a::t_2550c8eeacb5db 181,207-209
+  s_2cf657a0ae459a::t_6ac73d3b836bed 1-17,19-180,182-204,210-335
+  s_2cf657a0ae459a::t_657fe7e6144fd6 18
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/support-strike-bot.test.ts
+  s_2cf657a0ae459a::t_7ae4e5ad7e5396 1-19,21-27,29-35,37-43,45-51,53-59,61-175
+  s_2cf657a0ae459a::t_a2318cf34e5067 20,28,36,44,52,60
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/strategy/target-choice.ts
+  s_2cf657a0ae459a::t_a911375e50585a 143
+  s_2cf657a0ae459a::t_1a11a8dcdad0fb 20
+  s_2cf657a0ae459a::t_242d64330d37ce 33
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5aafc592bb2c4b042b5d9a4444f7001665b00a99",
+  "prompts": {},
+  "sessions": {
+    "s_2cf657a0ae459a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a24c8154-7807-41e9-bf15-4528a6c1b54d",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
