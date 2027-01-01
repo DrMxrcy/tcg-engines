@@ -3,7 +3,7 @@ id: 402
 title: Lorcana: bot strategies labelled public plan with the opponent's full decklist
 type: bug
 version: 0.9.0
-status: planned
+status: done
 created: 2026-12-30
 ---
 
@@ -21,11 +21,22 @@ created: 2026-12-30
 
 ## ✅ Acceptance
 - **Passes when:** a test over the whole registry proves that each row and its strategy object state the same policy, and that the trace of every public strategy says fair
+  > accepted: 2027-01-01 strategy-registry tests: each row and its object state the same policy, and the trace of every public strategy says fair; they fail on the old code
 - **Passes when:** the name-a-card list (`buildNamedCardCandidates`) is checked for the same leak, and fixed or shown to be clean
+  > accepted: 2027-01-01 buildNamedCardCandidates reads the cards of the actor only (planner.ts); also confirmed by the independent verifier
 - **Passes when:** engine and card suites at zero failures; the match runner gives fair against the old default and the number is recorded
+  > accepted: 2027-01-01 Gate on af0d73ad2: engine suite 2258 pass, 0 fail, 1 skip; card suite 12554 pass, 0 fail; check-types of the three packages exit 0; 240 random games with real cards without a fault; fuzz 240 games with 2 seats, 96 with 3 and 96 with 4, every game with a winner. Fair against the old default: 0.500 (standard error 0) over 1,680 games, identical play
 - **Fails if:** the strategies registered as oracle change
 
 ## 🛠️ Checklist
-- [ ] Step 1: Registry test that fails on the old code -> target: strategy-registry.test.ts
-- [ ] Step 2: State the policy on the objects; decide whether a missing policy should mean fair, and check every caller that relies on the default -> target: automation/strategy, planner.ts, deck-profile.ts
-- [ ] Step 3: Suites and match runner -> target: this plan
+- [x] Step 1: Registry test that fails on the old code -> target: strategy-registry.test.ts
+  > evidence: strategy-registry.test.ts fails on the old code, passes on a15ef84ae (2027-01-01)
+- [x] Step 2: State the policy on the objects; decide whether a missing policy should mean fair, and check every caller that relies on the default -> target: automation/strategy, planner.ts, deck-profile.ts
+  > evidence: Policy on the objects, missing policy means fair, callers checked; oracle strategies unchanged (2027-01-01)
+- [x] Step 3: Suites and match runner -> target: this plan
+  > evidence: Gate on af0d73ad2: engine suite 2258 pass, 0 fail, 1 skip; card suite 12554 pass, 0 fail; check-types of the three packages exit 0; 240 random games with real cards without a fault; fuzz 240 games with 2 seats, 96 with 3 and 96 with 4, every game with a winner. Spec and quality pass: self-review; one independent verifier (sonnet) read the whole range and its findings are fixed. (2027-01-01)
+
+## 📊 Result (2027-01-01)
+Commit a15ef84ae on `ink/app`. Every registered strategy states its own policy, and a missing policy means fair. The name-a-card list was clean: it reads the actor's own cards only. Fair play against the old default was identical in 1,680 games (0.500, standard error 0), so the app's `asFair` stamp can go and no bot changes.
+
+One thing the fix did not cover turned up in the review of plan 406: the lookahead dealt the opponent's real deck list. Fixed there.
