@@ -1,0 +1,30 @@
+.roadmap/config.json
+  s_2cf657a0ae459a::t_de98b8723bd6c7 3657
+.roadmap/plans/401-lorcana-the-bot-plays-its-cards-before-it-inks-so-it-misses-the-dearer-card-one-more-ink-would-pay-for.md
+  s_2cf657a0ae459a::t_de98b8723bd6c7 6,35,39-40
+  s_2cf657a0ae459a::t_317cbe3c012dec 29,31
+  s_2cf657a0ae459a::t_3f72910ff6f99a 33
+  s_2cf657a0ae459a::t_da20e036762ae6 44-57
+  s_2cf657a0ae459a::t_d783a7d528b93c 41-42
+  s_2cf657a0ae459a::t_cde86c52862fec 43,58
+ROADMAP.md
+  s_2cf657a0ae459a::t_d783a7d528b93c 67,69
+CHANGELOG.internal.md
+  s_2cf657a0ae459a::t_852d3258b7cce4 22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8053cf23ea6d2a0dbb43f122c0cb6e2bd273d4e3",
+  "prompts": {},
+  "sessions": {
+    "s_2cf657a0ae459a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a24c8154-7807-41e9-bf15-4528a6c1b54d",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
