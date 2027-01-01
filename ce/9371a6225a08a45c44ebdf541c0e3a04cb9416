@@ -1,0 +1,21 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/strategy/human-like.ts
+  s_2cf657a0ae459a::t_f81f695e3f3ad5 49-59,70,73,141-143,146-147
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/strategy/human-like.test.ts
+  s_2cf657a0ae459a::t_6e2298f5a8dbd1 206-230
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ce9371a6225a08a45c44ebdf541c0e3a04cb9416",
+  "prompts": {},
+  "sessions": {
+    "s_2cf657a0ae459a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a24c8154-7807-41e9-bf15-4528a6c1b54d",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
