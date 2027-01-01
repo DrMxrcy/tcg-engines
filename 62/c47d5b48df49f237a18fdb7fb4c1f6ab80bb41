@@ -1,0 +1,36 @@
+.roadmap/plans/405-bot-human-like-mistakes-more-likely-when-moves-are-close-and-never-on-an-obvious-win.md
+  s_2cf657a0ae459a::t_716303cd692eaa 65-66
+.roadmap/plans/404-bot-take-a-challenge-that-costs-nothing-before-questing.md
+  s_2cf657a0ae459a::t_b2c0b59d52b07a 47
+ROADMAP.md
+  s_2cf657a0ae459a::t_1bd9f25da324ff 75
+.roadmap/notes/2027-01-01-app-pin-handoff-full-d908535f0-to-0.8.12-c51dac4fb.md
+  s_2cf657a0ae459a::t_f4efdc17e0c7d6 3-4
+CHANGELOG.internal.md
+  s_2cf657a0ae459a::t_1bd9f25da324ff 9
+.roadmap/notes/2027-01-01-app-pin-handoff-full-d908535f0-to-0.9.0-ce9371a62.md
+  s_2cf657a0ae459a::t_a3552390de112f 1-185
+  s_2cf657a0ae459a::t_e26c16fc05f44c 186
+.roadmap/plans/421-bot-some-challenges-that-an-opposing-ability-answers-still-count-as-free.md
+  s_2cf657a0ae459a::t_1bd9f25da324ff 1-30
+.roadmap/notes/2027-01-01-app-pin-handoff-0.8.12-to-0.9.0-af0d73ad2.md
+  s_2cf657a0ae459a::t_ecb8485957c841 3-4
+.roadmap/config.json
+  s_2cf657a0ae459a::t_1bd9f25da324ff 4,3666-3673
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "62c47d5b48df49f237a18fdb7fb4c1f6ab80bb41",
+  "prompts": {},
+  "sessions": {
+    "s_2cf657a0ae459a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a24c8154-7807-41e9-bf15-4528a6c1b54d",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
