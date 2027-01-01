@@ -10,13 +10,13 @@ _Full work log — every item, including internal/dev work. The curated public c
 - (pending) Offer our Lorcana fixes upstream again from the new history (PRs 236 and 237 were closed by the reset)
 - (pending) Follow-up: Rebase ink/app and ink/roadmap onto the upstream history reset (6470c6fc2) without the player report data — remaining steps
 
-## v0.9.0 — (in progress)
+## v0.9.0 — 2027-01-01
 
 ### ✨ New
 - Bot: quest with Support first when it makes a strength-based removal lethal
 - Bot: take a challenge that costs nothing before questing
 - Bot: human-like mistakes, more likely when moves are close and never on an obvious win
-- (pending) Bot: an Expert level that looks ahead to the end of the turn, only if it beats the improved bot
+- Bot: an Expert level that looks ahead to the end of the turn, only if it beats the improved bot
 
 ### 🐛 Fixed
 - Lorcana: the bot plays its cards before it inks, so it misses the dearer card one more ink would pay for

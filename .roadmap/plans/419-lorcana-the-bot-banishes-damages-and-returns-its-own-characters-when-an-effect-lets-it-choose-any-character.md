@@ -30,6 +30,7 @@ created: 2026-12-31
 - [x] Step 1: Write a reproduction test
   > evidence: Reproduction tests written first and seen to fail (2027-01-01)
 - [x] Step 2: Apply the fix
+  > evidence: strategy/target-choice.ts. Tests cover an own card as the price of an effect; the independent verifier confirmed that prompts are never removed and that no turn can stall (2027-01-01)
   > evidence: strategy/target-choice.ts; an own card as the price of an effect is still paid, prompts are never removed (independent verifier: confirmed) (2027-01-01)
 - [x] Step 3: Verify suite is green
   > evidence: Gate on af0d73ad2: engine suite 2258 pass, 0 fail, 1 skip; card suite 12554 pass, 0 fail; check-types of the three packages exit 0; 240 random games with real cards without a fault; fuzz 240 games with 2 seats, 96 with 3 and 96 with 4, every game with a winner. Spec and quality pass: self-review; one independent verifier (sonnet) read the whole range and its findings are fixed. (2027-01-01)

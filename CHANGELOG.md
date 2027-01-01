@@ -4,7 +4,7 @@
 
 _Plus behind-the-scenes performance and reliability work._
 
-## v0.9.0 — (in progress)
+## v0.9.0 — 2027-01-01
 
 _Plus behind-the-scenes performance and reliability work._
 
