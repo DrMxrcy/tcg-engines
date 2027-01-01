@@ -1,0 +1,28 @@
+CHANGELOG.internal.md
+  s_2cf657a0ae459a::t_dd27ab93337235 24
+.roadmap/plans/403-lorcana-the-bot-counts-a-shift-at-the-full-price-of-the-card-and-ranks-it-after-every-plain-play.md
+  s_2cf657a0ae459a::t_a76bf6ccee0eaf 40-48
+  s_2cf657a0ae459a::t_4df08d3ac82f42 34-35
+  s_2cf657a0ae459a::t_96044105beaf8d 26,28,30
+  s_2cf657a0ae459a::t_dd27ab93337235 6,36-39
+ROADMAP.md
+  s_2cf657a0ae459a::t_dd27ab93337235 67,71
+.roadmap/config.json
+  s_2cf657a0ae459a::t_4df08d3ac82f42 3665
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "75d112aba78ea87c75159eca274d601e76ee6994",
+  "prompts": {},
+  "sessions": {
+    "s_2cf657a0ae459a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a24c8154-7807-41e9-bf15-4528a6c1b54d",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
