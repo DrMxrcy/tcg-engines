@@ -58,6 +58,8 @@ export function snapshotAndBanishLethalCombatant(
     cardId: CardInstanceId;
     actorPlayerId: PlayerId;
     cardType: string | undefined;
+    /** False for a card that took the damage instead of a combatant: it is not in the challenge. */
+    inChallenge: boolean;
     getKeywords: (
       ctx: Ctx,
       cardId: CardInstanceId,
@@ -70,7 +72,7 @@ export function snapshotAndBanishLethalCombatant(
     ) => Classification[] | undefined;
   },
 ): LethalChallengeBanishSnapshot {
-  const { cardId, actorPlayerId, cardType, getKeywords, getClassifications } = params;
+  const { cardId, actorPlayerId, cardType, inChallenge, getKeywords, getClassifications } = params;
   const meta = ctx.cards.require(cardId).meta ?? {};
   const subjectAtLocationId = meta.atLocationId as CardInstanceId | undefined;
   const classificationsBeforeBanish = getClassifications(ctx, cardId, actorPlayerId);
@@ -87,9 +89,10 @@ export function snapshotAndBanishLethalCombatant(
   const ownerId = ctx.cards.require(cardId).ownerID as PlayerId;
 
   const currentTurn = ctx.framework.state.status.turn ?? 1;
-  const destinationZone = hasTempAbility(meta, currentTurn, "return-to-hand-when-banished")
-    ? "hand"
-    : "discard";
+  const destinationZone =
+    inChallenge && hasTempAbility(meta, currentTurn, "return-to-hand-when-banished")
+      ? "hand"
+      : "discard";
 
   const movedCardIds = moveCardOutOfPlayWithStack(ctx, cardId, {
     zone: destinationZone,
@@ -97,7 +100,9 @@ export function snapshotAndBanishLethalCombatant(
   });
 
   recordBanishedCharacterThisTurn(ctx, cardId);
-  recordBanishedCharacterInChallengeThisTurn(ctx, cardId);
+  if (inChallenge) {
+    recordBanishedCharacterInChallengeThisTurn(ctx, cardId);
+  }
 
   return {
     subjectAtLocationId,

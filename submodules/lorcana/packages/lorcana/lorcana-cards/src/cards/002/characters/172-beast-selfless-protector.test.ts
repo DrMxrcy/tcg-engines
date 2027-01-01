@@ -12,6 +12,9 @@ import { teethAndAmbitions } from "../actions/130-teeth-and-ambitions";
 import { thePrinceNeverGivesUp } from "./195-the-prince-never-gives-up";
 import { resist } from "../../../helpers/abilities/resist";
 import { fireTheCannons } from "../../001/actions/197-fire-the-cannons";
+import { teKHeartless } from "../../001/characters/192-te-ka-heartless";
+import { forestDuel } from "../../008/actions/077-forest-duel";
+import { cardAdvantage } from "../../012/actions/198-card-advantage";
 import { baboom } from "../../003/actions/196-ba-boom";
 
 const allyCharacter = createMockCharacter({
@@ -20,6 +23,14 @@ const allyCharacter = createMockCharacter({
   cost: 2,
   strength: 3,
   willpower: 4,
+});
+
+const toughAlly = createMockCharacter({
+  id: "beast-shield-tough-ally",
+  name: "Beast Shield Tough Ally",
+  cost: 2,
+  strength: 1,
+  willpower: 9,
 });
 
 const resistAlly = createMockCharacter({
@@ -481,6 +492,103 @@ describe("Beast - Selfless Protector", () => {
     expect(attacking.asPlayerOne().previewChallenge(ally, opponentAttacker)).toMatchObject({
       defenderDamageDealt: 0,
       attackerDamageIsReduced: reduced,
+    });
+  });
+
+  // Plan 418: only the two combatants are in a challenge (CR 4.6.2). Beast takes the damage
+  // for one of them, so his banish is not "in a challenge" and no combatant gets credit for it.
+  describe("banished by damage he took for a character in a challenge", () => {
+    const dyingBeast = { card: beastSelflessProtector, damage: 7 };
+    /** Gives a character "gain 2 lore when this character banishes another in a challenge". */
+    function grantLoreForBanish(
+      testEngine: LorcanaMultiplayerTestEngine,
+      cardId: string,
+    ): LorcanaMultiplayerTestEngine {
+      const state = structuredClone(testEngine.asServer().getState()) as Parameters<
+        LorcanaMultiplayerTestEngine["loadState"]
+      >[0];
+      const cardMeta = state.ctx.zones.private.cardMeta as Record<string, Record<string, unknown>>;
+      cardMeta[cardId] = {
+        ...cardMeta[cardId],
+        temporaryAbilities: { "gain-2-lore-on-banish-in-challenge": 99 },
+        temporaryAbilityStarts: { "gain-2-lore-on-banish-in-challenge": 1 },
+      };
+      testEngine.loadState(state);
+      return testEngine;
+    }
+
+    it("gives the challenging character no credit for the banish", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          play: [{ card: teKHeartless, isDrying: false }],
+          hand: [cardAdvantage],
+          inkwell: cardAdvantage.cost,
+          deck: 5,
+        },
+        { play: [dyingBeast, { card: toughAlly, exerted: true }] },
+      );
+      grantLoreForBanish(
+        testEngine,
+        testEngine.findCardInstanceId(teKHeartless, "play", PLAYER_ONE),
+      );
+      expect(testEngine.asPlayerOne().challenge(teKHeartless, toughAlly)).toBeSuccessfulCommand();
+
+      expect(testEngine.asPlayerTwo().getCardZone(beastSelflessProtector)).toBe("discard");
+      expect(testEngine.asPlayerOne().getLore(PLAYER_ONE)).toBe(0);
+      // "If an opposing character was banished in a challenge this turn, draw 2 cards."
+      expect(testEngine.asPlayerOne().playCard(cardAdvantage)).toBeSuccessfulCommand();
+      expect(testEngine.asPlayerOne().getZonesCardCount().hand).toBe(0);
+    });
+
+    it("gives the challenged character no credit for the banish", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        { play: [dyingBeast, { card: toughAlly, isDrying: false }] },
+        { play: [{ card: opponentAttacker, exerted: true }] },
+      );
+      grantLoreForBanish(
+        testEngine,
+        testEngine.findCardInstanceId(opponentAttacker, "play", PLAYER_TWO),
+      );
+      expect(
+        testEngine.asPlayerOne().challenge(toughAlly, opponentAttacker),
+      ).toBeSuccessfulCommand();
+
+      expect(testEngine.asPlayerOne().getCardZone(beastSelflessProtector)).toBe("discard");
+      expect(testEngine.asPlayerOne().getLore(PLAYER_TWO)).toBe(0);
+    });
+
+    it("does not return him to hand with Forest Duel", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        {
+          play: [dyingBeast, { card: toughAlly, isDrying: false }],
+          hand: [forestDuel],
+          inkwell: forestDuel.cost,
+        },
+        { play: [{ card: opponentAttacker, exerted: true }] },
+      );
+      expect(testEngine.asPlayerOne().playCard(forestDuel)).toBeSuccessfulCommand();
+      expect(
+        testEngine.asPlayerOne().challenge(toughAlly, opponentAttacker),
+      ).toBeSuccessfulCommand();
+
+      expect(testEngine.asPlayerOne().getCardZone(beastSelflessProtector)).toBe("discard");
+    });
+
+    it("gives credit when Beast himself is challenged and banished", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        { play: [{ card: teKHeartless, isDrying: false }] },
+        { play: [{ ...dyingBeast, exerted: true }] },
+      );
+      grantLoreForBanish(
+        testEngine,
+        testEngine.findCardInstanceId(teKHeartless, "play", PLAYER_ONE),
+      );
+      expect(
+        testEngine.asPlayerOne().challenge(teKHeartless, beastSelflessProtector),
+      ).toBeSuccessfulCommand();
+
+      expect(testEngine.asPlayerTwo().getCardZone(beastSelflessProtector)).toBe("discard");
+      expect(testEngine.asPlayerOne().getLore(PLAYER_ONE)).toBe(4);
     });
   });
 });

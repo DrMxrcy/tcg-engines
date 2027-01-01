@@ -243,6 +243,11 @@ function resolveChallengeDamage(
   const defenderLethal = finalDefenderWillpower > 0 && defenderNextDamage >= finalDefenderWillpower;
   const attackerLethal = finalAttackerWillpower > 0 && attackerNextDamage >= finalAttackerWillpower;
 
+  // Only the two combatants are in the challenge (CR 4.6.2). A card that takes the damage
+  // instead (Beast - Selfless Protector) can be banished by it, but not "in a challenge".
+  const defenderDiesInChallenge = defenderLethal && finalDefenderTargetId === defenderId;
+  const attackerDiesInChallenge = attackerLethal && finalAttackerTargetId === attackerId;
+
   // Snapshot trigger candidates for banish-in-challenge events before any cards leave play.
   // In mutual kills, both cards are moved to discard before buffered events are processed,
   // so the snapshot preserves trigger candidates that would otherwise be lost.
@@ -258,6 +263,7 @@ function resolveChallengeDamage(
       cardId: finalDefenderTargetId,
       actorPlayerId: attackerOwnerId,
       cardType: finalDefenderTargetDef?.cardType,
+      inChallenge: defenderDiesInChallenge,
       getKeywords: getKeywordsBeforeBanish,
       getClassifications: (c, id, actor) => getClassificationsBeforeBanish(c, id, actor, registry),
     });
@@ -278,7 +284,7 @@ function resolveChallengeDamage(
         reason: "lethal damage from challenge",
       },
       [
-        ...(finalDefenderTargetId === defenderId
+        ...(defenderDiesInChallenge
           ? [
               {
                 event: "challenged-and-banished" as const,
@@ -309,7 +315,7 @@ function resolveChallengeDamage(
           triggerSourceCardId: finalDefenderTargetId,
           attackerId,
           defenderId,
-          happenedInChallenge: true,
+          happenedInChallenge: defenderDiesInChallenge,
           triggerCandidates: [
             ...(snapshot.triggerCandidates ?? []),
             ...(attackerBanishInChallengeCandidates ?? []),
@@ -324,7 +330,9 @@ function resolveChallengeDamage(
             charactersAtSourceLocationBeforeBanish: snapshot.charactersAtSourceLocationBeforeBanish,
           },
         },
-        ...(attackerToDefenderDamage > 0 && finalDefenderTargetDef?.cardType === "character"
+        ...(defenderDiesInChallenge &&
+        attackerToDefenderDamage > 0 &&
+        finalDefenderTargetDef?.cardType === "character"
           ? [
               {
                 event: "banish-in-challenge" as const,
@@ -344,6 +352,7 @@ function resolveChallengeDamage(
 
     if (
       attackerHasGainTwoLoreOnBanish &&
+      defenderDiesInChallenge &&
       attackerToDefenderDamage > 0 &&
       finalDefenderTargetDef?.cardType === "character" &&
       !isBanishReplaced(ctx, finalDefenderTargetId) &&
@@ -358,6 +367,7 @@ function resolveChallengeDamage(
       cardId: finalAttackerTargetId,
       actorPlayerId: defenderOwnerId,
       cardType: finalAttackerTargetDef?.cardType,
+      inChallenge: attackerDiesInChallenge,
       getKeywords: getKeywordsBeforeBanish,
       getClassifications: (c, id, actor) => getClassificationsBeforeBanish(c, id, actor, registry),
     });
@@ -385,7 +395,7 @@ function resolveChallengeDamage(
           triggerSourceCardId: finalAttackerTargetId,
           attackerId,
           defenderId,
-          happenedInChallenge: true,
+          happenedInChallenge: attackerDiesInChallenge,
           triggerCandidates: snapshot.triggerCandidates,
           eventSnapshot: {
             classificationsBeforeBanish: snapshot.classificationsBeforeBanish,
@@ -397,7 +407,9 @@ function resolveChallengeDamage(
             charactersAtSourceLocationBeforeBanish: snapshot.charactersAtSourceLocationBeforeBanish,
           },
         },
-        ...(defenderToAttackerDamage > 0 && finalAttackerTargetDef?.cardType === "character"
+        ...(attackerDiesInChallenge &&
+        defenderToAttackerDamage > 0 &&
+        finalAttackerTargetDef?.cardType === "character"
           ? [
               {
                 event: "banish-in-challenge" as const,
@@ -417,6 +429,7 @@ function resolveChallengeDamage(
 
     if (
       defenderHasGainTwoLoreOnBanish &&
+      attackerDiesInChallenge &&
       defenderToAttackerDamage > 0 &&
       finalAttackerTargetDef?.cardType === "character" &&
       !isBanishReplaced(ctx, finalAttackerTargetId) &&
