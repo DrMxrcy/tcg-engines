@@ -203,6 +203,31 @@ describe("human-like play", () => {
     });
   });
 
+  it("keeps the habits about the order of a turn below full strength", () => {
+    const hand: Fixture = [{ inkwell: 2, play: [ready(quester)], hand: [cheap, dearer, spare] }];
+    let inksLate = 0;
+    let questsFirst = 0;
+    for (let seed = 0; seed < 40; seed += 1) {
+      const moves = (habits: HumanLikeHabits) =>
+        offered(createHumanLikeStrategy(strategy, { habits, seed, strength: 0.8 }), hand).map(
+          ({ family }) => family,
+        );
+      const late = moves({ inkLate: 1 });
+      const ink = late.indexOf("putCardIntoInkwell");
+      if (ink !== -1 && late.some((family) => family !== "putCardIntoInkwell")) {
+        expect(late.slice(ink).every((family) => family === "putCardIntoInkwell")).toBe(true);
+        inksLate += 1;
+      }
+      const first = moves({ questFirst: 1 });
+      if (first.includes("quest")) {
+        expect(first[0]).toBe("quest");
+        questsFirst += 1;
+      }
+    }
+    expect(inksLate).toBeGreaterThan(20);
+    expect(questsFirst).toBeGreaterThan(20);
+  });
+
   it("refuses a strength outside 0 to 1", () => {
     expect(() => createHumanLikeStrategy(strategy, { seed: 1, strength: 1.5 })).toThrow("strength");
     expect(() => createHumanLikeStrategy(strategy, { seed: 1, strength: Number.NaN })).toThrow(

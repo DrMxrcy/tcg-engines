@@ -46,29 +46,31 @@ function draw(seed: string, what: string): number {
   return Math.min(1 - 1e-9, Math.max(1e-9, random()));
 }
 
-function applyHabits(
+/** Whether the player has a habit this turn. */
+const hasHabit = (habits: HumanLikeHabits, habit: keyof HumanLikeHabits, seed: string): boolean =>
+  draw(seed, habit) < (habits[habit] ?? 0);
+
+const isShift = ({ candidate }: AutomatedActionCandidateSummary): boolean =>
+  candidate.family === "playCard" &&
+  typeof candidate.cost === "object" &&
+  candidate.cost.cost === "shift";
+
+/** The habits that are about the order of a turn. They come last, so that no misjudged move undoes them. */
+function orderByHabits(
   summaries: readonly AutomatedActionCandidateSummary[],
   habits: HumanLikeHabits,
   seed: string,
 ): AutomatedActionCandidateSummary[] {
-  const has = (habit: keyof HumanLikeHabits) => draw(seed, habit) < (habits[habit] ?? 0);
-  const isShift = ({ candidate }: AutomatedActionCandidateSummary) =>
-    candidate.family === "playCard" &&
-    typeof candidate.cost === "object" &&
-    candidate.cost.cost === "shift";
   const putLast = (
     list: readonly AutomatedActionCandidateSummary[],
     isLast: (summary: AutomatedActionCandidateSummary) => boolean,
   ) => [...list.filter((summary) => !isLast(summary)), ...list.filter(isLast)];
 
   let result = [...summaries];
-  if (has("missShift")) {
-    result = result.filter((summary) => !isShift(summary));
-  }
-  if (has("inkLate")) {
+  if (hasHabit(habits, "inkLate", seed)) {
     result = putLast(result, ({ family }) => family === "putCardIntoInkwell");
   }
-  if (has("questFirst")) {
+  if (hasHabit(habits, "questFirst", seed)) {
     result = putLast(result, ({ family }) => family !== "quest");
   }
   return result;
@@ -136,10 +138,13 @@ export function createHumanLikeStrategy(
         return ranked;
       }
       const turnSeed = `${seed}|${context.actorId}|${context.turnNumber}`;
-      const considered = applyHabits(ranked, habits, turnSeed);
+      const considered = hasHabit(habits, "missShift", turnSeed)
+        ? ranked.filter((summary) => !isShift(summary))
+        : ranked;
       // Only a Shift was left: without it nothing is, and the turn may not be allowed to end.
       const moves = considered.length === 0 && context.canPassTurn === false ? ranked : considered;
-      return spread === 0 ? moves : misjudge(context, moves, spread, turnSeed);
+      const seen = spread === 0 ? moves : misjudge(context, moves, spread, turnSeed);
+      return orderByHabits(seen, habits, turnSeed);
     },
   };
 }
