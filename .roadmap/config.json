@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "1.0.0",
-  "nextId": 420,
+  "nextId": 421,
   "items": [
     {
       "id": 1,
@@ -3655,6 +3655,14 @@
       "type": "bug",
       "version": "0.9.0",
       "file": "plans/419-lorcana-the-bot-banishes-damages-and-returns-its-own-characters-when-an-effect-lets-it-choose-any-character.md"
+    },
+    {
+      "id": 420,
+      "slug": "lorcana-simulator-two-tests-of-the-e2e-page-helper-fail-since-the-harness-path-changed",
+      "title": "Lorcana simulator: two tests of the e2e page helper fail since the harness path changed",
+      "type": "bug",
+      "version": "1.0.0",
+      "file": "plans/420-lorcana-simulator-two-tests-of-the-e2e-page-helper-fail-since-the-harness-path-changed.md"
     }
   ],
   "settings": {
@@ -3707,6 +3715,7 @@
     "0.8.9": "This update makes answers in games more exact: the engine only accepts the cards a question asks for, and nothing you send can reveal an opponent's hand. The practice bot also handles more cards without getting stuck.",
     "0.8.10": "Computer opponents always find an answer now, even with a crowded board or a very full hand, and a few card combinations that could fail now play as they should.",
     "0.8.11": "A rules accuracy update for Lorcana games:\n\n- Resist and damage shields now work in the right order, and rewards for dealing damage follow the official rulings.\n- Kristoff's Lute and Dash Parr let you pay for the revealed card in every way the card allows.\n- Retro Evolution Device and Bibbidi Bobbidi Boo let you play nothing if you prefer.\n- Vaiana counts as Moana, and a deck with The Glass Slipper needs exactly two copies.\n- Looking at more cards than your deck holds no longer stops the game.\n- The computer opponent is much faster on a crowded board.\n\nThanks for playing!",
-    "0.8.12": "A few Lorcana fixes:\n\n- Beast - Selfless Protector no longer takes damage meant for a location.\n- The challenge preview and the game log show damage on the character that really takes it.\n- Characters that may enter play exerted give you that choice in more cases, such as with Kristoff's Lute, Dash Parr and Mickey Mouse - Trumpeter.\n\nThanks for playing!"
+    "0.8.12": "A few Lorcana fixes:\n\n- Beast - Selfless Protector no longer takes damage meant for a location.\n- The challenge preview and the game log show damage on the character that really takes it.\n- Characters that may enter play exerted give you that choice in more cases, such as with Kristoff's Lute, Dash Parr and Mickey Mouse - Trumpeter.\n\nThanks for playing!",
+    "0.9.0": "A smarter computer opponent for Lorcana:\n\n- It adds to its inkwell before it plays when that pays for a better card.\n- It uses Shift and songs when they save ink, and takes challenges that cost it nothing.\n- It aims harmful cards at your side of the table, not at its own.\n- It can now also be set to play like a person, with the kind of mistakes people make, or to think a turn ahead for a tougher match.\n\nHave fun playing!"
   }
 }

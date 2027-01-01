@@ -71,4 +71,5 @@
 - [ ] **#413 Take the upstream public sync 2026-W53 (upstream PR 250) into ink/app after it merges** `chore` — 0% ([plan](.roadmap/plans/413-take-the-upstream-public-sync-2026-w53-upstream-pr-250-into-ink-app-after-it-merges.md))
 - [ ] **#414 Offer our Lorcana fixes upstream again from the new history (PRs 236 and 237 were closed by the reset)** `chore` — 0% ([plan](.roadmap/plans/414-offer-our-lorcana-fixes-upstream-again-from-the-new-history-prs-236-and-237-were-closed-by-the-reset.md))
 - [ ] **#415 Follow-up: Rebase ink/app and ink/roadmap onto the upstream history reset (6470c6fc2) without the player report data — remaining steps** `chore` — 0% (+1 waiting) ([plan](.roadmap/plans/415-follow-up-rebase-ink-app-and-ink-roadmap-onto-the-upstream-history-reset-6470c6fc2-without-the-player-report-data.md))
+- [ ] **#420 Lorcana simulator: two tests of the e2e page helper fail since the harness path changed** `bug` — 0% ([plan](.roadmap/plans/420-lorcana-simulator-two-tests-of-the-e2e-page-helper-fail-since-the-harness-path-changed.md))
 <!-- roadmap:auto:end -->

@@ -6,7 +6,14 @@ _Plus behind-the-scenes performance and reliability work._
 
 ## v0.9.0 — 2027-01-01
 
-_Plus behind-the-scenes performance and reliability work._
+A smarter computer opponent for Lorcana:
+
+- It adds to its inkwell before it plays when that pays for a better card.
+- It uses Shift and songs when they save ink, and takes challenges that cost it nothing.
+- It aims harmful cards at your side of the table, not at its own.
+- It can now also be set to play like a person, with the kind of mistakes people make, or to think a turn ahead for a tougher match.
+
+Have fun playing!
 
 ## v0.8.12 — 2026-12-31
 
