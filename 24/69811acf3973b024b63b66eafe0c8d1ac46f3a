@@ -1,0 +1,52 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/default-strategy.ts
+  s_2cf657a0ae459a::t_287df4fcd99227 12
+  s_2cf657a0ae459a::t_41450ec00d6037 54,56-60
+  s_2cf657a0ae459a::t_564c8482810c97 37,39-46
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/strategy/ink-timing.test.ts
+  s_2cf657a0ae459a::t_27bda6482bc60d 49
+  s_2cf657a0ae459a::t_088ff21b793afc 17-20
+  s_2cf657a0ae459a::t_374f1c13d3669d 102-104,113
+  s_2cf657a0ae459a::t_8fecb7d8bbb8bd 3
+  s_2cf657a0ae459a::t_d1dfd163eb9803 1-2,4-10,12-16,21-26,28-30,35-48,50-55,57-63,65-100,116-127
+  s_2cf657a0ae459a::t_bb4efa1bf252e7 11,27,31-34,105-112,114-115,128-129
+  s_2cf657a0ae459a::t_9cd85d6ae12bc3 64
+  s_cf31d203df5adc::t_6bf24e39f3855d 56,101
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/strategy/ink-timing.ts
+  s_2cf657a0ae459a::t_a62b59072b9e04 1-5
+  s_2cf657a0ae459a::t_8b2a1edc67d887 6-12,20-33,37-56
+  s_2cf657a0ae459a::t_491a125bbd1ca1 34-36
+  s_2cf657a0ae459a::t_e5866d8ffde86d 13-19
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/automated-actions.test.ts
+  s_2cf657a0ae459a::t_ef5fc18fae91ab 3594,3625-3626
+  s_2cf657a0ae459a::t_fa36a309113d98 3606
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/deck-aware-strategy.ts
+  s_2cf657a0ae459a::t_e792927d27b38d 1451
+  s_2cf657a0ae459a::t_b819f4ccb8ef9a 33
+  s_2cf657a0ae459a::t_d392ccc288a124 1471-1472
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/strategy/index.ts
+  s_2cf657a0ae459a::t_31fd1633b78d65 8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2469811acf3973b024b63b66eafe0c8d1ac46f3a",
+  "prompts": {},
+  "sessions": {
+    "s_2cf657a0ae459a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a24c8154-7807-41e9-bf15-4528a6c1b54d",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    },
+    "s_cf31d203df5adc": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e56575f1-07cb-42b0-8320-3a59c5e42b5c",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
