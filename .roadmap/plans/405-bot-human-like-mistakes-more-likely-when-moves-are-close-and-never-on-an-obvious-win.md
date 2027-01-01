@@ -33,3 +33,7 @@ created: 2026-12-30
 - [ ] Step 2: The wrapper with a seeded random source and tests -> target: automation/strategy/human-like.ts
 - [ ] Step 3: Beginner habits as switches -> target: automation/strategy/human-like.ts
 - [ ] Step 4: Match runner for three strengths; hand the settings to the app -> target: this plan, handoff
+
+## ⚖️ Rulings
+
+- **Ruling (2026-12-31, agent):** The value of a move is a small score per move (strategy/move-value.ts): lore gained, characters won and lost, cards put into play, in points where 3 are one lore. The board score of plan 406 was not used: it needs a copy of the game for every move, and the wrapper must stay as quick as the bot it wraps.

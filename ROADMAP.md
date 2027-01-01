@@ -64,7 +64,7 @@
 
 ### [x] v0.8.12 — 100% · 7 items · shipped 2026-12-31 ([history](CHANGELOG.internal.md))
 
-### [ ] v0.9.0 — 20%
+### [ ] v0.9.0 — 18%
 - [x] **#400 Bot match runner: paired games between two bots with a win rate, its error and an early stop** `chore` — 100% ([plan](.roadmap/plans/400-bot-match-runner-paired-games-between-two-bots-with-a-win-rate-its-error-and-an-early-stop.md))
 - [x] **#401 Lorcana: the bot plays its cards before it inks, so it misses the dearer card one more ink would pay for** `bug` — 100% ([plan](.roadmap/plans/401-lorcana-the-bot-plays-its-cards-before-it-inks-so-it-misses-the-dearer-card-one-more-ink-would-pay-for.md))
 - [ ] **#402 Lorcana: bot strategies labelled public plan with the opponent's full decklist** `bug` — 0% ([plan](.roadmap/plans/402-lorcana-bot-strategies-labelled-public-plan-with-the-opponent-s-full-decklist.md))
@@ -74,6 +74,7 @@
 - [ ] **#406 Bot: an Expert level that looks ahead to the end of the turn, only if it beats the improved bot** `feature` — 0% ([plan](.roadmap/plans/406-bot-an-expert-level-that-looks-ahead-to-the-end-of-the-turn-only-if-it-beats-the-improved-bot.md))
 - [ ] **#251 Bot: quest with Support first when it makes a strength-based removal lethal** `feature` — 0% ([plan](.roadmap/plans/251-bot-quest-with-support-first-when-it-makes-a-strength-based-removal-lethal.md))
 - [ ] **#418 Lorcana: a combatant gets credit for a banish in a challenge when Beast dies to redirected damage** `bug` — 0% ([plan](.roadmap/plans/418-lorcana-a-combatant-gets-credit-for-a-banish-in-a-challenge-when-beast-dies-to-redirected-damage.md))
+- [ ] **#419 Lorcana: the bot banishes, damages and returns its own characters when an effect lets it choose any character** `bug` — 0% ([plan](.roadmap/plans/419-lorcana-the-bot-banishes-damages-and-returns-its-own-characters-when-an-effect-lets-it-choose-any-character.md))
 
 ### [ ] v1.0.0 — 0%
 - [ ] **#89 Follow-up: Track upstream intake of #236, #237 and #238 so the app can return its pin to an upstream commit — remaining steps** `chore` — 0% (+1 waiting) ([plan](.roadmap/plans/089-follow-up-track-upstream-intake-of-236-237-and-238-so-the-app-can-return-its-pin-to-an-upstream-commit-remaining-steps.md))

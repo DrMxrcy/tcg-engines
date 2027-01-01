@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "1.0.0",
-  "nextId": 419,
+  "nextId": 420,
   "items": [
     {
       "id": 1,
@@ -3647,6 +3647,14 @@
       "type": "bug",
       "version": "0.9.0",
       "file": "plans/418-lorcana-a-combatant-gets-credit-for-a-banish-in-a-challenge-when-beast-dies-to-redirected-damage.md"
+    },
+    {
+      "id": 419,
+      "slug": "lorcana-the-bot-banishes-damages-and-returns-its-own-characters-when-an-effect-lets-it-choose-any-character",
+      "title": "Lorcana: the bot banishes, damages and returns its own characters when an effect lets it choose any character",
+      "type": "bug",
+      "version": "0.9.0",
+      "file": "plans/419-lorcana-the-bot-banishes-damages-and-returns-its-own-characters-when-an-effect-lets-it-choose-any-character.md"
     }
   ],
   "settings": {

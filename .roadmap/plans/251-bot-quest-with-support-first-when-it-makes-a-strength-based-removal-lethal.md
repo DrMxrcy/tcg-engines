@@ -30,3 +30,7 @@ created: 2026-12-23
 - [ ] Step 2: Decide where the check belongs and record it as a ruling -> target: this plan
 - [ ] Step 3: Add the check -> target: lorcana-engine/src/automation
 - [ ] Step 4: Run the suites and the bot-game comparison on fivem -> target: suites
+
+## ⚖️ Rulings
+
+- **Ruling (2026-12-31, agent):** The check is a step of its own after the ranking (strategy/strength-strike.ts), shared by all three styles, next to the target step of plan 419. The planner lists what is legal and does not weigh moves, and the same line must work for the two styles that have no deck-aware score. The kill alone must be worth more than the Support character if that one could be banished; the lore it gains does not count toward that.
