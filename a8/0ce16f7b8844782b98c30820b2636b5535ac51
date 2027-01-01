@@ -1,0 +1,30 @@
+.roadmap/plans/405-bot-human-like-mistakes-more-likely-when-moves-are-close-and-never-on-an-obvious-win.md
+  s_2cf657a0ae459a::t_c0fa110f02e784 26,28,30
+  s_2cf657a0ae459a::t_00c9cae0da8d9f 32
+  s_2cf657a0ae459a::t_e866c9c8ad74a2 40-41
+  s_2cf657a0ae459a::t_122db875cd22e6 6,36-39
+  s_2cf657a0ae459a::t_caf5639b782c10 48-63
+  s_2cf657a0ae459a::t_a53d40f2849cec 42-43,64
+ROADMAP.md
+  s_2cf657a0ae459a::t_e866c9c8ad74a2 67,73
+.roadmap/config.json
+  s_2cf657a0ae459a::t_dbc32ce528e791 3665
+CHANGELOG.internal.md
+  s_2cf657a0ae459a::t_54df44b940a3a0 18
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a80ce16f7b8844782b98c30820b2636b5535ac51",
+  "prompts": {},
+  "sessions": {
+    "s_2cf657a0ae459a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a24c8154-7807-41e9-bf15-4528a6c1b54d",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
