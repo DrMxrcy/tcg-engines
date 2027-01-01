@@ -1,0 +1,32 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/turn-lookahead.ts
+  s_2cf657a0ae459a::t_8664e48a1c2b7e 291,293
+  s_2cf657a0ae459a::t_1b23a375bbd956 49-54
+  s_2cf657a0ae459a::t_791ebff0275623 191
+  s_2cf657a0ae459a::t_ee02607ce31938 326,328
+  s_2cf657a0ae459a::t_2a6fcef13a8e9b 281-288,297
+  s_2cf657a0ae459a::t_19edabd8c588d2 319,321
+  s_2cf657a0ae459a::t_cb35230fd81aba 275
+  s_2cf657a0ae459a::t_0d90b1e11fef6d 312
+  s_2cf657a0ae459a::t_48677cc77e3896 308-309
+  s_2cf657a0ae459a::t_90f73d26444854 11-14
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/turn-lookahead.test.ts
+  s_2cf657a0ae459a::t_3e23820b0d5b46 108-112,114-123
+  s_2cf657a0ae459a::t_72d41ad2c9fc4c 113
+  s_2cf657a0ae459a::t_a78e0396fc97a9 133
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "89c0d720b92cfb16f7afec53c15fc8a39f450df6",
+  "prompts": {},
+  "sessions": {
+    "s_2cf657a0ae459a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a24c8154-7807-41e9-bf15-4528a6c1b54d",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
