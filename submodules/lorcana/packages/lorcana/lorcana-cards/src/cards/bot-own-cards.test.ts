@@ -6,6 +6,10 @@ import {
   type TestFixtureCardEntry,
 } from "@tcg/lorcana-engine/testing";
 import { getSafeAutomatedActionStrategyOption } from "@tcg/lorcana-engine";
+import { kuzcosPalaceHomeOfTheEmperor } from "./003/locations/102-kuzcos-palace-home-of-the-emperor";
+import { bellwetherMasterManipulator } from "./010/characters/082-bellwether-master-manipulator";
+import { scroogeMcduckShushAgent } from "./010/characters/089-scrooge-mcduck-shush-agent";
+import { meridaGiftedArcher } from "./012/characters/089-merida-gifted-archer";
 import { cheshireCatNotAllThere } from "./001/characters/071-cheshire-cat-not-all-there";
 import { twinFire } from "./006/actions/197-twin-fire";
 import { walkThePlank } from "./008/actions/118-walk-the-plank";
@@ -161,4 +165,56 @@ it("board-control-lore-race: quests instead of a challenge that Cheshire Cat ans
   ).asServer();
   const { selectedCandidate } = server.takeAutomatedActionForCurrentActor({ strategy });
   expect(selectedCandidate?.family).toBe("quest");
+});
+
+describe("board-control-lore-race: a challenge that an ability answers is not free", () => {
+  const { strategy } = getSafeAutomatedActionStrategyOption("board-control-lore-race");
+  const challenger = createMockCharacter({
+    id: "own-challenger",
+    name: "Challenger",
+    cost: 3,
+    strength: 4,
+    willpower: 4,
+    lore: 2,
+  });
+  const weak = createMockCharacter({
+    id: "own-weak",
+    name: "Weak",
+    cost: 3,
+    strength: 0,
+    willpower: 2,
+    lore: 2,
+  });
+  const firstMove = (damage: number, theirs: NonNullable<Fixture["play"]>) =>
+    LorcanaMultiplayerTestEngine.createWithFixture(
+      {
+        deck: 6,
+        // Ahead on lore the style prefers its quests, so only a free challenge comes first.
+        lore: 5,
+        play: [{ card: challenger, isDrying: false, damage } as TestFixtureCardEntry],
+      },
+      { deck: 6, play: theirs },
+    )
+      .asServer()
+      .takeAutomatedActionForCurrentActor({ strategy }).selectedCandidate?.family;
+  const exerted = (card: TestFixtureCardEntry) => ({ card, exerted: true }) as TestFixtureCardEntry;
+
+  it("Merida - Gifted Archer finishes a damaged attacker", () => {
+    expect(firstMove(3, [exerted(weak), exerted(meridaGiftedArcher)])).toBe("quest");
+    // She does nothing while ready, and one damage does not banish a healthy attacker.
+    expect(firstMove(3, [exerted(weak), meridaGiftedArcher])).toBe("challenge");
+    expect(firstMove(0, [exerted(weak), exerted(meridaGiftedArcher)])).toBe("challenge");
+  });
+
+  it("Scrooge McDuck - S.H.U.S.H. Agent returns to hand", () => {
+    expect(firstMove(0, [exerted(scroogeMcduckShushAgent)])).toBe("quest");
+  });
+
+  it("Bellwether - Master Manipulator puts the last damage on the attacker", () => {
+    expect(firstMove(3, [exerted(bellwetherMasterManipulator)])).toBe("quest");
+  });
+
+  it("Kuzco's Palace answers only for the characters there", () => {
+    expect(firstMove(0, [exerted(weak), kuzcosPalaceHomeOfTheEmperor])).toBe("challenge");
+  });
 });

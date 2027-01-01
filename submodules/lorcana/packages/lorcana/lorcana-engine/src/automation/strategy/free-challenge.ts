@@ -1,5 +1,9 @@
 import type { CardInstanceId } from "#core";
-import type { AutomatedActionCandidateSummary, AutomatedActionPlanningContext } from "../types";
+import type {
+  AutomatedActionCandidate,
+  AutomatedActionCandidateSummary,
+  AutomatedActionPlanningContext,
+} from "../types";
 import {
   canActorReachLoreGoalByQuesting,
   createHeuristic,
@@ -17,38 +21,117 @@ import { getCharacterValue, OTHER_PERMANENT_VALUE } from "./move-value";
  */
 const LORE_GIVEN_UP_VALUE = 1;
 
-/** Whether an effect, or one it grants, banishes the attacker. */
-function banishesAttacker(value: unknown): boolean {
-  if (typeof value !== "object" || value === null) {
+type ChallengeCandidate = Extract<AutomatedActionCandidate, { family: "challenge" }>;
+
+interface AbilityNode {
+  [key: string]: unknown;
+  type?: string;
+}
+
+const isNode = (value: unknown): value is AbilityNode =>
+  typeof value === "object" && value !== null;
+
+/** Every object inside an ability, itself included: the steps, the options and what it grants. */
+function getNodes(value: unknown): AbilityNode[] {
+  return isNode(value) ? [value, ...Object.values(value).flatMap(getNodes)] : [];
+}
+
+/** Whether a triggered ability in play sees this challenge. What is not clear counts as a yes. */
+function seesChallenge(
+  context: AutomatedActionPlanningContext,
+  trigger: AbilityNode,
+  sourceId: string,
+  defenderId: string,
+): boolean {
+  const { event, on } = trigger;
+  if (event === "challenge") {
+    return on === "OPPONENT_CHARACTERS" || on === "OPPOSING_CHARACTERS" || on === "ANY_CHARACTER";
+  }
+  if (event !== "challenged" && event !== "challenged-and-banished") {
     return false;
   }
-  const { target, type } = value as { target?: { ref?: unknown }; type?: unknown };
+  if (on === "SELF") {
+    return sourceId === defenderId;
+  }
+  const defender = getProjectedCard(context, defenderId);
+  if (on === "CHARACTERS_HERE") {
+    return String(defender?.atLocationId ?? "") === sourceId;
+  }
+  if (!isNode(on)) {
+    return true;
+  }
+  const inks: readonly string[] =
+    context.getCardDefinition(defenderId as CardInstanceId)?.inkType ?? [];
   return (
-    (type === "banish" && target?.ref === "attacker") || Object.values(value).some(banishesAttacker)
+    !(on.excludeSelf === true && sourceId === defenderId) &&
+    (typeof on.cardType !== "string" || on.cardType === getProjectedCardType(defender)) &&
+    !getNodes(on.filters).some(
+      ({ inkType, type }) => type === "ink-type" && !inks.includes(String(inkType)),
+    )
+  );
+}
+
+/** Whether damage of an effect may go to the attacker. */
+function mayHitAttacker(target: unknown): boolean {
+  if (!isNode(target)) {
+    return typeof target === "string" && /^(CHOSEN|ALL)_(OPPOSING_)?CHARACTERS?$/.test(target);
+  }
+  return (
+    target.ref === "attacker" ||
+    target.ref === "trigger-subject" ||
+    ((target.selector === "chosen" || target.selector === "all") && target.owner !== "you")
   );
 }
 
 /**
- * Whether an ability in play would banish the attacker, which the preview of
- * the damage does not tell: the defender's own ("when this character is
- * challenged and banished, banish the challenging character"), or one that
- * another card of its player gives it.
+ * Whether a card of the opponent answers the challenge in a way the preview of
+ * the damage does not tell: it banishes the attacker, returns it to hand, or
+ * finishes it with a little more damage, or the defender goes back to hand and
+ * is not banished.
  */
-export function losesAttackerToAbility(
+export function isChallengeAnswered(
   context: AutomatedActionPlanningContext,
-  defenderId: string,
+  { attackerId, defenderId, preview }: ChallengeCandidate,
 ): boolean {
-  const defender = getProjectedCard(context, defenderId);
+  const defender = getProjectedCard(context, String(defenderId));
+  const attacker = getProjectedCard(context, String(attackerId));
+  const willpowerLeft =
+    (attacker?.willpower ?? 0) - (attacker?.damage ?? 0) - (preview?.defenderDamageDealt ?? 0);
   const controllerId = String(defender?.controllerId ?? defender?.ownerId ?? "");
-  return (context.board.players[controllerId]?.play ?? []).some((cardId) =>
-    (context.getCardDefinition(String(cardId) as CardInstanceId)?.abilities ?? []).some(
-      (ability) => {
-        const isOwnTrigger =
-          ability.type === "triggered" && (ability.trigger as { on?: unknown }).on === "SELF";
-        return (String(cardId) === defenderId || !isOwnTrigger) && banishesAttacker(ability);
-      },
-    ),
-  );
+
+  return (context.board.players[controllerId]?.play ?? []).some((cardId) => {
+    const sourceId = String(cardId);
+    const abilities = context.getCardDefinition(sourceId as CardInstanceId)?.abilities ?? [];
+    return getNodes(abilities).some((ability) => {
+      const { condition, effect, trigger, type } = ability;
+      if (
+        type !== "triggered" ||
+        !isNode(trigger) ||
+        !seesChallenge(context, trigger, sourceId, String(defenderId)) ||
+        (isNode(condition) &&
+          condition.type === "is-exerted" &&
+          getProjectedCard(context, sourceId)?.exerted !== true)
+      ) {
+        return false;
+      }
+      return getNodes(effect).some(({ amount, target, type: kind }) => {
+        switch (kind) {
+          case "banish":
+            return isNode(target) && target.ref === "attacker";
+          case "deal-damage":
+          case "put-damage":
+            return mayHitAttacker(target) && typeof amount === "number" && amount >= willpowerLeft;
+          case "return-to-hand":
+            // A banished defender that returns to hand has still left play.
+            return target === "SELF" || (isNode(target) && target.ref === "self")
+              ? trigger.event === "challenged"
+              : true;
+          default:
+            return false;
+        }
+      });
+    });
+  });
 }
 
 /**
@@ -76,7 +159,7 @@ export function takeFreeChallengeFirst(
       candidate.family !== "challenge" ||
       candidate.preview?.defenderWouldBeBanished !== true ||
       candidate.preview.attackerWouldBeBanished ||
-      losesAttackerToAbility(context, String(candidate.defenderId))
+      isChallengeAnswered(context, candidate)
     ) {
       continue;
     }
