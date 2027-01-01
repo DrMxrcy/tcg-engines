@@ -1,0 +1,28 @@
+.roadmap/config.json
+  s_2cf657a0ae459a::t_a80eed177f03a6 3665
+.roadmap/plans/419-lorcana-the-bot-banishes-damages-and-returns-its-own-characters-when-an-effect-lets-it-choose-any-character.md
+  s_2cf657a0ae459a::t_c6452b21b25847 32-33
+  s_2cf657a0ae459a::t_a80eed177f03a6 6,24,26,30-31
+  s_2cf657a0ae459a::t_a54022e497ce12 35-39
+  s_2cf657a0ae459a::t_d536a2e3b46402 34,40
+ROADMAP.md
+  s_2cf657a0ae459a::t_c6452b21b25847 67,77
+CHANGELOG.internal.md
+  s_2cf657a0ae459a::t_8c6f7201df42a4 26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7b99e62cfc7f62105d79c0259fcbeea92451e940",
+  "prompts": {},
+  "sessions": {
+    "s_2cf657a0ae459a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a24c8154-7807-41e9-bf15-4528a6c1b54d",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
