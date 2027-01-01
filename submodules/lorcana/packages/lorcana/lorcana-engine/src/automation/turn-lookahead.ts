@@ -41,7 +41,7 @@ export interface TurnLookaheadOptions {
   seed?: number | string;
   /**
    * The most steps (moves played on copies) this decision may take. The search
-   * stops at the limit and keeps what it has. Default 240.
+   * stops at the limit and keeps what it has. Default 200.
    */
   maxSteps?: number;
   /** How often the hidden cards are dealt. Default 1. */
@@ -64,7 +64,7 @@ export interface TurnLookaheadResult {
   scores: { choice: TurnLookaheadChoice; score: number }[];
 }
 
-const DEFAULT_MAX_STEPS = 240;
+const DEFAULT_MAX_STEPS = 200;
 const DEFAULT_NEEDED_GAIN = 3;
 const GAME_VALUE = 1000;
 const MAX_MOVES = 7;
@@ -266,13 +266,14 @@ export interface TurnLookaheadPlayerOptions extends Omit<
   TurnLookaheadOptions,
   "candidates" | "maxSteps"
 > {
-  /** The most steps one decision may take. Default 240. */
+  /** The most steps one decision may take. Default 200. */
   maxStepsPerDecision?: number;
-  /** The most steps all decisions of one turn may take together. Default 1200. */
+  /** The most steps all decisions of one turn may take together. Default 400. */
   maxStepsPerTurn?: number;
 }
 
-const DEFAULT_MAX_STEPS_PER_TURN = 1200;
+// A step takes about 16 to 27 ms on an idle core, so a turn stays near 10 s at most (plan 406).
+const DEFAULT_MAX_STEPS_PER_TURN = 400;
 
 /**
  * A player that uses the lookahead and keeps a work limit for the whole turn.
