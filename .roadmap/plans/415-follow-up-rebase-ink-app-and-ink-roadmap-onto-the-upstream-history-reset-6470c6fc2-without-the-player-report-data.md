@@ -21,3 +21,7 @@ follow_up_of: 412
 
 ## 🚶 Step-by-Step Checklist
 - [~] Step 1: After the app has moved its pin, and with the owner's OK, replace the fork's `main` (old history, `6de59de1`) with upstream's, and delete `app-pin/d908535f0` and `archive/main-2026-02-12`, the last branches with old history -> target: origin (waiting on: owner; since: 2026-12-31: the app moves its pin after v0.8.12 or v0.9.0)
+
+## ⚖️ Rulings
+
+- **Ruling (2027-01-01, agent):** The app should move straight to v0.9.0 (ce9371a62) instead of v0.8.12. The owner left the choice to the agent on 2027-01-01; the app session was told. The old branches stay until the app reports that nothing builds d908535f0.

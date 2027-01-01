@@ -52,6 +52,7 @@ created: 2026-12-30
 ## ⚖️ Rulings
 
 - **Ruling (2027-01-01, agent):** The lookahead does not know the opponent's deck list: it guesses each unseen card, half of the time from the cards that opponent has shown and else from the actor's own deck. Plan 402 asks that full information is asked for, so the real list needs openDeckLists. The guess did not cost strength: 0.5825 with it and 0.5825 with the real list, 400 games each.
+- **Ruling (2027-01-01, agent):** The bar is read as: a win rate of at least 0.58, and more than 2 standard errors above an even match. All three final results meet that (0.610, 0.648, 0.595). The owner was shown both readings and the longer run on generated decks on 2027-01-01 and left the choice to the agent. Nothing uses the lookahead by default.
 
 ## 📊 Result (2027-01-01)
 Commits 96b70ada6, df9ec556d, 89c0d720b and 23b28fe62. `createTurnLookaheadPlayer` in `automation/turn-lookahead.ts`; nothing uses it by default.
