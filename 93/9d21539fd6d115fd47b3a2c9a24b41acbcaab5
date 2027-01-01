@@ -1,0 +1,27 @@
+CHANGELOG.md
+  s_2cf657a0ae459a::t_e11737ace333da 9-16
+.roadmap/plans/420-lorcana-simulator-two-tests-of-the-e2e-page-helper-fail-since-the-harness-path-changed.md
+  s_2cf657a0ae459a::t_f6e3f0634ae667 1-30
+.roadmap/config.json
+  s_2cf657a0ae459a::t_e11737ace333da 4,3658-3665,3718-3719
+CHANGELOG.internal.md
+  s_2cf657a0ae459a::t_28395ddc776ded 7-9
+ROADMAP.md
+  s_2cf657a0ae459a::t_9855cee2223929 74
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "939d21539fd6d115fd47b3a2c9a24b41acbcaab5",
+  "prompts": {},
+  "sessions": {
+    "s_2cf657a0ae459a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a24c8154-7807-41e9-bf15-4528a6c1b54d",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
