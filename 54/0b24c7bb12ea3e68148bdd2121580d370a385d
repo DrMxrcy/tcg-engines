@@ -1,0 +1,24 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/strategy/free-challenge.ts
+  s_2cf657a0ae459a::t_37c8cd6a1a6681 1
+  s_2cf657a0ae459a::t_c918bd52dedfec 78-79
+  s_2cf657a0ae459a::t_feb37a8ccf6f90 20-53
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/strategy/strength-strike.ts
+  s_2cf657a0ae459a::t_64666f03696208 13
+  s_2cf657a0ae459a::t_e616761bde8cd5 123-124
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "540b24c7bb12ea3e68148bdd2121580d370a385d",
+  "prompts": {},
+  "sessions": {
+    "s_2cf657a0ae459a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a24c8154-7807-41e9-bf15-4528a6c1b54d",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
