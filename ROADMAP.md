@@ -64,7 +64,7 @@
 
 ### [x] v0.8.12 — 100% · 7 items · shipped 2026-12-31 ([history](CHANGELOG.internal.md))
 
-### [ ] v0.9.0 — 45%
+### [ ] v0.9.0 — 58%
 - [x] **#400 Bot match runner: paired games between two bots with a win rate, its error and an early stop** `chore` — 100% ([plan](.roadmap/plans/400-bot-match-runner-paired-games-between-two-bots-with-a-win-rate-its-error-and-an-early-stop.md))
 - [x] **#401 Lorcana: the bot plays its cards before it inks, so it misses the dearer card one more ink would pay for** `bug` — 100% ([plan](.roadmap/plans/401-lorcana-the-bot-plays-its-cards-before-it-inks-so-it-misses-the-dearer-card-one-more-ink-would-pay-for.md))
 - [x] **#402 Lorcana: bot strategies labelled public plan with the opponent's full decklist** `bug` — 100% ([plan](.roadmap/plans/402-lorcana-bot-strategies-labelled-public-plan-with-the-opponent-s-full-decklist.md))
@@ -72,7 +72,7 @@
 - [ ] **#404 Bot: take a challenge that costs nothing before questing** `feature` — 0% ([plan](.roadmap/plans/404-bot-take-a-challenge-that-costs-nothing-before-questing.md))
 - [ ] **#405 Bot: human-like mistakes, more likely when moves are close and never on an obvious win** `feature` — 0% ([plan](.roadmap/plans/405-bot-human-like-mistakes-more-likely-when-moves-are-close-and-never-on-an-obvious-win.md))
 - [ ] **#406 Bot: an Expert level that looks ahead to the end of the turn, only if it beats the improved bot** `feature` — 0% ([plan](.roadmap/plans/406-bot-an-expert-level-that-looks-ahead-to-the-end-of-the-turn-only-if-it-beats-the-improved-bot.md))
-- [ ] **#251 Bot: quest with Support first when it makes a strength-based removal lethal** `feature` — 0% ([plan](.roadmap/plans/251-bot-quest-with-support-first-when-it-makes-a-strength-based-removal-lethal.md))
+- [x] **#251 Bot: quest with Support first when it makes a strength-based removal lethal** `feature` — 100% ([plan](.roadmap/plans/251-bot-quest-with-support-first-when-it-makes-a-strength-based-removal-lethal.md))
 - [x] **#418 Lorcana: a combatant gets credit for a banish in a challenge when Beast dies to redirected damage** `bug` — 100% ([plan](.roadmap/plans/418-lorcana-a-combatant-gets-credit-for-a-banish-in-a-challenge-when-beast-dies-to-redirected-damage.md))
 - [ ] **#419 Lorcana: the bot banishes, damages and returns its own characters when an effect lets it choose any character** `bug` — 0% ([plan](.roadmap/plans/419-lorcana-the-bot-banishes-damages-and-returns-its-own-characters-when-an-effect-lets-it-choose-any-character.md))
 
