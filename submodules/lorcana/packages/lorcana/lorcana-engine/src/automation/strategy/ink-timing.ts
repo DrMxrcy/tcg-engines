@@ -21,10 +21,10 @@ const MANDATORY_FAMILIES: ReadonlySet<AutomatedActionFamily> = new Set([
 /**
  * Ink first when one more ink pays for a dearer card than any the actor can
  * play now: a card in hand that costs exactly one more than the ready ink, or
- * the best Shift when that is one ink short. The
- * card to ink is the strategy's own first choice, except that the last card the
- * extra ink is for is never the one spent. Otherwise the order stays as it is,
- * because inking first without such a card lost clearly (plan 401).
+ * the best Shift when that is one ink short. The card to ink is the strategy's
+ * own first choice, except that the last card the extra ink is for is never the
+ * one spent. Otherwise the order stays as it is, because inking first without
+ * such a card lost clearly (plan 401).
  */
 export function inkFirstForDearerCard(
   context: AutomatedActionPlanningContext,

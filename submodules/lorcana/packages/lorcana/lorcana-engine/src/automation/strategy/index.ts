@@ -5,5 +5,10 @@ export {
   LEGACY_LORE_RACE_HEURISTIC_PREFERENCES,
 } from "./common";
 export { createLoreRaceAutomatedActionStrategy, summarizeLoreRaceCandidates } from "./composer";
+export {
+  createHumanLikeStrategy,
+  type HumanLikeHabits,
+  type HumanLikePlayOptions,
+} from "./human-like";
 export { orderTurnPlays } from "./ink-timing";
 export { preferInkThatKeepsShiftLines } from "./shift-lines";

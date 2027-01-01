@@ -260,6 +260,8 @@ export interface AutomatedActionPlanningContext {
   actorDeckProfile?: AutomatedActionDeckProfile;
   authoritativeHints?: AutomatedActionAuthoritativeHints;
   board: LorcanaProjectedBoardView;
+  /** Whether the actor may end the turn now: no prompt waits and no card still has to quest or challenge. */
+  canPassTurn?: boolean;
   /** Whether a character may quest the turn it's played. */
   canQuestTurnPlayed?(cardId: CardInstanceId): boolean;
   deckProfilesByPlayer: Readonly<Partial<Record<PlayerId, AutomatedActionDeckProfile>>>;
@@ -324,6 +326,8 @@ export interface AutomatedActionCandidateSummary {
   opponentKnowledgeSource?: AutomatedActionOpponentKnowledgeSource;
   sourceDefinitionId?: string;
   stableKey: string;
+  /** What the move is worth in points, when a strategy estimates it: 3 points are about one lore. */
+  value?: number;
 }
 
 export interface AutomatedActionBoardSnapshot {

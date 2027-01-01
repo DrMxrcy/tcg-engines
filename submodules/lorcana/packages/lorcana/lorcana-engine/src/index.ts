@@ -89,6 +89,8 @@ export {
 } from "./automation";
 export type { AutomatedActionCandidateSummary, AutomatedActionStrategyOption } from "./automation";
 export { createFastRolloutRandom } from "./automation";
+export { createHumanLikeStrategy } from "./automation/strategy";
+export type { HumanLikeHabits, HumanLikePlayOptions } from "./automation/strategy";
 export {
   DECK_AWARE_COLOR_PAIR_IDS,
   getAutomatedActionCardRoles,

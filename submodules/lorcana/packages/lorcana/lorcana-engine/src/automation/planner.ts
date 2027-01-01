@@ -3982,6 +3982,7 @@ function planAutomatedActionsForStableState(
     actorId,
     authoritativeHints: adapter.authoritativeHints,
     board: adapter.board,
+    canPassTurn: adapter.availableMoveIds.includes("passTurn"),
     canQuestTurnPlayed: (cardId) => canQuestTurnPlayed(adapter, cardId),
     ...buildAutomatedActionDeckPlanningMetadata({
       actorId,
