@@ -1,4 +1,6 @@
 import { describe, expect, it } from "bun:test";
+import { LorcanaMultiplayerTestEngine, createMockCharacter } from "../testing";
+import type { AutomatedActionDecisionTrace, AutomatedActionStrategy } from "./types";
 import {
   AGGRESSIVE_BOARD_CONTROL_LORE_RACE_STRATEGY_ID,
   AUTOMATED_ACTION_STRATEGIES,
@@ -31,6 +33,39 @@ describe("automated action strategy registry", () => {
     const ids = AUTOMATED_ACTION_STRATEGIES.map((option) => option.id);
 
     expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  /** The trace of one decision, with an opponent deck nobody has seen a card of. */
+  const planOnce = (strategy: AutomatedActionStrategy): AutomatedActionDecisionTrace => {
+    const card = (id: string, inkType: "ruby" | "steel") =>
+      createMockCharacter({ id, name: id, cost: 2, inkType: [inkType] });
+    const engine = LorcanaMultiplayerTestEngine.createWithFixture(
+      { hand: [card("own", "ruby")], deck: [card("own", "ruby")], inkwell: 2 },
+      { deck: [card("hidden", "steel"), card("hidden", "steel")] },
+    );
+    const traces: AutomatedActionDecisionTrace[] = [];
+    engine.asServer().enumerateAutomatedActionsForCurrentActor({
+      strategy,
+      traceSink: { push: (trace) => traces.push(trace) },
+    });
+    return traces[0]!;
+  };
+
+  for (const option of AUTOMATED_ACTION_STRATEGIES) {
+    it(`${option.id} plans with the information its row states`, () => {
+      const fair = option.informationPolicy === "public";
+      expect(option.strategy.informationPolicy).toBe(fair ? "fair" : "oracle");
+
+      const trace = planOnce(option.strategy);
+      expect(trace.informationPolicy).toBe(fair ? "fair" : "oracle");
+      expect(trace.opponentKnowledgeSource).toBe(fair ? "none" : "full-deck");
+    });
+  }
+
+  it("plans from public information when a strategy states no policy", () => {
+    const trace = planOnce({ name: "no-policy", summarizeCandidates: () => [] });
+    expect(trace.informationPolicy).toBe("fair");
+    expect(trace.opponentKnowledgeSource).toBe("none");
   });
 
   it("resolves the default strategy id to a registry entry", () => {

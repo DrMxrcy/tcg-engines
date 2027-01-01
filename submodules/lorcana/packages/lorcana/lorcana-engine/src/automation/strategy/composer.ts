@@ -325,6 +325,7 @@ export function createLoreRaceAutomatedActionStrategy(
   ) => AutomatedActionCandidateSummary[],
 ): AutomatedActionStrategy {
   return {
+    informationPolicy: "fair",
     name,
     summarizeCandidates(context, candidates) {
       return summarize(context, candidates);

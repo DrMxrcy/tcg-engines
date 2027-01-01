@@ -65,6 +65,7 @@ export function createForcedFamilyAutomatedActionStrategy(args: {
   name: string;
 }): AutomatedActionStrategy {
   return {
+    informationPolicy: "fair",
     name: args.name,
     summarizeCandidates(
       context: AutomatedActionPlanningContext,

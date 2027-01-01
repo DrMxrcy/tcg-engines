@@ -286,6 +286,7 @@ export interface AutomatedActionPlanningContext {
 }
 
 export interface AutomatedActionStrategy {
+  /** What the strategy may plan with. Left out, it is `"fair"`: full information must be asked for. */
   informationPolicy?: StrategyInformationPolicy;
   name: string;
   summarizeCandidates(

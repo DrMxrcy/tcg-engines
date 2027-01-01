@@ -1656,7 +1656,7 @@ export function buildAutomatedActionDeckPlanningMetadata(args: {
   staticResources: MatchStaticResources;
 }): AutomatedActionDeckPlanningMetadata {
   const { actorId, authoritativeHints, board, staticResources } = args;
-  const informationPolicy = args.informationPolicy ?? "oracle";
+  const informationPolicy = args.informationPolicy ?? "fair";
   const playerIds = resolveProjectedPlayerIds(board);
   const definitionLookups = buildDefinitionLookups(staticResources, board);
   const fullDefinitionsByPlayer = playerIds.reduce<

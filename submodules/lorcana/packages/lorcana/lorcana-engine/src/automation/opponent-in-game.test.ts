@@ -30,7 +30,10 @@ describe("the opponent the bot reads", () => {
         board: engine.getBoard("authoritative"),
         staticResources,
       };
-      const metadata = buildAutomatedActionDeckPlanningMetadata(args);
+      const metadata = buildAutomatedActionDeckPlanningMetadata({
+        ...args,
+        informationPolicy: "oracle",
+      });
       return [
         buildAutomatedActionTargetLookups(args).opponentId,
         metadata.opponentId,

@@ -3903,7 +3903,7 @@ function planAutomatedActionsForStableState(
   const diagnostics = [...seedDiagnostics];
   const actorId = adapter.actorId;
   const strategy = options.strategy ?? deckAwareLoreRaceAutomatedActionStrategy;
-  const informationPolicy = strategy.informationPolicy ?? "oracle";
+  const informationPolicy = strategy.informationPolicy ?? "fair";
   // The board snapshot only feeds decision traces; build it on first read so
   // callers that never trace (fast rollouts) do not pay for it.
   let boardSnapshotCache: PlannedAutomatedActions["boardSnapshot"] | undefined;

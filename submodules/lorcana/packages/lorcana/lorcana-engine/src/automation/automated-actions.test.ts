@@ -5201,9 +5201,14 @@ describe("automated actions", () => {
       name: "Stuck Name Source",
       cost: 2,
     });
+    const otherPlayersCard = createMockCharacter({
+      id: "stuck-name-other-deck",
+      name: "Other Deck",
+      cost: 2,
+    });
     const engine = LorcanaMultiplayerTestEngine.createWithFixture(
       {
-        deck: 1,
+        deck: [otherPlayersCard, otherPlayersCard, otherPlayersCard, otherPlayersCard],
       },
       {
         play: [{ card: source, isDrying: false }],
@@ -5236,6 +5241,14 @@ describe("automated actions", () => {
       ];
       setPendingActionChoice(state, "pending:stuck-name:1", PLAYER_TWO);
     });
+
+    // The names come from the naming player's own list, never from the other deck.
+    const named = engine
+      .asServer()
+      .enumerateAutomatedActionsForCurrentActor()
+      .candidates.flatMap((candidate) => ("namedCard" in candidate ? [candidate.namedCard] : []));
+    expect(named.length).toBeGreaterThan(0);
+    expect(named.join()).not.toContain("Other Deck");
 
     const result = engine.asServer().takeAutomatedActionForCurrentActor();
 
