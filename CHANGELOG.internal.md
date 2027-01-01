@@ -31,7 +31,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 ### 🐛 Fixed
 - Lorcana: a Merlin - Squirrel put into the deck is still named as the source of his trigger
 - Lorcana: a character shifted by an effect ignores the choice to enter exerted
-- (pending) Lorcana: a revealed character is played without the question to enter exerted
+- Lorcana: a revealed character is played without the question to enter exerted
 - (pending) Lorcana: the challenge preview shows damage on the defender that Beast takes
 
 ### ⚡ Improved
