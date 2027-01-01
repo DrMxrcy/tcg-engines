@@ -30,7 +30,7 @@ import {
   type EvaluatedBestAiCardStrategy,
   type EvaluatedBestAiMatchupPlan,
 } from "./strategy-data";
-import { summarizeLoreRaceCandidates } from "./strategy";
+import { inkFirstForDearerCard, summarizeLoreRaceCandidates } from "./strategy";
 import type { LoreRaceHeuristicPreferences } from "./strategy/internal-types";
 import {
   canActorReachLoreGoalByQuesting,
@@ -1448,7 +1448,7 @@ function summarizeDeckAwareLoreRaceCandidatesWithConfig(
 
   const questsWin = canActorReachLoreGoalByQuesting(context);
 
-  return records
+  const ranked = records
     .map((record) => {
       const answer = readOptionalAnswer(record.summary.candidate);
       const acceptedScore =
@@ -1468,6 +1468,8 @@ function summarizeDeckAwareLoreRaceCandidatesWithConfig(
         : compareDeckAwareCandidateRecords(left, right);
     })
     .map((record) => record.summary);
+
+  return inkFirstForDearerCard(context, ranked);
 }
 
 function createDeckAwareStrategy(config: DeckAwareStrategyConfig): AutomatedActionStrategy {

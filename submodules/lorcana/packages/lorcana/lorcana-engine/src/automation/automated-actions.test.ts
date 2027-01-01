@@ -3591,7 +3591,7 @@ describe("automated actions", () => {
     expect(topWeightHeuristic?.value).toContain("inkAvoid");
   });
 
-  it("plays affordable cards before inking unplayable ones", () => {
+  it("plays affordable cards before inking when one more ink pays for nothing dearer", () => {
     const cheapPlayable = createMockCharacter({
       id: "ink-order-cheap-playable",
       name: "Ink Order Cheap Playable",
@@ -3603,7 +3603,7 @@ describe("automated actions", () => {
     const expensivePlayable = createMockCharacter({
       id: "ink-order-expensive-playable",
       name: "Ink Order Expensive Playable",
-      cost: 4,
+      cost: 8,
       strength: 3,
       willpower: 3,
       lore: 2,
@@ -3622,7 +3622,8 @@ describe("automated actions", () => {
       deck: 1,
     });
 
-    // Play-before-ink ordering: play the affordable card first, then ink the unplayable one
+    // Play the affordable card first, then ink the unplayable one. With a 4-cost card in
+    // hand the bot inks first instead (strategy/ink-timing.test.ts).
     const playResult = engine.asPlayerOne().takeAutomatedAction();
 
     expect(playResult.selectedCandidate).toMatchObject({
