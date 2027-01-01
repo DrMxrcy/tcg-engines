@@ -3,7 +3,7 @@ id: 419
 title: Lorcana: the bot banishes, damages and returns its own characters when an effect lets it choose any character
 type: bug
 version: 0.9.0
-status: planned
+status: done
 created: 2026-12-31
 ---
 
@@ -21,10 +21,20 @@ created: 2026-12-31
 
 ## ✅ Acceptance
 - **Passes when:** the repro steps above no longer reproduce the symptom
+  > accepted: 2027-01-01 "Banish chosen character" with one character on each side banishes the opposing one, for all three styles (target-choice.test.ts); Walk the Plank! and Twin Fire too (bot-own-cards.test.ts)
 - **Passes when:** the regression test fails on the old code and passes on the fix
+  > accepted: 2027-01-01 target-choice.test.ts: 34 of 39 fail on the old code; bot-own-cards.test.ts: 9 of its 15 style tests fail on the code before af0d73ad2. All pass on the fix
 - **Fails if:** an effect that takes one of the bot's own cards as its price is refused, or a prompt the game waits on is not answered
 
 ## 🛠️ Checklist
-- [ ] Step 1: Write a reproduction test
-- [ ] Step 2: Apply the fix
-- [ ] Step 3: Verify suite is green
+- [x] Step 1: Write a reproduction test
+  > evidence: Reproduction tests written first and seen to fail (2027-01-01)
+- [x] Step 2: Apply the fix
+  > evidence: strategy/target-choice.ts; an own card as the price of an effect is still paid, prompts are never removed (independent verifier: confirmed) (2027-01-01)
+- [x] Step 3: Verify suite is green
+  > evidence: Gate on af0d73ad2: engine suite 2258 pass, 0 fail, 1 skip; card suite 12554 pass, 0 fail; check-types of the three packages exit 0; 240 random games with real cards without a fault; fuzz 240 games with 2 seats, 96 with 3 and 96 with 4, every game with a winner. Spec and quality pass: self-review; one independent verifier (sonnet) read the whole range and its findings are fixed. (2027-01-01)
+
+## 📊 Result (2027-01-01)
+Commits 5060105c2 and af0d73ad2. New bot against the one before it, 1,680 games per style: board-control 0.554 (0.0073), aggressive 0.543 (0.0062), best-deck-aware 0.514 (0.0063).
+
+The second commit closes two gaps the independent review found with real cards: an ability given for the turn (Walk the Plank!) was still aimed at the bot's own character, and a card with harm in two parts (Twin Fire) was still played on the bot's own side. They are rare: with these fixes and those of plans 404 and 406 in, the bot wins 0.501 (0.001) against the bot without them.
