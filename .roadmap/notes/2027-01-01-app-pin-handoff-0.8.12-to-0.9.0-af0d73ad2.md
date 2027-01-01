@@ -1,5 +1,7 @@
 # Pin handoff for the app: c51dac4fb (v0.8.12) -> af0d73ad2 (engine v0.9.0, before its release review)
 
+> **Replaced** on 2027-01-01 by `2027-01-01-app-pin-handoff-full-d908535f0-to-0.9.0-ce9371a62.md`. Do not pin from this note.
+
 Date: 2027-01-01. From the engine roadmap to illumineer.ink. No app file was changed.
 
 This note only covers what is new since v0.8.12. For the move from the app's pin, read the earlier handoff notes first; the newest is for v0.8.12 (`c51dac4fb`).

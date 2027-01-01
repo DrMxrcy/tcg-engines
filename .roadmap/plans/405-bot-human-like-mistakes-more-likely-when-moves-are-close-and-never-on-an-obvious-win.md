@@ -62,3 +62,5 @@ Against the full bot (420 games each): strength 0.85 wins 0.341, 0.7 0.207, 0.5 
 Average loss of a wrong choice, in points (3 are one lore): 0.76 at strength 0.7 against 2.06 for the app's medium, and 1.35 at strength 0 against 1.47 for its easy.
 
 Settings for the app: Hard 1, Medium 0.8, Easy 0.4. The app's easy is weaker than strength 0, because it may not challenge and stops after two actions.
+
+The release review found that `inkLate` and `questFirst` mostly vanished below strength 1, because moves were misjudged after the habit had ordered them. Fixed in ce9371a62 (habits come last) and confirmed by the reviewer at strengths 1, 0.9, 0.8, 0.4 and 0. The matches above were played without habits, so they still hold.

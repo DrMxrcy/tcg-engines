@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "1.0.0",
-  "nextId": 421,
+  "nextId": 422,
   "items": [
     {
       "id": 1,
@@ -3663,6 +3663,14 @@
       "type": "bug",
       "version": "1.0.0",
       "file": "plans/420-lorcana-simulator-two-tests-of-the-e2e-page-helper-fail-since-the-harness-path-changed.md"
+    },
+    {
+      "id": 421,
+      "slug": "bot-some-challenges-that-an-opposing-ability-answers-still-count-as-free",
+      "title": "Bot: some challenges that an opposing ability answers still count as free",
+      "type": "bug",
+      "version": "1.0.0",
+      "file": "plans/421-bot-some-challenges-that-an-opposing-ability-answers-still-count-as-free.md"
     }
   ],
   "settings": {

@@ -6,6 +6,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 
 ### 🐛 Fixed
 - (pending) Lorcana simulator: two tests of the e2e page helper fail since the harness path changed
+- (pending) Bot: some challenges that an opposing ability answers still count as free
 
 ### ⚡ Improved
 - (pending) Follow-up: Track upstream intake of #236, #237 and #238 so the app can return its pin to an upstream commit — remaining steps
