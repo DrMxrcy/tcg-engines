@@ -1,0 +1,38 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/turn-lookahead.test.ts
+  s_2cf657a0ae459a::t_de4ac6099c702c 11
+  s_2cf657a0ae459a::t_06340082e5ed65 102-132
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/turn-lookahead.ts
+  s_2cf657a0ae459a::t_a3e07dd9104c7a 28
+  s_2cf657a0ae459a::t_f7ba9467680c28 64-68
+  s_2cf657a0ae459a::t_b804c868a0e034 262
+  s_2cf657a0ae459a::t_262f95c273646d 5-6
+  s_2cf657a0ae459a::t_18f85373167607 118-180
+  s_2cf657a0ae459a::t_1d8c3df8f9c1dc 18-23
+  s_2cf657a0ae459a::t_7b2b57ba699e41 24
+  s_2cf657a0ae459a::t_c72c1c345c6362 272
+  s_2cf657a0ae459a::t_955173a8731cf0 311-315
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/hidden-cards.test-helpers.ts
+  s_2cf657a0ae459a::t_1a59418dd7f198 115-145
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/ismcts-policy.ts
+  s_2cf657a0ae459a::t_0878b80eb58a85 341-344
+  s_2cf657a0ae459a::t_2c44bd997df478 316,319
+  s_2cf657a0ae459a::t_50f06ad97d6c12 349,351-360
+  s_2cf657a0ae459a::t_243cf8db7fd0ab 25
+  s_2cf657a0ae459a::t_de54579fe201d4 305
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "23b28fe620e98e5d0b0b01da79e0c012bd3c146b",
+  "prompts": {},
+  "sessions": {
+    "s_2cf657a0ae459a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a24c8154-7807-41e9-bf15-4528a6c1b54d",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
