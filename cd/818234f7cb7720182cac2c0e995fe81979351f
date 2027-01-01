@@ -1,0 +1,29 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/runtime-moves/moves/core/challenge.ts
+  s_2cf657a0ae459a::t_a8cdb02ce19e09 246-250,266,287,318,333-335,355,370,398,410-412,432
+submodules/lorcana/packages/lorcana/lorcana-engine/src/operations/banish-lethal-challenge.ts
+  s_2cf657a0ae459a::t_62dc5f407443ee 61-62
+  s_2cf657a0ae459a::t_47b21c81fc770d 92-95
+  s_2cf657a0ae459a::t_1e12c9f10e5df3 103-105
+  s_2cf657a0ae459a::t_eb5eb0c3d8b672 75
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/002/characters/172-beast-selfless-protector.test.ts
+  s_2cf657a0ae459a::t_2a441eb5722fdf 502-518,523,530-533,546,548-551,581-584,591
+  s_2cf657a0ae459a::t_3451ce6e734966 15,534,579,587
+  s_2cf657a0ae459a::t_d83fc96ef357e8 16-17,28-35,497-501,519-522,524-529,535-545,547,552-578,580,585-586,588-590,592
+  s_2cf657a0ae459a::t_a32c4fe755519a 593
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "cd818234f7cb7720182cac2c0e995fe81979351f",
+  "prompts": {},
+  "sessions": {
+    "s_2cf657a0ae459a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a24c8154-7807-41e9-bf15-4528a6c1b54d",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
