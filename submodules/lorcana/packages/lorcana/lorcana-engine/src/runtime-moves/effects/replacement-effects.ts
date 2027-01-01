@@ -549,6 +549,11 @@ function createPrintedReplacementCandidate(
       return undefined;
     }
 
+    // A location is not a character: its damage stays there.
+    if (ctx.cards.getDefinition(event.targetId)?.cardType !== "character") {
+      return undefined;
+    }
+
     return {
       id: `${sourceId}:${ability.id ?? "replacement"}:redirect`,
       applicationKey: `${sourceId}:${ability.id ?? "replacement"}:redirect`,

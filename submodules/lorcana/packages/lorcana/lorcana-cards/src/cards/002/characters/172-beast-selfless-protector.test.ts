@@ -1,6 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import {
   createMockCharacter,
+  createMockLocation,
   LorcanaMultiplayerTestEngine,
   PLAYER_ONE,
   PLAYER_TWO,
@@ -11,6 +12,7 @@ import { teethAndAmbitions } from "../actions/130-teeth-and-ambitions";
 import { thePrinceNeverGivesUp } from "./195-the-prince-never-gives-up";
 import { resist } from "../../../helpers/abilities/resist";
 import { fireTheCannons } from "../../001/actions/197-fire-the-cannons";
+import { baboom } from "../../003/actions/196-ba-boom";
 
 const allyCharacter = createMockCharacter({
   id: "beast-shield-ally",
@@ -75,6 +77,13 @@ const opponentAttacker = createMockCharacter({
   cost: 3,
   strength: 3,
   willpower: 3,
+});
+
+const allyLocation = createMockLocation({
+  id: "beast-shield-location",
+  name: "Beast Shield Location",
+  cost: 2,
+  willpower: 6,
 });
 
 describe("Beast - Selfless Protector", () => {
@@ -411,5 +420,42 @@ describe("Beast - Selfless Protector", () => {
     expect(testEngine.asPlayerOne().getDamage(beastSelflessProtector)).toBe(1);
     expect(testEngine.asPlayerOne().getDamage(thePrinceNeverGivesUp)).toBe(0);
     expect(testEngine.asPlayerTwo().getCardZone(flounderVoiceOfReason)).toBe("discard");
+  });
+
+  // Plan 416: the card says "one of your other characters".
+  describe("damage to his player's location stays there", () => {
+    it("in a challenge, as the preview says", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        { play: [beastSelflessProtector, allyLocation] },
+        { play: [opponentAttacker] },
+      );
+      expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+      const preview = testEngine.asPlayerTwo().previewChallenge(opponentAttacker, allyLocation);
+      expect(
+        testEngine.asPlayerTwo().challenge(opponentAttacker, allyLocation),
+      ).toBeSuccessfulCommand();
+
+      expect(testEngine.asPlayerOne().getDamage(allyLocation)).toBe(opponentAttacker.strength);
+      expect(testEngine.asPlayerOne().getDamage(beastSelflessProtector)).toBe(0);
+      expect(preview).toMatchObject({
+        attackerDamageDealt: opponentAttacker.strength,
+        defenderNextDamage: opponentAttacker.strength,
+      });
+    });
+
+    it("from an effect", () => {
+      const testEngine = LorcanaMultiplayerTestEngine.createWithFixture(
+        { play: [beastSelflessProtector, allyLocation] },
+        { hand: [baboom], inkwell: baboom.cost },
+      );
+      expect(testEngine.asPlayerOne().passTurn()).toBeSuccessfulCommand();
+      const target = testEngine.findCardInstanceId(allyLocation, "play", PLAYER_ONE);
+      expect(
+        testEngine.asPlayerTwo().playCard(baboom, { targets: [target] }),
+      ).toBeSuccessfulCommand();
+
+      expect(testEngine.asPlayerOne().getDamage(allyLocation)).toBe(2);
+      expect(testEngine.asPlayerOne().getDamage(beastSelflessProtector)).toBe(0);
+    });
   });
 });
