@@ -1,0 +1,51 @@
+.roadmap/plans/409-lorcana-a-character-shifted-by-an-effect-ignores-the-choice-to-enter-exerted.md
+  s_bd557745e06818::t_78786e3c161a51 25
+  s_bd557745e06818::t_631127ec5d02c1 20
+  s_bd557745e06818::t_71953f50764d82 16
+  s_bd557745e06818::t_308a7ced6e9cb5 15
+  s_bd557745e06818::t_535fe6362a3cf3 19
+.roadmap/plans/411-lorcana-the-challenge-preview-shows-damage-on-the-defender-that-beast-takes.md
+  s_bd557745e06818::t_2b942d783a063d 20
+  s_bd557745e06818::t_97436a826d7a52 16
+  s_bd557745e06818::t_f984b9978592ca 19
+  s_bd557745e06818::t_fd04b94f25946d 15
+  s_bd557745e06818::t_94b8d1ee88749b 25
+.roadmap/plans/408-lorcana-a-merlin-squirrel-put-into-the-deck-is-still-named-as-the-source-of-his-trigger.md
+  s_bd557745e06818::t_4429d89e423782 15
+  s_bd557745e06818::t_5ad7c258f20d85 26
+  s_bd557745e06818::t_e5cbef356b16cc 27
+  s_bd557745e06818::t_0fb347a3ae4f74 30-33
+  s_bd557745e06818::t_65d34bcd932e9c 16
+  s_bd557745e06818::t_ae488765b56925 6,34-35
+  s_bd557745e06818::t_caa69d6f7bdd09 24
+  s_bd557745e06818::t_48daaa8e2695cc 20
+  s_bd557745e06818::t_a1c9959acdd9c5 19
+.roadmap/plans/410-lorcana-a-revealed-character-is-played-without-the-question-to-enter-exerted.md
+  s_bd557745e06818::t_a29d24d7cc75a3 15
+  s_bd557745e06818::t_2c3405bea67ab8 16
+  s_bd557745e06818::t_5b8d1361c5dfac 25
+  s_bd557745e06818::t_c91421453506fe 19
+  s_bd557745e06818::t_725ceedf9a3ef8 20
+CHANGELOG.internal.md
+  s_bd557745e06818::t_ae488765b56925 32
+ROADMAP.md
+  s_bd557745e06818::t_ae488765b56925 65-66
+.roadmap/config.json
+  s_bd557745e06818::t_3e23f0a6952df7 3633
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7558ec30f6a6cc4cb829d452cab11c1b9b2b50ae",
+  "prompts": {},
+  "sessions": {
+    "s_bd557745e06818": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d6516dd9-9525-4f5f-b76f-f4ab94e0402e",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
