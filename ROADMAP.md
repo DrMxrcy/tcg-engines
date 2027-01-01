@@ -64,9 +64,9 @@
 
 ### [x] v0.8.12 — 100% · 7 items · shipped 2026-12-31 ([history](CHANGELOG.internal.md))
 
-### [ ] v0.9.0 — 10%
+### [ ] v0.9.0 — 20%
 - [x] **#400 Bot match runner: paired games between two bots with a win rate, its error and an early stop** `chore` — 100% ([plan](.roadmap/plans/400-bot-match-runner-paired-games-between-two-bots-with-a-win-rate-its-error-and-an-early-stop.md))
-- [ ] **#401 Lorcana: the bot plays its cards before it inks, so it misses the dearer card one more ink would pay for** `bug` — 0% ([plan](.roadmap/plans/401-lorcana-the-bot-plays-its-cards-before-it-inks-so-it-misses-the-dearer-card-one-more-ink-would-pay-for.md))
+- [x] **#401 Lorcana: the bot plays its cards before it inks, so it misses the dearer card one more ink would pay for** `bug` — 100% ([plan](.roadmap/plans/401-lorcana-the-bot-plays-its-cards-before-it-inks-so-it-misses-the-dearer-card-one-more-ink-would-pay-for.md))
 - [ ] **#402 Lorcana: bot strategies labelled public plan with the opponent's full decklist** `bug` — 0% ([plan](.roadmap/plans/402-lorcana-bot-strategies-labelled-public-plan-with-the-opponent-s-full-decklist.md))
 - [ ] **#403 Lorcana: the bot counts a Shift at the full price of the card and ranks it after every plain play** `bug` — 0% ([plan](.roadmap/plans/403-lorcana-the-bot-counts-a-shift-at-the-full-price-of-the-card-and-ranks-it-after-every-plain-play.md))
 - [ ] **#404 Bot: take a challenge that costs nothing before questing** `feature` — 0% ([plan](.roadmap/plans/404-bot-take-a-challenge-that-costs-nothing-before-questing.md))

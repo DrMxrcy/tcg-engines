@@ -19,7 +19,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 - (pending) Bot: an Expert level that looks ahead to the end of the turn, only if it beats the improved bot
 
 ### 🐛 Fixed
-- (pending) Lorcana: the bot plays its cards before it inks, so it misses the dearer card one more ink would pay for
+- Lorcana: the bot plays its cards before it inks, so it misses the dearer card one more ink would pay for
 - (pending) Lorcana: bot strategies labelled public plan with the opponent's full decklist
 - (pending) Lorcana: the bot counts a Shift at the full price of the card and ranks it after every plain play
 - (pending) Lorcana: a combatant gets credit for a banish in a challenge when Beast dies to redirected damage
