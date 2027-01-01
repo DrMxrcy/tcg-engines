@@ -99,6 +99,13 @@ export {
 export type { DeckAwareOpeningFamilyBias, DeckAwareOpeningPlan } from "./automation/deck-profile";
 export { createLorcanaMatchTemplate } from "./automation/headless-match";
 export { chooseIsmctsMove } from "./automation/ismcts-policy";
+export { chooseTurnLookaheadMove, createTurnLookaheadPlayer } from "./automation/turn-lookahead";
+export type {
+  TurnLookaheadChoice,
+  TurnLookaheadOptions,
+  TurnLookaheadPlayerOptions,
+  TurnLookaheadResult,
+} from "./automation/turn-lookahead";
 export type {
   IsmctsChoice,
   IsmctsChoiceStats,

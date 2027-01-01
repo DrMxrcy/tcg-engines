@@ -196,7 +196,7 @@ function readHiddenInformation(
 }
 
 /** `value` with every string and key found in `relabel` replaced. */
-function relabelIds(value: unknown, relabel: ReadonlyMap<string, string>): unknown {
+export function relabelIds(value: unknown, relabel: ReadonlyMap<string, string>): unknown {
   if (typeof value === "string") return relabel.get(value) ?? value;
   if (Array.isArray(value)) return value.map((item) => relabelIds(item, relabel));
   if (value !== null && typeof value === "object") {
@@ -298,7 +298,7 @@ function sampleDeterminization(
 }
 
 /** A headless server of the same class holding `state`; the real server is untouched. */
-function createDeterminizedServer(
+export function createDeterminizedServer(
   server: LorcanaServer,
   state: LorcanaMatchState,
   cardsMaps: LorcanaCardsMaps,
@@ -334,14 +334,22 @@ export function determinizeLorcanaStateForActor(
   actorId: PlayerId,
   seed: number | string,
 ): LorcanaMatchState {
-  const cardsMaps = server.getCardsMaps();
+  return sampleHiddenCards(server, actorId, seed).state;
+}
+
+/** Like `determinizeLorcanaStateForActor`, with the map from each real hidden card to the dealt one. */
+export function sampleHiddenCards(
+  server: LorcanaServer,
+  actorId: PlayerId,
+  seed: number | string,
+): ReturnType<typeof sampleDeterminization> {
   const state = server.getState() as LorcanaMatchState;
   return sampleDeterminization(
     state,
-    readHiddenInformation(server, actorId, cardsMaps),
+    readHiddenInformation(server, actorId, server.getCardsMaps()),
     String(seed),
     `${state.ctx.matchID}::ismcts:${String(seed)}`,
-  ).state;
+  );
 }
 
 /**
