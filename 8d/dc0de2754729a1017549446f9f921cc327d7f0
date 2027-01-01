@@ -1,0 +1,30 @@
+CHANGELOG.md
+  s_bd557745e06818::t_34c8a81ed3fa45 11
+ROADMAP.md
+  s_bd557745e06818::t_34c8a81ed3fa45 65
+CHANGELOG.internal.md
+  s_bd557745e06818::t_34c8a81ed3fa45 29,35
+.roadmap/config.json
+  s_bd557745e06818::t_34c8a81ed3fa45 3633,3656-3657
+.roadmap/plans/411-lorcana-the-challenge-preview-shows-damage-on-the-defender-that-beast-takes.md
+  s_bd557745e06818::t_a948eddeef765f 24
+  s_bd557745e06818::t_fd9b43c43b31fc 30-33
+  s_bd557745e06818::t_b64567120eb878 26
+  s_bd557745e06818::t_34c8a81ed3fa45 6,34-35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8ddc0de2754729a1017549446f9f921cc327d7f0",
+  "prompts": {},
+  "sessions": {
+    "s_bd557745e06818": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d6516dd9-9525-4f5f-b76f-f4ab94e0402e",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
