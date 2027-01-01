@@ -1,0 +1,28 @@
+ROADMAP.md
+  s_2cf657a0ae459a::t_bc8a73db2e5338 67,76
+CHANGELOG.internal.md
+  s_2cf657a0ae459a::t_bc8a73db2e5338 25
+.roadmap/config.json
+  s_2cf657a0ae459a::t_3d3706dfdf1066 3665
+.roadmap/plans/418-lorcana-a-combatant-gets-credit-for-a-banish-in-a-challenge-when-beast-dies-to-redirected-damage.md
+  s_2cf657a0ae459a::t_3d3706dfdf1066 31-32
+  s_2cf657a0ae459a::t_4ea3dc56506c38 25,27
+  s_2cf657a0ae459a::t_bc8a73db2e5338 6,33-36
+  s_2cf657a0ae459a::t_1702705f944efe 37-39
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "01f547310bd19abf31e337927a9aae55f8cbd6be",
+  "prompts": {},
+  "sessions": {
+    "s_2cf657a0ae459a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a24c8154-7807-41e9-bf15-4528a6c1b54d",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
