@@ -1,0 +1,30 @@
+.roadmap/config.json
+  s_2cf657a0ae459a::t_c9bf9c2a5c330d 3657
+.roadmap/plans/400-bot-match-runner-paired-games-between-two-bots-with-a-win-rate-its-error-and-an-early-stop.md
+  s_2cf657a0ae459a::t_88f272b2b4ef6d 36-37
+  s_2cf657a0ae459a::t_a1ed63de561cfa 26
+  s_2cf657a0ae459a::t_c9bf9c2a5c330d 6,30,34-35
+  s_2cf657a0ae459a::t_90ab3628c9fd56 28
+  s_2cf657a0ae459a::t_4b485a0e804592 39-53
+  s_2cf657a0ae459a::t_d880e0045940c7 38,54
+ROADMAP.md
+  s_2cf657a0ae459a::t_88f272b2b4ef6d 67-68
+CHANGELOG.internal.md
+  s_2cf657a0ae459a::t_8c9f70d4b01b2b 28
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e6f970a136416d5ea2c0c97a49b938532218ffcd",
+  "prompts": {},
+  "sessions": {
+    "s_2cf657a0ae459a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a24c8154-7807-41e9-bf15-4528a6c1b54d",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
