@@ -105,6 +105,22 @@ describe("turn lookahead", () => {
     expect(result).toMatchObject({ choice: { family: "alterHand" }, steps: 0 });
   });
 
+  it("stops at the time limit of the turn and starts again the next turn", () => {
+    const server = midGame("look-time", "look-time", 4);
+    let clock = 0;
+    const player = createTurnLookaheadPlayer({
+      ...SEARCH,
+      maxMsPerTurn: 20,
+      now: () => (clock += 10),
+    });
+    const first = player.choose(server);
+    expect(first.steps).toBeGreaterThan(0);
+    expect(first.steps).toBeLessThan(chooseTurnLookaheadMove(server, SEARCH).steps);
+    const second = player.choose(server);
+    expect(second).toMatchObject({ choice: first.scores[0]?.choice, scores: [], steps: 0 });
+    expect(player.choose(midGame("look-time-b", "look-time-b", 6)).steps).toBeGreaterThan(0);
+  });
+
   it(
     "keeps the turn's limit over all its decisions and plays games to the end",
     () => {
@@ -114,6 +130,7 @@ describe("turn lookahead", () => {
         ...SEARCH,
         maxStepsPerDecision: 40,
         maxStepsPerTurn: 60,
+        maxMsPerTurn: Infinity,
       });
       const stepsPerTurn = new Map<number, number>();
       const game = server.fastRollout({

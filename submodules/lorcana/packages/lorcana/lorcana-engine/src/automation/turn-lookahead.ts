@@ -8,8 +8,10 @@
  * clearly better: without that condition the lookahead lost to the plain bot
  * (plan 406).
  *
- * The work is counted in steps of the copies, not in time, so the same seed and
- * limit give the same move on every machine. The real server is only read.
+ * The work is counted in steps of the copies, so the same seed and limit give
+ * the same move on every machine. The player also keeps a time limit for a whole
+ * turn, because a few cards make a step several times dearer. The real server
+ * is only read.
  */
 
 import type { PlayerId } from "#core";
@@ -44,6 +46,12 @@ export interface TurnLookaheadOptions {
    * stops at the limit and keeps what it has. Default 200.
    */
   maxSteps?: number;
+  /**
+   * Asked before each playout: true stops the search, which keeps what it has.
+   * For a time limit. Left out, only `maxSteps` counts and the same seed always
+   * gives the same move.
+   */
+  shouldStop?: () => boolean;
   /** How often the hidden cards are dealt. Default 1. */
   deals?: number;
   /** Turns played after the current one. Default 1: the opponent's next turn. */
@@ -180,7 +188,7 @@ export function chooseTurnLookaheadMove(
     deal: ReturnType<typeof sampleHiddenCards>,
     seed: string,
   ): "no-work-left" | "refused" | number => {
-    if (steps >= maxSteps) {
+    if (steps >= maxSteps || options.shouldStop?.()) {
       return "no-work-left";
     }
     const copied = structuredClone(deal.state);
@@ -264,20 +272,29 @@ export function chooseTurnLookaheadMove(
 
 export interface TurnLookaheadPlayerOptions extends Omit<
   TurnLookaheadOptions,
-  "candidates" | "maxSteps"
+  "candidates" | "maxSteps" | "shouldStop"
 > {
   /** The most steps one decision may take. Default 200. */
   maxStepsPerDecision?: number;
   /** The most steps all decisions of one turn may take together. Default 400. */
   maxStepsPerTurn?: number;
+  /**
+   * The most time the decisions of one turn may think together, in milliseconds.
+   * The playout that is running is finished, so a turn can take a few seconds
+   * more. Default 12000. Use `Infinity` for games that must repeat exactly.
+   */
+  maxMsPerTurn?: number;
+  /** The clock, in milliseconds. Default `Date.now`. */
+  now?: () => number;
 }
 
-// A step takes about 16 to 27 ms on an idle core, so a turn stays near 10 s at most (plan 406).
+// A step takes 10 to 30 ms on an idle core, and up to 85 ms with some cards (plan 406).
 const DEFAULT_MAX_STEPS_PER_TURN = 400;
+const DEFAULT_MAX_MS_PER_TURN = 12_000;
 
 /**
  * A player that uses the lookahead and keeps a work limit for the whole turn.
- * When the turn's work is used up it plays on with the strategy's own moves.
+ * When the turn's work or time is used up it plays on with the strategy's own moves.
  * Make one per game and seat.
  */
 export function createTurnLookaheadPlayer(options: TurnLookaheadPlayerOptions): {
@@ -288,20 +305,27 @@ export function createTurnLookaheadPlayer(options: TurnLookaheadPlayerOptions): 
 } {
   const perDecision = options.maxStepsPerDecision ?? DEFAULT_MAX_STEPS;
   const perTurn = options.maxStepsPerTurn ?? DEFAULT_MAX_STEPS_PER_TURN;
+  const maxMs = options.maxMsPerTurn ?? DEFAULT_MAX_MS_PER_TURN;
+  const now = options.now ?? Date.now;
   let turn: number | undefined;
   let stepsThisTurn = 0;
+  let msThisTurn = 0;
   return {
     choose(server, candidates) {
       const currentTurn = server.getTurnNumber();
       if (currentTurn !== turn) {
         turn = currentTurn;
         stepsThisTurn = 0;
+        msThisTurn = 0;
       }
+      const startedAt = now();
       const result = chooseTurnLookaheadMove(server, {
         ...options,
         candidates,
         maxSteps: Math.min(perDecision, Math.max(0, perTurn - stepsThisTurn)),
+        shouldStop: () => msThisTurn + now() - startedAt >= maxMs,
       });
+      msThisTurn += now() - startedAt;
       stepsThisTurn += result.steps;
       return result;
     },
