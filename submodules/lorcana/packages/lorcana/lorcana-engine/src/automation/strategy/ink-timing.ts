@@ -10,6 +10,7 @@ import {
   getPrintedCost,
 } from "./common";
 import { findShiftsOneInkShort, playPayingLineFirst } from "./cost-lines";
+import { takeFreeChallengeFirst } from "./free-challenge";
 import { strikeWithStrength } from "./strength-strike";
 import { chooseBestTargets } from "./target-choice";
 
@@ -73,7 +74,10 @@ export function orderTurnPlays(
     context,
     playPayingLineFirst(
       context,
-      strikeWithStrength(context, chooseBestTargets(context, summaries)),
+      strikeWithStrength(
+        context,
+        takeFreeChallengeFirst(context, chooseBestTargets(context, summaries)),
+      ),
     ),
   );
 }
