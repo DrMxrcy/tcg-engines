@@ -25,7 +25,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 - (pending) Lorcana: a combatant gets credit for a banish in a challenge when Beast dies to redirected damage
 
 ### ⚡ Improved
-- (pending) Bot match runner: paired games between two bots with a win rate, its error and an early stop
+- Bot match runner: paired games between two bots with a win rate, its error and an early stop
 
 ## v0.8.12 — 2026-12-31
 
