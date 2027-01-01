@@ -1,0 +1,28 @@
+.roadmap/config.json
+  s_2cf657a0ae459a::t_20b1b688203dbf 3665
+.roadmap/plans/404-bot-take-a-challenge-that-costs-nothing-before-questing.md
+  s_2cf657a0ae459a::t_7703652a7027e3 6,35-38
+  s_2cf657a0ae459a::t_3737fc4403b012 27,29
+  s_2cf657a0ae459a::t_4c9cafabf58c4f 39-46
+  s_2cf657a0ae459a::t_20b1b688203dbf 33-34
+ROADMAP.md
+  s_2cf657a0ae459a::t_7703652a7027e3 67,72
+CHANGELOG.internal.md
+  s_2cf657a0ae459a::t_7703652a7027e3 17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4d67b2ad7fe59e90c31e06b8a905542682ab84fc",
+  "prompts": {},
+  "sessions": {
+    "s_2cf657a0ae459a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a24c8154-7807-41e9-bf15-4528a6c1b54d",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
