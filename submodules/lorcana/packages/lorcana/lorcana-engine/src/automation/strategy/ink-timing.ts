@@ -10,6 +10,7 @@ import {
   getPrintedCost,
 } from "./common";
 import { findShiftsOneInkShort, playPayingLineFirst } from "./cost-lines";
+import { strikeWithStrength } from "./strength-strike";
 import { chooseBestTargets } from "./target-choice";
 
 const MANDATORY_FAMILIES: ReadonlySet<AutomatedActionFamily> = new Set([
@@ -70,6 +71,9 @@ export function orderTurnPlays(
 ): AutomatedActionCandidateSummary[] {
   return inkFirstForDearerCard(
     context,
-    playPayingLineFirst(context, chooseBestTargets(context, summaries)),
+    playPayingLineFirst(
+      context,
+      strikeWithStrength(context, chooseBestTargets(context, summaries)),
+    ),
   );
 }

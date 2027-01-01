@@ -17,7 +17,7 @@ const STAT_POINT_VALUE = 0.5;
 /** Back in hand, or as an ink, the card is not quite lost. */
 const RETURN_TO_HAND_SHARE = 0.7;
 
-type EffectNode = Effect & Record<string, unknown>;
+export type EffectNode = Effect & Record<string, unknown>;
 type TargetedCandidate = Extract<
   AutomatedActionCandidate,
   { family: "playCard" | "activateAbility" | "resolveBag" | "resolveEffect" }
@@ -30,7 +30,7 @@ const TARGETED_FAMILIES: ReadonlySet<string> = new Set([
   "resolveEffect",
 ]);
 
-function isEffectNode(value: unknown): value is EffectNode {
+export function isEffectNode(value: unknown): value is EffectNode {
   return typeof value === "object" && value !== null && "type" in value;
 }
 
@@ -140,7 +140,7 @@ function getAmount(
   return cardId ? getProjectedCard(context, String(cardId))?.strength : undefined;
 }
 
-export function getCardValue(card: LorcanaProjectedCard): number {
+function getCardValue(card: LorcanaProjectedCard): number {
   return getProjectedCardType(card) === "character"
     ? getCharacterValue(card)
     : OTHER_PERMANENT_VALUE;
