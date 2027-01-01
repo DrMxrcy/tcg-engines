@@ -1,0 +1,56 @@
+.roadmap/plans/411-lorcana-the-challenge-preview-shows-damage-on-the-defender-that-beast-takes.md
+  s_bd557745e06818::t_d2e39eea13e9e1 8
+.roadmap/plans/416-lorcana-beast-selfless-protector-takes-damage-aimed-at-a-location.md
+  s_bd557745e06818::t_f54904828ebc58 1-5,7-15,18-19,22-24,26,29-30
+  s_bd557745e06818::t_294c35b861243e 27
+  s_bd557745e06818::t_e094fc15bbaaed 21
+  s_bd557745e06818::t_458877559a3ea9 20
+  s_bd557745e06818::t_3d2ed290b51a45 25
+  s_bd557745e06818::t_8aceedb8aa46ae 28
+  s_bd557745e06818::t_b46b505ce10fb4 6,35-36
+  s_bd557745e06818::t_3bd97bf596713e 16
+  s_bd557745e06818::t_c6e6b651bc5318 17
+  s_bd557745e06818::t_7728e9c29c7eca 31-34
+CHANGELOG.internal.md
+  s_bd557745e06818::t_b46b505ce10fb4 25,37
+  s_bd557745e06818::t_17be739b364688 38
+CHANGELOG.md
+  s_bd557745e06818::t_a0e51205089634 13-19
+.roadmap/config.json
+  s_bd557745e06818::t_f54904828ebc58 3626-3633
+  s_bd557745e06818::t_d2e39eea13e9e1 3634-3641
+  s_bd557745e06818::t_a0e51205089634 4,3642-3649,3657,3700-3701
+ROADMAP.md
+  s_bd557745e06818::t_17be739b364688 65
+  s_bd557745e06818::t_7728e9c29c7eca 76
+.roadmap/notes/2026-12-31-app-pin-handoff-0.8.11-to-0.8.12-c51dac4fb.md
+  s_bd557745e06818::t_de169d2e75544c 1-43
+.roadmap/plans/417-lorcana-the-challenge-preview-shows-a-shield-for-damage-that-beast-takes.md
+  s_bd557745e06818::t_c3c21e5c0436ff 25,27
+  s_bd557745e06818::t_4e18684a3e6ebe 21
+  s_bd557745e06818::t_7f1b5bd6f3c097 31-32
+  s_bd557745e06818::t_17be739b364688 6,33-36
+  s_bd557745e06818::t_d2e39eea13e9e1 1-5,7-15,18-19,22-24,26,29-30
+  s_bd557745e06818::t_61d503553516d3 16
+  s_bd557745e06818::t_86c22a78b6ed34 17
+  s_bd557745e06818::t_b2f8745198d2da 20
+  s_bd557745e06818::t_3df221d48c91f8 28
+.roadmap/plans/418-lorcana-a-combatant-gets-credit-for-a-banish-in-a-challenge-when-beast-dies-to-redirected-damage.md
+  s_bd557745e06818::t_efc4c48e28589b 1-31
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e41c5a16a840e8cd41e9dcec7e76cec95eaca946",
+  "prompts": {},
+  "sessions": {
+    "s_bd557745e06818": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d6516dd9-9525-4f5f-b76f-f4ab94e0402e",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
