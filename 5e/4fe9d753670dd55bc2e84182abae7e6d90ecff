@@ -1,0 +1,28 @@
+.roadmap/config.json
+  s_2cf657a0ae459a::t_d400f7b97fed6c 3665
+ROADMAP.md
+  s_2cf657a0ae459a::t_abfbd770b24aae 67,75
+.roadmap/plans/251-bot-quest-with-support-first-when-it-makes-a-strength-based-removal-lethal.md
+  s_2cf657a0ae459a::t_539533a2cac2a5 33-34
+  s_2cf657a0ae459a::t_abfbd770b24aae 6,35-38
+  s_2cf657a0ae459a::t_43fadfb7e38a1d 43-45
+  s_2cf657a0ae459a::t_d400f7b97fed6c 25,27,31-32
+CHANGELOG.internal.md
+  s_2cf657a0ae459a::t_abfbd770b24aae 16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5e4fe9d753670dd55bc2e84182abae7e6d90ecff",
+  "prompts": {},
+  "sessions": {
+    "s_2cf657a0ae459a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a24c8154-7807-41e9-bf15-4528a6c1b54d",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
