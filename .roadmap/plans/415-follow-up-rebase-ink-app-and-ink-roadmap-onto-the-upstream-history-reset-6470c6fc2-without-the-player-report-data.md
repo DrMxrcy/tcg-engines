@@ -26,3 +26,4 @@ follow_up_of: 412
 
 - **Ruling (2027-01-01, agent):** The app should move straight to v0.9.0 (ce9371a62) instead of v0.8.12. The owner left the choice to the agent on 2027-01-01; the app session was told. The old branches stay until the app reports that nothing builds d908535f0.
 - **Ruling (2027-01-01, agent):** Replaces the ruling above: the app session reports that v0.8.12 (c51dac4fb) goes live first, because the owner approved that deploy and the images are being built. It will put v0.9.0 (ce9371a62) to the owner as a second move. app-pin/d908535f0 stays until the app session reports that v0.8.12 is live and no rollback image needs the old pin.
+- **Ruling (2027-01-01, agent):** Replaces the ruling above: the app session reports that the owner told it directly to pin v0.9.0 (ce9371a62) in app plan #1772, in one move from d908535f0. app-pin/d908535f0 stays until the app session reports that the new pin is live and no rollback needs the old one.
