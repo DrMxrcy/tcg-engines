@@ -1,0 +1,28 @@
+.roadmap/config.json
+  s_bd557745e06818::t_0f20aa1007ff76 3633
+.roadmap/plans/409-lorcana-a-character-shifted-by-an-effect-ignores-the-choice-to-enter-exerted.md
+  s_bd557745e06818::t_272129561fb05a 24
+  s_bd557745e06818::t_6ec1de92960dc6 32-33
+  s_bd557745e06818::t_0f20aa1007ff76 6,26,30-31
+  s_bd557745e06818::t_cb737494bed22d 34-35
+ROADMAP.md
+  s_bd557745e06818::t_6ec1de92960dc6 65,67
+CHANGELOG.internal.md
+  s_bd557745e06818::t_23fe5be57e6d8a 33
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "83150abd601b174c195df207eeb593b2fed9e74b",
+  "prompts": {},
+  "sessions": {
+    "s_bd557745e06818": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d6516dd9-9525-4f5f-b76f-f4ab94e0402e",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
