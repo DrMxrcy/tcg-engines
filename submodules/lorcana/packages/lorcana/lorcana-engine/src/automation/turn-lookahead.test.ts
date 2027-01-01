@@ -8,6 +8,7 @@ import {
   knownToActor,
   midGame,
   moveHiddenCards,
+  serverWithOtherDeck,
   serverWithState,
   template,
 } from "./hidden-cards.test-helpers";
@@ -92,6 +93,37 @@ describe("turn lookahead", () => {
         );
         expect(chooseTurnLookaheadMove(other, SEARCH)).toEqual(
           chooseTurnLookaheadMove(real, SEARCH),
+        );
+      }
+    },
+    { timeout: 30_000 },
+  );
+
+  it(
+    "does not know the opponent's deck: other unseen cards leave the move and its scores unchanged",
+    () => {
+      for (const turns of [4, 6]) {
+        const real = midGame(`look-deck-${turns}`, `look-deck-${turns}`, turns);
+        const actorId = real.getCurrentActorId()!;
+        const opponentId = actorId === PLAYER_ONE ? PLAYER_TWO : PLAYER_ONE;
+        const state = real.getState() as LorcanaMatchState;
+        const other = serverWithOtherDeck(
+          state,
+          opponentId,
+          knownToActor(real, actorId),
+          `look-deck-${turns}-other`,
+        );
+        const hand = state.ctx.zones.private.zoneCards[`hand:${opponentId}`]!;
+        const handOf = (server: typeof real) =>
+          hand.map((id) => server.getCardsMaps().cardInstances[id]);
+        expect(handOf(other)).not.toEqual(handOf(real));
+        expect(chooseTurnLookaheadMove(other, SEARCH)).toEqual(
+          chooseTurnLookaheadMove(real, SEARCH),
+        );
+        // Asked for, the real deck list is used.
+        const open = { ...SEARCH, openDeckLists: true };
+        expect(chooseTurnLookaheadMove(other, open).scores).not.toEqual(
+          chooseTurnLookaheadMove(real, open).scores,
         );
       }
     },

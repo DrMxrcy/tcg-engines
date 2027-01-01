@@ -2,7 +2,8 @@
  * Turn lookahead: an opt-in, stronger choice for one decision of a bot.
  *
  * Each plausible move of the strategy is tried on a copy of the game in which
- * the cards the seat cannot see are dealt again at random. On the copy the
+ * the cards the seat cannot see are dealt again at random, and the opponents'
+ * unseen cards are guessed, because the seat does not know their decks. On the copy the
  * strategy plays the rest of the turn and the opponents' next turns, and the
  * board is scored. The strategy's own move is kept unless another one is
  * clearly better: without that condition the lookahead lost to the plain bot
@@ -14,11 +15,17 @@
  * is only read.
  */
 
-import type { PlayerId } from "#core";
+import {
+  createRecordCardInstanceRegistry,
+  type CardInstanceRecord,
+  type MatchStaticResources,
+  type PlayerId,
+} from "#core";
+import type { LorcanaCardsMaps } from "../engine-initialization";
 import type { LorcanaServer } from "../lorcana-server";
 import { filterPlayersInGame } from "../runtime-moves/state/player-removal";
 import type { LorcanaG, LorcanaMatchState } from "../types";
-import type { FastRolloutPolicy } from "./fast-rollout";
+import { createFastRolloutRandom, type FastRolloutPolicy } from "./fast-rollout";
 import { createDeterminizedServer, relabelIds, sampleHiddenCards } from "./ismcts-policy";
 import {
   CARD_IN_HAND_VALUE,
@@ -54,6 +61,11 @@ export interface TurnLookaheadOptions {
   shouldStop?: () => boolean;
   /** How often the hidden cards are dealt. Default 1. */
   deals?: number;
+  /**
+   * Deal the opponents' real unseen deck lists. Default false: a seat does not
+   * know those, so their unseen cards are guessed (see `guessUnseenCards`).
+   */
+  openDeckLists?: boolean;
   /** Turns played after the current one. Default 1: the opponent's next turn. */
   turnsAhead?: number;
   /** Points a move must be better than the strategy's own (3 are about one lore). Default 3. */
@@ -101,6 +113,69 @@ function pickPlausibleMoves(
       return count < (MOVES_PER_FAMILY[family] ?? 1);
     })
     .slice(0, MAX_MOVES);
+}
+
+/** What the copies use to look up which card an instance is. */
+interface CardLookup {
+  cardsMaps: LorcanaCardsMaps;
+  staticResources: MatchStaticResources;
+}
+
+/**
+ * The card lookup with every opposing card the seat has not seen replaced by a
+ * guess: half of the time a card that opponent has shown, else a card of the
+ * actor's own deck, which stands for an ordinary deck. Both are things the seat
+ * knows; the match's card catalog is not, because it can hold just these decks.
+ */
+function guessUnseenCards(
+  server: LorcanaServer,
+  actorId: PlayerId,
+  unseen: ReadonlyMap<string, readonly string[]>,
+  seed: string,
+): CardLookup {
+  const cardsMaps = server.getCardsMaps();
+  const { staticResources } = server;
+  const definitionsOf = (ids: readonly string[]) =>
+    ids.flatMap((id) => cardsMaps.cardInstances[id] ?? []).toSorted();
+  const ownDeck = definitionsOf(cardsMaps.owners[actorId] ?? []);
+  const random = createFastRolloutRandom(`${seed}|guess`);
+  const pick = (from: readonly string[]) => from[Math.floor(random() * from.length)];
+  const guessed = new Map<string, CardInstanceRecord>();
+  for (const [ownerID, ids] of unseen) {
+    if (ownerID === actorId) {
+      continue;
+    }
+    const hidden = new Set(ids);
+    const shown = definitionsOf((cardsMaps.owners[ownerID] ?? []).filter((id) => !hidden.has(id)));
+    for (const instanceId of ids) {
+      const definitionId = pick(shown.length > 0 && random() < 0.5 ? shown : ownDeck);
+      if (definitionId !== undefined) {
+        guessed.set(instanceId, { instanceId, definitionId, ownerID });
+      }
+    }
+  }
+
+  const cardInstances = { ...cardsMaps.cardInstances };
+  const records: Record<string, CardInstanceRecord> = {};
+  for (const [ownerID, ids] of Object.entries(cardsMaps.owners)) {
+    for (const instanceId of ids) {
+      const record = guessed.get(instanceId) ?? {
+        ...staticResources.instances.get(instanceId),
+        instanceId,
+        definitionId: cardInstances[instanceId] ?? "",
+        ownerID,
+      };
+      records[instanceId] = record;
+      cardInstances[instanceId] = record.definitionId;
+    }
+  }
+  return {
+    cardsMaps: { ...cardsMaps, cardInstances },
+    staticResources: {
+      ...staticResources,
+      instances: createRecordCardInstanceRegistry(staticResources.instances.ref, records),
+    },
+  };
 }
 
 /** One player's side in points: lore, cards in play, cards in hand and ink. */
@@ -175,7 +250,6 @@ export function chooseTurnLookaheadMove(
   const state = server.getState() as LorcanaMatchState;
   const { turn } = state.ctx.status;
   const lastTurn = (turn ?? 1) + turnsAhead;
-  const cardsMaps = server.getCardsMaps();
   // Only what the seat can see, so equal seen positions are searched alike.
   const context = `${String(options.seed ?? 0)}|lookahead|${actorId}|${turn}|${state.ctx._stateID}`;
   const policy: FastRolloutPolicy = { kind: "strategy", strategy };
@@ -185,7 +259,7 @@ export function chooseTurnLookaheadMove(
   /** The score of a move on one deal; nothing when it is refused or the work runs out. */
   const playOut = (
     move: TurnLookaheadChoice,
-    deal: ReturnType<typeof sampleHiddenCards>,
+    deal: ReturnType<typeof sampleHiddenCards> & CardLookup,
     seed: string,
   ): "no-work-left" | "refused" | number => {
     if (steps >= maxSteps || options.shouldStop?.()) {
@@ -195,7 +269,7 @@ export function chooseTurnLookaheadMove(
     // Engine caches are keyed by match id, so each copy has its own.
     copied.ctx.matchID = `${deal.state.ctx.matchID}#${copies}`;
     copies += 1;
-    const copy = createDeterminizedServer(server, copied, cardsMaps);
+    const copy = createDeterminizedServer(server, copied, deal.cardsMaps, deal.staticResources);
     steps += 1;
     const applied =
       move === "pass"
@@ -234,7 +308,11 @@ export function chooseTurnLookaheadMove(
   );
   search: for (let index = 0; index < deals; index += 1) {
     const seed = `${context}|${index}`;
-    const deal = sampleHiddenCards(server, actorId, seed);
+    const sample = sampleHiddenCards(server, actorId, seed);
+    const lookup = options.openDeckLists
+      ? { cardsMaps: server.getCardsMaps(), staticResources: server.staticResources }
+      : guessUnseenCards(server, actorId, sample.unseen, seed);
+    const deal = { ...sample, ...lookup };
     for (const move of moves) {
       const score = playOut(move.choice, deal, seed);
       if (score === "no-work-left") {

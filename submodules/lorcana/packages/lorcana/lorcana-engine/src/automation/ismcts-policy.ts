@@ -22,7 +22,7 @@
  * clock (a copy has time control "none", so its commands never settle clocks).
  */
 
-import type { PlayerId } from "#core";
+import type { MatchStaticResources, PlayerId } from "#core";
 import type { LorcanaCardsMaps } from "../engine-initialization";
 import type { LorcanaEngineInit, LorcanaServer } from "../lorcana-server";
 import { filterPlayersInGame } from "../runtime-moves/state/player-removal";
@@ -302,6 +302,7 @@ export function createDeterminizedServer(
   server: LorcanaServer,
   state: LorcanaMatchState,
   cardsMaps: LorcanaCardsMaps,
+  staticResources: MatchStaticResources = server.staticResources,
 ): LorcanaServer {
   // Built through the instance's own class so this module needs no runtime
   // import of lorcana-server (which imports this module).
@@ -312,10 +313,10 @@ export function createDeterminizedServer(
     matchID: state.ctx.matchID,
     gameID: state.ctx.gameID,
     goingFirst: (state.ctx.status.choosingFirstPlayer ?? players[0]?.id ?? "") as PlayerId,
-    cardCatalog: server.staticResources.cards,
+    cardCatalog: staticResources.cards,
     players,
     cardsMaps,
-    staticResources: server.staticResources,
+    staticResources,
     reuseStaticResources: true,
     headless: true,
     _skipInitialization: true,
@@ -337,19 +338,26 @@ export function determinizeLorcanaStateForActor(
   return sampleHiddenCards(server, actorId, seed).state;
 }
 
-/** Like `determinizeLorcanaStateForActor`, with the map from each real hidden card to the dealt one. */
+/**
+ * Like `determinizeLorcanaStateForActor`, with the map from each real hidden
+ * card to the dealt one, and per owner every card the seat has not seen, sorted.
+ */
 export function sampleHiddenCards(
   server: LorcanaServer,
   actorId: PlayerId,
   seed: number | string,
-): ReturnType<typeof sampleDeterminization> {
+): ReturnType<typeof sampleDeterminization> & { unseen: ReadonlyMap<string, readonly string[]> } {
   const state = server.getState() as LorcanaMatchState;
-  return sampleDeterminization(
-    state,
-    readHiddenInformation(server, actorId, server.getCardsMaps()),
-    String(seed),
-    `${state.ctx.matchID}::ismcts:${String(seed)}`,
-  );
+  const hidden = readHiddenInformation(server, actorId, server.getCardsMaps());
+  return {
+    ...sampleDeterminization(
+      state,
+      hidden,
+      String(seed),
+      `${state.ctx.matchID}::ismcts:${String(seed)}`,
+    ),
+    unseen: hidden.pools,
+  };
 }
 
 /**

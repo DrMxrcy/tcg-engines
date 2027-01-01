@@ -112,3 +112,34 @@ export function serverWithState(state: LorcanaMatchState, matchID: string): Lorc
   });
   return server;
 }
+
+/**
+ * The same seen position against another deck: every card of `opponentId` that
+ * is not in `known` is a different card.
+ */
+export function serverWithOtherDeck(
+  state: LorcanaMatchState,
+  opponentId: string,
+  known: ReadonlySet<string>,
+  matchID: string,
+): LorcanaServer {
+  const decks = DECKS.map((deck) => {
+    if (deck.playerId !== opponentId) return deck;
+    const ids = (template.cardsMaps as { owners: Record<string, string[]> }).owners[opponentId]!;
+    const cards = ids.map((id) => {
+      const index = ROSTER.findIndex((card) => card.id === definitionOf(id));
+      return ROSTER[known.has(id) ? index : (index + 3) % ROSTER.length]!.id;
+    });
+    return { ...deck, cards };
+  });
+  const other = createLorcanaMatchTemplate({ cardCatalog: CATALOG, decks });
+  expect(Object.keys(other.cardsMaps.cardInstances).sort()).toEqual(
+    Object.keys(template.cardsMaps.cardInstances).sort(),
+  );
+  const server = other.createServer({ seed: matchID, matchID });
+  server.restoreAuthoritativeSnapshot({
+    state: { ...state, ctx: { ...state.ctx, matchID } },
+    cardsMaps: other.cardsMaps as never,
+  });
+  return server;
+}
