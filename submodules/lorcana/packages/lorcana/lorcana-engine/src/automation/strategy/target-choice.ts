@@ -83,13 +83,8 @@ export function getCandidateEffect(
           : undefined;
       return ability && "effect" in ability ? (ability.effect as Effect) : undefined;
     }
-    case "activateAbility": {
-      // The index counts the card's activated abilities only.
-      const ability = context
-        .getCardDefinition(candidate.cardId)
-        ?.abilities?.filter(({ type }) => type === "activated")[candidate.abilityIndex];
-      return ability && "effect" in ability ? (ability.effect as Effect) : undefined;
-    }
+    case "activateAbility":
+      return context.getActivatedAbilityEffect?.(candidate.cardId, candidate.abilityIndex);
     case "resolveBag":
     case "resolveEffect":
       return context.resolveCandidateEffect(candidate);
@@ -98,18 +93,23 @@ export function getCandidateEffect(
   }
 }
 
-/** The character chosen just before, when a waiting effect still needs its second target. */
-function getPreviousTargetId(
+/** What a waiting effect remembers of its earlier parts. */
+function getResolutionSnapshot(
   context: AutomatedActionPlanningContext,
   candidate: AutomatedActionCandidate,
-): string | undefined {
+): { chosenCardId?: string; previouslyTargetedCardIds?: readonly string[] } | undefined {
   if (candidate.family !== "resolveEffect") {
     return undefined;
   }
   const payload = context.board.pendingEffects.find(({ id }) => id === candidate.effectId)
-    ?.payload as { resolutionInput?: { eventSnapshot?: { chosenCardId?: unknown } } } | undefined;
-  const chosen = payload?.resolutionInput?.eventSnapshot?.chosenCardId;
-  return typeof chosen === "string" ? chosen : undefined;
+    ?.payload as
+    | {
+        resolutionInput?: {
+          eventSnapshot?: { chosenCardId?: string; previouslyTargetedCardIds?: readonly string[] };
+        };
+      }
+    | undefined;
+  return payload?.resolutionInput?.eventSnapshot;
 }
 
 /** How much an effect does, when the board shows it: a number, or the strength of a character. */
@@ -135,7 +135,7 @@ function getAmount(
     target === "SELF"
       ? context.resolveCandidateSourceCardId(candidate)
       : (target as { ref?: unknown } | undefined)?.ref === "previous-target"
-        ? getPreviousTargetId(context, candidate)
+        ? getResolutionSnapshot(context, candidate)?.chosenCardId
         : undefined;
   return cardId ? getProjectedCard(context, String(cardId))?.strength : undefined;
 }
@@ -263,25 +263,95 @@ function getMoveKey(candidate: AutomatedActionCandidate): string {
   return JSON.stringify(move);
 }
 
+/** The parts of an effect that do something, without the sequence, "you may" or condition around them. */
+function getEffectParts(effect: unknown): EffectNode[] {
+  if (!isEffectNode(effect)) {
+    return [];
+  }
+  const nested = [
+    ...(Array.isArray(effect.steps) ? effect.steps : []),
+    ...(Array.isArray(effect.effects) ? effect.effects : []),
+    ...(Array.isArray(effect.options) ? effect.options : []),
+    effect.effect,
+    effect.then,
+    effect.else,
+    effect.ifTrue,
+    effect.ifFalse,
+    effect.trueEffect,
+    effect.falseEffect,
+  ].filter(isEffectNode);
+  return nested.length > 0 ? nested.flatMap(getEffectParts) : [effect];
+}
+
+function isForOwnCardsOnly({ target }: EffectNode): boolean {
+  return typeof target === "string"
+    ? target.endsWith("_OF_YOURS")
+    : (target as { owner?: unknown } | undefined)?.owner === "you";
+}
+
 /**
- * Whether the whole effect is harm that may be aimed at an opponent's card, so
- * that it is better not used when only the actor's own cards are left. A longer
- * effect, or one for the actor's cards only, asks for its target as a price:
- * "banish one of your characters to ...".
+ * The parts that harm a chosen card of any player, when the effect does nothing
+ * else but ask its price: "{E} one of your characters to deal damage ...",
+ * "discard a card to deal 2 damage ...". Empty when there is anything to gain
+ * without an opponent's card to aim at.
  */
-function isHarmForOpponent(
+function getHarmParts(effect: unknown): EffectNode[] {
+  const parts = getEffectParts(effect);
+  const onlyHarm = parts.every(
+    (part) =>
+      getStepEffect(part) === "harmful" &&
+      (isChosenTarget(part.target) || part.target === undefined || part.target === "CONTROLLER"),
+  );
+  return onlyHarm
+    ? parts.filter((part) => isChosenTarget(part.target) && !isForOwnCardsOnly(part))
+    : [];
+}
+
+/** Whether an opponent has a card in play that a part may be aimed at, as far as its type shows. */
+function canHitOpponent(
+  context: AutomatedActionPlanningContext,
+  part: EffectNode,
+  alreadyChosen: readonly string[],
+): boolean {
+  const target = part.target as string | { cardTypes?: unknown; requireDifferentTargets?: unknown };
+  const isAllowedType = (type: string | undefined) =>
+    typeof target === "string"
+      ? !/CHARACTER|ITEM|LOCATION/.test(target) || target.includes(String(type).toUpperCase())
+      : !Array.isArray(target.cardTypes) || target.cardTypes.includes(type);
+  const excluded =
+    typeof target === "object" && target.requireDifferentTargets === true ? alreadyChosen : [];
+  return Object.entries(context.board.players).some(
+    ([playerId, player]) =>
+      playerId !== context.actorId &&
+      player.play.some((cardId) => {
+        const card = getProjectedCard(context, String(cardId));
+        return (
+          card !== undefined &&
+          !card.keywords?.includes("Ward") &&
+          !excluded.includes(String(cardId)) &&
+          isAllowedType(getProjectedCardType(card))
+        );
+      }),
+  );
+}
+
+/** Whether the move could only harm the actor's own cards. `score` is that of its best target. */
+function onlyHurtsActor(
   context: AutomatedActionPlanningContext,
   candidate: AutomatedActionCandidate,
+  score: number | undefined,
 ): boolean {
-  const effect = getCandidateEffect(context, candidate) as EffectNode | undefined;
-  const step = (effect?.type as string) === "optional" ? effect?.effect : effect;
-  if (!isEffectNode(step) || !isChosenTarget(step.target)) {
+  const effect = getCandidateEffect(context, candidate);
+  const harm = getHarmParts(effect);
+  if (harm.length === 0) {
     return false;
   }
-  const { target } = step;
-  return typeof target === "string"
-    ? !target.endsWith("_OF_YOURS")
-    : (target as { owner?: unknown }).owner !== "you";
+  const step = findTargetedStep(effect, (candidate as TargetedCandidate).choiceIndex);
+  if (score !== undefined && step && !isForOwnCardsOnly(step)) {
+    return score < 0;
+  }
+  const alreadyChosen = getResolutionSnapshot(context, candidate)?.previouslyTargetedCardIds ?? [];
+  return !harm.some((part) => canHitOpponent(context, part, alreadyChosen));
 }
 
 /** The prompt a "you may" answer is for. */
@@ -321,23 +391,25 @@ export function chooseBestTargets(
     ]),
   );
 
-  const isOnlyHarmToActor = (summary: AutomatedActionCandidateSummary) =>
-    (scores.get(summary) ?? 0) < 0 && isHarmForOpponent(context, summary.candidate);
+  const isWasted = (summary: AutomatedActionCandidateSummary) =>
+    onlyHurtsActor(context, summary.candidate, scores.get(summary));
 
   const aimed = summaries.flatMap((summary) => {
-    if (!scores.has(summary)) {
-      return [summary];
-    }
-    const next = queues.get(getMoveKey(summary.candidate))?.shift();
+    const next = scores.has(summary) ? queues.get(getMoveKey(summary.candidate))?.shift() : summary;
     if (!next) {
       return [];
     }
     const isPlay = next.family === "playCard" || next.family === "activateAbility";
-    return isPlay && context.canPassTurn === true && isOnlyHarmToActor(next) ? [] : [next];
+    return isPlay && context.canPassTurn === true && isWasted(next) ? [] : [next];
   });
 
   const [first] = aimed;
-  if (first && "resolveOptional" in first.candidate && isOnlyHarmToActor(first)) {
+  if (
+    first &&
+    "resolveOptional" in first.candidate &&
+    first.candidate.resolveOptional &&
+    isWasted(first)
+  ) {
     const question = getOptionalQuestion(first.candidate);
     const decline = aimed.find(
       ({ candidate }) =>

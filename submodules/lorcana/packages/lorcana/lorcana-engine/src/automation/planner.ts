@@ -3984,6 +3984,8 @@ function planAutomatedActionsForStableState(
     board: adapter.board,
     canPassTurn: adapter.availableMoveIds.includes("passTurn"),
     canQuestTurnPlayed: (cardId) => canQuestTurnPlayed(adapter, cardId),
+    getActivatedAbilityEffect: (cardId, abilityIndex) =>
+      getActivatedAbilitiesForCard(adapter, cardId)[abilityIndex]?.ability.effect,
     ...buildAutomatedActionDeckPlanningMetadata({
       actorId,
       authoritativeHints: adapter.authoritativeHints,

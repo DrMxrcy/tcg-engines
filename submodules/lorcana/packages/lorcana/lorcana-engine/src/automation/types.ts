@@ -267,6 +267,8 @@ export interface AutomatedActionPlanningContext {
   deckProfilesByPlayer: Readonly<Partial<Record<PlayerId, AutomatedActionDeckProfile>>>;
   diagnostics: AutomatedActionDiagnosticSink;
   gameSegment?: string;
+  /** The effect of an activated ability by its index in the candidate: printed abilities, then granted ones. */
+  getActivatedAbilityEffect?(cardId: CardInstanceId, abilityIndex: number): Effect | undefined;
   getCardDefinition(cardId: CardInstanceId): LorcanaCardDefinition | undefined;
   getCardRoles(cardId: CardInstanceId): readonly AutomatedActionDeckRoleTag[];
   getDefinitionRoles(definitionId: string): readonly AutomatedActionDeckRoleTag[];
