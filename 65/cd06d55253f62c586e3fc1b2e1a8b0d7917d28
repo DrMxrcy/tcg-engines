@@ -1,0 +1,35 @@
+audit-suite/harness/match/stats.ts
+  s_2cf657a0ae459a::t_b1c11e9a290352 26-29
+  s_2cf657a0ae459a::t_fa0419e4a6d415 1-25,30-35,37-43
+  s_2cf657a0ae459a::t_28bf9d2b438f55 36
+audit-suite/harness/match/stats.test.ts
+  s_2cf657a0ae459a::t_ec6aa9b2a04bfd 1-40
+audit-suite/README.md
+  s_2cf657a0ae459a::t_07219a66269e6d 31-46
+  s_2cf657a0ae459a::t_7486b1725f882a 75
+audit-suite/harness/match/match.ts
+  s_2cf657a0ae459a::t_d579f01ba4433b 53
+  s_2cf657a0ae459a::t_6ab48bd85810f1 1-52,54-57
+audit-suite/harness/match/variants.ts
+  s_2cf657a0ae459a::t_cbf44492f89861 1-30
+audit-suite/harness/match/decks.json
+  s_2cf657a0ae459a::t_15567716d09ec2 1
+audit-suite/harness/match/worker.test.ts
+  s_2cf657a0ae459a::t_1c246fe3683d3c 1-89
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "65cd06d55253f62c586e3fc1b2e1a8b0d7917d28",
+  "prompts": {},
+  "sessions": {
+    "s_2cf657a0ae459a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a24c8154-7807-41e9-bf15-4528a6c1b54d",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
