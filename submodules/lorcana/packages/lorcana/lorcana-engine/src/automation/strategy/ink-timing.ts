@@ -10,6 +10,7 @@ import {
   getPrintedCost,
 } from "./common";
 import { findShiftsOneInkShort, playPayingLineFirst } from "./cost-lines";
+import { chooseBestTargets } from "./target-choice";
 
 const MANDATORY_FAMILIES: ReadonlySet<AutomatedActionFamily> = new Set([
   "chooseWhoGoesFirst",
@@ -62,10 +63,13 @@ export function inkFirstForDearerCard(
   ];
 }
 
-/** What every lore-race strategy does last: spend this turn's ink on the plays worth the most. */
+/** What every lore-race strategy does last: aim each move at the best target, and spend this turn's ink on the plays worth the most. */
 export function orderTurnPlays(
   context: AutomatedActionPlanningContext,
   summaries: readonly AutomatedActionCandidateSummary[],
 ): AutomatedActionCandidateSummary[] {
-  return inkFirstForDearerCard(context, playPayingLineFirst(context, summaries));
+  return inkFirstForDearerCard(
+    context,
+    playPayingLineFirst(context, chooseBestTargets(context, summaries)),
+  );
 }

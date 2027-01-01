@@ -1851,18 +1851,19 @@ describe("automated actions", () => {
       .enumerateAutomatedActions()
       .candidates.filter((candidate) => candidate.family === "activateAbility");
 
+    // The exerted character first: readying a ready one does nothing (plan 419).
     expect(abilityCandidates).toEqual([
       {
         family: "activateAbility",
         abilityIndex: 0,
         cardId: engine.asPlayerOne().getCard(source).id,
-        targets: [engine.asPlayerOne().getCard(source).id],
+        targets: [engine.asPlayerOne().getCard(target).id],
       },
       {
         family: "activateAbility",
         abilityIndex: 0,
         cardId: engine.asPlayerOne().getCard(source).id,
-        targets: [engine.asPlayerOne().getCard(target).id],
+        targets: [engine.asPlayerOne().getCard(source).id],
       },
     ]);
   });
