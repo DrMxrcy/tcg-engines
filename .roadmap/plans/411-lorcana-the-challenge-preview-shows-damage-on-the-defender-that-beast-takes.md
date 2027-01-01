@@ -12,17 +12,17 @@ created: 2026-12-31
 
 ## 🔍 Symptom & Reproduction
 - **Observed:** Release review of v0.8.11, by reading, not reproduced yet: computeChallengeDamageResult in challenge-rules.ts keeps the amount and drops the new target, so the preview puts redirected damage on the first defender. The challenge itself puts it on Beast. The same in v0.8.10.
-- **Expected:**
-- **Repro steps:**
+- **Expected:** The preview, and the game log, show the damage on the character that takes it.
+- **Repro steps:** Challenge a character whose player also has Beast - Selfless Protector in play.
 
 ## 🩺 Root Cause
-- **Culprit:**
-- **Why:**
+- **Culprit:** `computeChallengeDamageResult` in `challenge-rules.ts`; for the log, the events in `challenge.ts` and `damage.ts`.
+- **Why:** Both used the amount after replacement effects and ignored that the target had changed.
 
 ## ✅ Acceptance
 - **Passes when:** the repro steps above no longer reproduce the symptom
 - **Passes when:** the regression test fails on the old code and passes on the fix
-- **Fails if:** <previously green test or adjacent behavior breaks>
+- **Fails if:** the real damage of a challenge changes.
 
 ## 🛠️ Checklist
 - [ ] Step 1: Write a reproduction test
