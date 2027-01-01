@@ -1,0 +1,39 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/planner.ts
+  s_2cf657a0ae459a::t_a38d3c4fe0416a 3985
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/strategy/ink-timing.ts
+  s_2cf657a0ae459a::t_88938570f14997 24-27
+submodules/lorcana/packages/lorcana/lorcana-engine/src/index.ts
+  s_2cf657a0ae459a::t_6acf5c1497e9ec 92-93
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/strategy/move-value.ts
+  s_2cf657a0ae459a::t_35b59d0ce6e88d 1-130
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/types.ts
+  s_2cf657a0ae459a::t_3a00f6b7111bca 329-330
+  s_2cf657a0ae459a::t_f178e52a16af81 263-264
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/strategy/human-like.test.ts
+  s_2cf657a0ae459a::t_5874e20805e821 1-212
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/strategy/index.ts
+  s_2cf657a0ae459a::t_2eed45200fddc0 8-12
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/ismcts-policy.test.ts
+  s_2cf657a0ae459a::t_5874e20805e821 13-21
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/strategy/human-like.ts
+  s_2cf657a0ae459a::t_d1d0dbd4e214c8 102-105
+  s_2cf657a0ae459a::t_da11f7386674e1 1-101,106-145
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/hidden-cards.test-helpers.ts
+  s_2cf657a0ae459a::t_5874e20805e821 1-114
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "69012503a815a80a8542ba294d609ac712f54bb4",
+  "prompts": {},
+  "sessions": {
+    "s_2cf657a0ae459a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a24c8154-7807-41e9-bf15-4528a6c1b54d",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
