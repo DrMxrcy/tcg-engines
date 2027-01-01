@@ -1,0 +1,36 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/forced-family-strategy.ts
+  s_2cf657a0ae459a::t_c29b4d818c173e 68
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/automated-actions.test.ts
+  s_2cf657a0ae459a::t_bbed1870fc698d 5204-5208,5211,5245-5251
+  s_2cf657a0ae459a::t_3810da991e043e 5252
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/strategy/composer.ts
+  s_2cf657a0ae459a::t_b6fe061b53b9fe 328
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/types.ts
+  s_2cf657a0ae459a::t_2e7f32c000161d 289
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/planner.ts
+  s_2cf657a0ae459a::t_f76a3bfbecbaed 3906
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/deck-profile.ts
+  s_2cf657a0ae459a::t_33c2af951ca399 1659
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/opponent-in-game.test.ts
+  s_2cf657a0ae459a::t_03523e8add0a0c 33-36
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/strategy-registry.test.ts
+  s_2cf657a0ae459a::t_5cac47ac326340 54-55,62-63
+  s_2cf657a0ae459a::t_bb41df7171198d 2-3
+  s_2cf657a0ae459a::t_838d057cecc26f 38-53,56-61,64-70
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a15ef84ae0212c8e241f874027469bfd2ec58c33",
+  "prompts": {},
+  "sessions": {
+    "s_2cf657a0ae459a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a24c8154-7807-41e9-bf15-4528a6c1b54d",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
