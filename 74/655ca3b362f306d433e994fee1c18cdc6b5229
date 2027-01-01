@@ -1,0 +1,39 @@
+ROADMAP.md
+  s_2cf657a0ae459a::t_eefc59e67dada7 67
+.roadmap/config.json
+  s_2cf657a0ae459a::t_2c31aeeadc18b1 3665
+  s_2cf657a0ae459a::t_1ee113ab00dcdc 3689-3690
+.roadmap/notes/2027-01-01-app-pin-handoff-0.8.12-to-0.9.0-af0d73ad2.md
+  s_2cf657a0ae459a::t_8417b5c1eb0ee8 1-47,53,55-72
+  s_2cf657a0ae459a::t_c65fda9c0a9868 48-52,54
+.roadmap/plans/419-lorcana-the-bot-banishes-damages-and-returns-its-own-characters-when-an-effect-lets-it-choose-any-character.md
+  s_2cf657a0ae459a::t_2c31aeeadc18b1 33
+.roadmap/plans/406-bot-an-expert-level-that-looks-ahead-to-the-end-of-the-turn-only-if-it-beats-the-improved-bot.md
+  s_2cf657a0ae459a::t_36a0ea18e511f4 33,35,37
+  s_2cf657a0ae459a::t_e8c46b092e58cb 54-72
+  s_2cf657a0ae459a::t_eefc59e67dada7 47-48
+  s_2cf657a0ae459a::t_17d6629a7cbad6 50-53
+  s_2cf657a0ae459a::t_9f6a4fa864e2a9 39
+  s_2cf657a0ae459a::t_e437437b788ce0 6,43-46
+  s_2cf657a0ae459a::t_9cfea05e4bcfca 49,73
+CHANGELOG.internal.md
+  s_2cf657a0ae459a::t_f48d9bedb40d60 13,19
+CHANGELOG.md
+  s_2cf657a0ae459a::t_a6af3d2bc470c5 7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "74655ca3b362f306d433e994fee1c18cdc6b5229",
+  "prompts": {},
+  "sessions": {
+    "s_2cf657a0ae459a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a24c8154-7807-41e9-bf15-4528a6c1b54d",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
