@@ -1,0 +1,44 @@
+.roadmap/config.json
+  s_2cf657a0ae459a::t_5040740708dc33 4,3650-3657
+.roadmap/notes/rulings.md
+  s_2cf657a0ae459a::t_9d97fec15b5560 78
+.roadmap/plans/251-bot-quest-with-support-first-when-it-makes-a-strength-based-removal-lethal.md
+  s_2cf657a0ae459a::t_4a8d420e0a73ed 33-35
+  s_2cf657a0ae459a::t_f2444fc0a6517b 36
+.roadmap/plans/419-lorcana-the-bot-banishes-damages-and-returns-its-own-characters-when-an-effect-lets-it-choose-any-character.md
+  s_2cf657a0ae459a::t_d8906042affce9 15
+  s_2cf657a0ae459a::t_ea6954b38ba263 16
+  s_2cf657a0ae459a::t_3dd0615ef58f21 19
+  s_2cf657a0ae459a::t_81042ee20d7803 20
+  s_2cf657a0ae459a::t_7860169e5183d0 25
+  s_2cf657a0ae459a::t_5040740708dc33 1-14,17-18,21-24,26-30
+CHANGELOG.internal.md
+  s_2cf657a0ae459a::t_5040740708dc33 26
+ROADMAP.md
+  s_2cf657a0ae459a::t_5040740708dc33 67,77
+.roadmap/plans/418-lorcana-a-combatant-gets-credit-for-a-banish-in-a-challenge-when-beast-dies-to-redirected-damage.md
+  s_2cf657a0ae459a::t_04ffabb843300a 17
+  s_2cf657a0ae459a::t_083338c7030f78 16
+  s_2cf657a0ae459a::t_d2cfcbc2a0fb61 21
+  s_2cf657a0ae459a::t_19fce878fa39dd 20
+  s_2cf657a0ae459a::t_d469429cf3eca9 26
+.roadmap/plans/405-bot-human-like-mistakes-more-likely-when-moves-are-close-and-never-on-an-obvious-win.md
+  s_2cf657a0ae459a::t_2d24ad3385091c 39
+  s_2cf657a0ae459a::t_f240fc0271f6c9 36-38
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d19ecee3aad78935612a65bcd2bc29da140a35f9",
+  "prompts": {},
+  "sessions": {
+    "s_2cf657a0ae459a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a24c8154-7807-41e9-bf15-4528a6c1b54d",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
