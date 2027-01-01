@@ -30,7 +30,7 @@ import {
   type EvaluatedBestAiCardStrategy,
   type EvaluatedBestAiMatchupPlan,
 } from "./strategy-data";
-import { inkFirstForDearerCard, summarizeLoreRaceCandidates } from "./strategy";
+import { orderTurnPlays, summarizeLoreRaceCandidates } from "./strategy";
 import type { LoreRaceHeuristicPreferences } from "./strategy/internal-types";
 import {
   canActorReachLoreGoalByQuesting,
@@ -1469,7 +1469,7 @@ function summarizeDeckAwareLoreRaceCandidatesWithConfig(
     })
     .map((record) => record.summary);
 
-  return inkFirstForDearerCard(context, ranked);
+  return orderTurnPlays(context, ranked);
 }
 
 function createDeckAwareStrategy(config: DeckAwareStrategyConfig): AutomatedActionStrategy {

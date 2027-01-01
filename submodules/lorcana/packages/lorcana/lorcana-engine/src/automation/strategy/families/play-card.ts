@@ -38,6 +38,22 @@ export function getPlayCardComplexity(candidate: PlayCardCandidate): number {
   return complexity;
 }
 
+/** The ink a Shift takes: none when it is paid with cards or ink drops. */
+function getShiftInkCost(
+  context: AutomatedActionPlanningContext,
+  cardId: string,
+  cost: Extract<PlayCardCandidate["cost"], { cost: "shift" }>,
+): number {
+  if (cost.grantedShift) {
+    // The price of a granted Shift is not on the board; the card's own cost is the most it can be.
+    return Math.min(
+      getPrintedCost(context, cardId),
+      getAvailableInkForPlayer(context, context.actorId),
+    );
+  }
+  return cost.deckBottomTargets ? 0 : (getProjectedCard(context, cardId)?.shiftPlayCost ?? 0);
+}
+
 export function getPlayCardNetCost(
   context: AutomatedActionPlanningContext,
   candidate: PlayCardCandidate,
@@ -57,8 +73,9 @@ export function getPlayCardNetCost(
       case "singTogether":
         return 0;
       case "standard":
-      case "shift":
         return getPrintedCost(context, candidate.cardId);
+      case "shift":
+        return getShiftInkCost(context, candidate.cardId, candidate.cost);
     }
   }
 

@@ -9,7 +9,7 @@ import {
   DEFAULT_LORE_RACE_HEURISTIC_PREFERENCES,
   LEGACY_LORE_RACE_HEURISTIC_PREFERENCES,
   createLoreRaceAutomatedActionStrategy,
-  inkFirstForDearerCard,
+  orderTurnPlays,
   preferInkThatKeepsShiftLines,
   summarizeLoreRaceCandidates,
 } from "./strategy";
@@ -34,7 +34,7 @@ export function summarizeBoardControlLoreRaceCandidates(
 ): AutomatedActionCandidateSummary[] {
   // Measured for this strategy only: it wins more with the pass, while
   // best-deck-aware-lore-race won slightly less with it (plan 211).
-  return inkFirstForDearerCard(
+  return orderTurnPlays(
     context,
     preferInkThatKeepsShiftLines(
       context,
@@ -51,7 +51,7 @@ export function summarizeAggressiveBoardControlLoreRaceCandidates(
   context: AutomatedActionPlanningContext,
   candidates: readonly AutomatedActionCandidate[],
 ): AutomatedActionCandidateSummary[] {
-  return inkFirstForDearerCard(
+  return orderTurnPlays(
     context,
     summarizeLoreRaceCandidates(
       context,
