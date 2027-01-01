@@ -10,6 +10,7 @@ import {
   getProjectedCard,
   getProjectedCardType,
 } from "./common";
+import { losesAttackerToAbility } from "./free-challenge";
 import { getCharacterValue, LORE_VALUE } from "./move-value";
 import {
   getCandidateEffect,
@@ -119,7 +120,8 @@ function findStrikes(
       (candidate.preview.attackerDamageDealt ?? 0) > 0 &&
       getProjectedCardType(getProjectedCard(context, String(candidate.defenderId))) ===
         "character" &&
-      strikesInChallenge(context, String(candidate.attackerId))
+      strikesInChallenge(context, String(candidate.attackerId)) &&
+      !losesAttackerToAbility(context, String(candidate.defenderId))
       ? [
           {
             strikerId: String(candidate.attackerId),

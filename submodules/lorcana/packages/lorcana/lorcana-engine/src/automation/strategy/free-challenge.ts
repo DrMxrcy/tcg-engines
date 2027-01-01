@@ -1,3 +1,4 @@
+import type { CardInstanceId } from "#core";
 import type { AutomatedActionCandidateSummary, AutomatedActionPlanningContext } from "../types";
 import {
   canActorReachLoreGoalByQuesting,
@@ -15,6 +16,40 @@ import { getCharacterValue, OTHER_PERMANENT_VALUE } from "./move-value";
  * taking every free challenge, 2 and 3 did worse (plan 404).
  */
 const LORE_GIVEN_UP_VALUE = 1;
+
+/** Whether an effect, or one it grants, banishes the attacker. */
+function banishesAttacker(value: unknown): boolean {
+  if (typeof value !== "object" || value === null) {
+    return false;
+  }
+  const { target, type } = value as { target?: { ref?: unknown }; type?: unknown };
+  return (
+    (type === "banish" && target?.ref === "attacker") || Object.values(value).some(banishesAttacker)
+  );
+}
+
+/**
+ * Whether an ability in play would banish the attacker, which the preview of
+ * the damage does not tell: the defender's own ("when this character is
+ * challenged and banished, banish the challenging character"), or one that
+ * another card of its player gives it.
+ */
+export function losesAttackerToAbility(
+  context: AutomatedActionPlanningContext,
+  defenderId: string,
+): boolean {
+  const defender = getProjectedCard(context, defenderId);
+  const controllerId = String(defender?.controllerId ?? defender?.ownerId ?? "");
+  return (context.board.players[controllerId]?.play ?? []).some((cardId) =>
+    (context.getCardDefinition(String(cardId) as CardInstanceId)?.abilities ?? []).some(
+      (ability) => {
+        const isOwnTrigger =
+          ability.type === "triggered" && (ability.trigger as { on?: unknown }).on === "SELF";
+        return (String(cardId) === defenderId || !isOwnTrigger) && banishesAttacker(ability);
+      },
+    ),
+  );
+}
 
 /**
  * Before a quest, a challenge that costs nothing: it banishes the defender and
@@ -40,7 +75,8 @@ export function takeFreeChallengeFirst(
     if (
       candidate.family !== "challenge" ||
       candidate.preview?.defenderWouldBeBanished !== true ||
-      candidate.preview.attackerWouldBeBanished
+      candidate.preview.attackerWouldBeBanished ||
+      losesAttackerToAbility(context, String(candidate.defenderId))
     ) {
       continue;
     }
