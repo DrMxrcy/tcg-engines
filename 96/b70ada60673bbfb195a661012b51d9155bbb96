@@ -1,0 +1,25 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/turn-lookahead.test.ts
+  s_2cf657a0ae459a::t_5874e20805e821 1-144
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/ismcts-policy.ts
+  s_2cf657a0ae459a::t_346e1b632ad778 199,301,337-345,349,352
+submodules/lorcana/packages/lorcana/lorcana-engine/src/index.ts
+  s_2cf657a0ae459a::t_e63741be8b6335 102-108
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/turn-lookahead.ts
+  s_2cf657a0ae459a::t_5874e20805e821 1-308
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "96b70ada60673bbfb195a661012b51d9155bbb96",
+  "prompts": {},
+  "sessions": {
+    "s_2cf657a0ae459a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a24c8154-7807-41e9-bf15-4528a6c1b54d",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
