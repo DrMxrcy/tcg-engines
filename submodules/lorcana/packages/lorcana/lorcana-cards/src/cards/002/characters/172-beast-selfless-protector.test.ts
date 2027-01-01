@@ -474,7 +474,7 @@ describe("Beast - Selfless Protector", () => {
   it.each([
     ["no shield for damage that only moves to Beast", allyCharacter, false],
     ["a shield when Resist lowered it first", resistAlly, true],
-  ])("the preview shows %s", (_name, ally, reduced) => {
+  ])("the preview shows %s", (_name: string, ally: typeof allyCharacter, reduced: boolean) => {
     const defending = LorcanaMultiplayerTestEngine.createWithFixture(
       { play: [beastSelflessProtector, { card: ally, exerted: true }] },
       { play: [opponentAttacker] },
