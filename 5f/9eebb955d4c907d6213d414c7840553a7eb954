@@ -1,0 +1,27 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/strategy/free-challenge.ts
+  s_2cf657a0ae459a::t_b474968c6e7297 1-67
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/strategy/ink-timing.ts
+  s_2cf657a0ae459a::t_3fabdf769f9417 77-80
+  s_2cf657a0ae459a::t_2d9d27072019fa 13
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/strategy/free-challenge.test.ts
+  s_2cf657a0ae459a::t_aec9d125bcec8d 14-45,54-69
+  s_2cf657a0ae459a::t_e206eff9fd9686 46-53
+  s_2cf657a0ae459a::t_0cf228b354727a 1-13,70-104,114-129
+  s_2cf657a0ae459a::t_85909a2af11c32 105-113
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5f9eebb955d4c907d6213d414c7840553a7eb954",
+  "prompts": {},
+  "sessions": {
+    "s_2cf657a0ae459a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a24c8154-7807-41e9-bf15-4528a6c1b54d",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": null
+    }
+  }
+}
