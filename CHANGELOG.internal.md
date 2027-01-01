@@ -22,7 +22,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 - Lorcana: the bot plays its cards before it inks, so it misses the dearer card one more ink would pay for
 - Lorcana: bot strategies labelled public plan with the opponent's full decklist
 - Lorcana: the bot counts a Shift at the full price of the card and ranks it after every plain play
-- (pending) Lorcana: a combatant gets credit for a banish in a challenge when Beast dies to redirected damage
+- Lorcana: a combatant gets credit for a banish in a challenge when Beast dies to redirected damage
 - (pending) Lorcana: the bot banishes, damages and returns its own characters when an effect lets it choose any character
 
 ### ⚡ Improved
