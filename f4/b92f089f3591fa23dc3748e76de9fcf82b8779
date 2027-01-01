@@ -1,0 +1,19 @@
+.roadmap/notes/2027-01-01-app-pin-handoff-full-d908535f0-to-0.8.12-c51dac4fb.md
+  s_f897d6fcc90801::t_993601f13f16f4 1-90
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f4b92f089f3591fa23dc3748e76de9fcf82b8779",
+  "prompts": {},
+  "sessions": {
+    "s_f897d6fcc90801": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4e0af1b7-db51-40af-b2cc-e89a282b3df3",
+        "model": "unknown"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
