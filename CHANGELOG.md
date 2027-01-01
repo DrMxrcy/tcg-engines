@@ -10,7 +10,13 @@ _Plus behind-the-scenes performance and reliability work._
 
 ## v0.8.12 — 2026-12-31
 
-_Plus behind-the-scenes performance and reliability work._
+A few Lorcana fixes:
+
+- Beast - Selfless Protector no longer takes damage meant for a location.
+- The challenge preview and the game log show damage on the character that really takes it.
+- Characters that may enter play exerted give you that choice in more cases, such as with Kristoff's Lute, Dash Parr and Mickey Mouse - Trumpeter.
+
+Thanks for playing!
 
 ## v0.8.11 — 2026-12-31
 

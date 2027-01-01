@@ -1,7 +1,7 @@
 {
   "project": "tcg-engines (illumineer.ink engine work)",
   "currentVersion": "1.0.0",
-  "nextId": 416,
+  "nextId": 419,
   "items": [
     {
       "id": 1,
@@ -3623,6 +3623,30 @@
       "version": "1.0.0",
       "file": "plans/415-follow-up-rebase-ink-app-and-ink-roadmap-onto-the-upstream-history-reset-6470c6fc2-without-the-player-report-data.md",
       "followUpOf": 412
+    },
+    {
+      "id": 416,
+      "slug": "lorcana-beast-selfless-protector-takes-damage-aimed-at-a-location",
+      "title": "Lorcana: Beast - Selfless Protector takes damage aimed at a location",
+      "type": "bug",
+      "version": "0.8.12",
+      "file": "plans/416-lorcana-beast-selfless-protector-takes-damage-aimed-at-a-location.md"
+    },
+    {
+      "id": 417,
+      "slug": "lorcana-the-challenge-preview-shows-a-shield-for-damage-that-beast-takes",
+      "title": "Lorcana: the challenge preview shows a shield for damage that Beast takes",
+      "type": "bug",
+      "version": "0.8.12",
+      "file": "plans/417-lorcana-the-challenge-preview-shows-a-shield-for-damage-that-beast-takes.md"
+    },
+    {
+      "id": 418,
+      "slug": "lorcana-a-combatant-gets-credit-for-a-banish-in-a-challenge-when-beast-dies-to-redirected-damage",
+      "title": "Lorcana: a combatant gets credit for a banish in a challenge when Beast dies to redirected damage",
+      "type": "bug",
+      "version": "0.9.0",
+      "file": "plans/418-lorcana-a-combatant-gets-credit-for-a-banish-in-a-challenge-when-beast-dies-to-redirected-damage.md"
     }
   ],
   "settings": {
@@ -3630,7 +3654,7 @@
     "gitTagOnRelease": false,
     "requireAcceptance": true
   },
-  "last_seen_sha": "8fb6b3a55a825e02c6a0e8633cb8ecbd3d2cf1d1",
+  "last_seen_sha": "8ddc0de2754729a1017549446f9f921cc327d7f0",
   "versionDates": {
     "0.1.1": "2026-12-12",
     "0.1.0": "2026-12-12",
@@ -3673,6 +3697,7 @@
     "0.8.8": "In games with three or four players, the search bot no longer measures itself against a player who already left. We also closed a small gap that could give away hidden ink cards.",
     "0.8.9": "This update makes answers in games more exact: the engine only accepts the cards a question asks for, and nothing you send can reveal an opponent's hand. The practice bot also handles more cards without getting stuck.",
     "0.8.10": "Computer opponents always find an answer now, even with a crowded board or a very full hand, and a few card combinations that could fail now play as they should.",
-    "0.8.11": "A rules accuracy update for Lorcana games:\n\n- Resist and damage shields now work in the right order, and rewards for dealing damage follow the official rulings.\n- Kristoff's Lute and Dash Parr let you pay for the revealed card in every way the card allows.\n- Retro Evolution Device and Bibbidi Bobbidi Boo let you play nothing if you prefer.\n- Vaiana counts as Moana, and a deck with The Glass Slipper needs exactly two copies.\n- Looking at more cards than your deck holds no longer stops the game.\n- The computer opponent is much faster on a crowded board.\n\nThanks for playing!"
+    "0.8.11": "A rules accuracy update for Lorcana games:\n\n- Resist and damage shields now work in the right order, and rewards for dealing damage follow the official rulings.\n- Kristoff's Lute and Dash Parr let you pay for the revealed card in every way the card allows.\n- Retro Evolution Device and Bibbidi Bobbidi Boo let you play nothing if you prefer.\n- Vaiana counts as Moana, and a deck with The Glass Slipper needs exactly two copies.\n- Looking at more cards than your deck holds no longer stops the game.\n- The computer opponent is much faster on a crowded board.\n\nThanks for playing!",
+    "0.8.12": "A few Lorcana fixes:\n\n- Beast - Selfless Protector no longer takes damage meant for a location.\n- The challenge preview and the game log show damage on the character that really takes it.\n- Characters that may enter play exerted give you that choice in more cases, such as with Kristoff's Lute, Dash Parr and Mickey Mouse - Trumpeter.\n\nThanks for playing!"
   }
 }

@@ -5,6 +5,7 @@ type: bug
 version: 0.8.12
 status: done
 created: 2026-12-31
+bugsFound: 416, 417, 418
 ---
 
 # 🐛 Plan 411: Lorcana: the challenge preview shows damage on the defender that Beast takes

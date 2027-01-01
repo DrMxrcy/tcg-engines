@@ -22,6 +22,7 @@ _Full work log — every item, including internal/dev work. The curated public c
 - (pending) Lorcana: the bot plays its cards before it inks, so it misses the dearer card one more ink would pay for
 - (pending) Lorcana: bot strategies labelled public plan with the opponent's full decklist
 - (pending) Lorcana: the bot counts a Shift at the full price of the card and ranks it after every plain play
+- (pending) Lorcana: a combatant gets credit for a banish in a challenge when Beast dies to redirected damage
 
 ### ⚡ Improved
 - (pending) Bot match runner: paired games between two bots with a win rate, its error and an early stop
@@ -33,6 +34,8 @@ _Full work log — every item, including internal/dev work. The curated public c
 - Lorcana: a character shifted by an effect ignores the choice to enter exerted
 - Lorcana: a revealed character is played without the question to enter exerted
 - Lorcana: the challenge preview shows damage on the defender that Beast takes
+- Lorcana: Beast - Selfless Protector takes damage aimed at a location
+- Lorcana: the challenge preview shows a shield for damage that Beast takes
 
 ### ⚡ Improved
 - Rebase ink/app and ink/roadmap onto the upstream history reset (6470c6fc2) without the player report data
