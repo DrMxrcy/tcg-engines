@@ -6,6 +6,7 @@ import {
   type TestFixtureCardEntry,
 } from "@tcg/lorcana-engine/testing";
 import { getSafeAutomatedActionStrategyOption } from "@tcg/lorcana-engine";
+import { belleHiddenArcher } from "./002/characters/072-belle-hidden-archer";
 import { ambush } from "./006/actions/198-ambush";
 import { mickeyMouseLeaderOfTheBand } from "./004/characters/015-mickey-mouse-leader-of-the-band";
 import { wasabiCalledIntoBattle } from "./014/characters/125-wasabi-called-into-battle";
@@ -153,6 +154,36 @@ for (const id of [
         { play: [cheap, bully] },
       );
       expect(moves[0]).not.toBe("quest / Mickey Mouse - Leader of the Band");
+    });
+
+    // Plan 423. Belle: "Whenever this character is challenged, the challenging character's player discards all cards in their hand."
+    it("weighs the cards Belle - Hidden Archer makes it discard against the strike", () => {
+      const inHand = createMockCharacter({
+        id: "strike-in-hand",
+        name: "In Hand",
+        cost: 9,
+        strength: 1,
+        willpower: 1,
+        lore: 1,
+        inkable: false,
+      });
+      const firstMoves = (cards: number) => {
+        const { moves } = playTurn(
+          {
+            hand: Array.from({ length: cards }, () => inHand),
+            play: [ready(mickeyMouseLeaderOfTheBand), ready(wasabiCalledIntoBattle)],
+          },
+          { play: [exerted(belleHiddenArcher), threat] },
+        );
+        return moves;
+      };
+      const plan = [
+        "quest / Mickey Mouse - Leader of the Band",
+        "resolveBag / Wasabi - Called into Battle",
+        "challenge / Wasabi - Called into Battle / Belle - Hidden Archer",
+      ];
+      expect(firstMoves(1).slice(0, 3)).toEqual(plan);
+      expect(firstMoves(10).slice(0, 3)).not.toEqual(plan);
     });
 
     it("does not plan on a character with Ward", () => {

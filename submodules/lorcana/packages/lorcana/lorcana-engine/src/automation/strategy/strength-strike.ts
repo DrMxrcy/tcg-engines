@@ -99,6 +99,8 @@ interface Strike {
   strikerId: string;
   /** The character it challenges, which the strike itself can't choose. */
   defenderId?: string;
+  /** What the opponents' abilities take for the challenge, less the value of a defender it banishes. */
+  cost: number;
   summary: AutomatedActionCandidateSummary;
 }
 
@@ -111,24 +113,28 @@ function findStrikes(
     if (candidate.family === "playCard") {
       const [strikerId] = candidate.targets ?? [];
       return strikerId && isExertToStrike(getCandidateEffect(context, candidate))
-        ? [{ strikerId: String(strikerId), summary }]
+        ? [{ strikerId: String(strikerId), cost: 0, summary }]
         : [];
     }
+    if (candidate.family !== "challenge") {
+      return [];
+    }
+    const { attackerId, defenderId, preview } = candidate;
+    const defender = getProjectedCard(context, String(defenderId));
     // A strike is not worth the striker itself.
-    return candidate.family === "challenge" &&
-      candidate.preview?.attackerWouldBeBanished === false &&
-      (candidate.preview.attackerDamageDealt ?? 0) > 0 &&
-      getProjectedCardType(getProjectedCard(context, String(candidate.defenderId))) ===
-        "character" &&
-      strikesInChallenge(context, String(candidate.attackerId)) &&
-      getChallengeAnswerCost(context, candidate) < Number.POSITIVE_INFINITY
-      ? [
-          {
-            strikerId: String(candidate.attackerId),
-            defenderId: String(candidate.defenderId),
-            summary,
-          },
-        ]
+    if (
+      !defender ||
+      getProjectedCardType(defender) !== "character" ||
+      preview?.attackerWouldBeBanished !== false ||
+      (preview.attackerDamageDealt ?? 0) <= 0 ||
+      !strikesInChallenge(context, String(attackerId))
+    ) {
+      return [];
+    }
+    const removed = preview.defenderWouldBeBanished ? getCharacterValue(defender) : 0;
+    const cost = Math.max(0, getChallengeAnswerCost(context, candidate) - removed);
+    return cost < Number.POSITIVE_INFINITY
+      ? [{ strikerId: String(attackerId), defenderId: String(defenderId), cost, summary }]
       : [];
   });
 }
@@ -139,7 +145,8 @@ function getKillValue(
   extraStrength = 0,
 ): number {
   const strength = getStrength(context, strike.strikerId) + extraStrength;
-  return findBestKill(context, strength, strike.defenderId)?.value ?? 0;
+  const kill = findBestKill(context, strength, strike.defenderId)?.value ?? 0;
+  return Math.max(0, kill - strike.cost);
 }
 
 function toFront(
@@ -198,14 +205,15 @@ function findSupportQuest(
       }
       const strength = getStrength(context, strike.strikerId) + support;
       const kill = findBestKill(context, strength, strike.defenderId);
-      if (!kill || kill.value <= withoutSupport) {
+      const value = (kill?.value ?? 0) - strike.cost;
+      if (!kill || value <= withoutSupport) {
         continue;
       }
       const loss = isExposedAfterKill(context, questerId, String(kill.card.id))
         ? getCharacterValue(quester)
         : 0;
       // The kill alone pays for the risk; the lore only chooses between two such quests.
-      const gain = kill.value - withoutSupport - loss;
+      const gain = value - withoutSupport - loss;
       const worth = gain + LORE_VALUE * getPrintedLore(context, questerId);
       if (gain > 0 && worth > (best?.worth ?? 0)) {
         best = { summary, worth };
