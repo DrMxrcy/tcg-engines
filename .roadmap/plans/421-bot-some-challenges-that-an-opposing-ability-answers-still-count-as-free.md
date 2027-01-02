@@ -3,7 +3,7 @@ id: 421
 title: Bot: some challenges that an opposing ability answers still count as free
 type: bug
 version: 0.9.1
-status: active
+status: done
 created: 2027-01-01
 ---
 
@@ -31,7 +31,8 @@ created: 2027-01-01
   > evidence: bot-own-cards.test.ts on the old engine code: 20 pass, 8 fail (2027-01-02)
 - [x] Step 2: Apply the fix
   > evidence: 12308678c: strategy/challenge-answer.ts; bot-own-cards.test.ts 30 pass / 0 fail (2027-01-02)
-- [ ] Step 3: Verify suite is green
+- [x] Step 3: Verify suite is green
+  > evidence: on 12308678c: engine 2259 pass / 1 skip / 0 fail, cards 12568 pass / 0 fail, simulator 1621 pass / 9 skip / 0 fail (387 files), type checks 0 errors, 240 random real-card games without a fault, bot games 240/96/96 (2/3/4 seats) all with a winner (2027-01-02)
 
 ## ⚖️ Rulings
 

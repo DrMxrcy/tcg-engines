@@ -66,9 +66,7 @@
 
 ### [x] v0.9.0 — 100% · 10 items · shipped 2027-01-01 ([history](CHANGELOG.internal.md))
 
-### [ ] v0.9.1 — 67%
-- [ ] **#420 Lorcana simulator: two tests of the e2e page helper fail since the harness path changed** `bug` — 67% ([plan](.roadmap/plans/420-lorcana-simulator-two-tests-of-the-e2e-page-helper-fail-since-the-harness-path-changed.md))
-- [ ] **#421 Bot: some challenges that an opposing ability answers still count as free** `bug` — 67% ([plan](.roadmap/plans/421-bot-some-challenges-that-an-opposing-ability-answers-still-count-as-free.md))
+### [x] v0.9.1 — 100% · 2 items · shipped 2027-01-02 ([history](CHANGELOG.internal.md))
 
 ### [ ] v1.0.0 — 0%
 - [ ] **#413 Take the upstream public sync 2026-W53 (upstream PR 250) into ink/app after it merges** `chore` — 0% ([plan](.roadmap/plans/413-take-the-upstream-public-sync-2026-w53-upstream-pr-250-into-ink-app-after-it-merges.md))

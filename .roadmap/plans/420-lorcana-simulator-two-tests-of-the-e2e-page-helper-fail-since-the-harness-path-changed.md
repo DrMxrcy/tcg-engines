@@ -3,7 +3,7 @@ id: 420
 title: Lorcana simulator: two tests of the e2e page helper fail since the harness path changed
 type: bug
 version: 0.9.1
-status: active
+status: done
 created: 2027-01-01
 ---
 
@@ -31,4 +31,5 @@ created: 2027-01-01
   > evidence: bun test ./e2e/support/lorcana-simulator-pom.test.ts: 2 fail before (the test existed) (2027-01-02)
 - [x] Step 2: Apply the fix
   > evidence: 490d66d9a: the test expects /tests/test? and awaits the route state; the developer page link follows (2027-01-02)
-- [ ] Step 3: Verify suite is green
+- [x] Step 3: Verify suite is green
+  > evidence: on 12308678c: engine 2259 pass / 1 skip / 0 fail, cards 12568 pass / 0 fail, simulator 1621 pass / 9 skip / 0 fail (387 files), type checks 0 errors, 240 random real-card games without a fault, bot games 240/96/96 (2/3/4 seats) all with a winner; the page helper test is one of the 387 files (2027-01-02)
