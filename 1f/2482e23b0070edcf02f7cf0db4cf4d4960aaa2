@@ -1,0 +1,28 @@
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/support-strike-bot.test.ts
+  s_2cf657a0ae459a::t_e1f09fee0ec7b2 9
+  s_2cf657a0ae459a::t_e2f56397b775f4 159-186
+  s_2cf657a0ae459a::t_2a58e0bd30bd12 187-188
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/strategy/strength-strike.ts
+  s_2cf657a0ae459a::t_9e9f6394d98815 102-103
+  s_2cf657a0ae459a::t_5d972ffcc33d6e 208-209
+  s_2cf657a0ae459a::t_5da8ad0df517ae 216
+  s_2cf657a0ae459a::t_d7aeb92734df5e 148-149
+  s_2cf657a0ae459a::t_87845340004230 116
+  s_2cf657a0ae459a::t_dcb2c279141e64 119-123,125-137
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1f2482e23b0070edcf02f7cf0db4cf4d4960aaa2",
+  "prompts": {},
+  "sessions": {
+    "s_2cf657a0ae459a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a24c8154-7807-41e9-bf15-4528a6c1b54d",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
