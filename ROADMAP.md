@@ -66,7 +66,11 @@
 
 ### [x] v0.9.0 — 100% · 10 items · shipped 2027-01-01 ([history](CHANGELOG.internal.md))
 
-### [x] v0.9.1 — 100% · 2 items · shipped 2027-01-02 ([history](CHANGELOG.internal.md))
+### [ ] v0.9.1 — 83%
+- [x] **#420 Lorcana simulator: two tests of the e2e page helper fail since the harness path changed** `bug` — 100% ([plan](.roadmap/plans/420-lorcana-simulator-two-tests-of-the-e2e-page-helper-fail-since-the-harness-path-changed.md))
+- [x] **#421 Bot: some challenges that an opposing ability answers still count as free** `bug` — 100% ([plan](.roadmap/plans/421-bot-some-challenges-that-an-opposing-ability-answers-still-count-as-free.md))
+- [ ] **#422 Bot ignores Resist when it counts damage** `bug` — 67% ([plan](.roadmap/plans/422-bot-ignores-resist-when-it-counts-damage.md))
+- [ ] **#423 Bot: a strength strike ignores what the defender's ability takes** `bug` — 67% ([plan](.roadmap/plans/423-bot-a-strength-strike-ignores-what-the-defender-s-ability-takes.md))
 
 ### [ ] v1.0.0 — 0%
 - [ ] **#413 Take the upstream public sync 2026-W53 (upstream PR 250) into ink/app after it merges** `chore` — 0% ([plan](.roadmap/plans/413-take-the-upstream-public-sync-2026-w53-upstream-pr-250-into-ink-app-after-it-merges.md))

@@ -5,6 +5,7 @@ type: bug
 version: 0.9.1
 status: done
 created: 2027-01-01
+bugsFound: 422, 423
 ---
 
 # 🐛 Plan 421: Bot: some challenges that an opposing ability answers still count as free
