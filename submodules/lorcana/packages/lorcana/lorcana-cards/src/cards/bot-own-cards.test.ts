@@ -3,6 +3,7 @@ import { describe, expect, it } from "bun:test";
 import {
   LorcanaMultiplayerTestEngine,
   createMockCharacter,
+  createMockLocation,
   type TestFixtureCardEntry,
 } from "@tcg/lorcana-engine/testing";
 import { getSafeAutomatedActionStrategyOption } from "@tcg/lorcana-engine";
@@ -10,6 +11,17 @@ import { kuzcosPalaceHomeOfTheEmperor } from "./003/locations/102-kuzcos-palace-
 import { bellwetherMasterManipulator } from "./010/characters/082-bellwether-master-manipulator";
 import { scroogeMcduckShushAgent } from "./010/characters/089-scrooge-mcduck-shush-agent";
 import { meridaGiftedArcher } from "./012/characters/089-merida-gifted-archer";
+import { mauiStubbornTrickster } from "./008/characters/110-maui-stubborn-trickster";
+import { megaraSecretKeeper } from "./010/characters/086-megara-secret-keeper";
+import { mickeyMouseSnowboardAce } from "./011/characters/091-mickey-mouse-snowboard-ace";
+import { wreckitRalphRagingWrecker } from "./011/characters/103-wreck-it-ralph-raging-wrecker";
+import { flynnRiderCharmingRogue } from "./001/characters/074-flynn-rider-charming-rogue";
+import { belleHiddenArcher } from "./002/characters/072-belle-hidden-archer";
+import { hydraDeadlySerpent } from "./003/characters/108-hydra-deadly-serpent";
+import { guntherInteriorDesigner } from "./004/characters/072-gunther-interior-designer";
+import { tianaRestaurantOwner } from "./006/characters/016-tiana-restaurant-owner";
+import { maidMarianBadmintonAce } from "./007/characters/176-maid-marian-badminton-ace";
+import { fergusOutpostBuilder } from "./012/characters/194-fergus-outpost-builder";
 import { cheshireCatNotAllThere } from "./001/characters/071-cheshire-cat-not-all-there";
 import { twinFire } from "./006/actions/197-twin-fire";
 import { walkThePlank } from "./008/actions/118-walk-the-plank";
@@ -185,15 +197,35 @@ describe("board-control-lore-race: a challenge that an ability answers is not fr
     willpower: 2,
     lore: 2,
   });
-  const firstMove = (damage: number, theirs: NonNullable<Fixture["play"]>) =>
+  const mock = (id: string, strength: number, willpower: number, lore: number, extra = {}) =>
+    createMockCharacter({ id, name: id, cost: 3, strength, willpower, lore, ...extra });
+  const tank = mock("own-tank", 4, 20, 2);
+  const scout = mock("own-scout", 4, 4, 1);
+  const small = mock("own-small", 1, 1, 1);
+  const sturdy = mock("own-sturdy", 0, 4, 2);
+  const serpent = mock("own-serpent", 6, 5, 2);
+  const ally = mock("own-ally", 0, 2, 2, { classifications: ["Storyborn", "Ally"] });
+  const inHand = mock("own-in-hand", 1, 1, 1, { cost: 9, inkable: false });
+  const firstMove = (
+    damage: number,
+    theirs: TestFixtureCardEntry[],
+    mine: { hand?: Fixture["hand"]; play?: TestFixtureCardEntry[] } = {},
+    third?: TestFixtureCardEntry[],
+    attackingCard = challenger,
+  ) =>
     LorcanaMultiplayerTestEngine.createWithFixture(
       {
         deck: 6,
         // Ahead on lore the style prefers its quests, so only a free challenge comes first.
         lore: 5,
-        play: [{ card: challenger, isDrying: false, damage } as TestFixtureCardEntry],
+        ...mine,
+        play: [
+          { card: attackingCard, isDrying: false, damage } as TestFixtureCardEntry,
+          ...(mine.play ?? []),
+        ],
       },
       { deck: 6, play: theirs },
+      third ? { additionalPlayers: { player_three: { deck: 6, play: third } } } : {},
     )
       .asServer()
       .takeAutomatedActionForCurrentActor({ strategy }).selectedCandidate?.family;
@@ -216,5 +248,101 @@ describe("board-control-lore-race: a challenge that an ability answers is not fr
 
   it("Kuzco's Palace answers only for the characters there", () => {
     expect(firstMove(0, [exerted(weak), kuzcosPalaceHomeOfTheEmperor])).toBe("challenge");
+  });
+
+  // Plan 421.
+  it("adds up the damage of two Meridas", () => {
+    const merida = exerted(meridaGiftedArcher);
+    expect(firstMove(2, [exerted(weak), merida])).toBe("challenge");
+    expect(firstMove(2, [exerted(weak), merida, merida])).toBe("quest");
+  });
+
+  it("sees the Merida of a third player, but not their Tiana", () => {
+    expect(firstMove(3, [exerted(weak)], {}, [weak])).toBe("challenge");
+    expect(firstMove(3, [exerted(weak)], {}, [exerted(meridaGiftedArcher)])).toBe("quest");
+    // Tiana answers only for the characters of her own player.
+    expect(firstMove(0, [exerted(sturdy)], {}, [exerted(tianaRestaurantOwner)])).toBe("challenge");
+  });
+
+  it("Hydra and Maid Marian hit back when the defender is damaged", () => {
+    const hurt = (card: TestFixtureCardEntry) =>
+      ({ card, exerted: true, damage: 4 }) as TestFixtureCardEntry;
+    // The tank survives both, but Hydra finishes the other character.
+    expect(firstMove(0, [hurt(serpent)], { play: [ready(tank)] })).toBe("challenge");
+    expect(firstMove(0, [hurt(hydraDeadlySerpent)], { play: [ready(tank)] })).toBe("quest");
+    expect(firstMove(3, [exerted(ally), maidMarianBadmintonAce])).toBe("quest");
+    expect(firstMove(3, [exerted(weak), maidMarianBadmintonAce])).toBe("challenge");
+  });
+
+  it("Tiana lets the defender survive only while she is exerted", () => {
+    expect(firstMove(0, [exerted(weak), exerted(tianaRestaurantOwner)])).toBe("quest");
+    expect(firstMove(0, [exerted(weak), tianaRestaurantOwner])).toBe("challenge");
+  });
+
+  it("weighs the cards it has to discard", () => {
+    const belle = { card: belleHiddenArcher, exerted: true } as TestFixtureCardEntry;
+    const hand = [inHand, inHand, inHand, inHand];
+    expect(firstMove(0, [belle], { hand })).toBe("quest");
+    expect(firstMove(0, [belle])).toBe("challenge");
+    expect(firstMove(0, [exerted(flynnRiderCharmingRogue)], { hand })).toBe("challenge");
+  });
+
+  it("Fergus answers only at a location, and only for locations", () => {
+    const shed = createMockLocation({
+      id: "own-shed",
+      name: "Shed",
+      cost: 2,
+      moveCost: 1,
+      willpower: 4,
+      lore: 1,
+    });
+    const fergus = (atLocation?: typeof shed) =>
+      [shed, { card: fergusOutpostBuilder, atLocation }] as TestFixtureCardEntry[];
+    const mine = { play: [ready(scout)] };
+    expect(firstMove(0, fergus(), mine)).toBe("challenge");
+    expect(firstMove(0, fergus(shed), mine)).toBe("quest");
+    expect(firstMove(3, [exerted(weak), ...fergus(shed)])).toBe("challenge");
+  });
+
+  it("Gunther takes the character that is worth the least", () => {
+    expect(firstMove(0, [exerted(guntherInteriorDesigner)])).toBe("quest");
+    expect(firstMove(0, [exerted(guntherInteriorDesigner)], { play: [exerted(small)] })).toBe(
+      "challenge",
+    );
+  });
+
+  it("does not count what an ability cannot do", () => {
+    // Ralph banishes only characters no stronger than he is.
+    const giant = mock("own-giant", 5, 9, 2);
+    const ralph = [exerted(wreckitRalphRagingWrecker)];
+    expect(firstMove(0, ralph, {}, undefined, giant)).toBe("challenge");
+    expect(firstMove(0, ralph, { play: [exerted(small)] }, undefined, giant)).toBe("quest");
+
+    // Megara answers only with a card under her.
+    const strong = mock("own-strong", 5, 9, 4);
+    expect(firstMove(0, [exerted(megaraSecretKeeper)], { hand: [inHand] }, undefined, strong)).toBe(
+      "challenge",
+    );
+
+    // Hydra cannot choose a character with Ward.
+    const warded = mock("own-warded", 1, 1, 1, {
+      abilities: [{ id: "own-warded-1", type: "keyword", keyword: "Ward", text: "Ward" }],
+    });
+    const hydra = [{ card: hydraDeadlySerpent, exerted: true, damage: 4 } as TestFixtureCardEntry];
+    expect(firstMove(0, hydra, { play: [exerted(warded)] }, undefined, tank)).toBe("challenge");
+    expect(firstMove(0, hydra, { play: [exerted(small)] }, undefined, tank)).toBe("quest");
+  });
+
+  it("Mickey Mouse - Snowboard Ace makes it discard when he leaves play", () => {
+    const quester = mock("own-quester", 6, 9, 7);
+    const ace = [exerted(mickeyMouseSnowboardAce)];
+    expect(firstMove(0, ace, {}, undefined, quester)).toBe("challenge");
+    expect(firstMove(0, ace, { hand: [inHand] }, undefined, quester)).toBe("quest");
+  });
+
+  it("Maui damages every character when he is banished", () => {
+    const mine = { play: [ready(tank)] };
+    expect(firstMove(0, [exerted(mauiStubbornTrickster)], mine)).toBe("challenge");
+    expect(firstMove(2, [exerted(mauiStubbornTrickster)], mine)).toBe("quest");
   });
 });
