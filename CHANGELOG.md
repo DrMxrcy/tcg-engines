@@ -4,9 +4,9 @@
 
 _Plus behind-the-scenes performance and reliability work._
 
-## v0.9.1 — (in progress)
+## v0.9.1 — 2027-01-02
 
-_Plus behind-the-scenes performance and reliability work._
+The computer opponent thinks a little further in Lorcana. Before it challenges, it looks at what your characters can do in return, and it no longer wastes damage on a character that Resist would save. Thanks for playing!
 
 ## v0.9.0 — 2027-01-01
 

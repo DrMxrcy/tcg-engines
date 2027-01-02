@@ -3,7 +3,7 @@ id: 423
 title: Bot: a strength strike ignores what the defender's ability takes
 type: bug
 version: 0.9.1
-status: active
+status: done
 created: 2027-01-02
 foundIn: 421
 ---
@@ -22,7 +22,9 @@ foundIn: 421
 
 ## ✅ Acceptance
 - **Passes when:** the repro steps above no longer reproduce the symptom
+  > accepted: 2027-01-02 the tests under the plan number pass on 1f2482e23
 - **Passes when:** the regression test fails on the old code and passes on the fix
+  > accepted: 2027-01-02 the test fails in all three styles on the old engine code and passes on the fix
 - **Fails if:** a style plays worse against v0.9.0 in the paired games (interval below 0.5), or a suite test fails.
 
 ## 🛠️ Checklist
@@ -30,7 +32,8 @@ foundIn: 421
   > evidence: support-strike-bot.test.ts on the engine code of 12308678c: the Belle - Hidden Archer test fails in all three styles (2027-01-02)
 - [x] Step 2: Apply the fix
   > evidence: 1f2482e23: bot-own-cards.test.ts and support-strike-bot.test.ts 55 pass / 0 fail, type checks and lint clean (2027-01-02)
-- [ ] Step 3: Verify suite is green
+- [x] Step 3: Verify suite is green
+  > evidence: on 1f2482e23: engine 2259 pass / 1 skip / 0 fail, cards 12575 pass / 0 fail, simulator 1621 pass / 9 skip / 0 fail (387 files), type checks 0 errors, 240 random real-card games without a fault, bot games 240/96/96 (2/3/4 seats) all with a winner (2027-01-02)
 
 ## ⚖️ Rulings
 

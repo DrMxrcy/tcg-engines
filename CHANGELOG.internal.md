@@ -9,13 +9,13 @@ _Full work log — every item, including internal/dev work. The curated public c
 - (pending) Offer our Lorcana fixes upstream again from the new history (PRs 236 and 237 were closed by the reset)
 - (pending) Follow-up: Rebase ink/app and ink/roadmap onto the upstream history reset (6470c6fc2) without the player report data — remaining steps
 
-## v0.9.1 — (in progress)
+## v0.9.1 — 2027-01-02
 
 ### 🐛 Fixed
 - Lorcana simulator: two tests of the e2e page helper fail since the harness path changed
 - Bot: some challenges that an opposing ability answers still count as free
-- (pending) Bot ignores Resist when it counts damage
-- (pending) Bot: a strength strike ignores what the defender's ability takes
+- Bot ignores Resist when it counts damage
+- Bot: a strength strike ignores what the defender's ability takes
 
 ## v0.9.0 — 2027-01-01
 
