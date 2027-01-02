@@ -1,0 +1,24 @@
+submodules/lorcana/packages/lorcana/lorcana-simulator/e2e/support/lorcana-simulator-pom.test.ts
+  s_2cf657a0ae459a::t_e77fde2d8ea2c8 7
+  s_2cf657a0ae459a::t_04eb0f6f08b5c0 13
+  s_2cf657a0ae459a::t_2989d54a35511a 26
+  s_2cf657a0ae459a::t_6d45b320275306 18
+submodules/lorcana/packages/lorcana/lorcana-simulator/src/lib/features/simulator-devtools/routes/dev-routes.ts
+  s_2cf657a0ae459a::t_ccdb774dcce366 21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "490d66d9afe9ff680fa2631a126c1a805a1d9c24",
+  "prompts": {},
+  "sessions": {
+    "s_2cf657a0ae459a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a24c8154-7807-41e9-bf15-4528a6c1b54d",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
