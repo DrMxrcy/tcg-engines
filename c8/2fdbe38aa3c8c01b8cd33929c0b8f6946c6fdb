@@ -1,0 +1,31 @@
+.roadmap/plans/421-bot-some-challenges-that-an-opposing-ability-answers-still-count-as-free.md
+  s_2cf657a0ae459a::t_b6efdc794ac4ab 6,34-35
+ROADMAP.md
+  s_2cf657a0ae459a::t_b6efdc794ac4ab 69
+CHANGELOG.md
+  s_2cf657a0ae459a::t_b6efdc794ac4ab 7
+.roadmap/config.json
+  s_2cf657a0ae459a::t_97b4380a7c87f8 3672
+  s_2cf657a0ae459a::t_b6efdc794ac4ab 3697-3698
+.roadmap/plans/420-lorcana-simulator-two-tests-of-the-e2e-page-helper-fail-since-the-harness-path-changed.md
+  s_2cf657a0ae459a::t_97b4380a7c87f8 6,34-35
+CHANGELOG.internal.md
+  s_2cf657a0ae459a::t_97b4380a7c87f8 15
+  s_2cf657a0ae459a::t_b6efdc794ac4ab 12,16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c82fdbe38aa3c8c01b8cd33929c0b8f6946c6fdb",
+  "prompts": {},
+  "sessions": {
+    "s_2cf657a0ae459a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a24c8154-7807-41e9-bf15-4528a6c1b54d",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
