@@ -4,18 +4,18 @@ import { resolveBrowserRouteState } from "../../src/lib/features/simulator-devto
 import { buildLorcanaHarnessPath } from "./lorcana-simulator-pom.js";
 
 describe("lorcana-simulator-pom", () => {
-  it("builds /test harness paths by default", () => {
+  it("builds /tests/test harness paths by default", () => {
     const path = buildLorcanaHarnessPath({
       fixtureId: "pre-game",
       view: "playerOne",
     });
 
-    expect(path.startsWith("/test?")).toBe(true);
+    expect(path.startsWith("/tests/test?")).toBe(true);
     expect(path).toContain("fixtureId=pre-game");
     expect(path).toContain("view=playerOne");
   });
 
-  it("round-trips async transport params through the browser route parser", () => {
+  it("round-trips async transport params through the browser route parser", async () => {
     const path = buildLorcanaHarnessPath({
       fixtureId: "pre-game",
       view: "playerTwo",
@@ -23,7 +23,7 @@ describe("lorcana-simulator-pom", () => {
       latencyMs: 250,
       latencyModel: "rtt",
     });
-    const state = resolveBrowserRouteState(new URL(`http://example.test${path}`));
+    const state = await resolveBrowserRouteState(new URL(`http://example.test${path}`));
 
     expect(state.fixtureId).toBe("pre-game");
     expect(state.view).toBe("playerTwo");

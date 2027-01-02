@@ -18,7 +18,7 @@ export type RoutePattern = {
 
 export const staticRouteLinks: RouteLink[] = [
   {
-    href: "/test",
+    href: "/tests/test",
     label: "Browser Harness",
     description: "Open the previous root harness page for fixture and view-based testing.",
   },
