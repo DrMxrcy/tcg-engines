@@ -1,0 +1,25 @@
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/strategy/challenge-answer.ts
+  s_2cf657a0ae459a::t_97eaa85aa2fe5e 284
+submodules/lorcana/packages/lorcana/lorcana-engine/src/automation/strategy/target-choice.ts
+  s_2cf657a0ae459a::t_74e0b78058cee5 152,198
+submodules/lorcana/packages/lorcana/lorcana-cards/src/cards/bot-own-cards.test.ts
+  s_2cf657a0ae459a::t_bd964fd981d0f6 359-377,383
+  s_2cf657a0ae459a::t_959acbd8c5ca22 160-176
+  s_2cf657a0ae459a::t_08ac0817e466bf 177-182,378-382
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "383b43712a14475afe4d4c75ae9ce7372fc3acbf",
+  "prompts": {},
+  "sessions": {
+    "s_2cf657a0ae459a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a24c8154-7807-41e9-bf15-4528a6c1b54d",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
