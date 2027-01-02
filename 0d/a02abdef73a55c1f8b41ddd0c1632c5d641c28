@@ -1,0 +1,39 @@
+.roadmap/plans/422-bot-ignores-resist-when-it-counts-damage.md
+  s_2cf657a0ae459a::t_32375bad0a9466 25
+  s_2cf657a0ae459a::t_114fc9575c2a5d 6,35-36
+  s_2cf657a0ae459a::t_d560e779fddbf8 27
+  s_2cf657a0ae459a::t_502ba534abd679 37-40
+ROADMAP.md
+  s_2cf657a0ae459a::t_7af4dc73eeeb9a 69
+CHANGELOG.md
+  s_2cf657a0ae459a::t_7af4dc73eeeb9a 7
+  s_2cf657a0ae459a::t_d8eac8a64bddec 9
+CHANGELOG.internal.md
+  s_2cf657a0ae459a::t_114fc9575c2a5d 17
+  s_2cf657a0ae459a::t_7af4dc73eeeb9a 12,18
+.roadmap/notes/2027-01-02-app-pin-handoff-0.9.0-to-0.9.1-1f2482e23.md
+  s_2cf657a0ae459a::t_dc2a0a9d15ec95 1-27
+.roadmap/plans/423-bot-a-strength-strike-ignores-what-the-defender-s-ability-takes.md
+  s_2cf657a0ae459a::t_7416269d79dae9 25
+  s_2cf657a0ae459a::t_e21c67c749d34a 27
+  s_2cf657a0ae459a::t_7af4dc73eeeb9a 6,35-36
+.roadmap/config.json
+  s_2cf657a0ae459a::t_114fc9575c2a5d 3688
+  s_2cf657a0ae459a::t_d8eac8a64bddec 3735-3736
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0da02abdef73a55c1f8b41ddd0c1632c5d641c28",
+  "prompts": {},
+  "sessions": {
+    "s_2cf657a0ae459a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a24c8154-7807-41e9-bf15-4528a6c1b54d",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
