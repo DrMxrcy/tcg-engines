@@ -281,7 +281,7 @@ export function getChallengeAnswerCost(
   }
 
   const losesCharacter = ownCharacters.some((card) => {
-    const resist = card.keywordValues?.Resist ?? 0;
+    const resist = card.keywordValues?.resist ?? 0;
     const extra = hits
       .filter(({ test }) => test(card))
       .reduce((sum, { damage, isDealt }) => sum + Math.max(0, damage - (isDealt ? resist : 0)), 0);

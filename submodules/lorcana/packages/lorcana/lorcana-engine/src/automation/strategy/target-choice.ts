@@ -149,7 +149,7 @@ function getCardValue(card: LorcanaProjectedCard): number {
 /** The damage that banishes a card, from what the board shows. */
 export function getLethalDamage(card: LorcanaProjectedCard): number {
   return (
-    Math.max(0, (card.willpower ?? 0) - (card.damage ?? 0)) + (card.keywordValues?.Resist ?? 0)
+    Math.max(0, (card.willpower ?? 0) - (card.damage ?? 0)) + (card.keywordValues?.resist ?? 0)
   );
 }
 
@@ -195,7 +195,7 @@ function getEffectSize(
         return unknown;
       }
       // Resist stops damage that is dealt, not damage that is put.
-      const resist = step.type === "deal-damage" ? (card.keywordValues?.Resist ?? 0) : 0;
+      const resist = step.type === "deal-damage" ? (card.keywordValues?.resist ?? 0) : 0;
       const dealt = Math.max(0, amount - resist);
       const isLethal = dealt > 0 && dealt >= (card.willpower ?? 0) - (card.damage ?? 0);
       return isLethal ? value : Math.min(STAT_POINT_VALUE * dealt, value);

@@ -157,6 +157,29 @@ for (const id of [
       expect(result.theirs).toEqual([]);
     });
 
+    // Plan 422.
+    it("aims damage at the character it banishes, not at a better one that Resist saves", () => {
+      const resisting = createMockCharacter({
+        id: "own-resisting",
+        name: "Resisting",
+        cost: 5,
+        strength: 2,
+        willpower: 2,
+        lore: 3,
+        abilities: [
+          {
+            id: "own-resisting-1",
+            type: "keyword",
+            keyword: "Resist",
+            value: 1,
+            text: "Resist +1",
+          },
+        ],
+      });
+      const result = playTurn({ inkwell: 2, hand: [twinFire] }, { play: [resisting, foe] });
+      expect(result.theirs).toEqual(["Resisting"]);
+    });
+
     it("still challenges the same character without the ability", () => {
       const result = playTurn(
         { play: [ready(attacker)] },
@@ -331,6 +354,31 @@ describe("board-control-lore-race: a challenge that an ability answers is not fr
     const hydra = [{ card: hydraDeadlySerpent, exerted: true, damage: 4 } as TestFixtureCardEntry];
     expect(firstMove(0, hydra, { play: [exerted(warded)] }, undefined, tank)).toBe("challenge");
     expect(firstMove(0, hydra, { play: [exerted(small)] }, undefined, tank)).toBe("quest");
+  });
+
+  // Plan 422.
+  it("counts Resist against damage that is dealt, not against damage that is put", () => {
+    const resist = {
+      abilities: [
+        { id: "own-resist-1", type: "keyword", keyword: "Resist", value: 1, text: "Resist +1" },
+      ],
+    };
+    const shielded = mock("own-shielded", 4, 4, 2, resist);
+    const merida = exerted(meridaGiftedArcher);
+    expect(firstMove(2, [exerted(weak), merida, merida], {}, undefined, shielded)).toBe(
+      "challenge",
+    );
+    // Hydra deals 4 damage: with Resist +1 a character with 4 willpower survives it.
+    const hydra = [{ card: hydraDeadlySerpent, exerted: true, damage: 4 } as TestFixtureCardEntry];
+    const mine = (willpower: number) => ({
+      play: [exerted(mock(`own-guarded-${willpower}`, 1, willpower, 1, resist))],
+    });
+    expect(firstMove(0, hydra, mine(4), undefined, tank)).toBe("challenge");
+    expect(firstMove(0, hydra, mine(3), undefined, tank)).toBe("quest");
+    // Bellwether puts her damage, so Resist does not help.
+    expect(firstMove(3, [exerted(bellwetherMasterManipulator)], {}, undefined, shielded)).toBe(
+      "quest",
+    );
   });
 
   it("Mickey Mouse - Snowboard Ace makes it discard when he leaves play", () => {
