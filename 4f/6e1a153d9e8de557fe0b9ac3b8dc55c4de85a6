@@ -1,0 +1,48 @@
+.roadmap/config.json
+  s_2cf657a0ae459a::t_9da4d2b4e517e4 3672
+  s_2cf657a0ae459a::t_519264d8cd5d7e 3655,3663
+.roadmap/plans/420-lorcana-simulator-two-tests-of-the-e2e-page-helper-fail-since-the-harness-path-changed.md
+  s_2cf657a0ae459a::t_99fd28f25d1f85 24,26
+  s_2cf657a0ae459a::t_5c712859afa245 27
+  s_2cf657a0ae459a::t_c79aee26f31bde 19-20
+  s_2cf657a0ae459a::t_eb6830cb642fa8 32-33
+  s_2cf657a0ae459a::t_519264d8cd5d7e 5
+  s_2cf657a0ae459a::t_9da4d2b4e517e4 6,30-31
+  s_2cf657a0ae459a::t_7fd797859b0685 15-16
+ROADMAP.md
+  s_2cf657a0ae459a::t_519264d8cd5d7e 72,75
+  s_2cf657a0ae459a::t_f39dff1a6edd53 69,71
+  s_2cf657a0ae459a::t_eb6830cb642fa8 70
+CHANGELOG.internal.md
+  s_2cf657a0ae459a::t_519264d8cd5d7e 12-16
+  s_2cf657a0ae459a::t_4f1c3de2e0e1df 17
+.roadmap/plans/421-bot-some-challenges-that-an-opposing-ability-answers-still-count-as-free.md
+  s_2cf657a0ae459a::t_1d384fef19c529 19-20
+  s_2cf657a0ae459a::t_7c4147fff43ac6 39
+  s_2cf657a0ae459a::t_b685335e9140eb 26,35-38
+  s_2cf657a0ae459a::t_bd18039791eb44 24
+  s_2cf657a0ae459a::t_38a3138b77c37b 27
+  s_2cf657a0ae459a::t_f39dff1a6edd53 6,30-33
+  s_2cf657a0ae459a::t_16146942b393df 15-16
+  s_2cf657a0ae459a::t_519264d8cd5d7e 5
+CHANGELOG.md
+  s_2cf657a0ae459a::t_519264d8cd5d7e 7-10
+.roadmap/plans/414-offer-our-lorcana-fixes-upstream-again-from-the-new-history-prs-236-and-237-were-closed-by-the-reset.md
+  s_2cf657a0ae459a::t_519264d8cd5d7e 30-38
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4f6e1a153d9e8de557fe0b9ac3b8dc55c4de85a6",
+  "prompts": {},
+  "sessions": {
+    "s_2cf657a0ae459a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a24c8154-7807-41e9-bf15-4528a6c1b54d",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
