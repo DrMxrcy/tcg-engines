@@ -2,8 +2,8 @@
 id: 420
 title: Lorcana simulator: two tests of the e2e page helper fail since the harness path changed
 type: bug
-version: 1.0.0
-status: planned
+version: 0.9.1
+status: active
 created: 2027-01-01
 ---
 
@@ -12,19 +12,23 @@ created: 2027-01-01
 
 ## 🔍 Symptom & Reproduction
 - **Observed:** bun test ./e2e/support/lorcana-simulator-pom.test.ts in lorcana-simulator: 0 pass, 2 fail on e4e76d80b, c51dac4fb and af0d73ad2. The test file is the same on d908535f0, where it was not run. buildLorcanaHarnessPath no longer returns a path that starts with /test?, and the browser route parser finds no fixtureId. The package's own test script only covers src, so no suite run showed it.
-- **Expected:**
-- **Repro steps:**
+- **Expected:** the two tests pass: the path starts with `/tests/test?` and the route parser reads the fixture and the view back.
+- **Repro steps:** `bun test ./e2e/support/lorcana-simulator-pom.test.ts` in `lorcana-simulator`.
 
 ## 🩺 Root Cause
-- **Culprit:**
-- **Why:**
+- **Culprit:** `e2e/support/lorcana-simulator-pom.test.ts`, not the helper.
+- **Why:** the harness page is `src/routes/tests/test`, so `/tests/test?` is right and the expected `/test?` is old. `resolveBrowserRouteState` became async and the test did not await it. The "Browser Harness" link on the developer page still pointed at the old `/test`.
 
 ## ✅ Acceptance
 - **Passes when:** the repro steps above no longer reproduce the symptom
+  > accepted: 2027-01-02 page helper test passes in the simulator run
 - **Passes when:** the regression test fails on the old code and passes on the fix
-- **Fails if:** <previously green test or adjacent behavior breaks>
+  > accepted: 2027-01-02 2 fail before, 0 fail after
+- **Fails if:** the helper opens another page than before, or a simulator test fails.
 
 ## 🛠️ Checklist
-- [ ] Step 1: Write a reproduction test
-- [ ] Step 2: Apply the fix
+- [x] Step 1: Write a reproduction test
+  > evidence: bun test ./e2e/support/lorcana-simulator-pom.test.ts: 2 fail before (the test existed) (2027-01-02)
+- [x] Step 2: Apply the fix
+  > evidence: 490d66d9a: the test expects /tests/test? and awaits the route state; the developer page link follows (2027-01-02)
 - [ ] Step 3: Verify suite is green

@@ -4,15 +4,16 @@ _Full work log — every item, including internal/dev work. The curated public c
 
 ## v1.0.0 — (in progress)
 
-### 🐛 Fixed
-- (pending) Lorcana simulator: two tests of the e2e page helper fail since the harness path changed
-- (pending) Bot: some challenges that an opposing ability answers still count as free
-
 ### ⚡ Improved
-- (pending) Follow-up: Track upstream intake of #236, #237 and #238 so the app can return its pin to an upstream commit — remaining steps
 - (pending) Take the upstream public sync 2026-W53 (upstream PR 250) into ink/app after it merges
 - (pending) Offer our Lorcana fixes upstream again from the new history (PRs 236 and 237 were closed by the reset)
 - (pending) Follow-up: Rebase ink/app and ink/roadmap onto the upstream history reset (6470c6fc2) without the player report data — remaining steps
+
+## v0.9.1 — (in progress)
+
+### 🐛 Fixed
+- (pending) Lorcana simulator: two tests of the e2e page helper fail since the harness path changed
+- (pending) Bot: some challenges that an opposing ability answers still count as free
 
 ## v0.9.0 — 2027-01-01
 

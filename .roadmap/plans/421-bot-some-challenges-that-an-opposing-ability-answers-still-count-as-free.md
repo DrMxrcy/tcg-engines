@@ -2,8 +2,8 @@
 id: 421
 title: Bot: some challenges that an opposing ability answers still count as free
 type: bug
-version: 1.0.0
-status: planned
+version: 0.9.1
+status: active
 created: 2027-01-01
 ---
 
@@ -12,19 +12,28 @@ created: 2027-01-01
 
 ## 🔍 Symptom & Reproduction
 - **Observed:** Release review of v0.9.0, reproduced on ce9371a62 with the freeChallenge step: two exerted Merida - Gifted Archer together finish the attacker (damage is not added up); in a game with 3 players an exerted Merida of a third player is not seen; Hydra - Deadly Serpent and Maid Marian answer through damage triggers; Tiana - Restaurant Owner lowers the attacker's strength or costs 3 ink; Belle - Hidden Archer and Flynn Rider - Charming Rogue make the challenger discard. The other way round, Fergus - Outpost Builder and Gunther - Interior Designer block some good challenges. The bot loses a little strength; no rule is broken and no game gets stuck.
-- **Expected:**
-- **Repro steps:**
+- **Expected:** the free-challenge step counts what the abilities of every opponent take, and takes a challenge first only when the banished card is worth more.
+- **Repro steps:** `bun test src/cards/bot-own-cards.test.ts` in `lorcana-cards`; the tests under "Plan 421".
 
 ## 🩺 Root Cause
-- **Culprit:**
-- **Why:**
+- **Culprit:** `isChallengeAnswered` in `strategy/free-challenge.ts`.
+- **Why:** it gave a yes or no for each ability alone, read only the cards of the defender's player, and knew only the challenge triggers. Damage from two cards was not added up, and triggers on damage or on a banish, lost strength, discards and lost lore were not read. A return to hand or an ability whose condition was not met always counted as an answer.
 
 ## ✅ Acceptance
 - **Passes when:** the repro steps above no longer reproduce the symptom
+  > accepted: 2027-01-02 every named card has a test that passes; an independent review found three over-blocks and one miss, all fixed with tests
 - **Passes when:** the regression test fails on the old code and passes on the fix
-- **Fails if:** <previously green test or adjacent behavior breaks>
+  > accepted: 2027-01-02 8 tests fail on the old code, all pass on the fix
+- **Fails if:** a style plays worse against v0.9.0 in the paired games (interval below 0.5), or a suite test fails.
 
 ## 🛠️ Checklist
-- [ ] Step 1: Write a reproduction test
-- [ ] Step 2: Apply the fix
+- [x] Step 1: Write a reproduction test
+  > evidence: bot-own-cards.test.ts on the old engine code: 20 pass, 8 fail (2027-01-02)
+- [x] Step 2: Apply the fix
+  > evidence: 12308678c: strategy/challenge-answer.ts; bot-own-cards.test.ts 30 pass / 0 fail (2027-01-02)
 - [ ] Step 3: Verify suite is green
+
+## ⚖️ Rulings
+
+- **Ruling (2027-01-02, agent):** 2112 paired games a style against v0.9.0 on 11 decks built around the affected cards: board-control 0.508 (se 0.0035), aggressive 0.501 (se 0.0009), best-deck-aware 0.507 (se 0.0026); no refused move. On the 1680 tournament-deck games the rate is exactly 0.500, because those decks hold none of these cards, so they say nothing about this change.
+- **Ruling (2027-01-02, agent):** Tiana - Restaurant Owner counts as an answer also when the bot could pay the 3 ink: a challenge that costs 3 ink is not free.
