@@ -1,0 +1,50 @@
+.roadmap/config.json
+  s_2cf657a0ae459a::t_865418a40faaa5 4,3673-3680
+  s_2cf657a0ae459a::t_088061bcae18c1 3665-3672
+  s_2cf657a0ae459a::t_8b62aaeb9b3918 3688
+CHANGELOG.internal.md
+  s_2cf657a0ae459a::t_088061bcae18c1 12,17
+  s_2cf657a0ae459a::t_865418a40faaa5 18
+CHANGELOG.md
+  s_2cf657a0ae459a::t_088061bcae18c1 7
+.roadmap/plans/421-bot-some-challenges-that-an-opposing-ability-answers-still-count-as-free.md
+  s_2cf657a0ae459a::t_865418a40faaa5 8
+.roadmap/plans/422-bot-ignores-resist-when-it-counts-damage.md
+  s_2cf657a0ae459a::t_7e205b37634723 17
+  s_2cf657a0ae459a::t_7adce20bee6b9a 16
+  s_2cf657a0ae459a::t_a6bdafb0c1ac52 20
+  s_2cf657a0ae459a::t_b90f981bd0d593 26
+  s_2cf657a0ae459a::t_088061bcae18c1 1-15,18-19,22-25,27-31
+  s_2cf657a0ae459a::t_e53ac9d3441c38 21
+  s_2cf657a0ae459a::t_46a75665fd5e99 32-33
+.roadmap/plans/423-bot-a-strength-strike-ignores-what-the-defender-s-ability-takes.md
+  s_2cf657a0ae459a::t_a733f7a0f4531f 31-32
+  s_2cf657a0ae459a::t_aac39a0a158165 21
+  s_2cf657a0ae459a::t_35e65271696ec9 6,29-30
+  s_2cf657a0ae459a::t_4f6662342d8c26 20
+  s_2cf657a0ae459a::t_548ef8e75bf4d4 16
+  s_2cf657a0ae459a::t_7d4b220dd3a214 17
+  s_2cf657a0ae459a::t_865418a40faaa5 1-5,7-15,18-19,22-25,27-28,33
+  s_2cf657a0ae459a::t_b43f397da70fbf 26
+  s_2cf657a0ae459a::t_1f28fbc48b2b30 34-37
+ROADMAP.md
+  s_2cf657a0ae459a::t_a733f7a0f4531f 69,73
+  s_2cf657a0ae459a::t_088061bcae18c1 70-71
+  s_2cf657a0ae459a::t_35e65271696ec9 72
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "06351027fd885b049100491a117e1a9681de4a8b",
+  "prompts": {},
+  "sessions": {
+    "s_2cf657a0ae459a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a24c8154-7807-41e9-bf15-4528a6c1b54d",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "DrMxrcy <drmxrcy@gmail.com>"
+    }
+  }
+}
